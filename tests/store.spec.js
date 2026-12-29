@@ -5,112 +5,8 @@ const { default: AxeBuilder } = require('@axe-core/playwright');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const ROOT = path.resolve(__dirname, '..');
-const WORDS = require('../locales/en/store-copy.json').copy;
-const say = (key, values = {}) => WORDS[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
-const SHOP = 'https://aca2dx-ts.myshopify.com';
+const { TEE, ROOT, WORDS, say, SHOP, mug, CATALOG, COLLECTIONS, picture, id, shop, visit, ready, wideScreen, only, line, card, tote, openTote, sheet, bag, goOn } = require('./helpers/shop');
 test.use({ serviceWorkers: 'block' });
-
-/* ---- The stand-in shop. The sizes come in Shopify's own disorder ---- */
-const mug = (color, sizes) => sizes.flatMap(size => color === 'white' ? [`white-glossy-mug-white-${size}-oz-front-view-1.jpg`] : ['handle-on-right', 'front', 'handle-on-left'].map(side => `black-glossy-mug-black-${size}-oz-${side}-1.jpg`));
-const CATALOG = [
-  ['saint-charbel-organic-tote-bag', 'Saint Charbel Organic Tote Bag', { '': 33 }, ['eco-tote-bag-oyster-front-1.jpg'], ['saint-charbel', 'home-gifts']],
-  ['saint-charbel-winter-chapel-mug', 'Saint Charbel Winter Chapel Mug', { '15 oz': 22, '20 oz': 26, '11 oz': 22 }, mug('white', [11, 15, 20]), ['saint-charbel', 'home-gifts']],
-  ['saint-charbel-prayer-mug', 'Saint Charbel Prayer Mug', { '15 oz': 22, '20 oz': 26, '11 oz': 22 }, mug('white', [11, 15, 20]), ['saint-charbel', 'home-gifts']],
-  ['ave-maria-mug', 'Ave Maria Mug', { '15 oz': 22, '11 oz': 22 }, mug('black', [11, 15]), ['jesus-mary', 'home-gifts']],
-  ['jesus-saves-mug', 'Jesus Saves Mug', { '15 oz': 22, '11 oz': 22 }, mug('black', [11, 15]), ['jesus-mary', 'home-gifts']],
-  ['iron-sharpens-iron-mug-black', 'Iron Sharpens Iron Mug - Black', { '15 oz': 22, '11 oz': 22 }, mug('black', [11, 15]), ['iron-sharpens-iron', 'home-gifts']],
-  ['iron-sharpens-iron-poster', 'Iron Sharpens Iron Poster', { '12″×18″': 29, '12″×16″': 29 }, ['enhanced-matte-paper-poster-_in_-12x16-front-1.jpg', 'enhanced-matte-paper-poster-_in_-12x18-front-1.jpg'], ['iron-sharpens-iron', 'home-gifts']],
-  ['iron-sharpens-iron-sticker', 'Iron Sharpens Iron Sticker', { '4″×4″': 12, '5.5″×5.5″': 12, '3″×3″': 12 }, ['3x3', '4x4', '5.5x5.5'].map(size => `kiss-cut-stickers-white-${size}-default-1.jpg`), ['iron-sharpens-iron', 'home-gifts']],
-  ['iron-sharpens-iron-gift-bag', 'Iron Sharpens Iron Gift Bag', { '6.25″×12.5″': 19, '8″×10.25″': 19, '10″×13″': 19, '5.5″×8.375″': 19 }, ['5.5x8.375', '6.25x12.5', '8x10.25', '10x13'].map(size => `paper-gift-bag-white-${size}-front-1.jpg`), ['iron-sharpens-iron', 'home-gifts']],
-  ['pray-for-us-tumbler', 'Pray For Us Tumbler', { '': 44 }, ['front', 'left', 'right', 'back'].map(side => `insulated-tumbler-with-a-straw-black-20-oz-${side}-1.jpg`), ['home-gifts']],
-  ['ave-maria-tote-bag', 'Ave Maria Tote Bag', { '': 33 }, ['eco-tote-bag-black-front-1.jpg'], ['jesus-mary', 'home-gifts']],
-  ['jesus-saves-tote-bag', 'Jesus Saves Tote Bag', { '': 33 }, ['eco-tote-bag-black-front-2.jpg'], ['jesus-mary', 'home-gifts']],
-  ['saint-charbel-classic-t-shirt-coming-soon', 'Saint Charbel Classic T-Shirt – Coming Soon', { '': 20 }, ['unisex-basic-softstyle-t-shirt-white-front-1.jpg'], ['saint-charbel'], 'off'],
-  ['iron-sharpens-iron-mug-white', 'Iron Sharpens Iron Mug - White', { '15 oz': 22, '11 oz': 22 }, mug('white', [11, 15]), ['iron-sharpens-iron', 'home-gifts']]
-];
-const COLLECTIONS = [['frontpage', 'Home page'], ['saint-charbel', 'Saint Charbel'], ['jesus-mary', 'Jesus & Mary'], ['iron-sharpens-iron', 'Iron Sharpens Iron'], ['home-gifts', 'Home & Gifts'], ['hoodies-crewnecks', 'Hoodies & Crewnecks']];
-const picture = name => `https://cdn.shopify.com/s/files/1/0811/2481/9083/files/${name}?v=1`;
-const id = (handle, size) => `gid://shopify/ProductVariant/${handle}${size && '/' + size}`;
-
-async function shop(page, { rows = CATALOG, currency = 'USD', closed = [], few = {}, page: pageSize = 100, name = 'Size' } = {}) {
-  const s = { down: false, slow: 0, asked: [], carts: new Map(), rows, few, checkouts: 0 };
-  const variants = () => new Map(s.rows.flatMap(([handle, title, sizes, pictures, , off]) => Object.entries(sizes).map(([size, price]) => [id(handle, size), {
-    id: id(handle, size), availableForSale: off !== 'off' && !closed.includes(id(handle, size)) && !closed.includes(handle), price: { amount: price.toFixed(1), currencyCode: currency },
-    selectedOptions: typeof size === 'string' && size ? size.split(' / ').map((value, i) => ({ name: i ? 'Color' : name, value })) : [{ name: 'Title', value: 'Default Title' }],
-    image: { url: picture(pictures[0]) }, product: { handle, title }
-  }])));
-  const product = ([handle, title, sizes, pictures, , off]) => ({ handle, title, availableForSale: off !== 'off' && !closed.includes(handle), images: { nodes: pictures.map(p => ({ url: picture(p) })) }, variants: { nodes: Object.keys(sizes).map(size => variants().get(id(handle, size))) } });
-  const show = cart => cart && ({
-    id: `${cart.id}?key=secret`, checkoutUrl: `${SHOP}/cart/c/${cart.id.split('/').pop()}?key=pay`,
-    cost: { subtotalAmount: { amount: String(cart.lines.reduce((sum, l) => sum + l.quantity * Number(variants().get(l.id)?.price.amount || 0), 0)), currencyCode: currency } },
-    lines: { nodes: cart.lines.map(l => ({ id: `line-${l.id}`, quantity: l.quantity, merchandise: variants().get(l.id) })) }
-  });
-  const fresh = () => { const cart = { id: `gid://shopify/Cart/${s.carts.size + 1}`, lines: [] }; s.carts.set(cart.id, cart); return cart; };
-  s.cart = () => { const cart = [...s.carts.values()].pop(); return cart ? Object.fromEntries(cart.lines.map(l => [l.id.split('/').slice(4).join('/'), l.quantity])) : {}; };
-  function put(cart, lines) {
-    const bad = lines.find(l => !variants().has(l.merchandiseId));
-    if (bad) return { cart: null, userErrors: [{ message: `The merchandise with id ${bad.merchandiseId} does not exist.` }] };
-    lines.forEach(l => {
-      const old = cart.lines.find(x => x.id === l.merchandiseId), most = s.few[l.merchandiseId] ?? 50, sum = Math.min(most, (old?.quantity || 0) + l.quantity);
-      if (old) old.quantity = sum; else if (sum) cart.lines.push({ id: l.merchandiseId, quantity: sum });
-    });
-    return { cart: show(cart), userErrors: [] };
-  }
-  await page.route(url => !['127.0.0.1', 'localhost'].includes(new URL(url).hostname), r => r.abort());
-  const drawing = r => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800"><rect width="800" height="800" fill="#fff"/><circle cx="400" cy="400" r="240" fill="#57463a"/></svg>' });
-  await page.route('https://cdn.shopify.com/**', drawing);
-  await page.route('**/media/store/shots/*', drawing);
-  await page.route(`${SHOP}/cart/c/**`, r => { s.checkouts++; return r.fulfill({ contentType: 'text/html', body: '<title>Checkout</title><h1>Checkout</h1>' }); });
-  await page.route(`${SHOP}/api/**`, async r => {
-    const { query, variables } = r.request().postDataJSON();
-    s.asked.push(/query StoreCatalog/.test(query) ? 'catalog' : /query StoreCart/.test(query) ? 'cart' : query.match(/change: (\w+)/)[1]);
-    if (s.slow) await new Promise(done => setTimeout(done, s.slow));
-    if (s.down) return r.fulfill({ status: 503, contentType: 'application/json', body: '{"errors":[{"message":"down"}]}' });
-    const known = s.carts.get(String(variables.id || variables.cartId || '').split('?')[0]), lost = !known && variables.cartId, cart = known || (lost ? fresh() : null);
-    let data;
-    if (/query StoreCatalog/.test(query)) {
-      const from = Number(variables.after || 0), nodes = s.rows.slice(from, from + pageSize);
-      data = {
-        collections: { nodes: (s.collections || COLLECTIONS).map(([handle, title]) => ({ handle, title, products: { nodes: s.rows.filter(x => x[4].includes(handle)).map(x => ({ handle: x[0] })) } })) },
-        products: { pageInfo: { hasNextPage: from + pageSize < s.rows.length, endCursor: String(from + pageSize) }, nodes: nodes.map(product) }
-      };
-    } else if (/query StoreCart/.test(query)) data = { cart: show(known) || null };
-    else if (/cartCreate/.test(query)) data = { change: put(fresh(), variables.input.lines) };
-    else {
-      const change = /cartLinesAdd/.test(query) ? put(cart, variables.lines) : null;
-      if (!change && !lost) {
-        if (variables.lines) variables.lines.forEach(l => { const x = cart.lines.find(y => `line-${y.id}` === l.id); if (x) x.quantity = Math.min(s.few[x.id] ?? 50, l.quantity); });
-        else cart.lines = cart.lines.filter(x => !variables.lineIds.includes(`line-${x.id}`));
-      }
-      data = { change: change || { cart: show(cart), userErrors: [] } };
-      if (lost) data.change.userErrors = [{ message: 'The specified cart does not exist.' }]; /* As the real shop does: a new cart, and this message. */
-    }
-    return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ data }) });
-  });
-  return s;
-}
-async function visit(page, address = '/store') {
-  const errors = [];
-  page.on('pageerror', e => errors.push(e.message));
-  await page.goto(address);
-  return errors;
-}
-const ready = page => expect(page.locator('#store-grid .card').first().locator('.card-name')).toBeVisible({ timeout: 10000 });
-const wideScreen = page => page.evaluate(() => innerWidth > 820);
-const only = (info, ...names) => test.skip(!names.includes(info.project.name), names.join(' and '));
-const line = (page, name) => page.locator('.line').filter({ has: page.locator('.line-name', { hasText: new RegExp(`^${name}$`) }) });
-const card = (page, name) => page.locator('#store-grid .card').filter({ has: page.locator('.card-name', { hasText: new RegExp(`^${name}$`) }) });
-/* The one cart of the site: at the end of its line, which stays in the store. */
-const tote = page => page.locator('.sc-menu-tote');
-/* A press where it rests. Playwright's own click first scrolls the page. */
-async function openTote(page) {
-  let r, was;
-  do { was = r; await page.waitForTimeout(60); r = await tote(page).boundingBox(); } while (!r || !was || r.x !== was.x || r.y !== was.y);
-  await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
-}
-const sheet = page => page.locator('#store-piece');
-const bag = page => page.locator('#store-bag');
 
 /* ---- The shop itself ---- */
 test('every list and card shows the live names, sizes in their natural order and prices', async ({ page }) => {
@@ -146,7 +42,7 @@ test('three presses lead from the room to the checkout', async ({ page }) => {
   await expect(bag(page)).toContainText(WORDS['tote.shipping']);
   await bag(page).locator('#store-checkout').click();
   await expect(page).toHaveURL(/\/cart\/c\/1\?key=pay$/);
-  expect(s.cart()).toEqual({ 'saint-charbel-prayer-mug/11 oz': 1 });
+  expect(s.bought()).toEqual({ 'saint-charbel-prayer-mug/11 oz': 1 });
   expect(s.checkouts).toBe(1);
 });
 
@@ -174,8 +70,8 @@ test('a small light glides into the tote, and the tote swings once', async ({ pa
 
 test('the filters count what is there, and an empty collection does not show', async ({ page }, info) => {
   only(info, 'phone', 'laptop');
-  const s = await shop(page);
-  s.rows = [...CATALOG, ['noah-ark-hoodie', 'Noah Ark Hoodie', { 'L / Sand': 60, 'S / Black': 58, 'M / Black': 58, 'S / Sand': 60, '2XL / Black': 62 }, ['hoodie-sand-front-1.jpg'], ['jesus-mary', 'winter']]];
+  const s = await shop(page, { variantIds: { 'noah-ark-hoodie/L / Sand': 'gid://shopify/ProductVariant/71234567890123', 'noah-ark-hoodie/S / Sand': 'gid://shopify/ProductVariant/71234567890124' } });
+  s.rows = [...CATALOG, ['noah-ark-hoodie', 'Noah Ark Hoodie', { 'L / Sand': 60, 'S / Black': 58, 'M / Black': 58, 'S / Sand': 60, '2XL / Black': 62 }, ['MS-Noah-tone_black-front.png', 'MS-Noah-tone_sand-front.png'], ['jesus-mary', 'winter']]];
   s.collections = [...COLLECTIONS, ['winter', 'Winter']];
   await visit(page);
   await ready(page);
@@ -191,11 +87,15 @@ test('the filters count what is there, and an empty collection does not show', a
   await expect(hoodie.locator('.frame.is-photo img')).toBeVisible();
   expect(await hoodie.locator('.pick').first().locator('label').allTextContents()).toEqual(['S', 'M', 'L', '2XL']);
   await hoodie.getByLabel('L', { exact: true }).check();
-  await expect(hoodie.getByLabel('Sand'), 'L is only made in Sand').toBeChecked();
+  await expect(hoodie.getByLabel('Black')).toBeChecked();
+  await expect(hoodie.locator('.card-add')).toBeDisabled();
+  await hoodie.getByLabel('Sand').check();
   await expect(hoodie.locator('.card-add')).toHaveText(/\$60$/);
   await hoodie.locator('.card-look').click();
-  await expect(sheet(page).locator('.piece-elsewhere a')).toHaveAttribute('href', `${SHOP}/products/noah-ark-hoodie`);
+  await expect(sheet(page).locator('.piece-elsewhere a')).toHaveAttribute('href', `${SHOP}/products/noah-ark-hoodie?variant=71234567890123`);
   await expect(sheet(page).locator('.stage-photos img')).toHaveCount(1);
+  await sheet(page).getByLabel('S', { exact: true }).check();
+  await expect(sheet(page).locator('.piece-elsewhere a')).toHaveAttribute('href', /variant=71234567890124$/);
 });
 
 test('one hundred and forty pieces arrive in order', async ({ page }, info) => {
@@ -438,7 +338,11 @@ test('fast presses on a slow line end in one right cart', async ({ page }, info)
   await bag(page).locator('.bag-line').first().locator('[data-step="1"]').click();
   await expect(bag(page).locator('.bag-sum strong')).toHaveText('$132');
   await expect.poll(() => s.cart(), { timeout: 10000 }).toEqual({ 'ave-maria-mug/11 oz': 4, 'pray-for-us-tumbler': 1 });
-  expect(s.carts.size, 'one cart, however fast the presses').toBe(1);
+  expect(s.carts.size, 'the shop is asked only at the checkout').toBe(0);
+  s.slow = 0;
+  await bag(page).locator('#store-checkout').click();
+  await expect(page).toHaveURL(/\/cart\/c\/1/);
+  expect(s.bought()).toEqual({ 'ave-maria-mug/11 oz': 4, 'pray-for-us-tumbler': 1 });
 });
 
 test('a cart that ran out is filled again; one that was paid is empty', async ({ page }, info) => {
@@ -466,19 +370,28 @@ test('a cart that ran out is filled again; one that was paid is empty', async ({
 });
 
 test('the shop has fewer than asked for, and says so', async ({ page }, info) => {
-  only(info, 'laptop');
+  only(info, 'phone', 'laptop');
   const s = await shop(page, { few: { [id('ave-maria-tote-bag', '')]: 2 } });
-  await visit(page);
+  await visit(page); await ready(page);
   const add = line(page, 'Ave Maria Tote Bag').locator('.line-add');
   for (let i = 0; i < 4; i++) await add.click();
-  await expect(page.locator('#store-note')).toContainText(say('trouble.fewer', { name: 'Ave Maria Tote Bag', n: 2 }));
-  await expect(tote(page)).toHaveAccessibleName(say('tote.many', { n: 2 }));
-  expect(s.cart()).toEqual({ 'ave-maria-tote-bag': 2 });
-  /* Later the piece leaves the shop altogether. */
-  s.rows = CATALOG.filter(x => x[0] !== 'pray-for-us-tumbler');
   await line(page, 'Pray For Us Tumbler').locator('.line-add').click();
-  await expect(page.locator('#store-note')).toContainText(say('trouble.gone', { name: 'Pray For Us Tumbler' }));
-  await expect(tote(page)).toHaveAccessibleName(say('tote.many', { n: 2 }));
+  await openTote(page);
+  await bag(page).locator('#store-checkout').click();
+  await expect(bag(page).locator('.is-review')).toContainText(say('trouble.fewer', { name: 'Ave Maria Tote Bag', n: 2 }));
+  await expect(bag(page).locator('.bag-line').first().locator('output')).toHaveText('2');
+  await expect(bag(page).locator('.bag-line').first().locator('[data-step="1"]')).toBeDisabled();
+  await expect(bag(page).locator('.bag-sum strong')).toHaveText('$110');
+  expect(s.checkouts).toBe(0);
+  /* Later a piece leaves the shop altogether. */
+  s.rows = CATALOG.filter(x => x[0] !== 'pray-for-us-tumbler');
+  await goOn(page);
+  await expect(bag(page).locator('.is-review')).toContainText(say('trouble.gone', { name: 'Pray For Us Tumbler' }));
+  await expect(bag(page).locator('.bag-line')).toHaveCount(1);
+  expect(s.checkouts).toBe(0);
+  await goOn(page);
+  await expect(page).toHaveURL(/\/cart\/c\//);
+  expect(s.bought()).toEqual({ 'ave-maria-tote-bag': 2 });
 });
 
 /* ---- When something does not work ---- */
@@ -528,8 +441,8 @@ test('the shop goes away while someone is choosing: nothing is lost', async ({ p
   await ready(page);
   s.down = true;
   await line(page, 'Jesus Saves Tote Bag').locator('.line-add').click();
-  await expect(tote(page)).toHaveAccessibleName(say('tote.one'));
-  await expect(page.locator('#store-note')).toContainText(WORDS['trouble.tote'], { timeout: 8000 });
+  await expect(tote(page), 'choosing needs no shop').toHaveAccessibleName(say('tote.one'));
+  await expect(page.locator('#store-note')).toContainText(say('tote.in', { name: 'Jesus Saves Tote Bag' }));
   await openTote(page);
   await expect(bag(page).locator('.bag-line')).toHaveCount(1);
   await bag(page).locator('#store-checkout').click();
@@ -540,7 +453,7 @@ test('the shop goes away while someone is choosing: nothing is lost', async ({ p
   s.down = false;
   await bag(page).locator('#store-checkout').click();
   await expect(page).toHaveURL(/\/cart\/c\/1/, { timeout: 10000 });
-  expect(s.cart()).toEqual({ 'jesus-saves-tote-bag': 1 });
+  expect(s.bought()).toEqual({ 'jesus-saves-tote-bag': 1 });
 });
 
 test('without JavaScript the page says how to reach the shop, and every piece is a link', async ({ browser, baseURL }, info) => {
@@ -550,6 +463,9 @@ test('without JavaScript the page says how to reach the shop, and every piece is
   const page = await context.newPage();
   await page.goto('/store');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(WORDS['opening.title']);
+  await expect(page.locator('.strip-rooms a[href="#vespers"]')).toHaveText(WORDS['strip.adults']);
+  await expect(page.locator('.strip-rooms a[href="#kids"]')).toHaveText(WORDS['strip.kids']);
+  await expect(page.locator('#kids .room-kicker')).toHaveText(WORDS['preview.kids.status']);
   await expect(page.locator('#store-plain')).toContainText(WORDS['all.plain']);
   await expect(page.locator('#store-plain a')).toHaveAttribute('href', `${SHOP}/collections/all`);
   await expect(page.locator('.line-look:visible')).toHaveCount(14);
@@ -589,7 +505,7 @@ test('the whole purchase with the keyboard alone', async ({ page }, info) => {
   await bag(page).locator('#store-checkout').focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/cart\/c\//);
-  expect(s.cart()).toEqual({ 'ave-maria-mug/15 oz': 1 });
+  expect(s.bought()).toEqual({ 'ave-maria-mug/15 oz': 1 });
 });
 
 test('no serious fault for assistive technology, on the page and in both sheets', async ({ page }, info) => {
@@ -774,9 +690,9 @@ test('the page stands still while it loads', async ({ page }, info) => {
 });
 
 /* ---- The living light. A stand-in engine, because test machines have no graphics card ---- */
-const ENGINE = `window.log = []; window.engines = [];
+const ENGINE = fs.readFileSync(path.join(ROOT, 'store3d.js'), 'utf8') + `\nwindow.log = []; window.engines = [];
   const make = (kind, canvas, o) => { const e = { onLost: null }; for (const f of ['pointer', 'scroll', 'hour', 'light', 'glow', 'size', 'turn', 'zoom', 'side', 'pause', 'play', 'destroy']) e[f] = (...a) => { window.log.push([kind, f, ...a]); }; e.ready = () => new Promise(done => setTimeout(() => done(window.engineFails ? false : true), 60)); e.kind = kind; e.options = { ...o, still: undefined }; window.log.push([kind, 'born', e.options]); window.engines.push(e); return e; };
-  window.scStore3D = { can: () => !window.noGraphics, vigil: () => Number(!!window.night), rooms: (c, o) => make('room', c, o), thing: (c, o) => make('thing', c, o) };`;
+  window.scStore3D = { gestures: window.scStore3D.gestures, lightRooms: window.scStore3D.lightRooms, can: () => !window.noGraphics, vigil: () => Number(!!window.night), rooms: (c, o) => make('room', c, o), thing: (c, o) => make('thing', c, o) };`;
 const engine = page => page.route('**/store3d.js*', r => r.fulfill({ contentType: 'text/javascript', body: ENGINE }));
 const log = (page, ...want) => page.evaluate(w => window.log.filter(x => w.every((v, i) => x[i] === v)), want);
 
@@ -903,6 +819,11 @@ test('with less movement the evening is simply there, words and ground together'
   await expect(page.locator('#morning')).toHaveClass(/is-late/, { timeout: 10000 });
   const steps = await page.evaluate(() => window.steps), at = name => steps.find(([, all]) => all.includes(name))[0];
   expect(at('is-late') - at('is-vigil')).toBeLessThan(120);
+  const shade = await page.locator('#morning .room-stage').evaluate(el => {
+    const style = getComputedStyle(el, '::after');
+    return [style.backgroundColor, parseFloat(style.transitionDelay)];
+  });
+  expect(shade, 'the header darkens with its lettering even on the first frame').toEqual(['rgba(23, 18, 13, 0.7)', 0]);
   await expect(page.locator('#morning .room-title')).toHaveCSS('color', 'rgb(255, 247, 227)');
 });
 
@@ -958,6 +879,10 @@ test('one bar on the way down; on the way up the strip stands below the bar of t
   for (let i = 1; i < 8; i++) await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), i * 160).then(() => page.waitForTimeout(60));
   await expect.poll(async () => (({ bar, strip }) => ({ bar, strip }))(await at()), 'on the way down the bar stays and the rooms leave').toEqual({ bar: true, strip: false });
   await expect(tote(page)).toBeInViewport({ ratio: 1 });
+  // Both faces of the floating menu need an opaque base even if WebKit drops backdrop-filter.
+  await expect.poll(() => page.locator('#sc-bar').evaluate(el =>
+    ['::before', '::after'].every(face => getComputedStyle(el, face).backgroundColor.startsWith('rgb('))
+  )).toBe(true);
   for (let i = 7; i > 4; i--) await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), i * 150).then(() => page.waitForTimeout(60));
   await expect.poll(at, 'the rooms return on the way up').toEqual({ bar: true, below: true, strip: true });
   if (info.project.name === 'laptop') return; /* There a room is one screen. */
@@ -972,7 +897,20 @@ test('one bar on the way down; on the way up the strip stands below the bar of t
       const end = y(room.querySelector('.lines'), 'bottom');
       const start = y(all[i + 1].querySelector('.room-kicker'), 'top');
       const between = room.nextElementSibling;
-      const next = start - end - (between.matches('#vespers, #candles') ? between.offsetHeight : 0);
+      let next = start - end - (between.matches('#vespers, #candles') ? between.offsetHeight : 0);
+      if (between.matches('#vespers')) {
+        // Measure the edges of each preview. A large blank gap cannot hide inside a whole section.
+        const pieces = [...document.querySelectorAll('.store > .collection')];
+        const gaps = [y(between.querySelector('.room-kicker'), 'top') - end];
+        let last = y(between, 'bottom');
+        for (const section of pieces) {
+          gaps.push(y(section.querySelector('.room-kicker'), 'top') - last);
+          last = y(section.querySelector('.collection-info'), 'bottom');
+          next -= section.offsetHeight;
+        }
+        gaps.push(start - last);
+        next = Math.max(next, ...gaps);
+      }
       if (!between.matches('#candles')) return { words, next };
       // Check the visible space on each side of the candle display too.
       const before = y(between.querySelector('.room-kicker'), 'top') - end;
@@ -1102,7 +1040,7 @@ test('the standard shop events carry names and prices only', async ({ page }, in
   /* The last event leaves with the visitor, so it is caught on the way out. */
   await page.evaluate(() => { const push = window.dataLayer.push; window.dataLayer.push = function (row) { if (row[1] === 'begin_checkout') sessionStorage.setItem('last', JSON.stringify(row[2])); return push.apply(this, arguments); }; });
   await openTote(page);
-  const last = page.waitForRequest(/\/cart\/c\//);
+  const last = page.waitForURL(url => url.origin === SHOP && url.pathname.startsWith('/cart/c/'), { waitUntil: 'load' });
   const kept = page.evaluate(() => new Promise(done => addEventListener('pagehide', () => done(), { once: true }))).catch(() => {});
   await bag(page).locator('#store-checkout').click();
   await last;
@@ -1188,6 +1126,572 @@ test('on a small screen the printed preview address clears the no-script header'
   } finally { await page.close(); }
 });
 
+/* The lookbook is an illustrated preview, separate from garments for sale. */
+test('deep links stay on their heading after late styles and leave the visitor free to move', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await shop(page);
+  await page.route('**/store-collection.css*', async route => {
+    await new Promise(done => setTimeout(done, 220));
+    return route.fallback();
+  });
+  for (const [id, section] of [['crewneck', 'clothing'], ['toddler-tee', 'kids'], ['candles', 'candles']]) {
+    await visit(page, '/store?arrival=' + id + '#' + id);
+    await ready(page);
+    await page.evaluate(() => document.fonts.ready);
+    const heading = page.locator('#' + section + ' .room-kicker').first();
+    await expect.poll(() => heading.evaluate(el => {
+      const b = el.getBoundingClientRect(), strip = document.querySelector('.strip').getBoundingClientRect();
+      return b.top >= strip.bottom - 1 && b.bottom <= innerHeight;
+    }), id).toBe(true);
+    if (section !== 'candles') {
+      const previous = page.locator(section === 'clothing' ? '#vespers' : '#clothing');
+      await expect.poll(() => previous.evaluate(el =>
+        [...el.querySelectorAll(':scope > a, :scope > header, .rail-ui, .collection-inner')]
+          .every(piece => piece.getBoundingClientRect().bottom <= 1)
+      ), 'previous captions clear the floating header').toBe(true);
+    }
+  }
+  let deliver;
+  const pending = new Promise(resolve => { deliver = resolve; });
+  await page.route(SHOP + '/api/**', async route => {
+    await pending;
+    return route.fallback();
+  });
+  await visit(page, '/store?late=shop#toddler-tee');
+  await expect(page.locator('#kids .room-kicker')).toBeInViewport();
+  await page.keyboard.press('Home');
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(4);
+  deliver();
+  await ready(page);
+  await expect(page.locator('#morning')).toBeInViewport();
+});
+
+test('the new clothing shares six designs without changing the tote', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const shopState = await shop(page);
+  const errors = await visit(page, '/store#crewneck');
+  await ready(page);
+  const adult = page.locator('#clothing'), image = adult.locator('.collection-stage img');
+  await expect(adult.locator('button[data-piece="crew"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(image).toHaveAttribute('src', './media/store/collection/crew-charbel-front.webp');
+  await expect(adult.locator('.collection-flip')).toBeHidden();
+  await expect(adult.locator('select option')).toHaveCount(6);
+  const views = [];
+  page.on('request', request => { if (request.url().includes('/media/store/collection/')) views.push(request.url()); });
+  for (const [piece, side] of [['crew', 'front'], ['denim', 'back'], ['high-neck', 'back'], ['pants', 'front'], ['caps', 'front']]) {
+    await adult.locator('button[data-piece="' + piece + '"]').click();
+    await adult.locator('select').selectOption('still');
+    await expect(image).toHaveAttribute('src', './media/store/collection/' + piece + '-still-' + side + '.webp');
+    await expect(adult.locator('button[aria-pressed="true"][data-piece]')).toHaveCount(1);
+    await expect(adult.locator('.collection-zoom')).toBeVisible();
+    await expect(adult.getByRole('status')).toHaveText(await image.getAttribute('alt'));
+    if (piece === 'high-neck') {
+      await adult.getByRole('button', { name: WORDS['preview.front'] }).click();
+      await expect(image).toHaveAttribute('data-view', 'front');
+    }
+  }
+  expect(views.length, 'changing pieces does not preload the whole collection').toBeLessThan(12);
+  await expect(adult.locator('a, form, [data-handle], [data-preview]')).toHaveCount(0);
+  expect(shopState.carts.size).toBe(0);
+  expect(shopState.checkouts).toBe(0);
+  expect(errors).toEqual([]);
+});
+
+test('the six joggers cycle through the correct front, model and back without leaking a different design', async ({ page }, info) => {
+  only(info, 'small-phone', 'phone', 'laptop');
+  const state = await shop(page);
+  const errors = await visit(page, '/store#joggers');
+  await ready(page);
+  const section = page.locator('#clothing'), photo = section.locator('.collection-stage img');
+  const flip = section.locator('.collection-flip'), zoom = section.locator('.collection-zoom');
+  for (const design of ['charbel', 'iron', 'michael', 'found', 'still', 'crown']) {
+    await section.locator('select').selectOption(design);
+    for (const [side, next] of [['front', 'model'], ['model', 'back'], ['back', 'front']]) {
+      await expect(photo).toHaveAttribute('src', './media/store/collection/pants-' + design + '-' + side + '.webp');
+      await expect(flip).toHaveAccessibleName(WORDS['preview.' + next]);
+      await expect(zoom).toBeVisible();
+      await expect(zoom).toHaveAttribute('aria-pressed', 'false');
+      await expect.poll(() => photo.evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([800, 800]);
+      if (side === 'front') {
+        await expect(photo).toHaveAttribute('alt', /right thigh.*left pocket/);
+        await zoom.click();
+        await expect(zoom).toHaveAttribute('aria-pressed', 'true');
+      }
+      await flip.press('Enter');
+      await expect(flip).toBeFocused();
+    }
+    await expect(photo).toHaveAttribute('data-view', 'front');
+  }
+  await flip.click();
+  await section.locator('button[data-piece="high-neck"]').click();
+  await expect(photo).toHaveAttribute('data-view', 'back');
+  await expect(flip).toHaveAccessibleName(WORDS['preview.front']);
+  await section.locator('button[data-piece="pants"]').click();
+  await expect(photo).toHaveAttribute('data-view', 'front');
+  expect(state.carts.size).toBe(0);
+  expect(errors).toEqual([]);
+});
+
+test('a failed jogger view can advance without showing the previous image', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await shop(page);
+  await page.route('**/media/store/collection/pants-charbel-model.webp', route => route.abort());
+  await visit(page, '/store#joggers');
+  const area = page.locator('#clothing');
+  await area.getByRole('button', { name: WORDS['preview.model'] }).click();
+  await expect(area.locator('.collection-error')).toBeVisible();
+  await expect(area.locator('.collection-stage img')).toBeHidden();
+  await expect(area.locator('.collection-zoom')).toBeHidden();
+  await area.getByRole('button', { name: WORDS['preview.back'] }).click();
+  await expect(area.locator('.collection-zoom')).toBeVisible();
+  await expect(area.locator('.collection-error')).toBeHidden();
+  await expect(area.locator('img')).toHaveAttribute('src', './media/store/collection/pants-charbel-back.webp');
+});
+
+test('children have five family designs and both printed medals, with readable verses when enlarged', async ({ page }, info) => {
+  only(info, 'small-phone', 'phone', 'laptop');
+  const shopState = await shop(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const errors = await visit(page, '/store#everything');
+  await ready(page);
+  const kids = page.locator('#kids'), image = kids.locator('.collection-stage img');
+  await page.locator('.collection-links a[href="#kids"]').click();
+  await expect(kids.locator('.room-kicker')).toBeInViewport();
+  await expect.poll(() => kids.locator('.room-kicker').evaluate(el => {
+    const box = el.getBoundingClientRect();
+    return document.elementFromPoint(box.left + 4, box.top + 2) === el;
+  })).toBe(true);
+  expect(await kids.locator('select option').evaluateAll(els => els.map(e => e.value))).toEqual(['always', 'love', 'charbel', 'michael', 'found', 'iron', 'still']);
+  await expect(kids.locator('a, form, [data-handle], [data-preview]')).toHaveCount(0);
+  for (const piece of ['baby', 'toddler']) {
+    await kids.locator('button[data-piece="' + piece + '"]').click();
+    for (const design of ['always', 'love']) {
+      await kids.locator('select').selectOption(design);
+      await expect(image).toHaveAttribute('src', './media/store/collection/' + piece + '-' + design + '-front.webp');
+      const zoom = kids.locator('.collection-zoom');
+      await zoom.click();
+      await expect(zoom).toHaveAttribute('aria-pressed', 'true');
+      if (piece === 'toddler') {
+        // In both masters the verse through its citation spans 29.6% to 59.9% of the image height.
+        const visible = await image.evaluate(el => {
+          const frame = el.parentElement.getBoundingClientRect(), box = el.getBoundingClientRect();
+          return box.top + .29 * box.height >= frame.top && box.top + .60 * box.height <= frame.bottom;
+        });
+        expect(visible, design).toBe(true);
+      }
+      await kids.getByRole('button', { name: WORDS['preview.back'] }).click();
+      await expect(zoom).toHaveAttribute('aria-pressed', 'false');
+      await expect(image).toHaveAttribute('src', './media/store/collection/' + piece + '-' + design + '-back.webp');
+      await expect(image).toHaveAttribute('alt', /medal/i);
+      await expect(zoom).toBeVisible();
+    }
+    for (const design of ['charbel', 'michael', 'found', 'iron', 'still']) {
+      const sides = piece === 'baby' ? ['front', 'back'] : ['back', 'front'];
+      await kids.locator('select').selectOption(design);
+      for (const side of sides) {
+        await expect(image).toHaveAttribute('src', './media/store/collection/' + piece + '-' + design + '-' + side + '.webp');
+        await expect(kids.locator('.collection-zoom')).toBeVisible();
+        if (piece === 'baby' && side === 'back') await expect(image).toHaveAttribute('alt', /wordmark/);
+        const other = side === 'back' ? 'front' : 'back';
+        await kids.getByRole('button', { name: WORDS['preview.' + other] }).click();
+      }
+      await expect(image).toHaveAttribute('data-view', sides[0]);
+    }
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(shopState.carts.size).toBe(0);
+  expect(errors).toEqual([]);
+});
+
+test('a missing garment picture keeps its name and can recover on the next choice', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await shop(page);
+  await page.route('**/media/store/collection/denim-charbel-back.webp', route => route.abort());
+  await visit(page, '/store#clothing');
+  const adult = page.locator('#clothing');
+  await expect(adult.locator('.collection-error')).toBeVisible();
+  await expect(adult.locator('.collection-zoom')).toBeHidden();
+  await expect(adult.locator('.collection-select span')).toHaveText(WORDS['vespers.saint']);
+  await adult.locator('select').selectOption('found');
+  await expect(adult.locator('.collection-zoom')).toBeVisible();
+  await expect(adult.locator('.collection-error')).toBeHidden();
+  await expect(adult.locator('img')).toHaveAttribute('src', './media/store/collection/denim-found-back.webp');
+});
+
+test('choosing an unavailable size or color never substitutes another item', async ({ page }, info) => {
+  only(info, 'laptop', 'phone', 'small-phone');
+  const handle = 'found-boxy-tee', name = 'Found Boxy Tee', dark = 'Vintage Black', white = 'Vintage White';
+  const row = [handle, name, {
+    'S / Vintage Black': 48, 'M / Vintage Black': 48, 'L / Vintage Black': 48, 'XL / Vintage Black': 48,
+    'S / Vintage White': 48, 'M / Vintage White': 48, 'L / Vintage White': 48
+  }, ['vintage_black', 'vintage_white'].flatMap(tone => ['back', 'front'].map(side => 'MS-Found-' + tone + '-' + side + '.png')), ['vespers']];
+  const store = await shop(page, {
+    rows: [...CATALOG, row], closed: ['M', 'L'].map(size => id(handle, size + ' / ' + white)),
+    colorFirst: info.project.name !== 'laptop'
+  });
+  const errors = await visit(page);
+  await ready(page);
+  const tile = card(page, name), sheet = page.locator('#store-piece');
+  const check = async (host, action) => {
+    const choose = async value => host.locator('label').filter({ has: page.getByText(value, { exact: true }) }).click();
+    const current = () => host.locator('.pick input:checked').evaluateAll(nodes => Object.fromEntries(nodes.map(i => [i.dataset.option, i.value])));
+    const refused = async (Size, key) => {
+      await expect.poll(current).toEqual({ Color: white, Size });
+      await expect(action).toBeDisabled();
+      await expect(action.locator('.ask')).toBeHidden();
+      await expect(action.locator('.cost')).toHaveText(WORDS[key]);
+      await expect(action.locator('.cost')).toHaveAttribute('aria-live', 'polite');
+      await expect(host.locator('.pick input[data-option="Size"]:checked')).toHaveAccessibleDescription(WORDS['list.missing']);
+      if (host === sheet) {
+        await expect(sheet.locator(':is(.piece-many, .piece-ships, .buy-fact, .piece-elsewhere):visible')).toHaveCount(0);
+        await expect(sheet.locator('.stage-photos img[src*="vintage_white"]')).toHaveCount(2);
+      }
+      expect(await store.cart()).toEqual({});
+    };
+    await choose('S');
+    await choose(white);
+    await expect(action).toBeEnabled();
+    await choose('M');
+    await refused('M', 'list.out');
+    await choose(dark);
+    await expect.poll(current).toEqual({ Color: dark, Size: 'M' });
+    await expect(action).toBeEnabled();
+    await choose('L');
+    await choose(white);
+    await refused('L', 'list.out');
+    await choose('XL');
+    await refused('XL', 'list.missing');
+  };
+  await check(tile, tile.locator('.card-add'));
+  await tile.locator('.card-look').click();
+  await expect(sheet.locator('.buy-add')).toBeDisabled();
+  await check(sheet, sheet.locator('.buy-add'));
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+  await expect(tile.locator('.card-add')).toBeDisabled();
+  await expect(tile.locator('.pick input[value="XL"]')).toBeChecked();
+  await tile.locator('.card-look').click();
+  await sheet.locator('label').filter({ has: page.getByText(dark, { exact: true }) }).click();
+  await expect(sheet.locator('.buy-add')).toBeEnabled();
+  await expect(sheet.locator(':is(.piece-many, .piece-ships, .buy-fact):visible')).toHaveCount(3);
+  await expect(tile.locator('.card-add')).toBeEnabled();
+  await expect(tile.locator('.pick input[value="Vintage Black"]')).toBeChecked();
+  await sheet.locator('.buy-add').click();
+  await expect.poll(store.cart).toEqual({ [handle + '/XL / ' + dark]: 1 });
+  expect(errors).toEqual([]);
+});
+
+test('Adults and Kids are distinct, visible destinations and the current category follows the visitor', async ({ page }, info) => {
+  only(info, 'laptop', 'phone', 'small-phone', 'tablet');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const s = await shop(page);
+  const errors = await visit(page);
+  await ready(page);
+  const strip = page.locator('.strip-rooms');
+  const adults = strip.locator('a[href="#vespers"]'), children = strip.locator('a[href="#kids"]');
+  for (const [link, label] of [[adults, WORDS['strip.adults']], [children, WORDS['strip.kids']]]) {
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAccessibleName(label);
+    await expect(link).toBeInViewport({ ratio: 1 });
+  }
+  await expect(strip.locator('a[href="/art"]')).toBeInViewport({ ratio: 1 });
+  expect(await strip.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  if (page.viewportSize().width < 370) {
+    const kidsTop = await page.locator('#kids').evaluate(el =>
+      el.getBoundingClientRect().top - document.getElementById('morning').getBoundingClientRect().top);
+    const zoomed = await page.addStyleTag({ content: 'html{font-size:200% !important}' });
+    const gap = await strip.locator('a').evaluateAll(links => {
+      const bounds = links.map(link => {
+        const text = document.createRange();
+        text.selectNodeContents(link);
+        return text.getBoundingClientRect();
+      });
+      return Math.min(...bounds.slice(1).map((box, i) => box.left - bounds[i].right));
+    });
+    expect(gap, 'section names stay separate with enlarged text').toBeGreaterThanOrEqual(8);
+    const restoredTop = await zoomed.evaluate(node => {
+      node.remove();
+      return document.getElementById('kids').getBoundingClientRect().top -
+        document.getElementById('morning').getBoundingClientRect().top;
+    });
+    expect(Math.abs(restoredTop - kidsTop), 'Kids is ready to navigate to as soon as text size is reset').toBeLessThanOrEqual(1);
+  }
+  await children.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#kids$/);
+  await expect(strip.locator('[aria-current]')).toHaveText(WORDS['strip.kids']);
+  await expect(page.locator('#kids .room-kicker')).toHaveText(WORDS['preview.kids.status']);
+  await expect(page.locator('#kids .collection-heading')).toBeInViewport();
+  await expect(page.locator('#kids [data-handle], #kids .buy-add, #kids [data-tote]')).toHaveCount(0);
+  await page.locator('#clothing').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+  await expect(strip.locator('[aria-current]')).toHaveText(WORDS['strip.adults']);
+  await expect(adults).toBeVisible();
+  await adults.click();
+  await expect(page).toHaveURL(/#vespers$/);
+  await expect(page.locator('#vespers .room-kicker')).toHaveText(WORDS['vespers.label']);
+  await expect(page.locator('#vespers-title')).toBeInViewport();
+  await expect(strip.locator('[aria-current]')).toHaveText(WORDS['strip.adults']);
+  await page.goBack();
+  await expect(page).toHaveURL(/#kids$/);
+  // The links at the end of the store move upward, so the floating strip returns.
+  await page.locator('#everything').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+  await page.locator('.collection-links a[href="#clothing"]').click();
+  await expect(page).toHaveURL(/#clothing$/);
+  await expect(strip.locator('[aria-current]')).toHaveText(WORDS['strip.adults']);
+  await expect.poll(() => page.locator('#clothing .room-kicker').evaluate(el => {
+    const box = el.getBoundingClientRect();
+    const strip = document.querySelector('.strip').getBoundingClientRect();
+    return box.top >= strip.bottom - 1 && box.bottom <= innerHeight &&
+      document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2) === el;
+  })).toBe(true);
+  expect(s.checkouts).toBe(0);
+  expect(s.carts.size).toBe(0);
+  expect(errors).toEqual([]);
+});
+
+test('Adults in the room strip leads to the live clothing rail', async ({ page }, info) => {
+  only(info, 'laptop', 'phone', 'small-phone');
+  // Use the shared engine fixture so the switch exists on machines without WebGL.
+  await engine(page);
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  await expect(page.locator('#morning')).toHaveClass(/is-alive/, { timeout: 10000 });
+  await expect(page.locator('#morning .light button').last()).toBeVisible();
+  const link = page.locator('.strip-rooms a[href="#vespers"]');
+  await expect(link).toHaveAccessibleName(WORDS['strip.adults']);
+  await link.click();
+  await expect(page).toHaveURL(/#vespers$/);
+  const title = page.locator('#vespers-title');
+  await expect(title).toBeInViewport();
+  const light = page.locator('#morning .light button').last();
+  await expect.poll(() => light.evaluate(button => button.getBoundingClientRect().bottom),
+    'the Vigil switch clears the rack on arrival').toBeLessThanOrEqual(1);
+  await expect(page.locator('.strip-rooms a[href="/art"]')).toHaveCount(1);
+  // Coming back from other rooms, the room strip also needs to clear the start of Apparel.
+  await page.evaluate(async () => {
+    document.getElementById('everything').scrollIntoView({ behavior: 'instant' });
+    // Let the shared header observe the downward move before reversing direction.
+    await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+  });
+  await expect(link).toBeHidden();
+  await page.evaluate(() => scrollBy({ top: -180, behavior: 'instant' }));
+  await expect(link).toBeVisible();
+  await expect(link).toBeInViewport();
+  await link.click();
+  await expect(title).toBeInViewport();
+  await expect(page.locator('html')).toHaveClass(/is-up/);
+  await expect.poll(() => page.evaluate(() => {
+    const first = document.querySelector('#vespers .room-kicker');
+    return first.getBoundingClientRect().top - document.querySelector('.strip').getBoundingClientRect().bottom;
+  })).toBeGreaterThanOrEqual(0);
+});
+
+test('the room, detail sheet and tote keep the chosen mug size', async ({ page }, info) => {
+  only(info, 'laptop', 'phone', 'small-phone');
+  const store = await shop(page);
+  const errors = await visit(page);
+  await ready(page);
+  const name = 'Saint Charbel Prayer Mug', room = line(page, name), detail = page.locator('#store-piece');
+  await room.locator('.line-look').click();
+  await detail.getByLabel('20 oz', { exact: true }).check();
+  await page.keyboard.press('Escape');
+  await expect(detail).toBeHidden();
+  await expect(card(page, name).getByLabel('20 oz', { exact: true })).toBeChecked();
+  await expect(room.locator('.line-price')).toHaveText('$2620 oz');
+  await expect(room.locator('.line-add')).toHaveAccessibleName(/20 oz/);
+  await room.locator('.line-add').click();
+  await expect.poll(store.cart).toEqual({ 'saint-charbel-prayer-mug/20 oz': 1 });
+  await card(page, name).getByLabel('15 oz').check();
+  await expect(room.locator('.line-price')).toHaveText('$2215 oz');
+  await room.locator('.line-add').click();
+  await expect.poll(store.cart).toEqual({ 'saint-charbel-prayer-mug/20 oz': 1, 'saint-charbel-prayer-mug/15 oz': 1 });
+  expect(errors).toEqual([]);
+});
+
+test('color photos stay exact without the optional rack and missing photos never show another color', async ({ page }, info) => {
+  only(info, 'laptop', 'phone', 'small-phone');
+  const name = 'Found Boxy Tee';
+  const item = ['found-boxy-tee', name, { 'S / Black': 48, 'S / White': 48, 'S / Vintage White': 48 },
+    ['tone_black', 'tone_white'].flatMap(tone => ['back', 'front'].map(side => 'MS-Found-' + tone + '-' + side + '.png')), ['vespers']];
+  await shop(page, { rows: [...CATALOG, item] });
+  await page.route('**/store-rail.js*', r => r.abort());
+  const errors = await visit(page);
+  await ready(page);
+  const tile = card(page, name);
+  await tile.getByLabel('White', { exact: true }).check();
+  await expect(tile.locator('img')).toHaveAttribute('src', /-tone_white-/);
+  await tile.locator('.card-look').click();
+  const detail = page.locator('#store-piece'), photos = detail.locator('.stage-photos');
+  await expect(photos.locator('img[src*="-tone_white-"]')).toHaveCount(2);
+  await detail.getByLabel('Vintage White', { exact: true }).check();
+  await expect(photos.locator('img')).toHaveCount(0);
+  await expect(photos).toHaveText(WORDS['list.noPhoto']);
+  await expect(detail.locator('.stage-arrow:visible')).toHaveCount(0);
+  await expect(tile.locator('img')).toHaveCount(0);
+  await detail.getByLabel('Black', { exact: true }).check();
+  await expect(photos.locator('img[src*="-tone_black-"]')).toHaveCount(2);
+  await expect(photos).toHaveText('');
+  await expect(detail.locator('.stage-arrow:visible')).toHaveCount(2);
+  expect(errors).toEqual([]);
+});
+
+test('garment details stay here and only verified Shopify pages get a size link', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const tee = 'iron-boxy-tee', hoodie = 'be-still-oversized-hoodie', found = 'found-boxy-tee';
+  const handles = [found, tee, hoodie, 'mixed', 'other', 'wrong-shop', 'wrong-page', 'bad-id', 'truncated'];
+  const sizes = ['M / Black', 'L / Black'];
+  const variantIds = {}, skus = {};
+  const rows = handles.map((handle, i) => {
+    for (const [n, size] of sizes.entries()) {
+      const key = variantIds[handle + '/' + size] = 'gid://shopify/' + (handle === 'bad-id' ? 'Product' : 'ProductVariant') + '/71234567890' + i + n;
+      const model = handle === hoodie || (handle === 'mixed' && n) ? '892' : handle === 'other' ? '020' : '917';
+      skus[key] = handle === 'truncated' ? 'MS-TEE-' + size[0] + '-917-' : 'MS-' + handle.toUpperCase() + '-' + model + '-BK-' + size[0];
+    }
+    return [handle, 'Shirt ' + i, { 'M / Black': 48, 'L / Black': 51 }, ['MS-sample-tone_black-front.png'], []];
+  });
+  const s = await shop(page, { rows, colorFirst: true, variantIds });
+  s.skus = skus;
+  s.online = { [tee]: null, [hoodie]: null, mixed: null, other: null, truncated: null,
+    'wrong-shop': 'https://shop.example/products/wrong-shop', 'wrong-page': SHOP + '/products/' + found };
+  const errors = await visit(page, '/store#' + found);
+  const dialog = sheet(page), link = dialog.locator('.piece-elsewhere a');
+  for (const handle of handles) {
+    await page.evaluate(h => { location.hash = h; }, handle);
+    await expect(dialog).toHaveAttribute('data-handle', handle);
+    await expect(dialog).toBeVisible();
+    const facts = dialog.locator('.piece-facts li');
+    if (['mixed', 'other', 'truncated'].includes(handle)) {
+      await expect(facts).toHaveCount(0);
+      await expect(dialog.locator('.piece-made')).toBeHidden();
+    } else {
+      const model = handle === hoodie ? '892' : '917';
+      await expect(facts).toHaveText(['cloth', 'fit'].map(key => WORDS['facts.apparel.' + model + '.' + key]));
+      await expect(dialog.locator('.piece-made')).toBeVisible();
+    }
+    for (const size of sizes) {
+      await dialog.getByLabel(size[0], { exact: true }).check();
+      await expect(dialog.locator('.piece-price')).toContainText(size[0] === 'M' ? '$48' : '$51');
+      await expect(dialog.locator('.buy-fact')).toHaveText('1 × Black · ' + size[0]);
+      await expect(dialog.locator('.buy-fact')).toBeInViewport({ ratio: 1 });
+      if (handle === found) {
+        await expect(link).toBeVisible();
+        await expect(link).toHaveAttribute('href', SHOP + '/products/' + found + '?variant=' + variantIds[found + '/' + size].split('/').pop());
+      } else {
+        await expect(link).toBeHidden();
+        expect(await link.getAttribute('href')).toBeNull();
+      }
+    }
+  }
+  await dialog.locator('[data-step="1"]').click();
+  await expect(dialog.locator('.buy-fact')).toHaveText('2 × Black · L');
+  await expect(dialog.locator('.buy-add .cost')).toHaveText('$102');
+  expect(await dialog.locator('.buy-fact').evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(15);
+  await expect(dialog.locator('.piece-ships')).toHaveText(WORDS['sheet.ships']);
+  expect(s.carts.size).toBe(0);
+  expect(errors).toEqual([]);
+});
+
+test('preview handles stay off the sales floor even in a mixed Shopify result', async ({ page }, info) => {
+  only(info, 'laptop', 'phone');
+  const source = fs.readFileSync(path.join(ROOT, 'store.html'), 'utf8');
+  const blocked = source.match(/data-previews="([^"]+)"/)[1].split(' ');
+  expect(new Set(blocked).size).toBe(50);
+  const retired = blocked.filter(h => h.endsWith('-embroidered-joggers'));
+  expect(retired).toHaveLength(6);
+  for (const h of retired) expect(blocked).toContain(h.replace('-embroidered-joggers', '-mens-printed-joggers'));
+  expect(blocked).toContain('i-am-with-you-always-baby-one-piece');
+  const extra = [...blocked, 'ms-art-ic-01-christ', 'ms-candle-mary'].map(handle => [handle, handle, { 'S / White': 49 }, ['MS-design-tone_white-front.png', 'MS-design-tone_white-back.png'], ['vespers']]);
+  const store = await shop(page, { rows: [...extra, ...CATALOG], page: 13 });
+  store.collections = [...COLLECTIONS, ['vespers', 'Vespers']];
+  const errors = await visit(page, '/store#' + blocked[0]);
+  await ready(page);
+  await expect(page.locator('#store-grid .card')).toHaveCount(CATALOG.length);
+  await expect(page.locator('.collection')).toHaveCount(2);
+  await expect(page.locator('#store-piece')).toBeHidden();
+  await expect(page.locator('.line.is-new, #vespers .hanger')).toHaveCount(0);
+  expect(await store.cart()).toEqual({});
+  expect(errors).toEqual([]);
+});
+
+test('duplicate and blank SKUs stay unavailable across catalog pages', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const s = await shop(page, { page: 4 });
+  s.skus = {
+    [id('saint-charbel-organic-tote-bag', '')]: 'DUPLICATE',
+    [id('ave-maria-tote-bag', '')]: 'DUPLICATE',
+    [id('pray-for-us-tumbler', '')]: '   '
+  };
+  const errors = await visit(page);
+  await ready(page);
+  for (const title of ['Saint Charbel Organic Tote Bag', 'Ave Maria Tote Bag', 'Pray For Us Tumbler']) {
+    await expect(line(page, title).locator('.line-add')).toBeDisabled();
+  }
+  await expect(line(page, 'Saint Charbel Prayer Mug').locator('.line-add')).toBeEnabled();
+  expect(s.carts.size).toBe(0);
+  expect(errors).toEqual([]);
+});
+
+test('a choice that sells out stays chosen and cannot be bought', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const closed = [], s = await shop(page, { rows: [TEE, ...CATALOG], closed });
+  await visit(page, '/store#colour-tee'); await ready(page);
+  const sheet = page.locator('#store-piece');
+  await sheet.locator('.pick label', { hasText: /^XL$/ }).click(); await sheet.locator('.pick label', { hasText: /^White$/ }).click();
+  await sheet.locator('.buy-add').click();
+  await expect.poll(s.cart).toEqual({ 'colour-tee/XL / White': 1 });
+  await sheet.locator('.note button').click();
+  closed.push(id('colour-tee', 'XL / White'));
+  await page.locator('#store-checkout').click();
+  await expect(page.locator('#store-bag .bag-trouble')).not.toBeEmpty();
+  expect(s.checkouts).toBe(0);
+  await page.goBack(); await expect(sheet).toHaveAttribute('open', '');
+  await expect(sheet.locator('.pick input:checked')).toHaveCount(2);
+  expect(await sheet.locator('.pick input:checked').evaluateAll(l => l.map(i => i.value).sort())).toEqual(['White', 'XL']);
+  await expect(sheet.locator('.buy-add')).toBeDisabled();
+  await page.keyboard.press('Escape'); await expect(sheet).not.toHaveAttribute('open', '');
+  const tee = card(page, 'Colour Tee');
+  expect(await tee.locator('.pick input:checked').evaluateAll(l => l.map(i => i.value).sort())).toEqual(['White', 'XL']);
+  await expect(tee.locator('.card-add')).toBeDisabled();
+});
+
+test('a photo that fails gives way to the next of its color, and none at all is said', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const pictures = ['tee-tone_black-back-1.jpg', 'tee-tone_black-front-2.jpg', 'tee-tone_white-front-3.jpg'];
+  await shop(page, { rows: [['colour-tee', 'Colour Tee', { 'S / Black': 48, 'S / White': 48 }, pictures, ['saint-charbel']], ...CATALOG] });
+  await page.route(/tone_black-back-1|tone_white-front-3/, r => r.fulfill({ status: 404, body: '' }));
+  await visit(page); await ready(page);
+  const tee = card(page, 'Colour Tee'); await tee.scrollIntoViewIfNeeded();
+  await expect(tee.locator('.frame img')).toHaveAttribute('src', /tone_black-front-2/);
+  await expect.poll(() => tee.locator('.frame img').evaluate(i => i.naturalWidth)).toBeGreaterThan(0);
+  await tee.locator('.pick label', { hasText: /^White$/ }).click();
+  await expect(tee.locator('.frame small')).toBeVisible(); await expect(tee.locator('.frame small')).toHaveText(WORDS['photo.none']);
+});
+
+test('two sizes of one piece have buttons with their own names, and a long color fits with large letters', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const s = await shop(page, { rows: [['colour-tee', 'Colour Tee', { 'M / Vintage Heather Grey': 48, 'XL / Vintage Heather Grey': 52, 'M / Extraordinarily': 48 }, ['tee-tone_black-front-1.jpg'], ['saint-charbel']], ...CATALOG] });
+  await visit(page, '/store#colour-tee'); await ready(page);
+  const sheet = page.locator('#store-piece'), add = sheet.locator('.buy-add');
+  for (const size of ['M', 'XL']) { await sheet.locator('.pick label', { hasText: new RegExp(`^${size}$`) }).click(); await sheet.locator('.pick label', { hasText: 'Vintage Heather Grey' }).click(); await add.click(); }
+  await expect.poll(s.cart).toEqual({ 'colour-tee/M / Vintage Heather Grey': 1, 'colour-tee/XL / Vintage Heather Grey': 1 });
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  await expect.poll(() => page.evaluate(() => Math.max(document.documentElement.scrollWidth - document.documentElement.clientWidth, ...[...document.querySelectorAll('#store-piece .pick span, #store-grid .card .pick span')].map(e => Math.round(e.getBoundingClientRect().right - innerWidth))))).toBeLessThanOrEqual(0);
+  await page.goto('about:blank'); await page.goto('/store#bag'); await ready(page);
+  for (const size of ['M', 'XL']) for (const what of ['sheet.less', 'sheet.more', 'tote.remove']) await expect(bag(page).getByRole('button', { name: new RegExp(`${WORDS[what]}.*Colour Tee, ${size}, Vintage Heather Grey$`) })).toHaveCount(1);
+});
+
+test('every preview tells its sizes, without a price', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await shop(page); await visit(page); await ready(page);
+  for (const [section, pieces] of [['#clothing', ['denim', 'crew', 'high-neck', 'pants', 'caps']], ['#kids', ['baby', 'toddler']]]) for (const piece of pieces) {
+    await page.locator(`${section} button[data-piece="${piece}"]`).click();
+    const told = page.locator(`${section} .collection-info [data-piece="${piece}"] .collection-sizes`); await expect(told).toBeVisible(); await expect(told).toHaveText(WORDS[`preview.${piece}.sizes`]);
+    await expect(page.locator(`${section} .collection-info`)).not.toContainText('$');
+  }
+});
+
 /* ---- Words and truth, read from the files ---- */
 test('every word comes from the catalog, and nothing private or untrue is printed', async ({}, info) => {
   only(info, 'laptop');
@@ -1218,9 +1722,11 @@ test('every picture the page names is there', async ({}, info) => {
 test('what a visitor downloads stays small', async ({}, info) => {
   only(info, 'laptop');
   const { gzipSync } = require('node:zlib'), size = name => gzipSync(fs.readFileSync(path.join(ROOT, name))).length;
-  expect(size('store.js')).toBeLessThanOrEqual(14 * 1024);
+  expect(size('store.js'), '14 until 2026-12-29; two more for a checkout that takes only what the visitor has seen and agreed to').toBeLessThanOrEqual(16 * 1024);
   expect(size('store.css')).toBeLessThanOrEqual(12 * 1024);
   expect(size('store-candles.css')).toBeLessThanOrEqual(3 * 1024);
+  expect(size('store-collection.css')).toBeLessThanOrEqual(3 * 1024);
+  expect(size('store-collection.js')).toBeLessThanOrEqual(3 * 1024);
   expect(size('store-rail.css')).toBeLessThanOrEqual(4 * 1024);
   expect(size('store-rail.js')).toBeLessThanOrEqual(6 * 1024);
   expect(size('store-rack.js'), 'fetched only when the clothes come near').toBeLessThanOrEqual(13 * 1024);

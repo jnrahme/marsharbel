@@ -92,15 +92,71 @@ def script_errors(text):
         errors.append('missing STOREFRONT_PUBLIC_TOKEN')
     if re.search(r'\baccess_token\b', text):
         errors.append('access_token identifier')
-    if 'aca2dx-ts.myshopify.com/api/2025-01/graphql.json' not in text:
+    if 'aca2dx-ts.myshopify.com/api/2026-10/graphql.json' not in text:
         errors.append('missing Storefront GraphQL endpoint')
-    for needle in ('cartCreate', 'cartLinesAdd', 'cartLinesUpdate', 'cartLinesRemove', 'checkoutUrl'):
+    for needle in ('cartCreate', 'checkoutUrl'):
         if needle not in text:
             errors.append('missing cart API: ' + needle)
+    # The tote belongs to the visitor. Every checkout asks for a new cart of just its lines and compares it;
+    # a cart that is kept and changed at the shop once bought what nobody had chosen (2026-12-29).
+    for needle in ('cartLinesAdd', 'cartLinesUpdate', 'cartLinesRemove'):
+        if needle in text:
+            errors.append('a kept cart is changed at the shop: ' + needle)
     return errors
 
 
 class PublicStore(unittest.TestCase):
+    def test_clothing_destinations(self):
+        """Adults and Kids work as real links before scripts load."""
+        page = Document((ROOT / 'store.html').read_text())
+        sections = [attrs for tag, attrs in page.tags if tag == 'section']
+        anchors = [attrs.get('href') for tag, attrs in page.tags if tag == 'a']
+        copy = json.loads((ROOT / 'locales/en/store-copy.json').read_text())['copy']
+        self.assertNotEqual(copy['strip.adults'], copy['strip.kids'])
+        for target in ('vespers', 'clothing', 'kids'):
+            self.assertIn('#' + target, anchors)
+            self.assertEqual(sum(section.get('id') == target for section in sections), 1)
+        self.assertEqual(next(s for s in sections if s.get('id') == 'clothing')['data-tab'], 'vespers')
+        self.assertEqual(next(s for s in sections if s.get('id') == 'kids')['aria-labelledby'], 'kids-title')
+
+    def test_collection_images(self):
+        """Check the public artwork contract even when WebGL and JavaScript are off."""
+        page = Document((ROOT / 'store.html').read_text())
+        copy = json.loads((ROOT / 'locales/en/store-copy.json').read_text())['copy']
+        family = {'charbel', 'michael', 'found', 'iron', 'still'}
+        adults, children = family | {'crown'}, family | {'always', 'love'}
+        sides = {
+            'denim': ('back',), 'caps': ('front',), 'crew': ('front',), 'pants': ('front', 'model', 'back'),
+            'high-neck': ('front', 'back'), 'baby': ('front', 'back'), 'toddler': ('front', 'back'),
+        }
+        expected = {
+            (garment, design, side)
+            for garment, views in sides.items()
+            for design in (children if garment in ('baby', 'toddler') else adults)
+            for side in views
+        }
+        images = [a for tag, a in page.tags if tag == 'img' and 'data-piece' in a]
+        self.assertEqual(len(images), len(expected))
+        for attrs in images:
+            key = attrs['data-piece'], attrs['data-pattern'], attrs['data-view']
+            self.assertIn(key, expected)
+            expected.remove(key)
+            name = '-'.join(key) + '.webp'
+            self.assertEqual(attrs['src'], './media/store/collection/' + name)
+            self.assertTrue(attrs['alt'].strip())
+            self.assertEqual(attrs['alt'], copy['preview.' + '.'.join(key) + '.alt'])
+            self.assertEqual(attrs['width'], attrs['height'])
+            if key[0] == 'pants':
+                # Native resolution of the matched front, on-model and back mockups.
+                self.assertEqual(int(attrs['width']), 800)
+                self.assertTrue(copy['preview.model'])
+            else:
+                self.assertGreaterEqual(int(attrs['width']), 1080)
+            image = ROOT / 'media/store/collection' / name
+            self.assertTrue(image.is_file(), name)
+            self.assertLess(image.stat().st_size, 200 * 1024, name)
+        self.assertFalse(expected)
+
     def test_page_contract(self):
         page = ROOT / 'store.html'
         script = ROOT / 'store.js'
@@ -179,8 +235,12 @@ class PublicStore(unittest.TestCase):
                     good + '<!-- shpat_synthetic -->', good + '<!-- /admin/api/ -->'):
             self.assertTrue(page_errors(bad), bad)
         token_js = 'const STOREFRONT_PUBLIC_TOKEN = "public";\n' + \
-            'https://aca2dx-ts.myshopify.com/api/2025-01/graphql.json cartCreate cartLinesAdd cartLinesUpdate cartLinesRemove checkoutUrl'
+            'https://aca2dx-ts.myshopify.com/api/2026-10/graphql.json cartCreate checkoutUrl'
         self.assertEqual(script_errors(token_js), [])
+        for bad in ('cartLinesAdd', 'cartLinesUpdate', 'cartLinesRemove'):
+            self.assertTrue(script_errors(token_js + ' ' + bad), bad)
+        self.assertTrue(script_errors(token_js.replace('cartCreate', '')))
+        self.assertTrue(script_errors(token_js.replace('2026-10', '2025-01')))
         self.assertTrue(script_errors(token_js + '\nshpat_synthetic'))
         self.assertTrue(script_errors(token_js.replace('STOREFRONT_PUBLIC_TOKEN', 'access_token')))
         for url in ('/store', '/store/?draft=1', '//marsharbel.com/store.html', '/%73tore/index.html#x'):
