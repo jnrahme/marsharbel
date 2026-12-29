@@ -508,3 +508,8 @@ These eight Wikimedia Commons records identified the originals as public domain 
 ### Separate contemporary works
 
 The twelve new pictures at [Sacred art](https://marsharbel.com/art) are AI-assisted devotional interpretations commissioned for that gallery. Each links to a related archive item. Their filenames begin with `media/art/sacred-` and their catalogue records carry a `study` field. They have no print proofs or products. No generated image serves as a historical document or a replacement for a missing portrait.
+
+### Sponsor acknowledgments
+- AISWARM wordmark, downloaded unchanged from https://aiswarm.cloud/images/brand/aiswarm-text.webp on 2026-12-27. Used locally for sponsor identification only. Rights remain with AISWARM, no general reuse license asserted.
+- AISWARM AI OS product graphic from https://aiswarm.cloud/services, downloaded unchanged from https://aiswarm.cloud/images/services/ai-os.webp on 2026-12-27. Used for the sponsor acknowledgment only. Rights remain with AISWARM, no general reuse license asserted.
+- AISWARM static orb symbol, downloaded unchanged from https://aiswarm.cloud/images/brand/aiswarm-ball.webp on 2026-12-27. The company uses this asset on its homepage and the same symbol in its app icon. Local use is for sponsor identification. Rights remain with AISWARM.

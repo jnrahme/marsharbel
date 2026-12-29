@@ -1,0 +1,12 @@
+{
+  "contact": "mailto:jnrahme@gmail.com",
+  "sponsors": {
+    "aiswarm": {
+      "url": "https://aiswarm.cloud/",
+      "symbol": "/media/sponsors/aiswarm-ball.webp",
+      "logo": "/media/sponsors/aiswarm-text.webp",
+      "width": 968,
+      "height": 99
+    }
+  }
+}

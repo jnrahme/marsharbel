@@ -237,7 +237,7 @@ def desk_order(pieces):
     return ''.join(story for _, story in sorted(zip(map(int, numbers), stories)))
 
 
-def arrange(raw, soup, copy):
+def arrange(raw, soup, copy, lang="en", root=PLANS.parents[2]):
     """A page that was rendered from the pinned English page, in the order of today.
 
     raw is that English page, soup the same page with the words of one language, and copy the catalog
@@ -252,6 +252,14 @@ def arrange(raw, soup, copy):
         pieces[name] = escape(copy[key])
     pieces['top'] = STYLES.sub(lambda m: m[0] + str(BeautifulSoup(SCENES, 'html.parser')).strip() + '\n', pieces['top'])
     pieces.update(older_news(english['news-older'], pieces['news-older'], copy))
+    from i18n.catalog import read_json
+    sponsor = read_json(root / f'locales/{lang}/sponsors-copy.json')['copy']
+    for key in ('role', 'heading', 'footer'):
+        pieces['sponsor-' + key] = escape(sponsor[key])
+    pieces['sponsor-summary'] = escape(sponsor['aiswarm.summary'])
+    pieces['sponsor-visit'] = escape(sponsor['aiswarm.visit'])
+    pieces['sponsor-logo'] = escape(sponsor['logoAlt'])
+    pieces['sponsor-route'] = read_json(root / 'locales/registry.json')['sponsorRoutes'][lang]
     pieces['last-change'] = last_change.sentence(copy)
     pieces['top'] = HERO.sub(lambda m: m[0] + SEEN_AT_ONCE, pieces['top'])
     return BeautifulSoup(fill(rendered_plan('order'), pieces), 'html.parser')

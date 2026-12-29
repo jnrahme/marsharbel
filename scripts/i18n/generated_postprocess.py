@@ -89,6 +89,8 @@ def feast_article_pages(root, result):
     return result
 
 def postprocess_outputs(root, registry, catalogs, result):
+    from i18n.sponsors import add_sponsors
+    add_sponsors(root, registry, result)
     from i18n.same_page_injection import control_outputs
     manifest=read_json(root/'locales/same-page-manifest.pending.json')
     control_copy=read_json(root/'locales/same-page-copy.json')
