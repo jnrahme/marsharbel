@@ -509,11 +509,13 @@ test('an empty shop says that it cannot be reached, and every piece keeps its pl
 
 test('a shop that never answers does not keep anybody waiting', async ({ page }, info) => {
   only(info, 'laptop');
-  await page.addInitScript(() => { const real = AbortSignal.timeout; window.waits = []; AbortSignal.timeout = ms => { window.waits.push(ms); return real.call(AbortSignal, 400); }; });
+  /* The test ends the wait itself, after it has seen the waiting places: no clock to race a slow load. */
+  await page.addInitScript(() => { window.waits = []; window.waiting = []; AbortSignal.timeout = ms => { window.waits.push(ms); const c = new AbortController(); window.waiting.push(c); return c.signal; }; });
   const s = await shop(page);
   s.slow = 20000;
   await visit(page);
   await expect(page.locator('#store-grid .is-waiting').first(), 'the places of the cards wait').toBeVisible();
+  await page.evaluate(() => window.waiting.forEach(c => c.abort(new DOMException('signal timed out', 'TimeoutError'))));
   await expect(page.locator('#store-shut')).toBeVisible({ timeout: 4000 });
   expect(await page.evaluate(() => window.waits), 'one question, fifteen seconds').toEqual([15000]);
   await expect(page.locator('.line:visible')).toHaveCount(14);
