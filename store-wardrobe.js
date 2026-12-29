@@ -545,7 +545,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     }
     const spring = (o, x, v, to, hz, damp, dt) => { const w = 2 * PI * hz; o[v] += (w * w * (to - o[x]) - 2 * damp * w * o[v]) * dt; o[x] += o[v] * dt; };
     const bent = d => ((d % N) + N * 1.5) % N - N / 2; // The shorter way round.
-    const sway = () => garden ? .045 * sin(time * .55) * (1 - apart) : 0; // From near the print stays where it is.
+    const sway = () => garden && !still() ? .045 * sin(time * .55) * (1 - apart) : 0; // From near the print stays where it is.
     function hang(g) {
       const a = g.around = (g.i - turnAt) * STEP + sway();
       g.hx = RING * sin(a); g.hz = RING * cos(a) - RING; g.hy = garden ? g.dip : 0; g.yaw = a + g.spin;
