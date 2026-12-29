@@ -610,3 +610,8 @@ Append new rows at the bottom. Dates are ET.
 - A fallback layout with `container-type: size` and automatic height was 0 px high. Give an element with that containment its height, or do not use it.
 - Styles that a script fetches later must not carry sizes. The candles above the nine days of the novena moved the page by 780 px on a slow line.
 - A first picture that fails after the window was turned ended a healthy scene. Count the requests, and decide with the shape that is wanted now.
+- The still sky was the largest paint of its pages and came 320 to 420 ms later than the text of the old version; in a browser without a graphics card it came 2.7 s later, because the script showed it only when it gave up. Colors first, the picture on the canvas: a canvas does not count, and nobody waits.
+- The stand-in card of the tests took numbers for textures. On every real card the end of a sky threw an error and kept the context. A stand-in has to refuse what the real thing refuses.
+- A layer that is added at the end becomes the last child. Rules like `:nth-child(5):last-child` then counted one row too many, and 52 of 114 openings grew by 22 px. Count with `:nth-child(5 of :not([data-sc-vigil]))`.
+- Noise over an angle has a seam where the angle jumps from minus to plus. Take the direction as a point on a circle instead.
+- A later `padding` took away the room above the days that the candle needed. A rule that is there says nothing; measure where the first line of text stands.
