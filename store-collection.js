@@ -149,6 +149,14 @@ window.storeGlide = (from, place, bag, still) => {
   }
   document.querySelectorAll('.store-page .collection').forEach(prepare);
 
+  // The live clothes come when the shelves are near.
+  const shelves = document.querySelectorAll('.store-page .collection'), near = new IntersectionObserver(list => {
+    if (!list.some(e => e.isIntersecting)) return;
+    near.disconnect();
+    if (!navigator.connection?.saveData) document.head.append(Object.assign(document.createElement('script'), { src: '/store-wardrobe.js?v=1' }));
+  }, { rootMargin: '900px 0px' });
+  shelves.forEach(el => near.observe(el));
+
   // Fix early jumps only.
   const fragment = location.hash, target = document.getElementById(fragment.slice(1));
   if (!target?.matches('.collection, .collection-targets span, #candlelight, #candles, #bench, #everything') ||

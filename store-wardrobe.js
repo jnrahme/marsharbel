@@ -1,0 +1,613 @@
+/* The live clothes of "Vespers in layers" and "Little blessings".
+   Every garment is real cloth, cut by its own photograph: a small net of points that is pulled, swings, turns and comes to rest flat, so its print is exact.
+   #clothing: a turning stand of cedar in the evening light. #kids: a little merry-go-round in the morning garden.
+   The photographs, buttons and words of the page stay as they are; this file only watches them. Without WebGL2 nothing changes. */
+(() => {
+  const { PI, sin, cos, exp, abs, min, max, round, floor, sqrt, sign, hypot, atan2 } = Math;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+  const clamp = (v, a, b) => max(a, min(b, v)), mix = (a, b, k) => a + (b - a) * k, ease = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+  const unit = v => { const l = hypot(...v) || 1; return v.map(x => x / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+  /* What hangs how. top: where the photograph's cloth begins. wide: half the hanger, in photographs. size: against the others on the stand.
+     thick: half its depth. thin: how much sun comes through. zoom: how near and how high the eye goes. */
+  const KINDS = {
+    denim: { top: .202, low: .797, wide: .2, slope: .30, drop: .085, size: 1, thick: .052, thin: .02, heavy: .8, zoom: [2.3, .42] },
+    crew: { top: .166, low: .834, wide: .2, slope: .34, drop: .085, size: 1, thick: .056, thin: .03, heavy: .7, zoom: [2.3, .45] },
+    'high-neck': { top: .170, low: .832, wide: .24, slope: .24, drop: .085, size: .94, thick: .050, thin: .08, heavy: .5, zoom: [2.4, .39], front: [2.9, .33] },
+    pants: { top: .036, low: .965, clips: .115, drop: .1, size: .93, thick: .064, thin: .03, heavy: .55, zoom: [1.75, .34] },
+    caps: { top: .160, low: .851, hat: true, drop: 0, size: .50, thick: 0, thin: 0, zoom: [1.4, .42] },
+    baby: { top: .067, low: .932, wide: .17, slope: .30, drop: .07, size: .80, thick: .046, thin: .3, heavy: .32, zoom: [2.5, .34], back: [6, .245], medal: [2.6, .36] },
+    toddler: { top: .129, low: .869, wide: .21, slope: .27, drop: .075, size: .80, thick: .042, thin: .3, heavy: .34, zoom: [2.4, .44], front: [3.1, .33], back: [2.4, .4], medal: [2.4, .43] }
+  };
+
+  // ---- The net of one kind of garment, cut from the outline of its photograph.
+  const FINE = 128;
+  function outline(img) { // How far each place is from the edge of the cloth, 0 outside.
+    const c = document.createElement('canvas'), pen = c.getContext('2d', { willReadFrequently: true }); c.width = c.height = FINE;
+    pen.drawImage(img, 0, 0, FINE, FINE); const px = pen.getImageData(0, 0, FINE, FINE).data, d = new Float32Array(FINE * FINE), F = FINE;
+    for (let i = 0; i < F * F; i++) d[i] = px[i * 4 + 3] > 120 ? 99 : 0;
+    const via = (i, j, w) => { if (d[j] + w < d[i]) d[i] = d[j] + w; };
+    for (let y = 1; y < F - 1; y++) for (let x = 1; x < F - 1; x++) { const i = y * F + x; via(i, i - 1, 1); via(i, i - F, 1); via(i, i - F - 1, 1.414); via(i, i - F + 1, 1.414); }
+    for (let y = F - 2; y > 0; y--) for (let x = F - 2; x > 0; x--) { const i = y * F + x; via(i, i + 1, 1); via(i, i + F, 1); via(i, i + F + 1, 1.414); via(i, i + F - 1, 1.414); }
+    return d;
+  }
+  function pattern(kind, d, coarse) {
+    const k = KINDS[kind], F = FINE; let x0 = F, x1 = 0, y0 = F, y1 = 0;
+    for (let y = 0; y < F; y++) for (let x = 0; x < F; x++) if (d[y * F + x]) { x0 = min(x0, x); x1 = max(x1, x); y0 = min(y0, y); y1 = max(y1, y); }
+    const cell = coarse ? .052 : .038, wide = (x1 - x0 + 1) / F, high = (y1 - y0 + 1) / F, cx = max(6, round(wide / cell)), cy = max(6, round(high / cell)), dx = wide / cx, dy = high / cy;
+    const nx = cx + 5, ny = cy + 5, n = nx * ny, u0 = x0 / F - 2 * dx, v0 = y0 / F - 2 * dy; // Two empty rows around it, for the soft curve between the points.
+    const at = (i, j) => j * nx + i, open = new Uint8Array(n), live = new Uint8Array(n);
+    for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+      let hit = 0; const a = max(0, floor((u0 + i * dx) * F)), b = min(F - 1, floor((u0 + (i + 1) * dx) * F)), c = max(0, floor((v0 + j * dy) * F)), e = min(F - 1, floor((v0 + (j + 1) * dy) * F));
+      for (let y = c; y <= e; y++) for (let x = a; x <= b; x++) if (d[y * F + x] > .9) hit++;
+      if (hit > 1) { open[at(i, j)] = 1; for (const q of [at(i, j), at(i + 1, j), at(i, j + 1), at(i + 1, j + 1)]) live[q] = 1; }
+    }
+    const rest = new Float32Array(n * 2), ties = [], seen = new Set(), tie = (a, b, soft) => { const id = min(a, b) * n + max(a, b); if (seen.has(id)) return; seen.add(id); ties.push([a, b, soft]); };
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { rest[at(i, j) * 2] = (u0 + i * dx - .5) * k.size; rest[at(i, j) * 2 + 1] = -((v0 + j * dy - k.top) * k.size + k.drop); }
+    for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) if (open[at(i, j)]) { const a = at(i, j), b = at(i + 1, j), c = at(i, j + 1), e = at(i + 1, j + 1); tie(a, b, 0); tie(a, c, 0); tie(b, e, 0); tie(c, e, 0); tie(a, e, 0); tie(b, c, 0); }
+    const strong = ties.length;
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) for (const [p, q] of [[1, 0], [0, 1]]) { const a = at(i, j), m = at(i + p, j + q), b = at(i + 2 * p, j + 2 * q); if (i + 2 * p < nx && j + 2 * q < ny && seen.has(min(a, m) * n + max(a, m)) && seen.has(min(m, b) * n + max(m, b))) ties.push([a, b, 1]); }
+    // Where it is held: along the hanger, or by two clips.
+    const held = new Float32Array(n);
+    for (let i = 0; i < nx; i++) {
+      const X = abs(u0 + i * dx - .5), on = k.clips ? abs(X - k.clips) < dx * .8 : X <= k.wide + dx * .3; if (!on) continue;
+      for (let j = 0; j < ny; j++) if (live[at(i, j)]) { held[at(i, j)] = 1; held[at(i, j + 1)] = 1; break; }
+    }
+    const T = ties.length, A = new Uint16Array(T), B = new Uint16Array(T), L = new Float32Array(T), WA = new Float32Array(T), WB = new Float32Array(T);
+    ties.forEach(([a, b, soft], t) => {
+      const l = hypot(rest[a * 2] - rest[b * 2], rest[a * 2 + 1] - rest[b * 2 + 1]), s = soft ? .32 : 1, x = held[a], y = held[b];
+      A[t] = a; B[t] = b; L[t] = l * l; WA[t] = x && y ? 0 : x ? 0 : y ? 2 * s : s; WB[t] = x && y ? 0 : y ? 0 : x ? 2 * s : s;
+    });
+    // Points outside the cloth continue its line, so the edge of a garment stays whole when it swings.
+    const ghosts = [], known = Uint8Array.from(live), WAYS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
+    for (let ring = 0; ring < 2; ring++) {
+      const found = [];
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (!known[at(i, j)]) {
+        const pairs = WAYS.map(([p, q]) => [i + p, j + q, i + 2 * p, j + 2 * q]).filter(([a, b, c, e]) => c >= 0 && e >= 0 && c < nx && e < ny && known[at(a, b)] && known[at(c, e)]).slice(0, 3);
+        if (pairs.length) { found.push(at(i, j)); for (let k = 0; k < 3; k++) { const [a, b, c, e] = pairs[k % pairs.length]; ghosts.push(at(a, b), at(c, e)); } ghosts.push(at(i, j)); }
+      }
+      found.forEach(i => { known[i] = 1; });
+    }
+    const low = new Float32Array(n); for (let i = 0; i < n; i++) low[i] = clamp((-rest[i * 2 + 1] - k.drop) / ((k.low - k.top) * k.size), 0, 1);
+    return { nx, ny, n, area: [u0, v0, (nx - 1) * dx, (ny - 1) * dy], rest, held, live, low, A, B, L, WA, WB, T, strong, ghosts: Uint16Array.from(ghosts) };
+  }
+
+  const pictures = new Map(), MAX = min(innerWidth, innerHeight) < 600 ? 720 : 1080;
+  function picture(src, whole) { // Decoded away from the page, never larger than it is shown.
+    if (!pictures.has(src)) pictures.set(src, (async () => {
+      const img = new Image(); img.src = src; await img.decode(); if (whole) return img; const n = min(MAX, img.naturalWidth);
+      try { return await createImageBitmap(img, { resizeWidth: n, resizeHeight: n, resizeQuality: 'high', premultiplyAlpha: 'premultiply' }); }
+      catch { const c = document.createElement('canvas'); c.width = c.height = n; c.getContext('2d').drawImage(img, 0, 0, n, n); return c; }
+    })());
+    pictures.get(src).catch(() => pictures.delete(src)); return pictures.get(src);
+  }
+
+  window.scWardrobe = (canvas, { garden = false, count, still, onLost, onReady }) => {
+    let gl;
+    try {
+      if (navigator.connection?.saveData) return null;
+      gl = canvas.getContext('webgl2', { alpha: false, antialias: true, failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' });
+      const d = gl.getExtension('WEBGL_debug_renderer_info');
+      if (SOFT.test(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) || gl.isContextLost()) return null;
+    } catch { return null; }
+    const phone = min(innerWidth, innerHeight) < 600, coarse = phone;
+
+    // ---- The place, in widths of one photograph. The hook of the chosen piece is at 0, 0, 0; the eye stands at EYE before it.
+    const N = count, RING = garden ? .74 : .52, STEP = 2 * PI / N, FLOOR = garden ? -1.12 : -1.13, WALL = -1.62, EYE = 3.6;
+    const L = unit(garden ? [.42, .56, .34] : [-.62, .60, .60]), SUN = garden ? [1.16, 1.06, .88] : [1.06, .84, .60], SKY = garden ? [.70, .74, .80] : [.46, .49, .56], GROUND = garden ? [.50, .50, .38] : [.42, .34, .27];
+
+    // The room may be golden; on the clothes the light is neutral and adds up to one, so every colour at rest is the colour of its photograph.
+    const PURE = garden ? { uSun: [1.10, 1.07, 1.02], uSky: [.56, .58, .62], uGround: [.42, .435, .45] } : { uSun: [.88, .855, .82], uSky: [.51, .53, .57], uGround: [.41, .42, .425] };
+
+    // ---- Shaders
+    const HEAD = '#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DShadow;\n';
+    const COMMON = `
+uniform vec4 uCam,uLens;uniform vec4 uLx,uLy,uLz;uniform vec3 uL;uniform float uCast,uTime;
+vec4 lit(vec3 p){return vec4(dot(uLx,vec4(p,1.)),dot(uLy,vec4(p,1.)),dot(uLz,vec4(p,1.)),1.);}
+vec4 seen(vec3 p){if(uCast>.5)return lit(p);vec3 q=p-uCam.xyz;float w=-q.z;return vec4(q.x*uLens.x+uLens.z*w,q.y*uLens.y+uLens.w*w,w*1.08696-1.04348,w);}
+`;
+    const LIGHT = COMMON + `
+uniform sampler2DShadow uShade;uniform sampler2D uSoft;uniform vec3 uSun,uSky,uGround;uniform vec4 uKeep;
+float spin(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))))*6.2831853;}
+float shade(vec3 p,float soft){
+  vec3 c=lit(p).xyz*.5+.5;if(c.x<0.||c.x>1.||c.y<0.||c.y>1.)return 1.;
+  float a=spin(gl_FragCoord.xy),s=0.;
+  for(int i=0;i<10;i++){float r=sqrt((float(i)+.5)/10.),t=float(i)*2.3999632+a;s+=texture(uShade,vec3(c.xy+vec2(cos(t),sin(t))*r*soft,c.z-.004));}
+  return s/10.;
+}
+vec3 film(vec3 c){c=max(c,0.);c=mix(c,.8+.2*(1.-exp((.8-c)*5.)),step(.8,c));return pow(c,vec3(1./2.2));}
+vec3 lin(vec3 c){return pow(c,vec3(2.2));}
+bool kept(){vec2 g=gl_FragCoord.xy;float k=min(min(g.x-uKeep.x,uKeep.y-g.x),uKeep.z-g.y)/uKeep.w;return spin(g+7.)/6.2831853<k;} // Nothing of it lies over the words.
+`;
+    const CLOTH = [COMMON + `
+in vec2 q;uniform sampler2D uPos,uEdge;uniform vec4 uArea;uniform vec4 uForm;out vec2 uv;out vec3 vp,vn;out float ve,vl;
+void curve(float t,out vec4 w,out vec4 d){float s=1.-t;w=vec4(s*s*s,3.*t*t*t-6.*t*t+4.,3.*s*s*s-6.*s*s+4.,t*t*t)/6.;d=vec4(-s*s,3.*t*t-4.*t,-3.*s*s+4.*s,t*t)*.5;}
+float deep(vec2 u){float g=clamp((texture(uEdge,u).r-.2)/.8,0.,1.);return g*g*(3.-2.*g);}
+void main(){
+  ivec2 n=textureSize(uPos,0);vec2 g=vec2(1.5)+q*(vec2(n)-4.);ivec2 i=ivec2(floor(g));vec2 f=g-vec2(i);vec4 wx,dx,wy,dy;curve(f.x,wx,dx);curve(f.y,wy,dy);
+  vec3 p=vec3(0),u=p,v=p;
+  for(int b=0;b<4;b++)for(int a=0;a<4;a++){vec3 s=texelFetch(uPos,clamp(i+ivec2(a-1,b-1),ivec2(0),n-1),0).xyz;p+=wx[a]*wy[b]*s;u+=dx[a]*wy[b]*s;v+=wx[a]*dy[b]*s;}
+  vec2 at=uArea.xy+uArea.zw*g/(vec2(n)-1.),e=vec2(.012,0.);
+  float side=uForm.x,T=deep(at);vec3 m=normalize(cross(v,u));
+  u=normalize(u);v=normalize(v);
+  vec3 nn=normalize(m*side-(u*(deep(at+e.xy)-deep(at-e.xy))+v*(deep(at+e.yx)-deep(at-e.yx)))*uForm.y/.024);
+  p+=m*side*uForm.y*T;
+  uv=vec2(side>0.?at.x:1.-at.x,at.y);vp=p;vn=nn;ve=T;vl=(at.y-uArea.y)/uArea.w;gl_Position=seen(p);
+}`, LIGHT + `
+in vec2 uv;in vec3 vp,vn;in float ve,vl;uniform sampler2D uPhoto,uPast,uGrain;uniform vec4 uForm,uTone,uSweep;uniform vec3 uBare;uniform float uFringe;out vec4 o;
+void main(){
+  vec4 t=texture(uPhoto,uv,-.7);
+  if(uSweep.x>.0){float w=uv.x*.80+uv.y*.30;t=mix(texture(uPast,uv,-.7),t,step(w,uSweep.x*1.3-.1));}
+  float a=t.a,b=clamp((a-.5)/max(fwidth(a)*1.3,.02)+.5,0.,1.);
+  if(uCast>.5){if(a<.5)discard;o=vec4(1);return;}
+  if(!kept()||uTone.z>0.&&spin(gl_FragCoord.xy)/6.2831853<uTone.z)discard;
+  if(uFringe>.5){if(b<=0.||b>=.55)discard;}else if(b<.55)discard;
+  vec3 c=t.rgb/max(a,.02);if(uTone.w>.5)c=uBare;
+  c=lin(c);
+  vec3 n=normalize(vn),e=normalize(uCam.xyz-vp);float inside=step(dot(n,e),-.02);n*=1.-2.*inside;
+  // The weave, seen when it is near.
+  float near=clamp(1.6-length(dFdx(uv))*900.,0.,1.);vec2 w=uv*uTone.y;float thread=texture(uGrain,w*vec2(1.,.23)).r*.5+texture(uGrain,w*vec2(.27,1.)).r*.5-.5;n=normalize(n+vec3(thread,thread*.7,0.)*.22*near);
+  float nl=dot(n,uL),sh=shade(vp+n*.022,.011),turn=clamp(1.-abs(dot(n,e)),0.,1.);
+  vec3 key=uSun*sh*max(0.,nl*.84+.16),amb=mix(uGround,uSky,n.y*.5+.5)*(.72+.28*ve);
+  vec3 through=uSun*sh*max(0.,-nl)*uForm.z*(.6+.4*ve);
+  vec3 r=c*(key+amb*(1.-.45*inside)+through*vec3(1.05,.95,.8));
+  r+=(uSun*sh*.55+uSky*.25)*pow(turn,3.2)*(.05+.10*uForm.w)*(1.-inside);
+  if(uSweep.x>.0){float g=uv.x*.80+uv.y*.30-(uSweep.x*1.3-.1);r+=vec3(1.,.80,.46)*(exp(-g*g*420.)*.8+exp(-g*g*60.)*.22)*uSweep.y;}
+  r*=uTone.x;
+  o=vec4(film(r),uFringe>.5?b/.55:1.);
+}`];
+    // The cap has no cloth to swing: a dome with its brim, made from the front view.
+    const HAT = [COMMON + `
+in vec2 q;uniform vec4 uAt,uTurn;out vec2 uv;out vec3 vp,vn;out float ve,vl;
+vec3 dome(vec2 p){
+  float x=(p.x-.5)/.475,v=(.60-p.y)/.45,r=x*x+max(v,0.)*max(v,0.);float z=.40*sqrt(max(0.,1.-min(r,1.)*.985));
+  float t=clamp((p.y-.545)/.30,0.,1.);float b=.40*sqrt(max(.03,1.-x*x*.98))+.30*sin(t*1.5708)*(1.-.62*x*x);
+  return vec3(p.x-.5,-(p.y-.50)-.05*t*x*x,mix(z,b,smoothstep(.535,.60,p.y))-.30);
+}
+void main(){
+  vec2 p=vec2(.02)+q*vec2(.96,.86);p.y+=.12;vec3 a=dome(p),u=dome(p+vec2(.008,0))-a,v=dome(p+vec2(0,.008))-a,n=normalize(cross(v,u));
+  float c=cos(uTurn.x),s=sin(uTurn.x),d=cos(uTurn.y),e=sin(uTurn.y),f=cos(uTurn.z),g=sin(uTurn.z);
+  mat3 m=mat3(c,0,-s,0,1,0,s,0,c)*mat3(1,0,0,0,d,e,0,-e,d)*mat3(f,g,0,-g,f,0,0,0,1);
+  uv=p;vp=uAt.xyz+m*a*uAt.w;vn=m*n;ve=1.;vl=p.y;gl_Position=seen(vp);
+}`, CLOTH[1]];
+    // uAt place, yaw | uBend lean, size | m: 0 brass, 1 cedar, 2 stone
+    const SOLID = [COMMON + `
+in vec3 p;in vec3 n;in float m;uniform vec4 uAt;uniform vec3 uBend;out vec3 vp,vn,vg;out float vm;
+vec3 bent(vec3 p){float a=uBend.x;p=vec3(p.x*cos(a)-p.y*sin(a),p.x*sin(a)+p.y*cos(a),p.z);a=uAt.w;return vec3(p.x*cos(a)+p.z*sin(a),p.y,p.z*cos(a)-p.x*sin(a));}
+void main(){
+  vg=p;vm=m;vn=bent(n);vec3 q=p*uBend.y;if(m>2.5)q.xz*=1.+.02*sin(uTime*2.7+atan(p.x,p.z)*6.)*smoothstep(.10,.0,p.y);vp=uAt.xyz+bent(q);gl_Position=seen(vp);gl_Position.z+=uBend.z*gl_Position.w*smoothstep(-.070,-.084,p.y);}`, LIGHT + `
+in vec3 vp,vn,vg;in float vm;uniform sampler2D uGrain;out vec4 o;
+void main(){
+  if(uCast>.5){o=vec4(1);return;}
+  if(!kept())discard;
+  vec3 n=normalize(vn),e=normalize(uCam.xyz-vp),h=normalize(e+uL),c;float sh=shade(vp+n*.014,.007),nl=max(0.,dot(n,uL)),s;
+  if(vm>2.5){ // The canopy: striped cloth, the sun shines through it.
+    float in_=step(dot(n,e),0.);n*=1.-2.*in_;float g=dot(n,uL),w=texture(uGrain,vg.xz*3.+vg.y).r;
+    c=lin(vm>3.5?vec3(.86,.55,.50):vec3(.985,.945,.865))*(.93+.12*w);
+    o=vec4(film(c*(uSun*(sh*max(0.,g)*.8+max(0.,-g)*.62+.10)+mix(uGround,uSky,n.y*.5+.5)*.72)),1);return;
+  }
+  if(vm>.5){
+    float along=vm>1.5?vg.y:vg.x+vg.z*.7;vec2 g=vm>1.5?vec2(vg.y*.7,atan(vg.x,vg.z)*.6):vec2(along*.8,vg.y*6.+vg.z*3.);
+    float r=texture(uGrain,g*vec2(1.,1.4)).r,f=texture(uGrain,g*vec2(5.,3.1)).r;
+    c=lin(mix(vec3(.45,.27,.15),vec3(.76,.53,.33),smoothstep(.2,.85,r))*(.86+.26*f));
+    s=pow(max(0.,dot(n,h)),26.)*.22;
+    c=c*(uSun*sh*nl*1.02+mix(uGround,uSky,n.y*.5+.5)*.72)+uSun*s*sh;
+  }else{
+    s=pow(max(0.,dot(n,h)),60.);vec3 m=reflect(-e,n);float up=smoothstep(-.3,.9,m.y+.25*m.x);
+    c=lin(vec3(.80,.60,.31))*(uSun*sh*nl*.8+.34+.75*up*up)+uSun*vec3(1.,.9,.7)*(s*1.7)*mix(.3,1.,sh);
+  }
+  o=vec4(film(c),1);
+}`];
+    const ROOM = ['in vec2 q;out vec2 s;void main(){s=q;gl_Position=vec4(q*2.-1.,.9999,1);}', garden ? LIGHT + `
+in vec2 s;uniform sampler2D uStone,uGrain;uniform vec4 uBox;out vec4 o;
+vec3 plate(vec2 u){return texture(uStone,vec2(u.x,1.-u.y)).rgb;}
+void main(){
+  float A=uBox.z,B=uBox.w;vec2 k=(A>B?vec2(1.,B/A):vec2(A/B,1.))*.955,u=clamp(vec2(.5,.42),k*.5+.014,1.-k*.5-.014)+(s-.5)*k;
+  u+=vec2(.011*sin(uTime*.16)-uCam.x*.02,.004*sin(uTime*.21));
+  float low=smoothstep(.30,.02,s.y),high=smoothstep(.60,.80,u.y);
+  u.x+=low*(.0032*sin(uTime*1.6+u.x*34.+u.y*21.)+.0016*sin(uTime*3.1+u.x*88.));
+  vec3 c=plate(u);
+  float leaf=smoothstep(.05,-.04,c.b-c.g)*smoothstep(.55,.72,u.y);u+=leaf*vec2(.0030*sin(uTime*1.1+u.y*17.),.0022*sin(uTime*1.4+u.x*19.));
+  float f=fract(uTime*.021),g=fract(uTime*.021+.5);vec2 v=vec2(.052,0.);
+  vec3 sky=mix(plate(u+v*(f-.5)),plate(u+v*(g-.5)),abs(1.-2.*f));c=mix(plate(u),sky,high*(1.-leaf)*smoothstep(-.02,.05,c.b-c.r+.05));
+  // Sun from the upper right, and the shade of the merry-go-round on the grass.
+  vec2 q=(s-vec2(.93,1.08))*vec2(A,1.);float ray=texture(uGrain,vec2(atan(q.x,-q.y)*.55+uTime*.004,.3)).r*texture(uGrain,vec2(atan(q.x,-q.y)*1.3-uTime*.006,.7)).r;
+  c+=vec3(1.,.90,.66)*smoothstep(.18,.55,ray)*smoothstep(1.9,.1,length(q))*.13;
+  vec2 e=s*2.-1.;vec3 d=vec3((e.x-uLens.z)/uLens.x,(e.y-uLens.w)/uLens.y,-1.);
+  if(d.y<-.01){float t=(${FLOOR.toFixed(3)}-uCam.y)/d.y;vec3 p=uCam.xyz+d*t;float h=textureLod(uSoft,lit(p).xy*.5+.5,4.6).r;c*=1.-.40*h*smoothstep(-2.6,-1.6,p.z)*vec3(1.,.96,.86);}
+  o=vec4(c+(spin(gl_FragCoord.xy)/6.2831853-.5)/255.,1);
+}` : LIGHT + `
+in vec2 s;uniform sampler2D uStone,uLeaf,uGrain;uniform vec4 uBox;out vec4 o;
+float arch(vec2 p,float w,float h,float b){float d=abs(p.x)-w,y=p.y-h;if(y>0.){float r=w*1.9;d=length(vec2(abs(p.x)+r-w,y))-r;}return smoothstep(b,-b,d)*smoothstep(-b,b,p.y);}
+float leaves(vec2 p){ // A cedar before the window.
+  vec2 w=vec2(sin(uTime*.61+p.y*1.7),sin(uTime*.47+p.x*1.3))*.018+vec2(sin(uTime*1.9+p.x*5.),cos(uTime*1.6+p.y*6.))*.004;
+  float a=textureLod(uLeaf,p*.36+w+.13,2.2).r,b=textureLod(uLeaf,p*vec2(-.29,.29)+w*1.6+vec2(.46,.31),3.1).r;return (1.-.86*a)*(1.-.6*b);
+}
+void main(){
+  vec2 k=s*2.-1.;vec3 d=vec3((k.x-uLens.z)/uLens.x,(k.y-uLens.w)/uLens.y,-1.),c=uCam.xyz;
+  float tw=(${WALL.toFixed(3)}-c.z)/d.z,tf=d.y<-.0001?(${FLOOR.toFixed(3)}-c.y)/d.y:1e9;bool low=tf<tw;vec3 p=c+d*min(tw,tf);
+  vec2 g=low?vec2(p.x*.9+.3,p.z*.9):p.xy;float sc=low?.23:.215;vec2 t=g*sc+.5;
+  vec4 a=texture(uStone,t);float e=.0011;vec2 r=vec2(texture(uStone,t+vec2(e,0)).a-texture(uStone,t-vec2(e,0)).a,texture(uStone,t+vec2(0,e)).a-texture(uStone,t-vec2(0,e)).a);
+  vec3 n=low?normalize(vec3(-r.x*1.5,1.,-r.y*1.5)):normalize(vec3(-r.x*2.1,-r.y*2.1,1.)),alb=lin(a.rgb);if(low)alb*=vec3(.90,.86,.81);
+  // The window: seen from the wall along the light.
+  vec3 w=p+uL*((1.9-p.z)/uL.z);vec2 q=w.xy-vec2(-3.50,1.98);float b=.075;
+  float win=arch(q-vec2(-.78,0.),.33,1.35,b)+arch(q,.33,1.75,b)+arch(q-vec2(.78,0.),.33,1.35,b)+arch(q-vec2(-2.7,0.),.34,1.5,b)+arch(q-vec2(2.7,0.),.34,1.5,b);
+  float leaf=leaves(q*.8),sun=win*leaf;
+  vec2 m=lit(p).xy*.5+.5;float far=low?mix(1.,3.2,clamp((-p.z-.2)*.6,0.,1.)):3.4;
+  float hid=0.;for(int i=0;i<8;i++){float t=float(i)*2.3999632+spin(gl_FragCoord.xy);hid+=textureLod(uSoft,m+vec2(cos(t),sin(t))*sqrt((float(i)+.5)/8.)*far*.0055,far*.7).r;}hid/=8.;
+  float nl=max(0.,dot(n,uL)),room=low?.88:mix(.80,1.,smoothstep(-1.2,.9,p.y));
+  float corner=low?smoothstep(${WALL.toFixed(3)}-.02,${WALL.toFixed(3)}+.55,p.z):smoothstep(${FLOOR.toFixed(3)}-.02,${FLOOR.toFixed(3)}+.42,p.y);room*=mix(.80,1.,corner);
+  // What stands near keeps a little of the sky from the stone.
+  room*=1.-.34*hid*(low?1.:.55);
+  vec3 lightOn=vec3(1.10,.80,.50)*.86*sun*(1.-hid)*nl;
+  vec3 col=alb*(lightOn+vec3(.87,.83,.81)*room*(low?1.:.95+.05*n.y));
+  // Dust in the light.
+  float hz=smoothstep(.0,1.,win)*.045;col+=uSun*hz*leaf*.5;
+  float v=length((s-vec2(uBox.x,.55))*vec2(uBox.z,1.));col*=1.-.16*smoothstep(.55,1.25,v);
+  o=vec4(film(col)+(spin(gl_FragCoord.xy)/6.2831853-.5)/255.,1);
+}`];
+    const BAKE = ['in vec2 q;out vec2 s;void main(){s=q;gl_Position=vec4(q*2.-1.,0,1);}', `
+in vec2 s;uniform sampler2D uGrain;out vec4 o;
+float h1(float n){return fract(sin(n*127.1+3.7)*43758.5453);}
+float h2(vec2 p){p=fract(p*vec2(.1031,.1030)+.137);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*31.7);}
+float soft(vec2 p,float n){vec2 i=floor(p),f=fract(p);f*=f*f*(f*(f*6.-15.)+10.);vec4 k=vec4(mod(i,n),mod(i+1.,n));return mix(mix(h2(k.xy),h2(k.zy),f.x),mix(h2(k.xw),h2(k.zw),f.x),f.y);}
+float cloudy(vec2 p,float n,int most){float v=0.,w=.5,t=0.;for(int i=0;i<most;i++){v+=w*soft(p*n,n);t+=w;n*=2.;w*=.55;p+=vec2(.37,.71)/n*floor(n*.3);}return v/t;}
+void main(){
+  const float ROWS=13.,PAIRS=6.;vec2 bend=vec2(cloudy(s+.2,5.,4),cloudy(s+.6,5.,4))-.5,p=vec2(s.x*PAIRS,s.y*ROWS)+bend*vec2(.05,.09);
+  float row=mod(floor(p.y),ROWS),y=fract(p.y),x=p.x+h1(row+.5)*3.,cell=mod(floor(x),PAIRS),f=fract(x),cut=.40+.22*h1(cell*3.1+row*7.7),id,left,right;
+  if(f<cut){id=cell*2.;left=f;right=cut-f;}else{id=cell*2.+1.;left=f-cut;right=1.-f;}
+  id+=row*31.;float near=min(min(left,right)*ROWS/PAIRS,min(y,1.-y)),wear=cloudy(s+h1(id),24.,4)-.5,edge=smoothstep(.006,.034,near+wear*.012),k=h1(id*1.7),big=cloudy(s+k,7.,5),fine=cloudy(s+k*.7,60.,4),grit=soft(s*620.,620.);
+  float pit=smoothstep(.74,.95,soft(s*210.,210.)*.6+soft(s*420.+.5,420.)*.4)*smoothstep(.52,.70,cloudy(s+.3,9.,3));
+  vec3 a=mix(vec3(.945,.912,.850),vec3(.900,.856,.775),clamp(k*.7+(big-.5)*1.5,0.,1.));a=mix(a,vec3(.955,.915,.835),smoothstep(.5,.8,cloudy(s+.8,4.,5))*.6);
+  a*=.968+.05*fine+.016*grit;a-=pit*vec3(.05,.055,.06);a=mix(vec3(.855,.812,.738)*(.97+.06*fine),a,edge);
+  o=vec4(a,clamp(edge*(.60+.07*k)+(big-.5)*.10+(fine-.5)*.12+(grit-.5)*.022-pit*.09,0.,1.));
+}`];
+    const MOTE = [COMMON + `
+in vec2 q;in vec4 seed;uniform vec4 uBox;out float a;out vec2 c;
+void main(){vec3 p=vec3(seed.x*3.4-1.7,seed.y*2.1-1.5,seed.z*1.9-1.1);float t=uTime*(.035+.05*seed.w);p.y=mod(p.y+t+1.5,2.1)-1.5;p.x+=.12*sin(t*5.+seed.w*40.);p.z+=.10*cos(t*4.+seed.x*30.);
+vec4 g=seen(p);a=(.5+.5*sin(uTime*(.7+seed.z)+seed.w*50.))*smoothstep(-1.5,-1.1,p.y)*smoothstep(.6,.2,p.y);c=q*2.-1.;float r=(.0035+.006*seed.w*seed.w);g.xy+=c*r*vec2(uLens.x,uLens.y);gl_Position=g;}`, `
+in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-dot(c,c));o=vec4(uSun*r*r*a*.55,0.);}`];
+
+    let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, cast, box = null, frame_ = { x: 0, y: 0, w: 300, h: 300 }, keep = [0, 1e5, 1e5, 1], words = { left: 0, right: 1e5, top: 0 }, fine = 1, slow = 0, lower = 0, tick = 0, was = 0, time = 0, awake = 0, gust = -9, blow = garden ? .6 : 4;
+    const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }; let near = 0, F = 1000, turnAt = 0, turnV = 0, want = 0, waits = true, dragging = false, apart = 0;
+    const items = Array.from({ length: N }, (_, i) => ({ i, kind: null, key: '', art: [null, null], past: null, net: null, yaw: 0, yawV: 0, spin: 0, spinV: 0, spun: 0, lean: 0, leanV: 0, face: 0, sweep: 0, hop: 0, hopV: 0, nod: 0, nodV: 0, lift: 0, sleep: 0, hx: 0, hy: 0, hz: 0, dip: 0, dipV: 0, fade: 0, seed: i * 2.399 }));
+
+    // ---- Small helpers for the card
+    function program([vs, fs]) {
+      const p = gl.createProgram();
+      [vs, fs].forEach((x, i) => { const s = gl.createShader(i ? gl.FRAGMENT_SHADER : gl.VERTEX_SHADER); gl.shaderSource(s, HEAD + x); gl.compileShader(s); gl.attachShader(p, s); });
+      ['q', 'p', 'n', 'm', 'seed'].forEach((n, i) => gl.bindAttribLocation(p, i ? i : 0, n)); gl.linkProgram(p); return p;
+    }
+    const good = p => { if (gl.getProgramParameter(p, gl.LINK_STATUS)) return p; throw Error(gl.getAttachedShaders(p).map(s => gl.getShaderInfoLog(s)).join('') + gl.getProgramInfoLog(p)); };
+    const UNIT = { uPhoto: 0, uEdge: 1, uShade: 2, uGrain: 3, uSoft: 4, uPos: 5, uStone: 6, uLeaf: 7, uPast: 8 };
+    function put(p, o) {
+      gl.useProgram(p); const at = p.at ||= {};
+      for (const k in o) { const v = o[k], l = at[k] === undefined ? at[k] = gl.getUniformLocation(p, k) : at[k]; if (!l) continue; if (v.length) gl[`uniform${v.length}fv`](l, v); else if (k in UNIT) gl.uniform1i(l, v); else gl.uniform1f(l, v); }
+    }
+    function mesh(data, index, sizes) {
+      const vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+      const all = sizes.reduce((a, b) => a + b); let at = 0;
+      sizes.forEach((n, i) => { const slot = sizes.length === 1 ? 0 : i + 1; gl.enableVertexAttribArray(slot); gl.vertexAttribPointer(slot, n, gl.FLOAT, false, all * 4, at * 4); at += n; });
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(index), gl.STATIC_DRAW); gl.bindVertexArray(null);
+      return { vao, n: index.length };
+    }
+    const draw = (m, times) => { gl.bindVertexArray(m.vao); if (times) gl.drawElementsInstanced(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0, times); else gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0); };
+    function grid(nx, ny) {
+      const v = [], t = [];
+      for (let y = 0; y <= ny; y++) for (let x = 0; x <= nx; x++) { v.push(x / nx, y / ny); if (x < nx && y < ny) { const a = y * (nx + 1) + x; t.push(a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1); } }
+      return mesh(v, t, [2]);
+    }
+    // Tubes along points [x, y, z, radius, flatness]; several in one mesh.
+    function tubes(all) {
+      const v = [], t = [];
+      all.forEach(({ path, m, sides = 12 }) => {
+        const from = v.length / 7;
+        path.forEach((p, i) => {
+          const a = path[max(0, i - 1)], b = path[min(path.length - 1, i + 1)], d = unit([b[0] - a[0], b[1] - a[1], b[2] - a[2]]);
+          const U = unit(cross(d, abs(d[1]) > .85 ? [0, 0, 1] : [0, 1, 0])), V = cross(d, U), f = p[4] || 1;
+          for (let k = 0; k <= sides; k++) { const w = k / sides * 2 * PI, c = cos(w), z = sin(w), n = unit(U.map((x, j) => x * c / f + V[j] * z)); v.push(...U.map((x, j) => p[j] + p[3] * (x * c * f + V[j] * z)), ...n, m); }
+          if (i) for (let k = 0; k < sides; k++) { const a0 = from + (i - 1) * (sides + 1) + k, b0 = a0 + sides + 1; t.push(a0, b0, a0 + 1, a0 + 1, b0, b0 + 1); }
+        });
+      });
+      return mesh(v, t, [3, 3, 1]);
+    }
+    const curve = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
+    function texture(slot, img, { inner = gl.RGBA8, form = gl.RGBA, w, h, mips = true, wrap = gl.CLAMP_TO_EDGE, type = gl.UNSIGNED_BYTE, near = false } = {}) {
+      const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      if (img === null || img.byteLength !== undefined) gl.texImage2D(gl.TEXTURE_2D, 0, inner, w, h, 0, form, type, img); else gl.texImage2D(gl.TEXTURE_2D, 0, inner, form, type, img);
+      const set = (k, v) => gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], v); set('WRAP_S', wrap); set('WRAP_T', wrap); set('MAG_FILTER', near ? gl.NEAREST : gl.LINEAR); set('MIN_FILTER', near ? gl.NEAREST : mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+      if (mips) { gl.generateMipmap(gl.TEXTURE_2D); const any = gl.getExtension('EXT_texture_filter_anisotropic'); if (any) gl.texParameterf(gl.TEXTURE_2D, any.TEXTURE_MAX_ANISOTROPY_EXT, 6); }
+      return t;
+    }
+    function cloud(n) { // Soft noise that repeats, for stone, wood and thread.
+      const d = new Uint8Array(n * n), dots = {}; let id = 7; const rnd = () => (id = (id * 16807) % 2147483647) / 2147483647;
+      [4, 8, 16, 32, 64].forEach(s => { dots[s] = Float32Array.from({ length: s * s }, rnd); });
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+        let v = 0, w = .5; for (const s of [4, 8, 16, 32, 64]) { const X = x / n * s, Y = y / n * s, i = X | 0, j = Y | 0, a = ease(0, 1, X - i), b = ease(0, 1, Y - j), at = (p, q) => dots[s][(q % s) * s + p % s]; v += w * mix(mix(at(i, j), at(i + 1, j), a), mix(at(i, j + 1), at(i + 1, j + 1), a), b); w *= .52; }
+        d[y * n + x] = clamp((v / .98 - .5) * 1.7 + .5, 0, 1) * 255;
+      }
+      return d;
+    }
+    function leaves() { // Boughs of a cedar: flat fans of needles. Only their shadow is ever seen.
+      const n = 512, c = document.createElement('canvas'), pen = c.getContext('2d'); c.width = c.height = n; pen.fillStyle = '#000'; pen.fillRect(0, 0, n, n); pen.lineCap = 'round';
+      let id = 11; const rnd = () => (id = (id * 16807) % 2147483647) / 2147483647;
+      const bough = (x, y, a, long, w) => {
+        for (let k = 0; k < long; k++) {
+          const nx = x + cos(a) * 9, ny = y + sin(a) * 9; for (const ox of [0, -n, n]) for (const oy of [0, -n, n]) { pen.strokeStyle = '#fff'; pen.lineWidth = max(1, w * (1 - k / long)); pen.beginPath(); pen.moveTo(x + ox, y + oy); pen.lineTo(nx + ox, ny + oy); pen.stroke(); pen.lineWidth = 1.7;
+            for (let j = 0; j < 9; j++) { const b = a + (rnd() - .5) * 3.4, l = 8 + 13 * rnd(); pen.beginPath(); pen.moveTo(x + ox, y + oy); pen.lineTo(x + ox + cos(b) * l, y + oy + sin(b) * l * .7); pen.stroke(); } }
+          x = nx; y = ny; a += (rnd() - .5) * .22; if (w > 3 && rnd() < .3) bough(x, y, a + (rnd() < .5 ? -1 : 1) * (.5 + .5 * rnd()), long * .42 | 0, w * .5);
+        }
+      };
+      for (let i = 0; i < 6; i++) bough(n * rnd(), n * (i + .5) / 6, .16 + (rnd() - .5) * .5, 24, 7);
+      return c;
+    }
+
+    async function build() {
+      P = { cloth: program(CLOTH), hat: program(HAT), solid: program(SOLID), room: program(ROOM), mote: program(MOTE), bake: program(BAKE) };
+      const ext = gl.getExtension('KHR_parallel_shader_compile');
+      while (ext && Object.values(P).some(p => !gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR)) && !gl.isContextLost()) await new Promise(go => setTimeout(go, 12));
+      Object.values(P).forEach(p => put(good(p), UNIT));
+      M.cloth = phone ? grid(44, 46) : grid(72, 74); M.shade = grid(26, 28); M.hat = grid(56, 46); M.page = grid(1, 1);
+      const R = .034, wire = .0056;
+      M.hook = tubes([{ m: 0, sides: 10, path: [...curve(26, k => { const a = PI * (1.12 - 1.42 * k); return [R * cos(a), -R + .003 + R * sin(a), 0, wire * (k < .04 ? .7 : 1)]; }), ...curve(9, k => { const a = -PI * .30; return [mix(R * cos(a), 0, ease(0, 1, k)), mix(-R + .003 + R * sin(a), -.105, k), 0, wire]; }).slice(1)] }]);
+      const arm = (wide, slope) => ({ m: 1, sides: 14, path: curve(34, k => { const x = (k - .5) * 2 * wide, e = abs(x) / wide; return [x, -.094 - wide * slope * 2 * .52 * Math.pow(e, 1.25) * (e < .1 ? e / .1 : 1), 0, .0150 - .0035 * e, .62]; }) });
+      for (const k in KINDS) { const g = KINDS[k]; if (g.wide) M[k] = tubes([arm(g.wide + .012, g.slope), { m: 0, sides: 12, path: [[0, -.076, 0, .011], [0, -.092, 0, .0125]] }]); }
+      const c = KINDS.pants.clips;
+      M.pants = tubes([{ m: 1, sides: 14, path: curve(16, k => [(k - .5) * .37, -.092, 0, .0105 * (abs(k - .5) > .47 ? .86 : 1)]) }, ...[-c, c].flatMap(x => [{ m: 0, sides: 10, path: [[x - .0135, -.092, 0, .0128], [x + .0135, -.092, 0, .0128]] }, { m: 0, sides: 8, path: [[x, -.100, .012, .010, .5], [x, -.122, .017, .0135, .42], [x, -.145, .012, .0125, .42]] }, { m: 0, sides: 8, path: [[x, -.100, -.012, .010, .5], [x, -.122, -.017, .0135, .42], [x, -.145, -.012, .0125, .42]] }]), { m: 0, sides: 12, path: [[0, -.070, 0, .009], [0, -.092, 0, .0115]] }]);
+      if (!garden) {
+        const top = .20, base = FLOOR, turned = [[0, base + .012, .062], [0, base + .05, .052], [0, base + .085, .033], [0, base + .13, .036], [0, base + .16, .0275], [0, -.62, .0245], [0, -.40, .0285], [0, -.37, .036], [0, -.34, .0285], [0, -.22, .031], [0, -.15, .044], [0, -.07, .044], [0, -.03, .03], [0, .05, .0235], [0, .09, .031], [0, .13, .034], [0, .165, .026], [0, .19, .012], [0, top, .002]];
+        M.post = tubes([{ m: 2, sides: 22, path: turned.map(([x, y, r]) => [x, y, 0, r]) }, ...Array.from({ length: 4 }, (_, i) => { const a = i * PI / 2 + PI / 4; return { m: 1, sides: 12, path: curve(16, k => { const r = .02 + .30 * k; return [r * cos(a), base + .15 - .125 * ease(0, 1, k) + .02 * sin(k * PI) - .004, r * sin(a), mix(.022, .013, k) * (k > .97 ? .8 : 1)]; }) }; })]);
+        M.arms = tubes(Array.from({ length: N }, (_, i) => i * STEP).flatMap(a => [{ m: 1, sides: 14, path: curve(28, k => { const r = .02 + (RING + .012) * k, y = -.112 + .175 * sin(k * PI * .62) - .075 * k * k - .006; return [r * sin(a), y, r * cos(a), mix(.0215, .0115, k)]; }) }, { m: 0, sides: 12, path: curve(8, k => { const r = RING + .018 + .034 * k; return [r * sin(a), -.112 + .175 * sin(PI * .62) - .081 + .004 * k, r * cos(a), .0165 * sqrt(max(.02, 1 - (2 * k - 1) ** 2))]; }) }]));
+      }
+      if (garden) {
+        const top = .40, rim = .112, base = FLOOR, wide = RING + .065, turned = [[base + .02, .13], [base + .045, .13], [base + .055, .05], [base + .10, .036], [base + .14, .046], [base + .18, .031], [-.50, .027], [-.47, .037], [-.44, .027], [-.10, .029], [-.05, .046], [.03, .046], [.06, .03], [top, .022]];
+        M.post = tubes([{ m: 2, sides: 22, path: turned.map(([y, r]) => [0, y, 0, r]) }, { m: 0, sides: 16, path: curve(10, k => [0, top + .004 + .062 * k, 0, .032 * sqrt(max(.01, 1 - (2 * k - 1) ** 2))]) }]);
+        const v = [], t = [], panels = N * 2, cut = 8;
+        for (let i = 0; i < panels; i++) for (let j = 0; j < cut; j++) { // Roof and scalloped border, in fourteen strips.
+          const m = 3 + i % 2, a = (i + j / cut) / panels * 2 * PI, b = (i + (j + 1) / cut) / panels * 2 * PI, hang = f => rim - .026 - .040 * sin(PI * f) ** .7, rows = [[.018, top], [wide * .33, mix(top, rim, .47)], [wide * .67, mix(top, rim, .78)], [wide, rim]];
+          const quad = (p, q, u, w, n1, n2) => { const at = v.length / 7; [[p, n1], [q, n2], [u, n1], [w, n2]].forEach(([x, n]) => v.push(...x, ...n, m)); t.push(at, at + 2, at + 1, at + 1, at + 2, at + 3); }, on = (r, y, c) => [r * sin(c), y, r * cos(c)], out = (c, y) => unit([sin(c), y, cos(c)]);
+          for (let k = 0; k < 3; k++) quad(on(rows[k][0], rows[k][1], a), on(rows[k][0], rows[k][1], b), on(rows[k + 1][0], rows[k + 1][1], a), on(rows[k + 1][0], rows[k + 1][1], b), out(a, [1.1, 1.9, 2.4][k]), out(b, [1.1, 1.9, 2.4][k]));
+          quad(on(wide, rim, a), on(wide, rim, b), on(wide + .004, hang(j / cut), a), on(wide + .004, hang((j + 1) / cut), b), out(a, .1), out(b, .1));
+        }
+        M.roof = mesh(v, t, [3, 3, 1]);
+        M.arms = tubes([...Array.from({ length: N }, (_, i) => i * STEP).flatMap(a => [{ m: 1, sides: 12, path: curve(8, k => { const r = .02 + (RING + .03) * k; return [r * sin(a), mix(.03, -.0065, k), r * cos(a), mix(.0165, .0105, k)]; }) }, { m: 0, sides: 10, path: curve(6, k => { const r = RING + .022 + .026 * k; return [r * sin(a), -.0065, r * cos(a), .0135 * sqrt(max(.02, 1 - (2 * k - 1) ** 2))]; }) }]), { m: 1, sides: 8, path: curve(84, k => [(RING + .055) * sin(k * 2 * PI), rim - .006, (RING + .055) * cos(k * 2 * PI), .0085]) }]);
+      }
+      T.grain = texture(3, cloud(256), { inner: gl.R8, form: gl.RED, w: 256, h: 256, wrap: gl.REPEAT });
+      if (!garden) {
+        T.leaf = texture(7, leaves(), { wrap: gl.REPEAT });
+        const n = phone ? 1024 : 2048; T.stone = texture(6, null, { w: n, h: n, mips: false, wrap: gl.REPEAT }); const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, T.stone, 0); gl.viewport(0, 0, n, n); gl.disable(gl.DEPTH_TEST); put(P.bake, {}); draw(M.page);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(fb); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, T.stone); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D);
+        const any = gl.getExtension('EXT_texture_filter_anisotropic'); if (any) gl.texParameterf(gl.TEXTURE_2D, any.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+      }
+      if (garden) { const img = await picture(`/media/store/garden/garden-${box.width > box.height ? 'wide' : 'tall'}.webp`, true); T.stone = texture(6, img); T.wide = img.width / img.height; }
+      { // Dust in the light.
+        const n = phone ? 70 : 150, s = new Float32Array(n * 4).map(() => Math.random()); gl.bindVertexArray(M.page.vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, s, gl.STATIC_DRAW); gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(4, 1); gl.bindVertexArray(null); M.motes = n;
+      }
+      const S = phone ? 1024 : 1536; cast = { S, depth: gl.createTexture(), none: gl.createTexture(), fb: gl.createFramebuffer() };
+      for (const [t, n] of [[cast.none, 1], [cast.depth, S]]) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, n, n); for (const [k, v] of [['MIN_FILTER', gl.LINEAR], ['MAG_FILTER', gl.LINEAR], ['WRAP_S', gl.CLAMP_TO_EDGE], ['WRAP_T', gl.CLAMP_TO_EDGE], ['COMPARE_MODE', gl.COMPARE_REF_TO_TEXTURE], ['COMPARE_FUNC', gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], v); }
+      T.soft = texture(4, null, { w: S, h: S, mips: false }); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, cast.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, T.soft, 0); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, cast.depth, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
+
+    // ---- The clothes: photographs, nets
+    const nets = {};
+    function wear(g, kind, photos, { key, twirl }) { // photos: [seen from the front of the stand, seen from behind] as bitmaps; either may be missing.
+      const old = g.kind && (g.kind === kind || kind !== 'caps' && g.kind !== 'caps') && g.art.some(Boolean), main = photos.find(Boolean);
+      if (!main) return;
+      if (kind !== 'caps' && !nets[kind]) { const d = outline(main), n = nets[kind] = pattern(kind, d, coarse); n.edge = texture(1, Uint8Array.from(d, v => clamp(v / (.095 * FINE), 0, 1) * 255), { inner: gl.R8, form: gl.RED, w: FINE, h: FINE, mips: false }); n.hit = d; }
+      const next = { kind, key, art: photos.map(img => img && texture(0, img)), bare: tone(main) };
+      if (!old || !twirl || still()) { drop(g); Object.assign(g, next); fit(g); g.lift = still() ? 1 : 0; }
+      else { g.next = next; if (kind === 'caps') { drop(g, true); g.past = g.art[0]; g.art = next.art; g.key = key; g.next = null; g.sweep = .001; g.hopV = 1.5; g.nodV = 3; } else { g.spun = g.spin; g.goal = (g.goal ?? round(g.spin / PI) * PI) + 2 * PI; } }
+      wake(1.5);
+    }
+    function tone(img) { const c = document.createElement('canvas'), pen = c.getContext('2d', { willReadFrequently: true }); c.width = c.height = 32; pen.drawImage(img, 0, 0, 32, 32); let s = [0, 0, 0], n = 0; const d = pen.getImageData(0, 0, 32, 32).data; for (let y = 21; y < 25; y++) for (let x = 13; x < 19; x++) { const i = (y * 32 + x) * 4; if (d[i + 3] > 250) { s = s.map((v, k) => v + d[i + k]); n++; } } return s.map(v => v / 255 / max(1, n)); }
+    function drop(g, keep) { if (!keep) g.art.forEach(t => t && gl.deleteTexture(t)); if (g.past) gl.deleteTexture(g.past); g.past = null; }
+    function fit(g) {
+      const n = g.net = g.kind === 'caps' ? null : nets[g.kind]; if (!n) return;
+      g.p = new Float32Array(n.n * 4); g.o = new Float32Array(n.n * 3); if (g.tex) gl.deleteTexture(g.tex); g.tex = texture(5, g.p, { inner: gl.RGBA32F, form: gl.RGBA, type: gl.FLOAT, w: n.nx, h: n.ny, mips: false, near: true });
+      hang(g); settle(g);
+    }
+    const spring = (o, x, v, to, hz, damp, dt) => { const w = 2 * PI * hz; o[v] += (w * w * (to - o[x]) - 2 * damp * w * o[v]) * dt; o[x] += o[v] * dt; };
+    const bent = d => ((d % N) + N * 1.5) % N - N / 2; // The shorter way round.
+    function hang(g) {
+      const a = g.around = (g.i - turnAt) * STEP + (garden ? .045 * sin(time * .55) : 0);
+      g.hx = RING * sin(a); g.hz = RING * cos(a) - RING; g.hy = garden ? g.dip : 0; g.yaw = a + g.spin;
+    }
+    function settle(g) { // At once where it belongs.
+      const n = g.net; if (!n) return; const c = cos(g.yaw), s = sin(g.yaw), la = cos(g.lean), lb = sin(g.lean);
+      for (let i = 0; i < n.n; i++) { const X = n.rest[i * 2], Y = n.rest[i * 2 + 1], x = X * la - Y * lb, y = X * lb + Y * la; g.p[i * 4] = g.o[i * 3] = g.hx + x * c; g.p[i * 4 + 1] = g.o[i * 3 + 1] = g.hy + y; g.p[i * 4 + 2] = g.o[i * 3 + 2] = g.hz - x * s; }
+      g.fresh = true;
+    }
+    function swing(g, dt, times) { // One step of the cloth.
+      const n = g.net, k = KINDS[g.kind], p = g.p, o = g.o, c = cos(g.yaw), s = sin(g.yaw), la = cos(g.lean), lb = sin(g.lean), keep = exp(-dt * 2.1), d2 = dt * dt, G = 8.6;
+      const air = 2.6 * (1.15 - k.heavy), wind = g.wind, wx = wind * (.7 + .4 * sin(time * 1.7 + g.seed)), wz = wind * (garden ? -(1.5 + 1.1 * sin(time * 2.3 + g.seed)) : .9 * sin(time * 1.1 + g.seed * 2) + .5);
+      for (let i = 0; i < n.n; i++) {
+        if (!n.live[i]) continue; const a = i * 4, b = i * 3, X = n.rest[i * 2], Y = n.rest[i * 2 + 1], x = X * la - Y * lb, y = X * lb + Y * la, tx = g.hx + x * c, ty = g.hy + y, tz = g.hz - x * s;
+        if (n.held[i]) { o[b] = p[a]; o[b + 1] = p[a + 1]; o[b + 2] = p[a + 2]; p[a] = tx; p[a + 1] = ty; p[a + 2] = tz; continue; }
+        const vx = (p[a] - o[b]) * keep, vy = (p[a + 1] - o[b + 1]) * keep, vz = (p[a + 2] - o[b + 2]) * keep, l = n.low[i], pull = mix(90, 15 + 24 * k.heavy, Math.sqrt(l));
+        const ripple = sin(X * 9 + Y * 7 + time * 4.3 + g.seed) * wind * (garden ? 2.6 : 1.1) * l, fx = wx * l * .8 + (ripple * s), fz = wz * l + ripple * c, vn = (vx * s + vz * c) / dt; // Air holds what moves broadside.
+        o[b] = p[a]; o[b + 1] = p[a + 1]; o[b + 2] = p[a + 2];
+        p[a] += vx + ((tx - p[a]) * pull + fx - air * vn * s * .35) * d2; p[a + 1] += vy + ((ty - p[a + 1]) * pull * .8 - G * .12) * d2; p[a + 2] += vz + ((tz - p[a + 2]) * pull + fz - air * vn * c * .35) * d2;
+      }
+      const { A, B, L: len, WA, WB, T: all } = n;
+      for (let r = 0; r < times; r++) for (let t = 0; t < all; t++) {
+        const a = A[t] * 4, b = B[t] * 4, x = p[b] - p[a], y = p[b + 1] - p[a + 1], z = p[b + 2] - p[a + 2], q = len[t], f = q / (x * x + y * y + z * z + q) - .5, u = f * WA[t], v = f * WB[t];
+        p[a] -= x * u; p[a + 1] -= y * u; p[a + 2] -= z * u; p[b] += x * v; p[b + 1] += y * v; p[b + 2] += z * v;
+      }
+      g.fresh = true;
+    }
+    function ghosts(g) {
+      const h = g.net.ghosts, p = g.p;
+      for (let i = 0; i < h.length; i += 7) { const me = h[i + 6] * 4; for (let c = 0; c < 3; c++) { let v = 0; for (let k = 0; k < 6; k += 2) v += 2 * p[h[i + k] * 4 + c] - p[h[i + k + 1] * 4 + c]; p[me + c] = v / 3; } }
+    }
+    function step(dt) {
+      time += dt;
+      const quiet = still();
+      if (quiet) { turnAt = want; turnV = 0; Object.assign(cam, go, { vx: 0, vy: 0, vz: 0 }); items.forEach(g => { if (g.next) change(g); Object.assign(g, { spin: g.goal ?? g.face * PI, spinV: 0, lean: 0, leanV: 0, hop: 0, nod: 0, lift: 1, sweep: 0 }); hang(g); settle(g); }); return; }
+      { const w = 2 * PI * (garden ? .8 : .50), d = garden ? .82 : .80; if (!dragging) { turnV += (w * w * (want - turnAt) - 2 * d * w * turnV) * dt; turnAt += turnV * dt; } }
+      for (const a of ['x', 'y', 'z']) spring(cam, a, 'v' + a, go[a], .85, 1, dt);
+      blow -= dt; if (blow < 0) { gust = time; blow = garden ? 3.6 + 2.5 * Math.random() : 7 + 4 * Math.random(); }
+      apart += ((near ? 1 : 0) - apart) * (1 - exp(-dt * 7));
+      const accel = clamp(turnV, -6, 6);
+      items.forEach(g => {
+        if (!g.kind) return;
+        const goal = g.goal ?? g.face * PI; spring(g, 'spin', 'spinV', goal, .56, .86, dt);
+        if (g.next && g.goal !== undefined && g.spin - g.spun > PI / 2) change(g);
+        if (g.goal !== undefined && abs(g.spin - g.goal) < .01 && abs(g.spinV) < .05) { g.goal = undefined; g.spin = g.face * PI; }
+        { const t = (time - gust - (g.hx + 2.4) / 2.1) / .62; g.wind = (garden ? .42 : .14) * (.65 + .35 * sin(time * .9 + g.hx * 1.3)) + (garden ? 2.1 : .5) * exp(-t * t); }
+        if (garden) spring(g, 'dip', 'dipV', -.004 - .012 * abs(g.leanV), 2.1, .16, dt);
+        g.fade += ((apart > .02 && g.i !== ((round(want) % N) + N) % N ? apart : 0) - g.fade) * (1 - exp(-dt * 12));
+        hang(g);
+        spring(g, 'lean', 'leanV', clamp(accel * STEP * RING * .055 * cos(g.around) + (g.wind - .3) * (garden ? .05 : .012), -.2, .2), 1.25, .22, dt);
+        spring(g, 'hop', 'hopV', 0, 1.7, .32, dt); spring(g, 'nod', 'nodV', 0, 1.3, .24, dt);
+        if (g.sweep > 0) { g.sweep += dt / .85; if (g.sweep >= 1) { g.sweep = 0; if (g.past) { gl.deleteTexture(g.past); g.past = null; } } }
+        g.lift += (1 - g.lift) * (1 - exp(-5 * dt));
+        if (g.net) swing(g, dt, phone ? 5 : 8);
+      });
+      awake -= dt;
+    }
+    function change(g) { const n = g.next, other = n && n.kind !== g.kind; g.next = null; if (!n) return; drop(g); Object.assign(g, n); if (other) fit(g); }
+
+    // ---- The picture
+    const X_ = unit(cross([0, 1, 0], L)), Y_ = cross(L, X_), HALF = garden ? [1.45, 1.15, 2.6] : [1.35, 1.05, 2.4], MID = garden ? [0, -.30, -.70] : [0, -.42, -.55];
+    const lightRows = { uLx: [...X_.map(v => v / HALF[0]), -dot(X_, MID) / HALF[0]], uLy: [...Y_.map(v => v / HALF[1]), -dot(Y_, MID) / HALF[1]], uLz: [...L.map(v => -v / HALF[2]), dot(L, MID) / HALF[2]] };
+    const eye = cast_ => ({ ...lightRows, uCam: [cam.x, cam.y, cam.z, 0], uLens: [2 * F / box.width, 2 * F / box.height, 2 * (frame_.x + frame_.w / 2) / box.width - 1, 1 - 2 * (frame_.y + frame_.h / 2) / box.height], uL: L, uCast: cast_ ? 1 : 0, uTime: time, uSun: SUN, uSky: SKY, uGround: GROUND, uKeep: keep });
+    const shown = g => g.kind && g.art.some(Boolean) && g.lift > .02 && g.fade < .97;
+    function solids() {
+      put(P.solid, { uAt: [0, 0, -RING, -turnAt * STEP + (garden ? .045 * sin(time * .55) : 0)], uBend: [0, 1, 0] }); draw(M.arms); draw(M.post); if (garden) draw(M.roof);
+      items.forEach(g => { if (!shown(g) || g.kind === 'caps' || g.fade > .5) return; const k = KINDS[g.kind], at = [g.hx, g.hy, g.hz, g.yaw]; put(P.solid, { uAt: at, uBend: [g.lean, 1, 0] }); draw(M.hook); if (g.kind !== 'pants') put(P.solid, { uBend: [g.lean, 1, .012] }); draw(M[g.kind]); });
+    }
+    function cloths(cast_, fringe) {
+      gl.activeTexture(gl.TEXTURE1);
+      items.forEach(g => {
+        if (!shown(g)) return; const k = KINDS[g.kind], far = abs(sin(g.around / 2)), dim = garden ? 1 : mix(1, .80, far);
+        if (!g.net) {
+          const s = k.size * (.9 + .1 * g.lift); put(P.hat, { uAt: [g.hx, g.hy - .175 + g.hop * .5, g.hz + .02, s], uTurn: [g.around + .30 * sin(g.spin) + g.nod * .16 + g.leanV * .05, .06 + g.hop * .5 - g.nod * .08, g.lean * .8 + g.nod * .05, 0], uForm: [1, 0, 0, .5], uTone: [dim, 60, g.fade, 0], uSweep: [g.sweep, 4 * g.sweep * (1 - g.sweep), 0, 0], uBare: g.bare, uFringe: fringe ? 1 : 0 });
+          gl.activeTexture(gl.TEXTURE8); gl.bindTexture(gl.TEXTURE_2D, g.past || g.art[0]); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, g.art[0]); if (cos(g.around) > -.2) draw(M.hat); return;
+        }
+        gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, g.tex); if (g.fresh) { ghosts(g); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, g.net.nx, g.net.ny, gl.RGBA, gl.FLOAT, g.p); g.fresh = false; }
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, g.net.edge);
+        for (const side of [1, -1]) {
+          const j = side > 0 ? 0 : 1, art = g.art[j] || g.art[1 - j]; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, art);
+          put(P.cloth, { uArea: g.net.area, uForm: [side, k.thick * k.size, k.thin, k.heavy], uTone: [dim, 46, g.fade, g.art[j] ? 0 : 1], uSweep: [0, 0, 0, 0], uBare: g.bare, uFringe: fringe ? 1 : 0 }); draw(cast_ ? M.shade : M.cloth);
+        }
+      });
+    }
+    function paint() {
+      if (!ready || !box || gl.isContextLost()) return;
+      const px = clamp(devicePixelRatio || 1, 1.5, 2) * fine, W = max(2, round(box.width * px)), H = max(2, round(box.height * px)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+      { const q = W / box.width; keep = [words.left * q - 1, words.right * q + 1, H - words.top * q + 1, 46 * q]; }
+      gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
+      const bind = (slot, t) => { gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, t); };
+      bind(2, cast.none); bind(4, null); bind(3, T.grain);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, cast.fb); gl.viewport(0, 0, cast.S, cast.S); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      let e = eye(true); put(P.cloth, e); put(P.hat, e); put(P.solid, e); cloths(true); solids();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); bind(4, T.soft); gl.generateMipmap(gl.TEXTURE_2D); bind(2, cast.depth); if (T.stone) { bind(6, T.stone); bind(7, T.leaf); }
+      gl.viewport(0, 0, W, H); gl.clear(gl.DEPTH_BUFFER_BIT); e = eye(false);
+      gl.disable(gl.DEPTH_TEST); put(P.room, { ...e, uBox: [(frame_.x + frame_.w / 2) / box.width, 0, box.width / box.height, T.wide || 1] }); draw(M.page); gl.enable(gl.DEPTH_TEST);
+      put(P.solid, e); solids(); Object.assign(e, PURE); put(P.cloth, e); put(P.hat, e); cloths(false);
+      gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); gl.depthMask(false); cloths(false, true);
+      if (!still()) { gl.blendFunc(gl.ONE, gl.ONE); put(P.mote, { ...e, uSun: SUN, uBox: [0, 0, 0, 0] }); draw(M.page, M.motes); }
+      gl.disable(gl.BLEND); gl.depthMask(true);
+    }
+    function frame(t) {
+      raf = 0; if (dead || !seen_ || document.hidden || !ready) { last = 0; return; }
+      const gap = last ? (t - last) / 1000 : 1 / 60; last = t;
+      if (gap < .2) { was += gap; if (++tick === 40) { const a = was / tick; if (lower && a > lower * .9) { fine /= .84; slow = 9; } lower = 0; if (a > 1 / 45 && fine > .6 && slow < 3) { lower = a; fine *= .84; slow++; } tick = was = 0; } }
+      let rest = min(gap, .05); while (rest > 1e-4) { const dt = min(rest, 1 / 100); step(dt); rest -= dt; }
+      paint(); if (!still()) raf = requestAnimationFrame(frame); else last = 0;
+    }
+    const wake = (t = 0) => { awake = max(awake, t); if (!raf && ready && seen_ && !dead) raf = requestAnimationFrame(frame); };
+    function aim() { // Where the eye stands: the whole piece in its frame, or near its print.
+      const g = items[((round(want) % N) + N) % N], k = KINDS[g.kind || 'denim'], high = (k.low - k.top) * k.size, wide = g.kind === 'pants' ? .62 : g.kind === 'baby' ? .80 : garden ? .84 : .96;
+      let mid = -(k.drop + high / 2) + (garden ? .20 : .045), span = max((high + (garden ? .62 : .235)) / frame_.h, wide / frame_.w);
+      if (g.kind === 'caps') { mid = -.175; span = max(.50 / frame_.h, .60 / frame_.w); }
+      if (near) { const [s, y] = near; mid = g.kind === 'caps' ? -.175 - (y - .5) * k.size : -((y - k.top) * k.size + k.drop); span = k.size / s / min(frame_.w, frame_.h); }
+      F = 1.02 / max(.0001, max(1.23 / frame_.h, 1 / frame_.w)) * EYE * (phone ? 1.02 : 1); // The lens stays; the eye walks.
+      Object.assign(go, { x: 0, y: mid, z: F * span });
+    }
+    const api = {
+      size(b, f, w) { const first = !box; box = b; frame_ = f; words = w; aim(); if (first || still()) Object.assign(cam, go); wake(.5); if (ready) paint(); },
+      wear: (i, ...a) => { wear(items[i], ...a); aim(); if (waits) Object.assign(cam, go); },
+      choose(i, near_) { near = 0; want += bent(i - want); aim(); wake(2); },
+      face(i, back) { const g = items[i]; const to = back ? 1 : 0; if (g.face === to) return; g.face = to; if (g.goal !== undefined) g.goal += PI; else { g.goal = round(g.spin / PI) * PI + PI; } g.spun = g.spin; wake(2); },
+      near(z) { near = z; aim(); wake(1.5); },
+      enter() { if (!waits) return; waits = false; if (!still()) { turnAt = want - (garden ? 1.7 : 1.15); items.forEach(g => { if (g.kind) { hang(g); settle(g); g.lift = 1; } }); } wake(2); },
+      where(u, v) { // Where a place of the photograph in front is seen on the canvas.
+        const g = items[((round(want) % N) + N) % N], k = KINDS[g.kind], w = cam.z - g.hz - (k.thick * k.size || .12), X = g.hx + (u - .5) * k.size, Y = g.hy - (g.kind === 'caps' ? .175 + (v - .5) * k.size : (v - k.top) * k.size + k.drop);
+        return [frame_.x + frame_.w / 2 + (X - cam.x) * F / w, frame_.y + frame_.h / 2 - (Y - cam.y) * F / w];
+      },
+      look(on) { seen_ = on; if (on) wake(1); else { cancelAnimationFrame(raf); raf = last = 0; } },
+      push(dx) { items.forEach(g => { g.leanV += dx * .012; }); wake(1); },
+      touch(x, y, vx, vy) { // A hand that brushes over the piece in front.
+        const g = items[((round(want) % N) + N) % N]; if (!g.net || waits) return; const w = cam.z - g.hz, X = cam.x + (x - frame_.x - frame_.w / 2) * w / F, Y = cam.y - (y - frame_.y - frame_.h / 2) * w / F, k = .0045 * w / F * 60;
+        for (let i = 0; i < g.net.n; i++) if (g.net.live[i] && !g.net.held[i]) { const dx = g.p[i * 4] - X, dy = g.p[i * 4 + 1] - Y, q = exp(-(dx * dx + dy * dy) / .018) * g.net.low[i]; if (q > .02) { g.o[i * 3] -= clamp(vx * k, -.008, .008) * q; g.o[i * 3 + 1] += clamp(vy * k, -.006, .006) * q; g.o[i * 3 + 2] += min(.007, hypot(vx, vy) * k * .8) * q; } }
+        wake(1);
+      },
+      redraw() { wake(); }, ready: null,
+      destroy() { dead = true; cancelAnimationFrame(raf); gl.getExtension('WEBGL_lose_context')?.loseContext(); },
+      get state() { return { ready, fine, turnAt, want, cam: { ...cam }, items: items.map(g => [g.kind, g.key, g.spin, g.lift, !!g.net]) }; }
+    };
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead) { dead = true; onLost?.(); } });
+    api.ready = build().then(() => { if (dead) return false; ready = true; paint(); onReady?.(); return true; }).catch(e => { if (!dead) { console.warn('wardrobe', e.message); dead = true; onLost?.(); } return false; });
+    return api;
+  };
+
+  // ---- The page and its live clothes. The photograph in the page says what is chosen; the canvas follows it.
+  function live(section) {
+    const stage = section.querySelector('.collection-stage'), garden = section.id === 'kids', select = section.querySelector('select'), flip = section.querySelector('.collection-flip'), buttons = [...section.querySelectorAll('.collection-pieces button')];
+    const all = [stage.querySelector('img'), ...section.querySelector('template').content.querySelectorAll('img')].map(i => ({ ...i.dataset, src: i.getAttribute('src') }));
+    const views = (piece, pattern) => all.filter(v => v.piece === piece && v.pattern === pattern && v.view !== 'model');
+    const kinds = buttons.map(b => b.dataset.piece), designs = [...select.options].map(o => o.value), now = () => stage.querySelector('img').dataset;
+    const canvas = document.createElement('canvas'); canvas.className = 'collection-live'; canvas.setAttribute('aria-hidden', 'true');
+    let was = {}, shown = false, met = false, inside = false, asked = 0;
+    const api = window.scWardrobe(canvas, { garden, count: garden ? designs.length : kinds.length, still: () => calm.matches, onLost: plain, onReady() { shown = true; section.classList.add('is-live'); follow(); greet(); } });
+    if (!api) return;
+    section.prepend(canvas);
+    function plain() { section.classList.remove('is-live', 'is-photo'); canvas.remove(); eye.disconnect(); wide.disconnect(); }
+    const greet = () => { if (shown && inside && !met && was.piece) { met = true; api.enter(); } };
+    async function dress(i, piece, pattern, round) {
+      const [a, b] = views(piece, pattern), key = piece + '/' + pattern; if (!a) return;
+      try { // The side that is seen first; the other one follows when it is needed or when there is time.
+        const main = await picture(a.src), other = b && await picture(b.src).catch(() => null);
+        if (round === asked) api.wear(i, piece, [main, other || null], { key, twirl: true });
+      } catch { /* The page itself says that a photograph is missing. */ }
+    }
+    async function follow() {
+      const { piece, pattern, view } = now(), here = garden ? designs.indexOf(pattern) : kinds.indexOf(piece), fresh = garden ? piece !== was.piece : pattern !== was.pattern, first = !was.piece;
+      was = { piece, pattern, view }; api.choose(here); section.classList.toggle('is-photo', view === 'model');
+      api.face(here, view !== 'model' && views(piece, pattern)[1]?.view === view); close();
+      if (!fresh) return;
+      const round = ++asked, count = garden ? designs.length : kinds.length, order = Array.from({ length: count }, (_, i) => i).sort((a, b) => abs(a - here) - abs(b - here));
+      for (const i of order) { const job = dress(i, garden ? piece : kinds[i], garden ? designs[i] : pattern, round); if (i === here) { await job; greet(); } else await Promise.race([job, new Promise(go => setTimeout(go, first ? 60 : 90))]); if (round !== asked) return; }
+    }
+    function close() {
+      const { piece, pattern, view } = now(), k = KINDS[piece]; if (!stage.classList.contains('is-enlarged')) return api.near(0);
+      api.near((/always|love/.test(pattern) && k.medal) || k[view] || k.zoom);
+    }
+    new MutationObserver(l => { if (l.some(m => m.type === 'childList' && [...m.addedNodes].some(n => n.tagName === 'IMG'))) follow(); else close(); }).observe(stage, { childList: true, attributes: true, attributeFilter: ['class'] });
+    function fit() {
+      const r = section.getBoundingClientRect(), s = stage.getBoundingClientRect(), high = innerWidth > 860 ? r.height : s.bottom - r.top + 46; canvas.style.height = high + 'px';
+      const side = innerWidth > 860, text = section.querySelector('.collection-choices').getBoundingClientRect(), head = section.querySelector('.collection-heading').getBoundingClientRect();
+      api.size({ width: r.width, height: high }, { x: s.left - r.left, y: s.top - r.top, w: s.width, h: s.height }, { left: side && !garden ? max(text.right, head.right) - r.left - 14 : -200, right: side && garden ? text.left - r.left + 14 : r.width + 200, top: side ? -200 : head.bottom - r.top - 16 });
+    }
+    const wide = new ResizeObserver(() => requestAnimationFrame(fit)); wide.observe(section); wide.observe(stage); fit();
+    const eye = new IntersectionObserver(l => { const e = l.at(-1); inside = e.intersectionRatio > .3 || e.intersectionRect.height > innerHeight * .45; api.look(e.isIntersecting); greet(); }, { threshold: [0, .1, .2, .3, .4, .5] }); eye.observe(canvas);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) api.redraw(); }); calm.addEventListener('change', () => api.redraw());
+    // A hand turns the stand or draws the line; a tap turns the garment; a mouse that passes brushes the cloth.
+    let held = null, over = null;
+    stage.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !shown) return; const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (over) api.touch(x, y, x - over[0], y - over[1]); over = [x, y]; }); stage.addEventListener('pointerleave', () => { over = null; });
+    const step = by => { if (garden) { select.selectedIndex = (select.selectedIndex + by + designs.length) % designs.length; select.dispatchEvent(new Event('change')); } else buttons[(kinds.indexOf(now().piece) + by + kinds.length) % kinds.length].click(); };
+    stage.addEventListener('pointerdown', e => { if (shown && section.classList.contains('is-live') && e.button === 0 && !e.target.closest('button')) held = { id: e.pointerId, x: e.clientX, y: e.clientY, last: e.clientX }; });
+    addEventListener('pointermove', e => { if (!held || e.pointerId !== held.id) return; api.push(clamp(e.clientX - held.last, -30, 30)); held.last = e.clientX; });
+    addEventListener('pointerup', e => {
+      if (!held || e.pointerId !== held.id) return; const dx = e.clientX - held.x, dy = e.clientY - held.y; held = null;
+      if (abs(dx) > 34 && abs(dx) > abs(dy) * 1.2) step(dx < 0 ? 1 : -1); else if (hypot(dx, dy) < 9) { if (!flip.hidden) flip.click(); else api.push(26); }
+    });
+    addEventListener('pointercancel', () => { held = null; });
+    section.wardrobe = api;
+  }
+  if (!navigator.connection?.saveData) document.querySelectorAll('.store-page .collection').forEach(section => {
+    const near = new IntersectionObserver(l => { if (l.some(e => e.isIntersecting)) { near.disconnect(); live(section); } }, { rootMargin: '700px 0px' }); near.observe(section);
+  });
+})();
