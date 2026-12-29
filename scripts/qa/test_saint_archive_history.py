@@ -3,11 +3,16 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 spec=importlib.util.spec_from_file_location('archive',ROOT/'scripts/build_saint_day_archive.py');archive=importlib.util.module_from_spec(spec);spec.loader.exec_module(archive)
 class ArchivePairing(unittest.TestCase):
+ # Every case builds from the same unchanged repository files, and one build takes minutes.
+ # Build once, then give each case its own copy to mutate.
+ _built=None
  def manifest(self):
   import sys
   sys.path.insert(0,str(ROOT/'scripts'))
   from i18n.saint_archive_pairing import archive_manifest
-  return archive_manifest(ROOT,{}, {'version':1,'pages':{},'languages':['en','ar','fr','es'],'aliases':{}})
+  if ArchivePairing._built is None:
+   ArchivePairing._built=archive_manifest(ROOT,{}, {'version':1,'pages':{},'languages':['en','ar','fr','es'],'aliases':{}})
+  return copy.deepcopy(ArchivePairing._built)
  def resolve(self,m,route='/saint-of-the-day',target='ar'):
   code="const a=require(process.argv[1]);let d=JSON.parse(require('fs').readFileSync(0,'utf8'));console.log(JSON.stringify(a.resolve(d.m,'https://marsharbel.com'+d.route,d.target,'en')));"
   return json.loads(subprocess.check_output(['node','-e',code,str(ROOT/'same-page-resolver.js')],input=json.dumps({'m':m,'route':route,'target':target}),text=True))
