@@ -451,7 +451,7 @@ class SharedMasterCoverage(unittest.TestCase):
 
     def test_encyclopedia_brand_mark_is_an_exact_header_occurrence(self):
         from bs4 import BeautifulSoup
-        from check_new_page_locales import encyclopedia_mark
+        from new_page_components import encyclopedia_mark
         text = (ROOT / 'saint-charbel-encyclopedia.html').read_text()
         soup = BeautifulSoup(text, 'html.parser')
         mark = soup.select_one('header .brand-mark')
@@ -462,7 +462,7 @@ class SharedMasterCoverage(unittest.TestCase):
 
     def test_english_store_requires_exact_source_catalog_and_rendered_page(self):
         from bs4 import BeautifulSoup
-        from check_new_page_locales import store_errors
+        from new_page_components import store_errors
         from unittest.mock import patch
         from shutil import copyfile
         with TemporaryDirectory() as folder:
@@ -509,7 +509,7 @@ class SharedMasterCoverage(unittest.TestCase):
 
     def test_christmas_prayer_link_needs_one_matching_target_and_label(self):
         from bs4 import BeautifulSoup
-        from check_new_page_locales import christmas_prayer_link
+        from new_page_components import christmas_prayer_link
         name = 'saint-charbel-christmas-week.html'
         html = (ROOT / name).read_text()
         self.assertIn('{{copy saint-pillars christmas.askForPrayers}}', (ROOT / 'src/pages' / name).read_text())
@@ -522,7 +522,7 @@ class SharedMasterCoverage(unittest.TestCase):
 
     def test_only_form_media_links_match_the_shared_labels(self):
         from bs4 import BeautifulSoup
-        from check_new_page_locales import shared_form_labels
+        from new_page_components import shared_form_labels
         soup = BeautifulSoup((ROOT / 'daily-prayer.html').read_text(), 'html.parser')
         link = soup.select_one('header nav.links a[href="./videos"]')
         outside = soup.new_tag('p')
@@ -565,7 +565,7 @@ class SharedMasterCoverage(unittest.TestCase):
         self.assertTrue(errors())
 
     def test_generated_block_must_rebuild_exactly(self):
-        from check_new_page_locales import verify_shared_controls
+        from new_page_components import verify_shared_controls
         served = (ROOT / 'glorious-ascension.html').read_bytes()
         marker = b'<!-- i18n-locale-nav:start -->'
         self.assertEqual(served.count(marker), 1)
@@ -575,7 +575,7 @@ class SharedMasterCoverage(unittest.TestCase):
                 verify_shared_controls(ROOT, served.replace(marker, marker + extra))
 
     def test_store_link_requires_its_exact_owner(self):
-        from check_new_page_locales import verify_shared_controls
+        from new_page_components import verify_shared_controls
         served = (ROOT / 'catherine-story.html').read_bytes()
         link = b'<a href="./store">Store</a>'
         self.assertEqual(served.count(link), 1)
@@ -588,7 +588,7 @@ class SharedMasterCoverage(unittest.TestCase):
                 verify_shared_controls(Path(folder), served)
 
     def test_film_schema_body_must_match_the_visible_parts(self):
-        from check_new_page_locales import verify_film_body
+        from new_page_components import verify_film_body
         catalogs = list((ROOT / 'locales').glob('*/film-premiere-master-copy.json'))
         self.assertEqual(len(catalogs), 12)
         for path in catalogs:

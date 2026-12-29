@@ -151,6 +151,10 @@ immutable historical citation validators require the reviewed 2.10 behavior.
 Keep their source and evidence unchanged. Dependency upgrades need explicit
 compatibility tests, including the historical chain and current saint bindings.
 
+## Checking catalog coverage across releases
+
+Use the actual PR base when checking added pages. Match each English binding against the same pinned source as the renderer. Verify generated controls, picture text and metadata against their own templates and catalogs before removing them from that comparison. Test changes in both the served page and its source so a clean rebuild cannot conceal unkeyed text.
+
 ## Public /store (hidden 2026-11-11, public 2026-12-24)
 
 `/store` is an indexable English page: `index,follow`, one canonical

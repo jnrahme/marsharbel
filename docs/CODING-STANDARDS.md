@@ -59,6 +59,14 @@ Existing pages are not retroactively blocked. The gate
 checks key completeness, not native-language quality or approval to publish.
 Existing structural, editorial, browser and independent review gates still apply.
 
+When comparing releases, the gate uses the same pinned source as the page
+renderer. It verifies shared navigation, generated language controls, page
+pictures and separately cataloged links before crediting them. For feedback,
+check the held catalogs and the Arabic renderer separately. The existing
+English-only store uses the exact template keys, shared fragments and rendered
+page check. No other page inherits that store contract. A Russian page must
+match its published route, declared language and canonical address.
+
 ### Four saint books: English-first native-review hold (November 28, 2026)
 
 The user approved a narrow exception for `/lucy-story`, `/george-story`,
