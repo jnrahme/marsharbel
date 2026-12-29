@@ -53,7 +53,6 @@ html:not(.sc-menu) .strip { padding-inline-end: 46px; }
 .tote-cross { fill: none; stroke: #9a7426; stroke-width: 2.6; }
 .tote-count { fill: #705427; font: 700 21px/1 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
 [data-tote]:not([data-fill="0"]) .tote-cross { display: none; }
-/* Empty and filled tote. */
 .tote-body, .tote-inside { transform-origin: 36px 42px; transition: transform .6s var(--settle); }
 [data-fill="0"] .tote-body { transform: scaleX(.86); }
 [data-fill="1"] .tote-body { transform: scaleX(.96); }
@@ -87,7 +86,6 @@ html:not(.sc-menu) .strip { padding-inline-end: 46px; }
 html:not(.sc-menu-afloat, .sc-menu-open):has(.room-morning.is-late) .store-page > .topbar { --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important; }
 .room-morning .room-stage::after { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 10rem; background-color: rgba(250, 242, 226, .86); -webkit-mask: linear-gradient(#000 20%, transparent); mask: linear-gradient(#000 20%, transparent); transition: background-color var(--fall); pointer-events: none; }
 .room-morning.is-vigil .room-stage::after { background-color: rgba(23, 18, 13, .7); }
-/* Tote confirmation. */
 .note { box-sizing: border-box; color: var(--ink); font-size: .9375rem; font-weight: 600; line-height: 1.35; }
 .note-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; padding: .5rem .5rem .5rem 1.1rem; border: 1px solid rgba(211, 178, 110, .7); border-radius: 18px; background: var(--ivory); line-height: 1.4; }
 .note-line > span { flex: 1 1 9rem; }
@@ -302,7 +300,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .frame .other { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease, transform 1.2s var(--settle); } /* The second view lies over the first, whoever asks for it. */
 .frame.is-photo { background: #f8f1e4; box-shadow: inset 0 0 0 1px rgba(143, 114, 84, .55); }
-.frame.is-photo small { position: absolute; inset: 0; display: grid; place-items: center; color: var(--soft); font-size: .6875rem; text-align: center; }
+.frame.is-photo small { position: absolute; inset: 0; display: grid; place-items: center; color: var(--soft); font-size: .6875rem; line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
 .frame.is-photo img { object-fit: contain; mix-blend-mode: multiply; transform: scale(1.08); }
 .frame b { position: absolute; left: .6rem; top: .6rem; padding: .3rem .7rem; border-radius: 14px; background: rgba(255, 247, 227, .92); color: var(--soft); font-size: .75rem; font-weight: 700; line-height: 1.4; }
 .card-name { display: block; margin-block: .85rem .35rem; font-family: var(--serif); font-size: 1.3125rem; font-weight: 600; line-height: 1.12; text-wrap: balance; }
@@ -367,7 +365,6 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .store-page > .footer { margin-top: 0; padding-block: 4rem 2.6rem; border-top: 0; color: #ddd0bd; background: linear-gradient(180deg, #28231f, #171411); }
 .store-page > .footer a { color: #d3b26e; }
 
-/* Product and tote sheets. */
 .sheet { position: fixed; inset: 0; box-sizing: border-box; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); overflow: hidden; overflow: clip; }
 .sheet:not([open]) { display: none; }
 .sheet::backdrop { background: rgba(14, 11, 9, .72); animation: store-dim .25s ease; }
@@ -449,31 +446,31 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 
 @media (max-width: 820px) { .piece:not(:has(.buy-add:disabled)) .piece-price { display: none; } .piece-picks { margin-block-start: .7rem; } } /* On a phone the price stands in the button. */
 
-/* The open tote. */
 .bag .sheet-panel { display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: contain; container: tote / size; }
 .bag-title { flex: none; padding: 1.4rem 4.5rem .9rem var(--edge); font-size: 2.1rem; line-height: 1; }
 .bag .sheet-scroll { flex: 1; height: auto; min-height: 0; padding-inline: var(--edge); }
 @container tote (max-height: 34rem) { .bag .sheet-scroll { flex: 1 0 auto; overflow: visible; } }
+.bag:has(.is-review) .sheet-scroll { flex: 1 0 auto; overflow: visible; }
 .bag-line { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: .2rem 1rem; padding-block: 1rem; border-block-start: 1px solid var(--hair); }
 .bag-line .frame { grid-row: 1 / span 2; border-radius: 10px; }
 .bag-name { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; line-height: 1.12; }
 .bag-name small { display: block; margin-block-start: .3rem; color: var(--soft); font: 500 .875rem/1.4 Manrope, sans-serif; }
 .bag-price { font-weight: 600; font-variant-numeric: tabular-nums; }
 .bag-tools { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; }
-@container tote (max-width: 14rem) { .bag-line { grid-template-columns: minmax(0, 1fr); } .bag-line .frame { grid-row: auto; } .bag-tools { grid-column: 1; } }
+@container tote (max-width: 14rem) { .bag-line { grid-template-columns: minmax(0, 1fr); } .bag-line .frame { grid-row: auto; } .bag-tools { grid-column: 1; } .bag-browse, .bag-trouble button { padding-inline: .35rem; } }
 .bag-out { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .6rem; border-block-start: 1px solid var(--hair); color: var(--soft); line-height: 1.4; }
 .bag-out .quiet { flex: none; color: var(--gold); }
 .bag-made { padding-block: 1.1rem; border-block-start: 1px solid var(--hair); color: var(--soft); font-weight: 600; }
-.bag-empty { display: grid; justify-items: center; gap: 1.3rem; padding-block: 12svh 3rem; color: var(--soft); font-size: 1.0625rem; line-height: 1.7; text-align: center; }
+.bag-empty { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.3rem; padding-block: 12svh 3rem; color: var(--soft); font-size: 1.0625rem; line-height: 1.7; text-align: center; }
 .bag-empty .tote { width: 104px; }
 .bag-foot { flex: none; padding: 1rem var(--edge) calc(1rem + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--hair); background: var(--ivory); }
-.bag-sum { display: flex; align-items: baseline; justify-content: space-between; font-weight: 600; }
+.bag-sum { display: flex; flex-wrap: wrap; column-gap: .5rem; align-items: baseline; justify-content: space-between; font-weight: 600; }
 .bag-sum strong { font-size: 1.375rem; font-variant-numeric: tabular-nums; }
 .bag-ships, .bag-secure { color: var(--soft); font-size: .875rem; line-height: 1.55; }
 .bag-ships { margin-block: .25rem .9rem; }
 .bag-checkout { width: 100%; }
 .bag-secure { margin-block-start: .7rem; text-align: center; }
-.bag-trouble:not(:empty) { flex: none; padding: .8rem var(--edge) 0; line-height: 1.5; background: var(--ivory); }
+.bag-trouble:not(:empty) { flex: none; padding: .8rem var(--edge); line-height: 1.5; background: var(--ivory); }
 .bag-trouble > .note-line { border-radius: 14px; background: #f4e9d8; }
 .bag-trouble .note-line button { flex: 0 1 auto; max-width: 100%; }
 .bag-checkout[aria-disabled="true"] { background: var(--wash); color: var(--ink); box-shadow: none; }
