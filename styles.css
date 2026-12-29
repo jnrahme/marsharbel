@@ -3769,7 +3769,7 @@ main :is(.mini-section, .mini-item, .mini-item > *) { min-inline-size: 0; overfl
 @supports selector(&) {
 @media (forced-colors: none) {
   body:not(#_, .layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page) > main.site-shell:not(:has(> .prayer-valley)) > .hero {
-    --sky: heaven; --sky-shape: tall;
+    --sky: heaven; --sky-shape: tall; --theme-button: #7d5c2f; --theme-button-end: #5c411d; --theme-button-ink: #fff7e3; /* The first button is bronze: grey on gold looked switched off. */
     --sky-melt: linear-gradient(0deg, #f3ede3 .5rem, rgba(243, 237, 227, 0)) 0 100% / 100% 5.5rem no-repeat;
     &::after { background: var(--sky-melt), radial-gradient(20rem 17rem at 90% 1rem, #fffaf0, rgba(255, 247, 227, 0) 74%), linear-gradient(180deg, rgba(211, 178, 110, .34), rgba(211, 178, 110, .12) 46%, rgba(211, 178, 110, 0) 82%), url(/media/sky/heaven-sea.webp) 0 100% / 100% auto no-repeat, url(/media/sky/heaven-top.webp) 100% 0 / 100% auto no-repeat, #fef2dc; }
     [dir="rtl"] &::after { transform: scaleX(-1); }
@@ -3779,6 +3779,7 @@ main :is(.mini-section, .mini-item, .mini-item > *) { min-inline-size: 0; overfl
     @media (min-width: 821px) { --sky-shape: wide; &::after { background: var(--sky-melt), radial-gradient(46rem 34rem at 87% -1rem, #fffaf0, rgba(255, 247, 227, 0) 72%), linear-gradient(180deg, rgba(211, 178, 110, .36), rgba(211, 178, 110, .13) 46%, rgba(211, 178, 110, 0) 82%), url(/media/sky/heaven-wide.webp) 100% 100% / max(100%, 77.5rem) auto no-repeat, #fef5e7; } }
   }
   body:is(.is-saints-shelf, .is-saint-page, :has(> main.portrait-cards)):not(#_) > main.site-shell > .hero { --sky: halo; }
+  :root:has(> head > link:is([hreflang="en"], [rel="canonical"]):is([href*="/st-"], [href$="/massabki-brothers"], [href$="/saint-marina-qadisha"], [href$="/abouna-yaacoub"], [href$="/blessed-fulton-sheen"], [href$="/all-saints-and-all-souls"])) > body:not(#_) > main.site-shell > .hero { --sky: halo; }
   body:not(#_) > main.site-shell:is(.gallery-page, .media-hub, :has(> .section > .news-feed, > .news-feed, .news-list)) > .hero { --sky: sunrise; }
   :root:has(> head > link[hreflang="en"]:is([href$="/history"], [href$="/maronite-history"], [href$="/saint-charbel"], [href$="/saint-charbel-encyclopedia"], [href$="/saint-charbel-tomb"], [href$="/saint-charbel-hermitage"], [href$="/saint-charbel-relics"], [href$="/saint-charbel-feast-day"], [href$="/saint-charbel-canonization"], [href$="/how-did-saint-charbel-die"])) > body:not(#_, .travel-page) > main.site-shell > .hero {
     --sky: chapel;
