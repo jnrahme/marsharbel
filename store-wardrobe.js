@@ -4,7 +4,7 @@
    The photographs, buttons and words of the page stay as they are; this file only watches them. Without WebGL2 nothing changes. */
 (() => {
   const { PI, sin, cos, exp, abs, min, max, round, floor, sqrt, sign, hypot, atan2 } = Math;
-  const calm = matchMedia('(prefers-reduced-motion: reduce)'), SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), paper = matchMedia('print,(forced-colors:active)'), SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
   const clamp = (v, a, b) => max(a, min(b, v)), mix = (a, b, k) => a + (b - a) * k, ease = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
   const unit = v => { const l = hypot(...v) || 1; return v.map(x => x / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
@@ -82,7 +82,7 @@
       rest[2 * p] = x; rest[2 * p + 1] = y; depth[p] = z; free[p] = loose;
     }
     for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) if (open[at(i, j)]) { const a = at(i, j), b = at(i + 1, j), c = at(i, j + 1), e = at(i + 1, j + 1); tie(a, b, 0); tie(a, c, 0); tie(b, e, 0); tie(c, e, 0); tie(a, e, 0); tie(b, c, 0); }
-    const strong = ties.length;
+
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) for (const [p, q] of [[1, 0], [0, 1]]) { const a = at(i, j), m = at(i + p, j + q), b = at(i + 2 * p, j + 2 * q); if (i + 2 * p < nx && j + 2 * q < ny && seen.has(min(a, m) * n + max(a, m)) && seen.has(min(m, b) * n + max(m, b))) ties.push([a, b, 1]); }
     // Where it is held: along the hanger, or by two clips.
     const held = new Float32Array(n);
@@ -106,7 +106,7 @@
       found.forEach(i => { known[i] = 1; });
     }
     const low = new Float32Array(n); for (let i = 0; i < n; i++) low[i] = clamp((-rest[i * 2 + 1] - k.drop) / ((k.low - k.top) * k.size), 0, 1);
-    return { nx, ny, n, area: [u0, v0, (nx - 1) * dx, (ny - 1) * dy], rest, depth, free, held, live, low, A, B, L, WA, WB, T, strong, ghosts: Uint16Array.from(ghosts) };
+    return { nx, ny, n, area: [u0, v0, (nx - 1) * dx, (ny - 1) * dy], rest, depth, free, held, live, low, A, B, L, WA, WB, T, ghosts: Uint16Array.from(ghosts) };
   }
 
   const MAX = min(innerWidth, innerHeight) < 600 ? 720 : 1080;
@@ -124,7 +124,7 @@
     try {
       if (navigator.connection?.saveData) return null;
       gl = canvas.getContext('webgl2', { alpha: false, antialias: true, failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' });
-      const d = gl.getExtension('WEBGL_debug_renderer_info');
+      const d = /WebKit/.test(navigator.userAgent) && gl.getExtension('WEBGL_debug_renderer_info');
       if (SOFT.test(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) || gl.isContextLost()) return null;
     } catch { return null; }
     const phone = min(innerWidth, innerHeight) < 600, coarse = phone;
@@ -437,7 +437,13 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       over(); const ext = gl.getExtension('KHR_parallel_shader_compile'); // Before the first program: only then does the card compile beside the page.
       const plates = Promise.all((garden ? [`garden/garden-${box.width > box.height ? 'wide' : 'tall'}`] : ['room/wall', 'room/floor']).map(n => picture(`/media/store/${n}.webp`))); plates.catch(() => {});
       P = { cloth: program(CLOTH), hat: program(HAT), solid: program(SOLID), room: program(ROOM), mote: program(MOTE), ...(garden ? { flora: program(FLORA), fly: program(FLY) } : { beam: program(BEAM), shaft: program(SHAFT), add: program(ADD) }) };
-      if (!ext) { gl.flush(); await new Promise(go => setTimeout(go, 200)); } // Firefox cannot say when it has compiled.
+      if (!ext) {
+        const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        gl.flush();
+        await new Promise(go => setTimeout(go, 190));
+        while (fence && !dead && !gl.isContextLost() && gl.getSyncParameter(fence, gl.SYNC_STATUS) !== gl.SIGNALED) await new Promise(go => setTimeout(go, 16));
+        if (fence) gl.deleteSync(fence);
+      }
       while (ext && Object.values(P).some(p => !gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR)) && !gl.isContextLost()) await new Promise(go => setTimeout(go, 12)); over();
       Object.values(P).forEach(p => put(good(p), UNIT));
       M.cloth = phone ? grid(44, 46) : grid(72, 74); M.shade = grid(26, 28); M.hat = grid(56, 46); M.page = grid(1, 1);
@@ -448,7 +454,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       const c = KINDS.pants.clips;
       M.pants = tubes([{ m: 1, sides: 14, path: curve(16, k => [(k - .5) * .37, -.092, 0, .0105 * (abs(k - .5) > .47 ? .86 : 1)]) }, ...[-c, c].flatMap(x => [{ m: 0, sides: 10, path: [[x - .0135, -.092, 0, .0128], [x + .0135, -.092, 0, .0128]] }, { m: 0, sides: 8, path: [[x, -.100, .012, .010, .5], [x, -.122, .046, .0135, .42], [x, -.145, .048, .0125, .42]] }, { m: 0, sides: 8, path: [[x, -.100, -.012, .010, .5], [x, -.122, -.031, .0135, .42], [x, -.145, -.034, .0125, .42]] }]), { m: 0, sides: 12, path: [[0, -.070, 0, .009], [0, -.092, 0, .0115]] }]);
       if (!garden) {
-        const top = .20, base = FLOOR, turned = [[0, base + .012, .062], [0, base + .05, .052], [0, base + .085, .033], [0, base + .13, .036], [0, base + .16, .0275], [0, -.62, .0245], [0, -.40, .0285], [0, -.37, .036], [0, -.34, .0285], [0, -.22, .031], [0, -.15, .044], [0, -.07, .044], [0, -.03, .03], [0, .05, .0235], [0, .09, .031], [0, .13, .034], [0, .165, .026], [0, .19, .012], [0, top, .002]];
+        const top = -.048, base = FLOOR, turned = [[0, base + .012, .062], [0, base + .05, .052], [0, base + .085, .033], [0, base + .13, .036], [0, base + .16, .0275], [0, -.62, .0245], [0, -.40, .0285], [0, -.37, .036], [0, -.34, .0285], [0, -.22, .031], [0, -.15, .044], [0, -.081, .044], [0, -.066, .04], [0, -.053, .028], [0, top, .002]];
         M.post = tubes([{ m: 2, sides: 22, path: turned.map(([x, y, r]) => [x, y, 0, r]) }, ...Array.from({ length: 4 }, (_, i) => { const a = i * PI / 2 + PI / 4; return { m: 1, sides: 12, path: curve(16, k => { const r = .02 + .30 * k; return [r * cos(a), base + .15 - .125 * ease(0, 1, k) + .02 * sin(k * PI) - .004, r * sin(a), mix(.022, .013, k) * (k > .97 ? .8 : 1)]; }) }; })]);
         M.arms = tubes(Array.from({ length: N }, (_, i) => {
           const a = i * STEP, cap = i === N - 1;
@@ -489,8 +495,10 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
           return [r * sin(a), mix(.039, -.007, k) + .009 * sin(k * PI) * sin(i * 2), r * cos(a), mix(.0145, .0085, k) * (k === 1 ? .45 : 1)];
         }) })));
       }
-      T.grain = texture(3, cloud(256), { inner: gl.R8, form: gl.RED, w: 256, h: 256, wrap: gl.REPEAT });
+      await new Promise(go => setTimeout(go, 0)); over();
+      T.grain = texture(3, cloud(192), { inner: gl.R8, form: gl.RED, w: 192, h: 192, wrap: gl.REPEAT });
       if (!garden) {
+        await new Promise(go => setTimeout(go, 0)); over();
         T.leaf = texture(7, leaves(), { wrap: gl.REPEAT });
         const [wall, ground] = await plates; over(); T.stone = texture(6, wall, { wrap: gl.REPEAT }); T.floor = texture(13, ground, { wrap: gl.REPEAT });
       }
@@ -631,7 +639,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       });
     }
     function paint() {
-      if (!ready || !box || gl.isContextLost()) return;
+      if (!ready || dead || !seen_ || document.hidden || !box || gl.isContextLost()) return;
       const px = clamp(devicePixelRatio || 1, 1.5, 2) * fine, W = max(2, round(box.width * px)), H = max(2, round(box.height * px)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
       { const q = W / box.width; keep = [words.left * q - 1, words.right * q + 1, H - words.top * q + 1, 46 * q]; }
       gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
@@ -671,7 +679,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
           tick = was = 0;
         }
       }
-      const elapsed = min(gap, .05), steps = busy || gap > .023 ? 1 : 2;
+      const elapsed = min(gap, .046), steps = busy && gap < .023 ? 1 : 2;
       for (let i = 0; i < steps; i++) step(min(.023, elapsed / steps));
       paint(); if (!still() && (awake > 0 || canvas.closest('.is-live'))) raf = requestAnimationFrame(frame); else last = 0; // Not while the photograph of the page is shown instead.
     }
@@ -717,8 +725,8 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       get front() { const g = items[ahead()]; return { key: g.key, sides: g.art.map(Boolean), stands: !g.next && !!shown(g) }; },
       get state() { return { ready, fine, busy, turnAt, want, cam: { ...cam }, items: items.map(g => [g.kind, g.key, g.spin, g.lift, !!g.net, g.fade, g.art.map(Boolean), !!shown(g)]) }; }
     };
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead) { dead = true; onLost?.(); } });
-    api.ready = Promise.resolve().then(build).then(() => { if (dead) return false; ready = true; paint(); onReady?.(); return true; }).catch(e => { if (!dead) { console.warn('wardrobe', e.message); dead = true; onLost?.(); } return false; });
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead) { dead = true; cancelAnimationFrame(raf); onLost?.(); } });
+    api.ready = Promise.resolve().then(build).then(() => { if (dead) return false; ready = true; onReady?.(); return true; }).catch(e => { if (!dead) { console.warn('wardrobe', e.message); api.destroy(); } return false; });
     return api;
   };
 
@@ -736,12 +744,12 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     if (!api) { canvas.remove(); return; }
     function plain() { // Back to the page as it was, whatever ended the scene. Once.
       if (end.signal.aborted) return;
-      end.abort(); shown = false; asked++; clearTimeout(late); clearTimeout(gaps); watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo'); canvas.remove(); delete section.wardrobe; api?.destroy();
+      end.abort(); cancelAnimationFrame(resize); shown = false; asked++; clearTimeout(late); clearTimeout(gaps); watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo'); canvas.remove(); delete section.wardrobe; api?.destroy();
     }
     const side = (piece, pattern, view) => Number(views(piece, pattern)[1]?.view === view);
     function right() { const { piece, pattern, view } = now(), g = api.front; return view === 'model' || g.key === `${piece}/${pattern}` && g.stands && g.sides[side(piece, pattern, view)]; }
     function check() { // The photograph of the page gives way only to a garment that shows what is chosen. A slow or missing picture brings the photograph back.
-      if (!shown) return;
+      if (!shown || paper.matches || calm.matches || navigator.connection?.saveData) return;
       if (right()) { clearTimeout(late); late = 0; section.classList.add('is-live'); } else late ||= setTimeout(() => { late = 0; if (shown && !right()) section.classList.remove('is-live'); }, 700);
     }
     const greet = () => { if (shown && inside && !met && was.piece) { met = true; api.enter(); } };
@@ -749,15 +757,16 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     let jobs = [];
     async function dress(i, piece, pattern, round) {
       const images = await Promise.all(views(piece, pattern).map(v => picture(v.src))).catch(() => null);
-      if (!images || round !== asked) return;
+      if (round !== asked) return;
+      if (!images) { jobs[i] = null; return; }
       const photos = await Promise.all(images.map(img => small(img).catch(() => null)));
-      if (round !== asked || photos.some(p => !p)) { photos.forEach(p => p?.close?.()); return; }
+      if (round !== asked || photos.some(p => !p)) { photos.forEach(p => p?.close?.()); if (round === asked) jobs[i] = null; return; }
       api.wear(i, piece, [photos[0], photos[1] || null], { key: `${piece}/${pattern}`, twirl: true });
       if (now().piece === piece && now().pattern === pattern) { greet(); close(); check(); }
     }
     async function follow() {
       const { piece, pattern, view } = now(), here = garden ? designs.indexOf(pattern) : kinds.indexOf(piece), fresh = garden ? piece !== was.piece : pattern !== was.pattern, first = !was.piece;
-      was = { piece, pattern, view }; api.choose(here); section.classList.toggle('is-photo', view === 'model');
+      was = { piece, pattern, view }; api.choose(here); section.classList.toggle('is-photo', view === 'model' && !calm.matches && !paper.matches);
       api.face(here, view !== 'model' && !!side(piece, pattern, view)); close(); check();
       if (fresh) {
         asked++; jobs = []; clearTimeout(gaps);
@@ -781,9 +790,25 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       const side = innerWidth > 860, text = section.querySelector('.collection-choices').getBoundingClientRect(), head = section.querySelector('.collection-heading').getBoundingClientRect();
       api.size({ width: r.width, height: high }, { x: s.left - r.left + (side && !garden ? r.width * .028 : 0), y: s.top - r.top, w: s.width, h: s.height }, { left: side && !garden ? max(text.right, head.right) - r.left - 14 : -200, right: side && garden ? text.left - r.left + 14 : r.width + 200, top: side ? -200 : head.bottom - r.top - 16 });
     }
-    const wide = new ResizeObserver(() => requestAnimationFrame(fit)); wide.observe(section); wide.observe(stage); fit();
-    const eye = new IntersectionObserver(l => { const e = l.at(-1); inside = e.intersectionRatio > .3 || e.intersectionRect.height > innerHeight * .45; api.look(e.isIntersecting); greet(); }, { threshold: [0, .1, .2, .3, .4, .5] }); eye.observe(canvas); watchers.push(seen, wide, eye);
-    on(document, 'visibilitychange', () => { if (!document.hidden) api.redraw(); }); on(calm, 'change', () => api.redraw());
+    let resize = 0, visible = false;
+    function watch() {
+      const photo = calm.matches || paper.matches || navigator.connection?.saveData;
+      if (photo) section.classList.remove('is-live', 'is-photo');
+      else section.classList.toggle('is-photo', now().view === 'model');
+      api.look(!photo && visible && !document.hidden && !document.documentElement.classList.contains('sc-menu-open'));
+    }
+    const wide = new ResizeObserver(() => { cancelAnimationFrame(resize); resize = requestAnimationFrame(fit); });
+    wide.observe(section); wide.observe(stage); fit();
+    const eye = new IntersectionObserver(l => {
+      const e = l.at(-1); visible = e.isIntersecting;
+      inside = e.intersectionRatio > .3 || e.intersectionRect.height > innerHeight * .45;
+      watch(); greet();
+    }, { rootMargin: '-60px', threshold: [0, .1, .2, .3, .4, .5] });
+    const menu = new MutationObserver(watch);
+    menu.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    eye.observe(canvas); watchers.push(seen, wide, eye, menu);
+    on(document, 'visibilitychange', watch); on(calm, 'change', watch); on(paper, 'change', watch);
+    if (navigator.connection?.addEventListener) on(navigator.connection, 'change', watch);
     // A hand turns the stand or draws the line; a tap turns the garment; a mouse that passes brushes the cloth.
     let held = null, over = null;
     on(stage, 'pointermove', e => { if (e.pointerType !== 'mouse' || !shown) return; const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (over) api.touch(x, y, x - over[0], y - over[1]); over = [x, y]; }); on(stage, 'pointerleave', () => { over = null; });
@@ -800,7 +825,14 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
   if (navigator.connection?.saveData) return;
   const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=2' });
   sheet.onload = () => document.querySelectorAll('.store-page .collection').forEach(section => {
-    const near = new IntersectionObserver(l => { if (l.some(e => e.isIntersecting)) { near.disconnect(); live(section); } }, { rootMargin: '700px 0px' }); near.observe(section);
+    let close = false;
+    const start = () => {
+      if (!close || calm.matches || paper.matches) return;
+      near.disconnect(); calm.removeEventListener('change', start); paper.removeEventListener('change', start);
+      live(section);
+    };
+    const near = new IntersectionObserver(l => { close = l.at(-1).isIntersecting; start(); }, { rootMargin: '700px 0px' });
+    near.observe(section); calm.addEventListener('change', start); paper.addEventListener('change', start);
   });
   document.head.append(sheet);
 })();

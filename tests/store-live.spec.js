@@ -21,6 +21,16 @@ test.beforeAll(async ({}, info) => {
 test.afterAll(() => browser?.close());
 test.beforeEach(({}, info) => { test.skip(info.project.name !== 'laptop', 'opens its own windows'); test.skip(!real, 'needs a real graphics card'); });
 
+// Ask the renderer for a stationary pose for pixel comparisons. A real OS motion
+// preference returns the ordinary photograph and is exercised separately.
+function atRest() {
+  let draw;
+  Object.defineProperty(window, 'scWardrobe', {
+    set(value) { draw = value; },
+    get() { return (canvas, options) => draw(canvas, { ...options, still: () => true }); }
+  });
+}
+
 async function open(info, size, hash, { routes = {}, before, by = browser } = {}) {
   const context = await by.newContext({ ...size, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }); await context.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'look' }; });
   await context.route(url => url.hostname !== '127.0.0.1', r => r.abort()); for (const [glob, answer] of Object.entries(routes)) await context.route(glob, answer);
@@ -81,7 +91,15 @@ test('on a model the enlarge button is there and works', async ({}, info) => {
 test('with less motion the next piece stands there, also after a look from near', async ({}, info) => {
   const at = await open(info, WIDE, 'clothing'), { section } = at; await wears(at, 'denim/charbel');
   await section.locator('.collection-zoom').click(); await at.page.waitForTimeout(700); await at.page.emulateMedia({ reducedMotion: 'reduce' });
-  await section.locator('button[data-piece="crew"]').click(); await wears(at, 'crew/charbel'); expect((await at.state()).items[1][5]).toBe(0); await at.end();
+  await section.locator('button[data-piece="crew"]').click();
+  await expect(section).not.toHaveClass(/is-live/);
+  await expect(section.locator('.collection-stage img')).toHaveCSS('opacity', '1');
+  await expect(section.locator('.collection-stage img')).toHaveAttribute('src', /crew-charbel-front/);
+  await at.page.emulateMedia({ reducedMotion: 'no-preference' });
+  await wears(at, 'crew/charbel');
+  await expect(section).toHaveClass(/is-live/);
+  await expect.poll(async () => (await at.state()).items[1][5]).toBeLessThan(.01);
+  await at.end();
 });
 
 test('pictures are given back after they are on the card, and an ended scene asks for nothing', async ({}, info) => {
@@ -111,7 +129,7 @@ const colours = (at, photo, spots) => at.page.screenshot().then(png => at.sectio
 test('from near the cloth shows its own print, not what hangs behind it', async ({}, info) => {
   test.setTimeout(120_000);
   for (const [hash, list] of [['clothing', [['denim', 'charbel', 'back', .42], ['crew', 'iron', 'front', .45], ['high-neck', 'charbel', 'back', .39], ['pants', 'charbel', 'front', .34]]], ['kids', [['baby', 'always', 'front', .34], ['baby', 'still', 'back', .24], ['toddler', 'always', 'front', .44]]]]) {
-    const at = await open(info, WIDE, hash, { before: () => { const real = window.matchMedia; window.matchMedia = q => /reduced-motion: reduce/.test(q) ? { matches: true, addEventListener() {}, removeEventListener() {} } : real.call(window, q); } }), { section, page } = at; await expect(section).toHaveClass(/is-live/, { timeout: 10000 });
+    const at = await open(info, WIDE, hash, { before: atRest }), { section, page } = at; await expect(section).toHaveClass(/is-live/, { timeout: 10000 });
     for (const [piece, design, view, y] of list) {
       await section.locator(`button[data-piece="${piece}"]`).click(); await section.locator('select').selectOption(design); await wears(at, `${piece}/${design}`); const other = view === 'back' && piece === 'baby', near = other ? .008 : .02; if (other) { await section.locator('.collection-flip').click(); await wears(at, `${piece}/${design}`, 1); }
       await section.evaluate(e => e.querySelector('.collection-stage').scrollIntoView({ block: 'center' })); await section.locator('.collection-zoom').click(); await page.waitForTimeout(400);
@@ -124,14 +142,11 @@ test('from near the cloth shows its own print, not what hangs behind it', async 
 
 test('Firefox draws the same stand and the same canopy', async ({}, info) => {
   test.skip(!fs.existsSync(firefox.executablePath()), 'needs the Firefox of Playwright'); test.setTimeout(90_000);
-  const still = () => { const real = window.matchMedia; window.matchMedia = q => /reduced-motion: reduce/.test(q) ? { matches: true, addEventListener() {}, removeEventListener() {} } : real.call(window, q); };
-  {
-    for (const [hash, top] of [['clothing', .08], ['kids', .10]]) { // The post and the roof stand here, above every garment.
-      const look = async by => { const at = await open(info, WIDE, hash, { by, before: still }); await expect(at.section).toHaveClass(/is-live/, { timeout: 15000 }); await at.page.waitForTimeout(2500); const png = (await at.page.screenshot()).toString('base64');
+  for (const [hash, top] of [['clothing', .08], ['kids', .10]]) { // The post and the roof stand here, above every garment.
+      const look = async by => { const at = await open(info, WIDE, hash, { by, before: atRest }); await expect(at.section).toHaveClass(/is-live/, { timeout: 15000 }); await at.page.waitForTimeout(2500); const png = (await at.page.screenshot()).toString('base64');
         const c = await at.section.evaluate(async (e, { png, top }) => { const img = new Image(); img.src = 'data:image/png;base64,' + png; await img.decode(); const c = document.createElement('canvas'); c.width = 40; c.height = 40; const s = e.querySelector('.collection-stage').getBoundingClientRect(), q = img.naturalWidth / innerWidth, w = s.width * .5; c.getContext('2d').drawImage(img, (s.left + s.width / 2 - w / 2) * q, Math.max(0, s.top + s.height * top) * q, w * q, s.height * .16 * q, 0, 0, 40, 40); return [...c.getContext('2d').getImageData(0, 0, 40, 40).data]; }, { png, top }); await at.end(); return c; };
       const [a, b] = [await look(browser), await withBrowser(firefox, look)]; let far = 0; for (let i = 0; i < a.length; i += 4) if (Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2])) > 48) far++;
       expect(far / 1600, hash).toBeLessThan(.06);
-    }
   }
 });
 
@@ -192,8 +207,8 @@ test('less motion in the middle of a new design leaves no picture behind on the 
   await expect.poll(() => page.evaluate(() => window.kept), { timeout: 9000 }).toBe(first); await at.end();
 });
 
-test('with less motion nothing stands there before its picture has come', async ({}, info) => {
-  const at = await open(info, PHONE, 'kids', { routes: { '**/baby-always-front.webp': () => {} }, before: () => { const real = window.matchMedia; window.matchMedia = q => /reduced-motion: reduce/.test(q) ? { matches: true, addEventListener() {}, removeEventListener() {} } : real.call(window, q); } });
+test('at rest nothing stands there before its picture has come', async ({}, info) => {
+  const at = await open(info, PHONE, 'kids', { routes: { '**/baby-always-front.webp': () => {} }, before: atRest });
   await expect.poll(async () => (await at.state())?.ready, { timeout: 10000 }).toBe(true); await at.page.waitForTimeout(800); const f = await at.front(); expect([f.key, f.stands]).toEqual(['', false]); await at.end();
 });
 
@@ -315,5 +330,71 @@ test('only the enlarged print holds the native 2700px photograph', async ({}, in
     await section.locator(close).click();
     await expect.poll(count).toBe(0);
   }
+  await at.end();
+});
+
+test('the margin, menu, printing and accessibility modes stop both drawings', async ({}, info) => {
+  const at = await open(info, WIDE, 'clothing', { before: () => {
+    const proto = WebGL2RenderingContext.prototype, draw = proto.drawElements;
+    window.framesDrawn = { clothing: 0, kids: 0 };
+    proto.drawElements = function (...args) {
+      const id = this.canvas.closest('.collection')?.id;
+      if (id) window.framesDrawn[id]++;
+      return draw.apply(this, args);
+    };
+  } });
+  const { page, section } = at;
+  await wears(at, 'denim/charbel');
+  const boundary = async y => {
+    await page.mouse.wheel(0, 1);
+    await page.evaluate(y => scrollBy({ top: document.querySelector('#kids').getBoundingClientRect().top - y, behavior: 'instant' }), y);
+    await page.waitForTimeout(300);
+  };
+  const activity = async () => {
+    await page.waitForTimeout(180);
+    const first = await page.evaluate(() => ({ ...window.framesDrawn }));
+    await page.waitForTimeout(320);
+    const next = await page.evaluate(() => window.framesDrawn);
+    return [next.clothing > first.clothing, next.kids > first.kids];
+  };
+  await boundary(384);
+  await expect(page.locator('#kids')).toHaveClass(/is-live/, { timeout: 10000 });
+  expect(await activity()).toEqual([true, true]);
+  await boundary(36);
+  expect(await activity()).toEqual([false, true]);
+  await boundary(384);
+  await page.evaluate(() => document.documentElement.classList.add('sc-menu-open'));
+  expect(await activity()).toEqual([false, false]);
+  await page.evaluate(() => document.documentElement.classList.remove('sc-menu-open'));
+  for (const mode of [{ media: 'print' }, { media: 'screen', forcedColors: 'active' }, { forcedColors: 'none', reducedMotion: 'reduce' }]) {
+    await page.emulateMedia(mode);
+    await expect(section).not.toHaveClass(/is-live/);
+    await expect(section.locator('.collection-stage img')).toHaveCSS('opacity', '1');
+    expect(await activity()).toEqual([false, false]);
+  }
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  expect(await activity()).toEqual([true, true]);
+  await at.end();
+});
+
+test('both stands reduce cloth work on long frames and recover', async ({}, info) => {
+  const at = await open(info, WIDE, 'clothing', { before: () => {
+    const frame = requestAnimationFrame;
+    // Feed long intervals to the cloth without tying the result to the test machine's speed.
+    let stamp = 0, time = 0;
+    window.requestAnimationFrame = fn => frame(t => {
+      if (stamp !== t) { stamp = t; time += window.slowStand ? 40 : 16.67; }
+      fn(time);
+    });
+  } });
+  await wears(at, 'denim/charbel');
+  await at.page.mouse.wheel(0, 1);
+  await at.page.evaluate(() => scrollBy({ top: document.querySelector('#kids').getBoundingClientRect().top - innerHeight / 2, behavior: 'instant' }));
+  await expect(at.page.locator('#kids')).toHaveClass(/is-live/, { timeout: 10000 });
+  const work = () => at.page.locator('.collection').evaluateAll(els => els.map(e => e.wardrobe.state.busy));
+  await at.page.evaluate(() => { window.slowStand = true; });
+  await expect.poll(work).toEqual([true, true]);
+  await at.page.evaluate(() => { window.slowStand = false; });
+  await expect.poll(work, { timeout: 10000 }).toEqual([false, false]);
   await at.end();
 });
