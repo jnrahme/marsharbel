@@ -6,6 +6,7 @@ checks key coverage, not translation quality or permission to publish a twin.
 """
 from collections import Counter
 import argparse
+from html import escape
 import json
 import re
 import subprocess
@@ -73,6 +74,46 @@ def film_shell_coverage(root,page,family,contract,soup,uncovered):
     counts.update(store_nav_wording(root,soup))
     if Counter(uncovered)!=counts:raise ValueError('film new-page exact uncovered/catalog counter mismatch')
     return True
+
+
+def verify_english_picture(root, page, served):
+    """Validate the exact figure before the renderer removes it from the pinned master."""
+    from check_i18n_policy import VisibleText
+    from i18n.page_pictures import FIGURE
+    path = root / 'locales/en/page-pictures-copy.json'
+    catalog = json.loads(path.read_text()) if path.exists() else {}
+    keys = catalog.get('pages', {}).get(page)
+    text = served.decode('utf-8')
+    if not keys and 'data-page-picture' not in text:
+        return
+    if not keys or text.count('data-page-picture') != 1:
+        raise ValueError('unexpected or missing English page picture')
+    source = (root / 'src/pages' / page).read_text()
+    original = FIGURE.findall(source)
+    figures = FIGURE.findall(text)
+    if len(original) != 1 or len(figures) != 1 or source.count('data-page-picture') != 1:
+        raise ValueError('expected one catalogued English figure in both template and page')
+    template = original[0]
+    parser = VisibleText()
+    parser.feed(template)
+    if parser.values != ['{{copy page-pictures ' + k + '}}' for k in keys]:
+        raise ValueError('unkeyed text or attribute in the picture template')
+    for key in keys:
+        value = catalog['copy'][key]
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError('empty English picture text')
+        template = template.replace('{{copy page-pictures ' + key + '}}', escape(value).replace('&#x27;', "'"))
+    # build-pages adds only the image shape class. Verify its dimensions too.
+    image = BeautifulSoup(template, 'html.parser').find('img')
+    if not image or int(image['height']) <= 0 or int(image['width']) <= 0:
+        raise ValueError('invalid page picture dimensions')
+    ratio = int(image['width']) / int(image['height'])
+    shape = 'is-portrait' if ratio < .9 else 'is-square-ish' if ratio <= 1.3 else None
+    if shape:
+        template = re.sub(r'\s*/>', ' class="' + shape + '"/>', template, count=1)
+    if figures != [template] or not BeautifulSoup(text, 'html.parser').select_one(
+            'main section.hero > figure[data-page-picture]'):
+        raise ValueError('English picture differs from its source or catalog')
 
 
 def verify_shared_controls(root, served):
@@ -194,7 +235,9 @@ def check_family(root, page, family, required):
         # as the builder. Later approved additions can move nth-of-type targets.
         sys.path.insert(0, str(root / 'scripts'))
         from i18n.keyed_master import apply_keyed_master
-        verify_shared_controls(root, master.read_bytes())
+        served = master.read_bytes()
+        verify_english_picture(root, page, served)
+        verify_shared_controls(root, served)
         raw, _, _ = apply_keyed_master(root, family, 'en')
         soup = BeautifulSoup(raw.decode('utf-8'), 'html.parser')
         covered = shared_form_labels(root, page, family, soup, required)
@@ -348,6 +391,24 @@ def candle_errors(root, page, candle, registry, base_registry):
     return errors
 
 
+def verify_store_slots(source):
+    title = '{{copy store title}}'
+    description = '{{copy store description}}'
+    url = 'https://marsharbel.com/store'
+    image = url + '-social.jpg'
+    calls = ['analytics',
+             f'head-social "website" "{title}" "{description}" "{url}" "{image}" "{title}" "{description}" "{image}"',
+             f'ld-webpage "{title}" "{description}" "{url}" "Home" "https://marsharbel.com/" "{{{{copy store crumb}}}}" "{url}"',
+             'head-font-preloads', 'skip-link', 'header-open-8', 'primary-nav', 'header-close-1',
+             'candle-designs', 'store-dialogs', 'footer-credit-a "Built for marsharbel.com."']
+    if re.findall(r'\{\{> ((?:\{\{copy store [\w.-]+\}\}|[^{}])*)\}\}', source) != calls:
+        return False
+    html = BeautifulSoup(source, 'html.parser')
+    alt = html.select('meta[property$=":alt"], meta[name$=":alt"]')
+    return (len(alt) == 1 and alt[0].get('property') == 'og:image:alt'
+            and alt[0].get('content') == '{{copy store morning.picture}}')
+
+
 def store_errors(root, registry, soup):
     """The English-only storefront is built from named template keys, not a mirror."""
     from check_i18n_policy import VisibleText
@@ -362,8 +423,8 @@ def store_errors(root, registry, soup):
     catalog = json.loads((root / 'locales/en/store-copy.json').read_text())['copy']
     source = (root / 'src/pages/store.html').read_text()
     dialogs = (root / 'src/components/store-dialogs.html').read_text()
-    if source.count('{{> store-dialogs}}') != 1:
-        return errors + ['store.html: expected one shared dialog fragment']
+    if not verify_store_slots(source) or '{{>' in dialogs:
+        return errors + ['store.html: unexpected store fragment, argument or social image description']
     source = source.replace('{{> store-dialogs}}', dialogs)
     token = re.compile(r'\{\{copy store ([a-zA-Z0-9.-]+)\}\}')
     if (not catalog or set(token.findall(source)) != set(catalog)

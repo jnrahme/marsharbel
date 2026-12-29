@@ -418,6 +418,37 @@ class NewPageLocales(unittest.TestCase):
 
 
 class SharedMasterCoverage(unittest.TestCase):
+    def test_picture_cannot_hide_words_or_an_extra_figure(self):
+        from check_new_page_locales import check_page
+        from unittest.mock import patch
+        from i18n.page_pictures import FIGURE
+        registry = json.loads((ROOT / 'locales/registry.json').read_text())
+        page = 'daily-prayer.html'
+        file = ROOT / page
+        source = ROOT / 'src/pages' / page
+        text = file.read_text()
+        figure = FIGURE.search(text)[0]
+        extra = '<p aria-label="Unkeyed">More words</p>'
+        read = Path.read_bytes
+        original = Path.read_text
+        def errors(changed, template=None):
+            def html(p, *args, **kwargs):
+                if p == file:
+                    return changed
+                if p == source and template is not None:
+                    return template
+                return original(p, *args, **kwargs)
+            with patch.object(Path, 'read_bytes', lambda p: changed.encode() if p == file else read(p)), \
+                    patch.object(Path, 'read_text', html):
+                return check_page(ROOT, page, registry, set())
+        self.assertEqual(errors(text), [])
+        changed = text.replace('</figcaption>', extra + '</figcaption>', 1)
+        self.assertTrue(errors(changed))
+        self.assertTrue(errors(changed, source.read_text().replace('</figcaption>', extra + '</figcaption>', 1)))
+        self.assertTrue(errors(text.replace('</main>', figure + '</main>')))
+        self.assertTrue(errors(text.replace(figure, '')))
+        self.assertTrue(errors(text.replace('annaya-in-winter-2012.webp', 'other.webp')))
+
     def test_encyclopedia_brand_mark_is_an_exact_header_occurrence(self):
         from bs4 import BeautifulSoup
         from check_new_page_locales import encyclopedia_mark
@@ -452,6 +483,15 @@ class SharedMasterCoverage(unittest.TestCase):
             for changed in ['{{copy store not-a-key}}', 'Hardcoded']:
                 template.write_text(source.replace('{{copy store tote.none}}', changed, 1))
                 self.assertTrue(errors())
+            cases = [('{{copy store morning.picture}}', 'New alt'),
+                     ('"website" "{{copy store title}}"', '"website" "Changed"'),
+                     ('Built for marsharbel.com.', 'Changed'),
+                     ('{{> skip-link}}', '{{> unknown}}')]
+            for before, after in cases:
+                with self.subTest(before=before), patch('subprocess.run'):
+                    self.assertIn(before, source)
+                    template.write_text(source.replace(before, after, 1))
+                    self.assertTrue(errors())
             template.write_text(source)
             catalog = root / 'locales/en/store-copy.json'
             data = json.loads(catalog.read_text())
