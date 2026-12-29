@@ -15,7 +15,8 @@ ENGLISH_DATES = frozenset(date(2026, 12, day).isoformat() for day in range(15, 3
     date(2027, 1, day).isoformat() for day in range(1, 32)) | frozenset(
     date(2027, 2, day).isoformat() for day in range(1, 29)) | frozenset(
     date(2027, 3, day).isoformat() for day in range(1, 32)) | frozenset(
-    date(2027, 4, day).isoformat() for day in range(1, 31))  # January to April 2027: AR and DE stay labeled English (Dec 26 rule)
+    date(2027, 4, day).isoformat() for day in range(1, 31)) | frozenset(
+    date(2027, 5, day).isoformat() for day in range(1, 32))  # January to May 2027: AR and DE stay labeled English (Dec 26 rule)
 
 
 def _prose(value):
