@@ -157,6 +157,8 @@ Use the actual PR base when checking added pages. Match each English binding aga
 
 For the one promotion from `main` at `93de999b`, Joey approved only the 16 verified URLs that were already published before the October 7 rule. Check their history and reviewed files against `3334e907`. Changed text, changed sources, deleted and reused URLs and new pages must pass the full catalog rule. Retain the encyclopedia's Arabic checks. This approval grants no translation or publication rights.
 
+Read added URLs from NUL-delimited Git output with rename detection off. Quoted or accented filenames must receive the same catalog checks.
+
 ## Public /store (hidden 2026-11-11, public 2026-12-24)
 
 `/store` is an indexable English page: `index,follow`, one canonical

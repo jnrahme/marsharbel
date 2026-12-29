@@ -344,6 +344,14 @@ def check(root, added, base_registry, *, base=None):
     return checked, errors
 
 
+def added_paths(root, base):
+    # Keep literal names even when Git would quote them, including UTF-8 slugs.
+    # A renamed public URL is a new page too.
+    raw = subprocess.check_output(['git', 'diff', '--no-renames', '--diff-filter=A',
+                                   '--name-only', '-z', base, 'HEAD'], cwd=root)
+    return [name.decode('utf-8') for name in raw.split(b'\0') if name]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base', required=True, help='trusted PR base commit SHA')
@@ -353,9 +361,7 @@ def main():
     try:
         base_registry = json.loads(subprocess.check_output(
             ['git', 'show', args.base+':locales/registry.json'], cwd=ROOT, text=True))
-        # No rename detection: a renamed public URL is a newly added page too.
-        added = subprocess.check_output(['git', 'diff', '--no-renames', '--diff-filter=A',
-            '--name-only', args.base, 'HEAD'], cwd=ROOT, text=True).splitlines()
+        added = added_paths(ROOT, args.base)
         checked, errors = check(ROOT, added, base_registry, base=args.base)
     except (subprocess.CalledProcessError, ValueError, OSError) as exc:
         print('New-page locale gate could not verify base: '+str(exc), file=sys.stderr)

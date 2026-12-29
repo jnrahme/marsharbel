@@ -536,3 +536,5 @@ Checking only the pinned master hid additions inside a marked figure. Checking o
 The first correction still missed labels that the clothing rail reads from data attributes and a duplicate social title. Check every runtime label in both the template and the page. Count every metadata occurrence before comparing values.
 
 The first promotion compared against an October 2 base, so 16 pages already live before the October 7 rule appeared new. The owner approved those exact paths on December 29. Reproduce their scope from Git, compare both committed and working files to the reviewed publication, and test a new page, an edit and a reused URL. A matching filename alone proves nothing about the current words.
+
+Git quoted an accented filename, so its reported name ended with a quote and the new-page check missed the HTML suffix. Use NUL-delimited names and test real additions and renames with Git quoting enabled.

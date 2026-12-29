@@ -6,7 +6,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
-from check_new_page_locales import check, required_locales, public_page
+from check_new_page_locales import added_paths, check, required_locales, public_page
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'scripts'))
@@ -412,7 +412,7 @@ class NewPageLocales(unittest.TestCase):
         base=git('rev-parse','HEAD')
         git('mv','new-page.html','renamed.html')
         git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','rename')
-        added=git('diff','--no-renames','--diff-filter=A','--name-only',base,'HEAD').splitlines()
+        added = added_paths(self.root, base)
         self.assertEqual(added,['renamed.html'])
         self.assertIn('register exactly one', self.errors(added)[0])
 
@@ -485,6 +485,18 @@ class PromotionCoverage(unittest.TestCase):
             family.assert_called_once_with(self.root, self.promo.ENCYCLOPEDIA, self.promo.FAMILY, {'ar'})
         self.assertEqual({e.split(':')[0] for e in errors}, {self.page, 'different.html'})
         self.assertTrue(all('register exactly one' in e for e in errors))
+
+    def test_git_quoted_names_still_get_checked(self):
+        self.git('config', 'core.quotePath', 'true')
+        added = {'prière.html', 'a "quoted" page.html'}
+        for path in added:
+            self.write(path, '<html lang="en"><p>New page</p></html>')
+        self.commit('new pages')
+        names = added_paths(self.root, self.verified)
+        self.assertEqual(set(names), added)
+        checked, errors = check(self.root, names, self.registry, base=self.verified)
+        self.assertEqual(set(checked), added)
+        self.assertEqual({e.split(':')[0] for e in errors}, added)
 
     def test_reader_text_and_story_data_must_match_in_both_sources(self):
         for path in (self.story, 'src/pages/' + self.story, 'marina-story-data.js'):
