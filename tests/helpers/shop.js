@@ -30,7 +30,7 @@ const picture = name => `https://cdn.shopify.com/s/files/1/0811/2481/9083/files/
 const id = (handle, size) => `gid://shopify/ProductVariant/${handle}${size && '/' + size}`;
 
 async function shop(page, { rows = CATALOG, currency = 'USD', closed = [], few = {}, page: pageSize = 100, name = 'Size', colorFirst = false, variantIds = {} } = {}) {
-  const s = { down: false, slow: 0, asked: [], carts: new Map(), rows, few, checkouts: 0 };
+  const s = { down: false, slow: 0, asked: [], carts: new Map(), made: 0, rows, few, checkouts: 0 };
   const key = (handle, size) => variantIds[handle + '/' + size] || id(handle, size);
   const variants = () => new Map(s.rows.flatMap(([handle, title, sizes, pictures, , off]) => Object.entries(sizes).map(([size, price]) => [key(handle, size), {
     id: key(handle, size), sku: s.skus?.[key(handle, size)] ?? 'TEST-' + key(handle, size), availableForSale: off !== 'off' && !closed.includes(key(handle, size)) && !closed.includes(handle), price: { amount: price.toFixed(1), currencyCode: currency },
@@ -43,9 +43,9 @@ async function shop(page, { rows = CATALOG, currency = 'USD', closed = [], few =
     cost: { subtotalAmount: { amount: String(cart.lines.reduce((sum, l) => sum + l.quantity * Number(variants().get(l.id)?.price.amount || 0), 0)), currencyCode: currency } },
     lines: { pageInfo: { hasNextPage: !!s.moreLines }, nodes: cart.lines.map(l => ({ id: `line-${l.id}`, quantity: l.quantity, merchandise: variants().get(l.id) })) }
   });
-  const fresh = () => { const cart = { id: `gid://shopify/Cart/${s.carts.size + 1}`, lines: [] }; s.carts.set(cart.id, cart); return cart; };
+  const fresh = () => { const cart = { id: `gid://shopify/Cart/${++s.made}`, lines: [] }; s.carts.set(cart.id, cart); return cart; };
   const plain = list => Object.fromEntries(list.map(l => [l.id.split('/').slice(4).join('/'), l.quantity])), first = () => (page.pages ? page.pages()[0] : page);
-  s.cart = async () => plain(await first().evaluate(() => { try { return JSON.parse(localStorage.getItem('storeTote2') || localStorage.getItem('storeTote') || '[]'); } catch { return []; } })); // What the visitor's tote holds.
+  s.cart = async () => (await first().evaluate(() => { try { return Object.keys(localStorage).filter(k => k.startsWith('storePiece:')).sort().map(k => JSON.parse(localStorage.getItem(k)).id); } catch { return []; } })).reduce((all, id) => { const key = id.split('/').slice(4).join('/'); all[key] = (all[key] || 0) + 1; return all; }, {}); // What the visitor's tote holds, piece by piece.
   s.bought = () => plain(s.carts.get(`gid://shopify/Cart/${s.last}`)?.lines || []); // What the checkout was opened with.
   function put(cart, lines) {
     const bad = lines.find(l => !variants().has(l.merchandiseId));
@@ -77,7 +77,7 @@ async function shop(page, { rows = CATALOG, currency = 'USD', closed = [], few =
         products: { pageInfo: { hasNextPage: from + pageSize < s.rows.length, endCursor: String(from + pageSize) }, nodes: nodes.map(product) }
       };
       s.catalog?.(data.products.nodes);
-    } else if (/query StoreCart/.test(query)) data = { cart: show(s.carts.get(String(variables.id).split('?')[0])) || null }; // A paid cart is forgotten.
+    } else if (/query StoreCart/.test(query)) data = Object.fromEntries(Object.entries(variables).map(([name, id]) => [name, s.carts.has(id.split('?')[0]) ? { id } : null])); // A paid cart is forgotten.
     else if (/cartCreate/.test(query)) { data = { change: put(fresh(), variables.input.lines) }; if (s.review && data.change.cart) data.change.cart = s.review(data.change.cart); }
     else throw new Error('the store asks for something it should not: ' + query.slice(0, 80));
     return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ data }) });
