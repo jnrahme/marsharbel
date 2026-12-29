@@ -98,3 +98,32 @@ test('scripture quotes name their public-domain translation', async ({ page }) =
   await page.goto('/prayer-library.html');
   await expect(page.locator('main')).toContainText(/Douay-Rheims/);
 });
+
+for (const [lang, prefix] of [['en', ''], ['ar', '/ar']]) {
+  test('every suggested search leads to a relevant prayer and Share opens in ' + lang, async ({ page }) => {
+    await page.goto(prefix + '/prayer-library');
+    const share = page.locator('.pv-head .share-trigger');
+    await expect(share).toHaveCount(1);
+    await expect(share).toHaveAccessibleName(lang === 'ar' ? /^مشاركة / : /^Share /);
+    await share.click();
+    await expect(share).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Escape');
+    await expect(share).toBeFocused();
+
+    const field = page.locator('#prayer-finder-q');
+    const examples = lang === 'ar' ? {
+      'مريض': 'the-sick', 'امتحانات': 'students', 'طلاب': 'students', 'قلق': 'anxiety',
+      'عائلة': 'family', 'مغفرة': '/ar/prayers', 'أعجوبة': 'a-miracle', 'عجيبة': 'a-miracle',
+      'مسبحة': 'rosary', 'شفاء': 'healing'
+    } : {
+      sick: 'the-sick', exams: 'students', students: 'students', anxiety: 'anxiety',
+      family: 'family', forgiveness: '/en/prayers', miracle: 'a-miracle', rosary: 'rosary', healing: 'healing'
+    };
+    for (const [term, destination] of Object.entries(examples)) {
+      await field.fill(term);
+      const matches = page.locator('#prayer-finder-grid h3 a:visible');
+      await expect.poll(() => matches.evaluateAll(links => links.map(a => a.pathname)), { message: term })
+        .toContainEqual(expect.stringContaining(destination));
+    }
+  });
+}
