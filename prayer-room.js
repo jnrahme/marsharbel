@@ -66,15 +66,15 @@ void main(){
   vec3 dusk=a*(1.06+.10*sin(uTime*.23))*(1.-.35*shadow);
   // Dawn or evening from the opening on the far side.
   vec2 w=vec2(p.x*uAsp,p.y);float slant=(w.x*.62-w.y*.78+.10)*3.1,beam=exp(-slant*slant)*rise(1.25,.1,w.x)*(.55+.6*cloud(w*3.+vec2(uTime*.05,uTime*.03)));
-  vec3 c=dusk*(1.-.25*damp)+alb*light*(1.-.35*damp)+min(spec,vec3(.55))+uSky*beam*uDawn*(.045+.13*dot(a,vec3(.33)));
+  vec3 c=dusk*(1.-.25*damp)+alb*light*(1.-.35*damp)+min(spec,vec3(.55))+uSky*beam*uDawn*(.070+.17*dot(a,vec3(.33)));
   for(int i=0;i<2;i++){vec4 g=uPlant[i],k=plant((uv+uEye.xy*(.56-.42)-g.xy)*vec2(uAsp,1.),g,float(i)*2.7,.4);if(k.a>.003){vec3 q=lin(k.rgb/k.a);q=mix(vec3(dot(q,vec3(.34,.5,.16))),q,.56)*vec3(.92,.86,.70);vec2 way=(uv-uWick.xy)*vec2(uAsp,1.);q=q*vec3(.62,.72,.84)*(.18+.18*uDawn)+(q*vec3(1.,.66,.34)+vec3(.05,.035,.0)*k.a)*uLit*flick*.26/(dot(way,way)+.12);c=mix(c,q,k.a);}}
   // The one who prays.
-  vec2 m=(uv+uEye.xy*(.60-.42)-uMonkAt.xy)/uMonkAt.zw;m.x+=(1.-m.y)*.0045*sin(uTime*.7);m.y+=(1.-m.y)*(.0060*sin(uTime*1.35)+.0025*sin(uTime*.61));
+  vec2 m=(uv+uEye.xy*(.60-.42)-uMonkAt.xy)/uMonkAt.zw;m.x+=(1.-m.y)*.0060*sin(uTime*.7)+rise(.45,.05,m.y)*.0045*sin(uTime*.7-.7);m.y+=(1.-m.y)*(.0085*sin(uTime*1.25)+.0030*sin(uTime*.61));
   vec2 mx=dFdx(m)*.7071,my=dFdy(m)*.7071;float shade=1.;{vec2 q=(uv-uMonkAt.xy-uMonkAt.zw*vec2(.44,.985))/uMonkAt.zw;shade=1.-.72*exp(-dot(q*vec2(1.7,9.),q*vec2(1.7,9.)));}c*=mix(1.,shade,step(d,.93));
   if(m.x>.004&&m.x<.996&&m.y>.004&&m.y<.996){vec4 k=textureGrad(uMonk,m,mx,my);k*=rise(0.,.02,min(min(m.x,1.-m.x),min(m.y,1.02-m.y)));vec3 q=lin(k.rgb/max(k.a,.003));float edge=dot(q,vec3(.4,.45,.15));q=mix(vec3(dot(q,vec3(.34,.5,.16))),q,.45)*vec3(.62,.60,.62);q=q*vec3(.86,.95,1.12)*(.95+.35*uDawn)+q*uLit*flick*vec3(3.1,2.05,1.3)+vec3(1.,.52,.2)*edge*uLit*(flick*.20+(flick-.9)*1.1);c=mix(c,q,rise(.02,.98,k.a));}
   // Flames, their wax and their air.
   float px=uSize.y;vec2 q=(uv+uEye.xy*(uWick.z-.42)-uWick.xy)/uWick.w;q.x*=uAsp;c+=fire(vec2(q.x,-q.y),1.,uLit)*1.25;
-  float near=length(q*vec2(1.,1.)+vec2(0.,.5));c+=vec3(1.,.50,.17)*uLit*flick*(.085/(near*near*.22+1.)+(.012+.040*air*air)/(near*near*.010+1.)*(.75+.5*cloud(uv*vec2(uAsp,1.)*3.+vec2(uTime*.03,-uTime*.05))));
+  float near=length(q*vec2(1.,1.)+vec2(0.,.5));c+=vec3(1.,.50,.17)*uLit*flick*(.085/(near*near*.22+1.)+(.012+.085*air*air)/(near*near*.010+1.)*(.75+.5*cloud(uv*vec2(uAsp,1.)*3.+vec2(uTime*.03,-uTime*.05))));
   for(int i=0;i<10;i++){vec4 f=uFire[i];if(f.z<=0.)continue;float ww=uWick.w*(.185+.03*sin(float(i)*2.4)),side=sign(uWick.x-f.x+.0001);vec2 r=uv+uEye.xy*(uWick.z-.42)-f.xy;r.x*=uAsp;if(abs(r.x)>uWick.w*4.||abs(r.y)>uWick.w*4.)continue;
     c*=1.-.62*exp(-dot(r*vec2(.62,2.1)/ww,r*vec2(.62,2.1)/ww));float k=clamp(-r.y/f.z,0.,1.),w0=ww*(1.+.13*(1.-k)*(1.-k)+.07*(soft(vec2(k*7.+float(i)*5.,r.x>0.?3.:9.))-.5)),x=r.x/w0,arc=sqrt(max(0.,1.-x*x))*ww*.34,e=1.6/px;
     float body=rise(w0+e,w0-e,abs(r.x))*rise(arc+e,arc-e,r.y)*rise(-f.z-arc-e,-f.z-arc+e,r.y),pool=rise(e,-e,length(vec2(r.x,(r.y+f.z)*2.94))-ww*.96),way=length((uWick.xy-f.xy)*vec2(uAsp,1.));
@@ -87,7 +87,8 @@ void main(){
     c+=vec3(1.,.66,.34)*a0*rise(.14,.38,uv.y)*(uLit*.075/(r2*3.+.10)+uDawn*beam*.30);}
   c*=1.-.30*rise(.45,1.15,length((s-vec2(.56,.42))*vec2(1.1,1.)));
   c*=mix(1.,uWide>.5?rise(-.35,.62,uFlip>.5?1.-s.x:s.x):rise(1.35,.55,s.y),.72)*mix(.50,1.,rise(1.,uWide>.5?.84:.90,s.y)); // Quiet where the words and the menu stand.
-  if(uFit.y<0.)c=mix(vec3(.005,.003,.002),c,rise(0.,.18,uv.y)); // A room higher than the picture: above it the rock goes on in the dark.
+  if(uFit.y<0.)c=mix(vec3(.005,.003,.002),c,rise(0.,.18,uv.y)); // A room higher than the picture: above it the rock goes on in the dark, below it the floor.
+  c=mix(c,vec3(.0026,.0014,.0008),rise(.955,1.02,uv.y));
   c=c/(1.+c*.32);o=vec4(pow(max(c,0.),vec3(1./2.2))+(h2(gl_FragCoord.xy)-.5)/255.,1.);
 }`;
 
@@ -121,8 +122,8 @@ void main(){
   }
   function draw() {
     const px = min(clamp(devicePixelRatio || 1, 1, innerWidth < 700 ? 1.4 : 1.6), sqrt(2.6e6 / max(1, box.clientWidth * box.clientHeight))) * fine, w = max(2, round(box.clientWidth * px)), h = max(2, round(box.clientHeight * px)); if (w !== W || h !== H) { canvas.width = W = w; canvas.height = H = h; } gl.viewport(0, 0, W, H);
-    const A = sizes.plate, B = W / H, cw = max(kind === 'wide' ? .55 : .76, min(B / A, 1) * .962), ch = cw * A / B, focus = kind === 'wide' ? .60 : .56; // The picture covers the room; cross and lamp stay in it.
-    const x0 = clamp((kind === 'wide' ? .62 : .52) - cw * focus, .012, .988 - cw), y0 = (kind === 'tall' ? .945 : .978) - ch, fires = new Float32Array(40);
+    const A = sizes.plate, B = W / H, low = kind === 'wide' && innerWidth >= 980 && innerHeight <= 900, cw = low ? min(.89, box.clientWidth / (A * 1.117 * innerHeight)) : max(kind === 'wide' ? .55 : .76, min(B / A, 1) * .962), ch = cw * A / B, focus = kind === 'wide' ? .60 : .56; // The picture covers the room; cross and lamp stay in it.
+    const x0 = clamp(low ? .035 : (kind === 'wide' ? .62 : .52) - cw * focus, .012, .988 - cw), y0 = max((kind === 'tall' ? .995 : .978) - ch, low ? at.wick[1] - .9 * innerHeight / box.clientHeight * ch : -9), fires = new Float32Array(40);
     for (let i = 0; i < day; i++) { const [x, y, high] = at.candles[i]; fires.set([x, y, high, ease(1.6 + i * .42, 2.5 + i * .42, begun)], i * 4); }
     const m = at.monk, mh = m[2], mw = mh * sizes.monk / A, u = (k, ...v) => { const l = prog.at[k] ??= gl.getUniformLocation(prog, k); if (l) gl[`uniform${v.length}f`](l, ...v); };
     gl.useProgram(prog); for (const [k, i] of [['uPlate', 0], ['uDeep', 1], ['uMonk', 2], ['uGreen', 3]]) gl.uniform1i(prog.at[k] ??= gl.getUniformLocation(prog, k), i);

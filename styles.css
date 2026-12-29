@@ -3707,20 +3707,21 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
   :root:not(:has(> body > main > .prayer-valley)):is(:has(> body > main.prayer-page > .hero), :has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"]))):not(.sc-menu-afloat, .sc-menu-open) > body:not(#_#_) > .topbar { --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important; }
   :is(main.prayer-page, :root:has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"])) main.site-shell):not(#_#_, :has(> .prayer-valley)) > .hero {
     --theme-button: #7d5c2f; --theme-button-end: #5c411d; --theme-button-ink: #fff7e3; /* The first button is bronze on the page and gold on the glass: grey looked switched off. */
-    --room: 1; --room-shape: tall; --lead: calc(var(--bar, 0px) + 1.5rem); display: grid; grid-template: auto auto min(62vw, 31svh) / minmax(0, 1fr); gap: 0; padding-block: var(--lead) 1rem;
+    --room: 1; --room-shape: tall; --lead: calc(var(--bar, 0px) + 1.5rem); --see: min(62vw, 31svh); display: grid; grid-template: auto auto / minmax(0, 1fr); gap: 0; padding-block: var(--lead) 1.25rem;
     &::after, > .prayer-room {
-      position: absolute; z-index: -3; grid-area: 1 / 1 / 4 / 2; inset: calc(-1 * var(--lead)) calc(50% - 50vw) 0; width: auto; height: auto; margin: 0; pointer-events: none;
-      background: linear-gradient(rgba(13, 10, 8, .5), rgba(13, 10, 8, 0) 60%), #110d0a url(/media/prayer/cave-tall.webp) 52% calc(100% + 1.75rem) / cover no-repeat;
-      -webkit-mask: linear-gradient(#000 calc(100% - 3.75rem), transparent calc(100% - .5rem)); mask: linear-gradient(#000 calc(100% - 3.75rem), transparent calc(100% - .5rem));
+      position: absolute; z-index: -3; grid-area: 1 / 1 / 3 / 2; inset: calc(-1 * var(--lead)) calc(50% - 50vw) -3.25rem; width: auto; height: auto; margin: 0; pointer-events: none;
+      background: linear-gradient(rgba(13, 10, 8, .5), rgba(13, 10, 8, 0) 60%), #110d0a url(/media/prayer/cave-tall.webp) 52% 100% / cover no-repeat;
+      -webkit-mask: linear-gradient(#000 calc(100% - 2.25rem), transparent); mask: linear-gradient(#000 calc(100% - 2.25rem), transparent);
     }
-    &::before { content: ""; position: static; grid-area: 3 / 1 / 4 / 2; width: auto; height: auto; background: none; } /* Keeps the row of the picture free. */
+    /* The words lie on light glass that begins over the floor of the cave: the lamp shines through its upper edge. */
+    &::before { content: ""; position: absolute; z-index: -1; grid-area: 3 / 1 / auto / 2; inset: -1.25rem max(-.75rem, 50% - 50vw + .35rem) 0; width: auto; height: auto; border: 1px solid rgba(255, 250, 240, .72); border-inline-end-color: rgba(255, 214, 150, .8); border-radius: 1.5rem; background: linear-gradient(rgba(250, 243, 231, .74), rgba(247, 239, 226, .84) 5rem); box-shadow: 0 1.25rem 3rem rgba(60, 42, 22, .18), inset 0 1px 0 rgba(255, 255, 255, .75); -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25); pointer-events: none; }
     > .prayer-room { z-index: -2; background: none; opacity: 0; transition: opacity .9s; }
     > .prayer-room.is-lit { opacity: 1; }
     > .prayer-room canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
     [dir="rtl"] &::after { transform: scaleX(-1); }
     > :where(:not(.prayer-room)) { grid-column: 1; margin-block: 0 1rem; }
     > .kicker { grid-row: 1; justify-self: start; margin-block: 0; font-size: .8125rem; color: #e6c98d; --theme-line: rgba(211, 178, 110, .5); text-shadow: 0 1px 1rem rgba(10, 8, 6, .8); }
-    > h1 { position: relative; grid-row: 2; max-width: none; padding-inline-end: max(0px, 100% - 16ch); margin-block: 1rem; font-size: clamp(min(2.5rem, 15.5vw), 4.6vw, 4rem); line-height: 1.04; color: #fff7e3; text-shadow: 0 1px 1rem rgba(10, 8, 6, .8); }
+    > h1 { position: relative; grid-row: 2; max-width: none; padding-inline-end: max(0px, 100% - 16ch); margin-block: 1rem calc(1.25rem + var(--see)); font-size: clamp(min(2.5rem, 15.5vw), 4.6vw, 4rem); line-height: 1.04; color: #fff7e3; text-shadow: 0 1px 1rem rgba(10, 8, 6, .8); }
     > h1::before { content: ""; position: absolute; z-index: -1; inset: -14rem calc(50% - 50vw) -3.5rem; background: linear-gradient(rgba(13, 10, 8, .76) calc(100% - 3.5rem), rgba(13, 10, 8, 0)); pointer-events: none; } /* The dark above the lamp. It ends with the title, however long that is: every letter can be read whatever the light does. */
     > .hero-figure { position: static; max-inline-size: 44rem; margin-block: 0 1rem; }
     > .hero-figure > figcaption { font-size: .8125rem; }
@@ -3736,7 +3737,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
     }
     @media (min-aspect-ratio: 1 / 1), (min-width: 37.5em) { --room-shape: wide; &::after { background: linear-gradient(rgba(13, 10, 8, .5), rgba(13, 10, 8, 0) 60%), #110d0a url(/media/prayer/cave-wide.webp) 60% 96% / cover no-repeat; } }
     @media (min-width: 37.5em) and (width < 61.25em) { /* A tablet: the dark belongs to the title's side, so that the whole cross can be seen beside it. */
-      grid-template-rows: auto auto min(46vw, 34svh);
+      --see: min(46vw, 34svh);
       > h1::before { background: linear-gradient(90deg, rgba(13, 10, 8, .74) 48%, rgba(13, 10, 8, 0) 82%); -webkit-mask: linear-gradient(#000 calc(100% - 5rem), transparent); mask: linear-gradient(#000 calc(100% - 5rem), transparent); }
       [dir="rtl"] & > h1::before { background: linear-gradient(270deg, rgba(13, 10, 8, .74) 48%, rgba(13, 10, 8, 0) 82%); }
     }
@@ -3744,8 +3745,9 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
       /* Rows: small line, title, up to ten blocks of words on the glass, free floor, the page's own picture below the room (about 30rem). */
       --room-shape: wide; --lead: calc(var(--bar, 0px) + 2.5rem); --high: max(40rem, min(94svh, 54vw)); --col: max(40%, min(45%, 26rem)); min-height: var(--high); padding-block-end: 3rem; grid-template: auto auto repeat(10, max-content) minmax(5.5rem, 1fr) auto / minmax(0, var(--col)) minmax(0, 1fr); /* The words leave the one who prays free. */
       &:has(> .hero-figure) { min-height: calc(var(--high) + 30rem); }
-      &::after, > .prayer-room { grid-area: 1 / 1 / 14 / 3; -webkit-mask: linear-gradient(#000 calc(100% - 3.25rem), transparent); mask: linear-gradient(#000 calc(100% - 3.25rem), transparent); }
+      &::after, > .prayer-room { grid-area: 1 / 1 / 14 / 3; inset-block-end: 0; -webkit-mask: linear-gradient(#000 calc(100% - 3.25rem), transparent); mask: linear-gradient(#000 calc(100% - 3.25rem), transparent); }
       &::after { background: linear-gradient(90deg, rgba(13, 10, 8, .72), rgba(13, 10, 8, 0) 58%), #110d0a url(/media/prayer/cave-wide.webp) 60% 96% / cover no-repeat; }
+      > h1 { margin-block-end: 1rem; }
       &::before { position: absolute; inset: 0; z-index: -1; grid-area: 3 / 1 / 13 / 2; border: 1px solid rgba(255, 226, 170, .2); border-block-start-color: rgba(255, 236, 200, .42); border-radius: 1.5rem; background: linear-gradient(100deg, rgba(30, 23, 17, .66), rgba(46, 33, 22, .5)); box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 240, 210, .16); -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25); pointer-events: none; border-inline-end-color: rgba(255, 206, 132, .42); }
       [dir="rtl"] &::before { background: linear-gradient(260deg, rgba(30, 23, 17, .66), rgba(46, 33, 22, .5)); }
       > :not(.hero-figure) :is(.btn.subtle:not(.read-aloud-btn), .share-btn), > .share-btn { background: rgba(255, 247, 227, .08); border: 1px solid rgba(255, 226, 170, .38); color: #fff7e3; &:not(:focus-visible) { box-shadow: none; } &:hover { background: rgba(255, 247, 227, .18); border-color: rgba(255, 236, 200, .62); } } /* Clear glass: only the next step is gold. */
@@ -3758,6 +3760,12 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
       > .scripture-quote :is(blockquote, p, figcaption, cite), > .scripture-quote > .scripture-note { color: inherit; }
       > :not(.hero-figure) :focus-visible { outline: 3px solid #fff7e3; outline-offset: 3px; box-shadow: 0 0 0 6px #17120d; }
       > .hero-figure.hero-figure { grid-area: 14 / 1 / 15 / 3; justify-self: center; width: min(100%, 44rem); margin-block: 2.5rem 0; }
+      @media (max-height: 56.25em) { /* A laptop: the lamp stays in the first window however long the words are. Below the picture the floor goes on in the dark. prayer-room.js reckons the same. */
+        --lead: calc(var(--bar, 0px) + 1.75rem);
+        > h1 { font-size: clamp(2.5rem, 3.9vw, 3.75rem); margin-block: .75rem; }
+        > h1 + :not(.kicker, .hero-figure, .prayer-room) { margin-block-start: 1.25rem; }
+        &::after { background: linear-gradient(90deg, rgba(13, 10, 8, .72), rgba(13, 10, 8, 0) 58%), linear-gradient(rgba(17, 13, 10, 0), #110d0a) 0 calc(90svh + max(12.2vw, 21.7svh) - 3.5rem) / 100% 3.5rem no-repeat, url(/media/prayer/cave-wide.webp) 33% min(96%, 0px, calc(90svh - 50.8vw)) / max(112%, 198.4svh) auto no-repeat, #110d0a; }
+      }
     }
   }
 }

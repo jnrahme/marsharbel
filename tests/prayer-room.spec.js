@@ -64,10 +64,10 @@ for (let part = 0; part < 6; part++) test(`every prayer page opens in the cave o
     const [a, al, at0, ar, ab] = all.boxes[i], [b, bl, bt, br, bb] = all.boxes[k];
     expect(ar <= bl + 1 || br <= al + 1 || ab <= bt + 1 || bb <= at0 + 1, `${route}: ${a} and ${b} lie on each other`).toBe(true);
   }
-  // Narrow windows: the title stands in the picture, the first words below it. Wide windows: all words in the room, its own picture below.
+  // Narrow windows: the title stands in the picture, the words on the glass that begins over its lower edge. Wide windows: all words in the room, its own picture below.
   const room = all.top + all.high, words = all.boxes.filter(([name]) => !/^(H1|SPAN\.kicker|FIGURE)/.test(name)), figure = all.boxes.find(([name]) => /^FIGURE/.test(name));
   if (wide(page)) { for (const w of words) expect(w[4], w[0]).toBeLessThanOrEqual(room - 40); if (figure) expect(figure[2]).toBeGreaterThanOrEqual(room); }
-  else expect(words[0][2], route).toBeGreaterThanOrEqual(room - 2);
+  else { expect(words[0][2], route + ': the glass lies over the edge of the picture, the words below its lamp').toBeGreaterThanOrEqual(room - 54); expect(words[0][2], route).toBeLessThanOrEqual(room); }
  });
 });
 
