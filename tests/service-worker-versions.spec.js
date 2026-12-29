@@ -13,7 +13,7 @@ const isFile = file => existsSync(file) && statSync(file).isFile();
 // `sent` lists the files that went out with their bytes, `asked` the questions for a version alone.
 function liveLikeServer() {
   const changed = new Map(), sent = [], asked = [], link = { down: false };
-  const overrides = new Map(), requests = [];
+  const overrides = new Map(), requests = [], types = { ...TYPES };
   const server = createServer((req, res) => {
     // setOffline does not stop what the service worker itself fetches, so the server has to hang up too.
     const name = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -28,14 +28,14 @@ function liveLikeServer() {
     const file = [name, `${name}.html`, path.join(name, 'index.html')].map(p => path.join(ROOT, p)).find(isFile);
     if (!file) { res.writeHead(404); return res.end(); }
     const body = Buffer.concat([readFileSync(file), Buffer.from(changed.get(name) || '')]);
-    const headers = { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache, must-revalidate',
+    const headers = { 'Content-Type': types[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache, must-revalidate',
       ETag: `"${createHash('sha256').update(body).digest('hex').slice(0, 16)};br"`, 'Content-Length': body.length };
     if (/\.(css|js)$/.test(name) && name !== '/service-worker.js') (req.method === 'HEAD' ? asked : sent).push(name);
     if (new URL(req.url, 'http://x').searchParams.has('uncached')) headers['Cache-Control'] = 'private, no-store, max-age=0';
     res.writeHead(200, headers);
     res.end(req.method === 'HEAD' ? undefined : body);
   });
-  return { server, changed, sent, asked, link, overrides, requests };
+  return { server, changed, sent, asked, link, overrides, requests, types };
 }
 
 test.describe('scripts and styles in the service worker', () => {
@@ -201,7 +201,7 @@ test.describe('scripts and styles in the service worker', () => {
       ['/daily-prayer-result?confirmation=fixture', {}], ['/public.json?token=fixture', {}],
       ['/csp-report.php', {}], ['/private.json', { cache: 'private, max-age=600' }],
       ['/volatile.json', { cache: 'max-age=0, no-store' }], ['/wrong.json', { type: 'text/html' }],
-      ['/partial.json', { status: 206 }], ['/authorized.json', {}], ['/failed.json', { status: 503 }]
+      ['/wrong.js', { type: 'text/plain' }], ['/partial.json', { status: 206 }], ['/authorized.json', {}], ['/failed.json', { status: 503 }]
     ];
     for (const [address, reply] of cases) {
       const name = address.split('?')[0];
@@ -224,11 +224,10 @@ test.describe('scripts and styles in the service worker', () => {
     await expect.poll(() => page.evaluate(async () => !!await caches.match('/public.json'))).toBe(false);
   });
 
-  test('a challenged first install stops before requesting the asset list', async ({ page }) => {
+  const installFromBlank = async page => {
     live.overrides.set('/blank', { body: '<title>Install test</title>' });
-    live.overrides.set('/', { body: '<title>Security verification</title>' });
     await page.goto(base + '/blank');
-    const state = await page.evaluate(async () => {
+    return page.evaluate(async () => {
       const registration = await navigator.serviceWorker.register('/service-worker.js');
       const worker = registration.installing;
       if (!worker) return registration.active ? 'activated' : 'redundant';
@@ -240,6 +239,28 @@ test.describe('scripts and styles in the service worker', () => {
         check();
       });
     });
+  };
+
+  test('Hostinger JavaScript installs offline and reuses the confirmed version', async ({ page }) => {
+    live.types['.js'] = 'application/x-javascript; charset=UTF-8';
+    expect(await installFromBlank(page)).toBe('activated');
+    await page.waitForFunction(() => navigator.serviceWorker.controller);
+    const script = '/menu-words.js';
+    const cached = () => page.evaluate(async name => (await caches.match(name))?.headers.get('content-type'), script);
+    expect(await cached()).toBe(live.types['.js']);
+    live.requests.length = 0;
+    const read = () => page.evaluate(name => fetch(name).then(r => r.status).catch(() => 0), script);
+    expect(await read()).toBe(200);
+    expect(live.requests.filter(([, name]) => name === script)).toEqual([['HEAD', script]]);
+    live.overrides.set(script, { type: 'text/html', body: '<title>Security verification</title>' });
+    expect(await read()).toBe(0);
+    expect(await cached()).toBe(live.types['.js']);
+    expect(live.requests.filter(([, name]) => name === script)).toEqual([['HEAD', script], ['HEAD', script]]);
+  });
+
+  test('a challenged first install stops before requesting the asset list', async ({ page }) => {
+    live.overrides.set('/', { body: '<title>Security verification</title>' });
+    const state = await installFromBlank(page);
     expect(state).toBe('redundant');
     expect(live.sent).toEqual([]);
     expect(await page.evaluate(async () => !!await caches.match('/'))).toBe(false);

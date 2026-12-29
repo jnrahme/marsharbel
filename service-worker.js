@@ -40,7 +40,11 @@ const isPublic = response => response.status === 200 && !response.redirected &&
 const rightType = (url, response) => {
   const type = (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
   if (isPage(url)) return type === 'text/html';
-  if (isCode(url)) return /\.css$/i.test(url.pathname) ? type === 'text/css' : /^(?:text|application)\/(?:java|ecma)script$/.test(type);
+  if (isCode(url)) {
+    if (/\.css$/i.test(url.pathname)) return type === 'text/css';
+    // Hostinger sends this legacy JavaScript type on both GET and HEAD.
+    return type === 'application/x-javascript' || /^(?:text|application)\/(?:java|ecma)script$/.test(type);
+  }
   if (/\.(?:json|webmanifest)$/i.test(url.pathname)) return /^application\/(?:manifest\+)?json$/.test(type);
   return !!type && type !== 'text/html' && type !== 'application/xhtml+xml';
 };
