@@ -77,6 +77,17 @@ No passwords, tokens, keys, or credentials in the repo - ever. The repo is publi
 - Original content only - nothing copied from competitors, no thin or AI-looking pages.
 - Translations mirror the English page exactly; only the text changes.
 
+## Living scenes (Joey, 2026-12-29)
+
+Joey wants every prayer page and nearly every other page beautifully animated, and the pictures real enough to be photographs. This replaces the older line that prayer pages stand still and that no generated picture stands on a page: scenes *behind* the words may be generated, documentary pictures *in* the pages may not.
+
+- The contract is `docs/specs/vigil-visual-revamp.md`, Parts 6 and 7: which page opens with what is decided by the stylesheet (`--room`, `--sky`), the script only adds light.
+- Saint Charbel was a real man: he is always painted, never shown in a picture that could pass for a photograph. Unknown monks are seen from behind. The page says that the mountain of caves is a scene of a personal dream. Generated scenes are listed in `docs/seo/photo-rights-registry.md`.
+- The still picture in the stylesheet is complete before the first paint, without scripts, without a graphics card, with Save-Data and with less motion. When the scene comes, no word moves.
+- Words stand on their own dark or light ground that belongs to them, above the moving picture. Measure every letter with `tests/helpers/letters.js`, in letters of 100 and 200 percent, while the scene moves.
+- One `stop()` ends a scene and gives everything back: lost card, forced colors, Save-Data. Frames only while the scene is in view, the tab is shown and the menu is closed.
+- Look at every scene in Chromium on a real card, in Firefox and in WebKit. All three have drawn something else than the others.
+
 ## Fact-checking
 
 Re-derive factual claims from primary sources before shipping (Holy See, whc.unesco.org, etc.). Do not ship claims from memory or from competitor sites.

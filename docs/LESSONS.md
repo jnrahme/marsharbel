@@ -568,3 +568,14 @@ Append new rows at the bottom. Dates are ET.
 - Checking whether a verification widget ran missed the account client starting before the paused sign-in check. The same initialization read account storage on three public forms. Check client creation and account-storage access separately from the widget and the public submission endpoints.
 - I accepted a feedback dropdown based on scroll measurements. The push check flagged the ellipsis and Firefox still clipped the selection without it. Shorten the English labels, measure the text with space for the arrow and inspect every option at 320 pixels. Run the design parity test early.
 - The feedback test assumed the full referring path reached a local page. WebKit supplied only the origin for that cross-origin visit. Check the actual referrer, exercise the full address separately through the page parameter and test both native selectors in the layout job.
+
+## Living scenes (2026-12-29)
+
+- Firefox drew no stand under the clothes and thin lines around the plants, while Chromium and WebKit were right. Its card leaves a shader early for good: a picture that is asked for after a `discard` or an early `return` has no size, and a program whose shadow pass left early drew nothing. Ask for every picture first, and give a shader one way through.
+- `KHR_parallel_shader_compile` helps only when it is asked for before the first program. Asked for afterwards, WebKit held the page for 60 to 180 ms at the first question. Firefox does not have it: put a fence behind the program and ask a little later.
+- `smoothstep` with its edges the wrong way round and `pow` of a negative number are undefined. They look right on one card and wrong on the next. Use an own function that may also fall.
+- A dark gradient in the picture cannot promise that a title can be read: with letters of 200 percent the title stands where the lamp burns. The dark has to belong to the title.
+- A contrast test that leaves out the lightest and darkest two percent of the pixels passed while a small gold line stood at 3.4:1. Find the letters by the difference between two pictures and take the lowest value.
+- A fallback layout with `container-type: size` and automatic height was 0 px high. Give an element with that containment its height, or do not use it.
+- Styles that a script fetches later must not carry sizes. The candles above the nine days of the novena moved the page by 780 px on a slow line.
+- A first picture that fails after the window was turned ended a healthy scene. Count the requests, and decide with the shape that is wanted now.
