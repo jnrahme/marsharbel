@@ -15,7 +15,7 @@ async function local(context) {
 }
 test.beforeEach(async ({ context }) => local(context));
 
-test('the initial picture and script stay within budget', () => {
+test('the initial picture, script and stylesheet stay within budget', () => {
   expect(statSync(file('media/prayer/valley-wide.webp')).size).toBeLessThan(195000);
   expect(statSync(file('media/prayer/valley-tall.webp')).size).toBeLessThan(146370);
   for (const lang of ['', 'ar/']) {
@@ -25,6 +25,7 @@ test('the initial picture and script stay within budget', () => {
     expect(preload).toContain('media="(max-width: 480px)"');
   }
   expect(gzipSync(readFileSync(file('prayer-scene.js'))).length).toBeLessThan(13000);
+  expect(gzipSync(readFileSync(file('prayer-scene.css'))).length).toBeLessThan(4096);
 });
 
 // A first-frame check misses the next walkers. Project each approach into the
@@ -71,6 +72,11 @@ function measure(open) {
   const intended = innerHeight >= 560 && (innerWidth / scale >= 68 || (phone && innerWidth / scale >= 19));
   if (overlay !== intended) problems.push('wrong layout');
   if (links.length !== (phone ? 6 : overlay ? 7 : 12)) problems.push('missing caves');
+  if (phone && overlay) {
+    const healing = box($('[data-tall="T03"]'));
+    const inset = document.dir === 'rtl' ? art.right - healing.right : healing.left - art.left;
+    if (inset < art.width * .05 || inset > art.width * .09) problems.push('Healing detached from its arch');
+  }
   if (!photo.naturalWidth || !photo.currentSrc.endsWith(phone ? 'tall.webp' : 'wide.webp')) problems.push('plate');
   if (art.height < 220 || art.width < innerWidth - 1 || stage.height < art.height || box($('.pv-caption')).top < box($('.pv-stage')).bottom - 1) problems.push('collapsed stage');
   if (document.documentElement.scrollWidth > innerWidth + 1) problems.push('page overflow');
@@ -81,6 +87,7 @@ function measure(open) {
   if (open) items.push($('.pv-verse'));
   const saint = box($('.pv-still-saint'));
   if (!saint.width || !$('.pv-still-saint').naturalWidth || !$('.pv-still-rim img').naturalWidth) problems.push('missing saint or stones');
+  if (!photo.checkVisibility({ visibilityProperty: true, opacityProperty: true })) problems.push('hidden landscape');
   // The bottom of the transparent cutout is intentionally buried behind the rim.
   const body = { left: saint.left, right: saint.right, top: saint.top, bottom: Math.min(art.bottom, saint.top + saint.height * .56) };
   const boxes = [['saint', body]];
@@ -628,6 +635,89 @@ async function sample(page, bytes) {
 }
 const difference = (a, b) => a.reduce((sum, v, i) => sum + Math.abs(v - b[i]), 0) / a.length;
 
+// Read the composited page. A decoded photo or a successful GPU read alone can
+// still be hidden by the wrapper, a later layer or a portrait-only CSS rule.
+async function slope(page) {
+  const r = await page.locator('.pv-art').boundingBox();
+  const clip = { x: Math.round(r.width * .3), y: Math.round(r.y + r.height * .48),
+    width: Math.round(r.width * .4), height: Math.round(r.height * .35) };
+  return sample(page, await page.screenshot({ clip, scale: 'css' }));
+}
+
+for (const resource of ['plate', 'saint', 'script']) {
+  test('warm opening with a late ' + resource + ' keeps the links usable and still', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    if (resource === 'script') await page.route('**/prayer-scene.js*', r => r.abort());
+    else await page.addInitScript(selector => {
+      const decode = HTMLImageElement.prototype.decode;
+      const ready = new Promise(resolve => { window.releaseLayer = resolve; });
+      HTMLImageElement.prototype.decode = function () {
+        return this.matches(selector) ? ready.then(() => decode.call(this)) : decode.call(this);
+      };
+    }, resource === 'saint' ? '.pv-still-saint' : '.pv-plate');
+    for (const [width, height, path] of [[390, 844, route], [1366, 768, '/ar' + route]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const geometry = () => page.locator('.pv-head, .pv-cave:visible, .pv-blessing, .pv-caption')
+        .evaluateAll(els => els.map(el => el.getBoundingClientRect().toJSON()));
+      const before = await geometry();
+      await expect(page.locator('.pv-head h1')).toBeInViewport();
+      await expect(page.locator('.pv-art')).toHaveCSS('visibility', 'hidden');
+      const ground = await slope(page);
+      const red = ground.filter((_, i) => i % 3 === 0).sort((a, b) => a - b);
+      expect(red[Math.floor(red.length / 2)], 'warm ground behind the links').toBeGreaterThan(50);
+      const healing = page.locator('[data-tall="T03"]');
+      await healing.click({ trial: true });
+      if (resource === 'script') {
+        const url = await healing.evaluate(el => el.href);
+        await healing.click();
+        await expect(page).toHaveURL(url);
+      } else {
+        await page.evaluate(() => releaseLayer());
+        await expect(page.locator('.pv-art')).toBeVisible();
+        expect(await geometry()).toEqual(before);
+        expect(difference(ground, await slope(page)), 'still photograph paints').toBeGreaterThan(15);
+      }
+    }
+  });
+}
+
+for (const motion of ['reduce', 'no-preference']) {
+  test('only a manual blessing announces the localized verse once per opening ' + motion, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: motion });
+    await page.addInitScript(instrument, { replay: true });
+    for (const path of [route, '/ar' + route]) {
+      await page.goto(path);
+      const status = page.locator('.pv-stage > .pv-announcement').and(page.getByRole('status'));
+      await expect(status).toHaveAttribute('aria-live', 'polite');
+      await expect(status).toBeEmpty();
+      await status.evaluate(el => {
+        window.spoken = [];
+        new MutationObserver(() => { if (el.textContent) spoken.push(el.textContent); })
+          .observe(el, { childList: true, subtree: true, characterData: true });
+      });
+      if (motion !== 'reduce') {
+        await page.waitForFunction(() => !!card.step);
+        await page.evaluate(() => { for (let i = 1; i <= 168; i++) card.step(i * 40); });
+        expect(await page.evaluate(() => window.__VALLEY_STATE__.blessing)).toBe(1);
+        await expect(status).toBeEmpty();
+      }
+      const summary = page.locator('.pv-bless-btn');
+      const verse = await page.locator('.pv-verse').textContent();
+      await summary.focus();
+      for (const key of ['Space', 'Enter']) {
+        await page.keyboard.press(key);
+        await expect(status).toHaveText(verse);
+        await expect(summary).toBeFocused();
+        await page.keyboard.press(key);
+        await expect(status).toBeEmpty();
+      }
+      expect(await page.evaluate(() => spoken)).toEqual([verse, verse]);
+    }
+  });
+}
+
 test('the moving scene in Firefox and WebKit agrees with Chromium on a phone and a laptop', async ({ baseURL }, info) => {
   test.skip(info.project.name !== 'laptop', 'one run includes both device sizes');
   test.setTimeout(150000);
@@ -648,6 +738,13 @@ test('the moving scene in Firefox and WebKit agrees with Chromium on a phone and
         const state = await page.evaluate(() => window.__VALLEY_STATE__);
         expect(state.live && state.litCaves > 0 && state.monkCount > 0).toBe(true);
         expect(difference(frames[2], frames[5]), prefix + ' motion').toBeGreaterThan(.15);
+        if (width === 390) {
+          const visible = await slope(page);
+          const hide = await page.addStyleTag({ content: '.pv-art { visibility:hidden!important }' });
+          const blank = await slope(page);
+          await hide.evaluate(el => el.remove());
+          expect(difference(visible, blank), prefix + ' composited landscape').toBeGreaterThan(20);
+        }
         if (type === chromium) reference[width] = frames[0];
         const differenceFromChrome = difference(frames[0], reference[width]);
         expect(differenceFromChrome, prefix + ' mean RGB difference').toBeLessThan(18);
@@ -894,6 +991,7 @@ test('each cave points to its own prayer in the selected language', async ({ pag
     ['Students', 'الطلاب', 'students'], ['Pregnancy', 'الحمل', 'pregnancy'], ['Addiction', 'الإدمان', 'addiction']
   ];
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 768, height: 1024 });
   for (const prefix of ['', '/ar']) {
     await page.goto(prefix + route);
     const names = [...intentions.map(([en, ar, slug]) => [en, ar, 'saint-charbel-prayer-for-' + slug]),
@@ -901,6 +999,19 @@ test('each cave points to its own prayer in the selected language', async ({ pag
       ['Chaplet', 'المسبحة', 'saint-charbel-chaplet'], ['Litany', 'الليتانية', 'litany-of-saint-charbel']];
     const actual = await page.locator('.pv-cave').evaluateAll(as => as.map(a => [a.textContent.trim(), new URL(a.href).pathname]));
     expect(actual).toEqual(names.map(([en, ar, slug]) => [prefix ? ar : en, prefix + '/' + slug]));
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.skip-link')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.share-trigger')).toBeFocused();
+    for (const [en, ar, slug] of names) {
+      await page.keyboard.press('Tab');
+      const link = page.locator('.pv-caves').getByRole('link', { name: prefix ? ar : en, exact: true });
+      await expect(link).toBeFocused();
+      expect(new URL(await link.evaluate(a => a.href)).pathname).toBe(prefix + '/' + slug);
+    }
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.pv-bless-btn')).toBeFocused();
   }
 });
 
@@ -1035,7 +1146,7 @@ for (const type of [chromium, firefox, webkit]) {
   });
 }
 
-for (const failure of ['missing', 'wrong shape', 'wrong rim']) {
+for (const failure of ['missing', 'wrong shape', 'wrong rim', 'missing saint']) {
   test('initial ' + failure + ' leaves a compact library and never uploads a mixed pair', async ({ page }) => {
     await page.addInitScript(instrument);
     for (const [path, width, height, mode, wrong] of [
@@ -1044,7 +1155,8 @@ for (const failure of ['missing', 'wrong shape', 'wrong rim']) {
       await page.goto('about:blank');
       await page.setViewportSize({ width, height });
       const ext = failure === 'wrong rim' ? '-rim.webp' : '.webp';
-      await page.route('**/valley-' + mode + ext, r => failure === 'missing' ? r.abort()
+      const asset = failure === 'missing saint' ? 'charbel-resting.webp' : 'valley-' + mode + ext;
+      await page.route('**/' + asset, r => failure.startsWith('missing') ? r.abort()
         : r.fulfill({ path: file('media/prayer/valley-' + wrong + ext), contentType: 'image/webp' }));
       await page.goto(path);
       const stage = page.locator('.pv-stage');

@@ -1,4 +1,4 @@
-/* Living mountainside of prayer: raw WebGL2, data-driven from valley-data.json. */
+/* Mountain of prayer · WebGL2 */
 (() => {
   const stage = document.querySelector('.pv-stage');
   if (!stage) return;
@@ -12,12 +12,12 @@
   const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 
   const art = stage.querySelector('.pv-art');
+  const saint = art.querySelector('.pv-still-saint');
   let plate = art?.querySelector('.pv-plate'), rim = art?.querySelector('.pv-still-rim>img');
   if (!plate || !rim) return;
   const end = new AbortController(), { signal } = end;
   const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
-  // Pin the browser's first selection. An automatic <picture> can replace the
-  // foreground while the new photograph is still in flight, or has failed.
+  // Pin the first pair until both replacements decode.
   const media = matchMedia(plate.previousElementSibling.media);
   const shape = () => media.matches ? 'tall' : 'wide';
   const sources = [plate, rim].map(img => {
@@ -40,7 +40,6 @@
     stage.dataset.frame = shown = next;
     stage.classList.remove('is-waiting');
   }
-  // Native-size photos still change together after animation has been disabled.
   function selectPair() {
     const next = requested = shape();
     if (shown) stage.classList.toggle('is-waiting', next !== shown);
@@ -52,7 +51,8 @@
       candidate.src = sources[i][next];
       return candidate;
     });
-    const request = pair = Promise.all(images.map(i => i.decode())).then(() =>
+    const request = pair = Promise.all([...images, saint].map(i => i.decode())).then(() =>
+      saint.naturalWidth === 512 && saint.naturalHeight === 768 &&
       images.every((img, i) => fits(img, next, i)) ? images : null, () => null);
     request.then(photos => {
       if (pair !== request) return;
@@ -63,6 +63,14 @@
     if (shown) wake();
   }
   const blessing = stage.querySelector('.pv-blessing');
+  const notice = document.createElement('span');
+  notice.className = 'pv-announcement';
+  notice.setAttribute('role', 'status');
+  notice.setAttribute('aria-live', 'polite');
+  blessing.after(notice);
+  blessing.addEventListener('toggle', () => {
+    notice.textContent = blessing.open ? blessing.querySelector('.pv-verse').textContent : '';
+  });
   let focusCaveId, trip, native = false;
   function reset() {
     clearTimeout(trip);
@@ -456,7 +464,7 @@ void main(){
     const focus = [fx, fy, enterT, elapsed];
     const sun = [mode.sun[0], mode.sun[1], mode.skySide === 'left' ? -1 : (mode.skySide === 'right' ? 1 : 0), mode.ring.d];
 
-    // Pass 1: Photoreal mountainside, sky, mist, 2100K cave oil lamps, moving god rays
+    // Landscape and lamps
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
     setCommon(P.bg, cover, cam, focus, sun);
     gl.uniform4f(P.bg.u.uRing, mode.ring.cx, mode.ring.frontY - mode.ring.h * .14, mode.ring.w, ar);
@@ -472,7 +480,7 @@ void main(){
     gl.uniform1i(P.bg.u.uPlate, 0); gl.uniform1i(P.bg.u.uDepth, 1); gl.uniform1i(P.bg.u.uMask, 2);
     gl.bindVertexArray(VAO.quad); gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-    // Pass 2: 3D Walking Monks + Contact Shadows
+    // Walkers and shadows
     const walkers = [];
     for (const s of caveStates) {
       const { c, left, duration, height } = s;
@@ -504,7 +512,7 @@ void main(){
       gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
     }
 
-    // Pass 3: Saint Charbel Seated in the Ring (Torso + Elbow-Pivoted Arm)
+    // Torso and blessing
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     setCommon(P.charbel, cover, cam, focus, sun);
     const r = mode.ring, cH = r.charbelH, cW = cH * data.charbelAspect / ar, br = sin(elapsed * 1.35) * .5 + .5;
@@ -522,7 +530,7 @@ void main(){
     gl.uniform4f(P.charbel.u.uAnim, br, 1, lift, wrist);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-    // Pass 4: Real Photographic Mediterranean Foliage Scattering (Thyme, Oak, Cedar, Cypress, Grass)
+    // Foreground
     if (state.foliageCount > 0 && T.plants) {
       setCommon(P.fol, cover, cam, focus, sun);
       gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, T.plants);
