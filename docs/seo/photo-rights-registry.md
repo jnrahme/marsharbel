@@ -517,3 +517,7 @@ The twelve new pictures at [Sacred art](https://marsharbel.com/art) are AI-assis
 ### Pictures of the prayer pages (2026-12-29)
 
 The pictures in `media/prayer/` (the cave, the one who prays seen from behind, ivy and thyme; the mountainside of small caves, its stones, plants and the mouth of a cave) were made for this site with the image generator of OpenAI (ImageGen) on 2026-12-29, after the owner's account of his dream and at his wish that they look real. They show no real place and no real person; the page says that the mountain is an artistic scene of a personal dream. The seated Saint Charbel is a painted figure after the owner's own animation, never presented as a photograph.
+
+### Light and sky behind the titles (2026-12-29)
+
+`media/sky/` (golden clouds, a sea of cloud, the window of an old chapel with a jug, the shadow of olive leaves) was made for this site with the image generator of OpenAI (ImageGen) on 2026-12-29. The pictures show no real place and no person, and they only stand behind the titles. The documentary photographs of these pages are separate and unchanged.

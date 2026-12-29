@@ -713,15 +713,15 @@ Replaces for the prayer pages what earlier parts say about stillness and about p
 
 Replaces the painted skies of D61 and the ornament behind titles on these pages. Words, order and colors of the text stay.
 
-- D151: four openings, chosen by the stylesheet (`--sky`): the window of an old chapel for the pages of his life, history, tomb and relics (`chapel`); a real halo of the sun with two mock suns for the saints (`halo`); sunrise over a sea of cloud for news, videos, music and pictures (`sunrise`); sunbeams through golden clouds for the rest (`heaven`). Translations follow their English twin. Travel pages keep their photographs, the store, the children's books, the homepages, the mysteries and the prayer pages their own look.
-- D152: the still picture is complete in `styles.css` and light: clouds and wall are pictures made for this site (at most 32 KiB for a page), not photographs of a real place. `living-sky.js` moves them: clouds boil and drift, beams wander, dust glints; on the chapel wall the shadow of an olive tree moves in the wind. Documentary photographs are never touched.
+- D151: four openings, chosen by the stylesheet (`--sky`): the window of an old chapel for the pages of his life, history, tomb and relics (`chapel`); a real halo of the sun with two mock suns for the shelf of the saints and the page of every saint (`halo`); sunrise over a sea of cloud for news, videos, music and pictures (`sunrise`); sunbeams through golden clouds for the rest (`heaven`). Translations follow their English twin. Travel pages keep their photographs, the store, the children's books, the homepages, the mysteries and the prayer pages their own look.
+- D152: the still picture is complete in `styles.css` and light: clouds and wall are pictures made for this site (at most 32 KiB for a page), not photographs of a real place. `living-sky.js` moves them: clouds boil and drift, beams wander, dust glints; on the chapel wall the shadow of an olive tree moves in the wind. Documentary photographs are never touched. The first button of an opening is bronze: the grey one looked switched off on the gold.
 - D153: the light must be seen to move, and stay calm: in a second and a half at least 2 and at most 75 percent of the points of the opening change.
 - D154: the rules for frames, slow devices, a lost card, Save-Data, less motion, forced colors and old browsers are those of Part 6.
 
 | ID | Requirement | Proof |
 |---|---|---|
 | R202 | Every family has its own opening, pages with a look of their own have none, nothing leaves the window | `tests/living-sky.spec.js` |
-| R203 | Every word of the opening reaches 4.5:1 (large letters 3:1) against the real pixels of the still and of the moving picture | `tests/living-sky.spec.js`; the moving picture on a real card, by hand on a Mac |
+| R203 | Every single letter of the opening reaches 4.5:1 (large letters 3:1) against the real pixels behind it, in letters of 100 and 200 percent, on the still and on the moving picture | `tests/living-sky.spec.js`; the moving picture on a real card, by hand on a Mac |
 | R204 | Movement within the limits of D153 | `tests/living-sky.spec.js` on a real card |
-| R205 | Frames only while the opening is in view, the tab shown and the menu closed; one finished picture with less motion; the still picture and every word's place without a card | `tests/living-sky.spec.js` |
+| R205 | Frames only while the opening is in view, the tab shown and the menu closed; one finished picture with less motion; the still picture and every word's place without a card. Forced colors, Save-Data or a lost card end it at any moment. Firefox and WebKit draw the same light, and no question to the card holds the page for 50 ms | `tests/living-sky.spec.js` |
 | R206 | `living-sky.js` at most 7 KiB gzip -9 | `tests/living-sky.spec.js` |

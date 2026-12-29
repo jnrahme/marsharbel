@@ -1,15 +1,16 @@
 // The living sky of the pages of light. Contract: docs/specs/vigil-visual-revamp.md, Part 7.
-const { test, expect, chromium } = require('@playwright/test');
-const { readFileSync, statSync } = require('node:fs');
+const { test, expect, chromium, firefox, webkit } = require('@playwright/test');
+const { existsSync, readFileSync, statSync } = require('node:fs');
 const { gzipSync } = require('node:zlib');
 const path = require('node:path');
+const letters = require('./helpers/letters');
 const at = (...p) => path.join(__dirname, '..', ...p);
 test.use({ serviceWorkers: 'block' });
 const SKIES = {
   chapel: ['/history', '/saint-charbel', '/saint-charbel-tomb', '/ar/biography', '/de/biografie', '/fr/biographie'],
-  halo: ['/saints', '/ar/saints'],
+  halo: ['/saints', '/ar/saints', '/st-rafqa', '/st-padre-pio', '/massabki-brothers', '/abouna-yaacoub', '/fr/toussaint'],
   sunrise: ['/news', '/videos', '/gallery', '/ar/news'],
-  heaven: ['/testimonies', '/miracles/', '/privacy-policy', '/saint-charbel-oil', '/st-rafqa', '/submit-testimony', '/fr/toussaint', '/pl/saint-charbel-medal']
+  heaven: ['/testimonies', '/miracles/', '/privacy-policy', '/saint-charbel-oil', '/submit-testimony', '/pl/saint-charbel-medal']
 };
 const OTHERS = ['/', '/ar/', '/travel', '/visit-annaya', '/qadisha-valley', '/store', '/stories', '/prayer-library', '/saint-charbel-novena', '/litany-of-saint-charbel', '/ar/rosary', '/mystery-meditation', '/en/rosary'];
 const routes = Object.values(SKIES).flat();
@@ -26,7 +27,7 @@ const paper = page => page.addInitScript(() => {
     return window.card ??= new Proxy({}, { get: (_, k) => /^[A-Z0-9_]+$/.test(k) ? k : (...a) => {
       if (k === 'drawArrays') window.drawn++;
       if (/^uniform/.test(k)) window.last[a[0].name] = a.slice(1);
-      return k === 'getExtension' ? (/debug/.test(a[0]) ? { UNMASKED_RENDERER_WEBGL: 'name' } : null) : k === 'getParameter' ? 'Paper card' : k === 'getProgramParameter' ? true : k === 'getUniformLocation' ? { name: a[1] } : /^create/.test(k) ? {} : k === 'getAttachedShaders' ? [] : '';
+      return k === 'getExtension' ? (/debug/.test(a[0]) ? { UNMASKED_RENDERER_WEBGL: 'name' } : null) : k === 'getSyncParameter' ? 'SIGNALED' : k === 'getParameter' ? 'Paper card' : k === 'getProgramParameter' ? true : k === 'getUniformLocation' ? { name: a[1] } : /^create/.test(k) ? {} : k === 'getAttachedShaders' ? [] : '';
     } });
   };
 });
@@ -43,26 +44,12 @@ test('every family has its own sky, and pages with a look of their own have none
   for (const route of OTHERS) { await page.goto(route); const now = await look(); expect(now.sky && !now.room, route).toBeFalsy(); expect(now.picture, route).not.toContain('/media/sky/'); }
 });
 
-// The words against the real pixels under them, on the whole opening.
-async function pale(page) {
-  const words = await page.evaluate(() => [...document.querySelectorAll('main > .hero :is(.kicker, h1, p, a:not(.btn), blockquote, cite, figcaption, li), .topbar .sc-menu-btn, .topbar .brand')].filter(e => e.getClientRects().length && e.textContent.trim() && !e.querySelector('p, li, blockquote, cite, figcaption') && !e.closest('.sr, .living-sky, .card, .movie-glance')).map(e => {
-    const text = document.createRange(); text.selectNodeContents(e); const r = text.getBoundingClientRect(), s = getComputedStyle(e); return { name: `${e.tagName} ${e.textContent.trim().slice(0, 24)}`, colour: s.color, large: parseFloat(s.fontSize) >= 24, x: r.left, y: r.top + scrollY, width: r.width, height: r.height };
-  }).filter(r => r.width > 4 && r.height > 4));
-  await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; text-shadow: none !important; text-decoration-color: transparent !important; } .topbar svg, .topbar img, .kicker { border-color: transparent !important; } .topbar svg { opacity: 0 !important; }' });
-  const high = Math.ceil(Math.max(...words.map(w => w.y + w.height)) + 8), picture = (await page.screenshot({ scale: 'css', fullPage: true, clip: { x: 0, y: 0, width: page.viewportSize().width, height: high } })).toString('base64');
-  return page.evaluate(async ([picture, words]) => {
-    const img = new Image(); img.src = 'data:image/png;base64,' + picture; await img.decode(); const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
-    const light = (r, g, b) => { const f = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
-    return words.map(w => {
-      const d = g.getImageData(Math.max(0, w.x), w.y, Math.max(1, Math.min(w.width, img.width - w.x)), Math.max(1, w.height)).data, ground = []; for (let i = 0; i < d.length; i += 4) ground.push(light(d[i], d[i + 1], d[i + 2])); ground.sort((a, b) => a - b);
-      const ink = light(...w.colour.match(/[\d.]+/g).map(Number)), worst = Math.min(...[.02, .98].map(k => ground[Math.floor(ground.length * k)]).map(q => (Math.max(q, ink) + .05) / (Math.min(q, ink) + .05))); return [w.name, w.large, +worst.toFixed(2)];
-    }).filter(([, large, ratio]) => ratio < (large ? 3 : 4.5));
-  }, [picture, words]);
-}
-
-test('the words are easy to read on the still picture', async ({ page }) => {
-  test.setTimeout(90_000);
-  for (const route of ['/history', '/saints', '/news', '/testimonies', '/saint-charbel', '/ar/biography', '/de/biografie', '/submit-testimony', '/privacy-policy']) { await page.goto(route); await page.waitForLoadState('networkidle'); expect(await pale(page), route).toEqual([]); }
+const WORDS = 'main > .hero :is(.kicker, h1, p, a, button, blockquote, cite, figcaption, li, strong), .topbar .brand';
+for (const zoom of [100, 200]) test(`every letter can be read on the still picture, letters of ${zoom} percent`, async ({ page }) => {
+  test.setTimeout(120_000);
+  for (const route of ['/history', '/saints', '/st-rafqa', '/news', '/testimonies', '/saint-charbel', '/ar/biography', '/de/biografie', '/submit-testimony', '/privacy-policy']) {
+    await page.goto(route); if (zoom > 100) await page.addStyleTag({ content: `html { font-size: ${zoom}% !important; }` }); await page.waitForLoadState('networkidle'); await page.waitForTimeout(500); expect(letters.bad(await letters(page, WORDS)), route).toEqual([]);
+  }
 });
 
 test('it moves while it is seen, and rests out of sight, in a hidden tab and under the open menu', async ({ page }) => {
@@ -95,6 +82,21 @@ test('without a card, with Save-Data, with forced colors and after a lost card t
   for (const other of places.slice(1)) expect(other).toEqual(places[0]);
 });
 
+for (const what of ['forced colors', 'Save-Data']) test(`${what} asked for later ends the living picture and gives everything back`, async ({ page }) => {
+  await paper(page); await page.addInitScript(() => { const line = Object.assign(new EventTarget(), { saveData: false }); Object.defineProperty(navigator, 'connection', { configurable: true, value: line }); });
+  await page.goto('/news'); await expect(box(page)).toHaveClass(/is-lit/, { timeout: 15_000 });
+  if (what === 'Save-Data') await page.evaluate(() => { navigator.connection.saveData = true; navigator.connection.dispatchEvent(new Event('change')); }); else await page.emulateMedia({ forcedColors: 'active' });
+  await expect(box(page)).toHaveCount(0); expect(await page.evaluate(() => 'scLivingSky' in window)).toBe(false); expect(await drawing(page)).toBe(0);
+});
+
+test('the first picture may fail after the window has turned, and the slowest frames ask for fewer points', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'turns its own window');
+  await paper(page); await page.addInitScript(() => { const real = window.requestAnimationFrame; let t = 0; window.requestAnimationFrame = f => real(() => f(t += window.slow || 16)); }); await page.setViewportSize({ width: 390, height: 844 }); let fail, asked = 0; const held = new Promise(go => { fail = go; });
+  await page.route('**/chapel-tall.webp', async r => { asked++; await held; await r.abort(); }); await page.goto('/history', { waitUntil: 'domcontentloaded' }); await expect(box(page)).toHaveCount(1, { timeout: 15_000 }); await page.waitForTimeout(200); expect(asked).toBeGreaterThan(0); await page.setViewportSize({ width: 1100, height: 800 }); fail();
+  await expect(box(page)).toHaveClass(/is-lit/, { timeout: 15_000 }); expect(await page.evaluate(() => window.scLivingSky.state.shape)).toBe('wide'); expect(await page.evaluate(() => window.scLivingSky.state.fine)).toBe(1);
+  await page.evaluate(() => { window.slow = 1250; }); await expect.poll(() => page.evaluate(() => window.scLivingSky.state.fine), { timeout: 10_000 }).toBeLessThan(.6);
+});
+
 test('it is light to carry', () => {
   expect(gzipSync(readFileSync(at('living-sky.js')), { level: 9 }).length).toBeLessThanOrEqual(7 * 1024);
   const size = f => statSync(at('media', 'sky', f + '.webp')).size;
@@ -118,8 +120,21 @@ test.describe('on a real card', () => {
       for (let i = 0; i < 2; i++) { shots.push((await page.screenshot({ clip, scale: 'css' })).toString('base64')); await page.waitForTimeout(1500); }
       const moved = await page.evaluate(async shots => { const read = async s => { const i = new Image(); i.src = 'data:image/png;base64,' + s; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height).data; }, [a, b] = await Promise.all(shots.map(read)); let far = 0, n = 0; for (let i = 0; i < a.length; i += 4) { n++; if (Math.abs(a[i + 1] - b[i + 1]) > 5) far++; } return far / n; }, shots);
       expect(moved, `${route}: share of points that changed in a second and a half`).toBeGreaterThan(.02); expect(moved, route).toBeLessThan(.75);
-      expect(await pale(page), route).toEqual([]); expect(errors).toEqual([]); await page.close();
+      expect(letters.bad(await letters(page, WORDS, 2)), route).toEqual([]); expect(errors).toEqual([]); await page.close();
     }
     await context.close();
+  });
+  for (const [name, kind] of [['Firefox', firefox], ['WebKit', webkit]]) test(`${name} draws the same light and never waits long for the card`, async ({}, info) => {
+    test.skip(!existsSync(kind.executablePath()), 'needs this browser of Playwright'); test.setTimeout(120_000); const other = await kind.launch(), before = () => {
+      const real = window.matchMedia; window.matchMedia = q => /reduced-motion: reduce/.test(q) ? { matches: true, addEventListener() {}, removeEventListener() {} } : real.call(window, q);
+      window.waited = 0; const ask = WebGL2RenderingContext.prototype.getProgramParameter; WebGL2RenderingContext.prototype.getProgramParameter = function (...a) { const t = performance.now(), r = ask.apply(this, a); window.waited = Math.max(window.waited, performance.now() - t); return r; };
+    };
+    try {
+      for (const route of ['/history', '/saints', '/news', '/testimonies']) {
+        const look = async by => { const c = await by.newContext({ viewport: { width: 1366, height: 768 }, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }); await local(c); await c.addInitScript(before); const page = await c.newPage(); await page.goto(route); await expect(box(page)).toHaveClass(/is-lit/, { timeout: 15_000 }); await page.waitForTimeout(1400); const png = (await page.screenshot()).toString('base64'), waited = await page.evaluate(() => window.waited);
+          const data = await page.evaluate(async png => { const i = new Image(); i.src = 'data:image/png;base64,' + png; await i.decode(); const c = document.createElement('canvas'); c.width = 60; c.height = 30; const h = Math.min(innerHeight, document.querySelector('main > .hero').getBoundingClientRect().bottom - 100); c.getContext('2d').drawImage(i, innerWidth * .56, 60, innerWidth * .44, h - 60, 0, 0, 60, 30); return [...c.getContext('2d').getImageData(0, 0, 60, 30).data]; }, png); await c.close(); return { data, waited }; };
+        const a = await look(own), b = await look(other); let far = 0; for (let i = 0; i < a.data.length; i += 4) if (Math.max(...[0, 1, 2].map(k => Math.abs(a.data[i + k] - b.data[i + k]))) > 40) far++; expect(far / 1800, route).toBeLessThan(.05); expect(b.waited, route).toBeLessThan(50);
+      }
+    } finally { await other.close(); }
   });
 });
