@@ -640,7 +640,7 @@ for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
     await expect.poll(async () => (await seen(at)).length, { timeout: 10000 }).toBe(5);
     // With denim selected, the rear of the black cap extends towards the trousers.
     if (label === 'laptop') {
-      const rear = await swatch(section, [-.536, .257, .055, .067]);
+      const rear = await swatch(section, [-.536, .385, .055, .067]);
       expect.soft(countPixels(rear, (r,g,b) => Math.max(r,g,b) < 54)).toBeGreaterThan(5200);
     }
     await section.locator('button[data-piece="caps"]').click();
@@ -701,11 +701,11 @@ test('the visor continues out of the sweatband, with a peg under the crown and r
   await settled();
   // From the joggers, black material must cross every vertical slice from crown to tip,
   // within the lower edge of the cap. A disconnected or drooping bill leaves daylight.
-  const side = await swatch(section, [.478, .266, .174, .063]), black = (r,g,b) => Math.max(r,g,b) < 71;
+  const side = await swatch(section, [.478, .375, .174, .063]), black = (r,g,b) => Math.max(r,g,b) < 71;
   const columns = Array(128).fill(0);
   countPixels(side, (r,g,b,i) => { if (black(r,g,b)) columns[i / 4 % 128]++; });
   expect.soft(Math.min(...columns), 'unbroken visor').toBeGreaterThan(3);
-  const peg = await swatch(section, [.347, .291, .087, .074]);
+  const peg = await swatch(section, [.347, .400, .087, .074]);
   expect.soft(countPixels(peg, (r,g,b) => r > 75 && r < 175 && r > g * 1.45 && b < 73), 'curved cedar support').toBeGreaterThan(410);
   await section.locator('button[data-piece="caps"]').click(); await wears(at, 'caps/charbel'); await settled();
   const front = await swatch(section, [0, .475, .28, .016]);
@@ -762,5 +762,105 @@ test('repeated mouse brushes cannot fold the hem up the chest', async ({}, info)
     return Math.min(...ratios);
   });
   expect(length).toBeGreaterThan(.90);
+  await at.end();
+});
+
+test('the first phone window clears the returning menu and shows the garment, tabs and name', async ({}, info) => {
+  const at = await open(info, PHONE, 'clothing', { before: atRest });
+  for (const id of ['clothing', 'kids']) {
+    const section = at.page.locator('#' + id);
+    await section.evaluate(e => scrollBy({ top: e.getBoundingClientRect().top, behavior: 'instant' }));
+    await expect(section).toHaveClass(/is-live/, { timeout: 12000 });
+    await section.evaluate(async e => { await document.fonts.ready; scrollBy({ top: e.getBoundingClientRect().top, behavior: 'instant' }); });
+    const boxes = await section.evaluate(e => {
+      const box = sel => e.querySelector(sel).getBoundingClientRect();
+      const kicker = box('.room-kicker'), h = box('.collection-info [data-piece]:not([hidden]) h3');
+      const sizes = [...e.querySelectorAll('.collection-heading > *, .collection-info h3, .collection-info p:not(.sr), .collection-pieces button, .collection-select span, figcaption span')].filter(n => n.offsetWidth).map(n => parseFloat(getComputedStyle(n).fontSize));
+      const glass = getComputedStyle(e.querySelector('.collection-inner'), '::before');
+      return {
+        window: [innerWidth, innerHeight, document.documentElement.scrollWidth],
+        gap: kicker.top - e.getBoundingClientRect().top,
+        top: box('.collection-stage').top, tabs: box('.collection-pieces').bottom, name: [h.top, h.bottom],
+        glass: glass.backdropFilter, sizes: [...new Set(sizes)]
+      };
+    });
+    expect(boxes.window).toEqual([390,844,390]);
+    expect.soft(boxes.gap, id).toBeGreaterThanOrEqual(122); // 68px bar, 2px gap, 44px strip, 8px air
+    expect(boxes.top).toBeGreaterThan(boxes.gap);
+    expect(boxes.tabs).toBeLessThan(boxes.name[0]);
+    expect.soft(boxes.name[1], id).toBeLessThanOrEqual(836);
+    expect.soft(boxes.glass).toContain('blur(16px)');
+    expect.soft(Math.min(...boxes.sizes)).toBeGreaterThanOrEqual(13);
+    expect.soft(boxes.sizes.length, boxes.sizes.join(',')).toBeLessThanOrEqual(4);
+  }
+  await at.end();
+});
+
+for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
+  test('every enlarged baby back keeps its shoulders and print below the menu on ' + label, async ({}, info) => {
+    const at = await open(info, size, 'kids', { before: atRest }), { section } = at;
+    await expect(section).toHaveClass(/is-live/, { timeout: 10000 });
+    for (const design of ['charbel','michael','found','iron','still','always','love']) {
+      await section.locator('select').selectOption(design);
+      if (await section.locator('.collection-stage img').getAttribute('data-view') !== 'back') await section.locator('.collection-flip').evaluate(b => b.click());
+      await wears(at, 'baby/' + design, 1);
+      await expect(section.locator('.collection-zoom')).toBeVisible();
+      await section.evaluate(e => scrollBy({ top: e.getBoundingClientRect().top, behavior: 'instant' }));
+      await section.locator('.collection-zoom').evaluate(b => b.click());
+      const frame = await section.evaluate(async e => {
+        await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+        const api = e.wardrobe, canvas = e.querySelector('canvas').getBoundingClientRect(), rect = e.querySelector('.collection-stage').getBoundingClientRect();
+        const mark = v => canvas.top + api.where(.5,v)[1];
+        return [api.state.cam.z, mark(.067) - Math.max(rect.top, document.querySelector('#sc-bar').getBoundingClientRect().bottom),
+          (mark(.24) - mark(.067)) / rect.height, rect.bottom - mark(.36)];
+      });
+      expect.soft(frame[0], design).toBeGreaterThanOrEqual(.79);
+      expect.soft(frame[1], design).toBeGreaterThan(8);
+      expect.soft(frame[2], design).toBeGreaterThan(.25);
+      expect.soft(frame[2], design).toBeLessThan(.58);
+      expect.soft(frame[3], design).toBeGreaterThan(8);
+      await section.locator('.collection-zoom').evaluate(b => b.click());
+    }
+    await at.end();
+  });
+}
+
+test('the brim crosses behind the laptop glass while the heading stays clear', async ({}, info) => {
+  const at = await open(info, WIDE, 'clothing', { before: atRest }), { section } = at;
+  await expect.poll(async () => (await seen(at)).length, { timeout: 10000 }).toBe(5);
+  const pixels = await section.evaluate(e => {
+    const canvas = e.querySelector('canvas'), bounds = canvas.getBoundingClientRect(), q = canvas.width / bounds.width;
+    const glass = getComputedStyle(e.querySelector('.collection-inner'), '::before');
+    const row = e.querySelector('.collection-choices').getBoundingClientRect(), head = e.querySelector('.collection-heading').getBoundingClientRect();
+    const copy = document.createElement('canvas'); copy.width = 56; copy.height = 114;
+    const ctx = copy.getContext('2d', { willReadFrequently: true });
+    const black = (x, y) => {
+      ctx.drawImage(canvas, (x - bounds.left) * q, (y - bounds.top) * q, 56*q, 114*q, 0, 0, 56, 114);
+      const data = ctx.getImageData(0, 0, 56, 114).data, counts = Array(56).fill(0);
+      for (let i = 0; i < data.length; i += 4) if (Math.max(data[i],data[i+1],data[i+2]) < 64) counts[i/4%56]++;
+      return counts;
+    };
+    e.wardrobe.paint();
+    const right = row.right - parseFloat(glass.marginRight);
+    return [glass.backdropFilter, Math.min(...black(right - 16, row.top)), Math.max(...black(head.right - 56, head.bottom - 114))];
+  });
+  expect(pixels[0]).toContain('blur(16px)');
+  expect(pixels[1], 'brim behind and beyond the glass edge').toBeGreaterThan(5);
+  expect(pixels[2], 'nothing through the words').toBeLessThan(3);
+  await at.end();
+});
+
+test('a laptop with double type stacks both stands between the heading and choices', async ({}, info) => {
+  const at = await open(info, WIDE, 'clothing');
+  await at.page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  for (const id of ['clothing', 'kids']) {
+    const section = at.page.locator('#'+id);
+    await section.evaluate(e => e.querySelector('.collection-stage').scrollIntoView({block: 'center', behavior:'instant'}));
+    await expect(section).toHaveClass(/is-live/, { timeout: 12000 });
+    expect(await section.evaluate(e => {
+      const box = name => e.querySelector('.collection-' + name).getBoundingClientRect();
+      return box('heading').bottom <= box('stage').top && box('stage').bottom <= box('choices').top && document.documentElement.scrollWidth <= innerWidth;
+    })).toBe(true);
+  }
   await at.end();
 });

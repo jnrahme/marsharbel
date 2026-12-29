@@ -16,7 +16,7 @@
     'high-neck': { top: .170, low: .832, wide: .24, slope: .24, drop: .085, size: .94, shoulder: [.302, .245, .50], thick: 0.016, thin: .08, heavy: .5, zoom: [2.4, .39], front: [2.9, .33] },
     pants: { top: .036, low: .965, clips: .115, drop: .1, size: .93, thick: 0.021, thin: .03, heavy: .55, zoom: [1.75, .34] },
     caps: { top: .160, low: .851, hat: true, drop: 0, size: .40, thick: 0, thin: 0, zoom: [1.4, .42] },
-    baby: { top: .067, low: .932, wide: .17, slope: .30, drop: .07, size: .80, shoulder: [.214, .137, .36], thick: 0.012, thin: .3, heavy: .32, zoom: [2.5, .34], back: [6, .245], medal: [2.6, .36] },
+    baby: { top: .067, low: .932, wide: .17, slope: .30, drop: .07, size: .80, shoulder: [.214, .137, .36], thick: 0.012, thin: .3, heavy: .32, zoom: [2.5, .34], back: [3.35, .218], medal: [2.32, .256] },
     toddler: { top: .129, low: .869, wide: .21, slope: .27, drop: .075, size: .80, shoulder: [.288, .215, .51], thick: 0.014, thin: .3, heavy: .34, zoom: [2.4, .44], front: [3.1, .33], back: [2.4, .4], medal: [2.4, .43] }
   };
 
@@ -130,7 +130,7 @@
     const phone = min(innerWidth, innerHeight) < 600, coarse = phone;
 
     // ---- The place, in widths of one photograph. The hook of the chosen piece is at 0, 0, 0; the eye stands at EYE before it.
-    const N = count, RING = garden ? .80 : .66, STEP = 2 * PI / N, FLOOR = garden ? -1.12 : -1.13, WALL = -1.62, EYE = 3.6;
+    const PEG = .136, N = count, RING = garden ? .80 : .66, STEP = 2 * PI / N, FLOOR = garden ? -1.12 : -1.13, WALL = -1.62, EYE = 3.6;
     const L = unit(garden ? [.42, .56, .34] : [-.62, .60, .60]), SUN = garden ? [1.16, 1.06, .88] : [1.06, .84, .60], SKY = garden ? [.70, .74, .80] : [.46, .49, .56], GROUND = garden ? [.50, .50, .38] : [.42, .34, .27];
 
     // The room may be golden; on the clothes the light is neutral and adds up to one, so every colour at rest is the colour of its photograph.
@@ -144,7 +144,7 @@ vec4 lit(vec3 p){return vec4(dot(uLx,vec4(p,1.)),dot(uLy,vec4(p,1.)),dot(uLz,vec
 vec4 seen(vec3 p){if(uCast>.5)return lit(p);if(uMirror>.5)p.y=${(2 * FLOOR).toFixed(3)}-p.y;vec3 q=p-uCam.xyz;float w=-q.z;return vec4(q.x*uLens.x+uLens.z*w,q.y*uLens.y+uLens.w*w,w*1.016807-.201681,w);}
 `;
     const LIGHT = COMMON + `
-uniform sampler2DShadow uShade;uniform sampler2D uSoft;uniform vec3 uSun,uSky,uGround;uniform vec4 uKeep;
+uniform sampler2DShadow uShade;uniform sampler2D uSoft;uniform vec3 uSun,uSky,uGround;uniform vec4 uKeep;uniform float uTitle;
 float spin(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))))*6.2831853;}
 float shade(vec3 p,float soft){
   vec3 c=lit(p).xyz*.5+.5;if(c.x<0.||c.x>1.||c.y<0.||c.y>1.)return 1.;
@@ -156,7 +156,11 @@ vec3 film(vec3 c){c=max(c,0.);c=mix(c,.8+.2*(1.-exp((.8-c)*5.)),step(.8,c));retu
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 vec3 around(vec3 d,float r){vec3 w=mix(uGround*1.15,uSky*1.9,rise(-.7,.8,d.y));float a=max(0.,dot(d,uL));return w*(.8+.25*sin(d.x*3.+1.)*(1.-r))+uSun*(pow(a,mix(260.,7.,sqrt(r)))*mix(7.,1.1,sqrt(r))+rise(.75,.95,a)*.5);}
 float ggx(float h,float r){float a=r*r;a*=a;float q=h*h*(a-1.)+1.;return a/(3.14159*q*q);}
-float kept(){vec2 g=gl_FragCoord.xy;return uMirror>.5?1.:rise(0.,1.,min(min(g.x-uKeep.x,uKeep.y-g.x),uKeep.z-g.y)/uKeep.w);} // Nothing of it lies over the words.
+float kept(){
+  vec2 g=gl_FragCoord.xy;
+  float side=min(g.x-uKeep.x,uKeep.y-g.x);
+  return uMirror>.5?1.:rise(0.,uKeep.w,min(max(side,uTitle-g.y),uKeep.z-g.y));
+} // Nothing of it lies over the words.
 `;
     const CLOTH = [COMMON + `
 in vec2 q;uniform sampler2D uPos,uEdge;uniform vec4 uArea;uniform vec4 uForm;out vec2 uv;out vec3 vp,vn;out float ve,vl;
@@ -245,7 +249,7 @@ void main(){
   float linen=texture(uGrain,vg.xz*6.+vg.y).r;
   float fibre=texture(uGrain,board*vec2(1.8,11.)+wood*.38).r;
   if(uCast>.5)o=vec4(1);else{
-    float stay=kept();if(stay<.004)discard;
+    float stay=kept()*(1.-rise(.2,.93,uCam.w));if(stay<.004)discard;
     vec3 n=normalize(vn),e=normalize(uCam.xyz-vp),h=normalize(e+uL),c;float sh=shade(vp+n*.014,.007),nl=max(0.,dot(n,uL));
     if(vm>2.5){
       n*=1.-2.*step(dot(n,e),0.);
@@ -286,6 +290,9 @@ in vec2 s;uniform sampler2D uStone,uGrain;uniform vec4 uBox;out vec4 o;
 vec3 plate(vec2 u){return texture(uStone,vec2(u.x,1.-u.y)).rgb;}
 void main(){
   float A=uBox.z,B=uBox.w;vec2 k=(A>B?vec2(1.,B/A):vec2(A/B,1.))*.955,u=clamp(vec2(.5,.42),k*.5+.014,1.-k*.5-.014)+(s-.5)*k;
+  // Place the grass line behind the foot, including when the panel extends the canvas.
+  u.y=(B>1.?.034:.117)+(s.y-uBox.y)*max(.71,.94*B/A);
+  float turf=rise(.047,.008,u.y);
   u+=vec2(.011*sin(uTime*.16)-uCam.x*.02,.004*sin(uTime*.21));
   float low=rise(.30,.02,s.y),high=rise(.60,.80,u.y);
   u.x+=low*(.0032*sin(uTime*1.6+u.x*34.+u.y*21.)+.0016*sin(uTime*3.1+u.x*88.));
@@ -293,11 +300,14 @@ void main(){
   float leaf=rise(.05,-.04,c.b-c.g)*rise(.55,.72,u.y);u+=leaf*vec2(.0030*sin(uTime*1.1+u.y*17.),.0022*sin(uTime*1.4+u.x*19.));
   float f=fract(uTime*.015),g=fract(uTime*.015+.5);vec2 v=vec2(.052,0.);
   vec3 sky=mix(plate(u+v*(f-.5)),plate(u+v*(g-.5)),abs(1.-2.*f));c=mix(plate(u),sky,high*(1.-leaf)*rise(-.02,.05,c.b-c.r+.05));
+  vec2 grass=vec2(.53+.42*u.x,.042+.028*sin(18.*u.y+u.x*2.));
+  c=mix(c,textureLod(uStone,vec2(grass.x,1.-grass.y),2.5).rgb,turf);
   float haze=rise(.09,.35,u.y)*(1.-rise(.49,.72,u.y));
   c=mix(c,vec3(.93,.89,.82),haze*.25);
   // Sun from the upper right, and the shade of the merry-go-round on the grass.
   vec2 q=(s-vec2(.93,1.08))*vec2(A,1.);float ray=texture(uGrain,vec2(atan(q.x,-q.y)*.55+uTime*.004,.3)).r*texture(uGrain,vec2(atan(q.x,-q.y)*1.3-uTime*.006,.7)).r;
-  c+=vec3(1.,.90,.66)*rise(.18,.55,ray)*rise(1.9,.1,length(q))*.13;
+  c+=vec3(1.,.90,.66)*rise(.18,.55,ray)*rise(1.9,.1,length(q))*.065;
+  c-=max(c-.84,0.)*.42;
   vec2 e=s*2.-1.;vec3 d=vec3((e.x-uLens.z)/uLens.x,(e.y-uLens.w)/uLens.y,-1.);
   if(d.y<-.01){float t=(${FLOOR.toFixed(3)}-uCam.y)/d.y;vec3 p=uCam.xyz+d*t;float h=textureLod(uSoft,lit(p).xy*.5+.5,4.6).r;c*=1.-.40*h*rise(-2.6,-1.6,p.z)*vec3(1.,.96,.86);}
   o=vec4(c+(spin(gl_FragCoord.xy)/6.2831853-.5)/255.,1);
@@ -469,7 +479,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
           return { m: 1, sides: 14, path: curve(40, t => {
             if (cap) {
               const r = .018 + .563 * sin(1.57 * t);
-              const y = -.102 - .17 * ease(.06, .59, t) + .20 * ease(.64, 1, t);
+              const y = -.102 - (.17 + PEG) * ease(.06, .59, t) + .20 * ease(.64, 1, t);
               return [r * sin(a), y, r * cos(a), .014 + .007 * ease(.87, 1, t), .84];
             }
             const k = min(1, t * 1.06), r = .018 + (RING + .026) * t;
@@ -561,7 +571,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     const sway = () => still() ? 0 : (garden ? .045 * sin(time * .68) : .035 * sin(time * .93)) * (1 - apart); // From near the print stays where it is.
     function hang(g) {
       const a = g.around = (g.i - turnAt) * STEP + sway();
-      g.hx = RING * sin(a); g.hz = RING * cos(a) - RING; g.hy = garden ? g.dip : 0; g.yaw = a + g.spin;
+      g.hx = RING * sin(a); g.hz = RING * cos(a) - RING; g.hy = garden ? g.dip : g.kind === 'caps' ? -PEG : 0; g.yaw = a + g.spin;
     }
     function settle(g) { // At once where it belongs.
       const n = g.net; if (!n) return; const c = cos(g.yaw), s = sin(g.yaw), la = cos(g.lean), lb = sin(g.lean);
@@ -633,7 +643,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     // ---- The picture
     const X_ = unit(cross([0, 1, 0], L)), Y_ = cross(L, X_), HALF = garden ? [1.45, 1.15, 2.6] : [1.35, 1.05, 2.4], MID = garden ? [0, -.30, -.70] : [0, -.42, -.55];
     const lightRows = { uLx: [...X_.map(v => v / HALF[0]), -dot(X_, MID) / HALF[0]], uLy: [...Y_.map(v => v / HALF[1]), -dot(Y_, MID) / HALF[1]], uLz: [...L.map(v => -v / HALF[2]), dot(L, MID) / HALF[2]] };
-    const eye = cast_ => ({ ...lightRows, uCam: [cam.x, cam.y, cam.z, 0], uLens: [2 * F / box.width, 2 * F / box.height, 2 * (frame_.x + frame_.w / 2) / box.width - 1, 1 - 2 * (frame_.y + frame_.h / 2) / box.height], uL: L, uCast: cast_ ? 1 : 0, uTime: time, uSun: SUN, uSky: SKY, uGround: GROUND, uKeep: keep, uMirror: 0 });
+    const eye = cast_ => ({ ...lightRows, uCam: [cam.x, cam.y, cam.z, apart], uLens: [2 * F / box.width, 2 * F / box.height, 2 * (frame_.x + frame_.w / 2) / box.width - 1, 1 - 2 * (frame_.y + frame_.h / 2) / box.height], uL: L, uCast: cast_ ? 1 : 0, uTime: time, uSun: SUN, uSky: SKY, uGround: GROUND, uKeep: keep, uTitle: canvas.height * (1 - words.bottom / box.height), uMirror: 0 });
     const shown = g => g.kind && g.art.some(Boolean) && g.lift > .02 && g.fade < .97;
     function solids() {
       put(P.solid, { uAt: [0, 0, -RING, -turnAt * STEP + sway()], uBend: [0, 1, 0] }); draw(M.arms); draw(M.post); if (garden) draw(M.roof);
@@ -662,7 +672,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     function paint() {
       if (!ready || dead || !seen_ || document.hidden || !box || gl.isContextLost()) return;
       const px = clamp(devicePixelRatio || 1, 1.5, 2) * fine, W = max(2, round(box.width * px)), H = max(2, round(box.height * px)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-      { const q = W / box.width; keep = [words.left * q - 1, words.right * q + 1, H - words.top * q + 1, 46 * q]; }
+      { const q = W / box.width; keep = [words.left * q - 1, words.right * q + 1, H - max(words.top, mix(-200, frame_.y - 8, apart)) * q + 1, 48 * q]; }
       gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
       const bind = (slot, t) => { gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, t); };
       bind(2, cast.none); bind(4, null); bind(3, T.grain);
@@ -675,7 +685,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
         on(T.glass, () => { gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); const m = { ...eye(false), uMirror: 1 }; put(P.solid, m); solids(); Object.assign(m, PURE); put(P.cloth, m); put(P.hat, m); cloths(false); });
       }
       gl.viewport(0, 0, W, H); gl.clear(gl.DEPTH_BUFFER_BIT); e = eye(false);
-      gl.disable(gl.DEPTH_TEST); put(P.room, { ...e, uBox: [(frame_.x + frame_.w / 2) / box.width, garden ? 0 : 1 / W, box.width / box.height, garden ? T.wide || 1 : 1 / H] }); draw(M.page); gl.enable(gl.DEPTH_TEST);
+      gl.disable(gl.DEPTH_TEST); put(P.room, { ...e, uBox: [(frame_.x + frame_.w / 2) / box.width, garden ? 1 - (frame_.y + frame_.h * 1.026) / box.height : 1 / W, box.width / box.height, garden ? T.wide || 1 : 1 / H] }); draw(M.page); gl.enable(gl.DEPTH_TEST);
       if (T.flora) { // First the shadows of the flowers on the meadow; the flowers themselves stand in front of and behind the clothes.
         bind(12, T.flora); fresh = still() ? 1 : min(1, fresh + 1 / 50); const f = { uSpan: [-(frame_.x + frame_.w / 2) / F, (box.width - frame_.x - frame_.w / 2) / F, far_, H], uGust: time - gust, uFresh: fresh, uCard: min(1.1, words.right / box.width) };
         put(P.flora, { ...e, ...f, uDark: 1 }); put(P.fly, { ...e, ...f }); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST); draw(M.flora, M.flora.times); if (!still()) { put(P.fly, {}); draw(M.fly, M.fly.times); } gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); // Butterflies pass behind the clothes, never over a print.
@@ -685,7 +695,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); gl.depthMask(false); cloths(false, true);
       if (T.flora) { gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); put(P.flora, { uDark: 0 }); draw(M.flora, M.flora.times); }
       gl.blendFunc(gl.ONE, gl.ONE); if (!garden) { gl.disable(gl.DEPTH_TEST); put(P.add, {}); draw(M.page); gl.enable(gl.DEPTH_TEST); }
-      if (!still()) { put(P.mote, { ...e, uSun: SUN, uBox: [0, 0, 0, 0] }); draw(M.page, M.motes); }
+      if (!still() && apart < .6) { put(P.mote, { ...e, uSun: SUN, uBox: [0, 0, 0, 0] }); draw(M.page, M.motes); }
       gl.disable(gl.BLEND); gl.depthMask(true); onPaint?.();
     }
     function frame(t) {
@@ -711,10 +721,10 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     function aim() { // Where the eye stands: the whole piece in its frame, or near its print.
       const g = items[ahead()], k = KINDS[g.kind || 'denim'], high = (k.low - k.top) * k.size, wide = g.kind === 'pants' ? .62 : g.kind === 'baby' ? .80 : garden ? .84 : .96;
       let mid = -(k.drop + high / 2) + (garden ? .20 : .045), span = max((high + (garden ? .62 : .235)) / frame_.h, wide / frame_.w);
-      if (g.kind === 'caps') { mid = -.216; span = max(.91 / frame_.h, 1 / frame_.w); }
-      if (near) { const [s, y] = near; mid = g.kind === 'caps' ? -.175 - (y - .5) * k.size : -((y - k.top) * k.size + k.drop); span = k.size / s / (phone ? 1 : .78) / min(frame_.w, frame_.h); }
+      if (g.kind === 'caps') { mid = -.216 - PEG; span = max(.91 / frame_.h, 1 / frame_.w); }
+      if (near) { const [s, y] = near; mid = g.kind === 'caps' ? -.175 - PEG - (y - .5) * k.size : -((y - k.top) * k.size + k.drop); span = k.size / s / (phone ? 1 : .78) / min(frame_.w, frame_.h); }
       F = 1.02 / max(.0001, max(1.23 / frame_.h, 1 / frame_.w)) * EYE * (phone ? 1.02 : 1); // The lens stays; the eye walks.
-      Object.assign(go, { x: 0, y: mid, z: F * span }); if (!near) far_ = go.z; // The meadow is laid out for the whole view.
+      Object.assign(go, { x: 0, y: mid, z: max(.80, F * span) }); if (!near) far_ = go.z; // The meadow is laid out for the whole view.
     }
     const api = {
       size(b, f, w) { const first = !box; box = b; frame_ = f; words = w; aim(); if (first || still()) Object.assign(cam, go); wake(.5); if (ready) paint(); },
@@ -814,13 +824,18 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     }
     function close() {
       const { piece, pattern, view } = now(), k = KINDS[piece]; if (view === 'model' || !stage.classList.contains('is-enlarged')) return api.near(0);
-      api.near((/always|love/.test(pattern) && k.medal) || k[view] || k.zoom, stage.querySelector('img'), side(piece, pattern, view));
+      api.near((/always|love/.test(pattern) && (view === 'back' || piece === 'toddler') && k.medal) || k[view] || k.zoom, stage.querySelector('img'), side(piece, pattern, view));
     }
     const seen = new MutationObserver(l => { if (l.some(m => m.type === 'childList' && [...m.addedNodes].some(n => n.tagName === 'IMG'))) follow(); else close(); }); seen.observe(stage, { childList: true, attributes: true, attributeFilter: ['class'] });
     function fit() {
-      const r = section.getBoundingClientRect(), s = stage.getBoundingClientRect(), high = innerWidth > 860 ? r.height : s.bottom - r.top + 46; canvas.style.height = high + 'px';
-      const side = innerWidth > 860, text = section.querySelector('.collection-choices').getBoundingClientRect(), head = section.querySelector('.collection-heading').getBoundingClientRect();
-      api.size({ width: r.width, height: high }, { x: s.left - r.left + (side && !garden ? r.width * .028 : 0), y: s.top - r.top, w: s.width, h: s.height }, { left: side && !garden ? max(text.right, head.right) - r.left - 14 : -200, right: side && garden ? text.left - r.left + 14 : r.width + 200, top: side ? -200 : head.bottom - r.top - 16 });
+      const r = section.getBoundingClientRect(), s = stage.getBoundingClientRect();
+      const head = section.querySelector('.collection-heading').getBoundingClientRect(), side = head.right <= s.left || head.left >= s.right;
+      const high = side ? r.height : min(r.height, s.bottom - r.top + 448);
+      canvas.style.height = high + 'px';
+      api.size({ width: r.width, height: high }, { x: s.left - r.left + (side && !garden ? r.width * .028 : 0), y: s.top - r.top, w: s.width, h: s.height }, {
+        left: side && !garden ? head.right - r.left - 8 : -200, right: side && garden ? head.left - r.left + 8 : r.width + 200,
+        top: side ? -200 : head.bottom - r.top - 16, bottom: head.bottom - r.top - 8
+      });
     }
     let resize = 0, visible = false;
     function watch() {

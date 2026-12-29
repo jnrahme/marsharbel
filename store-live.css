@@ -1,22 +1,26 @@
 /* Only with the live clothes: store-wardrobe.js brings this file with it. */
-.collection-live { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; opacity: 0; --melt: linear-gradient(#000 calc(100% - 64px), transparent); -webkit-mask: var(--melt); mask: var(--melt); }
-#kids .collection-live { --melt: linear-gradient(transparent, #000 64px calc(100% - 64px), transparent); }
+.collection-live { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; opacity: 0; --melt: linear-gradient(#000 calc(100% - 32px), transparent); -webkit-mask: var(--melt); mask: var(--melt); }
+#kids .collection-live { --melt: linear-gradient(transparent, #000 40px calc(100% - 32px), transparent); }
 .is-live .collection-live { opacity: 1; transition: opacity .8s; }
-.is-live { --soft: #2b3743; }
-#kids.is-live { --soft: #4b3022; }
+#clothing.is-live { --soft: #2b3743; background: linear-gradient(var(--paper) 70%, #c7d7ef); }
+#kids.is-live { --soft: #4b3022; background: linear-gradient(#c7d7ef, var(--paper) 96px calc(100% - 40px), #201913); }
 .is-live .collection-stage { background: none; overflow: visible; touch-action: pan-y; cursor: grab; }
 .is-live .collection-stage img { opacity: 0; pointer-events: none; }
-.is-live .collection-zoom { inset: auto 0 0 auto; width: 46px; height: 46px; }
-@media (max-width: 860px) {
+.is-live .collection-zoom { inset: auto 0 0 auto; width: 48px; height: 48px; }
+.is-live .collection-inner::before {
+  content: ""; z-index: -1; grid-row: select-start / caption-end; grid-column: select;
+  margin: 16px -24px -24px; border: 1px solid #ffffffbd; border-radius: 24px; outline: 1px solid #77552a45;
+  background: color-mix(in srgb, var(--tab) 68%, transparent);
+  box-shadow: inset 0 1px 0 #ffffffe6, inset -16px 0 40px -24px #ffcf8a, 0 24px 56px -16px #4a321846;
+  -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
+}
+#kids.is-live .collection-inner::before { outline-color: #75452070; box-shadow: inset 0 1px 0 white, inset 16px 0 40px -24px #ffe7a8, 0 24px 56px -16px #38452956; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .is-live .collection-inner::before { background: var(--tab); } }
+.is-live .collection-pieces { border-block-start-color: transparent; }
+@container collection (max-width: 53.75em) {
+  .is-live .collection-inner::before { margin: 0 -8px -16px; }
   .is-live .collection-heading { position: relative; }
   .is-live .collection-heading::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--entry)) -50vw -64px; background: linear-gradient(transparent, color-mix(in srgb, var(--paper) 80%, transparent) 64px calc(100% - 56px), transparent); }
-}
-/* On wide screens the choices float on frosted glass, lit from the side of the scene. */
-@media (min-width: 861px) {
-  .is-live .collection-inner::before { content: ""; z-index: -1; grid-row: select-start / caption-end; grid-column: select; margin: 8px -24px -24px; border: 1px solid #ffffff8c; border-radius: 24px; background: color-mix(in srgb, var(--tab) 58%, transparent); box-shadow: inset 0 1px 0 #ffffffd9, inset -14px 0 40px -24px #ffcf8a, 0 24px 56px -12px #4a321838; -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25); }
-  #kids.is-live .collection-inner::before { box-shadow: inset 0 1px 0 #ffffffe6, inset 14px 0 40px -24px #ffe7a8, 0 24px 56px -12px #4a604838; }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .is-live .collection-inner::before { background: var(--tab); } }
-  .is-live .collection-pieces { border-block-start-color: transparent; }
 }
 .is-live figcaption > span { background: color-mix(in srgb, var(--paper) 80%, transparent); }
 /* On a model: a photograph on card that hangs in front of the stand. */
