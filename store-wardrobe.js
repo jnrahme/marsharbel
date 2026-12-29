@@ -180,17 +180,19 @@ void main(){
   vec4 t=texture(uPhoto,uv,-.7);
   if(uSweep.x>.0){float w=uv.x*.80+uv.y*.30;t=mix(texture(uPast,uv,-.7),t,step(w,uSweep.x*1.3-.1));}
   float a=mix(t.a,texture(uPhoto,uv).a,step(uSweep.x,0.));
-  if(uTone.w>1.5)a=1.;
+  if(uTone.w==2.)a=1.;
+  if(uTone.w==3.&&uv.y>.19&&uv.y<.543+.42*(uv.x-.5)*(uv.x-.5))a=0.;
   float b=clamp((a-.5)/max(fwidth(a)*1.3,.02)+.5,0.,1.);
   vec2 w=uv*uTone.y;float near=rise(.42,.14,max(fwidth(w.x),fwidth(w.y))/6.2832);
   if(uCast>.5){if(a<.5)discard;o=vec4(1);}else{
     float stay=kept()*(1.-uTone.z);if(stay<.004)discard;
     if(uFringe>.5){if(b<=0.||b>=.55)discard;}else if(b<.55)discard;
-    vec3 c=uTone.w>.5?uBare:t.rgb/max(t.a,.02);
-    if(uTone.w>1.5){
-      vec2 hole=fract(uv*vec2(94.,43.))-.5;
-      c*=.84+.16*rise(.10,.33,length(hole));
-      c*=.81+.19*rise(.001,.012,abs(fract(uv.x*6.+.5)-.5));
+    vec3 c=uTone.w==1.?uBare:t.rgb/max(t.a,.02);
+    if(uTone.w==2.){
+      vec2 hole=fract(vec2(vl*112.,uv.y*42.))-.5;
+      float vent=.84+.16*rise(.10,.33,length(hole));
+      float seam=.81+.19*rise(.001,.012,abs(fract(vl*6.+.5)-.5));
+      c=mix(uBare*vent*seam,c,t.a*(1.-rise(.18,.247,abs(vl-.5))));
     }
     vec3 n=normalize(vn),e=normalize(uCam.xyz-vp);float inside=step(dot(n,e),-.02);n*=1.-2.*inside;
     n=normalize(n+vec3(sin(w.x),sin(w.y),0.)*.018*near);
@@ -202,7 +204,7 @@ void main(){
     float hem=1.-rise(.04,.55,ve);
     vec3 r=c*sqrt(max(light,vec3(.32)))*(1.-.05*hem-.11*inside);
     r+=vec3(1.,.87,.64)*(.023*hem+.045*turn*turn);
-    r=mix(r,c,vl*.96*(1.-inside)*rise(.54,.94,abs(dot(n,e)))*rise(-.5,-.04,vp.z));
+    r=mix(r,c,(uTone.w==2.?1.-rise(.10,.19,abs(vl-.5)):vl)*.96*(1.-inside)*rise(.54,.94,abs(dot(n,e)))*rise(-.5,-.04,vp.z));
     if(uSweep.x>.0){float g=uv.x*.80+uv.y*.30-(uSweep.x*1.3-.1);r+=vec3(1.,.80,.46)*exp(-g*g*420.)*.12*uSweep.y;}
     o=vec4(r*uTone.x,(uFringe>.5?b/.55:1.)*stay);
   }
@@ -222,7 +224,7 @@ void main(){
   vec3 a=dome(p),u=dome(p+vec2(.002,0))-a,v=dome(p+vec2(0,.002))-a,n=normalize(cross(v,u));
   float c=cos(uTurn.x),s=sin(uTurn.x),d=cos(uTurn.y),e=sin(uTurn.y),f=cos(uTurn.z),g=sin(uTurn.z);
   mat3 m=mat3(c,0,-s,0,1,0,s,0,c)*mat3(1,0,0,0,d,e,0,-e,d)*mat3(f,g,0,-g,f,0,0,0,1);
-  uv=p;vp=uAt.xyz+m*a*uAt.w;vn=m*n;ve=1.;vl=1.-uTurn.w;gl_Position=seen(vp);
+  uv=vec2(a.x+.5,p.y);vp=uAt.xyz+m*a*uAt.w;vn=m*n;ve=1.;vl=uTurn.w>0.?q.x:1.;gl_Position=seen(vp);
 }`, CLOTH[1]];
     // uAt place, yaw | uBend lean, size | m: 0 brass, 1 cedar, 2 stone
     const SOLID = [COMMON + `
@@ -236,19 +238,20 @@ void main(){
   vec2 board=vm>1.5?vec2(vg.y*.4,az*.43):vec2(along*.41,vg.y*4.+az*.3);
   float wood=texture(uGrain,board).r,pore=texture(uGrain,board*vec2(2.,5.)+wood*.22).r;
   float linen=texture(uGrain,vg.xz*6.+vg.y).r;
+  float fibre=texture(uGrain,board*vec2(1.8,11.)+wood*.38).r;
   if(uCast>.5)o=vec4(1);else{
     float stay=kept();if(stay<.004)discard;
     vec3 n=normalize(vn),e=normalize(uCam.xyz-vp),h=normalize(e+uL),c;float sh=shade(vp+n*.014,.007),nl=max(0.,dot(n,uL));
     if(vm>2.5){
       n*=1.-2.*step(dot(n,e),0.);
       float g=dot(n,uL),panel=fract(az*2.2281692),edge=min(panel,1.-panel);
-      float seam=.84+.16*rise(.002,.014,edge);
+      float seam=.78+.22*rise(.002,.019,edge);
       float rim=.112-.026-.044*pow(max(0.,sin(panel*3.14159)),.7);
       seam*=.8+.2*rise(.001,.006,abs(vg.y-rim-.006));
       c=lin(vm>3.5?vec3(.795,.48,.395):vec3(.968,.893,.733))*(.89+.22*linen)*seam;
       c*=uSun*(sh*max(0.,g)*.64+max(0.,-g)*.51+.09)+mix(uGround,uSky,n.y*.5+.5)*.73;
     }else if(vm>.5){
-      c=lin(mix(vec3(.39,.225,.136),vec3(.69,.44,.256),.28+.58*wood+.14*pore)*(.91+.16*pore));
+      c=lin(mix(vec3(.39,.225,.136),vec3(.69,.44,.256),.28+.58*wood+.14*pore)*(.79+.16*pore+.22*fibre));
       c*=uSun*sh*nl*.82+mix(uGround,uSky,n.y*.5+.5)*.81;
       c+=uSun*sh*nl*ggx(max(0.,dot(n,h)),.71)*.019;
     }else{
@@ -283,7 +286,7 @@ void main(){
   u.x+=low*(.0032*sin(uTime*1.6+u.x*34.+u.y*21.)+.0016*sin(uTime*3.1+u.x*88.));
   vec3 c=plate(u);
   float leaf=rise(.05,-.04,c.b-c.g)*rise(.55,.72,u.y);u+=leaf*vec2(.0030*sin(uTime*1.1+u.y*17.),.0022*sin(uTime*1.4+u.x*19.));
-  float f=fract(uTime*.021),g=fract(uTime*.021+.5);vec2 v=vec2(.052,0.);
+  float f=fract(uTime*.015),g=fract(uTime*.015+.5);vec2 v=vec2(.052,0.);
   vec3 sky=mix(plate(u+v*(f-.5)),plate(u+v*(g-.5)),abs(1.-2.*f));c=mix(plate(u),sky,high*(1.-leaf)*rise(-.02,.05,c.b-c.r+.05));
   float haze=rise(.09,.35,u.y)*(1.-rise(.49,.72,u.y));
   c=mix(c,vec3(.93,.89,.82),haze*.25);
@@ -446,7 +449,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       }
       while (ext && Object.values(P).some(p => !gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR)) && !gl.isContextLost()) await new Promise(go => setTimeout(go, 12)); over();
       Object.values(P).forEach(p => put(good(p), UNIT));
-      M.cloth = phone ? grid(44, 46) : grid(72, 74); M.shade = grid(26, 28); M.hat = grid(56, 46); M.page = grid(1, 1);
+      M.cloth = phone ? grid(44, 46) : grid(72, 74); M.shade = grid(26, 28); M.hat = grid(92, 64); M.page = grid(1, 1);
       const R = .028, wire = .0037;
       M.hook = tubes([{ m: 0, sides: 10, path: [...curve(26, k => { const a = PI * (1.12 - 1.42 * k); return [R * cos(a), -R + .003 + R * sin(a), 0, wire * (k < .04 ? .7 : 1)]; }), ...curve(9, k => { const a = -PI * .30; return [mix(R * cos(a), 0, ease(0, 1, k)), mix(-R + .003 + R * sin(a), -.105, k), 0, wire]; }).slice(1)] }]);
       const arm = (wide, slope) => ({ m: 1, sides: 14, path: curve(34, k => { const x = (k - .5) * 2 * wide, e = abs(x) / wide; return [x, -.106 - wide * slope * 2 * .52 * Math.pow(e, 1.25) * (e < .1 ? e / .1 : 1), 0, .0140 - .0045 * e, .62]; }) });
@@ -624,7 +627,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
         if (!shown(g)) return; const k = KINDS[g.kind], far = abs(sin(g.around / 2)), dim = garden ? 1 : mix(1, .80, far);
         if (!g.net) {
           const turn = [g.around + g.nod * .16 + g.leanV * .05, .035 + g.hop * .3 - g.nod * .06, g.lean * .8 + g.nod * .05, 0];
-          put(P.hat, { uAt: [g.hx, g.hy - .175 + g.hop * .24, g.hz, k.size], uTurn: turn, uForm: [1, 0, 0, .5], uTone: [dim, 1500, g.fade, 0], uSweep: [g.sweep, 4 * g.sweep * (1 - g.sweep), 0, 0], uBare: g.bare, uFringe: fringe ? 1 : 0 });
+          put(P.hat, { uAt: [g.hx, g.hy - .175 + g.hop * .24, g.hz, k.size], uTurn: turn, uForm: [1, 0, 0, .5], uTone: [dim, 1500, g.fade, 3], uSweep: [g.sweep, 4 * g.sweep * (1 - g.sweep), 0, 0], uBare: g.bare, uFringe: fringe ? 1 : 0 });
           gl.activeTexture(gl.TEXTURE8); gl.bindTexture(gl.TEXTURE_2D, g.past || g.art[0]); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, detail?.key === g.key ? detail.tex : g.art[0]);
           draw(M.hat);
           turn[3] = 1;
@@ -679,9 +682,11 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
           tick = was = 0;
         }
       }
-      const elapsed = min(gap, .046), steps = busy && gap < .023 ? 1 : 2;
+      // Two callbacks can share a timestamp. Advecting with zero dt poisons the
+      // velocity estimate and all neighbours of the first free point.
+      const elapsed = min(gap, .046), steps = gap <= 0 ? 0 : busy && gap < .023 ? 1 : 2;
       for (let i = 0; i < steps; i++) step(min(.023, elapsed / steps));
-      paint(); if (!still() && (awake > 0 || canvas.closest('.is-live'))) raf = requestAnimationFrame(frame); else last = 0; // Not while the photograph of the page is shown instead.
+      paint(); if (!still() && (awake > 0 || canvas.closest('.is-live'))) wake(); else last = 0; // Not while the photograph of the page is shown instead.
     }
     const wake = (t = 0) => { awake = max(awake, t); if (!raf && ready && seen_ && !dead) raf = requestAnimationFrame(frame); };
     function aim() { // Where the eye stands: the whole piece in its frame, or near its print.

@@ -604,3 +604,23 @@ test('cuffs drop by the body and the light hem stays close to the photographed c
   }
   await at.end();
 });
+
+test('a repeated frame timestamp never empties the jacket hook', async ({}, info) => {
+  const at = await open(info, PHONE, 'clothing', { before: () => {
+    const next = requestAnimationFrame;
+    let stamp;
+    window.requestAnimationFrame = callback => next(t => {
+      if (!window.holdTime || !stamp) stamp = t;
+      callback(stamp);
+    });
+  } });
+  await wears(at, 'denim/charbel');
+  await at.page.waitForTimeout(2800);
+  await at.page.evaluate(() => { window.holdTime = true; });
+  await at.page.waitForTimeout(160);
+  await at.page.evaluate(() => { window.holdTime = false; });
+  await at.page.waitForTimeout(400);
+  const value = await measurePrint(at, 'denim', 'charbel', 'back', [.386, .34, .614, .56]);
+  expect(value.correlation, JSON.stringify(value)).toBeGreaterThan(.76);
+  await at.end();
+});
