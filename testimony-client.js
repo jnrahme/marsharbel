@@ -38,7 +38,11 @@
     rememberControl.addEventListener('change', () => setRemembered(rememberControl.checked));
     adminSession = { storage, storageKey: key, forget: () => { storage.removeItem(key); setRemembered(false); } };
   }
-  const client = configured ? window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey,
+  // These forms send directly to the public endpoints. Starting an auth client
+  // would read account storage and look for a sign-in response in the URL.
+  const publicForm = ['testimony-form', 'feedback-form', 'subscribe-form'].some(id => document.getElementById(id));
+  const pausedAccount = !config.accountsEnabled && document.getElementById('account-login');
+  const client = configured && !publicForm && !pausedAccount ? window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey,
     adminSession ? { auth: { storage: adminSession.storage, storageKey: adminSession.storageKey, persistSession: true, detectSessionInUrl: false } } : undefined) : null;
   const node = (tag, text, className) => { const el = document.createElement(tag); if (text != null) el.textContent = text; if (className) el.className = className; return el; };
   const status = (el, text, error = false) => { el.textContent = text; el.className = `submit-status ${error ? 'warn' : ''}`; };

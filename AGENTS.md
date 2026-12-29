@@ -227,3 +227,5 @@ Set `autocomplete="off"` in the generated HTML on both Letters forms, the homepa
 Test Back and Forward during submission with both acceptance and rejection. Clear personal fields and consent even while waiting for a reply. A receipt may clear only the draft that was current when the request started. Check denied storage and a full storage quota separately.
 
 The shared Letters editor owns history restoration. Test it with each secondary script unavailable and with an older worker installed. Give changed clients fresh script addresses and check that offline fallbacks cannot load a version that erased unsent work.
+
+Keep the Letters, feedback and daily prayer intake forms and paused account page out of account storage. Exercise the real browser client with synthetic verification widgets. Confirm the account and moderation clients still start where needed.
