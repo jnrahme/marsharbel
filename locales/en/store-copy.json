@@ -680,7 +680,9 @@
       "thing is-far": 1,
       "xxs xs s m l xl xxl 2xl 3xl 4xl 5xl 6xl": 1,
       ".is-review button": 1,
-      "Enter": 1
+      "Enter": 1,
+      ": cart(id: $c": 1,
+      "query StoreCart(": 1
     },
     "store-rail.js": {
       "(prefers-reduced-motion: reduce)": 1,
@@ -713,6 +715,7 @@
       ".collection-pieces button": 1,
       ".store-page .collection": 1,
       "700px 0px": 1
-    }
+    },
+    "store-tote.js": {}
   }
 }

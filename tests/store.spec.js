@@ -1722,7 +1722,8 @@ test('every picture the page names is there', async ({}, info) => {
 test('what a visitor downloads stays small', async ({}, info) => {
   only(info, 'laptop');
   const { gzipSync } = require('node:zlib'), size = name => gzipSync(fs.readFileSync(path.join(ROOT, name))).length;
-  expect(size('store.js'), '14 until 2026-12-29; two more for a checkout that takes only what the visitor has seen and agreed to').toBeLessThanOrEqual(16 * 1024);
+  expect(size('store.js'), '14 until 2026-12-29; one more for a checkout that takes only what the visitor has seen and agreed to').toBeLessThanOrEqual(15 * 1024);
+  expect(size('store-tote.js'), 'the tote itself').toBeLessThanOrEqual(3.5 * 1024);
   expect(size('store.css')).toBeLessThanOrEqual(12 * 1024);
   expect(size('store-candles.css')).toBeLessThanOrEqual(3 * 1024);
   expect(size('store-collection.css')).toBeLessThanOrEqual(3.4 * 1024);

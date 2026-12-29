@@ -174,6 +174,15 @@ class PublicStore(unittest.TestCase):
             asset = ROOT / unquote(url.path).lstrip('/')
             self.assertTrue(asset.is_file(), str(asset))
         self.assertEqual(script_errors(script.read_text()), [], 'store.js')
+        # The tote stands on its own: it is there before the page asks for it, and it knows neither the page nor the shop.
+        pages = [path for folder in ('.', 'art') for path in (ROOT / folder).glob('*.html') if re.search(r'src="[^"]*/store\.js', path.read_text())]
+        self.assertGreaterEqual(len(pages), 3)
+        for path in pages:
+            loaded = [urlsplit(attrs['src']) for tag, attrs in Document(path.read_text()).tags if tag == 'script' and attrs.get('src')]
+            names = [url.path.rsplit('/', 1)[-1] for url in loaded]
+            self.assertLess(names.index('store-tote.js'), names.index('store.js'), path.name)
+            self.assertEqual(len({url.query for url in loaded if url.path.endswith(('/store-tote.js', '/store.js'))}), 1, path.name + ': one version for both')
+        self.assertNotRegex((ROOT / 'store-tote.js').read_text(), r'\bfetch\s*\(|\bdocument\b|https?:|XMLHttpRequest|sendBeacon')
 
     def test_social_metadata_and_schema(self):
         text = (ROOT / 'store.html').read_text()
