@@ -180,7 +180,7 @@
   .pv-verse { font: 600 1rem/1.4 "Cormorant Garamond", serif; }
   .pv-verse cite { display: block; margin-top: 6px; font: .8125rem/1.4 system-ui; }
   @media (scripting: enabled) {
-    .pv-stage:not([data-well]) .pv-verse, [data-well] .pv-invitation, [data-well=waiting] .pv-blessing { display: none; }
+    .pv-stage:not([data-well]) .pv-verse, [data-well] .pv-invitation { display: none; }
   }
   .pv-bless-btn {
     min-height: 44px; padding: 4px;

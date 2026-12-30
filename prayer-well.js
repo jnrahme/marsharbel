@@ -36,16 +36,16 @@ window.scPrayerWell = (stage, wake) => {
   announce.setAttribute('role', 'status');
   announce.setAttribute('aria-live', 'polite');
   stage.append(announce);
-  // A return from a second tab may find the visitor reading below the well.
-  // Let the browser anchor the line first, then correct any remaining shift.
-  function place(change) {
-    if (!observer || scrollY < 2) return change();
-    const caption = stage.nextElementSibling;
-    const y = caption.getBoundingClientRect().top;
-    change();
-    const delta = caption.getBoundingClientRect().top - y;
-    if (delta) scrollBy({ top: delta, behavior: 'instant' });
-  }
+  // The verse and replay control take their final space together, while the
+  // reader is at the top. Keep the current page intact if another tab prays.
+  const band = verse.parentElement;
+  let pending;
+  addEventListener('scroll', () => {
+    if ((pending || band.style.minHeight) && scrollY < 2) {
+      band.style.minHeight = '';
+      if (pending) receive(pending, true);
+    }
+  }, { passive: true });
   // Only the ink and its shade recede. The accessible name, hit area,
   // focus outline and the actual doorway never leave the document.
   const names = {
@@ -68,12 +68,9 @@ window.scPrayerWell = (stage, wake) => {
   }
   function words() {
     if (stage.dataset.well === 'peace') return;
-    place(() => {
-      again.hidden = !available || stopped;
-      again.style.visibility = time < 10 ? 'hidden' : '';
-      stage.dataset.well = 'peace';
-    });
-    if (time < 10) show(verse.parentElement, 1150);
+    stage.dataset.well = 'peace';
+    band.style.visibility = '';
+    if (time < 10) show(band, 1150);
     announce.textContent = verse.textContent;
   }
   function finish() {
@@ -85,12 +82,12 @@ window.scPrayerWell = (stage, wake) => {
     origin = null;
     words();
     stillFigure();
-    again.hidden = !available || stopped;
-    again.style.visibility = '';
+    again.style.visibility = available && !stopped ? '' : 'hidden';
   }
   function receive(value, fromTab = false) {
     clearTimeout(midnight);
     const cave = today(value);
+    pending = null;
     if (!cave) {
       fade?.cancel();
       save(null);
@@ -99,7 +96,10 @@ window.scPrayerWell = (stage, wake) => {
       time = -1;
       origin = null;
       still?.remove(); still = null;
-      place(() => { delete stage.dataset.well; });
+      if (stage.dataset.well && observer && scrollY >= 2)
+        band.style.minHeight = band.getBoundingClientRect().height + 'px';
+      delete stage.dataset.well;
+      band.style.visibility = '';
       announce.textContent = '';
       again.hidden = true;
       wake();
@@ -109,20 +109,26 @@ window.scPrayerWell = (stage, wake) => {
     next.setHours(24, 0, 0, 0);
     midnight = setTimeout(refresh, next.getTime() - Date.now() + 10);
     if (!fromTab && prayer?.date === value.date && prayer.page === value.page && prayer.seen === value.seen) return;
+    if (observer && scrollY >= 2) {
+      pending = value;
+      return;
+    }
     letters(0);
     prayer = value;
     door = cave;
     still?.remove(); still = null;
     announce.textContent = '';
-    again.hidden = true;
+    again.hidden = stopped;
+    again.style.visibility = 'hidden';
     origin = null;
     time = 0;
-    place(() => { stage.dataset.well = 'waiting'; });
+    stage.dataset.well = 'waiting';
+    band.style.visibility = 'hidden';
     if (stopped || prayer.seen) finish();
     wake();
   }
   function refresh() {
-    let value = prayer;
+    let value = pending || prayer;
     try { value = JSON.parse(sessionStorage.getItem(key)); } catch {}
     receive(value);
   }
@@ -179,7 +185,10 @@ window.scPrayerWell = (stage, wake) => {
     start() { stopped = false; },
     ready() {
       available = true;
-      if (time >= 10) again.hidden = false;
+      if (time >= 10) {
+        again.hidden = false;
+        again.style.visibility = '';
+      }
     },
     stop() {
       stopped = true;

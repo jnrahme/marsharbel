@@ -2071,14 +2071,13 @@ test('the shared motion switch releases the blessing and Play returns to peace',
 test('scrolling away completes the moment without displacing the prayer being read', async ({ page }) => {
   await waitingWell(page);
   await page.evaluate(() => card.step(4250));
-  const top = await page.evaluate(() => {
-    const text = document.querySelector('.prayer-finder-card h3');
-    text.scrollIntoView({ behavior: 'instant', block: 'center' });
-    return text.getBoundingClientRect().top;
-  });
+  const before = await page.evaluate(readingPosition);
+  await page.evaluate(() => document.querySelector('.prayer-finder-card h3')
+    .scrollIntoView({ behavior: 'instant', block: 'center' }));
+  const reading = await page.evaluate(readingPosition);
   await expect(page.locator('.pv-verse')).toBeVisible();
-  const after = await page.locator('.prayer-finder-card h3').first().evaluate(el => el.getBoundingClientRect().top);
-  expect(Math.abs(after - top)).toBeLessThan(1.1);
+  expect(await page.evaluate(readingPosition)).toEqual(reading);
+  expect(reading[1]).toBe(before[1]);
   await page.evaluate(() => { card.step = null; scrollTo({ top: 0, behavior: 'instant' }); });
   await page.waitForFunction(() => !!card.step);
   expect(await page.evaluate(() => { card.step(4800); return window.__VALLEY_STATE__.well; })).toBe(11);
@@ -2187,5 +2186,51 @@ test('the selected arch grows to cover the window without moving the camera', as
       middle: { centre: true, sides: 3 }, end: { centre: true, corners: 4 },
       deadline: 220, duration: 220, still: true, ink: 'rgb(16, 12, 9)' });
     expect(sizes.middle.corners).toBeLessThan(4);
+  }
+});
+
+function readingPosition() {
+  const top = sel => document.querySelector(sel).getBoundingClientRect().top;
+  return [scrollY, top('.pv-caption') + scrollY, top('.prayer-finder-card h3')];
+}
+
+test('a phone sets aside the words once and never moves a line under the reader', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'full phone geometry in one pass');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(instrument, { replay: true });
+  for (const prefix of ['', '/ar']) {
+    await page.goto(prefix + route);
+    await page.evaluate(prayerCompleted, false);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForFunction(() => !!card.step);
+    const atTop = await page.evaluate(readingPosition);
+    await page.evaluate(() => document.querySelector('.prayer-finder-card h3')
+      .scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const reading = await page.evaluate(readingPosition);
+    expect(reading[0]).toBeGreaterThan(400);
+    await page.evaluate(() => {
+      const tab = new BroadcastChannel('scPrayerWell');
+      tab.postMessage({ date: new Date().toDateString(), page: '/saint-charbel-prayer-for-family' });
+      tab.close();
+    });
+    await page.waitForFunction(() => sessionStorage.scPrayerWell?.includes('for-family'));
+    await expect(page.locator('.pv-invitation')).toBeVisible();
+    await expect(page.locator('.pv-still-saint')).toHaveCount(0);
+    expect(await page.evaluate(readingPosition)).toEqual(reading);
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await expect(page.locator('.pv-stage')).toHaveAttribute('data-well', 'waiting');
+    await page.waitForFunction(() => card.queries.length === 9);
+    await page.evaluate(() => { card.step(100); card.step(4600); });
+    const reserved = await page.evaluate(readingPosition);
+    expect(reserved[1]).toBeGreaterThan(atTop[1]);
+    await expect(page.locator('.pv-verse')).toBeHidden();
+    await page.evaluate(() => card.step(8600));
+    await expect(page.locator('.pv-verse')).toBeVisible();
+    expect(await page.evaluate(readingPosition)).toEqual(reserved);
+    await page.evaluate(() => card.step(10700));
+    await expect(page.locator('.pv-bless-btn')).toBeVisible();
+    expect(await page.evaluate(readingPosition)).toEqual(reserved);
+    if (process.env.MOUNTAIN_REVIEW) console.log('phone reserve', prefix || 'en', { atTop, reading, reserved });
+    await page.evaluate(prayerCompleted, false);
   }
 });
