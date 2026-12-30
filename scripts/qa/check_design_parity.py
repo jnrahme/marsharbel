@@ -119,7 +119,7 @@ def colors(text):
 
 # Fail closed: anything not listed here is refused, whatever its spelling.
 CSS_FUNCTIONS = set('''rgba rgb var calc min max clamp minmax repeat linear-gradient radial-gradient repeating-conic-gradient cubic-bezier sepia
-    perspective translate3d rotatex rotatey scale scalex brightness drop-shadow is not has lang nth-child nth-last-child nth-of-type media supports and or attr type'''.split())
+    perspective translate3d rotatex rotatey scale scalex brightness drop-shadow is not has lang nth-child nth-last-child nth-of-type media supports selector and or attr type'''.split()) # selector() only asks a browser what it knows, behind @supports.
 COLOR_NAMES = set('''aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue
     chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki
     darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise
