@@ -165,3 +165,10 @@ if (hasLentCountdown) {
   updateCountdown();
   setInterval(updateCountdown, 1000);
 }
+
+// The English master and its Arabic mirror share the same prayer endings.
+if (/^\/(?:ar\/)?(?:saint-charbel-prayer-for-(?:the-sick|healing|anxiety|depression|family|a-miracle|students|pregnancy|addiction)|saint-charbel-(?:novena|chaplet)|litany-of-saint-charbel|novena)(?:\.html)?\/?$/.test(location.pathname)) {
+  const amen = document.createElement('script');
+  amen.src = '/prayer-amen.js';
+  document.head.append(amen);
+}
