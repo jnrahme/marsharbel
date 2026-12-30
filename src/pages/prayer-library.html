@@ -53,12 +53,13 @@
       .pv-blessing .pv-verse { font-size: .875rem; line-height: 1.2; }
       .pv-blessing .pv-verse cite { margin-top: 2px; }
       .pv-figure .pv-caption { line-height: 1.22; border-radius: 12px; padding-block: 3px; }
+      main .prayer-valley { margin-bottom: 0; }
       #find-a-prayer { container: finder / inline-size; }
       @container finder (min-width: 19em) {
         #main-content:has(.prayer-valley) #find-a-prayer.section {
-          h2 { font-size: 1.16rem; line-height: 1.05; }
-          .section-sub { margin: 0; }
-          .coach-grid[role=search] { grid-template-columns: auto auto; align-items: center; margin-bottom: 0; }
+          h2 { margin-block: 0; font-size: 1.16rem; line-height: 1.05; }
+          .section-sub { margin: 0; line-height: 1.15; }
+          .coach-grid[role=search] { grid-template-columns: auto auto; align-items: center; row-gap: 2px; margin-bottom: 0; }
           .coach-grid label, #prayer-finder-count { font-size: .8125rem; line-height: 1.3; }
           #prayer-finder-count { grid-area: 1/2; justify-self: end; }
           .prayer-query { grid-column: 1/-1; }

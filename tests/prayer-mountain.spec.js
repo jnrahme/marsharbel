@@ -3364,6 +3364,12 @@ for (const size of [16, 32]) test('the styled names stay put when Share arrives 
   test.skip(info.project.name !== 'laptop', 'sets the real browser default and four window sizes');
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Page.setFontSizes', { fontSizes: { standard: size } });
+  // Let the browser apply the user's type settings at DOMContentLoaded
+  // before measuring the effect of the late Share script in isolation.
+  await page.route('**/prayer-library', async r => {
+    const response = await r.fetch();
+    await r.fulfill({ response, body: (await response.text()).replace('<script defer src="share.js', '<script async src="share.js') });
+  });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   try {
     for (const [width, height] of [[750, 340], [734, 343], [667, 331], [375, 548]]) {
@@ -3377,7 +3383,7 @@ for (const size of [16, 32]) test('the styled names stay put when Share arrives 
       }));
       let before;
       try {
-        await page.goto(route, { waitUntil: 'commit' });
+        await page.goto(route, { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('.pv-stage[data-frame]');
         await page.evaluate(() => document.fonts.ready);
         await expect(page.locator('html')).toHaveCSS('font-size', size + 'px');
