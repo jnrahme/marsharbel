@@ -246,29 +246,31 @@ void main(){
 }`, LIGHT + `
 in vec3 vp,vn,local;flat in float kind;uniform vec3 uBend;uniform sampler2D uGrain;out vec4 o;
 void main(){
-  if(uCast>.5){o=vec4(1);return;}
-  float a=kept()*uBend.z;if(a<.002)discard;
-  vec3 n=normalize(vn),eye=normalize(uCam.xyz-vp);
-  float nl=max(0.,dot(n,uL)),sh=shade(vp+n*.006,.003);
-  float grain=texture(uGrain,local.xy*vec2(2.,52.)+local.z*12.).r;
-  float rough=.76;
-  vec3 c=vec3(.38,.216,.114)*(.68+.62*grain);
-  if(kind==1.){c=vec3(.81,.64,.4);rough=.31;}
-  if(kind==2.){c=vec3(.224,.189,.153);rough=.46;}
-  if(kind==3.){
-    float twist=sin(local.x*496.+atan(n.y,n.z)*2.);
-    c=vec3(.83,.70,.52)*(.89+.13*twist);
+  // Write every channel on both paths. Early return can lose alpha in the colour pass on Mac.
+  if(uCast>.5){o=vec4(1);}else{
+    float a=kept()*uBend.z;if(a<.002)discard;
+    vec3 n=normalize(vn),eye=normalize(uCam.xyz-vp);
+    float nl=max(0.,dot(n,uL)),sh=shade(vp+n*.006,.003);
+    float grain=texture(uGrain,local.xy*vec2(2.,52.)+local.z*12.).r;
+    float rough=.76;
+    vec3 c=vec3(.38,.216,.114)*(.68+.62*grain);
+    if(kind==1.){c=vec3(.81,.64,.4);rough=.31;}
+    if(kind==2.){c=vec3(.224,.189,.153);rough=.46;}
+    if(kind==3.){
+      float twist=sin(local.x*496.+atan(n.y,n.z)*2.);
+      c=vec3(.83,.70,.52)*(.89+.13*twist);
+    }
+    if(kind==4.)c=vec3(.802,.572,.335)*(.75+.46*texture(uGrain,local.xy*vec2(65.,2.)).r);
+    if(kind==5.)c=vec3(.657,.431,.223)*(.8+.42*grain);
+    float lamp=mix(rise(.95,-.28,vp.x),1.,uDay);
+    vec3 light=mix(uGround,uSky,rise(-1.,1.,n.y))*.62+sh*nl*uSun*(.26+lamp*.74);
+    float spec=pow(max(0.,dot(n,normalize(uL+eye))),mix(140.,12.,rough));
+    vec3 finish=film(lin(c)*light+uSun*spec*sh*pow(1.-rough,3.));
+    if(kind==5.)finish=mix(finish,vec3(1.,.748,.492),.31*rise(.131,.037,abs(local.x)));
+    if(kind==4.)finish*=1.-.35*rise(.016,.002,abs(local.y+.006));
+    if(kind==1.)finish*=1.-.5*rise(.014,.003,abs(vp.y+.023));
+    o=vec4(finish,a);
   }
-  if(kind==4.)c=vec3(.802,.572,.335)*(.75+.46*texture(uGrain,local.xy*vec2(65.,2.)).r);
-  if(kind==5.)c=vec3(.657,.431,.223)*(.8+.42*grain);
-  float lamp=mix(rise(.95,-.28,vp.x),1.,uDay);
-  vec3 light=mix(uGround,uSky,rise(-1.,1.,n.y))*.62+sh*nl*uSun*(.26+lamp*.74);
-  float spec=pow(max(0.,dot(n,normalize(uL+eye))),mix(140.,12.,rough));
-  vec3 finish=film(lin(c)*light+uSun*spec*sh*pow(1.-rough,3.));
-  if(kind==5.)finish=mix(finish,vec3(1.,.748,.492),.31*rise(.131,.037,abs(local.x)));
-  if(kind==4.)finish*=1.-.35*rise(.016,.002,abs(local.y+.006));
-  if(kind==1.)finish*=1.-.5*rise(.014,.003,abs(vp.y+.023));
-  o=vec4(finish,a);
 }`];
     const ROOM = ['in vec2 q;out vec2 s;void main(){s=q;gl_Position=vec4(q*2.-1.,0,1);}', LIGHT + `
 in vec2 s;uniform sampler2D uStone,uLeaf;uniform vec4 uBox;out vec4 o;
