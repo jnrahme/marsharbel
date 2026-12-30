@@ -725,3 +725,7 @@ The local server used `text/javascript`. Hostinger returned `application/x-javas
 ## 2026-12-28 — Stop deployment sweeps when the host refuses traffic
 
 The checker treated any HTTP response from the homepage as permission to continue. It repeated full checks during a restriction, adding traffic while visitors were challenged. That overlap does not identify the initial cause. Require the expected homepage bytes, share one request limit across workers, cancel queued checks when the host refuses traffic and verify recovery before a new full pass. A cached offline page must also survive an HTTP 200 challenge. See the [deployment playbook](DEPLOYMENT-RUNBOOK.md#when-hostinger-challenges-requests).
+
+## 2026-12-30 — Check the two older-browser fallbacks
+
+The design check rejected two existing browser capability tests and blocked unrelated pushes. The design block of `styles.css` checks whether a browser can count a subset of children. The fallback in `vigil.css` checks for nesting. Keep each `@supports not selector(...)` condition specific to its sheet. Test both real sheets, swap their conditions and put a forbidden declaration inside each fallback to confirm that the guard still catches it.
