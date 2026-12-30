@@ -838,7 +838,7 @@
     }
     if (e.metaKey || e.ctrlKey || e.shiftKey || name !== 'bag' && !pieceOf(name)) return;
     e.preventDefault();
-    go(name, e.target.closest('a, button') || undefined);
+    go(name, e.target.closest('a,button') || undefined);
   });
   $('.bag-browse', bag).addEventListener('click', () => {
     const back = history.state?.store, there = () => { plain(); setTimeout(() => { $('#all-title').focus({ preventScroll: true }); $('#everything').scrollIntoView(); }, 220); };
