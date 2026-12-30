@@ -111,12 +111,13 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   const load = name => picture(`/media/prayer/angel-${name}.avif`).catch(() => picture(`/media/prayer/angel-${name}.webp`)), breath = () => new Promise(go => requestAnimationFrame(() => setTimeout(go, 0)));
   const shape = matchMedia('(min-aspect-ratio:5/4)'), sideOf = () => (shape.matches ? 'wide' : 'tall'), rest = ms => new Promise(go => setTimeout(go, ms));
   const NAMES = FRAG.match(/\bu[A-Z]\w*(?=[,;[])/g).filter((k, i, all) => all.indexOf(k) === i);
+  const settled = async () => { const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); while (!over && gl.getSyncParameter(f, gl.SYNC_STATUS) !== gl.SIGNALED) await rest(20); gl.deleteSync(f); }; // The card has done all its work: no question has to wait for it.
   async function build() {
     const fast = gl.getExtension('KHR_parallel_shader_compile'), p = gl.createProgram();
     for (const [type, text] of [[gl.VERTEX_SHADER, '#version 300 es\nout vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Position=vec4(s*2.-1.,0,1);s.y=1.-s.y;}'], [gl.FRAGMENT_SHADER, FRAG]]) { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(p, s); }
     gl.linkProgram(p); prog = p;
     if (fast) while (!over && !gl.getProgramParameter(p, fast.COMPLETION_STATUS_KHR)) await rest(24);
-    else { const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); while (!over && gl.getSyncParameter(f, gl.SYNC_STATUS) !== gl.SIGNALED) await rest(24); gl.deleteSync(f); await rest(120); }
+    else { await settled(); await rest(120); }
     if (over || !gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error('program' + (window.__MARSHARBEL_QA__ ? gl.getShaderInfoLog(gl.getAttachedShaders(p)[1]) : ''));
     // Every question waits for the card's earlier work: ask before the pictures.
     for (const k of NAMES) at[k] = gl.getUniformLocation(p, k);
@@ -206,7 +207,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     try {
       if (getComputedStyle(view).position !== 'sticky' || !card()) return end();
       built = build(); const earth = /angel-earth/.test(first.currentSrc); if (way.place < .28 && earth) await hang(0); else await Promise.all([dress(), earth || hang(0, 'earth-720')]); if (over) return; // What is needed first comes first.
-      const later = Promise.all([dress(), hang(1, 'moon').then(() => { moon = true; wake(); })]); if (!has(way.place)) await later; gl.flush(); await rest(60); if (over) return; measure(); place = way.place; shown = where(); ready = true; wake();
+      const later = Promise.all([dress(), hang(1, 'moon').then(() => { moon = true; wake(); })]); if (!has(way.place)) await later; await settled(); if (over) return; measure(); place = way.place; shown = where(); draw(); await settled(); ready = true; wake(); // The first picture is drawn unseen.
       await later; if (!/1200/.test(first.currentSrc)) await hang(0, 'earth-1200');
     } catch (e) { if (!over) console.warn('angel', e.message); end(); }
   }
