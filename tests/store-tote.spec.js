@@ -586,7 +586,8 @@ test('an old tab can increase the same size again while an earlier checkout sett
   expect(s.checkouts).toBe(2);
 });
 
-test('Undo in an older tab cannot sell a paid size over a new choice without review', async ({ page }) => {
+for (const timing of ['before settlement', 'after settlement', 'after a decrement']) test(
+  `Undo in an older tab cannot sell a paid size over a new choice without review ${timing}`, async ({ page }) => {
   const s = await shop(page.context(), { rows: [TEE, ...CATALOG] });
   const old = await windowBefore(page, s, '/store#bag');
   await visit(page, '/store#colour-tee');
@@ -609,13 +610,25 @@ test('Undo in an older tab cannot sell a paid size over a new choice without rev
   await expect(undo).toBeVisible();
   const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('storeTote') || '[]')
     .map(i => [i.id.startsWith('!'), i.quantity]));
-  await duringPaymentCheck(page, async () => {
-    await add(page, 'M');
-    await expect(lines(old).locator('output')).toHaveText('1');
+  const restore = async () => {
     await undo.click();
     await page.evaluate(() => { location.hash = 'bag'; });
     await expect.poll(saved).toEqual([[true, 2]]);
+  };
+  await duringPaymentCheck(page, async () => {
+    await add(page, 'M');
+    await expect(lines(old).locator('output')).toHaveText('1');
+    if (timing === 'after a decrement') {
+      await add(page, 'M');
+      await expect(lines(old).locator('output')).toHaveText('2');
+      await lines(old).locator('[data-step="-1"]').click();
+      await expect(lines(old).locator('output')).toHaveText('1');
+      // The second piece should already be hidden, ready for Undo to reuse.
+      await expect.poll(async () => (await pieces(page)).filter(i => i.ask === 2)).toHaveLength(4);
+    }
+    if (timing !== 'after settlement') await restore();
   });
+  if (timing === 'after settlement') await restore();
 
   await page.reload();
   await ready(page);

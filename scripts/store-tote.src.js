@@ -44,7 +44,8 @@ window.storeTote = (() => {
   const choice = p => Object.values(p.picks).join(', '), named = p => JSON.stringify(Object.entries(p.picks || {}).sort()), values = p => (p.picks ? choice(p) : p.size || '').split(', ').sort().join();
   const fits = (a, b) => (a.picks && b.picks ? named(a) === named(b) : values(a) === values(b)); // The version before knew only the values.
   const same = (p, v) => !p.ask && fits(p, v) && p.price === v.price && p.currency === v.currency;
-  const order = (at, get = read) => { const o = get(at); return at.startsWith(ORDER + CART) && o?.at > 0 && Array.isArray(o.pieces) && o.pieces.every(p => word(p) && p.startsWith(PIECE)) ? o : null; };
+  const pieceKey = key => word(key) && key.startsWith(PIECE);
+  const order = (at, get = read) => { const o = get(at); return at.startsWith(ORDER + CART) && o?.at > 0 && Array.isArray(o.pieces) && o.pieces.every(pieceKey) ? o : null; };
 
   const rows = text => [].concat(parse(text)).filter(i => right(i) && Number.isInteger(i.quantity) && i.quantity > 0).map(i => ({ ...i, id: i.id.replace('!', '') }));
   const what = all => all.map(i => i.id + ' ' + i.quantity).sort().join();
@@ -71,17 +72,19 @@ window.storeTote = (() => {
       const free = own.filter(at => !old(at)).length;
       let k = 0;
       const next = () => { for (;;) { const at = PIECE + [start, String(line).padStart(3, '0'), i.id, String(k++).padStart(2, '0')].join('.'); if (!pieces.has(at) && !lain.has(at)) return at; } };
+      // Undo in an older tab can replace a new choice with a paid row. A numeric
+      // stamp is the old row index. Moving earlier, or sharing this size with an
+      // unsettled purchase, makes an increase ambiguous even after a reload.
+      const warning = (Number.isInteger(i?.of) && i.of > line ||
+        fresh && i?.of && free < own.length) && { held: 1 };
       const listed = own.map((at, n) => {
         const p = pieces.get(at);
-        let ask = p.ask;
-        if (n >= free || !more && n >= most) ask = 2;
-        else if (n < most && ask === 2) ask = 1;
-        return [at, { ...p, ask }];
+        if (n >= free || n >= most && !more) return [at, { ...p, ask: 2 }];
+        if (n < most && p.ask === 2) return [at, { ...p, ask: 1, ...warning }];
+        return [at, p];
       });
-      // In an older tab Undo can restore a paid row over a new choice of the same size.
-      // Until the visitor reviews the quantity and prices, prevent a sale in that tab too.
       return [...listed, ...Array.from({ length: Math.max(0, most - free) }, () => [next(), {
-        ...plain(i), ask: first ? undefined : 1, ...(fresh && i.of && free < own.length && { held: 1 })
+        ...plain(i), ask: first ? undefined : 1, ...warning
       }])];
     });
   }
@@ -139,7 +142,7 @@ window.storeTote = (() => {
       initial = null;
       if (now === text && stored(GONE) === id && bare(stored(KEY)) === bare(id)) return text;
     } else if (initial._wait || stored(WAITS) === '1') {
-      if (o.previous.every(k => word(k) && k.startsWith(PIECE))) put(ORDER + id, { at, pieces: o.previous });
+      if (o.previous.every(pieceKey)) put(ORDER + id, { at, pieces: o.previous });
       initial = null;
     }
   }
@@ -161,10 +164,9 @@ window.storeTote = (() => {
       return paid([id]);
     }
     const last = observed?.id || initial?.id || acknowledged?.id || pending?.id || shared?.id;
-    const waiting = !settling && !paused && last && !stored(KEY) && !order(ORDER + last)?.paid;
-    paused = false;
-    if (waiting && (!stored(GONE) || stored(GONE) === last)) {
-      paused = true;
+    paused = !!(!settling && !paused && last && !stored(KEY) && !order(ORDER + last)?.paid &&
+      (!stored(GONE) || stored(GONE) === last));
+    if (paused) {
       pieces = find(read);
       return;
     }

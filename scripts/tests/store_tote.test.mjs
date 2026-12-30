@@ -1062,3 +1062,41 @@ test('Undo over a new choice cannot sell an ambiguous quantity in the older tab'
     }
   }
 });
+
+test('an old Undo must not make a paid quantity available after the payment reply or a decrement', () => {
+  for (const early of [false, true]) for (const method of ['add', 'decrease', 'replace']) for (const total of [2, 3]) {
+    const { storage } = started('S', ...Array(total).fill('M'));
+    const removed = read(storage, list)[1];
+    clear(storage, key, checkout, list, wait);
+    const current = open(storage);
+    const medium = garment('M'), saved = () => read(storage, list)[0];
+    const edit = rows => {
+      deliver(current, [...changed(storage, list, JSON.stringify(rows)), ...changed(storage, wait, '1')]);
+      current.load();
+    };
+    current.add(medium, method === 'decrease' ? total : total - 1);
+    if (method === 'decrease') edit([{ ...saved(), quantity: total - 1 }]);
+    if (method === 'replace') {
+      // Another old tab removes the new line, leaving hidden pieces of the same size.
+      deliver(current, [...clear(storage, list), ...changed(storage, wait, '1')]);
+      current.load();
+      current.add(medium, total - 1);
+    }
+    assert.equal(saved().quantity, total - 1);
+    if (early) current.paid([cart]);
+    edit([removed]);
+    if (!early) current.paid([cart]);
+    const after = open(storage);
+    assert.equal(saved().id, '!' + medium.id);
+    assert.equal(saved().quantity, total);
+    // The newer tab also shows any earlier removals for review. Only the
+    // shared quantity is visible in the old list until the visitor confirms.
+    const shown = method === 'replace' ? 2 * (total - 1) : total;
+    assert.deepEqual(lines(after), ['M' + shown + '?']);
+    after.agree();
+    assert.equal(saved().id, '!' + medium.id);
+    prices(after);
+    assert.equal(saved().id, medium.id);
+    assert.equal(saved().quantity, shown);
+  }
+});
