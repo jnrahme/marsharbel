@@ -173,6 +173,28 @@ window.scPrayerWell = (stage, wake) => {
       };
     } catch {}
   }
+  // A middle click opens a fresh storage area. Ask only the prayer page
+  // that sent this visit. Independent tabs with a bare fragment stay empty.
+  function askSender() {
+    if (!arrival || prayer || !document.referrer) return;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      const from = new URL(document.referrer);
+      if (from.origin !== location.origin) return;
+      const reply = new BroadcastChannel(key + ':' + from.pathname);
+      const close = () => reply.close();
+      addEventListener('pagehide', close, { once: true });
+      setTimeout(close, 2500);
+      reply.onmessage = e => {
+        if (prayer || !today(e.data) || e.data.page.split('#')[0] !== from.pathname) return;
+        close();
+        save(e.data);
+        receive(e.data, true);
+        land();
+      };
+      reply.postMessage('return');
+    } catch {}
+  }
   again.addEventListener('click', () => {
     if (!available || stopped || !prayer || origin != null) return;
     // Leave the verse and keyboard focus in place on replay.
@@ -185,6 +207,11 @@ window.scPrayerWell = (stage, wake) => {
   // resize. Reading offsetHeight during startup forces the whole library to lay out.
   let observer;
   const header = document.querySelector('.topbar');
+  function land() {
+    if (!arrival || !prayer || !pool.offsetHeight) return;
+    arrival = false;
+    if (scrollY < 2) reveal();
+  }
   function reveal() {
     const { top, bottom } = stage.querySelector('.pv-still-rim').getBoundingClientRect();
     const inset = (header?.offsetHeight || 0) + 16;
@@ -200,10 +227,7 @@ window.scPrayerWell = (stage, wake) => {
     const height = header ? Math.ceil(entry.borderBoxSize[0].blockSize) : 0;
     observer = new IntersectionObserver(entries => {
       inView = entries.at(-1).intersectionRatio >= .3;
-      if (arrival && prayer && entries.at(-1).boundingClientRect.height) {
-        arrival = false;
-        if (scrollY < 2) reveal();
-      }
+      land();
       if (inView && pending) receive(pending, true);
       limitWait();
       wake();
@@ -227,7 +251,7 @@ window.scPrayerWell = (stage, wake) => {
     if (!document.hidden) refresh();
     limitWait();
   });
-  queueMicrotask(connect);
+  queueMicrotask(() => { connect(); askSender(); });
 
   return {
     // Safari can start deferred scripts before their styles arrive. The

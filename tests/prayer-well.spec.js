@@ -375,3 +375,51 @@ test('the Amen link brings the whole ring into the window once, even with Arabic
     }
   }
 });
+
+test('the blessing link opened in a new tab asks the prayer that sent it', async ({ context, page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(prayers[2]);
+  const link = await amen(page);
+  const blank = await context.newPage();
+  try {
+    await blank.goto(entry(''));
+    await expect(blank.locator('.pv-invitation')).toBeVisible();
+    await expect(blank.locator('.pv-still-saint')).toHaveCount(0);
+    expect(await record(blank)).toBeNull();
+  } finally { await blank.close(); }
+  const next = context.waitForEvent('page');
+  await link.click({ button: 'middle' });
+  const target = await next;
+  try {
+    await target.bringToFront();
+    await target.emulateMedia({ reducedMotion: 'reduce' });
+    await target.waitForURL('**' + entry(''));
+    await expect.poll(async () => (await record(target))?.page).toBe(prayers[2]);
+    await expect(target.locator('.pv-verse')).toBeVisible();
+  } finally { await target.close(); }
+});
+
+test('a browser changing the language of an English prayer cannot remove its ending', async ({ page }) => {
+  await page.route('**/prayer-amen.js*', async r => {
+    await page.evaluate(() => { document.documentElement.lang = 'es'; });
+    await r.continue();
+  });
+  await page.goto(prayers[0]);
+  await expect(labels(page).first()).toBeVisible();
+});
+
+
+test('the finished verse and still portrait also pass the accessibility gate', async ({ page }, info) => {
+  test.skip(!['phone', 'laptop'].includes(info.project.name), 'one run at each gate size');
+  const AxeBuilder = require('@axe-core/playwright').default;
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(prayers[0]);
+  const link = await amen(page);
+  await link.click();
+  await expect(page.locator('.pv-verse')).toBeVisible();
+  await page.locator('.pv-still-saint').evaluate(img => img.decode());
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+    .exclude('iframe[src*="youtube"]').analyze();
+  expect(results.violations.map(v => [v.id, v.nodes.map(n => n.target)])).toEqual([]);
+});

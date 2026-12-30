@@ -1,17 +1,34 @@
 /* Keep the published prayer, including its closing Amen, intact for the reader.
    A page with several intentions has one conclusion. Each novena day has its own. */
 (async () => {
-  const lang = document.documentElement.lang;
-  if (lang !== 'en') return; // Also guard a tab that loaded an earlier app.js.
+  // Browser translation can change the document language after app.js
+  // checked the published route. Localized editions still wait for review.
+  if (/^\/[a-z]{2}(?:-[A-Za-z]+)?\//.test(location.pathname)) return;
   const style = document.createElement('link');
   style.rel = 'stylesheet'; style.href = '/prayer-amen.css';
   const loaded = new Promise(resolve => { style.onload = style.onerror = resolve; });
   document.head.append(style);
-  const catalog = await fetch('/locales/' + lang + '/prayer-well.json');
+  const catalog = await fetch('/locales/en/prayer-well.json');
   if (!catalog.ok) return;
   const words = await catalog.json();
   if (!words['well.amen'] || !words['well.return'] || !words['well.back']) return;
   await loaded;
+  let replies;
+  function answer() {
+    try {
+      replies?.close();
+      replies = new BroadcastChannel('scPrayerWell:' + location.pathname);
+      replies.onmessage = e => {
+        if (e.data !== 'return') return;
+        try {
+          const saved = JSON.parse(sessionStorage.getItem('scPrayerWell'));
+          if (saved?.page.split('#')[0] === location.pathname) replies.postMessage(saved);
+        } catch {}
+      };
+    } catch {}
+  }
+  addEventListener('pagehide', () => replies?.close());
+  addEventListener('pageshow', e => { if (e.persisted && replies) answer(); });
   const days = document.querySelectorAll('main .prayer-card[id^="day-"]');
   const last = selector => [...document.querySelectorAll(selector)].at(-1);
   const endings = days.length ? [...days].map(day => day.querySelector('p:last-of-type')) :
@@ -35,6 +52,7 @@
         sessionStorage.setItem(key, entry);
         saved = sessionStorage.getItem(key) === entry;
       } catch {}
+      if (saved) answer();
       try {
         const local = new BroadcastChannel(key);
         local.postMessage(value); local.close();
