@@ -77,6 +77,19 @@ No passwords, tokens, keys, or credentials in the repo - ever. The repo is publi
 - Original content only - nothing copied from competitors, no thin or AI-looking pages.
 - Translations mirror the English page exactly; only the text changes.
 
+## Living scenes (Joey, 2026-12-29)
+
+Joey wants every prayer page and nearly every other page beautifully animated, and the pictures real enough to be photographs. This replaces the older line that prayer pages stand still and that no generated picture stands on a page: scenes *behind* the words may be generated, documentary pictures *in* the pages may not.
+
+- The contract is `docs/specs/vigil-visual-revamp.md`, Parts 6 and 7: which page opens with what is decided by the stylesheet (`--room`, `--sky`), the script only adds light.
+- Saint Charbel was a real man: he is always painted, never shown in a picture that could pass for a photograph. Unknown monks are seen from behind. The page says that the mountain of caves is a scene of a personal dream. Generated scenes are listed in `docs/seo/photo-rights-registry.md`.
+- The opening is complete before the first paint, without scripts, without a graphics card, with Save-Data and with less motion. When the scene comes, no word moves. A prayer page has its still picture from the start, and the server names it early (`.htaccess`). The skies start with their colors only: a photograph as large as the window becomes the largest paint of every page and is waited for by everybody, also by Google's test, which has no graphics card.
+- Where the stylesheet and a script place the same picture (the lamp in the first window of a laptop), both reckon the same way. Change both, and compare the still and the living picture side by side.
+- After the code is right, let somebody who has not built it look at pictures of every size (Gemini through Antigravity). Four reviews of the code had not said that the glass cut across the one who prays and that the lamp stood below the first window.
+- Words stand on their own dark or light ground that belongs to them, above the moving picture. Measure every letter with `tests/helpers/letters.js`, in letters of 100 and 200 percent, while the scene moves.
+- One `stop()` ends a scene and gives everything back: lost card, forced colors, Save-Data. Frames only while the scene is in view, the tab is shown and the menu is closed.
+- Look at every scene in Chromium on a real card, in Firefox and in WebKit. All three have drawn something else than the others.
+
 ## Fact-checking
 
 Re-derive factual claims from primary sources before shipping (Holy See, whc.unesco.org, etc.). Do not ship claims from memory or from competitor sites.
@@ -157,6 +170,16 @@ selectors to stop at inert `<template>` boundaries. Current generators and
 immutable historical citation validators require the reviewed 2.10 behavior.
 Keep their source and evidence unchanged. Dependency upgrades need explicit
 compatibility tests, including the historical chain and current saint bindings.
+
+## Checking catalog coverage across releases
+
+Use the actual PR base when checking added pages. Match each English binding against the same pinned source as the renderer. Verify generated controls, picture text and metadata against their own templates and catalogs before removing them from that comparison. Test changes in both the served page and its source so a clean rebuild cannot conceal unkeyed text.
+
+Check Russian pages against their declared language, canonical URL and registered renderer. The sponsor renderer owns `/ru/sponsors` through `sponsorRoutes`. Run the complete sponsor catalog and homepage check even if only the Russian page is added.
+
+For the one promotion from `main` at `93de999b`, Joey approved only the 16 verified URLs that were already published before the October 7 rule. Check their history and reviewed files against `3334e907`. Changed text, changed sources, deleted and reused URLs and new pages must pass the full catalog rule. Retain the encyclopedia's Arabic checks. This approval grants no translation or publication rights.
+
+Read added URLs from NUL-delimited Git output with rename detection off. Quoted or accented filenames must receive the same catalog checks.
 
 ## Public /store (hidden 2026-11-11, public 2026-12-24)
 

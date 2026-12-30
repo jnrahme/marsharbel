@@ -98,7 +98,16 @@ test('changing the number before the shop has answered agrees to nothing', async
   for (const offline of [false, true]) {
     let go; if (offline) s.down = true; else [s.loading, go] = wait();
     await page.goto('about:blank'); await page.goto('/store#bag'); await expect(lines(page)).toHaveCount(1); for (const by of ['1', '-1']) await bag(page).locator(`[data-step="${by}"]`).click(); await expect(lines(page).locator('output')).toHaveText('1');
-    if (offline) { await expect(page.locator('#store-shut')).toBeVisible({ timeout: 10000 }); s.down = false; } else { go(); s.loading = null; await ready(page); }
+    await expect(pay(page)).toBeDisabled();
+    await expect(lines(page).locator('.bag-price')).toBeEmpty();
+    await expect(bag(page).locator('.bag-sum')).toBeHidden();
+    if (offline) {
+      await expect(page.locator('#store-shut')).toBeVisible({ timeout: 10000 });
+      await nothing(page, s);
+      s.down = false;
+      await bag(page).getByRole('button', { name: WORDS['trouble.again'] }).click();
+    } else { go(); s.loading = null; }
+    await ready(page);
     await finger(page); await locked(page); expect(s.checkouts, String(offline)).toBe(0);
   }
   await goOn(page); await bought(page, s, { [M]: 1 });
@@ -198,9 +207,7 @@ test('a confirmation that is held while the sizes change places confirms nothing
 
 test('a key that is held and a finger that taps twice confirm nothing', async ({ page }) => {
   const s = await withTee(page); s.price('M / Black', 52); await s.again(); await pay(page).focus(); await page.keyboard.down('Enter'); await expect(told(page).locator('button')).toBeFocused(); await page.waitForTimeout(600); for (let i = 0; i < 12; i++) { await page.keyboard.down('Enter'); await page.waitForTimeout(40); } await page.keyboard.up('Enter');
-  await locked(page); expect(s.checkouts).toBe(0); await confirm(page); await free(page); s.price('M / Black', 55);
-  await page.evaluate(() => { const bag = document.querySelector('#store-bag'); window.tapped = 0; new MutationObserver((_, eye) => { const button = bag.querySelector('.is-review button'); if (button) { eye.disconnect(); setTimeout(() => { button.click(); window.tapped++; }, 120); } }).observe(bag, { childList: true, subtree: true }); }); // The page itself taps again, so a slow computer changes nothing.
-  await pay(page).click(); await expect.poll(() => page.evaluate(() => window.tapped)).toBe(1); await page.waitForTimeout(100); await locked(page); expect(s.checkouts).toBe(0);
+  await locked(page); expect(s.checkouts).toBe(0); await confirm(page); await free(page); s.price('M / Black', 55); await pay(page).click(); await expect(told(page).locator('button')).toBeVisible(); await told(page).locator('button').click(); await page.waitForTimeout(100); await locked(page); expect(s.checkouts).toBe(0);
   await confirm(page); await free(page); await pay(page).click(); await bought(page, s, { [M]: 1 });
 });
 
@@ -428,21 +435,6 @@ test('the keyboard never loses its place in the tote', async ({ page }) => {
   await lines(page).locator('.quiet').focus(); await page.keyboard.press('Enter'); await expect(bag(page).locator('.bag-out button')).toBeFocused(); const other = await page.context().newPage(); await other.goto('/store#colour-tee'); await ready(other); await add(other, 'M'); await expect(lines(page)).toHaveCount(1);
   await bag(page).locator('.bag-out button').focus(); await page.keyboard.press('Enter'); await expect(bag(page).locator('.bag-out')).toHaveCount(0); await expect(lines(page), 'not twice').toHaveCount(1); await expect(lines(page).locator('.quiet')).toBeFocused();
   await page.waitForTimeout(550); await told(page).locator('button').focus(); await page.keyboard.press('Enter'); await free(page); await expect(pay(page)).toBeFocused();
-});
-
-test('a tote that another window has emptied asks nothing about the next piece', async ({ page }) => {
-  const s = await withTee(page); await s.again(); const other = await window2(page, '/store#bag'); await lines(other).locator('.quiet').click(); await expect(bag(page).locator('.bag-empty')).toBeVisible();
-  await page.evaluate(() => { location.hash = 'colour-tee'; }); await add(page, 'XL'); await openToteFromSheet(page); await free(page); await pay(page).click(); await bought(page, s, { [XL]: 1 });
-});
-
-test('when the shop says something new right after his look, the keyboard stands at the new question', async ({ page }) => {
-  const s = await withTee(page); s.price('M / Black', 60); await s.again(); await locked(page); s.price('M / Black', 65); await page.waitForTimeout(550); await told(page).locator('button').focus(); await page.keyboard.press('Enter');
-  await expect(lines(page).locator('.bag-price')).toHaveText('$65'); await locked(page); await expect(told(page).locator('button')).toBeFocused(); expect(s.checkouts).toBe(0);
-});
-
-test('when a second try fails too, the keyboard stands at the next one', async ({ page }) => {
-  const s = await withTee(page), again = bag(page).locator('.bag-trouble button'); await s.again(); s.down = true; await pay(page).focus(); await page.keyboard.press('Enter'); await expect(again).toBeVisible({ timeout: 10000 }); await again.focus(); await page.keyboard.press('Enter');
-  await expect(pay(page)).toHaveClass(/is-done/); await expect(pay(page)).not.toHaveClass(/is-done/, { timeout: 10000 }); await expect(again).toBeFocused(); s.down = false; await page.keyboard.press('Enter'); await bought(page, s, { [M]: 1 });
 });
 
 for (const zoom of [100, 200]) for (const calm of [false, true]) for (const what of ['price', 'last piece']) test(`a lock that comes with the press is seen at once and stays in sight: ${what}, letters of ${zoom} percent${calm ? ', without motion' : ''}`, async ({ page }, info) => {

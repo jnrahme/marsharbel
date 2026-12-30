@@ -32,7 +32,9 @@ const id = (handle, size) => `gid://shopify/ProductVariant/${handle}${size && '/
 async function shop(page, { rows = CATALOG, currency = 'USD', closed = [], few = {}, page: pageSize = 100, name = 'Size', colorFirst = false, variantIds = {} } = {}) {
   const s = { down: false, slow: 0, asked: [], carts: new Map(), made: 0, rows, few, checkouts: 0 };
   const key = (handle, size) => variantIds[handle + '/' + size] || id(handle, size);
-  const variants = () => new Map(s.rows.flatMap(([handle, title, sizes, pictures, , off]) => Object.entries(sizes).map(([size, price]) => [key(handle, size), {
+  // Replay public records without rebuilding their options, image assignments or identifiers.
+  const variants = () => s.public ? new Map(s.public.products.flatMap(p =>
+    p.variants.nodes.map(v => [v.id, { ...v, product: { handle: p.handle, title: p.title } }]))) : new Map(s.rows.flatMap(([handle, title, sizes, pictures, , off]) => Object.entries(sizes).map(([size, price]) => [key(handle, size), {
     id: key(handle, size), sku: s.skus?.[key(handle, size)] ?? 'TEST-' + key(handle, size), availableForSale: off !== 'off' && !closed.includes(key(handle, size)) && !closed.includes(handle), price: { amount: price.toFixed(1), currencyCode: currency },
     selectedOptions: typeof size === 'string' && size ? size.split(' / ').map((value, i) => ({ name: i ? 'Color' : name, value })).sort((a, b) => colorFirst ? Number(b.name === 'Color') - Number(a.name === 'Color') : 0) : [{ name: 'Title', value: 'Default Title' }],
     image: { url: picture(pictures[0]) }, product: { handle, title }
@@ -80,10 +82,10 @@ async function shop(page, { rows = CATALOG, currency = 'USD', closed = [], few =
     if ([...variables.input?.lines || [], ...variables.lines || []].some(l => l.merchandiseId?.startsWith('!'))) return r.fulfill({ contentType: 'application/json', body: '{"errors":[{"message":"Variable was provided invalid value for merchandiseId (Invalid global id)"}]}' }); // As the real shop does.
     let data;
     if (/query StoreCatalog/.test(query)) {
-      const from = Number(variables.after || 0), nodes = s.rows.slice(from, from + pageSize);
+      const from = Number(variables.after || 0), rows = s.public?.products || s.rows, nodes = rows.slice(from, from + pageSize);
       data = {
-        collections: { nodes: (s.collections || COLLECTIONS).map(([handle, title]) => ({ handle, title, products: { nodes: s.rows.filter(x => x[4].includes(handle)).map(x => ({ handle: x[0] })) } })) },
-        products: { pageInfo: { hasNextPage: from + pageSize < s.rows.length, endCursor: String(from + pageSize) }, nodes: nodes.map(product) }
+        collections: { nodes: s.public?.groups || (s.collections || COLLECTIONS).map(([handle, title]) => ({ handle, title, products: { nodes: s.rows.filter(x => x[4].includes(handle)).map(x => ({ handle: x[0] })) } })) },
+        products: { pageInfo: { hasNextPage: from + pageSize < rows.length, endCursor: String(from + pageSize) }, nodes: s.public ? nodes : nodes.map(product) }
       };
       s.catalog?.(data.products.nodes);
     } else if (s.before && /query StoreCart\(\$id|cartLines/.test(query)) data = follow(query, variables);

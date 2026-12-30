@@ -26,7 +26,16 @@ window.storeDetailLink = (sheet, url) => {
 };
 
 window.garmentFacts = variants => {
-  const code = v => /^MS-([A-Z]+-)+(917|892)-[A-Z]{2}-([SML]|[23]?XL)$/.exec(v?.sku)?.[2], model = code(variants[0]);
+  function code(v) {
+    const [, model, color] = /^MS-(?:[A-Z]+-)+(\d+)-([A-Z]{2,3})-(?:[SML]|[2-5]?XL|OS|[2-5]T|\d+-\d+M)$/.exec(v?.sku) || [];
+    if (model === '308' || model === '306') {
+      if (color === 'HC' || color === 'DG') return model + '-heather';
+      if (color === 'AH') return model + '-athletic';
+      if (!['WH', 'PK', 'BK'].includes(color)) return;
+    }
+    return model;
+  }
+  const model = code(variants[0]);
   if (model && variants.every(v => code(v) === model)) {
     return document.querySelector('#garment-facts')?.content.querySelector('#facts-' + model);
   }
@@ -67,6 +76,36 @@ window.storeGlide = (from, place, bag, still) => {
 };
 
 (() => {
+  const designs = {
+    charbel: 'saint-charbel-and-the-angels', michael: 'saint-michael', found: 'found', iron: 'iron-sharpens-iron',
+    still: 'be-still', crown: 'it-is-finished', always: 'i-am-with-you-always', love: 'remain-in-my-love'
+  };
+  const styles = {
+    denim: 'mens-denim-jacket', crew: 'gildan-18000-crewneck', 'high-neck': 'oversized-high-neck-tee',
+    pants: 'mens-printed-joggers', caps: 'retro-trucker-cap', baby: 'baby-one-piece', toddler: 'toddler-tee'
+  };
+  const handle = (piece, design) => designs[design] + '-' + styles[piece];
+  const copy = document.getElementById('garment-facts')?.dataset;
+  const available = product => product.variants.filter(v => v.open);
+  let catalog, money, open, back;
+  // Fragment navigation can move focus again after the store closes its dialog.
+  addEventListener('close', () => requestAnimationFrame(() => {
+    if (!back || document.querySelector('dialog[open]')) return;
+    if (location.hash === back.hash && [document.body, back.action].includes(document.activeElement)) {
+      scrollTo({ top: back.y, behavior: 'instant' });
+      back.action.focus({ preventScroll: true });
+    }
+    back = null;
+  }), true);
+
+  // Each of these designs has one color. Other views are safe only while every size shares the same picture.
+  function photographs(product, variant) {
+    const photo = variant.image;
+    if (!product.pictures.includes(photo)) return [];
+    if (product.variants.some(v => v.image !== photo || v.picks.Color !== variant.picks.Color)) return [photo];
+    return [photo, ...product.pictures.filter(url => url !== photo)];
+  }
+
   function prepare(section) {
     const find = selector => section.querySelector(selector);
     const stage = find('.collection-stage');
@@ -84,6 +123,43 @@ window.storeGlide = (from, place, bag, still) => {
     function remember() {
       const { piece, pattern, view } = image.dataset;
       try { history.replaceState({ ...history.state, [section.id]: { piece, pattern, view } }, '', link() ? '#' + links.find(el => el.dataset.piece === piece).id : location.href); } catch {}
+    }
+
+    const kicker = find('.room-kicker'), preview = kicker.textContent, offer = find('.collection-offer');
+    const handles = [...buttons].flatMap(b => [...pattern.options].map(o => handle(b.dataset.piece, o.value)));
+    const descriptions = new Map([...captions].map(el => {
+      const title = el.querySelector('h3'), sizes = el.querySelector('.collection-sizes');
+      return [el.dataset.piece, { title, sizes, name: title.textContent, range: sizes.textContent }];
+    }));
+
+    function panel() {
+      if (!offer || !catalog) return;
+      const product = catalog.get(handle(piece, pattern.value)), { title, sizes, name, range } = descriptions.get(piece);
+      const price = offer.querySelector('strong'), action = offer.querySelector('button');
+      title.textContent = product?.name || name;
+      const choices = product?.open ? available(product) : [];
+      const values = [...new Set(choices.map(v => v.picks.Size))];
+      sizes.hidden = !!product && !product.open;
+      sizes.textContent = product?.open ? piece === 'caps' ? values[0] : copy.sizes.replace('{sizes}', values.join(' · ')) : range;
+      offer.hidden = !product;
+      action.hidden = !product?.open;
+      action.onclick = null;
+      price.textContent = product ? copy.out : '';
+      if (!product) {
+        status.textContent = image.alt;
+        return;
+      }
+      if (product.open) {
+        const prices = choices.map(v => v.price), low = Math.min(...prices), cost = money(low, choices[0].currency);
+        price.textContent = low === Math.max(...prices) ? cost : copy.from.replace('{price}', cost);
+        action.textContent = piece === 'caps' ? copy.add : copy.choose;
+        action.onclick = () => {
+          action.focus({ preventScroll: true });
+          back = { action, hash: location.hash, y: scrollY };
+          open(product.handle);
+        };
+      }
+      status.textContent = [product.name, price.textContent, ...values].join(', ');
     }
 
     function enlarge(pressed) {
@@ -121,7 +197,10 @@ window.storeGlide = (from, place, bag, still) => {
       const next = options[(options.indexOf(choice) + 1) % options.length].dataset.view;
       if (chosen) chosen.textContent = pattern.selectedOptions[0].textContent;
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.piece === piece)));
-      captions.forEach(el => { el.hidden = el.dataset.piece !== piece; });
+      captions.forEach(el => {
+        el.hidden = el.dataset.piece !== piece;
+        el.id = el.hidden ? '' : section.id + '-selection';
+      });
       notes.forEach(el => { el.hidden = el.dataset.pattern !== pattern.value; });
       flip.hidden = options.length === 1;
       flip.querySelectorAll('[data-show]').forEach(el => { el.hidden = el.dataset.show !== next; });
@@ -137,6 +216,7 @@ window.storeGlide = (from, place, bag, still) => {
         status.textContent = image.alt;
       }
       remember();
+      if (!view || initial || old.dataset.piece !== piece || old.dataset.pattern !== pattern.value) panel();
       image.onload = image.onerror = readImage;
       readImage.call(image);
     }
@@ -165,12 +245,49 @@ window.storeGlide = (from, place, bag, still) => {
     restore(true);
     find('.collection-choices').hidden = false;
     for (const event of ['pageshow', 'popstate', 'hashchange']) addEventListener(event, () => restore());
+    return groups => {
+      if (!offer) return;
+      const items = handles.filter(h => catalog.has(h));
+      kicker.textContent = items.some(h => catalog.get(h).open) ? section.dataset.live : preview;
+      for (const h of items) {
+        const product = catalog.get(h);
+        product.name = product.name.replace(' · ', '\u00a0· ');
+        product.garment = v => photographs(product, v);
+      }
+      if (items.length) {
+        const rail = section.id === 'clothing' && groups.find(c => c.handle === 'vespers');
+        groups.push({ handle: section.id, title: section.dataset.filter, handles: [...new Set([...items, ...(rail?.handles || [])])] });
+      }
+      panel();
+    };
   }
   const sections = document.querySelectorAll('.store-page .collection');
   const bar = new IntersectionObserver(list => {
     for (const e of list) e.target.toggleAttribute('data-under-strip', e.isIntersecting);
   }, { rootMargin: '-6% 0px -93%' });
-  sections.forEach(el => { prepare(el); bar.observe(el); });
+  sections.forEach(el => bar.observe(el));
+  const stands = Array.from(sections, prepare);
+  window.storeCollection = (products = new Map(), groups = [], format, go) => {
+    catalog = products;
+    money = format;
+    open = go;
+    stands.forEach(update => update(groups));
+    const script = document.querySelector('script[type="application/ld+json"]');
+    if (!script) return;
+    let page;
+    try { page = JSON.parse(script.textContent); } catch { return; }
+    const items = [...catalog.values()].filter(p => p.open).map((p, i) => {
+      const choices = available(p), prices = choices.map(v => v.price);
+      return { '@type': 'ListItem', position: i + 1, item: {
+        '@type': 'Product', name: p.name, url: page.url + '#' + p.handle, image: p.pictures[0],
+        offers: { '@type': 'AggregateOffer', priceCurrency: choices[0].currency, lowPrice: Math.min(...prices), highPrice: Math.max(...prices), offerCount: prices.length }
+      } };
+    });
+    page.mainEntity = items.length ? { '@type': 'ItemList', itemListElement: items } : undefined;
+    script.textContent = JSON.stringify(page);
+  };
+
+  // Fix early jumps only.
   const fragment = location.hash, target = document.getElementById(fragment.slice(1));
   if (!navigator.connection?.saveData) {
     const load = () => {
