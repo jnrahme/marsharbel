@@ -23,10 +23,9 @@
 @container collection (max-width: 53.75em) {
   .is-live .collection-inner::before { margin: 0 -8px -16px; }
   .is-live .collection-heading { position: relative; }
-  .is-live .collection-heading::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--entry)) -50vw -64px; background: linear-gradient(transparent, color-mix(in srgb, var(--paper) 80%, transparent) 64px calc(100% - 56px), transparent); }
+  .is-live .collection-heading::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--entry)) -50vw -64px; background: linear-gradient(transparent, color-mix(in srgb, var(--paper) 80%, transparent) 64px calc(100% - 62px), transparent calc(100% - 48px)); }
 }
 .is-live figcaption > span { background: color-mix(in srgb, var(--paper) 80%, transparent); }
-/* On a model: a photograph on card before the stand. */
 .is-photo .collection-stage img[data-lit] { inset: 4% auto auto 50%; width: auto; height: 88%; aspect-ratio: .8; box-sizing: border-box; padding: 14px 14px 34px; object-fit: cover; object-position: 48% 0; opacity: 1; background: radial-gradient(ellipse at 50% 40%, #fdfaf2, #dedacd) content-box, #fffdf7; box-shadow: 0 2px 3px #3020121f, 0 22px 44px #30201240; transform: translateX(-50%) rotate(-1.2deg); transform-origin: 50% -12%; filter: none !important; }
 .is-photo .collection-stage.is-enlarged { overflow: clip; } /* It grows within its frame, not over the words. */
 .is-photo .collection-zoom { z-index: 2; }

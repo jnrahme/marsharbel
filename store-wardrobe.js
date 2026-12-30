@@ -691,8 +691,8 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     }
     function paint() {
       if (!ready || dead || !seen_ || document.hidden || !box || gl.isContextLost()) return;
-      const px = clamp(devicePixelRatio || 1, 1.5, 2) * fine, W = max(2, round(box.width * px)), H = max(2, round(box.height * px)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-      { const q = W / box.width; keep = [words.left * q - 1, words.right * q + 1, H - max(words.top, mix(-200, frame_.y - 8, apart)) * q + 1, 48 * q]; }
+      const px = min(4096 / box.height, clamp(devicePixelRatio || 1, 1.5, 2) * fine), W = max(2, round(box.width * px)), H = max(2, round(box.height * px)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+      { const q = W / box.width; keep = [words.left * q - 1, words.right * q + 1, H - max(words.top, mix(-200, frame_.y - 8, apart)) * q + 1, (phone ? mix(48, 8, apart) : 48) * q]; }
       gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
       const bind = (slot, t) => { gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, t); };
       bind(2, cast.none); bind(4, null); bind(3, T.grain);
@@ -742,7 +742,16 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       const g = items[ahead()], k = KINDS[g.kind || 'denim'], high = (k.low - k.top) * k.size, wide = g.kind === 'pants' ? .62 : g.kind === 'baby' ? .80 : garden ? .84 : .96;
       let mid = -(k.drop + high / 2) + (garden ? .20 : .045), span = max((high + (garden ? .62 : .235)) / frame_.h, wide / frame_.w);
       if (g.kind === 'caps') { mid = -.216 - PEG; span = max(.91 / frame_.h, 1 / frame_.w); }
-      if (near) { const [s, y] = near; mid = g.kind === 'caps' ? -.175 - PEG - (y - .5) * k.size : -((y - k.top) * k.size + k.drop); span = k.size / s / (phone ? 1 : .78) / min(frame_.w, frame_.h); }
+      if (near) {
+        let [s, y] = near;
+        // Leave the collar or waistband inside the close-up on a narrow screen.
+        if (phone && !k.hat) {
+          y = min(y, k.top + (g.kind === 'pants' ? .265 : .235));
+          s = min(s, .428 / (y - k.top));
+        }
+        mid = k.hat ? -.175 - PEG - (y - .5) * k.size : -((y - k.top) * k.size + k.drop);
+        span = k.size / s / (phone ? 1 : .78) / min(frame_.w, frame_.h);
+      }
       F = 1.02 / max(.0001, max(1.23 / frame_.h, 1 / frame_.w)) * EYE * (phone ? 1.02 : 1); // The lens stays; the eye walks.
       Object.assign(go, { x: 0, y: mid, z: max(.80, F * span) }); if (!near) far_ = go.z; // The meadow is laid out for the whole view.
     }
@@ -854,7 +863,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     function fit() {
       const r = section.getBoundingClientRect(), s = stage.getBoundingClientRect();
       const head = section.querySelector('.collection-heading').getBoundingClientRect(), side = head.right <= s.left || head.left >= s.right;
-      const high = side ? r.height : min(r.height, s.bottom - r.top + 28 * parseFloat(getComputedStyle(document.documentElement).fontSize));
+      const high = r.height;
       canvas.style.height = high + 'px';
       api.size({ width: r.width, height: high }, { x: s.left - r.left + (side && !garden ? r.width * .028 : 0), y: s.top - r.top, w: s.width, h: s.height }, {
         left: side && !garden ? head.right - r.left - 8 : -200, right: side && garden ? head.left - r.left + 8 : r.width + 200,
@@ -870,7 +879,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       api.look(!photo && visible && !document.hidden && !document.documentElement.classList.contains('sc-menu-open'));
     }
     const wide = new ResizeObserver(() => { cancelAnimationFrame(resize); resize = requestAnimationFrame(fit); });
-    wide.observe(section); wide.observe(stage); fit();
+    wide.observe(section); wide.observe(stage); wide.observe(section.querySelector('.collection-info')); fit();
     const eye = new IntersectionObserver(l => {
       const e = l.at(-1); visible = e.isIntersecting;
       inside = e.intersectionRatio > .3 || e.intersectionRect.height > innerHeight * .45;

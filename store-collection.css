@@ -107,6 +107,7 @@
 @container collection (max-width: 53.75em) {
   .collection-inner, #kids .collection-inner { width: min(32rem, var(--wrap)); grid-template: "title" auto "picture" auto "select" auto "caption" auto / minmax(0,1fr); }
   .collection-heading { margin-bottom: .5rem; }
+  .is-enlarged + figcaption .collection-flip { position: static; max-width: 100%; }
   .collection-inner { font-size: .9375rem; }
   .collection-figure { width: 100%; margin-inline: auto; }
   .collection-stage { max-height: 68svh; width: 100%; }
@@ -146,7 +147,6 @@
   .collection-choices, .collection-flip, .collection-zoom, .collection-links { display: none; }
   .collection-stage img { transform: none !important; }
 }
-/* The stage is as large with the photographs as with the live clothes (store-live.css), so nothing jumps. */
 .collection { position: relative; isolation: isolate; overflow: clip; }
 .collection-figure figcaption { position: relative; justify-content: center; text-align: center; }
 .collection-figure figcaption > span { padding: .25rem .5rem; border-radius: 1rem; }

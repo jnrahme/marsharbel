@@ -518,9 +518,10 @@ const studies = {
   baby: [.8, .067, .932, .07, .80],
   toddler: [.8, .129, .869, .075, .84]
 };
-async function measurePrint(at, piece, design, view, crop, rear = 0) {
+async function measurePrint(at, piece, design, view, crop, rear = 0, composed = false) {
+  const shot = composed && (await at.page.screenshot({ animations: 'disabled' })).toString('base64');
   const src = fs.readFileSync(path.join(__dirname, '../media/store/collection', [piece, design, view].join('-') + '.webp')).toString('base64');
-  return at.section.evaluate(async (el, { piece, crop, rear, spec, src }) => {
+  return at.section.evaluate(async (el, { piece, crop, rear, spec, src, shot, view }) => {
     const ref = new Image();
     ref.src = 'data:image/webp;base64,' + src;
     await ref.decode();
@@ -528,6 +529,10 @@ async function measurePrint(at, piece, design, view, crop, rear = 0) {
       const c = document.createElement('canvas');
       c.width = width; c.height = height;
       const ctx = c.getContext('2d', { willReadFrequently: true });
+      if (image === ref && view === 'model') {
+        ctx.fillStyle = '#f5f0e8';
+        ctx.fillRect(0,0,width,height);
+      }
       ctx.drawImage(image, 0, 0, width, height);
       const data = ctx.getImageData(0, 0, width, height).data;
       return (x, y, radius) => {
@@ -550,7 +555,34 @@ async function measurePrint(at, piece, design, view, crop, rear = 0) {
     const lens = 1.02 * Math.min(stage.height / 1.23, stage.width) * 3.6 * (phone ? 1.02 : 1);
     // Read the back buffer in the same task as the draw, before compositing clears it.
     el.wardrobe.paint();
-    const screen = read(canvas, canvas.width, canvas.height), photo = read(ref, 1080, 1080);
+    const photo = read(ref, 1080, 1080);
+    const page = new Image();
+    if (shot) { page.src = 'data:image/png;base64,' + shot; await page.decode(); }
+    const screen = shot ? read(page, page.width, page.height) : read(canvas, canvas.width, canvas.height);
+    const dpi = page.width / innerWidth, cam = el.wardrobe.state.cam;
+    const reverse = Math.cos(el.wardrobe.state.items.find(g => g[1] === piece + '/' + el.querySelector('.collection-stage img').dataset.pattern)?.[2]) < 0;
+    // Project the independent source windows onto the composited page, including
+    // the DOM controls, caption and heading. The model is an 0.8 aspect print
+    // within a paper frame. Deliberately never read its CSS transform.
+    function onPage(u, v, depth) {
+      if (view === 'model') {
+        const h = stage.height * .88, w = h * .8, length = Math.max(h - 48, w - 28);
+        const zoom = el.querySelector('.is-enlarged'), a = (zoom ? -.8 : -1.2) * Math.PI / 180;
+        const pivot = h * (zoom ? .46 : -.12), scale = zoom ? 1.3 : 1;
+        const x = 14 + u * length - .48 * (length - w + 28) - w / 2, y = 14 + v * length - pivot;
+        return [stage.left + stage.width / 2 + scale * (x * Math.cos(a) - y * Math.sin(a)),
+          stage.top + stage.height * .04 + pivot + scale * (x * Math.sin(a) + y * Math.cos(a)), length * scale];
+      }
+      if (hat) {
+        const scale = lens / (cam.z - depth);
+        return [box.left + centreX + (u - .5) * size * scale,
+          box.top + centreY + (cam.y + .311 + (v - .5) * size + depth * .035) * scale, size * scale];
+      }
+      const [x, y] = el.wardrobe.where(reverse ? 1-u : u, v);
+      const seam = ({ denim: .024, crew: .022, 'high-neck': .016, pants: .021, baby: .012, toddler: .014 })[piece] * size;
+      const k = cam.z / (cam.z - seam);
+      return [box.left + centreX + (x - centreX) * k, box.top + centreY + (y - centreY) * k, size * lens / (cam.z - seam)];
+    }
     const [left, up, right, down] = crop;
     const angle = rear * 2 * Math.PI / 7, facing = rear ? -1 : 1;
     const points = [];
@@ -558,6 +590,12 @@ async function measurePrint(at, piece, design, view, crop, rear = 0) {
       const u = left + (right - left) * (i + .5) / 26, v = up + (down - up) * (j + .5) / 20;
       const x = (u - .5) * size * facing;
       const depth = hat ? .156 * Math.sqrt(Math.max(0, 1 - ((.65 - v) / .472) ** 2.78 - (u - .5) ** 2 / .198)) - .08 : (garden ? .011 : .021) * facing;
+      if (shot) {
+        const [x, y, scale] = onPage(u, v, depth), r = Math.max(1, scale * dpi * (right-left) / 52);
+        const sample = x => photo(x * 1080, v * 1080, r * 1080 / (scale * dpi));
+        points.push([x * dpi, y * dpi, r, sample(u), sample(1-u)]);
+        continue;
+      }
       const z = .8 * (Math.cos(angle) - 1) + depth * Math.cos(angle) - x * Math.sin(angle);
       const scale = q * lens / (span * lens - z);
       const X = q * centreX + scale * ((.80 + depth) * Math.sin(angle) + x * Math.cos(angle));
@@ -589,7 +627,7 @@ async function measurePrint(at, piece, design, view, crop, rear = 0) {
       return { error: +best.error.toFixed(2), correlation: +best.correlation.toFixed(2) };
     }
     return { ...compare(3), flipped: compare(4).error };
-  }, { piece, rear, crop, spec: studies[piece], src });
+  }, { piece, rear, crop, spec: studies[piece], src, shot, view });
 }
 
 for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
@@ -1057,3 +1095,130 @@ for (const [device, size] of [['phone', PHONE], ['laptop', WIDE]]) for (const ca
     } finally { await at.end(); }
   });
 }
+
+// The visitor sees the whole composition. Include small letters at the lower
+// edge of the tee and both sides of the trousers, not just their larger motifs.
+const zoomStudies = {
+  clothing: [
+    ['denim','charbel','back', [.386,.34,.614,.56]],
+    ['pants','charbel','model', [.327,.181,.681,.472],1],
+    ['crew','charbel','front', [.395,.28,.605,.56]],
+    ['caps','charbel','front', [.26,.31,.74,.51]],
+    ['high-neck','crown','back', [.388,.259,.612,.538]],
+    ['high-neck','crown','front', [.395,.298,.61,.37],1],
+    ['pants','iron','front', [.306,.23,.391,.535]],
+    ['pants','iron','back', [.39,.225,.61,.39],2]
+  ],
+  kids: [
+    ['baby','michael','front', [.39,.22,.61,.47]],
+    ['baby','always','back', [.437,.22,.563,.35],1],
+    ['toddler','found','back', [.397,.454,.603,.545]],
+    ['toddler','still','back', [.38,.466,.62,.547]],
+    ['toddler','love','front', [.39,.505,.61,.595]],
+    ['toddler','charbel','front', [.38,.29,.62,.37],1],
+    ['toddler','charbel','back', [.38,.246,.62,.524]]
+  ]
+};
+for (const width of [320,390,1366]) for (const hash of width === 1366 ? ['clothing'] : ['clothing','kids']) {
+  test(`composited close-ups match the visible photographs in ${hash} at ${width}`, async ({}, info) => {
+    test.setTimeout(90000);
+    const size = width === 1366 ? WIDE : width === 390 ? PHONE : { ...PHONE, viewport: { width, height: 480 } };
+    const at = await open(info, size, hash, { before: atRest });
+    try {
+      const { section } = at;
+      await expect(section).toHaveClass(/is-live/, { timeout: 12000 });
+      const entries = zoomStudies[hash];
+      for (const [piece, design, view, crop, flips = 0] of width === 1366 ? entries.slice(0,2) : entries) {
+        const name = [width,piece,design,view].join(' ');
+        await section.evaluate((e, [piece, design, flips]) => {
+          e.querySelector('button[data-piece="' + piece + '"]').click();
+          const select = e.querySelector('select');
+          select.value = design;
+          select.dispatchEvent(new Event('change'));
+          for (let i = 0; i < flips; i++) e.querySelector('.collection-flip').click();
+          e.querySelector('.collection-stage').scrollIntoView({ behavior:'instant', block:'center' });
+        }, [piece, design, flips]);
+        const img = section.locator('.collection-stage img');
+        await expect(img).toHaveAttribute('data-view', view);
+        await expect(img).toHaveAttribute('data-lit', '');
+        if (view !== 'model') await wears(at, piece + '/' + design, flips ? 1 : 0);
+        await expect(section).toHaveClass(/is-live/);
+        const check = async zoom => {
+          const result = await measurePrint(at, piece, design, view, crop, 0, true);
+          console.log(name, zoom, result);
+          expect.soft(result.error, name).toBeLessThan(22);
+          if (piece !== 'pants' || view !== 'back') expect.soft(result.correlation, name).toBeGreaterThan(.70);
+          if (view === 'model') expect.soft(result.error + 3, name).toBeLessThan(result.flipped);
+        };
+        if (view === 'model') await check(false);
+        await section.locator('.collection-zoom').evaluate(b => b.click());
+        await expect(section).toHaveClass(/is-live/);
+        await expect(section.locator('canvas')).toHaveCSS('opacity', '1');
+        const bounds = await section.evaluate(async (e, [top, piece, view]) => {
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+          const canvas = e.querySelector('canvas').getBoundingClientRect(), stage = e.querySelector('.collection-stage').getBoundingClientRect();
+          const button = e.querySelector('.collection-flip');
+          const collar = piece === 'caps' || view === 'model' ? 100 : canvas.top + e.wardrobe.where(.5,top)[1] - stage.top;
+          return [button.hidden ? 100 : button.getBoundingClientRect().top - stage.bottom, collar, innerWidth];
+        }, [studies[piece][1],piece,view]);
+        expect(bounds[2]).toBe(width);
+        if (width < 600) {
+          expect.soft(bounds[0], name + ' button below').toBeGreaterThanOrEqual(-.5);
+          expect.soft(bounds[1], name + ' neck or waistband below the fade').toBeGreaterThan(8);
+        }
+        await check(true);
+      }
+      expect(at.errors).toEqual([]);
+    } finally { await at.end(); }
+  });
+}
+
+for (const width of [1366,1920]) test('the introduction stays clear when a verse disappears at ' + width, async ({}, info) => {
+  const at = await open(info, { viewport:{width, height:width === 1366 ? 768 : 1080} }, 'kids', { before: () => {
+    const proto = WebGL2RenderingContext.prototype, get = proto.getUniformLocation, write = proto.uniform1f;
+    const titles = new WeakSet();
+    proto.getUniformLocation = function(program, name) {
+      const loc = get.apply(this, arguments);
+      if (name === 'uTitle' && loc) titles.add(loc);
+      return loc;
+    };
+    proto.uniform1f = function(loc, value) {
+      if (titles.has(loc)) this.canvas.titleY = value;
+      return write.apply(this, arguments);
+    };
+  } });
+  try {
+    const { section } = at;
+    await wears(at, 'baby/always');
+    await section.locator('button[data-piece=toddler]').click();
+    await wears(at, 'toddler/always');
+    await section.locator('select').selectOption('charbel');
+    await wears(at, 'toddler/charbel');
+    for (const side of [0,1]) {
+      if (side) await section.locator('.collection-flip').click();
+      await section.locator('.collection-zoom').click();
+      await expect.poll(() => section.evaluate(e => {
+        const canvas = e.querySelector('canvas'), r = canvas.getBoundingClientRect();
+        const protectedEdge = r.bottom - canvas.titleY * r.height / canvas.height;
+        return Math.abs(e.querySelector('.collection-heading').getBoundingClientRect().bottom - 8 - protectedEdge);
+      })).toBeLessThan(1);
+    }
+  } finally { await at.end(); }
+});
+
+test('the background reaches the end of both cards at 320 with double type', async ({}, info) => {
+  const at = await open(info, { ...PHONE, viewport:{width:320,height:480} }, 'clothing');
+  try {
+    await at.page.keyboard.press('Shift');
+    await at.page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    for (const id of ['clothing','kids']) {
+      const section = at.page.locator('#' + id);
+      await section.evaluate(e => e.querySelector('.collection-stage').scrollIntoView({behavior:'instant'}));
+      await expect(section).toHaveClass(/is-live/, { timeout:10000 });
+      await expect.poll(() => section.evaluate(e => {
+        const canvas = e.querySelector('canvas'), bounds = canvas.getBoundingClientRect();
+        return [Math.ceil(Math.max(0,e.getBoundingClientRect().bottom - bounds.bottom - 1)), canvas.height > 0 && canvas.height <= 4096];
+      })).toEqual([0,true]);
+    }
+  } finally { await at.end(); }
+});
