@@ -588,3 +588,28 @@ The first correction still missed labels that the clothing rail reads from data 
 The first promotion compared against an October 2 base, so 16 pages already live before the October 7 rule appeared new. The owner approved those exact paths on December 29. Reproduce their scope from Git, compare both committed and working files to the reviewed publication, and test a new page, an edit and a reused URL. A matching filename alone proves nothing about the current words.
 
 Git quoted an accented filename, so its reported name ended with a quote and the new-page check missed the HTML suffix. Use NUL-delimited names and test real additions and renames with Git quoting enabled.
+
+## Living scenes (2026-12-29)
+
+- Firefox drew no stand under the clothes and thin lines around the plants, while Chromium and WebKit were right. Its card leaves a shader early for good: a picture that is asked for after a `discard` or an early `return` has no size, and a program whose shadow pass left early drew nothing. Ask for every picture first, and give a shader one way through.
+- `KHR_parallel_shader_compile` helps only when it is asked for before the first program. Asked for afterwards, WebKit held the page for 60 to 180 ms at the first question. Firefox does not have it: put a fence behind the program and ask a little later.
+- `smoothstep` with its edges the wrong way round and `pow` of a negative number are undefined. They look right on one card and wrong on the next. Use an own function that may also fall.
+- A dark gradient in the picture cannot promise that a title can be read: with letters of 200 percent the title stands where the lamp burns. The dark has to belong to the title.
+- A contrast test that leaves out the lightest and darkest two percent of the pixels passed while a small gold line stood at 3.4:1. Find the letters by the difference between two pictures and take the lowest value.
+- A fallback layout with `container-type: size` and automatic height was 0 px high. Give an element with that containment its height, or do not use it.
+- Styles that a script fetches later must not carry sizes. The candles above the nine days of the novena moved the page by 780 px on a slow line.
+- A first picture that fails after the window was turned ended a healthy scene. Count the requests, and decide with the shape that is wanted now.
+- The still sky was the largest paint of its pages and came 320 to 420 ms later than the text of the old version; in a browser without a graphics card it came 2.7 s later, because the script showed it only when it gave up. Colors first, the picture on the canvas: a canvas does not count, and nobody waits.
+- The stand-in card of the tests took numbers for textures. On every real card the end of a sky threw an error and kept the context. A stand-in has to refuse what the real thing refuses.
+- A layer that is added at the end becomes the last child. Rules like `:nth-child(5):last-child` then counted one row too many, and 52 of 114 openings grew by 22 px. Count with `:nth-child(5 of :not([data-sc-vigil]))`.
+- Noise over an angle has a seam where the angle jumps from minus to plus. Take the direction as a point on a circle instead.
+- A later `padding` took away the room above the days that the candle needed. A rule that is there says nothing; measure where the first line of text stands.
+- The rule of 26 December about a phone that saves its battery was written down and then forgotten in four new scenes: each took 30 pictures a second for a slow phone, shrank its picture to a quarter of the points and never gave them back. Every scene that measures its pace now tries fewer points once, compares, and gives the fine picture back when nothing was won. A new scene is tried on made-up phones before anybody looks at it (`the brake: made-up phones` in `tests/living-sky.spec.js`).
+- 390 x 844 is the whole glass of an iPhone, not the window of its browser. Safari shows 390 x 664 on arrival. What has to be seen first is checked in that window.
+- Nature draws no perfect circle beside a title. The ring around the sun was repaired four times (color, seam, width, the still behind it) and was still the first thing that looked made by a computer. When the same ornament comes back in every review, take it out.
+- A person who fades in is a ghost: for two seconds the stone shone through the back of the one who prays, on 86 pages. Let the light arrive, never a person. He belongs in the first picture, drawn by the scene itself.
+- A color that is right in the original turned beige in the scene, because the shader mixed gray into the stone and left the daylight at full strength beside the lamp. Hold the scene next to the picture that everybody liked before calling it finished.
+- `background-image` with a variable that carries more than a picture (place, size) is invalid as a whole, and the first picture was gone on every wide window. Change one variable for the picture, not the property.
+- The header that floats back while scrolling was printed over the first words of a prayer, on the whole site. Print from the middle of a page, not only from its top.
+- `width: auto; aspect-ratio: auto` on a photograph takes away the place that its size in the page would have reserved. On a phone the page of Padre Pio moved by 0.30 when the picture came (0.1 is the limit of a good page). Chromium reads the size out of the page with `attr(width type(<number>))`; compare the finished sizes of all pages with the old site after such a rule, portraits are cropped.
+- Doubling the root letter size in a test is not what a reader does who chooses large letters in the browser: there the limits of the media queries grow too. Check both before calling a layout broken or sound.

@@ -69,3 +69,31 @@ test('after its last day the archive opens at the newest entry, and a link to on
  await page.goto('/saint-of-the-day#saint-day-2026-12-03');
  await expect(page.locator('#saint-day-2026-12-03')).toBeInViewport();
 });
+
+test('the archive and its skip link fit at double text on a small phone', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'sets its own viewport');
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), route => route.abort());
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const path of ['/th/saint-of-the-day', '/ru/saint-of-the-day']) {
+    await page.goto(path);
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    await page.evaluate(() => document.fonts.ready);
+    const skip = page.locator('.skip-link').first();
+    await skip.focus();
+    await expect(skip).toBeInViewport();
+    const result = await page.evaluate(() => {
+      const names = [...document.querySelectorAll('.news-list .news-lead-title')];
+      return {
+        width: document.documentElement.scrollWidth,
+        skip: document.querySelector('.skip-link').getBoundingClientRect().right,
+        count: names.length,
+        overflow: names.filter(e => e.scrollWidth > e.clientWidth + 1).length
+      };
+    });
+    expect(result.count).toBeGreaterThan(0);
+    expect(result.overflow, path).toBe(0);
+    expect(result.skip, path).toBeLessThanOrEqual(320);
+    expect(result.width, path).toBe(320);
+  }
+});

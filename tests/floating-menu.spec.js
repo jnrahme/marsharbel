@@ -1033,3 +1033,12 @@ test('the scenes begin only when their styles are in use, also when the page has
   await page.evaluate(() => document.documentElement.style.setProperty('--vg-look', '1'));
   await expect(page.locator('html')).toHaveClass(/sc-vigil/);
 });
+
+test('on paper the header stays at the top of the first sheet, wherever the reader stopped', async ({ page }) => {
+  /* It floats back when a reader scrolls up, and on paper it then lay on the first words of a prayer. */
+  await open(page, '/saint-charbel-prayer-for-healing');
+  const start = async () => { await page.emulateMedia({ media: 'print' }); const top = await page.locator('.topbar').evaluate(bar => [getComputedStyle(bar).position, Math.round(bar.getBoundingClientRect().top + scrollY)]); await page.emulateMedia({ media: null }); return top; };
+  const fresh = await start(); expect(fresh[0]).toBe('static');
+  await page.evaluate(() => scrollTo(0, 1500)); await frame(page); await page.evaluate(() => scrollTo(0, 1100)); await frame(page);
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(900); expect(await start()).toEqual(fresh);
+});
