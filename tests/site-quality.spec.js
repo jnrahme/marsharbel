@@ -11,6 +11,12 @@ for (const path of pages) {
         if (message.type() === 'error') consoleErrors.push(message.text());
       });
 
+      // The inline signup loads Cloudflare Turnstile, which keeps a request open, so the
+      // network never goes idle. Stand in an empty script for that third party on this page only.
+      if (path === '/22nd-of-the-month.html') {
+        await page.route('https://challenges.cloudflare.com/**', route => route.fulfill({ contentType: 'application/javascript', body: '' }));
+      }
+
       const response = await page.goto(path, { waitUntil: 'networkidle' });
       expect(response?.ok(), `HTTP failure for ${path}`).toBeTruthy();
 
