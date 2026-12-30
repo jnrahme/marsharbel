@@ -1,5 +1,5 @@
 /* Keep the published prayer, including its closing Amen, intact for the reader.
-   A page with several intentions has one conclusion. Each novena day has its own. */
+   Each complete prayer card and each novena day has its own ending. */
 (async () => {
   // Browser translation can change the document language after app.js
   // checked the published route. Localized editions still wait for review.
@@ -29,10 +29,13 @@
   }
   addEventListener('pagehide', () => replies?.close());
   addEventListener('pageshow', e => { if (e.persisted && replies) answer(); });
-  const days = document.querySelectorAll('main .prayer-card[id^="day-"]');
-  const last = selector => [...document.querySelectorAll(selector)].at(-1);
-  const endings = days.length ? [...days].map(day => day.querySelector('p:last-of-type')) :
-    [last('#the-litany .card p') || last('main .prayer-grid .prayer-card > p') || last('main .card.story p > em:only-child')?.parentElement];
+  const days = [...document.querySelectorAll('main .prayer-card[id^="day-"]')];
+  const litany = [...document.querySelectorAll('#the-litany .card p')].at(-1);
+  const grid = [...document.querySelectorAll('main .prayer-grid .prayer-card')];
+  const endings = days.length ? days.map(day => day.querySelector('p:last-of-type')) :
+    litany ? [litany] : grid.length ? grid.map(card => card.querySelector(':scope > p:last-of-type')) :
+    [...document.querySelectorAll('main .card.story')].map(card =>
+      [...card.querySelectorAll('p > em:only-child')].at(-1)?.parentElement);
   for (const end of endings) {
     if (!end || end.nextElementSibling?.classList.contains('prayer-amen')) continue;
     const wrap = document.createElement('div'), button = document.createElement('button');

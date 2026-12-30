@@ -44,13 +44,16 @@ test('all twelve endings work in engines without relational selectors', async ({
       };
     }
   });
-  for (const path of prayers) await checkEndings(page, '', path);
+  let total = 0;
+  for (const path of prayers) total += await checkEndings(page, '', path);
+  expect(total).toBe(31);
 });
 
 async function checkEndings(page, prefix, slug) {
   const path = prefix + (prefix && slug === '/saint-charbel-novena' ? '/novena' : slug);
   await page.goto(path);
-  const count = path.endsWith('novena') ? 9 : 1;
+  const count = path.endsWith('novena') ? 9 : /for-(the-sick|healing)$/.test(path) ? 3 :
+    path.includes('-prayer-for-') ? 2 : 1;
   await expect(labels(page)).toHaveCount(count);
   const ends = await labels(page).evaluateAll(els => els.map(button => {
     const wrap = button.parentNode, p = wrap.previousElementSibling;
@@ -63,6 +66,7 @@ async function checkEndings(page, prefix, slug) {
     };
   }));
   expect(await record(page)).toBeNull();
+  expect(await labels(page).evaluateAll(nodes => new Set(nodes.map(el => el.closest('.card'))).size)).toBe(count);
   for (let i = 0; i < count; i++) {
     const end = ends[i];
     expect(end.element).toBe('P');
@@ -73,9 +77,10 @@ async function checkEndings(page, prefix, slug) {
     expect((await record(page)).page).toBe(path + (end.day ? '#' + end.day : ''));
   }
   await page.evaluate(k => sessionStorage.removeItem(k), key);
+  return ends.length;
 }
 for (const prefix of languages) for (const slug of prayers) {
-  test('prayer ends at one keyboard-accessible Amen ' + prefix + slug, async ({ page }) => {
+  test('each full prayer ends at a keyboard-accessible Amen ' + prefix + slug, async ({ page }) => {
     await checkEndings(page, prefix, slug);
   });
 }
@@ -136,8 +141,8 @@ test('blocked storage or a bare fragment cannot make a figure appear', async ({ 
   await expect(page.locator('.pv-bless-btn')).toBeHidden();
   await expect(page.locator('.pv-verse')).toBeHidden();
   await page.locator('.pv-cave').first().click();
-  await expect(labels(page)).toBeVisible();
-  await labels(page).click();
+  await expect(labels(page).first()).toBeVisible();
+  await labels(page).first().click();
   const back = page.locator('.prayer-amen a');
   await expect(back).toHaveText(terms('')['well.back']);
   const requests = [];
@@ -193,7 +198,7 @@ for (const prefix of languages) {
     });
     await page.goto(prefix + prayers[1]);
     const reader = page.locator('.read-aloud-btn');
-    await expect(labels(page)).toBeVisible();
+    await expect(labels(page).first()).toBeVisible();
     await reader.press('Enter');
     await expect(reader).toHaveAttribute('aria-pressed', 'true');
     const parts = await page.evaluate(() => {

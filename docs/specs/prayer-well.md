@@ -19,14 +19,16 @@ Each of the twelve links on the English mountain has an Arabic counterpart. The 
 A normal visit from the moving scene expands the selected opening over the window in 220 ms. The clipping path starts at the projected doorway, including the crop, depth and reading direction. The navigation timer is independent of animation frames. Losing the renderer hands off the visit immediately. Reduced motion and unenhanced pages use the link directly.
 
 - `app.js` loads `prayer-amen.js` on those prayer routes. Its controls use `prayer-amen.css` and `locales/{en,ar}/prayer-well.json`.
-- The existing prayer keeps its final Amen for anyone reading or listening. A native button follows the last prayer paragraph. Each of the nine days has its own ending on the full novena page. The chaplet and litany each have one.
+- The existing prayer keeps its final Amen for anyone reading or listening. A native button follows the last paragraph of each complete prayer card. There are three on each of the healing and sick pages, two on each of the other seven pages of intentions, nine on the novena, one on the chaplet and one on the litany. These 31 endings all use the same words and appearance.
 - A press warms the lamp and the button, subject to motion preferences. It adds a link to the localized library at `#blessing` inside a status region. Focus stays on the button. Tab reaches the link. Finishing Read Aloud leaves the reader focused and does not count as pressing Amen.
 
 ## What the browser remembers
 
 `sessionStorage.scPrayerWell` holds the current local calendar date, the path of the last completed prayer with an optional novena day fragment, and a `seen` flag once the moment begins or a still is shown. No duration, intentions or prayer count are recorded. A same-origin `BroadcastChannel` with the same name lets an already-open library tab receive that completion. The signal is sent on the device. No completion data is submitted to a server.
 
-The library checks the date and the known cave paths on load, on returning to a tab, on restoration from the back-forward cache and at local midnight. A bare fragment grants nothing. A fresh independent tab has its own storage. With blocked session storage the return link still works, but a new document cannot recover the completion. Without BroadcastChannel the current tab's return still works.
+The library checks the date and the known cave paths on load, on returning to a tab, on restoration from the back-forward cache and at local midnight. A bare fragment grants nothing. A fresh independent tab has its own storage. A new tab opened from the blessing link may ask the referring prayer page for its saved completion while that page remains open. With blocked session storage the return link still works, but a new document cannot recover the completion. Without BroadcastChannel the current tab's return still works.
+
+The link after Amen brings the stones into view once on a fresh arrival. A return through history keeps the reader’s position. If the ring is visible and the scene loads nothing further for eight seconds, the finished still and verse appear. Later files can restore movement and offer replay without automatically repeating the blessing.
 
 The public privacy page lists language, moderator and cache data. It does not explicitly describe this temporary prayer record or the tab message. The privacy text is unchanged. Review that gap and the new Arabic lines before publication.
 
