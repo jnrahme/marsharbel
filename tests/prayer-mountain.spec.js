@@ -3273,3 +3273,52 @@ test('an interrupted boot can restart from the page cache', async ({ page }) => 
   await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
   await expect(page.locator('.pv-stage')).toHaveClass(/is-live/, { timeout: 2000 });
 });
+
+async function oldLayout(page, noContainers = true) {
+  // In a custom property even unsupported units survive parsing. Substitution
+  // must still produce a usable position when a browser rejects those units.
+  const legacy = text => text.replace(/(\d)(svh|cqw|cqh)\b/g, '$1unsupported')
+    .replace(/@container\b/g, noContainers ? '@unsupported' : '@container')
+    .replace(/container-type: inline-size/g, noContainers ? 'container-type: unknown' : 'container-type: inline-size');
+  for (const path of ['**/prayer-library', '**/prayer-valley.css*']) {
+    await page.route(path, async r => {
+      const response = await r.fetch();
+      await r.fulfill({ response, body: legacy(await response.text()) });
+    });
+  }
+}
+
+test('the well and portrait stay seated without container units or queries', async ({ page }) => {
+  await oldLayout(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(prayerCompleted, true);
+  await page.goto(route);
+  for (const [width, height] of [[390, 844], [1366, 768]]) {
+    await page.setViewportSize({ width, height });
+    await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', width < 480 ? 'tall' : 'wide');
+    await page.locator('.pv-still-saint').evaluate(img => img.decode());
+    const boxes = await page.evaluate(() => {
+      const box = s => document.querySelector('.pv-' + s).getBoundingClientRect();
+      const art = box('art'), saint = box('still-saint'), pool = box('pool'), rim = box('still-rim');
+      return [box('caves').bottom <= art.top, pool.height > 20, rim.width > 110,
+        Math.abs(pool.x + pool.width / 2 - saint.x - saint.width * .475) < 1,
+        Math.abs(pool.y + pool.height * .96 - saint.y - saint.height * .555) < 1,
+        saint.y > art.y && saint.height < art.height / 2];
+    });
+    expect.soft(boxes, width + 'px').toEqual(Array(6).fill(true));
+  }
+});
+
+test('a held turn keeps its height in engines with containers but no small viewport units', async ({ page }) => {
+  await oldLayout(page, false);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await running(page);
+  let release;
+  const gate = new Promise(done => { release = done; });
+  await page.route('**/valley-wide.webp', async r => { await gate; await r.continue(); });
+  try {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect(page.locator('.pv-stage')).toHaveClass(/is-held/);
+    expect((await page.locator('.pv-art').boundingBox()).height).toBeGreaterThan(300);
+  } finally { release(); }
+});

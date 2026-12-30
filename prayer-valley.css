@@ -39,8 +39,6 @@
   }
   .pv-art {
     anchor-name: --plate;
-    --w: max(100cqw, 100cqh * var(--ar));
-    --h: max(100cqh, 100cqw / var(--ar));
     container-type: size;
     height: var(--art-height);
   }
@@ -58,7 +56,7 @@
   }
   .pv-picture { background: var(--first, url(/media/prayer/valley-first-wide.avif)) 50% calc(var(--ay) * 100%) / cover; }
   .pv-stage.is-waiting {
-    --art-height: min(100vw / var(--ratio, var(--ar)), max(320px, 70svh));
+    --art-height: min(100vw / var(--ratio, var(--ar)), max(320px, 70vh));
     --W: calc(var(--art-height) * var(--ratio, var(--ar)));
     --H: calc(var(--W) / var(--ar));
   }
@@ -70,19 +68,19 @@
   }
   .pv-pool, .pv-still-rim { position: absolute; pointer-events: none; }
   .pv-pool, .pv-still-saint {
-    inset-inline-start: calc(50cqw + (var(--rx) - .5) * var(--w));
-    top: calc(100cqh * var(--ay) + (var(--rfy) - var(--ay)) * var(--h));
+    inset-inline-start: calc(50% + (var(--rx) - .5) * var(--W));
+    top: calc(var(--crop) + var(--rfy) * var(--H));
   }
   .pv-still-saint {
-    z-index: 1; pointer-events: none; height: calc(var(--ch) * var(--h));
+    z-index: 1; pointer-events: none; height: calc(var(--ch) * var(--H));
   }
   [dir="rtl"] .pv-still-saint { filter: url(#pv-evening); transform: translate(52.5%, -55.5%); }
   .pv-still-rim {
     z-index: 1; display: block;
-    inset-inline-start: calc(50cqw + (var(--rimx) - .5) * var(--w));
-    top: calc(100cqh * var(--ay) + (var(--rimy) - var(--ay)) * var(--h));
-    width: calc(var(--rimw) * var(--w));
-    height: calc(var(--rimh) * var(--h));
+    inset-inline-start: calc(50% + (var(--rimx) - .5) * var(--W));
+    top: calc(var(--crop) + var(--rimy) * var(--H));
+    width: calc(var(--rimw) * var(--W));
+    height: calc(var(--rimh) * var(--H));
   }
   [dir="rtl"] :is(.pv-picture, .pv-still-rim img) { transform: scaleX(-1); }
 
@@ -154,8 +152,8 @@
   .pv-cave:is(:focus,:hover,:active,.lit) span { opacity: 1 !important; background: #130e09; box-shadow: 0 0 .5em .25em #130e09; }
   .pv-bless-btn:focus-visible, .pv-cave:focus-visible { outline: 2px solid #f9dd9a; }
   .pv-pool {
-    width: calc(var(--rimw) * var(--w) * .80);
-    height: calc(var(--rimh) * var(--h) * .55);
+    width: calc(var(--rimw) * var(--W) * .80);
+    height: calc(var(--rimh) * var(--H) * .55);
     translate: -50% -96%;
     background: radial-gradient(ellipse, #fff4be 3%, #ffcf76dd 32%, #ffae41a6 55%, transparent 72%);
     mix-blend-mode: screen;
