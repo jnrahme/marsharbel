@@ -234,15 +234,14 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   const begin = () => first.decode().catch(() => {}).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { shownFirst = true; wake(); })));
   if (document.readyState === 'complete') begin(); else hear(window, 'load', begin);
 
-  // The same prayer stays before the reader when the phone is turned, after printing, and when a page left behind is opened again.
+  // The same prayer stays before the reader when the phone is turned and when a page left behind is opened again.
   let place = null, wide = innerWidth, quiet = 0, own = false;
   const spot = () => { const mid = innerHeight / 2, i = words.findIndex(el => el.getBoundingClientRect().bottom > mid); if (i < 0 || scrollY < 40) return [0, 0]; const r = words[i].getBoundingClientRect(); return [i, clamp((mid - r.top) / r.height, -.5, 1)]; };
   const back = () => { if (own || !place || !(place[0] || place[1])) return; const now = spot(); if (now[0] === place[0] && abs(now[1] - place[1]) < .1) return; const r = words[place[0]].getBoundingClientRect(); scrollTo({ top: scrollY + r.top + r.height * place[1] - innerHeight / 2, behavior: 'instant' }); };
   addEventListener('scroll', () => { if (innerWidth === wide && performance.now() > quiet) place = spot(); }, { passive: true });
   addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; own = false; quiet = performance.now() + 700; setTimeout(back, 120); setTimeout(back, 600); }, { passive: true });
   for (const t of ['wheel', 'touchmove', 'keydown']) addEventListener(t, () => { own = true; quiet = 0; }, { passive: true }); // Whoever moves on is not taken back.
-  addEventListener('beforeprint', () => { place = spot(); quiet = Infinity; });
-  addEventListener('afterprint', () => { const was = place; setTimeout(() => { place = was; own = false; back(); quiet = 0; }, 120); });
+  let paper = 0; addEventListener('beforeprint', () => { paper = scrollY; }); addEventListener('afterprint', () => { setTimeout(() => scrollTo({ top: paper, behavior: 'instant' }), 120); }); // The sheet is shorter than the page.
   addEventListener('pagehide', () => { try { history.replaceState({ ...history.state, angel: [...spot(), innerWidth] }, ''); } catch { /* the browser's own memory is enough */ } });
   if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward' && history.state?.angel) addEventListener('load', () => document.fonts.ready.then(() => setTimeout(() => { if (scrollY < 40 || history.state.angel[2] !== innerWidth) { place = history.state.angel; back(); } }, 120)), { once: true });
 })();
