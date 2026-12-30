@@ -262,7 +262,13 @@ def pairs(root, name):
     old = record(root)['pages'].get(name, {}).get('words', {})
     if set(new) != set(old):
         raise ValueError(f'Page repairs: {name} has other names in {RECORD} than in its language: {sorted(set(new) ^ set(old))}')
-    return [(key, escape(old[key], quote=False), escape(new[key], quote=False)) for key in old]
+    def token(key, value):
+        text = escape(value, quote=False)
+        # A visible filename also occurs in the link to the full picture.
+        # Limit the repair and its inverse to the credit, never the URL.
+        return f'<code>{text}</code>' if key.startswith('code.') else text
+
+    return [(key, token(key, old[key]), token(key, new[key])) for key in old]
 
 
 def notes(root, name):
