@@ -81,6 +81,20 @@ test('letters that grow after the landing push the words down, not onto him', as
   }
   expect(bad).toEqual([]);
 });
+for (const [language, route] of Object.entries(ROUTES)) test(`${language}: letters doubled after the landing leave him free, and every word stays whole and in its panel`, async ({ page }, info) => {
+  only(info); test.setTimeout(60_000); await paper(page); await page.goto(route); await live(page); await page.evaluate(() => document.fonts.ready); const bad = [];
+  await page.setViewportSize({ width: 1024, height: 768 }); await page.evaluate(() => document.documentElement.style.setProperty('font-size', '200%', 'important'));
+  for (const [width, height] of [[320, 568], [390, 844], [768, 768], [844, 390], [901, 720], [1015, 768], [1024, 768], [1083, 768], [1280, 1024], [1366, 768], [1440, 900]]) {
+    const [skin, silk] = await laid(page, width, height), where = `${width}x${height}`; if (skin > 2 || silk > 1.5) bad.push(`${where}: ${skin} % on his foot, ${silk} % on the silk`);
+    bad.push(...(await page.evaluate(() => {
+      const out = [], range = document.createRange(), lines = () => new Set([...range.getClientRects()].filter(r => r.width > 1).map(r => Math.round(r.top))).size;
+      for (const e of document.querySelectorAll('.angel-open :is(.btn, .share-trigger)')) { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); while (w.nextNode()) for (const word of w.currentNode.data.matchAll(/[^\s\-–—/]+/g)) { range.setStart(w.currentNode, word.index); range.setEnd(w.currentNode, word.index + word[0].length); if (e.checkVisibility() && innerWidth > 359 && lines() > 1) out.push(word[0] + ' is broken'); } }
+      for (const e of document.querySelectorAll('.angel-glass :is(p, h1, h2)')) { const own = e.closest('.angel-glass').getBoundingClientRect(); range.selectNodeContents(e); if ([...range.getClientRects()].some(r => r.right > own.right + 1 || r.left < own.left - 1)) out.push(e.textContent.trim().slice(0, 20) + ' leaves its panel'); }
+      return out;
+    })).map(fault => `${where}: ${fault}`));
+  }
+  expect(bad).toEqual([]);
+});
 for (const still of ['less motion', 'no scripts']) test(`on the still picture the words leave him free, too: ${still}`, async ({ browser }, info) => {
   only(info); test.setTimeout(90_000); const context = await browser.newContext({ baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block', reducedMotion: 'reduce', javaScriptEnabled: still === 'less motion' }), page = await context.newPage(), bad = [];
   await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname) || /\.(js|mp3)$/.test(url.pathname) && !/angel-/.test(url.pathname), r => r.abort());

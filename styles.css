@@ -2919,7 +2919,7 @@ main[id="main-content"]:focus{outline:none}
 .share-backdrop{display:block;position:fixed;inset:0;z-index:2000;background:rgba(10,8,6,.55)}
 .share-menu{left:0;right:0;bottom:0;top:auto;width:auto;border-radius:22px 22px 0 0;border-bottom:0;padding:.6rem 1rem calc(1.2rem + env(safe-area-inset-bottom));transform-origin:bottom center;animation:share-sheet .22s cubic-bezier(.2,.8,.2,1)}
 .share-grip{display:block;width:40px;height:4px;margin:0 auto .9rem;border-radius:2px;background:var(--theme-line-soft)}
-.share-grid{grid-template-columns:repeat(5,1fr);gap:.8rem .4rem}
+.share-grid{grid-template-columns:repeat(auto-fit,minmax(max(48px,(100% - 1.6rem)/5 - 1px),1fr));gap:.8rem .4rem}
 .share-btn{width:48px;height:48px}
 }
 @keyframes share-sheet{from{transform:translateY(100%)}to{transform:none}}
@@ -4478,6 +4478,8 @@ body.layout-open > main.site-shell > .launch-availability > .launch-availability
 /* The foot of the children's books stands on the dark stage; storybook-joy.css still wrote it brown for the old cream page (contrast 1.9). */
 html > body.is-story-page .footer { color: #c7bdb0; }
 html > body.is-story-page .footer a { color: #d4b58e; }
+/* Without scripts nobody folds the links away: the plain header goes with the page instead of covering it, and a long name takes two lines. */
+@media screen and (scripting: none) { .topbar { position: relative; } .topbar .links :is(a, span) { flex-shrink: 1; flex-wrap: wrap; max-width: 100%; white-space: normal; } }
 /* menu:start */
 @media screen {
 /* The menu. At the top of a page one quiet line: three lines, the name, the language. Once the page is scrolled, a slim glass bar that
