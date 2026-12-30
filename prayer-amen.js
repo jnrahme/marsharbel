@@ -10,7 +10,7 @@
   const catalog = await fetch('/locales/' + lang + '/prayer-well.json');
   if (!catalog.ok) return;
   const words = await catalog.json();
-  if (!words['well.amen'] || !words['well.return']) return;
+  if (!words['well.amen'] || !words['well.return'] || !words['well.back']) return;
   await loaded;
   const days = document.querySelectorAll('main .prayer-card[id^="day-"]');
   const last = selector => [...document.querySelectorAll(selector)].at(-1);
@@ -29,14 +29,19 @@
       const day = end.closest('[id^="day-"]')?.id;
       const value = { date: new Date().toDateString(), page: location.pathname + (day ? '#' + day : '') };
       const key = 'scPrayerWell';
-      try { sessionStorage.setItem(key, JSON.stringify(value)); } catch {}
+      let saved = false;
+      try {
+        const entry = JSON.stringify(value);
+        sessionStorage.setItem(key, entry);
+        saved = sessionStorage.getItem(key) === entry;
+      } catch {}
       try {
         const local = new BroadcastChannel(key);
         local.postMessage(value); local.close();
       } catch {}
       const link = document.createElement('a');
       link.href = '/prayer-library#blessing';
-      link.textContent = words['well.return'];
+      link.textContent = words[saved ? 'well.return' : 'well.back'];
       result.replaceChildren(link);
       if (navigator.connection?.saveData || window.scMotion?.().matches ||
           matchMedia('(prefers-reduced-motion:reduce),(forced-colors:active)').matches) return;

@@ -121,6 +121,16 @@ test('blocked storage or a bare fragment cannot make a figure appear', async ({ 
   await expect(page.locator('.pv-verse')).toBeHidden();
   await page.locator('.pv-cave').first().click();
   await expect(labels(page)).toBeVisible();
+  await labels(page).click();
+  const back = page.locator('.prayer-amen a');
+  await expect(back).toHaveText(terms('')['well.back']);
+  const requests = [];
+  page.on('request', r => { if (/charbel-(arms|torso|resting)|prayer-blessing/.test(r.url())) requests.push(r.url()); });
+  await back.click();
+  await expect(page).toHaveURL(entry(''));
+  await expect(page.locator('.pv-invitation')).toBeVisible();
+  await expect(page.locator('.pv-still-saint')).toHaveCount(0);
+  expect(requests).toEqual([]);
 });
 
 for (const type of [chromium, firefox, webkit]) {
