@@ -5,15 +5,16 @@
   const clamp = (v, a, b) => max(a, min(b, v)), mix = (a, b, k) => a + (b - a) * k, ease = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
   const unit = v => { const l = hypot(...v) || 1; return v.map(x => x / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
-  // All lengths in photograph widths. Thin is translucency, zoom is magnification and aim.
+  // Measurements in photograph widths. Ink is the half-span and bottom of the printed
+  // field. Shoulder describes the shoulder point, sleeve slope, pit and hanging half-width.
   const KINDS = {
-    denim: { top: .202, low: .797, wide: .2, slope: .30, drop: .085, size: 1, shoulder: [.245, .295, .30], thick: 0.024, thin: .02, heavy: .8, zoom: [2.3, .42] },
-    crew: { top: .166, low: .834, wide: .2, slope: .34, drop: .085, size: 1, shoulder: [.26, .235, .22], thick: 0.022, thin: .03, heavy: .7, zoom: [2.3, .45] },
-    'high-neck': { top: .170, low: .832, wide: .24, slope: .24, drop: .085, size: .94, shoulder: [.302, .245, .50], thick: 0.016, thin: .08, heavy: .5, zoom: [2.4, .39], front: [2.9, .33] },
-    pants: { top: .036, low: .965, clips: .115, drop: .1, size: .93, thick: 0.021, thin: .03, heavy: .55, zoom: [1.75, .34] },
-    caps: { top: .160, low: .851, hat: true, drop: .127, wide: .13, size: .43, thick: .012, thin: 0, heavy: 1, zoom: [1.4, .42] },
-    baby: { top: .067, low: .932, wide: .17, slope: .30, peg: .16, drop: 0, size: .80, shoulder: [.214, .137, .36], thick: 0.012, thin: .3, heavy: .32, zoom: [2.5, .34], back: [3.35, .218], medal: [2.32, .256] },
-    toddler: { top: .129, low: .869, wide: .21, slope: .27, peg: .18, drop: 0, size: .80, shoulder: [.288, .215, .51], thick: 0.014, thin: .3, heavy: .34, zoom: [2.15, .36], front: [2.85, .31], back: [2.15, .35], medal: [2.15, .37] }
+    denim: { top: .202, low: .797, wide: .2, drop: .085, size: 1, ink: [.158, .606], shoulder: [.233, .29, .49, .252, .603, .216], thick: .0065, thin: .02, heavy: .8, zoom: [2.3, .42] },
+    crew: { top: .166, low: .834, wide: .2, drop: .085, size: 1, ink: [.151, .612], shoulder: [.269, .226, .34, .260, .527, .226], thick: .006, thin: .03, heavy: .7, zoom: [2.3, .45] },
+    'high-neck': { top: .170, low: .832, wide: .24, drop: .085, size: .94, ink: [.162, .59], shoulder: [.315, .23, .78, .307, .451, .253], thick: .004, thin: .08, heavy: .5, zoom: [2.4, .39], front: [2.9, .33] },
+    pants: { top: .036, low: .965, clips: .115, ink: [.23, .53], drop: .1, size: .93, thick: .007, thin: .03, heavy: .55, zoom: [1.75, .34] },
+    caps: { top: .160, low: .851, hat: true, ink: [.52, 1], drop: .127, wide: .13, size: .43, thick: .012, thin: 0, heavy: 1, zoom: [1.4, .42] },
+    baby: { top: .067, low: .932, peg: .16, drop: 0, size: .80, ink: [.135, .565], shoulder: [.24, .113, .57, .219, .30, .196], thick: .003, thin: .3, heavy: .32, zoom: [2.5, .34], back: [3.35, .218], medal: [2.32, .256] },
+    toddler: { top: .129, low: .869, peg: .18, drop: 0, size: .80, ink: [.157, .64], shoulder: [.30, .184, .744, .288, .404, .24], thick: .004, thin: .3, heavy: .34, zoom: [2.15, .36], front: [2.85, .31], back: [2.15, .35], medal: [2.15, .37] }
   };
 
   // ---- The net of one kind of garment, cut from the outline of its photograph.
@@ -45,30 +46,53 @@
     }
     let w = x, y = v - k.top, z = 0, loose = 0;
     if (k.clips) {
-      const leg = ease(.43, .94, v);
-      w -= leg * (.107 + side * .005) * ease(0, .06, x);
+      const leg = ease(.496, .972, v);
+      w -= leg * (.059 + side * .004) * ease(0, .06, x);
       y += .009 * leg - .009 * bell((x - k.clips) / .042) * ease(.24, 0, v);
       z = .022 * bell((x - k.clips - y * .14) / .045) * ease(.42, .04, v)
         + leg * (.018 * side + .023 * bell((w - .094) / .050)) - .009 * bell((v - .89 - u * .08) / .03);
       loose = leg;
     } else {
-      const [seam, pivot, bend] = k.shoulder, dy = v - pivot, dx = x - seam;
-      loose = ease(-.015, .053, dx) * ease(-.084, .11, dy);
-      if (k.thin > .04) loose *= ease(.53, .35, v);
-      const a = bend * (1 + side * .055) * loose;
-      w = seam + dx * cos(a) - dy * sin(a);
-      y += dx * sin(a) + dy * (cos(a) - 1);
-      // The sleeve rolls forward as it drops. A shallow valley runs down from the armhole.
-      const tuck = dx + .055 + .042 * dy + .011 * sin(7 * v + side);
-      z = loose * (.056 + .014 * side + .046 * ease(0, .45, dy))
-        + ease(-.08, .14, dy) * (.021 * bell(tuck / .041) - .012 * bell((tuck + .049) / .034))
-        + .018 * bell((dx + .08 + .06 * dy) / .045) * bell((dy - .025) / .11);
-      w -= (.043 - .026 * k.heavy) * ease(.127, seam, x) * (1 - loose) * ease(.05, .50, t);
-      y += .008 * ease(.08, .25, x) * (1 - loose);
+      // Lay out each sleeve from its shoulder seam to the cuff. Gather the surplus
+      // on the roll of the arm instead of rotating the inner edge through the chest.
+      const [tip, pivot, slope, pit, under, chest] = k.shoulder;
+      const dy = max(0, v - pivot), fall = (under > .57 ? .165 : .128) + side * .006;
+      const reach = ease(pivot, under, v), below = max(0, v - under);
+      const split = pit + below * (under > .57 ? .539 : under > .5 ? .26 : .7);
+      const seam = mix(tip - .023, split, reach);
+      const width = max(.032, tip + slope * dy - seam);
+      const arm = clamp((x - seam) / width, 0, 1);
+      const gather = ease(pivot - .028, under, v) * ease(k.ink[0] - .018, pit, x);
+      const release = ease(under, k.low, v);
+      const edge = chest + (k.peg ? .005 : .013) * release;
+      const body = min(x, pit) - (pit - edge) * gather;
+      const open = ease(.001, .074, below);
+      const inside = mix(tip - .023, edge, reach) + open * .009;
+      const outside = tip + fall * dy + .009 * reach;
+      loose = ease(-.018, .022, x - seam) * ease(-.035, .08, v - pivot);
+      w = mix(body, inside + (outside - inside) * max(0, x - seam) / width, loose);
+      const a = Math.atan(slope) - Math.atan(fall);
+      const sleeve = ease(pit - .046, pit + .02, x) * ease(pivot - .04, pivot + .09, v);
+      const end = 1 - ease(under + .033, under + .145, v) * (1 - ease(pit + .006, pit + .040, x));
+      y += sleeve * end * ((x - tip) * sin(a) + dy * (cos(a) - 1));
+      // A broad ridge, an armhole valley, then a softer fold falling into the waist.
+      const crease = x - min(pit, seam) + .037 + .012 * sin(8 * v + side);
+      z = ease(-.036, .158, v - pivot) * (
+        .021 * bell(crease / .027) - .016 * bell((crease - .038) / .026)
+        + loose * (.022 * sin(PI * arm) + .005 * side + .008 * sin(18 * v + side)));
+      // Keep the end of the sleeve a continuous band, including the denim button.
+      if (under > .5) z *= 1 - .76 * loose * ease(k.low - .18, k.low - .06, v);
+      z += (.015 * bell((crease + .051) / .036) - .009 * bell((crease + .105) / .025)) * gather;
+      if (k.peg) {
+        // Tiny gathers immediately below the jaws. Keep both snaps and leg openings full.
+        const grip = x - k.peg;
+        y -= .009 * bell(grip / .031) * ease(.17, 0, y);
+        z += .018 * bell((grip + y * .16) / .023) * ease(.23, .02, y);
+      }
     }
     const hem = ease(k.clips ? .58 : .52, .99, t);
-    z += hem * (.010 + .015 * (1 - k.heavy)) * (sin(29 * u + 4 * v) + .5 * sin(51 * u - 7 * v));
-    y += hem * (.004 * sin(29 * u + 2 * v) + .003 * sin(7 * u));
+    z += hem * (1 - .85 * loose) * (.008 + .014 * (1 - k.heavy)) * (sin(29 * u + 4 * v) + .5 * sin(51 * u - 7 * v));
+    y += hem * (.0021 * sin(21 * u + 1.37 + v) + .003 * sin(7 * u) + .004 * cos(6 * u)) * (1 - .7 * loose);
     return [side * w * k.size, -y * k.size - k.drop, z * k.size, loose];
   }
   function pattern(kind, d, coarse) {
@@ -168,7 +192,7 @@ float kept(){
 } // Nothing of it lies over the words.
 `;
     const CLOTH = [COMMON + `
-in vec2 q;uniform sampler2D uPos,uEdge;uniform vec4 uArea;uniform vec4 uForm,uLay,uPeg;uniform float uYaw;out vec2 uv;out vec3 vp,vn;out float ve,vl;
+in vec2 q;uniform sampler2D uPos,uEdge;uniform vec4 uArea;uniform vec4 uForm,uLay,uPeg;uniform vec2 uPrint;uniform float uYaw;out vec2 uv;out vec3 vp,vn;out float ve,vl;
 void curve(float t,out vec4 w,out vec4 d){float s=1.-t;w=vec4(s*s*s,3.*t*t*t-6.*t*t+4.,3.*s*s*s-6.*s*s+4.,t*t*t)/6.;d=vec4(-s*s,3.*t*t-4.*t,-3.*s*s+4.*s,t*t)*.5;}
 float deep(vec2 u){float g=clamp((texture(uEdge,u).r-.12)/.88,0.,1.);return g*(2.-g);}
 void main(){
@@ -181,11 +205,14 @@ void main(){
   vec3 nn=normalize(m*side-(u*(deep(at+e.xy)-deep(at-e.xy))+v*(deep(at+e.yx)-deep(at-e.yx)))*uForm.y/.065);
   float roll=rise(.55,.08,abs(dot(m,normalize(uCam.xyz-p))));
   p+=m*side*(uForm.y*T*(1.+.24*roll)+.0006);
-  // End on the exact UV rectangle of the selected photograph, on both sides.
+  // The design lies flat inside the drape. Only magnifying restores the whole cut.
+  float field=rise(uPrint.x+.058,uPrint.x,abs(at.x-.5))*rise(uPrint.y+.103,uPrint.y,at.y);
+  field*=rise(uLay.y+.015,uLay.y+.085,at.y);
   float x=(at.x-.5)*uLay.x;
   vec3 exact=vec3(x*cos(uYaw),-uLay.z-(at.y-uLay.y)*uLay.x,-x*sin(uYaw));
   exact+=vec3(sin(uYaw),0.,cos(uYaw))*side*.0002;
-  p=uPeg.xyz+mix(p-uPeg.xyz,exact,uLay.w)*uPeg.w;
+  float matchPhoto=uLay.w*mix(field,1.,uCam.w);
+  p=uPeg.xyz+mix(p-uPeg.xyz,exact,matchPhoto)*uPeg.w;
   uv=vec2(side>0.?at.x:1.-at.x,at.y);vp=p;vn=nn;ve=T;vl=1.-rise(.11,.24,abs(at.x-.5));
   if(uForm.z==.03&&uForm.w<.6)vl=1.;
   vl*=rise(.09,.22,at.y)*(1.-rise(.53,.73,at.y));gl_Position=seen(p);
@@ -669,7 +696,7 @@ void main(){
         for (const side of [1, -1]) {
           if (side < 0 && g.single) continue;
           const j = side > 0 ? 0 : 1, art = detail?.key === g.key && detail.side === j ? detail.tex : g.art[j] || g.art[1 - j]; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, art);
-          put(P.cloth, { uArea: g.net.area, uGrip: [k.top, k.peg || k.clips || 2], uLay: [k.size, k.top, k.drop, g.flat], uPeg: [g.hx, g.hy, g.hz, g.scale], uYaw: g.yaw, uForm: [side, k.thick * k.size, k.thin, k.heavy], uTone: [dim, 1150, 1 - (1 - g.fade) * g.visible, g.art[j] ? 0 : 1], uBare: g.bare, uFringe: fringe ? 1 : 0 }); draw(cast_ ? M.shade : M.cloth);
+          put(P.cloth, { uArea: g.net.area, uPrint: k.ink, uGrip: [k.top, k.peg || k.clips || 2], uLay: [k.size, k.top, k.drop, g.flat], uPeg: [g.hx, g.hy, g.hz, g.scale], uYaw: g.yaw, uForm: [side, k.thick * k.size, k.thin, k.heavy], uTone: [dim, 1150, 1 - (1 - g.fade) * g.visible, g.art[j] ? 0 : 1], uBare: g.bare, uFringe: fringe ? 1 : 0 }); draw(cast_ ? M.shade : M.cloth);
         }
       });
     }
@@ -783,7 +810,9 @@ void main(){
       where(u, v) { // Where a place of the cloth in front is seen now.
         const g = items[ahead()], k = KINDS[g.kind], { p, net: { nx, ny, area: [a, b, w, h] } } = items[ahead()], x = (u - a) / w * (nx - 1), y = (v - b) / h * (ny - 1), i = floor(x), j = floor(y), q = (k, l, c) => p[((j + l) * nx + i + k) * 4 + c], real = c => mix(mix(q(0, 0, c), q(1, 0, c), x - i), mix(q(0, 1, c), q(1, 1, c), x - i), y - j);
         const X = (u - .5) * k.size, flat = [g.hx + X * cos(g.yaw), g.hy - k.drop - (v - k.top) * k.size, g.hz - X * sin(g.yaw)];
-        const at = c => mix(real(c), flat[c], g.flat), z = (cam.z - at(2)) / F;
+        const [width, bottom] = k.ink;
+        const field = ease(width + .058, width, abs(u - .5)) * ease(bottom + .103, bottom, v) * ease(k.top + .015, k.top + .085, v);
+        const at = c => mix(real(c), flat[c], g.flat * mix(field, 1, apart)), z = (cam.z - at(2)) / F;
         return [frame_.x + frame_.w / 2 + (at(0) - cam.x) / z, frame_.y + frame_.h / 2 - (at(1) - cam.y) / z];
       },
       look(on) { if (seen_ === on) return; seen_ = on; if (on) wake(); else { cancelAnimationFrame(raf); raf = last = 0; } },
