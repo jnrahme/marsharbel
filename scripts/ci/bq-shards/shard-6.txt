@@ -267,7 +267,7 @@
 [laptop] › store-live.spec.js › with less motion the next piece stands there, also after a look from near
 [laptop] › store-sale.spec.js › Forward opens the sheet again and closing it still finds the card, also after a change of mind while it closes
 [laptop] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · crew
-[laptop] › store-sale.spec.js › no colour travels where the browser may break on its way
+[laptop] › store-sale.spec.js › no named colour travels where the browser may break on its way
 [laptop] › store-sale.spec.js › the two live panels pass the screen reader and contrast checks
 [laptop] › store-tote.spec.js › a confirmation counts once, a press without finger or key counts too, and a warning is said once
 [laptop] › store-tote.spec.js › a line that waits for his look stays locked when it is taken out and put back in the version before
