@@ -185,10 +185,6 @@
   .pv-verse cite { display: block; margin-top: 6px; font: .8125rem/1.4 system-ui; }
   @media (scripting: enabled) {
     .pv-stage:not([data-well]) .pv-verse, [data-well] .pv-invitation, [data-well=waiting] .pv-blessing { display: none; }
-    .is-live .pv-blessing {
-      transition: opacity 1.15s;
-      @starting-style { opacity: 0; }
-    }
   }
   .pv-bless-btn {
     min-height: 44px; padding: 4px;

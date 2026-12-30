@@ -600,7 +600,7 @@ test('hidden startup never draws and entry uses only the selected photograph', a
   await page.evaluate(() => document.documentElement.classList.remove('sc-menu-open'));
   await moving(page);
   await page.locator('.pv-cave').first().focus();
-  expect(await page.evaluate(() => card.alive.Texture)).toBe(6);
+  expect(await page.evaluate(() => card.alive.Texture)).toBe(4); // plate, depth, mask and plants
 });
 
 // Hardware-only checks. A missing GPU may skip a test, a broken shader may not.
@@ -1294,7 +1294,7 @@ test.describe('a held touch keeps its prayer', () => {
         await (change === 'arrival' ? r.continue() : r.abort());
       });
       if (change === 'context loss') await page.addInitScript(instrument);
-      else if (change === 'charbel-resting') await page.emulateMedia({ reducedMotion: 'reduce' });
+      else if (change === 'charbel-resting') { await page.addInitScript(prayerCompleted, 'seen'); await page.emulateMedia({ reducedMotion: 'reduce' }); }
       try {
         await page.goto((arabic ? '/ar' : '') + route, { waitUntil: script ? 'commit' : 'domcontentloaded' });
         if (script) await page.waitForFunction(() => performance.getEntriesByType('paint').length && document.querySelector('.pv-cave'));

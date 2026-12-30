@@ -67,6 +67,12 @@ window.scPrayerWell = (stage, wake) => {
     bright.style.color = shade < .42 ? '#241608' : '';
     bright.style.textShadow = shade < .42 ? '0 0 1px #fff9de,0 0 3px #fff9de,0 0 5px #fff9de' : '';
   }
+  // Animate only the two arrivals. Recover a cancelled cave visit immediately.
+  let fade;
+  function show(element, duration) {
+    fade?.cancel();
+    fade = element.animate?.([{ opacity: 0 }, { opacity: 1 }], duration);
+  }
   function words() {
     if (stage.dataset.well === 'peace') return;
     place(() => {
@@ -74,10 +80,12 @@ window.scPrayerWell = (stage, wake) => {
       again.style.visibility = time < 10 ? 'hidden' : '';
       stage.dataset.well = 'peace';
     });
+    if (time < 10) show(verse.parentElement, 1150);
     announce.textContent = verse.textContent;
   }
   function finish() {
     if (!prayer) return;
+    fade?.cancel();
     remember();
     letters(0);
     time = 11;
@@ -91,6 +99,7 @@ window.scPrayerWell = (stage, wake) => {
     clearTimeout(midnight);
     const cave = today(value);
     if (!cave) {
+      fade?.cancel();
       save(null);
       prayer = null;
       letters(0);
@@ -189,7 +198,7 @@ window.scPrayerWell = (stage, wake) => {
       if (time >= 10) {
         const first = again.style.visibility === 'hidden';
         finish();
-        if (first) again.animate?.([{ opacity: 0 }, { opacity: 1 }], 850);
+        if (first) show(again, 850);
       }
     }
   };
