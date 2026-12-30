@@ -24,6 +24,23 @@ class LastingRulesTest(unittest.TestCase):
     def test_the_design_keeps_its_rules(self):
         self.assertEqual(guard.lasting(ROOT), [])
 
+    def test_only_the_two_browser_fallbacks_pass_in_their_own_sheet(self):
+        nesting = '@supports not selector(&) { p { margin: 0; } }'
+        counting = '@supports not selector(:nth-child(1 of a)) { p { margin: 0; } }'
+        self.assertEqual(guard.look_problems(counting), [])
+        self.assertTrue(guard.look_problems(nesting))
+        self.assertEqual(guard.css_problems(nesting, fallback_selector='&'), [])
+        self.assertTrue(guard.css_problems(counting, fallback_selector='&'))
+        self.assertTrue(guard.css_problems(nesting))  # No general exception for selector().
+        for extra in ('p { --x: selector(&); }', '@supports selector(&) {}',
+                      '@supports not selector(.other) {}', '@supports not selector(&) and (display: grid) {}',
+                      'p { --x: @supports not selector(&) {} }'):
+            with self.subTest(extra=extra):
+                self.assertTrue(guard.css_problems(nesting + extra, fallback_selector='&'))
+        for body in ('color: red;', 'color: unknown();', 'background: url(other);', 'visibility: hidden;'):
+            with self.subTest(body=body):
+                self.assertTrue(guard.look_problems(counting.replace('margin: 0;', body)))
+
     def test_hidden_faded_and_moving_words_are_found(self):
         for rule in ('main p { display: none; }', 'main p { DISPLAY: NONE; }', '@media print { main p { display: none } }', 'main p { visibility: hidden; }', 'main p { opacity: 0; }',
                      'main p { opacity: .3; }', 'main p { font-size: 0; }', 'main { direction: ltr; }', 'main { unicode-bidi: bidi-override; }', 'main p { font: 1rem Arial; }',

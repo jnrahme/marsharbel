@@ -139,10 +139,16 @@ COLOR_NAMES = set('''aliceblue antiquewhite aqua aquamarine azure beige bisque b
 NOT_COLORS = {'.86,1.12,.34', '0.,1.6,0.', '0.,.34,0.', '.34,.69,.635', '.6,1.8,1.32', '.24,.6,2.4'}
 
 
-def css_problems(text):
+def css_problems(text, *, fallback_selector=None):
     bare = re.sub(r'/\*.*?\*/|"[^"]*"|\'[^\']*\'', ' ', text, flags=re.S).lower()
     found = ['uses a backslash, which can disguise a name'] if '\\' in bare else []
-    for name in set(re.findall(r'([a-z][a-z0-9-]*)\(', bare)) - CSS_FUNCTIONS:
+    # Only the complete negative @supports condition for this sheet is a feature test.
+    # Keep the block and every other selector() call in the function scan.
+    scan = bare
+    if fallback_selector:
+        probe = r'(^|[{};])\s*@supports\s+not\s+selector\(' + re.escape(fallback_selector) + r'\)(?=\s*\{)'
+        scan = re.sub(probe, r'\1@supports', bare)
+    for name in set(re.findall(r'([a-z][a-z0-9-]*)\(', scan)) - CSS_FUNCTIONS:
         found.append(f'uses {name}(), which this guard does not know')
     for value in re.findall(r'rgba?\(([^)]*)\)', bare):
         if not re.fullmatch(r'\s*\d+\s*,\s*\d+\s*,\s*\d+\s*(,\s*[\d.]+\s*)?', value):
@@ -200,7 +206,8 @@ def word_problems(text, home_may_move):
 
 def look_problems(look):
     # The same limits as vigil.css, plus: no animation at all, because this block reaches content pages.
-    found = [f'color #{v} is not in the site palette' for v in sorted(colors(look) - PALETTE)] + css_problems(look) + word_problems(look, False)
+    found = [f'color #{v} is not in the site palette' for v in sorted(colors(look) - PALETTE)]
+    found += css_problems(look, fallback_selector=':nth-child(1 of a)') + word_problems(look, False)
     bare = re.sub(r'/\*.*?\*/', '', look, flags=re.S)
     if re.search(r'letter-spacing|word-spacing|background-clip\s*:\s*text|text-transform|text-overflow|line-clamp|(?<![-\w])order\s*:|(?:row|column)-reverse|display\s*:\s*none|visibility\s*:|url\(|@import', bare):
         found.append('hides, cuts or reorders words, changes their form or loads something')
@@ -523,7 +530,9 @@ def lasting(root):
         text = (root / path).read_text() if (root / path).is_file() else ''
         for value in sorted(colors(text) - PALETTE):
             problems.append(f'{path}: color #{value} is not in the site palette')
-        problems += [f'{path}: {why}' for why in (css_problems(text) if path.endswith('.css') else script_problems(text))]
+        fallback = '&' if path == 'vigil.css' else None
+        issues = css_problems(text, fallback_selector=fallback) if path.endswith('.css') else script_problems(text)
+        problems += [f'{path}: {why}' for why in issues]
         if re.search(r'https?://|@import|@font-face|url\(', text):
             problems.append(f'{path}: loads an outside or extra resource')
     if re.search(r'letter-spacing|word-spacing|background-clip\s*:\s*text|text-transform|text-overflow|line-clamp\s*:(?!\s*none)|direction\s*:\s*(?:rtl|ltr)|(?<![-\w])order\s*:|(?:row|column)-reverse|display\s*:\s*none(?![^}]*\}\s*@media|[^}]*\}\s*$)', re.sub(r'\.vg-cord \{ display: none; \}|\[data-sc-vigil\] \{ display: none; \}', '', (root / 'vigil.css').read_text() if (root / 'vigil.css').is_file() else '')):

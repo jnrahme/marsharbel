@@ -89,6 +89,7 @@ Joey wants every prayer page and nearly every other page beautifully animated, a
 - Words stand on their own dark or light ground that belongs to them, above the moving picture. Measure every letter with `tests/helpers/letters.js`, in letters of 100 and 200 percent, while the scene moves.
 - One `stop()` ends a scene and gives everything back: lost card, forced colors, Save-Data. Frames only while the scene is in view, the tab is shown and the menu is closed.
 - Look at every scene in Chromium on a real card, in Firefox and in WebKit. All three have drawn something else than the others.
+- When a browser fallback needs `@supports not selector(...)`, test its exact condition in the stylesheet that uses it. Keep the declarations inside the block subject to the design checks.
 
 ## Fact-checking
 

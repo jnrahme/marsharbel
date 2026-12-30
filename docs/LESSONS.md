@@ -711,3 +711,7 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - Back from a search result skipped the photo because a fresh history visit used the reload shortcut. Check the type of navigation first. A shared link can clear focus on either side of the history event. Check that closing the photo restores a visible card after the browser finishes visiting the fragment.
 - At 200% text a long caption left a two-pixel photo on a small phone. Keep room for the image and controls, allow the caption to scroll by keyboard and touch, and reset its position when the photo changes.
 - A delayed scroll to a shared photo moved the grid between pressing and releasing a different photo. Arabic also lacked fragment IDs because the sharing script returned before assigning them. Resolve gallery links as soon as the cards are ready, even without sharing labels. Hold a real pointer down across the former delay in both languages.
+
+## Browser fallbacks in the design check (2026-12-30)
+
+The design check rejected the nesting test in `vigil.css` and the filtered child count in `styles.css` as unknown functions. This blocked unrelated pushes. Check each complete `@supports` condition in its own sheet and keep scanning the body. Run `python3 scripts/qa/test_design_parity.py` with a valid fallback and deliberate violations in the same sheet.
