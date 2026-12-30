@@ -4,7 +4,8 @@ const key = 'scPrayerWell';
 const { prefixes: languages } = require('./helpers/prayer-valley');
 const prayers = ['the-sick', 'healing', 'anxiety', 'depression', 'family', 'a-miracle', 'students', 'pregnancy', 'addiction']
   .map(s => '/saint-charbel-prayer-for-' + s).concat(['/saint-charbel-novena', '/saint-charbel-chaplet', '/litany-of-saint-charbel']);
-test.use({ serviceWorkers: 'block' });
+test.use({ serviceWorkers: 'block', channel: 'chromium',
+  launchOptions: { ignoreDefaultArgs: ['--disable-back-forward-cache'] } });
 async function local(ctx) {
   await ctx.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'look' }; });
   await ctx.route(url => url.hostname !== '127.0.0.1', r => r.abort());
@@ -297,4 +298,44 @@ test('an earlier loader cannot activate a new prayer ending in Arabic or German'
     await expect(page.locator('.prayer-amen, link[href*="prayer-amen.css"]')).toHaveCount(0);
   }
   expect(requests).toEqual([]);
+});
+
+// Playwright normally disables the page cache. Exercise a real restored document,
+// including a renderer history traversal (the same entry as a back gesture).
+test.describe('returning to a scrolled well', () => {
+  test.use({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  for (const way of ['Back', 'history', 'another tab']) {
+    test(way + ' honours a finished prayer wherever the water is in view', async ({ page, context }, info) => {
+      test.skip(info.project.name !== 'laptop', 'one phone window for each route back');
+      test.setTimeout(90000);
+      await context.addInitScript(() => addEventListener('pageshow', e => { window.restored = e.persisted; }));
+      const second = way === 'another tab' ? await context.newPage() : page;
+      const positions = [0, 2, 60, 160, 400];
+      const missing = [];
+      for (const y of [null, ...positions]) {
+        if (y !== null) await page.evaluate(k => sessionStorage.removeItem(k), key);
+        await page.goto('/prayer-library');
+        await page.waitForFunction(() => window.restored === false);
+        const offset = y ?? 60;
+        await page.evaluate(top => scrollTo({ top, behavior: 'instant' }), offset);
+        await page.waitForFunction(top => scrollY === top, offset);
+        if (second === page) await page.locator('.pv-cave[data-wide=W02]').click();
+        else await second.goto(prayers[1]);
+        await expect(labels(second).first()).toBeVisible();
+        if (y !== null) await labels(second).first().click();
+        if (way === 'Back') await page.goBack({ waitUntil: 'commit' });
+        else if (way === 'history') await page.evaluate(() => history.go(-1));
+        else await page.bringToFront();
+        await page.waitForFunction(() => location.pathname === '/prayer-library' && window.restored != null);
+        if (second === page) expect(await page.evaluate(() => restored), way + ' at ' + offset).toBe(true);
+        if (y !== null) await expect.poll(async () => (await record(page))?.page).toBe(prayers[1]);
+        await page.evaluate(() => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok))));
+        const state = await page.evaluate(() => [scrollY, !!document.querySelector('.pv-still-saint'),
+          !document.querySelector('.pv-verse').hidden, !document.querySelector('.pv-invitation').hidden]);
+        if (state[0] !== offset || state[1] !== (y !== null) || state[2] !== state[1] || state[3] === state[1])
+          missing.push({ y, state });
+      }
+      expect(missing).toEqual([]);
+    });
+  }
 });

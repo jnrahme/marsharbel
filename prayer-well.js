@@ -121,7 +121,8 @@ window.scPrayerWell = (stage, wake) => {
     next.setHours(24, 0, 0, 0);
     midnight = setTimeout(refresh, next.getTime() - Date.now() + 10);
     if (!fromTab && prayer?.date === value.date && prayer.page === value.page && prayer.seen === value.seen) return;
-    if (observer && scrollY >= 2) {
+    // A second tab can finish between a scroll and its observer delivery.
+    if (observer && scrollY >= 2 && (!inView || !waterInWindow())) {
       pending = value;
       return;
     }
@@ -167,11 +168,16 @@ window.scPrayerWell = (stage, wake) => {
   // resize. Reading offsetHeight during startup forces the whole library to lay out.
   let observer;
   const header = document.querySelector('.topbar');
+  function waterInWindow() {
+    const { top, bottom, height } = pool.getBoundingClientRect();
+    return height > 0 && Math.min(innerHeight, bottom) - Math.max(header?.offsetHeight || 0, top) >= height * .3;
+  }
   const top = new ResizeObserver(([entry]) => {
     observer?.disconnect();
     const height = header ? Math.ceil(entry.borderBoxSize[0].blockSize) : 0;
     observer = new IntersectionObserver(entries => {
       inView = entries.at(-1).intersectionRatio >= .3;
+      if (inView && pending) receive(pending, true);
       if (!inView && origin != null) finish();
       wake();
     }, { rootMargin: [-height, 0, 0].map(n => n + 'px').join(' '), threshold: .3 });
