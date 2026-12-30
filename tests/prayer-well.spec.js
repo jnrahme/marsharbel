@@ -387,15 +387,17 @@ test('the Amen link brings the whole ring into the window once, even with Arabic
     await page.waitForTimeout(300); // includes the old delayed share scroll
     const spot = await page.evaluate(() => {
       const q = s => document.querySelector(s);
-      const box = q('.pv-still-rim').getBoundingClientRect();
+      const box = q('.pv-still-rim').getBoundingClientRect(), bar = q('.topbar').getBoundingClientRect();
       return {
         seen: box.bottom <= innerHeight - 14 && box.top > q('.topbar').offsetHeight,
         y: scrollY, inside: q('.pv-art').scrollTop,
-        overshoot: scrollY > 4 && box.bottom < innerHeight - 20,
+        // As far as the ring needs, or exactly until the header has left. Never half a header.
+        overshoot: scrollY > 4 && box.bottom < innerHeight - 20 && Math.abs(bar.bottom) > 1,
+        half: bar.top < -1 && bar.bottom > 1,
         arabic: !q('#sc-language-select option[value=ar]').disabled, notice: q('#sc-language-status').textContent
       };
     });
-    expect.soft(spot, width + 'px').toMatchObject({ seen: true, inside: 0, overshoot: false, arabic: true, notice: '' });
+    expect.soft(spot, width + 'px').toMatchObject({ seen: true, inside: 0, overshoot: false, half: false, arabic: true, notice: '' });
     if (width === 750) {
       await page.evaluate(() => scrollTo(0, 61));
       await page.reload();

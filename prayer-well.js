@@ -47,8 +47,7 @@ window.scPrayerWell = (stage, wake) => {
   announce.setAttribute('role', 'status');
   announce.setAttribute('aria-live', 'polite');
   stage.append(announce);
-  // The verse and replay control take their final space together, while the
-  // reader is at the top. Keep the current page intact if another tab prays.
+  // The verse and replay control take their space together, at the top only.
   const band = verse.parentElement, invitation = band.querySelector('.pv-invitation');
   // The media query prevents a flash. Older browsers need this choice too.
   function showVerse(active) {
@@ -125,8 +124,7 @@ window.scPrayerWell = (stage, wake) => {
       cancelWait();
       fade?.cancel();
       save(null);
-      // A suspended tab or an unfinished rotation can keep the last painted
-      // frame indefinitely. Only a fresh draw may reveal the canvas again.
+      // Only a fresh draw may reveal the canvas again.
       if (prayer) stage.classList.remove('is-live', 'is-held');
       prayer = null;
       letters(0);
@@ -238,7 +236,12 @@ window.scPrayerWell = (stage, wake) => {
     // Never half a header.
     const bar = header?.getBoundingClientRect().bottom;
     if (dy > 0 && dy < bar && top - bar > innerHeight / 3) dy = bar;
-    if (dy) window.scrollBy({ top: dy, behavior: 'instant' });
+    if (!dy) return;
+    // A late font shortens the title. The page stays all the same.
+    const { style } = document.body;
+    style.overflowAnchor = 'none';
+    setTimeout(() => { style.overflowAnchor = ''; }, 3000);
+    window.scrollBy({ top: dy, behavior: 'instant' });
   }
   function waterInWindow() {
     const { top, bottom, height } = pool.getBoundingClientRect();
@@ -376,9 +379,7 @@ window.scPrayerWell = (stage, wake) => {
   };
 };
 
-// The plate and its depth map use photograph coordinates. The pool is an
-// ellipse fitted inside the bottom course of stones, behind the front rim.
-// Shared projection for the rock and the leaf cutouts in front of it.
+// Photograph coordinates. The pool is an ellipse behind the front rim.
 window.scWellLight = `
 float shaft(vec2 p,float age){
   float altitude=-p.y;

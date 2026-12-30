@@ -56,6 +56,8 @@ On arrival the verse and replay control reserve their final space before the fir
 
 A new completion starts a new moment. A repeat visit on the same day opens on the peaceful end. Replay keeps the verse and keyboard focus. Scrolling away during the moment completes it. A stopped renderer, reduced motion, forced colors, data saving or missing WebGL gives the appropriate still and no replay animation. With scripting disabled the well stays empty and the verse is plain text below the caves. Printing omits the artwork.
 
+Notes that the script only hints at: the plate and its depth map use photograph coordinates, and the pool is an ellipse fitted inside the bottom course of stones, behind the front rim, with one projection for the rock and the leaf cutouts. A suspended tab or an unfinished rotation can keep the last painted frame for as long as it likes, so only a fresh draw may reveal the canvas again. While the page places itself on arrival, `overflow-anchor` is off for three seconds: the web font shortens the title from three lines to two, and browsers would move the page by up to twenty pixels to make up for it.
+
 ## Arabic source check
 
 Numbers 6, verses 24–26, appears in the upper left column of printed page 61, [leaf 65 of the Beirut 1897 scan](https://archive.org/download/AlKitabAlMoqadas/AlKitabAlMoqadas.pdf#page=65). Some marks in verses 25 and 26 are indistinct even at the native scan resolution. The draft therefore keeps its earlier wording and attribution. It must not be credited to the Beirut edition until the exact text can be verified.
