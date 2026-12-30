@@ -133,7 +133,7 @@ test('an old tote without a product code takes the first one it hears, and no la
 test('a sum or a price that cannot be right never reaches the checkout', async ({ page }) => {
   const s = await withTee(page); await s.again(); const refused = async why => { await finger(page); await expect(pay(page)).not.toHaveClass(/is-done/); await expect(bag(page).locator('.bag-trouble')).not.toBeEmpty(); expect(s.checkouts, String(why)).toBe(0); };
   for (const [amount, currencyCode] of [[null, 'USD'], ['', 'USD'], ['48.001', 'USD'], ['-1', 'USD'], ['NaN', 'USD'], [undefined, 'USD'], ['59', 'USD'], ['48', 'CAD']]) { s.review = c => ({ ...c, cost: { subtotalAmount: { amount, currencyCode } } }); for (let i = 0; i < 2; i++) await refused(amount + currencyCode); await expect(bag(page).locator('.bag-sum strong')).toHaveText('$48'); }
-  for (const amount of [null, 'oops', '48.001', '-48', '']) { s.review = c => { c.lines.nodes[0].merchandise.price = { amount, currencyCode: 'USD' }; return c; }; await refused('line ' + amount); s.review = null; await s.again(); await free(page); }
+  for (const amount of [null, 'oops', '48.001', '-48', '']) { s.review = c => { c.lines.nodes[0].merchandise.price = { amount, currencyCode: 'USD' }; return c; }; await refused('line ' + amount); s.review = null; await s.again(); await locked(page); await confirm(page); await free(page); }
   s.catalog = nodes => nodes.filter(p => p.handle === 'colour-tee').forEach(p => p.variants.nodes.forEach(v => { v.price = { amount: 'oops', currencyCode: 'USD' }; })); await page.goto('about:blank'); await page.goto('/store'); await ready(page);
   await expect(card(page, 'Colour Tee').locator('.card-add')).toHaveCount(0); await expect(card(page, 'Colour Tee')).not.toContainText('NaN');
 });
@@ -143,10 +143,10 @@ for (const [what, answers] of Object.entries({ 'its address': {
   }, 'its lines': {
     'a second line': c => { c.lines.nodes.push({ quantity: 1, merchandise: { ...c.lines.nodes[0].merchandise, id: id('colour-tee', 'S / Black') } }); }, 'the same line twice': c => { c.lines.nodes.push({ ...c.lines.nodes[0] }); }, 'more pieces': c => { c.lines.nodes[0].quantity = 2; }, 'another product': c => { c.lines.nodes[0].merchandise.product = { handle: 'ms-candle-mary' }; }
   }, 'its pieces': {
-    'sold out': c => { c.lines.nodes[0].merchandise.availableForSale = false; }, 'not said whether it is there': c => { delete c.lines.nodes[0].merchandise.availableForSale; }, 'no piece at all': c => { c.lines.nodes[0].quantity = 0; }, 'an empty cart': c => { c.lines.nodes = []; }, 'no code': c => { c.lines.nodes[0].merchandise.sku = ''; }
+    'sold out': c => { c.lines.nodes[0].merchandise.availableForSale = false; }, 'not said whether it is there': c => { delete c.lines.nodes[0].merchandise.availableForSale; }, 'no piece at all': c => { c.lines.nodes[0].quantity = 0; }, 'an empty cart': c => { c.lines.nodes = []; }, 'no lines told': c => { delete c.lines.nodes; }, 'no code': c => { c.lines.nodes[0].merchandise.sku = ''; }
 } })) test(`only an answer that fits line by line leads to the checkout of this shop: ${what}`, async ({ page }) => {
   const s = await withTee(page); await s.again(); const real = SHOP + '/cart/c/1';
-  for (const [why, f] of Object.entries(answers)) { s.review = c => { c.checkoutUrl = real; c.lines.nodes.forEach(l => { l.merchandise = { ...l.merchandise }; }); f(c); return c; }; await finger(page); await expect(pay(page)).not.toHaveClass(/is-done/); await expect(bag(page).locator('.bag-trouble')).not.toBeEmpty(); expect(s.checkouts, why).toBe(0); s.review = null; await s.again(); await free(page); }
+  for (const [why, f] of Object.entries(answers)) { s.review = c => { c.checkoutUrl = real; c.lines.nodes.forEach(l => { l.merchandise = { ...l.merchandise }; }); f(c); return c; }; await finger(page); await expect(pay(page)).not.toHaveClass(/is-done/); await expect(bag(page).locator('.bag-trouble')).not.toBeEmpty(); expect(s.checkouts, why).toBe(0); s.review = null; await s.again(); if (what === 'its pieces' && !['no code', 'no lines told'].includes(why)) { await locked(page); await confirm(page); } await free(page); } // What he was told is gone asks when it is there again.
   await pay(page).click(); await bought(page, s, { [M]: 1 });
 });
 
@@ -159,6 +159,12 @@ test('what only the catalog says at the press counts as well', async ({ page }) 
 test('a piece that the shop refused at the press can be chosen again', async ({ page }) => {
   const few = {}, s = await withTee(page, { few }); await add(page, 'XL'); await openToteFromSheet(page); few[id('colour-tee', 'M / Black')] = 0; await pay(page).click(); await expect(told(page)).toContainText(say('trouble.gone', { name: 'Colour Tee, M, Black' })); await expect(lines(page)).toHaveCount(1);
   few[id('colour-tee', 'M / Black')] = 50; await page.evaluate(() => { location.hash = '#colour-tee'; }); await expect(sheet(page)).toHaveAttribute('open', ''); await add(page, 'M'); await openToteFromSheet(page); await expect(lines(page)).toHaveCount(2); await expect(lines(page).locator('output')).toHaveText(['1', '1']); await goOn(page); await bought(page, s, { [M]: 1, [XL]: 1 }); // One, and not the one that was refused as well.
+});
+
+test('what the shop refused is asked about, also after a reload and when it is there again', async ({ page }) => {
+  const few = {}, s = await withTee(page, { few }); await add(page, 'XL'); await openToteFromSheet(page); few[id('colour-tee', 'M / Black')] = 0; await pay(page).click(); await expect(told(page)).toContainText(say('trouble.gone', { name: 'Colour Tee, M, Black' })); await expect(lines(page)).toHaveCount(1);
+  few[id('colour-tee', 'M / Black')] = 50; await s.again(); await locked(page); await expect(lines(page)).toHaveCount(2); await nothing(page, s); await page.evaluate(() => { location.hash = '#colour-tee'; }); await expect(sheet(page)).toHaveAttribute('open', ''); await add(page, 'M'); await openToteFromSheet(page); await locked(page); await expect(lines(page).locator('output')).toHaveText(['2', '1']); await nothing(page, s);
+  await lines(page).first().locator('[data-step="-1"]').click(); await expect(lines(page).locator('output')).toHaveText(['1', '1']); await locked(page); await goOn(page); await bought(page, s, { [M]: 1, [XL]: 1 });
 });
 
 /* ---- Between pressing and leaving ---- */
@@ -175,6 +181,12 @@ test('what another window does under the finger is neither bought nor confirmed'
   await down(page, pay(page)); await add(other, 'XL'); await expect(lines(page)).toHaveCount(2); await page.mouse.up(); await page.waitForTimeout(500); expect(s.checkouts).toBe(0); await locked(page);
   await down(page, told(page).locator('button')); await add(other, 'S'); await expect(lines(page)).toHaveCount(3); await page.mouse.up(); await page.waitForTimeout(300); await locked(page); expect(s.checkouts).toBe(0);
   await goOn(page); await bought(page, s, { [M]: 1, [XL]: 1, 'colour-tee/S / Black': 1 });
+});
+
+test('a tote that another window empties at this very moment leads to no empty checkout', async ({ page }) => {
+  const s = await withTee(page); await s.again(); await pay(page).focus(); const asked = s.asked.length; // The other window has written, its message is still on the way.
+  await page.evaluate(() => { Object.keys(localStorage).filter(k => k.startsWith('storePiece:')).forEach(k => localStorage.removeItem(k)); document.querySelector('#store-checkout').click(); });
+  await expect(bag(page).locator('.bag-empty')).toBeVisible(); await expect(bag(page).locator('.bag-browse')).toBeFocused(); await page.waitForTimeout(400); expect(s.checkouts).toBe(0); expect(s.asked.slice(asked)).not.toContain('cartCreate');
 });
 
 test('a confirmation that is held while the sizes change places confirms nothing', async ({ page }) => {
@@ -264,6 +276,12 @@ test('a piece that was paid does not come back with Undo', async ({ page }) => {
   const s = await withTee(page), other = await window2(page, '/store#bag'); await pay(other).click(); await expect(other).toHaveURL(/\/cart\/c\/1/); await add(page, 'XL'); await openToteFromSheet(page); await lines(page).first().locator('.quiet').click(); await expect(lines(page)).toHaveCount(1);
   s.carts.clear(); await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))); await expect.poll(() => page.evaluate(() => JSON.parse(Object.entries(localStorage).find(([k]) => k.startsWith('storeOrder:'))[1]).paid)).toBe(1);
   await bag(page).locator('.bag-out button').click(); await expect(bag(page).locator('.bag-out')).toHaveCount(0); await expect(lines(page)).toHaveCount(1); await expect(lines(page).locator('small')).toHaveText('XL, Black'); await expect(pay(page)).toBeFocused(); await pay(page).click(); await expect(page).toHaveURL(/\/cart\/c\/2/); expect(s.bought()).toEqual({ [XL]: 1 });
+});
+
+test('an Undo that is pressed days later asks: what was paid is forgotten by then', async ({ page }) => {
+  const s = await withTee(page), other = await window2(page, '/store#bag'), orders = () => page.evaluate(() => Object.entries(localStorage).filter(([k]) => k.startsWith('storeOrder:')).map(([, v]) => JSON.parse(v).paid)), back = () => page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+  await pay(other).click(); await expect(other).toHaveURL(/\/cart\/c\/1/); await add(page, 'XL'); await openToteFromSheet(page); await lines(page).first().locator('.quiet').click(); await expect(lines(page)).toHaveCount(1); s.carts.clear(); await back(); await expect.poll(orders).toEqual([1]);
+  await page.evaluate(() => { const now = Date.now; Date.now = () => now() + 8 * 864e5; }); await back(); await expect.poll(orders).toEqual([]); await bag(page).locator('.bag-out button').click(); await locked(page); await expect(lines(page)).toHaveCount(2); await finger(page); await page.waitForTimeout(250); expect(s.checkouts).toBe(1);
 });
 
 test('presses at the same moment in three windows are all kept', async ({ page }) => {
@@ -453,6 +471,18 @@ test('what was paid in the version before leaves this window too as soon as it i
   await expect.poll(s.cart).toEqual({ [XL]: 1 }); await page.evaluate(() => { location.hash = 'bag'; }); await expect(names(page)).toHaveText(['XL, Black']); await free(page); await expect(names(old)).toHaveText(['XL, Black']); await rests(page, old);
 });
 
+test('what was bought in the version before while this store was closed is not sold again without a question', async ({ page }) => {
+  const [s, old] = await both(page); await page.goto('about:blank'); await old.evaluate(() => { location.hash = 'bag'; }); await expect(pay(old)).toBeInViewport({ ratio: 1 }); await pay(old).click(); await expect(old).toHaveURL(/\/cart\/c\//); expect(s.bought()).toEqual({ [M]: 1 }); paidAt(s, s.last);
+  await old.goto('/store#bag'); await ready(old); await expect(lines(old)).toHaveCount(0); await expect.poll(() => old.evaluate(() => [localStorage.getItem('cartId'), localStorage.getItem('storeCheckout')])).toEqual([null, null]); // It has noticed, and has cleared every trace away.
+  await page.goto('/store#bag'); await ready(page); await expect(names(page)).toHaveText(['M, Black']); await locked(page); await expect(pay(page)).toBeInViewport({ ratio: 1 }); await finger(page); await page.waitForTimeout(400); expect(s.checkouts).toBe(1); await expect(lines(old), 'it is not offered there either').toHaveCount(0); await page.reload(); await ready(page); await locked(page);
+  await lines(page).locator('.quiet').click(); await expect(bag(page).locator('.bag-empty')).toBeVisible(); await page.evaluate(() => { location.hash = 'colour-tee'; }); await add(page, 'XL'); await expect.poll(s.cart).toEqual({ [XL]: 1 }); await page.evaluate(() => { location.hash = 'bag'; }); await free(page); await pay(page).click(); await expect(page).toHaveURL(/\/cart\/c\//); expect(s.bought()).toEqual({ [XL]: 1 });
+});
+
+test('a price that was heard here stands in the version before too, so it sells nothing at a price it has not shown', async ({ page }) => {
+  const [s, old] = await both(page); s.rows = s.rows.map(r => (r[0] === 'colour-tee' ? [r[0], r[1], { ...r[2], 'M / Black': 60 }, ...r.slice(3)] : r)); await page.goto('about:blank'); await page.goto('/store#bag'); await ready(page); await locked(page); await expect(lines(page).locator('.bag-price')).toHaveText('$60');
+  await old.evaluate(() => { location.hash = 'bag'; }); await expect(lines(old).locator('.bag-price')).toHaveText('$60'); await rests(page, old); await locked(page); await expect(lines(page)).toHaveCount(1); await pay(old).click(); await expect(old).toHaveURL(/\/cart\/c\//); expect(s.bought()).toEqual({ [M]: 1 });
+});
+
 test('a checkout that the version before begins later is known here, and takes out just its pieces', async ({ page }) => {
   const [s, old] = await both(page); await old.evaluate(() => { location.hash = 'bag'; }); await pay(old).click(); await expect(old).toHaveURL(/\/cart\/c\//); expect(s.bought()).toEqual({ [M]: 1 });
   await page.goto('/store#colour-tee'); await ready(page); await add(page, 'XL'); await expect.poll(s.cart).toEqual({ [M]: 1, [XL]: 1 }); paidAt(s, s.last);
@@ -495,16 +525,23 @@ test('a cart without its number is never opened, and the piece is bought once af
   s.review = null; await pay(page).click(); await bought(page, s, { [M]: 1 });
 });
 
-test('an answer that leaves out one of the orders takes nothing for paid', async ({ page }) => {
-  const s = await withTee(page), [{ at }] = await pieces(page); s.carts.set('gid://shopify/Cart/50', { id: 'gid://shopify/Cart/50', lines: [] }); await page.evaluate(at => localStorage.setItem('storeOrder:gid://shopify/Cart/50', JSON.stringify({ at: Date.now(), pieces: [at] })), at);
-  s.settled = data => { delete data.c0; return data; }; await s.again(); await expect(lines(page)).toHaveCount(1); await nothing(page, s); await expect(bag(page).locator('.bag-trouble')).toContainText(WORDS['trouble.tote']); await expect(lines(page)).toHaveCount(1); expect((await pieces(page)).length).toBe(1);
-  s.settled = null; await pay(page).click(); await bought(page, s, { [M]: 1 });
+test('the address of another order is never opened: it would sell what lies there', async ({ page }) => {
+  const s = await withTee(page), first = await window2(page, '/store#bag'); await pay(first).click(); await expect(first).toHaveURL(/\/cart\/c\/1/); await s.again(); await lines(page).locator('.quiet').click(); await page.evaluate(() => { location.hash = '#colour-tee'; }); await add(page, 'XL'); await openToteFromSheet(page);
+  s.review = c => ({ ...c, checkoutUrl: c.checkoutUrl.replace(/\/c\/\d+/, '/c/1') }); await finger(page); await expect(pay(page)).not.toHaveClass(/is-done/); await expect(bag(page).locator('.bag-trouble')).not.toBeEmpty(); expect(s.checkouts).toBe(1); await expect(lines(page).locator('small')).toHaveText('XL, Black');
+  s.review = null; await pay(page).click(); await expect(page).toHaveURL(/\/cart\/c\/3/); expect(s.bought()).toEqual({ [XL]: 1 });
+});
+
+const HALF = { 'leaves out one of the orders': all => { delete all.c0; return all; }, 'says no without saying nothing': () => ({ c0: false }), 'has no number': () => ({ c0: {} }), 'has the number of another cart': () => ({ c0: { id: 'gid://shopify/Cart/51' } }), 'has a number that is none': () => ({ c0: { id: 50 } }) };
+for (const [what, half] of Object.entries(HALF)) for (const paid of [false, true]) test(`an answer about the orders that ${what} says neither that ${paid ? 'a paid one is open' : 'an open one is paid'}`, async ({ page }) => {
+  const s = await withTee(page), [{ at }] = await pieces(page); if (!paid) s.carts.set('gid://shopify/Cart/50', { id: 'gid://shopify/Cart/50', lines: [] }); await page.evaluate(at => localStorage.setItem('storeOrder:gid://shopify/Cart/50', JSON.stringify({ at: Date.now(), pieces: [at] })), at);
+  s.settled = half; await s.again(); await expect(lines(page)).toHaveCount(1); await nothing(page, s); await expect(bag(page).locator('.bag-trouble')).toContainText(WORDS['trouble.tote']); await expect(lines(page)).toHaveCount(1); expect((await pieces(page)).length).toBe(1);
+  s.settled = null; await pay(page).click(); if (!paid) return bought(page, s, { [M]: 1 }); await expect(bag(page).locator('.bag-empty')).toBeVisible(); expect(s.checkouts).toBe(0);
 });
 
 test('a catalog that forgets a product loses no piece, however often the tote is closed', async ({ page }) => {
   const s = await withTee(page), all = s.rows; s.rows = CATALOG; await s.again(); await expect(told(page)).toContainText(say('trouble.gone', { name: 'Colour Tee, M, Black' })); await expect(bag(page).locator('.bag-empty')).toBeVisible();
   for (let i = 0; i < 2; i++) { await bag(page).locator('.sheet-close').click(); await expect(bag(page)).not.toHaveAttribute('open', ''); await page.evaluate(() => { location.hash = 'bag'; }); await expect(told(page).locator('button')).toBeVisible(); }
-  s.rows = all; await s.again(); await free(page); await expect(names(page)).toHaveText(['M, Black']); s.rows = CATALOG; await s.again(); await confirm(page); await expect(told(page)).toHaveCount(0); await expect(bag(page).locator('.bag-browse')).toBeFocused(); s.rows = all; await s.again(); await expect(bag(page).locator('.bag-empty')).toBeVisible(); expect(await pieces(page)).toEqual([]); // Only his own word lets it go.
+  s.rows = all; await s.again(); await locked(page); await expect(names(page)).toHaveText(['M, Black']); await nothing(page, s); s.rows = CATALOG; await s.again(); await confirm(page); await expect(told(page)).toHaveCount(0); await expect(bag(page).locator('.bag-browse')).toBeFocused(); s.rows = all; await s.again(); await expect(bag(page).locator('.bag-empty')).toBeVisible(); expect(await pieces(page)).toEqual([]); // Only his own word lets it go.
 });
 
 /* ---- The number ---- */

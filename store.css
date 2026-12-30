@@ -68,9 +68,9 @@ html:not(.sc-menu) .strip { padding-inline-end: 46px; }
   .strip-rooms a { padding-inline: .16rem; font-size: clamp(.7rem, 3.1vw, .875rem); }
   .sc-menu-afloat .strip::after { content: ""; position: absolute; z-index: -2; inset: -12px 0 50%; -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
 }
-@media (max-width: 369px) {
-  .sc-menu .strip { width: calc(100% - 6px); padding-inline: 2px; }
-  .strip-rooms a { padding-inline: max(0px, .3rem - 4.8px); }
+@media (max-width: 369px) { /* Room for the seven words in any font. */
+  .sc-menu .strip { width: calc(100% - 2px); padding-inline: 1px; }
+  .strip-rooms a { min-width: 43.5px; padding-inline: max(0px, .3rem - 4.8px); }
 }
 @media (min-width: 560px) { .strip-rooms { justify-content: safe center; gap: clamp(.5rem, 7vw - 2rem, 2rem); } }
 @media (min-width: 821px) {
@@ -207,7 +207,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .line-add { position: relative; flex: none; visibility: hidden; min-width: 4rem; min-height: 44px; padding: .4rem .5rem; border: 1px solid var(--gold); border-radius: 22px; background: none; font-size: .875rem; font-weight: 700; transition: background-color .2s ease, color .2s ease; }
 .is-open > .line-add { visibility: visible; }
 .line:not(.is-open) > .line-price { width: 3.2rem; }
-.line:not(.is-open) > .line-price small { width: 8.1rem; } /* "In preparation" lies over the place of the button, so no line ever jumps. */
+.line:not(.is-open) > .line-price small { width: 8.1rem; } /* "In preparation" lies over the button's place, so no line jumps. */
 .lines > .line { container-type: inline-size; }
 @container (max-width: 17.49rem) { .line:not(.is-open) > .line-price, .line:not(.is-open) > .line-price small { width: auto; } .line:not(.is-open) > .line-price { display: grid; align-items: center; min-height: 40px; } .line:not(.is-open) > .line-add { display: none; } } /* No room for a button beside it. */
 .line-add.is-done { border-color: transparent; background: var(--wash); }
@@ -297,7 +297,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem .9rem; margin-block-start: 1.8rem; }
 .store-page main .cards > .card { border: 0; }
 .card { display: flex; flex-direction: column; min-width: 0; container-type: inline-size; }
-@container (max-width: 7rem) { .card-add { flex-wrap: wrap; } } /* Very large letters: the price goes below the words. */
+@container (max-width: 7rem) { .card-add { flex-wrap: wrap; } } /* Very large letters: the price goes below. */
 .card-look { display: block; }
 .frame { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; overflow: clip; border-radius: 14px; background: #e9dfd0; }
 .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -409,7 +409,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .stage-arrow { position: absolute; top: calc(50% - 2.6rem); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 247, 227, .9); }
 .stage-arrow svg { width: 22px; }
 .is-previous { left: .6rem; } .is-next { right: .6rem; }
-/* A grid item can lie above the picture without holding the buy bar, which belongs to the whole sheet. */
+/* A grid item can lie above the picture without holding the buy bar. */
 .sheet-words { z-index: 1; padding: 1.4rem var(--edge) calc(9.5rem + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: var(--page); margin-block-start: -20px; }
 .piece-name { font-size: 2.1rem; line-height: 1; }
 .piece-about { margin-block-start: .5rem; color: var(--soft); line-height: 1.5; text-wrap: balance; }

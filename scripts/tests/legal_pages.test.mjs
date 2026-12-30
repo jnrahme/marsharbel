@@ -89,6 +89,7 @@ const ENTRIES = {
   rosary_full_session: 'in the Rosary and the audio player: where you stopped', rosary_audio_context: 'where you stopped', rosary_audio_voice_pref: 'your settings',
   rosary_audio_dock_state: 'your settings', rosary_audio_dock_position: 'the place of the player',
   cartId: 'the number of your cart at Shopify', storeTote: 'the pieces in your tote', storeToteWaits: 'the pieces in your tote', storeCheckout: 'the number of your cart at Shopify',
+  'storePiece:': 'the pieces in your tote', storeTote2: 'the pieces in your tote', 'storeOrder:': 'the number of your cart at Shopify', // One entry for each piece, one for each cart.
   saint_charbel_letter_draft: 'the draft you type on the homepage or the letter form',
   saint_charbel_letter_draft_language: 'the language you chose for that letter',
   saint_charbel_letter_sent: 'a marker that the letter was sent',
@@ -104,7 +105,7 @@ test('every entry that the site keeps in a browser is in the policy', () => {
   for (const [file, code] of [...scripts, ...pages.filter(([, html]) => /(?:local|session)Storage\./.test(html))]) {
     if (!/(?:local|session)Storage\b|caches\.open|indexedDB|document\.cookie/.test(code)) continue;
     assert.doesNotMatch(code, /indexedDB|document\.cookie|cookieStore/, `${file} begins to keep cookies or a database of our own`);
-    const keys = [/\b(?:get|set|remove)Item\(\s*['"`]([^'"`$]+)/g, /\b(?:[A-Z_]*KEY|RK|MEMO|WAITS|GONE|CACHE_NAME|key|preference|entry)\s*=(?![=>])\s*(?:[^;,\n]*?\?\s*)?['"`]([^'"`$]+)/g].flatMap(find => [...code.matchAll(find)].map(m => m[1].replace(/v\d+$/, '')));
+    const keys = [/\b(?:get|set|remove)Item\(\s*['"`]([^'"`$]+)/g, /\b(?:[A-Z_]*KEY|RK|MEMO|WAITS|GONE|PIECE|ORDER|NEW|COPY|CACHE_NAME|key|preference|entry)\s*=(?![=>])\s*(?:[^;,\n]*?\?\s*)?['"`]([^'"`$]+)/g].flatMap(find => [...code.matchAll(find)].map(m => m[1].replace(/v\d+$/, '')));
     if (file === 'letter-draft.js') {
       const base = code.match(/const key = '([^']+)'/)[1];
       const suffix = code.match(/const languageKey = key \+ '([^']+)'/)[1];
