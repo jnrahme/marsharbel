@@ -914,6 +914,39 @@ test('without the words of the menu, and without scripting, the header is comple
   await none.close();
 });
 
+// With letters of 200 % the plain header is higher than a small phone. While it was sticky, no line of a prayer could be read.
+test('without scripting the header goes with the page, and long names stay in the window with large letters', async ({ browser, baseURL }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sets its own windows');
+  const context = await browser.newContext({ baseURL, viewport: { width: 320, height: 568 }, javaScriptEnabled: false }), page = await context.newPage();
+  await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+  await context.route(url => /^\/([a-zA-Z-]+(\/[a-z-]*)?)?$/.test(url.pathname), async r => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text()).replace('</head>', '<style>html { font-size: 200% !important; }</style></head>') }); });
+  for (const route of ['/', '/news', '/saint-charbel-prayer-for-healing', '/fr/prieres', '/pl/modlitwy', '/de/gebete', '/ar/prayers', '/store']) {
+    await page.goto(route, { waitUntil: 'load' });
+    const [outside, bottom] = await page.evaluate(() => {
+      const bar = document.querySelector('.topbar'), over = [...bar.querySelectorAll('.links a, .links span')].filter(e => e.checkVisibility() && (e.getBoundingClientRect().right > innerWidth + 1 || e.getBoundingClientRect().left < -1)).map(e => e.textContent.trim());
+      document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, document.documentElement.scrollHeight / 2);
+      return [over, bar.getBoundingClientRect().bottom];
+    });
+    expect(outside, route).toEqual([]);
+    expect(bottom, route + ': the header covers what is read').toBeLessThanOrEqual(0);
+  }
+  await context.close();
+});
+
+test('the signs of Share stay in the window with large letters, five in a row where there is room', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'the sheet of a phone');
+  for (const [width, letters, columns] of [[320, 100, 5], [360, 100, 5], [390, 100, 5], [430, 100, 5], [320, 200, 4], [390, 200, 5]]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto('/saint-charbel-prayer-for-healing');
+    await page.addStyleTag({ content: `html { font-size: ${letters}% !important; }` });
+    await page.locator('.share-trigger').first().click();
+    const signs = await page.locator('.share-menu:not([hidden]) .share-grid .share-btn').evaluateAll(all => all.map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [Math.round(r.left), Math.round(r.right), Math.round(r.top)]));
+    expect(signs.length).toBeGreaterThan(5);
+    expect(new Set(signs.map(s => s[0])).size, `${width} px, ${letters} %`).toBe(columns);
+    expect(Math.max(...signs.map(s => s[1])), `${width} px, ${letters} %`).toBeLessThanOrEqual(width);
+  }
+});
+
 // iOS 16 (the last system of iPhone 8 and X) and Chrome before 120 know nested styles, but not the media feature `scripting`, on which all styles of the menu depend.
 // One page style that sets --sc-ink without asking for it, and nav.js builds a menu there that nothing dresses: 2000 px of open menu over a prayer.
 test('a browser that cannot tell whether scripting is on keeps the plain header on every kind of page', async ({ browser, baseURL }, info) => {
@@ -924,7 +957,7 @@ test('a browser that cannot tell whether scripting is on keeps the plain header 
   await old.route(/\.css(\?|$)/, async r => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text()).replace(/\(\s*scripting\s*(:[^)]*)?\)/g, '(not-known)') }); });
   await old.addInitScript(() => { const real = window.matchMedia; window.matchMedia = q => real.call(window, String(q).replace(/\(\s*scripting\s*(:[^)]*)?\)/g, '(not-known)')); });
   const page = await old.newPage();
-  for (const route of ['/', '/ar/', '/saint-charbel-prayer-for-healing', '/saint-charbel-novena-day-9', '/litany-of-saint-charbel', '/ar/rosary', '/prayer-library', '/saints', '/history', '/news', '/travel', '/store', '/art', '/stories', '/gallery']) {
+  for (const route of ['/', '/ar/', '/saint-charbel-prayer-for-healing', '/saint-charbel-novena-day-9', '/litany-of-saint-charbel', '/ar/rosary', '/prayer-library', '/saints', '/history', '/news', '/travel', '/store', '/art', '/stories', '/gallery', '/angel-prayers', '/th/angel-prayers']) {
     await page.goto(route, { waitUntil: 'load' });
     await page.waitForTimeout(250);
     await expect(page.locator('.sc-menu-btn'), route).toHaveCount(0);

@@ -202,6 +202,8 @@ def apply_family(job, check=False):
     # The contract predates the exact pilgrimage correction, as in the mirror builder.
     master = contract['master']
     reviewed = strip_travel_facts(master, (ROOT / master).read_bytes())
+    from i18n.angel_library_section import strip as strip_angel  # EN-only card and link of the angel prayers
+    reviewed = strip_angel(master, reviewed)
     root_html = strip_static_fallback_text(store_nav_strip(reviewed.decode('utf-8')))
 
     # plan mutations

@@ -626,6 +626,28 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - After a resize in one page wait for two animation frames before measuring: Chromium counts the rules of the new width only from the next picture on.
 - Chromium on GitHub's Linux rounds every letter to whole pixels. The titles passed on the Mac and failed there, although no phone rounds. A test of line breaks starts its browser with `--font-render-hinting=none`.
 
+
+## The angel page in eleven languages (2026-12-29)
+
+- Mistake: I started a language build with a changed word list that was not committed, and changed another one while it ran. The proof of the travel pages compares such files with HEAD and stopped after five minutes. Rule: commit catalogs, lists and tests by name first, and change no file of the repository while a language build runs.
+- Mistake: one rule for title and verses (`.angel :is(h1, .angel-verse)`) beat the rule for the title (`.angel h1`), because `:is()` weighs as much as its heaviest member. The title was never balanced: "Prier avec les / anges". In English it looked right. Rule: read the lines of a title in every language, not only the value in the stylesheet.
+- Rule: a balanced title cuts Chinese words when it needs two lines ("与天使一 / 同祈祷"). Give it a size at which all signs stand in one line. In Hindi, Polish and French a no-break space holds the small word to its neighbour.
+- Mistake: my translations said that angels "guard", without saying whom. English allows it. French, Spanish, Portuguese, Italian, German, Polish, Arabic and Hindi want "guard us". Rule: read each language once more without the English beside it.
+- Rule: look for the Church's published wording of a prayer in each language before translating it. For 17 of the 20 prayers a published wording was there: Vatican News, the Compendium of the Catechism, a diocese, traditional prayers.
+- Rule: where people read from right to left, shift the projection of a scene. A mirrored picture turns the right hand into a left one and lets the light come from the other side. A still picture serves both directions when the figure stands in its middle.
+- Mistake: links stood in a paragraph after the Prayer to Saint Michael in the prayer library. `scripts/books/build-api.mjs` takes every paragraph there as words of the prayer, so the app would have prayed the link. Rule: links between prayers belong in `<div class="cta-row">`; compare `api/v1` after every change of the library.
+- Mistake: a stylesheet of one page used `--text` and `--title`, names that `styles.css` uses for colors. Rule: names in the stylesheet of one page carry a prefix of their own.
+- Rule: `share.js` shows its button on a translated page only when the words of that language are in the head (`share_head` in `scripts/i18n/page_mirror.py`). Without them nothing appears and nothing fails. Test for the button in every language.
+- Mistake: scans from archive.org arrived cut short and still opened. Rule: compare the size of a download with the size the server names before a verse is checked against it.
+- Rule: WebKit answers the first question about a WebGL program only when all programs are ready. Create them one after the other with pauses, or the page stands still while it loads.
+- Mistake: on a phone each Psalm covered the angel's hand. I had judged the climb without its words and the words without the climb; a second reviewer saw it at once. Rule: photograph a scene at every stop with the words on it, on the phone first, in the longest language too.
+- Mistake: the foot of the page was taken over from the other prayer pages and looked at on a phone only. On wide screens its five round lights part into lobes. Rule: look at the first and the last window of a page at 1366 and 1920 px.
+- Mistake: with less motion the light above the figure ended in a flat box, because the picture was faded at its top and the veil behind the header lay over it as well. Rule: after every change of an opening look at it with reduced motion on a wide screen.
+- Rule: a test can know where something stands in a WebGL picture without a graphics card. Write down the matrix that the page sends to a stand-in card and project the point (`places` in `tests/angel-prayers.cjs`).
+- Mistake: I opened the veil behind the header for that light and measured the words at 1366 px. In narrower windows the search icon then stood on white light, 1.4 to 1. Rule: measure the tools of the header too, in every width from 821 px on. A narrow gap in the veil is no way out: above the shoulders it looks like a neck.
+- Rule: a page that appears in all languages at once meets three lists that no single check names together: `check_new_page_locales.py`, the families of Hindi and Thai in `test_limited_launch.py`, and the published twins in `test_static_language_fallback.py`. Run these three before the full static gate, which finds them after half an hour.
+- Mistake: letters were hidden for the contrast check while a color transition was running, so the check read black instead of white. Rule: switch transitions off for the whole page before a test reads computed colors.
+
 ## Browsers that know half of what we use (2026-12-30)
 
 - Mistake: the dark opening of the prayer rooms set `--sc-ink` on the header inside `@supports selector(&)`, but not inside `@media (scripting: enabled)`. `nav.js` takes this color as the sign that the browser has the styles of the menu. iOS 16.5 to 16.7 (the last system of iPhone 8 and X) and Chrome 112 to 119 know nested styles and do not know `scripting`: there it built a menu without any style, 2000 px high, over all 88 prayers. Thirteen independent rounds and every test had passed, all in current browsers. A reader of the code found it an hour before the release.
@@ -649,6 +671,21 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - Rule: a new scene gets its own marked part (`room:start` to `room:end`, `paper:start` to `paper:end`) with its own colors, functions and pictures in `check_design_parity.py`, and a test that breaks each rule on purpose. Do not widen the rules of the block that happens to be nearby.
 - `!important` counted as another value and slipped through the rule about hidden links. The guard now reads values without it.
 
+## What the independent check of the angel page found (2026-12-30)
+
+- The builders add only translations to `sitemap.xml`. The line of a new English page is written by hand, and without it the page is missing from both sitemaps and from the search of the site as well. `python3 scripts/qa/check_seo.py` says so in a second. Run it before a version is frozen, not only before the merge.
+- Safari gives the old answer to `matchMedia('(min-aspect-ratio: ...)')` while the `resize` event runs. Work that depends on the new shape belongs into the next `requestAnimationFrame`.
+- "The words never stand on him" was checked in the usual windows only. On a small phone on its side the panel covered 44 percent of the foot, on a square window 56. Lay the panel over the mask of the picture and count, in every shape of window, on the living picture and on the still one, with letters that are large from the start and with letters that grow later.
+- A width that is "what is left" needs a smallest size. Beside the figure 94 px were left at 600 x 480, one letter to a line. Below what a word on a button needs, the words go under the picture (`--low` in `angel-scene.css`).
+- On a slow line all files share the capacity, whatever their priority says. What the first words do not need is asked for after the stylesheet, and the first picture stays below 16 KB.
+- A prayer that names its source agrees with it letter by letter, also in a comma, in "satana" and in "Ámen". A correction is named on the page.
+
+## Letters that a reader enlarges later (2026-12-30)
+
+- `white-space: nowrap` out of a container query stayed in Firefox when only the letters grew and the window did not: long Thai words ran out of their panel. An inline block with `max-inline-size: 100%` keeps a word whole where there is room and needs no query.
+- A threshold in pixels that was measured with usual letters is wrong for doubled ones. Look at every language and at the windows on both sides of the threshold, before and after loading (`letters doubled after the landing` in `tests/angel-prayers.spec.js`).
+- A sticky header is only safe while something folds it. Without scripts and with 200 % letters the plain header was 753 px high on a phone of 568 and no line of any page could be read. It now goes with the page.
+
 ## Arabic letters that nobody sees at home (2026-12-30)
 
 - The Arabic letter files of the live site (`-v3`) are not in this repository. On every local server Arabic titles therefore stand in the letters of the computer, on the old page and on the new one alike. The prayer rooms named only Latin fonts for their titles, and 20 Arabic titles would have gone live in Times New Roman. No picture and no test showed it.
@@ -659,6 +696,13 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - `document.fonts.load()` rejects when a face has only `local()` sources and the computer has none of them. GitHub's Linux has neither Times, Arial nor Geeza Pro, so five parts of the browser check failed within seconds, although the pages were right. Catch it, and try such a test at home once with a name in `local()` that nobody has.
 - A script can be lost in a low window as well: below 520 points the plain header is `static`, and the dark of the title lay over its links.
 - When `nav.js` is lost, the plain links return in the ink of a bright page. A dark opening has to give them light ink, but only where the header has no ground of its own.
+
+## The first picture goes before the scene (2026-12-30)
+
+- `load`, `decode()` and two animation frames do not mean that a picture is on the screen. On slow cores the scene of the angel page took the card before Safari's engine had painted the still picture, and the picture came more than a second later. GitHub's slow WebKit found it; a fast Mac never shows it.
+- Ask for the scene when `largest-contentful-paint` names the picture. Give it a limit: a picture that fills the whole window is never named, and Safari before 26.2 names nothing.
+- To see such an order at home, run the browser on the slow cores (`taskpolicy -b node ...`) and hold the page still for a second inside `getContext`.
+- A time limit in a test counts only on a real graphics card. WebKit on Linux hides that it has none, so test the order there, not the time.
 
 ## 2026-12-28 — Gallery files and navigation
 

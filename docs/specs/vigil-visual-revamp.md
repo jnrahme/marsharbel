@@ -646,7 +646,7 @@ It replaces the old place of the cave and the way out through the roof (D77, D78
 ### Translated pages
 
 - D134: a word that is wrong on a sealed page is repaired after the page is finished (`scripts/i18n/page_repairs.py`). The seals stay as they are, and whatever is not recorded still fails them.
-- D135: Thai words that a browser cuts in two stand in `<thai-word>` in headings and under the three years. No invisible characters, no `<wbr>`: text, copy, search and screen readers stay the same. Paragraphs are left to the browser.
+- D135: Thai words that a browser cuts in two stand in `<thai-word>` in headings and under the three years. No invisible characters, no `<wbr>`: text, copy, search and screen readers stay the same. Paragraphs are left to the browser, except the narrow card under the picture of the angel prayers.
 
 | ID | Requirement | Proof |
 |---|---|---|
