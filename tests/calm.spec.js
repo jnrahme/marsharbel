@@ -52,11 +52,6 @@ for (const path of urls) test('one clear, named target on ' + path, async ({ pag
   await open(page, path);
   const lang = await page.evaluate(() => document.documentElement.lang), words = require('../locales/' + lang + '/common.json');
   const control = page.locator(button);
-  if (lang === 'ar' || lang === 'de') {
-    await expect(control).toBeHidden();
-    await expect(page.locator('#sc-bar .sc-menu-btn')).toBeVisible();
-    return;
-  }
   await expect(control).toHaveAccessibleName(words['motion.stop']);
   for (const px of [16, 32]) {
     await page.evaluate(px => document.documentElement.style.fontSize = px + 'px', px);
@@ -100,18 +95,12 @@ test('a stop survives reload, page and language changes, and the system always w
   await page.reload();
   await expect(page.locator(button)).toHaveAccessibleName(labels['motion.play']);
   await open(page, '/ar/novena');
-  await expect(page.locator(button)).toBeHidden();
-  await expect(page.locator('html')).toHaveAttribute('data-sc-still', '');
-  await open(page, '/de/');
-  await expect(page.locator(button)).toBeHidden();
-  await expect(page.locator('html')).toHaveAttribute('data-sc-still', '');
-  await open(page, '/fr/neuvaine');
-  const fr = require('../locales/fr/common.json');
-  await expect(page.locator(button)).toHaveAccessibleName(fr['motion.play']);
+  const ar = require('../locales/ar/common.json');
+  await expect(page.locator(button)).toHaveAccessibleName(ar['motion.play']);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator(button)).toBeHidden();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect(page.locator(button)).toHaveAccessibleName(fr['motion.play']);
+  await expect(page.locator(button)).toHaveAccessibleName(ar['motion.play']);
   await page.locator(button).click();
   await open(page, '/');
   await expect(page.locator(button)).toHaveAccessibleName(labels['motion.stop']);
@@ -320,12 +309,6 @@ test('the floating bar keeps every 44 pixel target separate in all twelve langua
     const words = require('../locales/' + code + '/common.json');
     await open(page, code === 'en' ? '/' : '/' + code + '/');
     const control = page.locator(button);
-    if (code === 'ar' || code === 'de') {
-      await expect(control).toBeHidden();
-      await expect(control).not.toHaveAttribute('aria-label', /.+/);
-      await expect(page.locator('#sc-bar .sc-menu-btn')).toBeVisible();
-      return;
-    }
     await expect(control).toHaveAccessibleName(words['motion.stop']);
     await control.click();
     await expect(control).toHaveAccessibleName(words['motion.play']);

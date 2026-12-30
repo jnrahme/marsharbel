@@ -162,7 +162,6 @@ def load_catalog(root=ROOT):
             for section in page['sections'].values():
                 if set(section) != {'title', 'body'}:
                     raise ValueError(f'{code}/{topic}: invalid section fields')
-    from i18n.menu_words import awaiting_review
     # Each message is compared with the default language when the default publishes it.
     # Topics outside the default language are held to the registry structure checked above.
     for code, catalog in catalogs.items():
@@ -170,8 +169,6 @@ def load_catalog(root=ROOT):
         base_pages = {topic: catalogs[default]['pages'][topic] for topic in pages}
         current = leaves({'common': catalog['common'], **({'pages': pages} if pages else {})})
         reference = leaves({'common': catalogs[default]['common'], **({'pages': base_pages} if base_pages else {})})
-        for held in awaiting_review(code):
-            reference.pop('common.' + held, None)
         if current.keys() != reference.keys():
             missing = sorted(reference.keys() - current.keys())
             extra = sorted(current.keys() - reference.keys())

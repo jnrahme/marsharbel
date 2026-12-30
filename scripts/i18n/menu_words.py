@@ -11,19 +11,11 @@ KEYS = ('navigation.menu', 'navigation.closeMenu', 'navigation.novena', 'navigat
         'navigation.toteEmpty', 'navigation.toteCount', 'motion.stop', 'motion.play')
 
 
-def awaiting_review(code):
-    """The two motion labels are withheld together until native review."""
-    return ('motion.stop', 'motion.play') if code in ('ar', 'de') else ()
-
-
 def render(root):
     words = {}
     for code in json.loads((root / 'locales/registry.json').read_text())['locales']:
         common = json.loads((root / f'locales/{code}/common.json').read_text())
-        held = awaiting_review(code)
-        if any(key in common for key in held):
-            raise ValueError(f'{code}: unreviewed motion labels in common.json')
-        words[code] = {key: common[key] for key in KEYS if key not in held}
+        words[code] = {key: common[key] for key in KEYS}
     return 'window.SC_MENU_WORDS = ' + json.dumps(words, ensure_ascii=False, separators=(',', ':')) + ';\n'
 
 
