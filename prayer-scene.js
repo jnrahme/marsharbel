@@ -26,9 +26,9 @@
   const figure = stage.parentElement;
   const anchored = CSS.supports('top', 'anchor(top)');
   function place() {
-    const width = figure.clientWidth, em = parseFloat(getComputedStyle(figure).fontSize);
-    const room = innerHeight >= 560 && width >= (media.matches ? 18.5 * em : max(896, 31 * em));
-    figure.style.containerType = room && !stage.classList.contains('is-waiting') ? 'inline-size' : 'normal';
+    // CSS must see a new text size on the very first layout. Only a held
+    // photograph needs the list regardless of the available space.
+    figure.style.containerType = stage.classList.contains('is-waiting') ? 'normal' : '';
     if (!anchored) stage.style.setProperty('--art-top', art.offsetTop + 'px');
   }
   const placement = new ResizeObserver(() => requestAnimationFrame(place));

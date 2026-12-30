@@ -301,8 +301,8 @@
   @media (max-width: 390px) {
     .prayer-valley { margin-bottom: 4px; }
     .pv-caption { width: 100%; padding: 6px; margin-top: 4px; font-size: .8125rem; line-height: 1.35; }
+    .prayer-grid > .prayer-card { min-inline-size: 0; overflow-wrap: anywhere; }
     #main-content:has(> .prayer-valley) {
-      .prayer-grid > .prayer-card { min-inline-size: 0; }
       #find-a-prayer { margin-inline: -8px; padding-top: 4px; }
       #find-a-prayer h2 { font-size: 1.45rem; line-height: 1.08; }
       #find-a-prayer .coach-grid { margin-bottom: 6px; gap: 4px; }

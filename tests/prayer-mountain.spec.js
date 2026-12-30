@@ -2047,10 +2047,13 @@ test('WebKit can resize the type repeatedly without a ResizeObserver loop or a m
         addEventListener('error', e => { if (/ResizeObserver/.test(e.message)) resizeErrors.push(e.message); });
       });
       for (const size of [200, 100, 200, 100, 200]) {
-        await page.evaluate(size => new Promise(done => {
+        const position = await page.evaluate(size => new Promise(done => {
           document.documentElement.style.fontSize = size + '%';
-          requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => done())));
+          // A tap can land before the next ResizeObserver turn.
+          const first = getComputedStyle(document.querySelector('.pv-head')).position;
+          requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => done(first))));
         }), size);
+        expect.soft(position, width + 'px at ' + size + '%').toBe(size === 200 ? 'relative' : 'absolute');
         await expect(page.locator('.pv-head')).toHaveCSS('position', size === 200 ? 'relative' : 'absolute');
       }
       expect.soft(await page.evaluate(() => resizeErrors), width + 'px').toEqual([]);
@@ -2108,6 +2111,10 @@ test('portrait doors follow the photograph when the browser ignores nested CSS r
   expect(doors).toHaveLength(12);
   for (const { centre, href } of doors)
     expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('a')?.pathname, centre), href).toBe(href);
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  await expect(page.locator('.prayer-grid > .prayer-card').first()).toHaveCSS('min-inline-size', '0px');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
 test('the painted entrances stay aligned without CSS anchors after rotation', async ({ page }, info) => {
