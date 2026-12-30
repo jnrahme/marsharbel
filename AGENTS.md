@@ -276,6 +276,10 @@ When extending a command in `scripts/qa/run_full_qa.sh`, update the correspondin
 
 ## Prayer library mountain
 
+Give each complete prayer card and each novena day its own Amen. The litany and chaplet each have one ending. Test a real cached Back after a small scroll, both with and without an Amen, and a second tab finishing a prayer while someone reads lower down. Opening the library alone must keep the ring empty.
+
+Test a stylesheet that takes effect after the load event. Keep the full blessing while assets continue arriving. Verify the still portrait and verse after eight seconds without progress while the ring is in view. Hold a finger down as the verse appears and check that release preserves the announcement's position, the verse and the replay control.
+
 Keep all twelve cave links, their painted doorways and the text of the verse usable without WebGL or script. The painted figure waits for a completed prayer. Count keyboard stops at each layout and tap the projected doorways on both sides of a rotation, including Firefox. Test a cave press interrupted by a lost context, a preference change and an offscreen pause. Check both sides of the picture breakpoint with a late response and with a failed one.
 
 Check the position of every name between pointer down and release, then verify the destination. Double the type after load with reduced motion. Repeat a return from Amen with the mountain stylesheet, detailed photograph and rim each missing in turn. The twelve links must remain reachable and the finished prayer must still reveal the painted figure.

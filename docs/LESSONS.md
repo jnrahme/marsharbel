@@ -760,3 +760,11 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - A resize callback changed the layout it was observing in WebKit. Measure the photograph's offset on the next frame. Firefox can still defer inherited font changes with a 0.01 ms transition, so remove transitions on the inheritance path for reduced motion and check the first tap after enlarging the text.
 - Deferring an inline size override left the previous overlay visible for two frames. Let the stylesheet choose the layout immediately. A separate warning on upward scroll came from fitting the Novena button and the menu button independently. Measure them together on the next frame and check that both stay still.
 - Firefox can defer a long timer past midnight. Recheck the remembered prayer when the renderer stops, before restoring its still picture. Test a wall clock change without delivering the scheduled timer.
+
+## 2026-12-30 — Returning to the well
+
+- A disconnected observer survived in the page cache. After two pixels of scrolling, a new prayer could wait forever. Check whether the water is actually visible and release a waiting completion on the observer’s next visible report.
+- A delayed stylesheet can become usable shortly after Safari reports load. Check the computed layout again before giving up. A stalled download needs its own timeout that resets when another file arrives.
+- A press spanning the verse transition restored stale inline visibility. Removing the entire set of layout properties also removed the hidden announcement’s position. Restore only the original values of the properties the press changed.
+- A discarded picture request must release its claim on the requested orientation. Clearing the request lets the renderer reuse a previously loaded picture and draw again after a second turn.
+- A generic renderer name on Linux WebKit cannot establish that a graphics card is available. Run the hardware timing assertions on a machine with a verified card and keep the browser lifecycle and navigation tests independent of hardware.
