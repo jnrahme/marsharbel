@@ -15,7 +15,7 @@
 .angel-view img { left: 50%; top: 43%; width: min(144%, 1.44 * var(--h)); height: auto; aspect-ratio: 1; transform: translate(-50%, -50%); }
 @media (min-aspect-ratio: 5/4) { .angel-view img { left: 62%; top: 50%; width: min(89.28%, 1.44 * var(--h)); } [dir="rtl"] .angel-view img { left: 38%; } }
 /* Where nothing moves: his foot, above the first words or beside them (fit() in angel-scene.js). */
-.angel { --more: 0px; --head: 328px; --tall: 100svh; --sole: max(min(69vw, 47vh, 1.6 * var(--tall) - 620px), var(--tall) - var(--head) - var(--more)); } /* Below the plain header (docs/angel-scene.md). */
+.angel { --more: 0px; --head: 328px; --tall: 100svh; --sole: max(min(69vw, 49.5vh, 6 * var(--tall) - 3013px), var(--tall) - var(--head) - var(--more)); } /* Below the plain header (docs/angel-scene.md). */
 .angel-view { --w: clamp(101.5vw, 104.2vh, 125.8vw); --l: 0px; --t: min(0px, var(--sole) - 1.2893 * var(--w)); --s: none; }
 @media (min-width: 600px) { .angel { --head: 408px; } }
 @media (min-aspect-ratio: 5/4) { .angel-sky { top: -12rem; } }
@@ -73,10 +73,12 @@
 @media (min-width: 600px) and (min-aspect-ratio: 4/5) { .angel h1 { font-size: min(3.25rem, 19cqi); } }
 @media (scripting: enabled) and (min-width: 600px) and (min-aspect-ratio: 4/5) { .angel-open { min-height: calc(100svh + 7rem); } } /* Nearly square: a little lower, so that the robe stays in sight. */
 @supports not (height: 1svh) { .angel { --tall: 100vh; } .angel-open { min-height: calc(100vh - 7.5rem); } .angel-glass { margin-block-start: 72vh; } }
-@supports not ((text-wrap: balance) and (mask-image: none)) { /* About the browsers with the plain header. */
+@supports not ((text-wrap: balance) and (mask-image: none)) {
+  .angel:is(:lang(hi), :lang(th)) { --more: 3rem; }
   .angel-open:is(:lang(hi), :lang(th)) .angel-glass { row-gap: 8px; }
-  @media (max-width: 390px) and (max-height: 580px) {
+  @media (max-width: 359px), (max-width: 430px) and (max-height: 680px) {
     .angel-page:is(:lang(hi), :lang(th)) > .topbar :is(.nav, .links) { padding-block: 0 !important; row-gap: 0 !important; }
+    .angel:is(:lang(hi), :lang(th)) { --more: 0px; --head: 310px; }
     .angel-open:is(:lang(hi), :lang(th)) { min-height: 0; }
     .angel-open:is(:lang(hi), :lang(th)) .angel-glass { padding-block-start: 8px; }
     .angel-open:is(:lang(hi), :lang(th)) h1 { font-size: 7vw; }

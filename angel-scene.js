@@ -226,7 +226,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   hear(window, 'beforeprint', () => { printing = true; }); hear(window, 'afterprint', () => { printing = false; wake(); });
   const again = () => requestAnimationFrame(() => {
     if (!gl || over) return; if (view.clientHeight) measure(); if (sideOf() !== asked) dress().then(() => { if (still && ready) halt(); wake(); }, end); else if (still && ready) halt(); });
-  hear(window, 'resize', again); if (title) new ResizeObserver(again).observe(title.firstElementChild);
+  hear(window, 'resize', again); const sizes = new ResizeObserver(again); sizes.observe(view); if (title) sizes.observe(title.firstElementChild);
   eyes.observe(view); ears.observe(root, { attributeFilter: ['class'] }); if (still) whole();
   const foot = () => { // Where his foot stands in the window.
     const f = PLATES[side], [x, y, w, h] = fit(shown), l = (f.foot[0] - x) / w, r = (f.foot[1] - x) / w, back = rtl && side === 'wide';
