@@ -1164,6 +1164,61 @@ for (const type of [chromium, firefox, webkit]) {
   });
 }
 
+test.describe('a held touch keeps its prayer', () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+  for (const lang of ['en', 'ar']) for (const change of ['valley-tall', 'charbel-resting', 'valley-tall-rim', 'rotation', 'text', 'arrival', 'context loss']) {
+    test(lang + ' through ' + change, async ({ page, browserName }) => {
+      test.skip(browserName !== 'chromium', 'Split native touch input uses CDP');
+      const target = change === 'charbel-resting' || change === 'rotation' ? 'T11' : 'T09';
+      const late = change.includes('-') || change === 'arrival';
+      const arabic = lang === 'ar';
+      const name = target === 'T09' ? (arabic ? 'العائلة' : 'Family') : (arabic ? 'عجيبة' : 'A miracle');
+      const href = (arabic ? '/ar' : '') + '/saint-charbel-prayer-for-' + (target === 'T09' ? 'family' : 'a-miracle');
+      const heading = readFileSync(file(href.slice(1) + '.html'), 'utf8').match(/<h1[^>]*>([^<]+)/)[1];
+      const cdp = await page.context().newCDPSession(page);
+      const photo = '**/' + (change === 'arrival' ? 'valley-tall' : change) + '.webp';
+      let release;
+      const gate = new Promise(resolve => { release = resolve; });
+      if (late) await page.route(photo, async r => {
+        await gate;
+        await (change === 'arrival' ? r.continue() : r.abort());
+      });
+      if (change === 'context loss') await page.addInitScript(instrument);
+      else if (change === 'charbel-resting') await page.emulateMedia({ reducedMotion: 'reduce' });
+      try {
+        await page.goto((arabic ? '/ar' : '') + route, { waitUntil: 'domcontentloaded' });
+        await page.evaluate(() => document.fonts.ready);
+        const stage = page.locator('.pv-stage');
+        if (change === 'context loss') await expect(stage).toHaveClass(/is-live/);
+        else if (!late) await expect(stage).toHaveAttribute('data-frame', 'tall');
+        const link = page.locator('[data-tall="' + target + '"]');
+        await expect(link).toHaveText(name);
+        expect(new URL(await link.evaluate(a => a.href)).pathname).toBe(href);
+        const boxes = () => page.locator('.pv-cave:visible,.pv-bless-btn,.pv-head .share-trigger').evaluateAll(list =>
+          list.map(e => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(Math.round); }));
+        const before = await boxes(), r = await link.boundingBox();
+        const x = r.x + r.width / 2, y = r.y + r.height / 2;
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+        if (late) {
+          const settled = page.waitForEvent(change === 'arrival' ? 'requestfinished' : 'requestfailed', req => req.url().endsWith(photo.slice(3)));
+          release();
+          await settled;
+          if (change === 'arrival') await expect(stage).toHaveAttribute('data-frame', 'tall');
+        } else if (change === 'rotation') await page.setViewportSize({ width: 844, height: 390 });
+        else if (change === 'text') await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+        else await page.locator('.pv-canvas').dispatchEvent('webglcontextlost');
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        expect.soft(await boxes()).toEqual(before);
+        expect.soft(await link.evaluate((a, p) => a.contains(document.elementFromPoint(...p)), [x, y])).toBe(true);
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await page.waitForURL(url => url.pathname !== route && url.pathname !== '/ar' + route, { timeout: 3500 });
+        expect(new URL(page.url()).pathname).toBe(href);
+        await expect(page.locator('main h1').first()).toHaveText(heading);
+      } finally { release(); await cdp.detach(); }
+    });
+  }
+});
+
 for (const failure of ['missing', 'wrong shape', 'wrong rim', 'missing saint']) {
   test('initial ' + failure + ' leaves a compact library and never uploads a mixed pair', async ({ page }) => {
     await page.addInitScript(instrument);

@@ -7,17 +7,16 @@
   const isCalm = () => reducedMQ.matches || forcedMQ.matches;
   const saveData = () => Boolean(navigator.connection && navigator.connection.saveData);
   const SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
-  const { PI, sin, cos, abs, min, max, pow, exp, atan2, floor, hypot } = Math;
+  const { PI, sin, cos, abs, min, max, exp, atan2, floor, hypot } = Math;
   const clamp = (x, a = 0, b = 1) => max(a, min(b, x)), mix = (a, b, t) => a + (b - a) * t;
   const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 
   const art = stage.querySelector('.pv-art');
   const saint = art.querySelector('.pv-still-saint');
-  let plate = art?.querySelector('.pv-plate'), rim = art?.querySelector('.pv-still-rim>img');
+  let plate = art.querySelector('.pv-plate'), rim = art.querySelector('.pv-still-rim>img');
   if (!plate || !rim) return;
   const end = new AbortController(), { signal } = end;
   const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
-  // Pin the first pair until both replacements decode.
   const media = matchMedia(plate.previousElementSibling.media);
   const shape = () => media.matches ? 'tall' : 'wide';
   const sources = [plate, rim].map(img => {
@@ -26,7 +25,27 @@
     else source.remove();
     return { tall: source.srcset, wide: img.src };
   });
-  let shown, pair, requested;
+  let shown, pair, requested, touched, frozen, thaw;
+  // A touch click is hit-tested again after pointerup, even on a dead GPU.
+  function releaseLayout() {
+    clearTimeout(thaw);
+    frozen?.forEach(([el, style]) => el.style.cssText = style);
+    frozen = null;
+  }
+  stage.addEventListener('pointerdown', e => {
+    if (!e.isPrimary) return;
+    releaseLayout();
+    touched = true;
+    frozen = [stage, ...stage.querySelectorAll(':scope > *, .pv-head *, .pv-cave, summary')].map(el => {
+      const css = getComputedStyle(el);
+      const props = 'display position order top right bottom left width height margin padding transform font-size grid-template-columns grid-area gap align-items justify-self';
+      return [el, el.style.cssText, props.split(' ').map(k => k + ':' + css.getPropertyValue(k)).join(';')];
+    });
+    frozen.forEach(([el, style, box]) => el.style.cssText = style + ';' + box);
+    stage.style.marginRight = 'auto';
+  });
+  for (const type of ['click', 'pointercancel', 'pagehide', 'blur']) window.addEventListener(type, releaseLayout);
+  window.addEventListener('pointerup', () => { if (frozen) thaw = setTimeout(releaseLayout, 500); });
   const fits = (img, next, edge) => {
     const ratio = next === 'tall' ? (edge ? 475 / 124 : 9 / 16) : (edge ? 497 / 109 : 16 / 9);
     return abs((img.naturalWidth || img.width) / (img.naturalHeight || img.height) - ratio) < .005;
@@ -56,7 +75,7 @@
       images.every((img, i) => fits(img, next, i)) ? images : null, () => null);
     request.then(photos => {
       if (pair !== request) return;
-      if (!photos) stage.classList.add('is-waiting');
+      if (!photos && !touched) stage.classList.add('is-waiting');
       else if (!ready || signal.aborted) display(next, photos);
       wake();
     });
@@ -115,7 +134,7 @@
   const state = { live: false, mode: '', resScale: 1, fps: 0, frameMs: 0, monkCount: 0, litCaves: 0, blessing: 0, entering: false, lost: false, hasGodRays: true, foliageCount: 0 };
   Object.defineProperty(window, '__VALLEY_STATE__', { get: () => ({ ...state }), configurable: true });
 
-  const HEAD = '#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2D;\nfloat rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}\n'; // May also fall: the built-in smoothstep is undefined then.
+  const HEAD = '#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2D;\nfloat rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}\n';
   const COVER = `uniform vec4 uCover,uCam,uFocus;
 vec2 s2p(vec2 sc){vec2 p=sc*uCover.xy+uCover.zw;p=mix(p,vec2(1.-p.x,p.y),uCam.w);vec2 c=mix(vec2(.5),uFocus.xy,uFocus.z);return(p-c)/uCam.z+c;}
 vec2 p2s(vec2 p){vec2 c=mix(vec2(.5),uFocus.xy,uFocus.z);p=(p-c)*uCam.z+c;p=mix(p,vec2(1.-p.x,p.y),uCam.w);return(p-uCover.zw)/uCover.xy;}
@@ -202,7 +221,6 @@ void main(){
 }`,
     HEAD + `in vec3 vN,vOwn;in float vAo,vD,vA;uniform vec4 uSun;out vec4 o;
 void main(){
-  // The depth map describes the slope, not an occluder across the footpath.
   float edge=vOwn.y/1.82+vA-1.;if(edge<0.)discard;
   vec3 N=normalize(vN),L=normalize(vec3(uSun.z<=0.?-.84:.84,.34,.44));
   float weave=.91+.09*sin(vOwn.x*158.+vOwn.z*120.)*cos(vOwn.y*190.);
@@ -226,8 +244,6 @@ void main(){
   vec2 s=p2s(sp+uCam.xy*(uSun.w-.36));gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.);
 }`,
     HEAD + `in vec2 vT,vPl;in float vY;uniform sampler2D uTex,uMask;uniform vec4 uFocus,uAnim;out vec4 o;
-// Bend the painted forearm around its elbow. Both crops share the same moving
-// wrist before the fingers turn. The shoulder and face stay on the torso.
 vec2 turn(vec2 q,float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c)*q;}
 vec2 arm(vec2 q,float side){return vec2(.25+.5*side,.5)+clamp(q,-156.,156.)/vec2(640.,320.);}
 void main(){
@@ -284,7 +300,7 @@ void main(){
   ];
 
   let gl, canvas, raf = 0, visible = false, lastT = 0, started = false, ready = false, away = false;
-  let generation = 0, asked = '';
+  let generation = 0, asked;
   const objects = [], pictures = new Set();
   function track(obj, dispose) {
     if (!obj) throw Error();
@@ -364,7 +380,6 @@ void main(){
     for (let i = 0, ib = 4 + vc * 10; i < ic; i++) idx[i] = dv.getUint16(ib + i * 2, true);
     return { verts, idx, iCount: idx.length };
   }
-  // Knots are one stride fraction apart, scaled by projected height on the first slope.
   function initCaves(m) {
     caveStates = m.caves.map((c, i) => {
       const seed = i * .618 % 1, height = .87 * c.h;
@@ -466,7 +481,6 @@ void main(){
     const focus = [fx, fy, enterT, elapsed];
     const sun = [mode.sun[0], mode.sun[1], mode.skySide === 'left' ? -1 : (mode.skySide === 'right' ? 1 : 0), mode.ring.d];
 
-    // Landscape and lamps
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
     setCommon(P.bg, cover, cam, focus, sun);
     gl.uniform4f(P.bg.u.uRing, mode.ring.cx, mode.ring.frontY - mode.ring.h * .14, mode.ring.w, ar);
@@ -482,11 +496,9 @@ void main(){
     gl.uniform1i(P.bg.u.uPlate, 0); gl.uniform1i(P.bg.u.uDepth, 1); gl.uniform1i(P.bg.u.uMask, 2);
     gl.bindVertexArray(VAO.quad); gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-    // Walkers and shadows
     const walkers = [];
     for (const s of caveStates) {
       const { c, left, duration, height } = s;
-      // Reverse the doorway occlusion at the source cave, before the first step.
       const start = duration - left;
       if (start < -1.57 || left < -2.75) continue;
       const t = clamp(1 - left / duration), last = c.path.length - 1;
@@ -514,7 +526,6 @@ void main(){
       gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
     }
 
-    // Torso and blessing
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     setCommon(P.charbel, cover, cam, focus, sun);
     const r = mode.ring, cH = r.charbelH, cW = cH * data.charbelAspect / ar, br = sin(elapsed * 1.35) * .5 + .5;
@@ -532,7 +543,6 @@ void main(){
     gl.uniform4f(P.charbel.u.uAnim, br, 1, lift, wrist);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-    // Foreground
     if (state.foliageCount > 0 && T.plants) {
       setCommon(P.fol, cover, cam, focus, sun);
       gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, T.plants);
@@ -553,7 +563,6 @@ void main(){
       state.frameMs = Math.round(avg * 10) / 10; state.fps = Math.round(1000 / max(1, avg));
       slowCount = frameRing.length === 12 && avg > 28 ? slowCount + 1 : 0;
       steady = avg < 22 ? steady + ms : 0;
-      // Retire a step if trying it immediately slows the scene again.
       if (slowCount >= 2 && quality > 0) {
         quality--;
         if (elapsed - raised < 4) limit = quality;
