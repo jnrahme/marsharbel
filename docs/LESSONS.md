@@ -656,10 +656,11 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - Nested rules never begin with a letter (`h1 { … }` inside a rule): these browsers drop them.
 - Mistake: `@supports selector(&)` was the whole gate for nested styles. Chrome 109 (the last one for Windows 7 and 8.1) to 111 say yes and nest nothing: half of the prayer room arrived, and its title stood in a narrow column. The gate also asks for `(animation-composition: add)`, which came with nesting in Chrome 112. `tests/living-sky.spec.js` checks every gate.
 - `:nth-child(n of …)` is unknown before Chrome 111, and one unknown selector drops the whole rule. The plain count stays for these browsers in `@supports not selector(:nth-child(1 of a))`.
-- `@supports` or `@media` inside `&::after { … }` is lost before Chrome 130 and Safari 18.2. Ask outside, then name the drawn part.
+- `@supports` or `@media` inside `&::after { … }` is lost before Chrome 130 and Safari 18.2. And `@supports` inside any style rule makes Safari 16.5 forget that rule's own declarations: clouds stood where the cave should be. So `@supports` always stands outside, with the whole selector inside it.
+- `round()` with `lh` is accepted by Safari 16.4 and worked out as nothing: the captions of the gallery had no height. `@supports` cannot tell; ask for something younger (`text-wrap: balance`).
 - One look behind (`(?<=…)`) in a script and Safari before 16.4 refuses the whole file. `querySelector(':has(…)')` stops a script in Firefox before 121.
 - Whoever moves rules from `vigil.css` to `styles.css` for the first paint keeps them in `vigil.css` for browsers that cannot read the new place (`forced-colors` before Safari 16, `:has()` before Firefox 121).
-- Reading the code found all of these; pretended old browsers had shown none. Look at a real one: the Intel builds of Chromium 106, 109 and 115 from the Playwright download run under Rosetta (`executablePath`, with the Playwright version of their time); macOS 27 refuses their Apple builds.
+- Reading the code found all of these; pretended old browsers had shown none. Look at a real one: the Intel builds of Chromium 106, 109 and 115 from the Playwright download run under Rosetta (`executablePath`, with the Playwright version of their time); macOS 27 refuses their Apple builds. WebKit 1837 (nests) and 1792 (does not) from the same place run as they are (`pw_run.sh`).
 
 - A scene with less motion is drawn once, so it must be drawn when everything stands. Just after a window has turned, `offsetTop` of an element placed in container units (`cqh`) still tells the old place for a frame or two, and the picture stayed 173 px beside the still one. `prayer-room.js` draws again a tenth of a second later.
 

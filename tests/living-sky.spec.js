@@ -428,6 +428,7 @@ test('every gate for nested styles also asks for what came with them, and no que
       if (part.endsWith('}')) { open.pop(); continue; }
       const head = part.slice(0, -1).split(';').pop().trim(); // Before Chrome 130 and Safari 18.2 what stands in such a question is lost.
       if (/^@(media|supports|container)/.test(head)) expect(open.filter(h => /::(before|after)$/.test(h)), `${file}: ${head}`).toEqual([]);
+      if (head.startsWith('@supports')) expect(open.filter(h => h && !h.startsWith('@')).map(h => h.slice(0, 80)), `${file}: Safari 16.5 forgets the rule around ${head}`).toEqual([]);
       open.push(head);
     }
   }
