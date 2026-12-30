@@ -1,6 +1,6 @@
 /* The journey to the Moon and the light on the robe. See docs/angel-scene.md. */
 (() => {
-  const view = document.querySelector('.angel-view'), canvas = view?.querySelector('canvas'), first = view?.querySelector('img'); if (!canvas) return;
+  const view = document.querySelector('.angel-view'), canvas = view?.querySelector('canvas'), first = view?.querySelector('img'), way = view?.way; if (!canvas || !way) return;
   const { min, max, round, sin, exp, abs } = Math, clamp = (v, a, b) => max(a, min(b, v)), smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
   const calm = window.scMotion?.('read') || matchMedia('(prefers-reduced-motion:reduce)'), plain = matchMedia('(forced-colors:active)'), net = navigator.connection, root = document.documentElement, rtl = root.dir === 'rtl', bare = () => net?.saveData || plain.matches;
   // Made with the pictures: size of the plate, last row of the cloth, its lowest point, horizon, contact of the sole, highest point of the hem over the foot, both edges of the foot, its heart of light, both edges of the cloth at 24 heights.
@@ -11,7 +11,7 @@
 
   const FRAG = `#version 300 es
 precision highp float;in vec2 s;out vec4 o;
-uniform sampler2D uBelow,uRobe,uKinds,uBeams,uEarth,uMoon;uniform vec4 uFit,uForm,uFar,uGoal,uWay,uBurst;uniform float uT,uLive,uGlow,uFlip;uniform vec2 uShape,uHeart,uSide[24];
+uniform sampler2D uBelow,uRobe,uKinds,uBeams,uEarth,uMoon;uniform vec4 uFit,uForm,uFar,uGoal,uWay,uBeam,uLight;uniform float uT,uLive,uGlow,uFlip;uniform vec2 uShape,uHeart,uSide[24];
 float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float soft(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}
@@ -39,42 +39,55 @@ float motes(vec2 d,float n,float pace,float size){
 }
 // Beams: where the picture sends light (uBeams.r), it streams, slowly and never everywhere at once.
 float stream(vec2 d){vec2 u=d/(length(d)+.001);return .42+.75*soft(u*7.+vec2(uT*.055,-uT*.04))+.85*pow(soft(u*19.+vec2(-uT*.05,uT*.07)),2.);}
-// The way here. uFar and uGoal: where the Earth and where our goal on the Moon stand on the screen, half their pictures in heights of the screen, which size of them to read.
-// uWay: width of the screen for its height, how far we have come, how fast (backwards below 0), how much of the way is still to be seen. uBurst: size and strength of the light we fly into, light of the place we land in.
-float stars(vec2 d){ // Each has its own direction, distance and length. The faster we are, the longer they draw.
-  float r=length(d)+1e-4,v=0.,run=min(abs(uWay.z),6.);
-  for(int i=0;i<3;i++){
-    float n=i==0?37.:i==1?83.:149.,k=.11,x=atan(d.y,d.x)/6.2832*n,j=mod(floor(x),n),y=(log(r)-uWay.y*(i==0?1.:i==1?.7:.45))*n/6.2832*k+h2(vec2(j,n))*9.,l=clamp(.012+run*(i==0?.075:.055),0.,.42),w;
-    vec2 c=vec2(j,floor(y));w=h2(c+3.7);float g=.46+(h2(c+7.1)-.5)*(.9-2.*l),dx=(fract(x)-.25-.5*h2(c+1.3))*r*6.2832/n*uShape.y*uFit.w/2.,dy=abs(fract(y)-g)/l,thick=.34+.55*r;
-    v+=step(.74,w)*(.25+2.9*(w-.74))*exp(-dx*dx/(thick*thick))*max(0.,1.-dy*dy);
-  }
-  return v*rise(.02,.30,r)*min(1.,run*.9+abs(uWay.y)*.3);
+// The way here. uFar: where the Earth stands on the screen, half its picture in heights of the screen, how far it has turned.
+// uGoal: where our goal on the Moon stands, half the Moon's picture there, the sine of the angle under which we look at the ground.
+// uWay: width of the screen for its height, screens that lie behind us, how much of his own place is there, how much of the way is still to be seen.
+// uBeam: where the light leaves the Earth, how wide it is there and at our goal. uLight: its strength, that of its foot on the ground, how much of it has become silk, how far off he still is.
+float dots(vec2 q,float n,float pass,float often,float size){ // round points of light. They pass with the finger, the nearer the faster
+  q.y+=(uWay.y+uT*.012)*pass;q*=n;vec2 i=floor(q),f=(fract(q)-.5-.66*(vec2(h2(i),h2(i+31.7))-.5))*uShape.y*uFit.w/n;float w=h2(i+5.1);
+  float on=max(0.,w-1.+often)/often;return on*on*(.62+.38*sin(uT*(.7+1.9*w)+6.2832*h2(i+9.7)))*exp(-dot(f,f)/size);
+}
+float dust(vec2 q,vec2 X,vec2 Y,float n){ // the ground of the Moon looks alike at every size: its own craters return smaller, turned a little, without the large shadows. Around 1.
+  float k=exp2(n),r=n*2.4;mat2 turn=mat2(cos(r),sin(r),-sin(r),cos(r));vec2 u=vec2(.57,.66)+.13*(abs(fract(turn*q*k*1.92+n*.37)*2.-1.)*2.-1.);
+  return textureGrad(uMoon,u,X*k*.5,Y*k*.5).g/max(.12,textureLod(uMoon,u,5.5).g);
 }
 vec3 way(vec2 t){
-  vec2 v=(t-uGoal.xy)*vec2(uWay.x,1.),e=(t-uFar.xy)*vec2(uWay.x,1.),side=vec2(1.-2.*uFlip,1.),q=e*side/uFar.z*.5+.5;float r=length(v);vec3 c=vec3(.80,.88,1.)*stars(uWay.z<0.?e:v);
-  if(max(abs(q.x-.5),abs(q.y-.5))<.5){vec3 b=textureLod(uEarth,q,uFar.w).rgb;c=c*step(.43,length(q-.5))+b*b;}
-  // The Moon grows around the place where the light stands. Close by, its own craters return smaller: its ground looks alike at every size.
-  q=vec2(.545,.60)+v*side/uGoal.z*.5;if(uGoal.z>0.&&length(q-.5)<.47){
-    float near=rise(1.5,3.8,uGoal.z);vec3 b=textureLod(uMoon,q,uGoal.w).rgb;vec2 z=.5+.27*(abs(fract((q-vec2(.464,.514))*vec2(3.1,2.9))*2.-1.)*2.-1.);float fine=textureLod(uMoon,z,max(0.,uGoal.w-2.6)).g;
-    b*=b;b*=mix(1.,.16+fine*fine*2.3,near);c=c*rise(.455,.47,length(q-.5))*(1.-step(length(q-.5),.455))+b*1.25;
-    c+=b*vec3(.9,1.2,.9)*uBurst.y*exp(-r*r/(uBurst.x*uBurst.x*8.));                     // its light on the craters around
+  vec2 m=vec2(uWay.x,1.),v=(t-uGoal.xy)*m,e=(t-uFar.xy)*m/uFar.z,side=vec2(1.-2.*uFlip,1.);
+  vec3 c=vec3(.80,.88,1.)*(dots(t*m,31.,.05,.40,.6)+dots(t*m+7.3,14.,.10,.45,1.)*1.6+dots(t*m+3.1,53.,.025,.5,.4)*.5)*rise(.02,.10,uWay.y+.04*uT);
+  float lod=log2(length(dFdx(e))*600.);
+  if(max(abs(e.x),abs(e.y))<1.){
+    vec2 n=e*side/.86;float r=dot(n,n),z=sqrt(max(0.,1.-r)),k=cos(uFar.w),turn=sin(uFar.w);vec3 L=vec3(-.422,-.402,.814),a=vec3(n,z),b=vec3(n.x*k-z*turn,n.y,n.x*turn+z*k);
+    float day=(.02+1.12*rise(-.1,.7,dot(a,L)))/(.02+1.12*rise(-.1,.7,dot(b,L)));vec3 g=textureLod(uEarth,.5+.43*(r<1.?b.xy:n),lod).rgb;g*=g*(r<1.?clamp(day,.25,3.):1.);
+    c=c*step(1.,r)+g;
   }
-  vec2 u=v/(r+1e-4);float ray=.35+.9*pow(soft(u*5.+uT*.1+3.),2.)+.8*pow(soft(u*17.),3.);
-  c+=vec3(.55,.72,.80)*.055*exp(-r*2.6)*rise(1.,5.,uWay.z);                              // the beam that carries us
-  return c+uBurst.y*(vec3(1.,.98,.92)*.92*exp(-r*r/(uBurst.x*uBurst.x))+vec3(.40,.72,.46)*ray*.55*exp(-r/(uBurst.x*1.7)));
+  float S=uGoal.w,C=sqrt(1.-S*S),D=S+v.y*C,lies=0.;
+  if(D>0.){
+    vec2 w=vec2(v.x*S,v.y)/D,q=w*side/uGoal.z*.5,X=dFdx(q),Y=dFdy(q);float r=length(w),far=length(q+vec2(.045,.10)),near=max(0.,-log2(sqrt(length(X)*length(Y))*1000.)-.2),i=floor(near),f=rise(0.,1.,near-i),own=1.-rise(2.,4.,near);
+    vec3 b=textureGrad(uMoon,vec2(.545,.60)+q,X,Y).rgb;q+=.03*vec2(soft(q*9.),soft(q*9.+7.));
+    b=mix(vec3(.27),b*b*1.25,own)*mix(i<1.?1.:pow(dust(q,X,Y,i),2.),pow(dust(q,X,Y,i+1.),2.),f);
+    b*=(1.+uLight.y*vec3(1.6,1.7,1.35)*exp(-r/(.10+min(.35,uGoal.z*.004))))/(1.+(1.-own)*r*.22);                         // its light on the craters around
+    lies=mix(1.,1.-rise(.452,.462,far),own);c=mix(c*rise(.455,.47,far*own+(1.-own)),b,lies);
+  }
+  // One shaft of light, warm ivory within and green around. First a thread that begins over Lebanon, then a ray in which both worlds hang, then a pillar that stands on the Moon; from near it is his robe.
+  float a=t.y-uBeam.y,b=uGoal.y-t.y,k=a/max(.01,a+b),wide=max(.0028,mix(uBeam.z,uBeam.w,k)),x=(v.x-(uBeam.x-uGoal.x)*uWay.x*(1.-clamp(k,0.,1.))-(uShape.x<1.?.212:.115)*uWay.x/uFit.z)/wide;
+  float n=soft(vec2(x*1.6+3.,t.y*1.7+uWay.y*1.1-uT*.13)),f=textureLod(uRobe,vec2(.56+.24*x,.13+.05*sin(t.y*1.1+uWay.y*.6+uT*.11)),4.).g,on=uLight.x*rise(-.004,.02,a)*mix(1.,rise(-.03,.05,b),rise(.08,.35,uGoal.z))*(1.-lies*mix(.85,.35,rise(.08,.6,uGoal.z))),body=exp(-x*x*1.5);
+  c+=on*(vec3(1.,.90,.66)*exp(-x*x*7.)*(.30+.30*n)+vec3(.80,1.,.66)*body*f*f*(.35+.5*n)+vec3(.022,.15,.070)*exp(-x*x)*(.5+.9*n));
+  c+=on*body*vec3(1.,.95,.78)*(dots(t*m+1.7,11.,.75,.8,3.)*1.2+dots(t*m+4.4,6.,1.3,.8,9.)*.7+dots(t*m+8.8,21.,.45,.8,1.4));
+  float r=length(v*vec2(1.,1.4));c+=uLight.y*vec3(1.,.95,.80)*(exp(-r*r*900.)*.8+.22*exp(-r/(.012+.10*min(1.,uGoal.z*2.))));
+  return c;
 }
 void place(vec2 t){
   vec2 p=uFit.xy+t*uFit.zw,r=p,e=vec2(.0016,0.),X=vec2(dFdx(p.x),0.),Y=vec2(0.,dFdy(p.y));
   float below=max(0.,p.y-1.);bool tall=uShape.x<1.;
-  vec3 k=textureGrad(uKinds,p,X,Y).rgb;float foot=min(1.,(k.r+k.g)*1.6);
+  vec3 k=textureGrad(uKinds,p,X,Y).rgb;float born=rise(44.,14.,uFit.z),foot=min(1.,(k.r+k.g)*1.6)*step(0.,p.x)*born;
   vec3 c=textureGrad(uBelow,p,X,Y).rgb;if(p.y>.97){vec2 g=vec2(1.-p.x,p.y-(tall?.235:.05));g.y=min(g.y,2.-g.y);c=mix(c,textureGrad(uBelow,g,X,Y).rgb,rise(.972,.996,p.y));}c*=c; // where the picture ends, its ground goes on
   float breath=.5+.5*sin(uT*.55),glow=textureLod(uKinds,p-vec2(0.,.012),5.2).r*.55+textureLod(uKinds,p-vec2(0.,.03),6.4).r*.75;
   vec3 warm=vec3(1.,.965,.90);
   vec2 d=vec2((p.x-uHeart.x)*uShape.x,p.y-uHeart.y);vec3 w=textureGrad(uBeams,p,X,Y).rgb;w*=w;float swell=.78+.44*breath,beam=w.r*stream(d)*swell*uGlow;
   c*=1.+textureLod(uKinds,p,4.5).r*(.03+.13*breath)*uGlow*(1.-rise(.45,.95,dot(c,vec3(.3,.59,.11))));          // the skin gives light and keeps its form
   c+=warm*glow*k.b*(.05+.05*breath)*uGlow*(.35+2.*c);                                   // that light on the ground
-  float plane=1./max(p.y-uForm.z,.012),away=length(vec2((p.x-uHeart.x)*uShape.x*1.4,.0)*plane+vec2(0.,plane-1./(uForm.w-uForm.z))*.12),ring=fract(away*.16-uT*.045)-.5;ring=exp(-25.*ring*ring);
-  c+=warm*k.b*uGlow*swell*(w.b*(.02+.36*c)+c*ring*.24*exp(-away*.10));                  // it lies around the soles and goes out over the ground in slow waves
+  float plane=1./max(p.y-uForm.z,.012),wave=length(vec2((p.x-uHeart.x)*uShape.x*1.4,.0)*plane+vec2(0.,plane-1./(uForm.w-uForm.z))*.12),ring=fract(wave*.16-uT*.045)-.5;ring=exp(-25.*ring*ring);
+  c+=warm*k.b*uGlow*swell*(w.b*(.02+.36*c)+c*ring*.24*exp(-wave*.10));                  // it lies around the soles and goes out over the ground in slow waves
   c+=c*k.b*(.05+.10*soft(p*vec2(9.,30.)+vec2(uT*.05,0.)))*uGlow;                         // a little light out of dust and rims
   c+=warm*(k.r+k.g)*glow*.05*(.6+.4*breath)*uGlow;                                       // and on the leather
   c+=vec3(.20,.52,.28)*foot*c*textureLod(uRobe,clamp(vec2(p.x,(p.y-.05)/uForm.x),0.,1.),5.).a*.24*uGlow;   // the silk lays a little of its green on the skin under it
@@ -82,7 +95,8 @@ void place(vec2 t){
   c+=vec3(1.,.985,.93)*(beam*(k.b*(.035+.26*c)+(1.-k.b)*.42*beam)+w.g*(1.-k.b)*.08*swell*uGlow)*(1.-foot);                 // the beams, in the dark and over the ground
   c+=vec3(.36,.62,.44)*textureLod(uRobe,clamp(vec2(p.x,p.y/uForm.x),0.,1.),5.6).a*rise(uForm.x,uForm.x*.8,p.y)*.022*(.7+.3*breath)*uGlow;   // and around the silk the dark is not quite dark
   vec2 at=sway(r);float dx=(sway(r+e).x-sway(r-e).x)/(2.*e.x),turn=(sway(r+e.yx).x-at.x)/e.x;r-=at;
-  vec4 cloth=textureGrad(uRobe,clamp(vec2(r.x,r.y/uForm.x),0.,1.),X,Y/uForm.x);
+  float away=uLight.w,back=(tall?rise(.90,.96,r.x):rise(.94,.98,r.x))*away,turned=(tall?1.2:1.5)-r.x;if(r.y<0.)r.x+=.10*away*(exp(r.y*2.)-1.);
+  vec4 cloth=textureGrad(uRobe,clamp(vec2(r.x,r.y/uForm.x),0.,1.),X,Y/uForm.x);cloth=mix(cloth,textureGrad(uRobe,clamp(vec2(turned,r.y/uForm.x),0.,1.),X,Y/uForm.x)*step(0.,turned),back);
   float a=cloth.a*step(r.y,uForm.x-.002)*step(0.,r.x);
   vec3 m=cloth.rgb/max(cloth.a,.004)*min(1.,cloth.a*4.);m*=m;float bright=dot(m,vec3(.3,.59,.11)),ridge=rise(.03,.42,bright),fd=fold(r);
   m*=1.+clamp(-dx*1.5+turn*1.2,-.45,.55);                                                // closer folds are deeper, wider ones flatter; a fold that turns to us catches the light
@@ -93,11 +107,11 @@ void place(vec2 t){
   m+=vec3(.62,.95,.68)*(w.g*(.10+.45*m)+beam*.05*(.3+ridge))*uGlow*swell;                // the silk takes the light from inside
   m/=1.+.22*m;
   vec2 z=p-vec2(0.,.016);z-=sway(z);float shade=z.y<uForm.x?textureLod(uRobe,clamp(vec2(z.x,z.y/uForm.x),0.,1.),4.).a:0.;c*=1.-.45*shade*(1.-a)*foot*uLive;
-  c=mix(c,m,a);
-  c*=uBurst.z*(1.-.8*rise(0.,tall?.32:.10,below));if(uWay.w>0.)c=c*(1.-uWay.w)+way(t)*min(1.,uWay.w*1.6);
-  c+=vec3(1.,.97,.86)*(motes(d,34.,.075,2.2)*1.25+motes(d.yx,62.,.095,3.4)*.9+motes(-d,118.,.12,5.)*.6)*rise(.04,.2,length(d))*exp(-length(d)*1.7)*(.3+.7*stream(d))*uGlow;c/=1.+c*.10*uLive;o=vec4(sqrt(max(c,0.))+(h2(gl_FragCoord.xy+fract(uT))-.5)/255.*uLive,1.);
+  c*=1.-.8*rise(0.,tall?.32:.10,below);if(uWay.w>0.)c=mix(way(t),c*mix(vec3(.55,.48,.40),vec3(1.),uLight.z),max(mix(foot,1.,uWay.z),k.b*exp(-60.*pow(p.y-uForm.w,2.)-9.*pow(p.x-uHeart.x-.05,2.))));
+  c=mix(c,mix(m*2.+vec3(.05,.17,.08)+vec3(.9,.95,.6)*bright*.5,m,uLight.z),a*born*(.8+.2*uLight.z));
+  c+=vec3(1.,.97,.86)*(motes(d,34.,.075,2.2)*1.25+motes(d.yx,62.,.095,3.4)*.9+motes(-d,118.,.12,5.)*.6)*rise(.04,.2,length(d))*exp(-length(d)*1.7)*(.3+.7*stream(d))*uGlow*uWay.z;c/=1.+c*.10*uLive;o=vec4(sqrt(max(c,0.))+(h2(gl_FragCoord.xy+fract(uT))-.5)/255.*uLive,1.);
 }
-void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=vec4(sqrt(way(t)),1.);}`; // As long as his place is out of sight, nothing of it is worked out.
+void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=vec4(sqrt(way(t))+(h2(gl_FragCoord.xy+fract(uT))-.5)/255.*uLive,1.);}`; // As long as he is out of sight, nothing of him is worked out.
 
   function card() {
     const g = !bare() && canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true }), d = g && g.getExtension('WEBGL_debug_renderer_info');
@@ -115,7 +129,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     gl.linkProgram(p); prog = p;
     if (fast) while (!over && !gl.getProgramParameter(p, fast.COMPLETION_STATUS_KHR)) await rest(24);
     else { const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); while (!over && gl.getSyncParameter(f, gl.SYNC_STATUS) !== gl.SIGNALED) await rest(24); gl.deleteSync(f); await rest(120); }
-    if (over || !gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error('program');
+    if (over || !gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error('program' + (window.__MARSHARBEL_QA__ ? gl.getShaderInfoLog(gl.getAttachedShaders(p)[1]) : ''));
     // Every question waits for the card's earlier work: ask before the pictures.
     for (const k of NAMES) at[k] = gl.getUniformLocation(p, k);
     // A card finishes a program only with its first picture, and Safari's page waits for that. So all are drawn aside, and the first is a single point.
@@ -134,9 +148,9 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     await built; const fresh = []; for (const [i, img] of all.entries()) { fresh.push(paint(img, i)); await breath(); if (over) return; if (mine !== turn) return fresh.forEach(t => gl.deleteTexture(t)); }
     tex.forEach(t => gl.deleteTexture(t)); tex = fresh; side = want;
   }
-  async function heaven() { // Earth and Moon for the way here. Without them we begin at his foot.
-    if (time >= WAY_IN) return; const all = await Promise.all([load('earth-1200'), load('moon')]).catch(() => null); if (over) return;
-    if (all && /angel-earth/.test(first.currentSrc)) { await built; const wide = all.map(i => i.width), fresh = []; for (const [i, img] of all.entries()) { fresh.push(paint(img, 4 + i)); await breath(); if (over) return; } sky.forEach(t => gl.deleteTexture(t)); sky = fresh; size = wide; } else time = WAY_IN;
+  async function heaven() { // Earth and Moon
+    const all = await Promise.all([load('earth-1200'), load('moon')]); if (over) return; await built; const fresh = [], tilted = gl.getExtension('EXT_texture_filter_anisotropic'); for (const [i, img] of all.entries()) { fresh.push(paint(img, 4 + i)); if (i && tilted) gl.texParameterf(gl.TEXTURE_2D, tilted.TEXTURE_MAX_ANISOTROPY_EXT, 4); await breath(); if (over) return; }
+    sky.forEach(t => gl.deleteTexture(t)); sky = fresh;
   }
   let leaf = null;
   function sheet(w, h) { // Where the picture is drawn before it is laid on the canvas.
@@ -146,39 +160,36 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   }
   const none = () => { const c = document.createElement('canvas'); c.width = c.height = 1; return c; };
 
-  const words = [...document.querySelectorAll('[data-eye]')], title = document.querySelector('.angel-open>.angel-glass');
+  const words = [...document.querySelectorAll('[data-eye]')], open = document.querySelector('.angel-open'), title = open?.firstElementChild;
   function where() { // Between which two texts does the middle of the window stand?
-    const mid = innerHeight / 2; let a = null;
+    if (place < 1) return 0; const mid = innerHeight / 2; let a = null;
     for (const el of words) { const r = el.getBoundingClientRect(), y = r.top + r.height / 2 - mid, p = +el.dataset.eye; if (y > 0) return a ? a.p + (p - a.p) * -a.y / (y - a.y) : p; a = { y, p }; }
     return a ? a.p : 0;
   }
   function eye(p) { const w = WAY[side]; let i = 0; while (i < w.length - 2 && w[i + 1][0] <= p) i++; const a = w[i], b = w[i + 1], t = smooth((p - a[0]) / (b[0] - a[0])); return [1, 2, 3].map(k => a[k] + (b[k] - a[k]) * t); }
-  /* The way here, in seconds: the Earth falls away behind us, the stars draw out into light, the Moon comes, we fly into the light on it and land at his foot. */
-  const WAY_IN = 7, pull = t => Math.log(1 + 24 * max(0, (t - .45) / 1.9) ** 3), rush = t => 4.2 * (max(0, t - 1.75) ** 1.35) / 1.35;
-  function flight(t, a) {
-    const tall = sideOf() === 'tall', turn = smooth((t - .9) / 1.7), x = t - 1.75, at = (p, q) => p.map((v, i) => v + (q[i] - v) * turn), come = u => rush(u) - .8 * pull(u), big = .72 * min(1, a * (tall ? 1 : .62));
-    const earth = max(big / exp(pull(t)), .0016), moon = x > 0 ? .0105 * exp(2.1 * x + .42 * x * x) : 0, lod = (n, z) => max(0, Math.log2(n / (z * 2 * H)));
-    const burst = [.006 + .010 * moon + .50 * smooth((t - 3.45) / 1.1) ** 2, smooth((t - 1.9) / .5) * .85 * (1 - .52 * smooth((t - 3.4) / .7)) * (1 - smooth((t - 4.4) / 1.6)), smooth((t - 4) / .6) * (1 + .22 * (1 - smooth((t - 4.3) / 1.7)))];
-    return { far: [...at(tall ? [.5, .43] : [.62, .5], tall ? [.10, .70] : [.22, .74]), earth, lod(size[0], earth)], goal: [...at(tall ? [.92, .14] : [.96, .2], tall ? [.5, .47] : [.6, .5]), moon, moon ? lod(size[1], moon) : 0], way: [a, come(t), (come(t + .02) - come(t - .02)) / .04, 1 - smooth((t - 4) / .75)], burst };
-  }
-  let W = 0, H = 0, time = 0, shown = 0, size = [1, 1], stand = 0, lie = null;
+  let W = 0, H = 0, time = 0, place = 1, shown = 0, stand = 0, lie = null;
   /* How the window lies over the picture. Upright: his foot takes the whole width and stands above the first words. Wide: it stands beside them. */
-  function measure() { const r = title?.getBoundingClientRect(), h = view.clientHeight; stand = r && h ? clamp((r.top - view.parentElement.getBoundingClientRect().top - 20) / h, .33, .74) : .7; } // A plain header stands above the picture.
-  function fit(p, land = 1) {
-    const f = PLATES[side], a = W / H, A = f.w / f.h, [dx, dy, near] = eye(p), z = near * (1 + .01 * sin(max(0, time - WAY_IN) * .16)), tall = side === 'tall', wide = f.foot[1] - f.foot[0], first = smooth(1 - p / .09);
-    const most = tall ? 1.26 * a / A : min(.985, 1.12 * a / A), there = min(most, (tall ? max(wide / .955, min(.985, .96 * a)) : min(.934, 1.05 * a / A)) / z), w = there + (min(most, there / .84) - there) * (1 - land), h = w * A / a, x = tall ? (f.foot[0] + f.foot[1] - w) / 2 : min(.985, f.foot[1] + .03 * w) - w, y = tall ? f.sole - (stand * first + .7 * (1 - first)) * h : max((1 - h) * .62, f.sole + .02 - h);
-    return [clamp(x + dx, 0, .985 - w), clamp(y + dy - .09 * (1 - land), 0, max(0, (tall ? 1.26 : 1.05) - h)), w, h];
+  function measure() { // Where the title stands under his foot, wherever it is at this moment. A plain header stands above the picture.
+    const r = title?.getBoundingClientRect(), h = view.clientHeight; stand = r && h ? clamp((r.top - open.getBoundingClientRect().top + open.offsetTop - view.parentElement.offsetTop - 20) / h, .33, .74) : .7;
+  }
+  function fit(p) {
+    const f = PLATES[side], a = W / H, A = f.w / f.h, [dx, dy, near] = eye(p), z = near * (1 + .01 * sin(time * .16)), tall = side === 'tall', wide = f.foot[1] - f.foot[0], first = smooth(1 - p / .09);
+    const most = tall ? 1.26 * a / A : min(.985, 1.12 * a / A), w = min(most, (tall ? max(wide / .955, min(.985, .96 * a)) : min(.934, 1.05 * a / A)) / z), h = w * A / a, x = tall ? (f.foot[0] + f.foot[1] - w) / 2 : min(.985, f.foot[1] + .03 * w) - w, y = tall ? f.sole - (stand * first + .7 * (1 - first)) * h : max((1 - h) * .62, f.sole + .02 - h);
+    return [clamp(x + dx, 0, .985 - w), clamp(y + dy, 0, max(0, (tall ? 1.26 : 1.05) - h)), w, h];
   }
   function draw() {
     const px = min(clamp(devicePixelRatio || 1, 1, innerWidth < 700 ? 2 : 1.5), Math.sqrt(2.4e6 / max(1, view.clientWidth * view.clientHeight))) * fine, w = max(2, round(view.clientWidth * px)), h = max(2, round(view.clientHeight * px));
     if (w !== W || h !== H) { canvas.width = W = w; canvas.height = H = h; }
-    const f = PLATES[side], u = (k, ...v) => { const l = at[k] ??= gl.getUniformLocation(prog, k); if (l) gl[`uniform${v.length}f`](l, ...v); }, coming = time < WAY_IN && size[0] > 1, here = time - 4.3;
-    if (time >= WAY_IN && size[0] > 1) { sky.forEach(t => gl.deleteTexture(t)); sky = [0, 1].map(i => paint(none(), 4 + i)); size = [1, 1]; }
+    const f = PLATES[side], u = (k, ...v) => { const l = at[k] ??= gl.getUniformLocation(prog, k); if (l) gl[`uniform${v.length}f`](l, ...v); }, tall = side === 'tall', a = W / H;
     sheet(W, H); gl.viewport(0, 0, W, H); gl.useProgram(prog); [0, 1, 2, 3, 4, 5].forEach(i => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, [...tex, ...sky][i]); });
-    gl.uniform2fv(at.uSide ??= gl.getUniformLocation(prog, 'uSide'), f.sides); lie = fit(shown, coming ? smooth((time - 4) / 3) : 1); const way = coming ? flight(time, W / H) : { far: [0, 0, 1, 0], goal: [0, 0, 0, 0], way: [W / H, 0, 0, 0], burst: [1, 0, 1] };
-    u('uFit', ...lie); u('uForm', f.top, f.low, f.horizon, f.sole); u('uShape', f.w / f.h, H / w * view.clientWidth / lie[3]); u('uHeart', ...f.light); u('uFar', ...way.far); u('uGoal', ...way.goal); u('uWay', ...way.way); u('uBurst', ...way.burst, 0);
-    const live = smooth(here / 2.4), young = max(0, 1 - here / 6);
-    u('uLive', live * (1 + .6 * young * young)); u('uGlow', smooth((here + .2) / 1.6) * (1 + .35 * exp(-(((here - 1.8) / .9) ** 2)))); u('uT', max(0, here)); u('uFlip', rtl && side === 'wide' ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // Where his sole stands on the screen once we have landed. On the way there he is as large as the Moon under him.
+    lie = fit(shown); const mid = (f.foot[0] + f.foot[1]) / 2, x = (mid - lie[0]) / lie[2], end = (f.sole - lie[1]) / lie[3];
+    const [q, , , y, moon, tilt, top, foot, light, glow] = way.at(place, end), [ex, ey, k] = way.earth(place), s = exp(moon - 5.3), low = (f.sole - f.horizon) / lie[3] * s, sink = max(0, tilt) * Math.PI / 180 + Math.atan(low), R = .72 * min(1, a * (tall ? 1 : .62)) * k, turn = .3 * sin(time * .1);
+    if (place < 1) lie = [mid - x * lie[2] / s, f.sole - y * lie[3] / s, lie[2] / s, lie[3] / s];
+    gl.uniform2fv(at.uSide ??= gl.getUniformLocation(prog, 'uSide'), f.sides); u('uFit', ...lie); u('uForm', f.top, f.low, f.horizon, f.sole); u('uShape', f.w / f.h, H / w * view.clientWidth / lie[3]); u('uHeart', ...f.light);
+    u('uFar', ex, ey, R, turn); u('uGoal', x, y, exp(moon), sin(min(Math.PI / 2, sink))); u('uWay', a, place * 5.5, smooth((q - .86) / .08), q < .94 ? q < .68 ? 1 : 1 - 1e-3 : 0);
+    u('uBeam', ex + (.9744 * sin(turn) - .0407 * Math.cos(turn)) * .86 * R / a * (rtl && !tall ? -1 : 1), ey - .19 * R, top, foot); // from Lebanon, as far as the Earth has turned
+    u('uLight', light, glow, smooth((q - .77) / .11), 1 - smooth((q - .925) / .02)); u('uLive', 1); u('uGlow', 1); u('uT', time); u('uFlip', rtl && !tall ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null); gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.NEAREST);
   }
 
@@ -194,19 +205,20 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     else if (++good > nap) { nap *= 4; points(lv - 1, 0); }
   }
   const may = () => ready && seen && !held && !over && !printing && !still && side && !document.hidden && !root.classList.contains('sc-menu-open');
-  function step(dt) { time += dt; shown += (where() - shown) * (1 - exp(-dt / .32)); draw(); }
+  // The picture follows the finger: 95 % of the way in 140 ms, back to the Earth in 70. After a jump it is there at once.
+  function step(dt) { const to = way.place, d = to - place; place = !dt || abs(d) > .12 || abs(d) < 2e-5 ? to : place + d * (1 - exp(-dt / (d > 0 ? .047 : .023))); time += dt; shown += (where() - shown) * (1 - exp(-dt / .32)); draw(); }
   function frame(now) {
     raf = 0; if (!may()) { last = sum = n = 0; return; }
-    const gap = last ? (now - last) / 1000 : 1 / 60; last = now; sum += min(gap, .2); if (++n === 45 || sum > 1.6) { judge(sum / n); n = sum = 0; }
+    const gap = last ? (now - last) / 1000 : 0; last = now; sum += min(gap || 1 / 60, .2); if (++n === 45 || sum > 1.6) { judge(sum / n); n = sum = 0; }
     step(min(gap, .05)); view.classList.add('is-live'); raf = requestAnimationFrame(frame);
   }
   const wake = () => { if (!ready) start(); else if (!raf && may()) { last = 0; raf = requestAnimationFrame(frame); } };
   async function start() {
     if (building || over || still || printing || !seen || !shownFirst || document.hidden) return; building = true;
     try {
-      if (getComputedStyle(view).position !== 'sticky' || !card()) return end(); if (scrollY > innerHeight * .4) time = WAY_IN; // Back among the prayers: already there.
-      built = build(); await Promise.all([built.then(() => { sky = [0, 1].map(i => paint(none(), 4 + i)); }), dress(), heaven()]); gl.flush(); await rest(160); if (over) return; measure(); // Time to put the pictures away.
-       shown = where(); ready = true; wake();
+      if (getComputedStyle(view).position !== 'sticky' || !card()) return end();
+      built = build(); await Promise.all([built, dress(), heaven()]); gl.flush(); await rest(160); if (over) return; measure(); // Time to put the pictures away.
+      place = way.place; shown = where(); ready = true; wake();
     } catch (e) { if (!over) console.warn('angel', e.message); end(); }
   }
   const off = new AbortController(), hear = (who, what, does) => who?.addEventListener?.(what, does, { passive: true, signal: off.signal });
@@ -214,32 +226,29 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   // Leave the Earth in its own frame until the still arrives. After a live scene, do not show it a second time.
   const show = () => {
     if (!first.naturalWidth || !/angel-whole-/.test(first.currentSrc)) return;
-    view.classList.add('is-whole'); first.style.opacity = '';
+    view.classList.add('is-whole'); first.style.opacity = first.style.transform = '';
   };
   first.addEventListener('load', show);
-  const whole = () => {
-    if (view.classList.contains('is-live')) first.style.opacity = 0;
-    view.querySelectorAll('source[data-whole]').forEach(s => { s.media = s.dataset.whole; }); show();
-  };
-  // Stop: the journey is over at once, and his foot stands still where it is.
-  const halt = () => { cancelAnimationFrame(raf); raf = 0; if (over) return; time = max(time, WAY_IN + 2); if (!ready || !side) return whole(); draw(); view.classList.add('is-live'); };
+  const whole = () => { if (view.classList.contains('is-live')) first.style.opacity = 0; way.still(); show(); };
+  // Stop: the way closes, and he stands still before the reader.
+  const halt = () => { cancelAnimationFrame(raf); raf = 0; if (over) return; way.open(false); place = 1; if (!ready || !side) return whole(); draw(); view.classList.add('is-live'); };
   function end() {
-    if (over) return; over = true; whole(); ready = false; cancelAnimationFrame(raf); raf = 0; off.abort(); eyes.disconnect(); ears.disconnect(); view.classList.remove('is-live');
+    if (over) return; over = true; way.open(false); whole(); ready = false; cancelAnimationFrame(raf); raf = 0; off.abort(); eyes.disconnect(); ears.disconnect(); view.classList.remove('is-live');
     if (gl) { [...tex, ...sky, ...(leaf ? [leaf.t] : [])].forEach(t => gl.deleteTexture(t)); tex = []; if (leaf) gl.deleteFramebuffer(leaf.f); if (prog) gl.deleteProgram(prog); gl.getExtension('WEBGL_lose_context')?.loseContext(); canvas.width = canvas.height = 1; }
   }
   hear(canvas, 'webglcontextlost', end); [net, plain].forEach(x => hear(x, 'change', () => { if (bare()) end(); }));
-  hear(calm, 'change', () => { still = calm.matches; if (still) halt(); else wake(); });
+  hear(calm, 'change', () => { still = calm.matches; if (still) halt(); else { way.open(true); wake(); } });
   hear(document, 'visibilitychange', wake); hear(window, 'pageshow', wake); hear(window, 'pagehide', e => { if (!e.persisted) end(); });
   hear(window, 'beforeprint', () => { printing = true; }); hear(window, 'afterprint', () => { printing = false; wake(); });
   const again = () => requestAnimationFrame(() => {
     if (!gl || over) return; if (view.clientHeight) measure(); if (sideOf() !== asked) dress().then(() => { if (still && ready) halt(); wake(); }, end); else if (still && ready) halt(); });
   hear(window, 'resize', again); const sizes = new ResizeObserver(again); sizes.observe(view); if (title) sizes.observe(title.firstElementChild);
-  eyes.observe(view); ears.observe(root, { attributeFilter: ['class'] }); if (bare()) end(); else if (still) { window.scMotion?.(); whole(); }
+  eyes.observe(view); ears.observe(root, { attributeFilter: ['class'] }); if (bare()) end(); else if (still) { window.scMotion?.(); way.open(false); whole(); }
   const foot = () => { // Where his foot stands in the window.
-    const f = PLATES[side], [x, y, w, h] = fit(shown), l = (f.foot[0] - x) / w, r = (f.foot[1] - x) / w, back = rtl && side === 'wide';
+    const f = PLATES[side], [x, y, w, h] = lie, l = (f.foot[0] - x) / w, r = (f.foot[1] - x) / w, back = rtl && side === 'wide';
     return { left: (back ? 1 - r : l) * view.clientWidth, right: (back ? 1 - l : r) * view.clientWidth, top: (f.arch - y) / h * view.clientHeight, sole: (f.sole - y) / h * view.clientHeight };
   };
-  canvas.scene = { hold(p, t) { held = true; shown = p; time = t; draw(); }, step(dt) { held = true; step(dt); }, free() { held = false; wake(); }, end, where, get state() { return { ready, drawing: !!raf, shown, time, fine, W, H, side, over, way: WAY_IN, fit: lie, foot: side && W ? foot() : null }; } };
+  canvas.scene = { hold(p, t, q = 1) { held = true; shown = p; time = t; place = q; draw(); }, step(dt) { held = true; step(dt); }, free() { held = false; wake(); }, end, where, get state() { return { ready, drawing: !!raf, shown, time, place, fine, W, H, side, over, fit: lie, foot: side && lie ? foot() : null }; } };
   // angel-start.js asks for this file when the first picture is on the screen. What else the page loads still goes first.
   const begin = () => first.decode().catch(() => {}).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { shownFirst = true; wake(); })));
   if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });

@@ -49,6 +49,7 @@
       <div class="angel-glass">
         <h1>{{copy angel-prayers opening.title}}</h1>
         <p>{{copy angel-prayers opening.line}}</p>
+        <div class="angel-skip"><a class="btn subtle" href="#prayers">{{copy angel-prayers opening.skip}}</a></div>
         <button class="btn subtle read-aloud-btn" type="button" aria-pressed="false">{{copy angel-prayers opening.listen}}</button>
       </div>
     </header>
@@ -69,7 +70,7 @@
         <p>{{copy angel-prayers picture.credit}}</p>
       </figcaption>
     </figure>
-    <article class="angel-glass angel-prayer" data-eye="0.09">
+    <article class="angel-glass angel-prayer" data-eye="0.09" id="prayers">
       <h2>{{copy angel-prayers guard.title}}</h2>
       <blockquote><p class="angel-verse">{{copy angel-prayers guard.text}}</p></blockquote>
       <p class="source-meta">{{copy angel-prayers guard.source}}</p>
