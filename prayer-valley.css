@@ -5,9 +5,6 @@
 }
 @media screen {
   body:has(> main > .prayer-valley) { overflow-x: clip; }
-  :root:has(> body > main > .prayer-valley):not(.sc-menu-afloat, .sc-menu-open) > body:not(#_#_) > .topbar {
-    --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: #d3b26e33 !important;
-  }
   main:has(> .prayer-valley) > .hero { padding-block: 32px 48px !important; }
   main:has(> .prayer-valley) > .hero::before, main:has(> .prayer-valley) > .hero::after { display: none; }
 
@@ -59,6 +56,9 @@
   .pv-stage.is-live .pv-canvas { opacity: 1; transition: opacity .45s ease-out; }
   .pv-stage.is-held .pv-canvas { opacity: 1; object-fit: contain; background: #17161c; }
   @media (scripting: enabled) {
+    :root:has(> body > main > .prayer-valley):not(.sc-menu-afloat, .sc-menu-open) > body:not(#_#_) > .topbar {
+      --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: #d3b26e33 !important;
+    }
     .pv-picture { background: var(--first, url(/media/prayer/valley-first-wide.avif)) 50% calc(var(--ay) * 100%) / cover; }
     .pv-stage:not([data-frame]) :is(.pv-plate,.pv-still-rim,.pv-still-saint) { opacity: 0; }
     .pv-stage.can-fade .pv-plate { transition: opacity .38s; }
@@ -131,7 +131,7 @@
   }
   .pv-cave {
     position: relative; z-index: 5; pointer-events: auto; flex: 1 0 clamp(31%, 7.5em, 50%);
-    display: inline-flex; align-items: center; justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     min-width: 44px; min-height: 44px; padding: 4px;
     text-decoration: none; text-align: center;
     font-size: 1rem; font-weight: 600; line-height: 1.25;
