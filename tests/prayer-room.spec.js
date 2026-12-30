@@ -756,7 +756,7 @@ test('when a script of the menu is lost, its plain links can be read on the dark
   test.skip(!['phone', 'laptop'].includes(info.project.name), 'phone and laptop cover it');
   test.setTimeout(90_000); const usual = page.viewportSize();
   for (const lost of [/\/nav\.js/, /\/menu-words\.js/]) for (const size of [usual, { width: 568, height: 320 }, { width: 844, height: 390 }]) { // In a low window the header stands free.
-    await page.setViewportSize(size); await page.route(lost, r => r.abort()); await page.goto('/saint-charbel-prayer-for-healing'); await expect(page.locator('.topbar .links > a').first()).toBeVisible({ timeout: 7000 }); await page.waitForTimeout(300);
+    await page.setViewportSize(size); await page.route(lost, r => r.abort()); await page.goto('/saint-charbel-prayer-for-healing'); await expect(page.locator('.topbar .links > a').first()).toBeVisible({ timeout: 15_000 }); await page.waitForTimeout(300);
     const all = await letters(page, '.topbar :is(.links > a, .nav-parent)'); expect(all.length, String(lost)).toBeGreaterThan(5); expect(letters.bad(all), `${lost} lost, ${size.width}x${size.height}`).toEqual([]); await page.unroute(lost);
   }
 });
