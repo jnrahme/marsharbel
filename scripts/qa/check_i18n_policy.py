@@ -386,7 +386,7 @@ def check(root=ROOT):
     a11y_path = root/'locales/en/a11y-statement-copy.json'
     a11y_catalog = read_json(a11y_path)['values'] if a11y_path.exists() else {}
     scripture_catalog = {}
-    for name in ('scripture-copy', 'nav-legacy-copy', 'encyclopedia-copy', 'home-travel-copy', 'home-medal-copy', 'saint-of-day-copy', 'home-follow-copy', 'history-copy', 'history-accessibility-copy', 'caption-copy', 'bekaa-tour-copy', 'bekaa-followup-copy', 'jpii-pass-copy', 'rosary-bead-copy', 'movie-status-copy', 'daily-prayer-links-copy', 'prayer-pages-copy', 'home-title-copy', 'mystery-art-copy', 'quotes-attribution-copy', 'nader-context-copy', 'annaya-mass-dated-copy', 'hemiplegia-wording-copy', 'how-we-source-copy', 'saint-charbel-oil-copy', 'canonization-answer-copy', 'saint-charbel-prayer-links-copy', 'overnight-en-link-copy', 'overnight-en-meta-copy', 'christmas-doors-copy', 'novena-day-pages-copy', 'christmas-nine-days-calendar-copy', 'store-copy', 'page-repairs-copy', 'privacy-policy-copy', 'terms-of-service-copy'):
+    for name in ('scripture-copy', 'nav-legacy-copy', 'encyclopedia-copy', 'home-travel-copy', 'home-medal-copy', 'saint-of-day-copy', 'home-follow-copy', 'history-copy', 'history-accessibility-copy', 'caption-copy', 'bekaa-tour-copy', 'bekaa-followup-copy', 'jpii-pass-copy', 'rosary-bead-copy', 'movie-status-copy', 'daily-prayer-links-copy', 'prayer-pages-copy', 'home-title-copy', 'mystery-art-copy', 'quotes-attribution-copy', 'nader-context-copy', 'annaya-mass-dated-copy', 'hemiplegia-wording-copy', 'how-we-source-copy', 'saint-charbel-oil-copy', 'canonization-answer-copy', 'saint-charbel-prayer-links-copy', 'overnight-en-link-copy', 'overnight-en-meta-copy', 'christmas-doors-copy', 'novena-day-pages-copy', 'christmas-nine-days-calendar-copy', 'store-copy', 'page-repairs-copy', 'privacy-policy-copy', 'terms-of-service-copy', 'angel-prayers-copy'):
         extra_path = root/f'locales/en/{name}.json'
         if extra_path.exists():
             for page, values in read_json(extra_path)['values'].items():
@@ -500,7 +500,7 @@ def check(root=ROOT):
         # The rosary story runtime is a fork of the pinned storybook.js: it may carry no more
         # wording than that file's existing baseline.
         additions = Counter(values) - Counter(baseline.get(lfile, {}))
-        if file in english_first_pages and file != 'art.html' and not file.startswith('art/'):
+        if file in english_first_pages and file != 'art.html' and not file.startswith(('art/', 'store/')):
             # English-first hold: pages listed in locales/english-first-saint-books.json
             # carry their English wording inline until native review. The isolation
             # contract is enforced by check_new_page_locales.py.
