@@ -1732,6 +1732,7 @@ test('what a visitor downloads stays small', async ({}, info) => {
   only(info, 'laptop');
   const { gzipSync } = require('node:zlib'), size = name => gzipSync(fs.readFileSync(path.join(ROOT, name))).length;
   expect(size('store.js'), '14 until 2026-12-29; one more for a checkout that takes only what the visitor has seen and agreed to').toBeLessThanOrEqual(15.25 * 1024);
+  require('node:child_process').execFileSync(process.execPath, [path.join(ROOT, 'scripts/build-store-tote.mjs'), '--check']);
   expect(size('store-tote.js'), 'the tote itself, and until March 2027 one more for windows that still have the version before').toBeLessThanOrEqual(5.25 * 1024);
   expect(size('store.css')).toBeLessThanOrEqual(12 * 1024);
   expect(size('store-candles.css')).toBeLessThanOrEqual(3 * 1024);
