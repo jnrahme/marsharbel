@@ -926,17 +926,35 @@ test('one bar on the way down; on the way up the strip stands below the bar of t
   gaps.forEach((gap, i) => { expect(gap.words, `room ${i + 1}: words, then pieces`).toBeLessThan(info.project.name === 'phone' ? 60 : 110); expect(gap.next, `after room ${i + 1}`).toBeLessThan(info.project.name === 'phone' ? 110 : 180); });
 });
 
-test('no line of text shows between the returning bar and the names of the rooms', async ({ page }, info) => {
+test('no line of text shows between the returning bar and the names of the rooms over either clothing preview', async ({ page }, info) => {
   only(info, 'phone', 'small-phone');
   await shop(page);
   await visit(page);
-  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 1600); });
-  for (let i = 0; i < 6; i++) { await page.waitForTimeout(80); await page.evaluate(() => scrollBy(0, -30)); }
+  await ready(page);
+  const strip = page.locator('.strip');
+  // A fixed page offset lands on the original Vespers rack. Put the actual introduction under the gap.
+  for (const id of ['clothing', 'kids']) {
+    const intro = page.locator('#' + id + ' .collection-heading p:last-child');
+    await intro.evaluate(el => scrollBy({ top: el.getBoundingClientRect().top + 118, behavior: 'instant' }));
+    for (let i = 0; i < 6; i++) { await page.waitForTimeout(80); await page.evaluate(() => scrollBy({ top: -30, behavior: 'instant' })); }
+    await expect(page.locator('html')).toHaveClass(/sc-menu-afloat/);
+    await expect(strip).toBeVisible();
+    await expect.poll(() => intro.evaluate(el => {
+      const strip = document.querySelector('.strip'), veil = getComputedStyle(strip, '::after');
+      const bar = document.querySelector('#sc-bar .nav').getBoundingClientRect(), { top, width, bottom } = strip.getBoundingClientRect();
+      const text = el.getBoundingClientRect(), [, , , alpha = 1] = veil.backgroundColor.match(/[\d.]+/g).map(Number);
+      return {
+        behind: text.top < bottom && text.bottom > bar.bottom,
+        covered: top + 4 > bar.bottom && top + parseFloat(veil.top) < bar.bottom - 4,
+        fullWidth: Math.round(parseFloat(veil.width)) === Math.round(width),
+        opaque: veil.content !== 'none' && alpha > .98
+      };
+    }), { message: id }).toEqual({ behind: true, covered: true, fullWidth: true, opaque: true });
+  }
+  await page.locator('#vespers').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
   await expect(page.locator('html')).toHaveClass(/sc-menu-afloat/);
-  await expect.poll(() => page.evaluate(() => {
-    const strip = document.querySelector('.strip'), veil = getComputedStyle(strip, '::after'), bar = document.querySelector('#sc-bar .nav').getBoundingClientRect(), { top, width } = strip.getBoundingClientRect();
-    return [veil.backdropFilter || veil.webkitBackdropFilter, top + 4 > bar.bottom, top + parseFloat(veil.top) < bar.bottom - 4, Math.round(parseFloat(veil.width)) === Math.round(width)];
-  })).toEqual(['blur(14px) saturate(1.3)', true, true, true]);
+  await expect(strip).toBeVisible();
+  await expect.poll(() => strip.evaluate(el => getComputedStyle(el, '::after').content)).toBe('none');
 });
 
 test('the keyboard never lands under the bar or the names of the rooms', async ({ page }, info) => {
