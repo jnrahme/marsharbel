@@ -411,17 +411,25 @@
       /* What changes its place in the line glides there. */
       function glide(change) {
         /* The name stands in the middle of its box, and the box is wider in the line than in the open menu: only the middles tell how far it has to go. */
-        var place = function (el) { var r = el.getClientRects()[0]; return r && { left: el === brand ? (r.left + r.right) / 2 : r.left, top: r.top }; };
-        var all = [toggle.closest('.sc-menu-start') || toggle, brand].concat(Array.prototype.slice.call(tools.children)), was = all.map(place);
+        var place = function (el) { var r = el.getClientRects()[0]; return r && { left: el === brand ? (r.left + r.right) / 2 : r.left, top: r.top, width: r.width }; };
+        var start = toggle.closest('.sc-menu-start'), name;
+        var all = [start || toggle, brand].concat(Array.prototype.slice.call(tools.children)), was = all.map(place);
         change();
         all.forEach(function (el, n) {
           var now = place(el);
           if (!was[n] || !now) return;
           el.style.transition = 'none';
           el.style.transform = 'translate3d(' + (was[n].left - now.left) + 'px,' + (was[n].top - now.top) + 'px,0)';
+          /* The seal leaves when the menu opens. The name can grow by a whole word
+             before the buttons move. Keep the letters inside the old gap at first. */
+          if (start && !wide && el === brand && was[n].width < now.width) {
+            name = brand.lastElementChild;
+            if (name) name.style.transform = 'scale(' + was[n].width / now.width + ')';
+          }
         });
         void bar.offsetWidth;
         all.forEach(function (el) { el.style.transition = el.style.transform = ''; });
+        if (name) name.style.transform = '';
       }
       /* In the store the bar stays, with the tote in it. There the names of the rooms leave on the way down. */
       var stays = document.body.matches('.store-page');

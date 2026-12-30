@@ -254,6 +254,34 @@ for (const route of ['/history', '/ar/novena', '/mysteries/glorious-1', '/ru/sto
   });
 }
 
+test('a name that grows when the menu opens stays clear of the stop button on every frame', async ({ page }, info) => {
+  oneEach(info);
+  await open(page, '/ru/');
+  await expect(page.locator('.sc-motion')).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [360, 390]) {
+    await page.setViewportSize({ width, height: 664 });
+    await toBar(page);
+    const gap = await page.evaluate(async () => {
+      const control = document.querySelector('.sc-motion'), name = document.createRange();
+      name.selectNodeContents(document.querySelector('.topbar .brand'));
+      const distance = () => name.getBoundingClientRect().left - control.getBoundingClientRect().right;
+      document.querySelector('.sc-menu-btn').click();
+      let least = distance();
+      const until = performance.now() + 350;
+      do {
+        await new Promise(requestAnimationFrame);
+        least = Math.min(least, distance());
+      } while (performance.now() < until);
+      return least;
+    });
+    await expect(button(page)).toHaveAttribute('aria-expanded', 'true');
+    expect(gap, String(width)).toBeGreaterThanOrEqual(-.5);
+    await closeMenu(page);
+    await scroll(page, -5000);
+  }
+});
+
 test('nothing leaves the window while the menu opens and closes', async ({ page }) => {
   await open(page, '/history');
   await toBar(page, 700);
