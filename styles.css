@@ -3791,7 +3791,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
       /* The Arabic title gets its column whole: its letters give way to the part of the page (--part) that is free beside the cross, beside the monk on a phone on its side, and on a wide screen with large letters. */
       @media (width >= 37.5em), (width >= 31.85em) and (min-aspect-ratio: 1/1) { :root:lang(ar) & > h1 { --part: .64; padding-inline-end: calc(100% - var(--fit) * 1em); font-size: min(clamp(2.5rem, 4.6vw, 4rem), var(--part) * min(1180px, 100vw - 2.4rem) / var(--fit)); } }
       @media (max-height: 25em) and (min-aspect-ratio: 1/1), (max-height: 480px) and (min-aspect-ratio: 1/1) { :root:lang(ar) & > h1 { --part: .47; } }
-      @media (width < 45em) and (max-height: 480px) and (min-aspect-ratio: 1/1) { :root:lang(ar) & > h1 { --fit: 7.33; } }
+      @media (width < 45em) and (max-height: 480px) and (min-aspect-ratio: 1/1) { :root:lang(ar) & > h1 { --part: .45; --fit: 7.33; } }
       @media (min-width: 1200px) { :root:lang(ar) & > h1 { --part: .4; --fit: 6.78; } }
       > .cta-row.reveal-pending:not(.on):has(+ .hero-figure) { transform: translateY(min(14px, .875rem)); }
       > .hero-figure:has(> figcaption) { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
