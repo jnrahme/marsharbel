@@ -213,7 +213,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   const off = new AbortController(), hear = (who, what, does) => who?.addEventListener?.(what, does, { passive: true, signal: off.signal });
   const eyes = new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }, { rootMargin: '64px' }), ears = new MutationObserver(wake);
   // Where nothing moves, his foot is the picture, not the Earth. The Earth keeps its place until that picture has come.
-  const whole = () => { const all = [...view.querySelectorAll('source[data-whole]')], next = new Image(); next.src = all.find(s => matchMedia(s.dataset.whole).matches).srcset; next.decode().catch(() => {}).then(() => { all.forEach(s => { s.media = s.dataset.whole; }); view.classList.add('is-whole'); }); };
+  const whole = () => { const all = [...view.querySelectorAll('source[data-whole]')], next = new Image(); first.style.opacity = view.classList.contains('is-live') ? 0 : ''; next.src = all.find(s => matchMedia(s.dataset.whole).matches).srcset; next.decode().catch(() => {}).then(() => { all.forEach(s => { s.media = s.dataset.whole; }); view.classList.add('is-whole'); first.style.opacity = ''; }); };
   // Stop: the journey is over at once, and his foot stands still where it is.
   const halt = () => { cancelAnimationFrame(raf); raf = 0; if (over) return; time = max(time, WAY_IN + 2); if (!ready || !side) return whole(); draw(); view.classList.add('is-live'); };
   function end() {
