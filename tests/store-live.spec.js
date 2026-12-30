@@ -282,11 +282,46 @@ test('from near the word on the back stays in the picture while the air moves', 
 });
 
 test('nothing is drawn while the photograph of the page is shown instead', async ({}, info) => {
-  let free; const held = new Promise(go => { free = go; });
-  const at = await open(info, WIDE, 'high-neck-tee', { routes: { '**/high-neck-iron-back.webp': async r => { await held; await r.continue(); } }, before: () => { window.drawn = 0; const real = WebGL2RenderingContext.prototype.drawElements; WebGL2RenderingContext.prototype.drawElements = function (...a) { if (this.canvas.closest?.('#clothing')) window.drawn++; return real.apply(this, a); }; } }), { section, page } = at; await wears(at, 'high-neck/charbel');
-  await section.locator('select').selectOption('iron'); await expect(section).not.toHaveClass(/is-live/, { timeout: 3000 }); await page.waitForTimeout(3500);
-  const first = await page.evaluate(() => window.drawn); await page.waitForTimeout(1000); expect(await page.evaluate(() => window.drawn) - first).toBe(0);
-  free(); await wears(at, 'high-neck/iron'); await expect(section).toHaveClass(/is-live/); const then = await page.evaluate(() => window.drawn); await page.waitForTimeout(500); expect(await page.evaluate(() => window.drawn)).toBeGreaterThan(then); await at.end();
+  let free;
+  const held = new Promise(go => { free = go; });
+  const at = await open(info, WIDE, 'high-neck-tee', {
+    routes: { '**/high-neck-iron-back.webp': async r => { await held; await r.continue(); } },
+    before: () => {
+      window.drawn = 0;
+      const real = WebGL2RenderingContext.prototype.drawElements;
+      WebGL2RenderingContext.prototype.drawElements = function (...a) {
+        if (this.canvas.closest?.('#clothing')) window.drawn++;
+        return real.apply(this, a);
+      };
+    }
+  });
+  const { section, page } = at;
+  const draws = () => page.evaluate(() => window.drawn);
+  try {
+    await wears(at, 'high-neck/charbel');
+    await section.locator('select').selectOption('iron');
+    await expect(section).not.toHaveClass(/is-live/, { timeout: 3000 });
+    await page.waitForTimeout(3500);
+    const first = await draws();
+    await page.waitForTimeout(1000);
+    expect(await draws()).toBe(first);
+
+    // Deliver the waiting side, leave the finished picture still, then wake on a new flip.
+    free();
+    await wears(at, 'high-neck/iron');
+    await expect(section).toHaveClass(/is-live/);
+    const delivered = await draws();
+    expect(delivered).toBeGreaterThan(first);
+    await page.waitForTimeout(500);
+    expect(await draws()).toBe(delivered);
+    const print = await measurePrint(at, 'high-neck', 'iron', 'back', [.394,.259,.606,.538], true);
+    console.log('delayed iron print', print);
+    expect(print.error).toBeLessThan(12);
+    expect(print.correlation).toBeGreaterThan(.85);
+    const before = await draws();
+    await section.locator('.collection-flip').click();
+    await expect.poll(draws).toBeGreaterThan(before);
+  } finally { free(); await at.end(); }
 });
 
 for (const how of ['ended twice', 'the card is lost']) test(`${how} before the stone arrives: the late background makes no further uploads`, async ({}, info) => {
