@@ -103,12 +103,12 @@ window.storeGlide = (from, place, bag, still) => {
         try { await image.decode(); } catch { missing = true; }
         if (this !== image) return;
       }
-      image.hidden = missing || !image.complete;
+      image.hidden = missing;
       loading.hidden = image.complete;
       error.hidden = !missing;
       stage.setAttribute('aria-busy', String(!image.complete));
       zoom.hidden = missing;
-      if (!image.hidden) image.setAttribute('data-lit', '');
+      if (image.complete && !missing) image.setAttribute('data-lit', '');
       if (missing) {
         enlarge(false);
         status.textContent = error.textContent;
@@ -175,7 +175,7 @@ window.storeGlide = (from, place, bag, still) => {
     };
     const near = new IntersectionObserver(list => {
       if (list.some(e => e.isIntersecting)) load();
-    }, { rootMargin: Math.round(innerHeight / 3) + 'px 0px' });
+    }, { rootMargin: Math.round(innerHeight / 3) + 'px' });
     if (target?.closest('.collection')) load();
     else sections.forEach(el => near.observe(el));
   }

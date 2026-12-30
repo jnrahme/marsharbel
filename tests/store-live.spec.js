@@ -267,7 +267,15 @@ test('less motion in the middle of a new design leaves no picture behind on the 
 
 test('at rest nothing stands there before its picture has come', async ({}, info) => {
   const at = await open(info, PHONE, 'kids', { routes: { '**/baby-always-front.webp': () => {} }, before: atRest });
-  await expect.poll(async () => (await at.state())?.ready, { timeout: 10000 }).toBe(true); await at.page.waitForTimeout(800); const f = await at.front(); expect([f.key, f.stands]).toEqual(['', false]); await at.end();
+  await expect.poll(async () => (await at.state())?.ready, { timeout: 10000 }).toBe(true);
+  await at.page.waitForTimeout(800);
+  const f = await at.front();
+  expect([f.key, f.stands]).toEqual(['', false]);
+  // A pending lazy image must participate in layout for the browser to request it.
+  const photo = at.section.locator('.collection-stage img');
+  await expect(photo).toHaveCSS('opacity','0');
+  expect(await photo.evaluate(e => e.offsetWidth)).toBeGreaterThan(0);
+  await at.end();
 });
 
 test('butterflies pass behind the clothes', async () => { // Drawn before every garment, without a mark in the depth: they never lie over a print.
@@ -1092,6 +1100,13 @@ for (const [device, size] of [['phone', PHONE], ['laptop', WIDE]]) for (const ca
       expect([...requests].filter(f => /^(toddler-|garden-|flowers)/.test(f))).toEqual([]);
       await page.locator('#kids').evaluate(e => scrollBy({ top: e.getBoundingClientRect().top - innerHeight * 1.25, behavior: 'instant' }));
       await expect.poll(() => requests.has('baby-still-back.webp')).toBe(true);
+      // A lazy page photo needs its layout box, even when the canvas is ready first.
+      for (const id of ['clothing','kids']) {
+        const stage = page.locator('#' + id + ' .collection-stage');
+        await stage.evaluate(e => e.scrollIntoView({behavior:'instant',block:'center'}));
+        await expect(stage.locator('.collection-loading')).toBeHidden();
+        await expect(stage.locator('img')).toHaveAttribute('data-lit', '');
+      }
     } finally { await at.end(); }
   });
 }

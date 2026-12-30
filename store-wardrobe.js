@@ -936,7 +936,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       near.disconnect(); calm.removeEventListener('change', start); paper.removeEventListener('change', start);
       live(section);
     };
-    const near = new IntersectionObserver(l => { close = l.at(-1).isIntersecting; start(); }, { rootMargin: round(innerHeight / 3) + 'px 0px' });
+    const near = new IntersectionObserver(l => { close = l.at(-1).isIntersecting; start(); }, { rootMargin: round(innerHeight / 3) + 'px' });
     near.observe(section); calm.addEventListener('change', start); paper.addEventListener('change', start); start();
   });
   document.head.append(sheet);
