@@ -6,7 +6,7 @@ window.storeTote = (() => {
   const PIECE = 'storePiece:', ORDER = 'storeOrder:', NEW = 'storeTote2', COPY = 'storeTote', CART = 'gid://shopify/Cart/', WEEK = 7 * 864e5, MOST = 99;
   const KEY = 'cartId', WAITS = 'storeToteWaits', GONE = 'storeCheckout';
   const spare = new Map(), told = new Map(); // What the browser could not keep stays in this window. What the shop said, line by line.
-  let pieces = new Map(), turn = 0, unsure = false, missed = null;
+  let pieces = new Map(), turn = 0, unsure = false, missed = null, bought = 0;
 
   const use = act => { try { return act(localStorage); } catch { return null; } };
   const stored = at => use(s => s.getItem(at)), write = (at, text) => { use(s => s.setItem(at, text)); return stored(at) === text; };
@@ -53,7 +53,7 @@ window.storeTote = (() => {
     const first = !read(NEW);
     if (stored(NEW)) [...spare].sort().some(([at, text]) => !(write(at, text) && spare.delete(at))); // Perhaps there is room by now; first for the orders.
     pieces = find(read);
-    const text = stored(COPY), list = rows(text), theirs = all => first || stored(NEW) && all[0]?.of !== what(all), bring = (...all) => { save([...meet(...all), [NEW, read(NEW) || 1]]); pieces = find(read); }; // Not as we have written it.
+    const text = stored(COPY) ?? (Date.now() - bought < 3000 ? '[]' : null), list = rows(text), theirs = all => first || stored(NEW) && all[0]?.of !== what(all), bring = (...all) => { save([...meet(...all), [NEW, read(NEW) || 1]]); pieces = find(read); }; // Not as we have written it.
     if (missed && theirs(rows(missed))) bring(rows(missed), false, true); // It added something at the moment in which we wrote.
     missed = null;
     if (theirs(list) && (first || text !== '[]')) bring(list, first);
@@ -172,6 +172,7 @@ window.storeTote = (() => {
     if (at) spare.delete(at); else spare.clear();
     if (at === COPY && text !== stored(COPY)) missed = text;
     if (at !== GONE || !was || text) return;
+    bought = Date.now(); // It takes its list away right after this. What we write in between it takes away too, and that is not him taking things out.
     if (stored(NEW) && !stored(COPY)) write(COPY, '[]'); // It has cleared its list because it bought, not because he took something out.
     paid([was]);
   }
