@@ -215,6 +215,10 @@ window.storeGlide = (from, place, bag, still) => {
     section.addEventListener('keydown', e => {
       if (e.key === 'Escape' && !e.defaultPrevented) enlarge(false);
     });
+    // Safari does not follow the keyboard on an enlarged page, and undoes a scroll in the same frame.
+    section.addEventListener('focusin', ({ target }) => requestAnimationFrame(() => {
+      if (target.matches(':focus-visible')) target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }));
     function followLink() {
       if (back?.hash === location.hash) return;
       const link = Array.from(section.querySelectorAll('.collection-targets span')).find(el => '#' + el.id === location.hash);
