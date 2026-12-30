@@ -2242,3 +2242,114 @@ test('the pink one-piece keeps both shoulders in the jaws and its full snap tab 
     await expect(at.section.locator('.collection-stage img')).toHaveAttribute('data-view','back');
   } finally { await at.end(); }
 });
+
+// Check the nearest physical hanger throughout the move. The destination alone
+// would miss a previous garment still in front of an already updated offer.
+async function salePage(page) {
+  const { shop, SHOP } = require('./helpers/shop');
+  const state = await shop(page);
+  state.public = structuredClone(require('./fixtures/store-public-2026-12-30.json'));
+  await page.route(SHOP + '/cart/c/**', route => route.abort());
+  await page.route('https://cdn.shopify.com/**/ms-*.webp*', route => {
+    const match = new URL(route.request().url()).pathname.match(/\/ms-(.+)-(front|model|back)-[a-f0-9]{10}\.webp$/);
+    return match ? route.fulfill({ path: path.resolve(__dirname, '../media/store/collection', match[1] + '-' + match[2] + '.webp') }) : route.fallback();
+  });
+  return state;
+}
+
+async function watchOffer(section) {
+  const expected = {};
+  for (const p of require('./fixtures/store-public-2026-12-30.json').products) {
+    const photo = new URL(p.images.nodes[0].url).pathname.match(/\/ms-(.+)-([a-z]+)-(?:front|model|back)-[a-f0-9]{10}\.webp$/);
+    if (!photo) continue;
+    const prices = p.variants.nodes.map(v => +v.price.amount);
+    expected[photo[1] + '/' + photo[2]] = [p.title, (new Set(prices).size > 1 ? 'from $' : '$') + Math.min(...prices)];
+  }
+  await section.evaluate((e, products) => {
+    const probe = e.probe = { frames: 0, moving: 0, errors: [] };
+    function read() {
+      const image = e.querySelector('.collection-stage img'), key = image.dataset.piece + '/' + image.dataset.pattern;
+      const name = e.querySelector('[data-piece]:not([hidden]) > h3').textContent.replaceAll('\u00a0', ' ');
+      const price = e.querySelector('.collection-offer strong').textContent;
+      const [title, cost] = products[key];
+      const state = e.wardrobe?.state;
+      if (title !== name || cost !== price || e.querySelector('.collection-offer button').hidden) probe.errors.push([key, name, price]);
+      if (state && e.classList.contains('is-live')) {
+        const { items, turnAt, want } = state, n = items.length;
+        const item = items[(Math.round(turnAt) % n + n) % n];
+        if (Math.abs(turnAt - want) > .01) probe.moving++;
+        if (item[7] && item[1] !== key) probe.errors.push([key, item[1], turnAt, want]);
+        if (!item[7] && !e.classList.contains('is-changing')) probe.errors.push([key, 'uncovered gap']);
+        probe.frames++;
+      }
+      if (e.probe && probe.errors.length < 10) requestAnimationFrame(read);
+    }
+    read();
+  }, expected);
+}
+
+async function checkedOffer(at, color) {
+  const { section, page } = at, action = section.locator('.collection-offer button');
+  const name = await section.locator('h3:visible').innerText();
+  await action.focus();
+  await page.keyboard.press('Enter');
+  const detail = page.locator('#store-piece[open]');
+  await expect(detail.locator('.piece-name')).toHaveText(name);
+  await expect(detail.locator('input[data-option="Color"]:checked')).toHaveValue(color);
+  await expect(detail.locator('input[data-option="Color"]')).toHaveCount(1);
+  await page.goBack();
+  await expect(detail).toHaveCount(0);
+  await expect(action).toBeFocused();
+  const probe = await section.evaluate(e => { const result = e.probe; delete e.probe; return result; });
+  expect(probe.errors).toEqual([]);
+  expect(probe.moving).toBeGreaterThan(0);
+  expect(at.errors).toEqual([]);
+}
+
+test('on sale a late design and fast keyboard choices keep the correct hanger, price and sheet after Back', async ({}, info) => {
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  const at = await open(info, WIDE, 'high-neck-tee', { setup: salePage, routes: {
+    '**/high-neck-iron-back.webp': async route => { await pending; await route.continue(); }
+  } });
+  const { page, section } = at;
+  try {
+    await wears(at, 'high-neck/charbel');
+    await expect(section.locator('.collection-offer button')).toBeVisible();
+    await watchOffer(section);
+    await section.locator('select').selectOption('iron');
+    await expect(section).toHaveClass(/is-changing/);
+    await expect.poll(async () => (await at.state()).items[2][7]).toBe(false);
+    for (const piece of ['caps', 'denim', 'pants', 'crew']) {
+      await section.locator('button[data-piece="' + piece + '"]').press('Space');
+    }
+    release();
+    await wears(at, 'crew/iron');
+    await expect(page).toHaveURL(/#crewneck$/);
+    await checkedOffer(at, 'Charcoal');
+    await wears(at, 'crew/iron');
+  } finally { release(); await at.end(); }
+});
+
+test('a real touch swipe on the line changes the offer and opens the matching color', async ({}, info) => {
+  const at = await open(info, PHONE, 'baby-one-piece', { setup: salePage });
+  const { page, section } = at;
+  try {
+    await wears(at, 'baby/always');
+    await expect(section.locator('.collection-offer button')).toBeVisible();
+    await watchOffer(section);
+    const client = await page.context().newCDPSession(page);
+    const { x, y, width, height } = await section.locator('.collection-stage').boundingBox();
+    const touch = (type, u) => client.send('Input.dispatchTouchEvent', {
+      type, touchPoints: u ? [{ x: x + u * width, y: y + height / 2 }] : []
+    });
+    await touch('touchStart', .72);
+    for (const u of [.6, .48, .36, .24]) await touch('touchMove', u);
+    await touch('touchEnd');
+    await client.detach();
+    await wears(at, 'baby/love');
+    await expect(section.locator('select')).toHaveValue('love');
+    await checkedOffer(at, 'Pink');
+    await wears(at, 'baby/love');
+  } finally { await at.end(); }
+});
