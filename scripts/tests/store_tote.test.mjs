@@ -1023,3 +1023,42 @@ test('restoring only a checkout row is not a new choice of that size', () => {
     assert.deepEqual(lines(open(storage)), expected);
   }
 });
+
+test('Undo over a new choice cannot sell an ambiguous quantity in the older tab', () => {
+  for (const prior of [1, 2]) for (let now = 0; now <= prior; now++) for (const total of [2, 3]) {
+    const other = ['S', 'XL'].slice(0, prior);
+    const { storage } = started(...other, ...Array(total).fill('M'));
+    const priorRow = read(storage, list)[prior];
+    assert.equal(priorRow.of, prior);
+    clear(storage, key, checkout, list, wait);
+    const current = open(storage);
+    other.slice(0, now).forEach(size => current.add(garment(size)));
+    current.add(garment('M'));
+    const saved = () => read(storage, list).find(i => i.size === 'M');
+    const medium = garment('M').id;
+    // The old Undo inserts the removed row at its previous index. When it
+    // follows the new row, the old Map keeps that last quantity for the size.
+    const rows = read(storage, list);
+    rows.splice(prior, 0, priorRow);
+    const undone = [...new Map(rows.map(i => [i.id, i])).values()];
+    const moved = now < prior;
+    assert.equal(undone.find(i => i.id === medium).quantity, moved ? total : 1);
+    deliver(current, [...changed(storage, list, JSON.stringify(undone)), ...changed(storage, wait, '1')]);
+    current.load();
+    current.paid([cart]);
+    prices(current);
+
+    const again = open(storage);
+    const expected = [...other.slice(0, now).map(size => size + '1'), moved ? 'M' + total + '?' : 'M1'].sort();
+    assert.deepEqual(lines(current), expected);
+    assert.deepEqual(lines(again), expected);
+    assert.equal(saved().id, moved ? '!' + medium : medium);
+    if (moved) {
+      again.agree();
+      assert.equal(saved().id, '!' + medium);
+      prices(again);
+      assert.equal(saved().id, medium);
+      assert.equal(saved().quantity, total);
+    }
+  }
+});

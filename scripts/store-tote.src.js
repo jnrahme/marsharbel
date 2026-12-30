@@ -71,7 +71,18 @@ window.storeTote = (() => {
       const free = own.filter(at => !old(at)).length;
       let k = 0;
       const next = () => { for (;;) { const at = PIECE + [start, String(line).padStart(3, '0'), i.id, String(k++).padStart(2, '0')].join('.'); if (!pieces.has(at) && !lain.has(at)) return at; } };
-      return [...own.map((at, n) => [at, { ...pieces.get(at), ask: n < Math.min(most, free) ? pieces.get(at).ask === 2 ? 1 : pieces.get(at).ask : more && !old(at) ? pieces.get(at).ask : 2 }]), ...Array.from({ length: Math.max(0, most - free) }, () => [next(), { ...plain(i), ask: first ? undefined : 1 }])];
+      const listed = own.map((at, n) => {
+        const p = pieces.get(at);
+        let ask = p.ask;
+        if (n >= free || !more && n >= most) ask = 2;
+        else if (n < most && ask === 2) ask = 1;
+        return [at, { ...p, ask }];
+      });
+      // In an older tab Undo can restore a paid row over a new choice of the same size.
+      // Until the visitor reviews the quantity and prices, prevent a sale in that tab too.
+      return [...listed, ...Array.from({ length: Math.max(0, most - free) }, () => [next(), {
+        ...plain(i), ask: first ? undefined : 1, ...(fresh && i.of && free < own.length && { held: 1 })
+      }])];
     });
   }
   function sameOrder(last) {
@@ -506,22 +517,11 @@ window.storeTote = (() => {
     // The older page removes the cart, checkout, list and waiting flag in that order. Never put a
     // later choice into the list it is about to delete. A normal load resumes even if it stopped there.
     const current = stored(COPY), original = last?.id === was && sameOrder(last);
-    const known = original && matches(last, original);
-    const alreadyPaid = known && original.paid;
-    // A delayed second window still has to subtract the same paid quantities from queued edits.
     edits = original ? { ...last } : null;
-    if (alreadyPaid && current === null) {
-      // Another tab settled the order. Its first list removal may still be queued.
-      last.paid = true;
-      shared = null;
-      missing = last;
-      pieces = find(read);
-      return;
-    }
-    const early = known && current === last.text && stored(WAITS) === '1';
-    const seen = alreadyPaid && current === '[]';
-    if (known && (current === null || seen || early && write(COPY, '[]'))) {
-      markPaid([was]);
+    if (original && matches(last, original) && (current === null || original.paid && current === '[]' ||
+        current === last.text && stored(WAITS) === '1' && write(COPY, '[]'))) {
+      // A second tab can still be waiting for the first list removal after payment.
+      if (!original.paid || current !== null) markPaid([was]);
       pieces = find(read);
       last.paid = true;
       if (current !== null) last.text = '[]';
