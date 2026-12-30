@@ -1,7 +1,8 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect, chromium, firefox, webkit } = require('@playwright/test');
 const arabicLetters = require('./helpers/arabic-letters');
 const letters = require('./helpers/letters');
-const { readFileSync } = require('node:fs');
+const { existsSync, readFileSync } = require('node:fs');
+const { createServer, get } = require('node:http');
 const { gzipSync } = require('node:zlib');
 
 test.use({serviceWorkers:'block'});
@@ -123,6 +124,78 @@ test('a book whose painting comes late waits for it before it opens',async({page
   await expect(page.locator('#story-next')).toBeVisible();
 });
 
+// The whole site through a server that stops in the middle of the first painting. A painting already on its way holds the
+// page's load event, and the shelf with it. This one is asked for when the shelf has started.
+async function stuck(page,baseURL,run) {
+  const painting=readFileSync(require.resolve('../media/mysteries/j1.webp'));
+  let finish;
+  const server=createServer((q,s)=>{
+    if(!q.url.startsWith('/media/mysteries/j1.webp')) {
+      get(new URL(q.url,baseURL),a=>{s.writeHead(a.statusCode,a.headers);a.pipe(s);});
+      return;
+    }
+    s.writeHead(200,{'content-type':'image/webp','content-length':painting.length,'cache-control':'no-store'});
+    s.write(painting.subarray(0,2048));
+    finish=()=>s.end(painting.subarray(2048));
+  });
+  await new Promise(done=>server.listen(0,'127.0.0.1',done));
+  const site='http://127.0.0.1:'+server.address().port;
+  try {
+    await page.route(u=>u.origin===site,r=>r.continue());
+    await page.route(site+'/stories',async r=>{
+      const answer=await r.fetch();
+      await r.fulfill({response:answer,body:(await answer.text()).replace('</head>','<style id="later">.promo-card picture{display:none!important}</style></head>')});
+    });
+    await page.addInitScript(()=>{
+      window.turns=[];
+      document.addEventListener('DOMContentLoaded',()=>new MutationObserver(()=>{
+        document.querySelectorAll('.promo-card picture').forEach((p,i)=>{
+          if(parseFloat(p.style.getPropertyValue('--open'))>15 && window.turns.at(-1)!==i) window.turns.push(i);
+        });
+      }).observe(document.querySelector('main'),{subtree:true,attributes:true,attributeFilter:['style']}));
+    });
+    await page.goto(site+'/stories',{waitUntil:'commit'});
+    await expect(page.locator('.shelf-flight')).toHaveAttribute('aria-hidden','true',{timeout:9000});
+    await page.evaluate(()=>document.getElementById('later').remove());
+    await shelf(page);
+    await expect.poll(()=>first(page).locator('img').evaluate(i=>i.naturalWidth)).toBeGreaterThan(0);
+    expect(await first(page).locator('img').evaluate(i=>i.complete)).toBe(false);
+    await run(()=>finish(),()=>page.evaluate(()=>window.turns));
+  } finally {
+    server.closeAllConnections();
+    server.close();
+  }
+}
+
+test('half a painting opens no book, and the row waits for the rest of it',async({page,baseURL})=>{
+  await stuck(page,baseURL,async (finish,turns)=>{
+    await page.waitForTimeout(1500);
+    expect(await turns()).toEqual([]);
+    await expect(first(page).locator('.book-light')).toHaveCount(0);
+    finish();
+    await expect.poll(async()=>(await turns())[0],{timeout:9000}).toBe(0);
+    expect(await first(page).locator('img').evaluate(i=>i.complete)).toBe(true);
+  });
+});
+
+test('a row passes over a painting that stays away, and the eye never has to jump back',async({page,baseURL},info)=>{
+  test.skip(info.project.name!=='laptop','A whole row in sight');
+  await stuck(page,baseURL,async (finish,turns)=>{
+    await expect.poll(async()=>(await turns()).length,{timeout:12000}).toBeGreaterThan(1);
+    expect((await turns()).slice(0,2)).toEqual([1,2]);
+    finish();
+    await expect.poll(()=>first(page).locator('img').evaluate(i=>i.complete)).toBe(true);
+    await page.waitForTimeout(3000);
+    expect(await turns()).not.toContain(0);
+    // Coming back to the row is a new beginning for the book that was late.
+    await page.evaluate(()=>scrollTo({top:document.body.scrollHeight,behavior:'instant'}));
+    await expect(first(page).locator('picture')).not.toBeInViewport();
+    await page.waitForTimeout(100);
+    await shelf(page);
+    await expect.poll(async()=>(await turns()).includes(0),{timeout:9000}).toBe(true);
+  });
+});
+
 test('without the words of its stop button a shelf stands still, and moves as soon as they are there',async({page})=>{
   for (const route of ['/ar/stories','/de/stories']) {
     await open(page,route);
@@ -151,6 +224,28 @@ test('a word that cannot be broken does not widen the card',async({page})=>{
     return [parseFloat(s.gridTemplateColumns),body.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)];
   });
   expect(Math.abs(column-room)).toBeLessThan(1);
+});
+
+for (const type of [chromium,firefox,webkit]) test('with letters twice as large every Thai name stays whole inside its card in '+type.name(),async({baseURL},info)=>{
+  test.skip(info.project.name!=='phone' || !existsSync(type.executablePath()),'Small screens are explicit, in the engines that are there');
+  const browser=await type.launch();
+  try {
+    const page=await browser.newPage({baseURL,serviceWorkers:'block'});
+    await page.addInitScript(()=>{window.__MARSHARBEL_QA__={runner:'books'};});
+    await page.route(u=>/^https?:/.test(u.protocol) && u.origin!==new URL(baseURL).origin,r=>r.abort());
+    await page.goto('/th/stories',{waitUntil:'domcontentloaded'});
+    await page.addStyleTag({content:'html{font-size:32px!important}'});
+    const names=page.locator('.promo-body h4 thai-word');
+    expect(await names.count()).toBeGreaterThan(2);
+    for (const [width,height] of [[320,568],[390,844]]) {
+      await page.setViewportSize({width,height});
+      await page.evaluate(()=>document.fonts.ready);
+      expect(await names.evaluateAll(words=>words.map(word=>{
+        const a=word.getBoundingClientRect(), b=word.closest('h4').getBoundingClientRect();
+        return [word.textContent,Math.round(Math.max(a.right-b.right,b.left-a.left))];
+      }).filter(([,out])=>out>1)),`${width} px`).toEqual([]);
+    }
+  } finally { await browser.close(); }
 });
 
 test('focus, a wide press and a real story page turn keep the same link and return route',async({page},info)=>{

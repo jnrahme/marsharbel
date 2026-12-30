@@ -17,6 +17,9 @@ html[lang=ar] body.is-story-shelf .shelf-section .promo-body h4 { font-family: '
 html[lang=th] body.is-story-shelf .shelf-section .promo-body h4 { font-family: 'Noto Serif Thai', serif; }
 html[lang=hi] body.is-story-shelf .shelf-section .promo-body h4 { font-family: 'Noto Serif Devanagari', serif; }
 html:is([lang=th], [lang=hi]) body.is-story-shelf .shelf-section .promo-body p { line-height: 1.75; }
+/* Each Thai word of a title is a small box of its own. Safari and Firefox do not break a line between two neighbours that
+   are kept whole, and a name wider than its card breaks inside. */
+html[lang=th] body.is-story-shelf main :is(h1, h2, h3, h4) thai-word { display: inline-block; max-width: 100%; white-space: normal; }
 
 /* Translated shelves (scripts/i18n/stories_shelf.py): the Rosary books in their four sets of five, and the way to the
    English shelf. */
