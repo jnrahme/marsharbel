@@ -61,4 +61,4 @@ html[dir=rtl] .film-news-article>:is(h1,h2){line-height:1.5}
 
 /* English short guides: the way to the full page stands out (Joey, Dec 29). */
 html[lang="en"] .full-guide{margin:1.25rem 0;padding:.75rem 1rem;border:2px solid currentColor;border-radius:8px}
-html[lang="en"] .full-guide a{display:inline-block;padding:.65rem 0;font-weight:700;text-decoration:underline}
+html[lang="en"] .full-guide a{padding:.65rem 0;font-weight:700;text-decoration:underline}
