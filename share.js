@@ -9,7 +9,8 @@
     const text = labels ? labels[key] : fallback;
     return text.replace(/\{(title|target)\}/g, (_, name) => values[name] || '');
   };
-  if (locale !== 'en' && !labels) return; // Never inject English fallback on locale pages.
+  const showControls = locale === 'en' || !!labels;
+  if (!showControls && mode !== 'gallery') return;
   const canonical = document.querySelector('link[rel="canonical"]');
   const baseUrl = canonical ? canonical.href : location.origin + location.pathname;
   const pageTitle = (document.querySelector('meta[property="og:title"]')?.content || document.title || '').split('|')[0].trim();
@@ -238,11 +239,13 @@
   const init = () => {
     if (mode === 'gallery') {
       document.querySelectorAll('.gallery-card').forEach((card, index) => {
+        // Photo links also work on pages that have no translated sharing controls.
+        card.id = card.id || 'gallery-image-' + (index + 1);
+        if (!showControls) return;
         const img = card.querySelector('img');
         const link = card.querySelector('.gallery-item');
         const caption = clean(card.querySelector('figcaption')?.textContent).replace(/(\.)\s[\s\S]*$/, '$1'); // the first sentence; Safari before 16.4 refuses the whole file for a look behind
         const title = (caption || clean(img?.alt) || tr('share.fallbackTitle.gallery', 'Saint Charbel gallery image')).slice(0, 140);
-        card.id = card.id || 'gallery-image-' + (index + 1);
         const src = link ? new URL(link.getAttribute('href'), location.href).href : ogImage;
         const imageUrl = src.startsWith(location.origin) ? 'https://marsharbel.com' + new URL(src).pathname : src;
         card.appendChild(makeBar({ title, hash: card.id, image: imageUrl }));
@@ -267,7 +270,11 @@
       const target = document.getElementById(id);
       // After a reload or on the way back the browser returns to the place of the reader by itself.
       const arrived = performance.getEntriesByType('navigation')[0]?.type;
-      if (target && (!arrived || arrived === 'navigate')) setTimeout(() => target.scrollIntoView({ block: 'start' }), 150);
+      if (target && (!arrived || arrived === 'navigate')) {
+        // Gallery IDs now exist. A later scroll could move the photo under a visitor's finger.
+        if (mode === 'gallery') target.scrollIntoView({ block: 'start', behavior: 'instant' });
+        else setTimeout(() => target.scrollIntoView({ block: 'start' }), 150);
+      }
     }
   };
 

@@ -423,7 +423,7 @@ test('every gate for nested styles also asks for what came with them, and no que
   let gates = 0;
   for (const file of readdirSync(at('.')).filter(f => f.endsWith('.css'))) {
     const css = readFileSync(at(file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), open = [];
-    for (const [ask] of css.matchAll(/@supports[^{]*selector\(&\)[^{]*/g)) { gates++; expect(ask, file).toContain('(animation-composition:'); }
+    for (const [ask] of css.matchAll(/@supports (?!not )[^{]*selector\(&\)[^{]*/g)) { gates++; expect(ask, file).toContain('(animation-composition:'); }
     for (const [part] of css.matchAll(/[^{}"]*(?:"[^"]*"[^{}"]*)*[{}]/g)) {
       if (part.endsWith('}')) { open.pop(); continue; }
       const head = part.slice(0, -1).split(';').pop().trim(); // Before Chrome 130 and Safari 18.2 what stands in such a question is lost.
@@ -432,4 +432,11 @@ test('every gate for nested styles also asks for what came with them, and no que
     }
   }
   expect(gates).toBeGreaterThan(1);
+});
+
+test('no script asks in words that stop it in an older browser', () => {
+  // Firefox knows :has() from 121 on, and an unknown selector ends the script. Safari before 16.4 refuses a whole file for one look behind.
+  for (const file of readdirSync(at('.')).filter(f => f.endsWith('.js') && !/\.min\.js$/.test(f))) {
+    const code = readFileSync(at(file), 'utf8'); expect(code.match(/(?:querySelector(?:All)?|matches|closest)\([^)]*:has\([^)]*\)/g), file).toBeNull(); expect(code.match(/\(\?<[=!]/g), file).toBeNull();
+  }
 });

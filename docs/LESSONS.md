@@ -658,7 +658,10 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - `:nth-child(n of …)` is unknown before Chrome 111, and one unknown selector drops the whole rule. The plain count stays for these browsers in `@supports not selector(:nth-child(1 of a))`.
 - `@supports` or `@media` inside `&::after { … }` is lost before Chrome 130 and Safari 18.2. Ask outside, then name the drawn part.
 - One look behind (`(?<=…)`) in a script and Safari before 16.4 refuses the whole file. `querySelector(':has(…)')` stops a script in Firefox before 121.
+- Whoever moves rules from `vigil.css` to `styles.css` for the first paint keeps them in `vigil.css` for browsers that cannot read the new place (`forced-colors` before Safari 16, `:has()` before Firefox 121).
 - Reading the code found all of these; pretended old browsers had shown none. Look at a real one: the Intel builds of Chromium 106, 109 and 115 from the Playwright download run under Rosetta (`executablePath`, with the Playwright version of their time); macOS 27 refuses their Apple builds.
+
+- A scene with less motion is drawn once, so it must be drawn when everything stands. Just after a window has turned, `offsetTop` of an element placed in container units (`cqh`) still tells the old place for a frame or two, and the picture stayed 173 px beside the still one. `prayer-room.js` draws again a tenth of a second later.
 
 ## New looks need their own marked part in styles.css (2026-12-30)
 
@@ -699,3 +702,11 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - Ask for the scene when `largest-contentful-paint` names the picture. Give it a limit: a picture that fills the whole window is never named, and Safari before 26.2 names nothing.
 - To see such an order at home, run the browser on the slow cores (`taskpolicy -b node ...`) and hold the page still for a second inside `getContext`.
 - A time limit in a test counts only on a real graphics card. WebKit on Linux hides that it has none, so test the order there, not the time.
+
+## 2026-12-28 — Gallery files and navigation
+
+- Replacing the gallery's second portrait left its removed filename in the English and Arabic source lists. Check all nine filenames against the full-size links. Scope the historical reversal to the displayed code element so it cannot rewrite the working image address.
+- The general permission entry left the first three gallery copies ambiguous. The owner confirmed all three on December 28. Tie that confirmation to the actual files, including the separate portrait thumbnail, so a later replacement is visible.
+- Back from a search result skipped the photo because a fresh history visit used the reload shortcut. Check the type of navigation first. A shared link can clear focus on either side of the history event. Check that closing the photo restores a visible card after the browser finishes visiting the fragment.
+- At 200% text a long caption left a two-pixel photo on a small phone. Keep room for the image and controls, allow the caption to scroll by keyboard and touch, and reset its position when the photo changes.
+- A delayed scroll to a shared photo moved the grid between pressing and releasing a different photo. Arabic also lacked fragment IDs because the sharing script returned before assigning them. Resolve gallery links as soon as the cards are ready, even without sharing labels. Hold a real pointer down across the former delay in both languages.
