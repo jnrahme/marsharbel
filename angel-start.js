@@ -4,7 +4,7 @@
 
   // The scene is heavier than the first words and the first picture, and its start would hold both back on a slow phone. So it is asked for when the picture is on the screen.
   // Some browsers cannot tell when that is, and none does for a picture that fills the whole window: then a moment after everything has loaded.
-  const first = document.querySelector('.angel-view img'), tells = window.PerformanceObserver?.supportedEntryTypes?.includes('largest-contentful-paint');
+  const first = document.querySelector('.angel-view')?.querySelector('img'), tells = window.PerformanceObserver?.supportedEntryTypes?.includes('largest-contentful-paint');
   let asked = false; const scene = () => { if (!asked) document.head.append(Object.assign(document.createElement('script'), { src: '/angel-scene.js' })); asked = true; };
   if (tells) new PerformanceObserver((list, eye) => { if (list.getEntries().some(e => e.element === first)) { eye.disconnect(); scene(); } }).observe({ type: 'largest-contentful-paint', buffered: true });
   loaded(() => setTimeout(scene, tells ? 1500 : 300));

@@ -15,7 +15,7 @@ PARTS = (
 # The two parts exactly as they stand in the page. Whoever changes a word of them renews these pins; nothing else can hide in them.
 PINS = (
     '6bde768002e65864d3d4d80a93fc26c8d08708511ee4708b7b61cafbdf0e6b75',
-    '5a392682c788c6eeb33e625e88736d3c570fe2415fddf631ae9e9051a36cef0d',
+    '650e93a2230aafd5446f8701eb9b71fe3505782cab35e14160486474d2685724',
 )
 
 
