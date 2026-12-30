@@ -3,6 +3,7 @@ import json, subprocess, sys, tempfile, unittest
 from collections import Counter
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'scripts'))
+from i18n.christmas_nine_days_calendar import restore
 from i18n.free_books_links import EDITS, MARKER, apply, check_record_matches_module, record, strip, wording
 
 
@@ -10,7 +11,7 @@ class ExactAdmission(unittest.TestCase):
     def test_five_links_present_once_with_exact_anchor_and_href(self):
         rec = record(ROOT)
         for page, cfg in EDITS.items():
-            text = (ROOT / page).read_text()
+            text = restore(page, (ROOT / page).read_text())  # Christmas Week: the landmark is read on the pinned words
             entry = rec['links'][page]
             self.assertEqual(text.count(MARKER), 1, page)
             self.assertEqual(text.count(cfg['insert']), 1, page)
@@ -20,7 +21,7 @@ class ExactAdmission(unittest.TestCase):
 
     def test_exact_inverse_restores_original_bytes(self):
         for page, cfg in EDITS.items():
-            text = (ROOT / page).read_bytes()
+            text = restore(page, (ROOT / page).read_bytes())
             joined = cfg['insert'] + cfg['landmark'] if cfg.get('mode') == 'before' else cfg['landmark'] + cfg['insert']
             restored = strip(page, text)
             self.assertNotIn(MARKER, restored.decode())
