@@ -111,6 +111,8 @@
 
   const MAX = min(innerWidth, innerHeight) < 600 ? 720 : 1080;
   async function picture(src) { // Decoded away from the page, never larger than it is shown. Whoever asks for it closes it again.
+    // Direct visits compile immediately. Slow scenery must not hold the page's load event.
+    if (document.readyState !== 'complete') await new Promise(go => addEventListener('load', go, { once: true }));
     const img = new Image(); img.src = src; await img.decode(); return img;
   }
   async function small(img) {
