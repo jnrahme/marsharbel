@@ -127,7 +127,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     const t = gl.createTexture(), set = (k, v) => gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl[v]); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D); img.close?.(); set('MIN_FILTER', 'LINEAR_MIPMAP_LINEAR'); set('WRAP_S', 'CLAMP_TO_EDGE'); set('WRAP_T', 'CLAMP_TO_EDGE'); return t;
   }
-  async function dress() { // The picture for the shape of this window.
+  async function dress() {
     const want = sideOf(); if (over || want === asked) return; asked = want; const mine = ++turn; if (want === side) return;
     let all; try { all = await Promise.all([load(want + '-below'), ...['robe', 'kinds', 'glow'].map(k => picture(`/media/prayer/angel-${want}-${k}.webp`))]); }
     catch (e) { if (mine !== turn || over) return; asked = side; if (sideOf() !== want) return dress(); if (side) return; throw e; } // No network: the picture stays.
@@ -216,7 +216,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   const whole = () => { view.classList.add('is-whole'); view.querySelectorAll('source[data-whole]').forEach(s => { s.media = s.dataset.whole; }); };
   // Stop: the journey is over at once, and his foot stands still where it is.
   const halt = () => { cancelAnimationFrame(raf); raf = 0; if (over) return; time = max(time, WAY_IN + 2); if (!ready || !side) return whole(); draw(); view.classList.add('is-live'); };
-  function end() { // Once and for all.
+  function end() {
     if (over) return; over = true; whole(); ready = false; cancelAnimationFrame(raf); raf = 0; off.abort(); eyes.disconnect(); ears.disconnect(); view.classList.remove('is-live');
     if (gl) { [...tex, ...sky, ...(leaf ? [leaf.t] : [])].forEach(t => gl.deleteTexture(t)); tex = []; if (leaf) gl.deleteFramebuffer(leaf.f); if (prog) gl.deleteProgram(prog); gl.getExtension('WEBGL_lose_context')?.loseContext(); canvas.width = canvas.height = 1; }
   }
@@ -224,8 +224,9 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   hear(calm, 'change', () => { still = calm.matches; if (still) halt(); else wake(); });
   hear(document, 'visibilitychange', wake); hear(window, 'pageshow', wake); hear(window, 'pagehide', e => { if (!e.persisted) end(); });
   hear(window, 'beforeprint', () => { printing = true; }); hear(window, 'afterprint', () => { printing = false; wake(); });
-  hear(window, 'resize', () => requestAnimationFrame(() => {
-    if (!gl || over) return; if (view.clientHeight) measure(); if (sideOf() !== asked) dress().then(() => { if (still && ready) halt(); wake(); }, end); else if (still && ready) halt(); }));
+  const again = () => requestAnimationFrame(() => {
+    if (!gl || over) return; if (view.clientHeight) measure(); if (sideOf() !== asked) dress().then(() => { if (still && ready) halt(); wake(); }, end); else if (still && ready) halt(); });
+  hear(window, 'resize', again); if (title) new ResizeObserver(again).observe(title.firstElementChild);
   eyes.observe(view); ears.observe(root, { attributeFilter: ['class'] }); if (still) whole();
   const foot = () => { // Where his foot stands in the window.
     const f = PLATES[side], [x, y, w, h] = fit(shown), l = (f.foot[0] - x) / w, r = (f.foot[1] - x) / w, back = rtl && side === 'wide';

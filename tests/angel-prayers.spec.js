@@ -43,7 +43,7 @@ test('the scene is a memory: one foot, no wings, no face, nothing to look up to,
 
 test('the page is light to carry', () => {
   const packed = f => gzipSync(readFileSync(at(f))).length, size = f => statSync(at('media/prayer', f)).size, sum = all => all.reduce((n, f) => n + size(f), 0);
-  expect(packed('angel-scene.js')).toBeLessThanOrEqual(12 * 1024); expect(packed('angel-scene.css')).toBeLessThanOrEqual(3.75 * 1024);
+  expect(packed('angel-scene.js')).toBeLessThanOrEqual(12 * 1024); expect(packed('angel-scene.css')).toBeLessThanOrEqual(4 * 1024);
   expect(size('angel-earth-720.avif'), 'the first picture of a phone comes with the first words').toBeLessThanOrEqual(16 * 1024); expect(size('angel-earth-1200.avif')).toBeLessThanOrEqual(48 * 1024);
   for (const side of ['tall', 'wide']) expect(sum([`angel-${side}-below.avif`, `angel-${side}-robe.webp`, `angel-${side}-kinds.webp`, `angel-${side}-glow.webp`, 'angel-moon.avif']), `everything the scene loads, ${side}`).toBeLessThanOrEqual(190 * 1024);
   for (const f of readdirSync(at('media/prayer')).filter(f => /^angel-(earth|moon\.|tall|wide|whole|card|social)/.test(f))) expect(size(f), f).toBeLessThanOrEqual(110 * 1024);
@@ -73,6 +73,35 @@ test('they leave him free with letters of 200 % and from right to left, too', as
   }
   expect(bad).toEqual([]);
 });
+test('letters that grow after the landing push the words down, not onto him', async ({ page }, info) => {
+  only(info); await paper(page); await page.goto(ROUTE); await live(page); const bad = [];
+  for (const [width, height] of [[320, 568], [390, 844], [768, 768], [1024, 768]]) for (const letters of ['', '150%', '200%', '']) {
+    await page.setViewportSize({ width, height }); await page.evaluate(letters => { document.documentElement.style.fontSize = letters; }, letters);
+    await expect.poll(async () => { const [skin, silk] = await onHim(page); return skin <= 2 && silk <= 1.5; }, { message: `${width}x${height}, letters ${letters || '100%'}`, timeout: 3000 }).toBe(true).catch(e => bad.push(e.message.split('\n')[0]));
+  }
+  expect(bad).toEqual([]);
+});
+for (const still of ['less motion', 'no scripts']) test(`on the still picture the words leave him free, too: ${still}`, async ({ browser }, info) => {
+  only(info); test.setTimeout(90_000); const context = await browser.newContext({ baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block', reducedMotion: 'reduce', javaScriptEnabled: still === 'less motion' }), page = await context.newPage(), bad = [];
+  await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname) || /\.(js|mp3)$/.test(url.pathname) && !/angel-/.test(url.pathname), r => r.abort());
+  for (const route of Object.values(ROUTES)) {
+    await page.goto(route, { waitUntil: 'load' });
+    for (const [width, height] of [[320, 568], [390, 664], [412, 915], [600, 480], [768, 768], [844, 390], [1024, 768], [1366, 768]]) {
+      await page.setViewportSize({ width, height }); await page.waitForTimeout(60);
+      // The sole and the small toe of the two plates, in widths of the picture (PLATES in angel-scene.js).
+      const { wide, sole, toe, glass } = await page.evaluate(() => { const i = document.querySelector('.angel-view img').getBoundingClientRect(), g = document.querySelector('.angel-open .angel-glass').getBoundingClientRect(), wide = innerWidth / innerHeight >= 1.25; return { wide, sole: i.top + i.width * (wide ? .9107 * 941 / 1672 : .7249 * 1672 / 941), toe: i.left + i.width * .3487, glass: [g.top, g.right] }; });
+      if (glass[0] < sole + 6 && !(wide && glass[1] < toe + (height > 540 ? .06 * width : 0))) bad.push(`${route} ${width}x${height}: the words begin at ${Math.round(glass[0])}, his sole ends at ${Math.round(sole)}`);
+    }
+  }
+  await context.close(); expect(bad).toEqual([]);
+});
+test('no word on a button is ever broken, also in small windows that are hardly wider than high', async ({ page }, info) => {
+  only(info); const bad = [];
+  for (const route of Object.values(ROUTES)) { await page.goto(route); await page.evaluate(() => document.fonts.ready); for (const [width, height] of [[400, 320], [500, 400], [568, 320], [599, 480], [600, 480], [640, 480], [725, 500], [800, 640], [844, 390]]) {
+    await page.setViewportSize({ width, height }); const title = (await page.locator('main h1').textContent()).trim(), found = (await torn(page)).filter(w => w && !(title === w && /^zh/.test(route.slice(1)))), size = await page.locator('main h1').evaluate(e => parseFloat(getComputedStyle(e).fontSize)); if (found.length) bad.push(`${route} ${width}x${height}: ${found.slice(0, 4).join(', ')}`); if (size < 24) bad.push(`${route} ${width}x${height}: a title of ${size} px`);
+  } }
+  expect(bad).toEqual([]);
+});
 test('in nearly square windows the beginning of the robe stays in sight', async ({ page }, info) => {
   only(info); await paper(page); await page.goto(ROUTE); await live(page);
   for (const [width, height] of [[604, 640], [700, 600], [768, 768], [900, 1000], [1000, 900]]) { await laid(page, width, height); const f = await foot(page), header = await page.locator('.topbar').evaluate(e => e.getBoundingClientRect().bottom); expect(f.top, `${width}x${height}: the hem over his foot`).toBeGreaterThan(header); expect((f.right - f.left) / width, `${width}x${height}: he stays immense`).toBeGreaterThan(.74); }
@@ -88,7 +117,7 @@ test('no empty sheet comes after the printed prayers', async ({ page }, info) =>
   only(info); for (const route of Object.values(ROUTES)) {
     await page.goto(route); await page.setViewportSize({ width: 703, height: 1047 }); await page.emulateMedia({ media: 'print' });
     const [room, words, paint] = await page.locator('body > .footer').evaluate(e => { const s = getComputedStyle(e), all = [...e.querySelectorAll('a, p')].map(x => x.getBoundingClientRect()).filter(r => r.height); return [e.getBoundingClientRect().height, Math.max(...all.map(r => r.bottom)) - Math.min(...all.map(r => r.top)), s.backgroundImage]; });
-    expect(room - words, `${route}: empty room in the footer`).toBeLessThan(40); expect(paint).toBe('none'); await page.emulateMedia({ media: null });
+    expect(room - words, `${route}: empty room in the footer`).toBeLessThan(40); expect(paint).toBe('none'); expect(await page.locator('body > .footer :is(a, p, span)').evaluateAll(all => [...new Set(all.filter(e => e.getClientRects().length).map(e => getComputedStyle(e).color))]), `${route}: black on white`).toEqual(['rgb(0, 0, 0)']); await page.emulateMedia({ media: null });
   }
 });
 

@@ -659,7 +659,8 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 
 - The builders add only translations to `sitemap.xml`. The line of a new English page is written by hand, and without it the page is missing from both sitemaps and from the search of the site as well. `python3 scripts/qa/check_seo.py` says so in a second. Run it before a version is frozen, not only before the merge.
 - Safari gives the old answer to `matchMedia('(min-aspect-ratio: ...)')` while the `resize` event runs. Work that depends on the new shape belongs into the next `requestAnimationFrame`.
-- "The words never stand on him" was checked in the usual windows only. On a small phone on its side the panel covered 44 percent of the foot, on a square window 56. Lay the panel over the mask of the picture and count, in every shape of window.
+- "The words never stand on him" was checked in the usual windows only. On a small phone on its side the panel covered 44 percent of the foot, on a square window 56. Lay the panel over the mask of the picture and count, in every shape of window, on the living picture and on the still one, with letters that are large from the start and with letters that grow later.
+- A width that is "what is left" needs a smallest size. Beside the figure 94 px were left at 600 x 480, one letter to a line. Below what a word on a button needs, the words go under the picture (`--low` in `angel-scene.css`).
 - On a slow line all files share the capacity, whatever their priority says. What the first words do not need is asked for after the stylesheet, and the first picture stays below 16 KB.
 - A prayer that names its source agrees with it letter by letter, also in a comma, in "satana" and in "Ámen". A correction is named on the page.
 
