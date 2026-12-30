@@ -78,7 +78,23 @@ const counterObserver = new IntersectionObserver(
   { threshold: 0.3 }
 );
 
-counters.forEach(el => counterObserver.observe(el));
+// The page itself holds the true number. It goes to zero only just before it scrolls into view and counts up,
+// so readers without scripts, and search and answer engines, never meet a zero.
+const counterStart = new IntersectionObserver(
+  entries => {
+    entries.forEach(({ isIntersecting, boundingClientRect, target }) => {
+      if (!isIntersecting) return;
+      if (boundingClientRect.top > window.innerHeight && !target.dataset.animated) target.textContent = `0${target.dataset.suffix || ''}`;
+      counterStart.unobserve(target);
+    });
+  },
+  { rootMargin: '40%' }
+);
+
+counters.forEach(el => {
+  counterObserver.observe(el);
+  counterStart.observe(el);
+});
 
 const lentElements = {
   date: document.getElementById('lent-countdown-date'),

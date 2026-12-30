@@ -17,6 +17,10 @@ def strip(path, data):
     if path != PATH:
         return data
     text = data.decode() if isinstance(data, bytes) else data
+    old_name = '  "@type": "TouristAttraction",\n  "name": "Visiting Annaya | A Pilgrim\'s Guide to Saint Charbel\'s Tomb",'
+    new_name = '  "@type": "TouristAttraction",\n  "name": "Monastery of Saint Maron, Annaya",'
+    if text.count(new_name) == 1:
+        text = text.replace(new_name, old_name)
     if text.count(NEW_MASS) == 1:
         text = text.replace(NEW_MASS, OLD_MASS)
     if text.count(NEW_SOURCE) == 1:

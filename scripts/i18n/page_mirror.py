@@ -168,7 +168,12 @@ def render_page(root,registry,lang,family,route,catalog=None):
             data['inLanguage']=lang
         else:
             data.update(url=canonical,inLanguage=lang,description=description)
-            if data.get('@type')=='WebPage' or family=='annaya-master' and data.get('@type')=='TouristAttraction':data['name']=title
+            if data.get('@type')=='WebPage':data['name']=title
+            if contract['master']=='visit-annaya.html' and data.get('@type')=='TouristAttraction':
+                name, separator, _ = soup.select_one('main .kicker').get_text(strip=True).partition(' · ')
+                if not separator or not name:
+                    raise ValueError(f'{family}: missing monastery name in visible heading')
+                data['name']=name
             if data.get('@type')=='Person':data['name']=copy[prefix+'.header.saint-charbel']
             if 'breadcrumb' in data:
                 items=data['breadcrumb']['itemListElement']
