@@ -271,7 +271,7 @@ test('a link to a friend carries the public address', async ({ page }, info) => 
   await visit(page, '/store#ave-maria-mug');
   await sheet(page).getByRole('button', { name: WORDS['sheet.share'] }).click();
   await expect(sheet(page).locator('.piece-share span')).toHaveText(WORDS['sheet.shared']);
-  expect(await page.evaluate(() => window.copied)).toBe('https://marsharbel.com/store#ave-maria-mug');
+  expect(await page.evaluate(() => window.copied)).toBe('https://marsharbel.com/store/ave-maria-mug');
 });
 
 /* ---- The tote ---- */
@@ -405,7 +405,7 @@ test('the shop does not answer: every piece still has a way, and trying again wo
   await expect(page.locator('#store-shut')).toContainText(WORDS['trouble.shop']);
   await expect(page.locator('#store-shut').getByRole('link')).toHaveAttribute('href', `${SHOP}/collections/all`);
   await expect(page.locator('.line')).toHaveCount(14);
-  await expect(line(page, 'Ave Maria Mug').locator('.line-look')).toHaveAttribute('href', `${SHOP}/products/ave-maria-mug`);
+  await expect(line(page, 'Ave Maria Mug').locator('.line-look')).toHaveAttribute('href', '/store/ave-maria-mug');
   s.down = false;
   await page.locator('#store-again').click();
   await ready(page);
@@ -478,7 +478,8 @@ test('without JavaScript the page says how to reach the shop, and every piece is
   await expect(page.locator('#store-plain')).toContainText(WORDS['all.plain']);
   await expect(page.locator('#store-plain a')).toHaveAttribute('href', `${SHOP}/collections/all`);
   await expect(page.locator('.line-look:visible')).toHaveCount(14);
-  expect(await page.locator('.line-look').evaluateAll(all => all.every(a => a.href.startsWith('https://aca2dx-ts.myshopify.com/products/')))).toBe(true);
+  const ways = await page.locator('.line-look').evaluateAll(all => all.map(a => [a.closest('.line').dataset.handle, a.getAttribute('href')]));
+  for (const [handle, href] of ways) expect(href).toBe(/coming-soon/.test(handle) ? `${SHOP}/products/${handle}` : `/store/${handle}`);
   await expect(page.locator('.line-add:visible, [data-tote]:visible, dialog:visible')).toHaveCount(0);
   await context.close();
 });
@@ -1740,12 +1741,11 @@ test('preview handles stay off the sales floor even in a mixed Shopify result', 
   only(info, 'laptop', 'phone');
   const source = fs.readFileSync(path.join(ROOT, 'store.html'), 'utf8');
   const blocked = source.match(/data-previews="([^"]+)"/)[1].split(' ');
-  expect(new Set(blocked).size).toBe(6);
+  expect(new Set(blocked).size).toBe(32); // Six retired joggers, and 26 pieces that are sold in a later release.
   const retired = blocked.filter(h => h.endsWith('-embroidered-joggers'));
   expect(retired).toHaveLength(6);
-  for (const h of retired) expect(blocked).not.toContain(h.replace('-embroidered-joggers', '-mens-printed-joggers'));
   const extra = [...blocked, 'ms-art-ic-01-christ', 'ms-candle-mary'].map(handle => [handle, handle, { 'S / White': 49 }, ['MS-design-tone_white-front.png', 'MS-design-tone_white-back.png'], ['vespers']]);
-  const store = await shop(page, { rows: [...extra, ...CATALOG], page: 13 });
+  const store = await shop(page, { rows: [...extra, ...CATALOG], page: 13, held: true });
   store.collections = [...COLLECTIONS, ['vespers', 'Vespers']];
   const errors = await visit(page, '/store#' + blocked[0]);
   await ready(page);

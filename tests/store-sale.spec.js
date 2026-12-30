@@ -19,6 +19,8 @@ const pairs = snapshot.products.filter(p => snapshot.previews.includes(p.handle)
   const [, piece, design] = new URL(product.images.nodes[0].url).pathname.match(photo);
   return { piece, design, product, section: children(piece) ? '#kids' : '#clothing' };
 });
+// Shown now and sold in one of the next releases. This list and data-previews in src/pages/store.html get shorter together.
+const LATER = ['high-neck', 'pants', 'baby', 'toddler'];
 const sample = (style, pattern) => pairs.find(({ piece, design }) => piece === style && design === pattern);
 const options = variant => Object.fromEntries(variant.selectedOptions.map(o => [o.name, o.value]));
 const prices = p => p.variants.nodes.filter(v => v.availableForSale).map(v => Number(v.price.amount));
@@ -26,8 +28,8 @@ const amount = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: Num
 const cost = p => (new Set(prices(p)).size > 1 ? 'from ' : '') + amount(Math.min(...prices(p)));
 const schema = page => page.locator('script[type="application/ld+json"]').evaluate(el => JSON.parse(el.textContent).mainEntity?.itemListElement || []);
 
-async function replay(page, entries, pageSize = 100) {
-  const s = await shop(page, { page: pageSize });
+async function replay(page, entries, pageSize = 100, held = undefined) {
+  const s = await shop(page, { page: pageSize, held });
   s.public = structuredClone(entries ? { products: entries.map(e => e.product), groups: [] } : snapshot);
   s.errors = [];
   page.on('pageerror', e => s.errors.push(e.message));
@@ -72,14 +74,15 @@ async function panel(section, pair, p = pair.product) {
   return action;
 }
 
-test('the exclusions are exactly the unpublished remainder of the 50 previews', async () => {
+test('off the floor are exactly the six unpublished joggers and the pieces of a later release', async () => {
   const { products, previews } = snapshot;
   const available = products.filter(p => p.availableForSale && p.variants.nodes.some(v => v.availableForSale));
   expect(previews).toHaveLength(50);
   expect(new Set(pairs.map(e => e.piece + '/' + e.design)).size).toBe(44);
   expect(pairs.flatMap(e => e.product.variants.nodes)).toHaveLength(192);
-  const remaining = previews.filter(h => !available.some(p => p.handle === h));
-  expect(remaining).toHaveLength(6);
+  const sold = previews.filter(h => available.some(p => p.handle === h) && !LATER.includes(pairs.find(e => e.product.handle === h).piece));
+  const remaining = previews.filter(h => !sold.includes(h));
+  expect(sold).toHaveLength(18);
   for (const file of ['src/pages/store.html', 'store.html']) {
     const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
     expect(html.match(/data-previews="([^"]+)"/)[1].split(' '), file).toEqual(remaining);
@@ -111,6 +114,52 @@ test('the grid, both clothing filters, original rail and sale list use the whole
     expect(item.offers).toMatchObject({ priceCurrency: 'USD', lowPrice: Math.min(...prices(p)), highPrice: Math.max(...prices(p)), offerCount: prices(p).length });
   }
   expect(s.errors).toEqual([]);
+});
+
+test('a piece of a later release is shown and announced, and there is no way to buy it', async ({ page }) => {
+  const s = await replay(page, null, 17, true), later = pairs.filter(e => LATER.includes(e.piece)), sold = pairs.filter(e => !LATER.includes(e.piece));
+  expect(later).toHaveLength(26);
+  await page.goto('/store#' + later[0].product.handle);
+  await ready(page);
+  await expect(sheet(page), 'its address opens nothing').toBeHidden();
+  const grid = page.locator('#store-grid .card-look'), known = async () => (await grid.evaluateAll(cards => cards.map(a => a.hash.slice(1)))).sort();
+  await expect(grid).toHaveCount(69 - later.length);
+  const all = await known(), rail = snapshot.groups.find(g => g.handle === 'vespers').products.nodes.map(p => p.handle);
+  for (const { product: p } of later) expect(all).not.toContain(p.handle);
+  await expect(page.locator('#store-filters button').filter({ hasText: 'Kids' })).toHaveCount(0);
+  await page.locator('#store-filters button').filter({ hasText: 'Adults' + (sold.length + rail.length) }).click();
+  expect(await known()).toEqual([...sold.map(e => e.product.handle), ...rail].sort());
+  await expect(page.locator('#clothing .room-kicker')).toHaveText('Adults');
+  await expect(page.locator('#kids .room-kicker')).toHaveText('Kids · Baby and toddler · Coming soon');
+  for (const piece of LATER) for (const design of ['charbel', later.filter(e => e.piece === piece).at(-1).design]) await test.step(piece + ' ' + design, async () => {
+    const section = await choose(page, sample(piece, design)), info = section.locator('.collection-info');
+    await expect(info.locator('h3:visible')).toHaveText(WORDS['preview.' + piece + '.name']);
+    await expect(info.locator('.collection-sizes:visible')).toHaveText(WORDS['preview.' + piece + '.sizes']);
+    await expect(info.locator('.collection-offer strong')).toHaveText('Coming soon');
+    await expect(info.locator('.collection-offer strong')).toBeVisible();
+    await expect(info.getByRole('button')).toHaveCount(0);
+    await expect(section).not.toContainText('$');
+    await expect(section.getByRole('status')).toHaveText(await section.locator('.collection-stage img').getAttribute('alt') + ' Coming soon');
+  });
+  for (const pair of [sample('crew', 'iron'), sample('denim', 'charbel'), sample('caps', 'crown')]) await panel(await choose(page, pair), pair);
+  const listed = JSON.stringify(await schema(page));
+  for (const { product: p } of later) expect(listed).not.toContain(p.handle);
+  for (const { product: p } of sold) expect(listed).toContain('#' + p.handle);
+  expect(s.made).toBe(0);
+  expect(s.errors).toEqual([]);
+});
+
+test('when the shop does not answer, a piece of a later release still says so and the others are not announced', async ({ page }) => {
+  const s = await replay(page, null, 100, true);
+  s.down = true;
+  await page.goto('/store#clothing');
+  await expect(page.locator('#store-shut')).toBeVisible({ timeout: 20000 });
+  const held = await choose(page, sample('high-neck', 'still'));
+  await expect(held.locator('.collection-offer strong')).toHaveText('Coming soon');
+  await expect(held.locator('.collection-offer button')).toBeHidden();
+  const other = await choose(page, sample('crew', 'still'));
+  await expect(other.locator('.collection-offer')).toBeHidden();
+  await expect(page.locator('#clothing .room-kicker')).toHaveText('Adults');
 });
 
 const models = { denim: '1783', crew: '145', 'high-neck': '823', pants: '400', caps: '252', baby: '308', toddler: '306' };

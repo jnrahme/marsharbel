@@ -224,6 +224,42 @@ class PublicStore(unittest.TestCase):
                 if node.tag.rsplit('}', 1)[-1] == 'loc']
         self.assertEqual([url for url in urls if store_url(url)], [CANONICAL])
 
+    def test_every_room_piece_has_one_page_and_nothing_else_does(self):
+        source = (ROOT / 'src/pages/store.html').read_text()
+        handles = re.findall(r'<li class="line" data-handle="([^"]+)"', source)
+        pieces = sorted(set(handles) - {'saint-charbel-classic-t-shirt-coming-soon'})
+        self.assertEqual(len(pieces), 13)
+        self.assertEqual(sorted(p.stem for p in (ROOT / 'store').glob('*.html')), pieces)
+        listed = [node.text for node in ET.parse(ROOT / 'sitemap.xml').iter()
+                  if node.tag.rsplit('}', 1)[-1] == 'loc' and node.text.startswith(CANONICAL + '/')]
+        self.assertEqual(sorted(listed), [CANONICAL + '/' + handle for handle in pieces])
+        seen = {'title': set(), 'description': set()}
+        for handle in pieces:
+            with self.subTest(handle):
+                text = (ROOT / 'store' / (handle + '.html')).read_text()
+                doc, url = Document(text), CANONICAL + '/' + handle
+                self.assertEqual([e for e in page_errors(text) if e != 'requires exactly one canonical ' + CANONICAL], [])
+                self.assertEqual([a['href'] for tag, a in doc.tags if tag == 'link' and a.get('rel') == 'canonical'], [url])
+                self.assertEqual({a['hreflang']: a['href'] for tag, a in doc.tags if tag == 'link' and a.get('hreflang')},
+                                 {'en': url, 'x-default': url})
+                self.assertIn('href="/store/' + handle + '"', source)
+                # Prices, sizes and stock come live from Shopify and never stand in the page.
+                self.assertNotRegex(text, r'\$\s?\d|"@type":\s*"(?:Product|ProductGroup|Offer)"|availability')
+                title = re.search(r'<title>(.*?)</title>', text)[1]
+                description = next(a['content'] for tag, a in doc.tags if a.get('name') == 'description')
+                self.assertLessEqual(len(title), 60)
+                self.assertLessEqual(len(description), 155)
+                for kind, value in (('title', title), ('description', description)):
+                    self.assertNotIn(value, seen[kind])
+                    seen[kind].add(value)
+
+    def test_product_script_asks_the_same_shop_and_keeps_no_cart(self):
+        store, product = ((ROOT / name).read_text() for name in ('store.js', 'store-product.js'))
+        shop = re.compile(r"const (STOREFRONT_\w+) = '([^']+)'")
+        self.assertEqual(shop.findall(product), shop.findall(store), 'one shop, one version, one public token')
+        self.assertFalse(PRIVATE_SECRET.search(product))
+        self.assertNotRegex(product, r'innerHTML|insertAdjacentHTML|localStorage|cart(?:Create|Lines)|checkoutUrl')
+
     def test_flag_is_off(self):
         self.assertNotEqual(os.environ.get('SHOP_LINK_ENABLED'), '1', 'Do not enable SHOP_LINK_ENABLED')
         for directory in ('.github', 'scripts'):

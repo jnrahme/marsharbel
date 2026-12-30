@@ -263,6 +263,14 @@ test('a candle keeps the screen on while its prayer is in view, ten minutes at m
 test('a candle asks again with the first touch when a phone wants one, and rests out of sight', async ({page}) => {
   await page.addInitScript(() => { window.mode = 'refuse'; });
   await page.goto('/light/heart');
+  await page.waitForTimeout(300);
+  await check(page,['screen']);
+  // Refused for good: one more request with the first touch, none with the others.
+  for (let i = 0; i < 3; i++) await page.locator('h1').click();
+  await page.waitForTimeout(200);
+  await check(page,['screen','screen']);
+  // A new visit to the prayer begins anew, and this time the touch helps.
+  await page.evaluate(() => { window.events = []; window.visible(false); window.visible(true); });
   await check(page,['screen']);
   await page.evaluate(() => { window.mode = ''; });
   await page.locator('h1').click();
