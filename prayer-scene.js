@@ -287,7 +287,13 @@ void main(){
       return r[kind]();
     }
     async function picture(url, transparent = false) {
-      const b = await createImageBitmap(await get(url, 'blob'), { premultiplyAlpha: transparent ? 'premultiply' : 'none' });
+      const img = new Image(), cancel = () => img.removeAttribute('src');
+      signal.addEventListener('abort', cancel);
+      img.src = url;
+      try { await img.decode(); }
+      finally { signal.removeEventListener('abort', cancel); }
+      signal.throwIfAborted();
+      const b = await createImageBitmap(img, { premultiplyAlpha: transparent ? 'premultiply' : 'none' });
       if (signal.aborted) b.close(); else pictures.add(b);
       return b;
     }

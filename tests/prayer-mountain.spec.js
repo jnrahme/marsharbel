@@ -215,9 +215,12 @@ function instrument({ parallel = false, save = false, held = false, replay = fal
   line.saveData = save;
   Object.defineProperty(navigator, 'connection', { value: line });
   const bitmap = window.createImageBitmap.bind(window);
-  window.createImageBitmap = (blob, options) => {
+  window.createImageBitmap = (source, options) => {
+    // WebKit can lose the origin of an implicit blob URL when rotation
+    // finishes during a navigation. Textures must decode at their own URL.
+    if (source instanceof Blob) glState.events.push('document-bound bitmap');
     glState.textures.push(options?.premultiplyAlpha);
-    return bitmap(blob, options);
+    return bitmap(source, options);
   };
   let busy = false;
   const gl = new Proxy({}, {
@@ -1210,15 +1213,10 @@ for (const type of [chromium, firefox, webkit]) {
       let taps;
       await page.exposeFunction('recordChoice', (...args) => taps.push(args));
       await page.addInitScript(() => {
-        const masks = new WeakSet(), blob = Response.prototype.blob, bitmap = window.createImageBitmap;
-        Response.prototype.blob = async function () {
-          const value = await blob.call(this);
-          if (this.url.endsWith('-mask.webp')) masks.add(value);
-          return value;
-        };
+        const bitmap = window.createImageBitmap;
         window.createImageBitmap = async (...args) => {
           const image = await bitmap(...args);
-          if (masks.has(args[0])) await new Promise(resolve => { window.releaseMask = resolve; });
+          if (args[0].currentSrc.endsWith('-mask.webp')) await new Promise(resolve => { window.releaseMask = resolve; });
           return image;
         };
         document.addEventListener('click', e => {
