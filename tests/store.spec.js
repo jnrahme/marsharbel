@@ -2224,6 +2224,7 @@ test('the live clothes wear what the page has chosen, side for side', async ({ p
   await adult.locator('select').selectOption('iron');
   await expect.poll(async () => Object.values((await book(page, 'clothing')).wear).map(w => w[1])).toEqual(pieces.map(kind => kind + '/iron'));
   await adult.locator('.collection-zoom').click();
+  await expect(adult.locator('.collection-zoom')).toBeFocused();
   await expect.poll(async () => !!(await book(page, 'clothing')).near).toBe(true);
   await page.keyboard.press('Escape');
   await expect.poll(async () => (await book(page, 'clothing')).near).toBe(0);

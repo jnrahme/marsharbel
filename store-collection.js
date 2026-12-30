@@ -92,9 +92,8 @@ window.storeGlide = (from, place, bag, still) => {
     }
     async function readImage() {
       if (this !== image) return;
-      const model = image.dataset.view === 'model';
       let missing = image.complete && !image.naturalWidth;
-      if (model && !missing) {
+      if (image.dataset.view === 'model' && !missing) {
         image.hidden = zoom.hidden = true;
         loading.hidden = false;
         error.hidden = true;
@@ -146,15 +145,17 @@ window.storeGlide = (from, place, bag, still) => {
       show();
     });
     pattern.onchange = () => show();
-    zoom.onclick = () => enlarge(zoom.getAttribute('aria-pressed') !== 'true');
+    zoom.onclick = () => {
+      zoom.focus({ preventScroll: true });
+      enlarge(zoom.getAttribute('aria-pressed') !== 'true');
+    };
     section.addEventListener('keydown', e => {
       if (e.key === 'Escape' && !e.defaultPrevented) enlarge(false);
     });
     function restore(initial = false) {
       const saved = history.state?.[section.id];
       const current = initial ? defaults : image.dataset;
-      const valid = views.find(({ dataset: d }) => d.piece === saved?.piece && d.pattern === saved.pattern && d.view === saved.view);
-      const choice = valid?.dataset || current;
+      const choice = views.find(({ dataset: d }) => d.piece === saved?.piece && d.pattern === saved.pattern && d.view === saved.view)?.dataset || current;
       piece = link()?.dataset.piece || choice.piece;
       pattern.value = choice.pattern;
       if (initial || piece !== current.piece || choice.pattern !== current.pattern || choice.view !== current.view) {
