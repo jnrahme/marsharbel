@@ -24,6 +24,15 @@ class LastingRulesTest(unittest.TestCase):
     def test_the_design_keeps_its_rules(self):
         self.assertEqual(guard.lasting(ROOT), [])
 
+    def test_shared_feature_queries_keep_their_contents_under_review(self):
+        for question in ('selector(&) and (animation-composition: add)', 'not selector(&)', 'not selector(:nth-child(1 of a))'):
+            with self.subTest(question=question):
+                start = '@supports ' + question + ' { '
+                self.assertEqual(guard.css_problems(start + 'p { margin: 0; } }'), [])
+                self.assertTrue(guard.css_problems(start + 'p { color: red; } }'))
+        self.assertTrue(guard.css_problems('@supports selector(&) { p { margin: 0; } }'))
+        self.assertTrue(guard.css_problems('p { color: selector(&); }'))
+
     def test_hidden_faded_and_moving_words_are_found(self):
         for rule in ('main p { display: none; }', 'main p { DISPLAY: NONE; }', '@media print { main p { display: none } }', 'main p { visibility: hidden; }', 'main p { opacity: 0; }',
                      'main p { opacity: .3; }', 'main p { font-size: 0; }', 'main { direction: ltr; }', 'main { unicode-bidi: bidi-override; }', 'main p { font: 1rem Arial; }',

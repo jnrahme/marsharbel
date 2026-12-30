@@ -142,6 +142,10 @@ NOT_COLORS = {'.86,1.12,.34', '0.,1.6,0.', '0.,.34,0.', '.34,.69,.635', '.6,1.8,
 
 def css_problems(text):
     bare = re.sub(r'/\*.*?\*/|"[^"]*"|\'[^\']*\'', ' ', text, flags=re.S).lower()
+    # Only the shared header and sky feature queries. Inspect every declaration
+    # inside them, including in older engines' fallback rules.
+    bare = re.sub(r'@supports (?:selector\(&\) and \(animation-composition: add\)|not selector\((?:&|:nth-child\(1 of a\))\)) (?=\{)',
+                  '@supports ', bare)
     found = ['uses a backslash, which can disguise a name'] if '\\' in bare else []
     for name in set(re.findall(r'([a-z][a-z0-9-]*)\(', bare)) - CSS_FUNCTIONS:
         found.append(f'uses {name}(), which this guard does not know')
