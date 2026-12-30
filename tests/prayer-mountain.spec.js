@@ -2682,7 +2682,15 @@ test('reading the preference alone never adds a motion control to a refused scen
 
 test('scrolling away completes the moment without displacing the prayer being read', async ({ page }) => {
   await waitingWell(page);
-  await page.evaluate(() => card.step(4250));
+  await page.evaluate(() => {
+    // The recording card holds a single frame in place of a real rAF.
+    const cancel = window.cancelAnimationFrame;
+    window.cancelAnimationFrame = id => {
+      if (id === 999999) card.step = null;
+      else cancel(id);
+    };
+    card.step(4250);
+  });
   const before = await page.evaluate(readingPosition);
   await page.evaluate(() => document.querySelector('.prayer-finder-card h3')
     .scrollIntoView({ behavior: 'instant', block: 'center' }));
@@ -2690,7 +2698,14 @@ test('scrolling away completes the moment without displacing the prayer being re
   await expect(page.locator('.pv-verse')).toBeVisible();
   expect(await page.evaluate(readingPosition)).toEqual(reading);
   expect(reading[1]).toBe(before[1]);
-  await page.evaluate(() => { card.step = null; scrollTo({ top: 0, behavior: 'instant' }); });
+  // At 1920×1080 the water has gone but the last strip of rock is still
+  // in view. Check that the renderer actually pauses before testing resume.
+  await page.evaluate(() => {
+    const bottom = document.querySelector('.pv-art').getBoundingClientRect().bottom;
+    if (bottom >= 0) scrollBy({ top: bottom + 2, behavior: 'instant' });
+  });
+  await page.waitForFunction(() => card.step === null);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForFunction(() => !!card.step);
   expect(await page.evaluate(() => { card.step(4800); return window.__VALLEY_STATE__.well; })).toBe(11);
   await expect(page.locator('.pv-bless-btn')).toBeVisible();
