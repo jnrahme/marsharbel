@@ -377,7 +377,7 @@ def valley_look_problems(part):
             found.append(f'adds or erases words: {where}')
         if re.fullmatch(r'(font-size|(max-)?(height|width|block-size|inline-size)): 0(?![.\d])\D*', f'{prop}: {value}'):
             found.append(f'makes words vanish: {where}')
-        if prop == 'order' and not ('@media (max-height: 559px)' in parents and
+        if prop == 'order' and not ('@media (max-height: 439px), (max-height: 559px) and (orientation: landscape)' in parents and
                                     (selector, value) in {('.pv-art', '1'), ('.pv-blessing', '2')}):
             found.append(f'reorders words: {where}')
         if prop.startswith('mask') and not (prop == 'mask-image' and selector in ('.pv-art', '.pv-head::before', '.pv-cave:not(.pv-flow-only) span::before')):

@@ -236,7 +236,7 @@ window.scPrayerWell = (stage, wake) => {
     styled() {
       return new Promise(resolve => {
         function check() {
-          const ready = getComputedStyle(stage).getPropertyValue('--art-height');
+          const ready = getComputedStyle(stage).getPropertyValue('--H');
           if (!ready && document.readyState !== 'complete') return;
           removeEventListener('load', check, true);
           removeEventListener('error', check, true);

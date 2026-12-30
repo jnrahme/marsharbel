@@ -109,6 +109,7 @@ class LastingRulesTest(unittest.TestCase):
                 self.assertTrue(guard.valley_look_problems(rule))
         for rule in (
             '.pv-picture { background: url(/media/prayer/valley-first-wide.avif); }',
+            '@media (max-height: 439px), (max-height: 559px) and (orientation: landscape) { .pv-art { order: 1; } }',
             '.pv-stage.can-fade .pv-plate { transition: opacity .38s; }', '.pv-head { color: #fff8e6; }',
             '.is-live .pv-cave i { transform: var(--drift); }',
         ):

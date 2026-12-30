@@ -6,7 +6,7 @@ const { join } = require('node:path');
 const file = name => join(__dirname, '..', name);
 const route = '/prayer-library';
 const { prefixes, paths, languages } = require('./helpers/prayer-valley');
-const sizes = [[320, 568], [360, 740], [390, 664], [390, 844], [430, 932], [480, 860], [481, 860], [680, 960],
+const sizes = [[320, 568], [360, 512], [375, 548], [360, 740], [390, 664], [390, 844], [430, 932], [480, 860], [481, 860], [680, 960],
   [681, 960], [600, 960], [768, 1024], [820, 1180], [834, 1194], [912, 1368], [1024, 1366],
   [844, 390], [768, 600], [900, 600], [1024, 768], [1100, 620], [1366, 768], [1920, 1080]];
 async function local(context) {
@@ -108,8 +108,10 @@ function measure(open) {
   const phone = innerWidth <= 480;
   const tall = phone || (innerWidth <= 1087 && innerHeight >= innerWidth);
   const scale = parseFloat(getComputedStyle($('.prayer-valley')).fontSize);
-  const intended = innerHeight >= 560 && (tall || innerWidth >= 896) && innerWidth / scale >= (tall ? 18.5 : 31);
+  const enough = innerHeight >= 560 || innerHeight >= 440 && innerHeight >= innerWidth;
+  const intended = enough && (tall || innerWidth >= 896) && innerWidth / scale >= (tall ? 18.5 : 31);
   if (overlay !== intended) problems.push('wrong layout');
+  if (!enough && box(heading).bottom > art.top) problems.push('title must come first');
   if (links.length !== 12 || new Set(links.map(a => a.pathname)).size !== 12) problems.push('missing caves');
   const typography = new Set([...document.querySelectorAll('.pv-head h1,.kicker,.pv-head button,.pv-cave,summary,.pv-verse,.pv-verse cite,.pv-caption')]
     .filter(e => e.closest('.prayer-valley') && e.offsetWidth).map(e => parseFloat(getComputedStyle(e).fontSize)));
@@ -3177,3 +3179,17 @@ for (const delay of ['window load', 'a second tab', 'the ring entering view']) {
     expect(await page.evaluate(() => window.__VALLEY_STATE__.well)).toBeGreaterThanOrEqual(10);
   });
 }
+
+test('low split windows keep the names above the picture up to the portrait boundary', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(route);
+  for (const [width, height] of [[360, 400], [360, 439], [734, 343], [360, 440], [375, 548]]) {
+    await page.setViewportSize({ width, height });
+    await expect.poll(() => page.evaluate(() => {
+      const head = document.querySelector('.pv-head'), art = document.querySelector('.pv-art');
+      const caves = document.querySelector('.pv-caves');
+      return getComputedStyle(head).position === 'absolute' ? 'overlay' :
+        caves.getBoundingClientRect().bottom <= art.getBoundingClientRect().top ? 'first' : 'after';
+    })).toBe(height < 440 ? 'first' : 'overlay');
+  }
+});

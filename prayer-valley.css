@@ -28,7 +28,7 @@
     contain: layout;
     overflow: clip;
   }
-  @media (max-height: 559px) {
+  @media (max-height: 439px), (max-height: 559px) and (orientation: landscape) {
     .pv-stage { display: flex; flex-direction: column; }
     .pv-art { order: 1; }
     @container valley (width >= 47em) {
@@ -186,7 +186,7 @@
     border: 1px solid #d3b26e8c;
   }
 
-  @media (min-height: 560px) {
+  @media (min-height: 560px), (min-height: 440px) and (orientation: portrait) {
     @container placed (min-width: 0px) {
       .pv-stage:not(.is-waiting) {
         display: grid; grid-template-columns: 100%; padding: 0;
@@ -271,7 +271,7 @@
     .pv-stage:not([data-frame]) .pv-cave i { --x: var(--tx); --y: var(--ty); --width: var(--tw); --height: var(--th); }
     .pv-cave { font-size: .875rem; }
     @container valley (min-width: 31em) { .pv-cave { font-size: 1rem; } }
-    @media (min-height: 560px) {
+    @media (min-height: 560px), (min-height: 440px) and (orientation: portrait) {
       @container valley (min-width: 18.5em) {
         .pv-figure { container-type: inline-size; }
         .pv-stage { --art-height: min(177.68vw, max(154vw, 136.6vw + 1.17 * var(--sc-top, 60px) + 40px)); }
