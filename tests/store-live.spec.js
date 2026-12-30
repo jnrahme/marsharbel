@@ -632,6 +632,7 @@ async function measurePrint(at, piece, design, view, crop, rear = 0, composed = 
         const error = total / (3 * pairs.length);
         if (error < best.error) best = { error, correlation: ab / (Math.sqrt(aa * bb) || 1) };
       }
+      if (!Number.isFinite(best.error)) throw new Error('The reference window fell outside the visible photograph');
       return { error: +best.error.toFixed(2), correlation: +best.correlation.toFixed(2) };
     }
     return { ...compare(3), flipped: compare(4).error };
@@ -780,10 +781,9 @@ test('a repeated frame timestamp never empties the jacket hook', async ({}, info
 });
 
 test('the visor continues out of the sweatband, with a peg under the crown and room beside it', async ({}, info) => {
-  const at = await open(info, WIDE, 'printed-joggers', { before: atRest }), { section } = at;
-  await expect.poll(async () => (await seen(at)).length, { timeout: 10000 }).toBe(5);
-  await section.locator('button[data-piece="pants"]').click();
+  const at = await open(info, WIDE, 'joggers', { before: atRest }), { section } = at;
   await wears(at, 'pants/charbel');
+  await expect.poll(async () => (await seen(at)).length, { timeout: 10000 }).toBe(5);
   const settled = () => section.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
   await settled();
   // From the joggers, black material must cross every vertical slice from crown to tip,
@@ -1142,6 +1142,8 @@ for (const width of [320,390,1366]) for (const hash of width === 1366 ? ['clothi
     try {
       const { section } = at;
       await expect(section).toHaveClass(/is-live/, { timeout: 12000 });
+      // The synthetic button clicks below have no pointerdown to release the initial anchor.
+      await at.page.keyboard.press('Shift');
       const entries = zoomStudies[hash];
       for (const [piece, design, view, crop, flips = 0] of width === 1366 ? entries.slice(0,2) : entries) {
         const name = [width,piece,design,view].join(' ');
