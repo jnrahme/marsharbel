@@ -139,15 +139,30 @@ COLOR_NAMES = set('''aliceblue antiquewhite aqua aquamarine azure beige bisque b
 NOT_COLORS = {'.86,1.12,.34', '0.,1.6,0.', '0.,.34,0.', '.34,.69,.635', '.6,1.8,1.32', '.24,.6,2.4'}
 
 
+def without_fallback_condition(css, selector):
+    """Omit one exact feature test from the function scan, keeping its entire block."""
+    expected = f'@supports not selector({selector})'
+    start, parents = 0, []
+    for mark in re.finditer(r'[{};]', css):
+        if mark[0] == '{':
+            header = css[start:mark.start()].strip()
+            if header == expected and all(parent.startswith('@media ') for parent in parents):
+                return css[:start] + '@supports ' + css[mark.start():]
+            parents.append(header)
+        elif mark[0] == '}':
+            if not parents:
+                break
+            parents.pop()
+        start = mark.end()
+    return css
+
+
 def css_problems(text, *, fallback_selector=None):
-    bare = re.sub(r'/\*.*?\*/|"[^"]*"|\'[^\']*\'', ' ', text, flags=re.S).lower()
+    # A comment separates tokens, but a quoted token must still disqualify a feature test.
+    masked = re.sub(r'/\*.*?\*/|"[^"]*"|\'[^\']*\'', lambda m: ' ' if m[0].startswith('/') else '""', text, flags=re.S).lower()
+    bare = masked.replace('""', ' ')
     found = ['uses a backslash, which can disguise a name'] if '\\' in bare else []
-    # Only the complete negative @supports condition for this sheet is a feature test.
-    # Keep the block and every other selector() call in the function scan.
-    scan = bare
-    if fallback_selector:
-        probe = r'(^|[{};])\s*@supports\s+not\s+selector\(' + re.escape(fallback_selector) + r'\)(?=\s*\{)'
-        scan = re.sub(probe, r'\1@supports', bare)
+    scan = without_fallback_condition(masked, fallback_selector) if fallback_selector else bare
     for name in set(re.findall(r'([a-z][a-z0-9-]*)\(', scan)) - CSS_FUNCTIONS:
         found.append(f'uses {name}(), which this guard does not know')
     for value in re.findall(r'rgba?\(([^)]*)\)', bare):

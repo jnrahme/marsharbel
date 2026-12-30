@@ -34,8 +34,10 @@ class LastingRulesTest(unittest.TestCase):
         self.assertTrue(guard.css_problems(nesting))  # No general exception for selector().
         for extra in ('p { --x: selector(&); }', '@supports selector(&) {}',
                       '@supports not selector(.other) {}', '@supports not selector(&) and (display: grid) {}',
-                      'p { --x: @supports not selector(&) {} }'):
+                      '@supports not selector(&) "unexpected" {}', 'p { --x: @supports not selector(&) {} }',
+                      'p { --x: {\n@supports not selector(&) {}\n}; }'):
             with self.subTest(extra=extra):
+                self.assertTrue(guard.css_problems(extra, fallback_selector='&'))
                 self.assertTrue(guard.css_problems(nesting + extra, fallback_selector='&'))
         for body in ('color: red;', 'color: unknown();', 'background: url(other);', 'visibility: hidden;'):
             with self.subTest(body=body):

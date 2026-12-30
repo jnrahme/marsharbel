@@ -714,4 +714,4 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 
 ## Browser fallbacks in the design check (2026-12-30)
 
-The design check rejected the nesting test in `vigil.css` and the filtered child count in `styles.css` as unknown functions. This blocked unrelated pushes. Check each complete `@supports` condition in its own sheet and keep scanning the body. Run `python3 scripts/qa/test_design_parity.py` with a valid fallback and deliberate violations in the same sheet.
+The design check rejected the nesting test in `vigil.css` and the filtered child count in `styles.css` as unknown functions. This blocked unrelated pushes. Check each complete `@supports` condition in its own sheet and keep scanning the body. A quoted token still counts, and braces inside a custom property do not start a group of rules. Run `python3 scripts/qa/test_design_parity.py` with a valid fallback and deliberate violations in the same sheet.
