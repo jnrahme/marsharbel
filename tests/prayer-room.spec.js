@@ -717,7 +717,7 @@ for (let part = 0; part < PARTS; part++) test(`no title and no small line has an
     });
     test.skip(!stands, 'no Times or Arial of any kind on this computer');
     for (const width of [320, 344, 360, 375, 390, 412, 430, 600, 768, 1024, 1366]) {
-      await page.setViewportSize({ width, height: 844 });
+      await page.setViewportSize({ width, height: 844 }); await page.evaluate(() => new Promise(r => { requestAnimationFrame(() => requestAnimationFrame(r)); })); // The rules for the new width count from the next picture on.
       const [real, late] = await page.evaluate(() => { const s = document.getElementById('late'), get = () => ['.kicker', 'h1'].map(q => { const e = document.querySelector('main > .hero > ' + q); return e ? Math.round(e.getBoundingClientRect().height) : 0; }); s.media = 'not all'; const a = get(); s.media = 'all'; const b = get(); s.media = 'not all'; return [a, b]; }); seen++;
       if (real.some((h, i) => Math.abs(h - late[i]) > 3)) bad.push(`${route}, ${width} px: ${late} instead of ${real}`);
     }
