@@ -1,7 +1,6 @@
-/* The light of the store: scStore3D.can(), .vigil(hour), .rooms(canvas, { room, view }), .thing(canvas, { handle, size, room }).
-   Both give ready() -> Promise (false: keep the still), light(0 morning .. 1 vigil, null as in the still), hour(h), pause, play, destroy, onLost.
-   hour() first follows the clock, softly; another hour later is the switch. Rooms: pointer(x, y), scroll(p), glow(handle).
-   Things: turn(yaw, tilt) in radians, zoom(.75..2.6), side('front' | 'back'), size('15 oz'). */
+/* scStore3D.rooms and .thing share ready(), light(), hour(), pause(), play(), destroy() and onLost.
+   If ready() resolves false, keep the photograph. Use light(0) for morning, light(1) for vigil.
+   Rooms take pointer, scroll and glow. Things take turn (radians), zoom, side and size. */
 (() => {
   const { PI, sin, cos, exp, abs, min, max, round, hypot } = Math, IDLE = 45000, SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
   const clamp = (v, a, b) => max(a, min(b, v)), mix = (a, b, k) => a + (b - a) * k, ease = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }, near = (rate, dt) => 1 - exp(-rate * dt);
@@ -35,7 +34,7 @@
   // ---- Size, frames and rest of a canvas
   const owners = new Map();
   function stage(canvas, api, draw, busy) {
-    const s = { t: 0, live: 0, w: 2, h: 2, px: 1, bin: [], gl: null }, still = matchMedia('(prefers-reduced-motion:reduce)'), signs = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'scroll', 'touchmove'];
+    const s = { t: 0, live: 0, w: 2, h: 2, px: 1, bin: [], gl: null }, still = window.scMotion?.() || matchMedia('(prefers-reduced-motion:reduce)'), signs = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'scroll', 'touchmove'];
     let raf = 0, last = 0, seen = true, held = false, since = performance.now(), box = [canvas.clientWidth, canvas.clientHeight], n = 0, sum = 0, was = 0, fine = 1, good = 0;
     const awake = () => s.gl && !s.dead && !held && seen && !document.hidden;
     // Slow frames get fewer points, unless that does not help.
@@ -57,10 +56,10 @@
       if (last) pace(gap);
       s.real = min(gap, .5); // Lights and rests follow the clock, also where one picture takes half a second.
       last = now; s.t += dt; s.live = s.still ? 0 : clamp(s.live + (rest ? -.8 * s.real : .9 * dt), 0, 1); s.paint(dt); s.real = 0;
-      if (busy() || (!s.still && (!rest || s.live))) raf = requestAnimationFrame(frame); else last = 0;
+      if (!s.still && (busy() || !rest || s.live)) raf = requestAnimationFrame(frame); else last = 0;
     }
-    const hush = () => { cancelAnimationFrame(raf); raf = last = 0; }, wake = s.wake = () => { since = performance.now(); if (!raf && awake()) raf = requestAnimationFrame(frame); };
-    const hidden = () => document.hidden ? hush() : wake(), calm = () => { s.still = still.matches; if (awake()) s.paint(0); wake(); };
+    const hush = () => { cancelAnimationFrame(raf); raf = last = 0; }, wake = s.wake = e => { if (s.still && e?.type) return; since = performance.now(); if (!raf && awake()) raf = requestAnimationFrame(frame); };
+    const hidden = () => document.hidden ? hush() : wake(), calm = () => { hush(); s.still = still.matches; if (awake()) s.paint(0); if (!s.still) wake(); };
     const lost = e => { e.preventDefault(); hush(); if (s.gl) s.gl.made = null; s.gl = null; canvas.style.visibility = 'hidden'; api.onLost?.(e); };
     const io = new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; if (seen) wake(); else hush(); }), ro = new ResizeObserver(l => { const r = l.at(-1).contentRect; box = [r.width, r.height]; if (awake() && !raf) s.paint(0); });
     owners.get(canvas)?.destroy(); owners.forEach((a, c) => { if (!a && !c.isConnected) { owners.delete(c); release(c); } }); owners.set(canvas, api); // canvases that left the page
@@ -127,8 +126,7 @@ float noise(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(hash(i)
 vec4 shown(vec3 c){vec2 p=gl_FragCoord.xy;return vec4(agx(c)+(hash(p)-hash(p+71.7))/255.,1);}
 `;
 
-  // =====================================================================================
-  // THE LIVING ROOM. Day and fire are added as light and graded; the eye moves a little inside the depth picture.
+  // Room lighting and depth.
   // uView cover, eye | uT time, alive, aspect, still depth | uN flames, steams, beams, hearths | uP, uQ piece under the finger
   // uA flame: foot, height, depth | uB brightness, lean, stretch, time | uS steam | uW beams | uE hearths | uK sparks
   const ROOM = COMMON + `
@@ -243,17 +241,18 @@ void main(){
     };
     api.hour = clock(h => go(h === null ? asIs : tint(h, asIs), 3.2), h => go(h === null ? asIs : tint(h, mood(0)), .65));
     api.pointer = (x, y) => {
+      if (s.still) return;
       x = clamp(+x || 0, -1, 1); y = clamp(+y || 0, -1, 1);
       const t = performance.now(), dt = hand ? max(8, t - hand[2]) / 1000 : 1; // a quick hand moves the air
       if (dt < .2) flames.forEach(f => { const dx = f.x - (x + 1) / 2, dy = f.y - .05 - (y + 1) / 2; f.v += clamp((x - hand[0]) / dt, -9, 9) * .42 * exp(-(dx * dx + dy * dy) * 34) * min(1, dt * 60); });
       hand = [x, y, t]; aim[0] = x; aim[1] = y; s.wake();
     };
-    api.scroll = p => { p = clamp(+p || 0, -1, 1); gust = clamp(gust + (p - aim[2]) * 1.2, -.5, .5); aim[2] = p; s.wake(); };
-    api.glow = handle => { const b = boxes.find(q => q.handle === handle); if (b) held = b; want = b ? 1 : 0; s.wake(); };
+    api.scroll = p => { if (s.still) return; p = clamp(+p || 0, -1, 1); gust = clamp(gust + (p - aim[2]) * 1.2, -.5, .5); aim[2] = p; s.wake(); };
+    api.glow = handle => { if (s.still) return; const b = boxes.find(q => q.handle === handle); if (b) held = b; want = b ? 1 : 0; s.wake(); };
 
     function draw(dt) {
       const { gl, t, still } = s, live = still ? 0 : s.live, c = canvas.width / canvas.height;
-      if (k < 1) { k = min(1, k + (s.real || dt) / span); const q = ease(0, 1, k), blend = n => from[n].map((v, i) => mix(v, to[n][i], q)); now = { d: blend('d'), f: blend('f') }; }
+      if (k < 1) { k = s.still ? 1 : min(1, k + (s.real || dt) / span); const q = ease(0, 1, k), blend = n => from[n].map((v, i) => mix(v, to[n][i], q)); now = { d: blend('d'), f: blend('f') }; }
       const f = still ? 1 : near(4.2, dt); shine += (want - shine) * near(9, dt); gust *= exp(-3 * dt);
       const pull = room === 'morning' ? .0065 * live * (1 - ease(.65, 4, t)) : 0;
       eye[0] += ((still ? 0 : aim[0] * .0125 + pull) - eye[0]) * f;
@@ -297,10 +296,8 @@ void main(){
     return api;
   }
 
-  // =====================================================================================
-  // THE THING IN YOUR HAND. At rest it is its own path-traced picture (shots/<handle>.webp): lens, pose and lamps are those of the shot, so the still and
-  // the living thing are one. As soon as something moves or the light changes, the same place without the piece (places/<handle>.webp) steps in, and the light
-  // that falls on its stone now is set against the light that fell when it was empty. Centimetres; x right, y up, z to the viewer.
+  // Match shots/<handle>.webp at rest. In motion, relight places/<handle>.webp
+  // relative to the empty ledge. Coordinates in cm, x right, y up, z towards the viewer.
   // Cloth: the straps twist on their peg, the hem follows late. uBend late hem, wave, time, bow | uSize foot, height, turn of the bag
   const BEND = `
 uniform vec4 uBend,uSize,uBall;uniform mat3 uR;uniform vec3 uAt,uGrow;layout(location=0) in vec3 aP;
@@ -411,7 +408,7 @@ void main(){
   o=shown(c*(1.+uHow.x+uHow.y*min(warm,1.)));
 }`;
 
-  // The lamps of the shots (render/shots.py): place in widths of the picture, half width, light on white, share for the stone | air, light from the ledge, light in the glaze | two strips beside the mugs
+  // render/shots.py units are frame widths. Lamps give position, half width, white light and stone share.
   const ROOMS = {
     morning: { lamps: [[-663, 500, 557, .0096, 2.29, 1.75, 1.14, 1], [3.6, 2, 4, .27, .097, .083, .066, 1]], air: [.2, .22, .25], floor: [.74, .67, .58], dusk: .6, glass: [.19, .17, .16], strips: [[-1, 124, 3.65, .2, 13.7, 5.7, 5.1, 4.3], [1, 132, 2.73, .5, 11.8, 1.1, 1.2, 1.3]] },
     candle: { lamps: [[-2.6, 2.9, 4.6, .19, 1.1, .86, .59, .3], [3.6, 1.6, 2.6, .17, .32, .21, .12, 1]], air: [.029, .015, .006], floor: [.1, .052, 0], glass: [.035, .019, .009], strips: [[-1, 121.5, 2.96, -.5, 13.2, 8.5, 4, 1.1], [1, 126, 2.73, -.5, 12.7, 6.7, 2.9, .74]] },
@@ -486,16 +483,23 @@ void main(){
       grow = s.still ? 1 : 0; ghost = .9; if (s.still) s.paint(0); s.wake();
     }
 
-    // ---- The hand: the thing has weight, runs on when let go, and comes to rest softly.
+    // Inertia after release.
     function move(dt) {
       const was = yaw, front = side('front'), sheet = flat || cloth;
-      if (k < 1) { k = min(1, k + (s.real || dt) / span); const f = ease(0, 1, k); now = {}; for (const q in own) now[q] = mix(last[q], to[q], f); }
+      if (k < 1) { k = s.still ? 1 : min(1, k + (s.real || dt) / span); const f = ease(0, 1, k); now = {}; for (const q in own) now[q] = mix(last[q], to[q], f); }
+      if (s.still) {
+        yaw = aim = (way ? way.b : aim) + pend[0];
+        tilt = aimT = way ? 0 : clamp(aimT + pend[1], -.56, .56);
+        way = null; zoom = aimZ; hello = 9; grow = 1;
+        pend[0] = pend[1] = ghost = spin = spinT = bend = bendV = swing = swingV = 0;
+        return;
+      }
       if (!dt) return;
       hello += dt; grow = min(1, grow + dt / .55); ghost = max(0, ghost - dt); touch += dt;
       if (pend[0] || pend[1]) {
         spin = mix(spin, clamp(pend[0] / dt, -14, 14), .4); spinT = mix(spinT, clamp(pend[1] / dt, -8, 8), .4);
         aim += pend[0] * (cloth && abs(aim - front) > 3.3 && (aim - front) * pend[0] > 0 ? .25 : 1); aimT += pend[1] * (abs(aimT) > .5 && aimT * pend[1] > 0 ? .3 : 1); pend = [0, 0];
-      } else if (touch > .05) { aim += spin * dt; aimT += spinT * dt; const f = exp(-(s.still ? 14 : flat ? 7 : cloth ? 6 : 4.6) * dt); spin *= f; spinT *= f * f; }
+      } else if (touch > .05) { aim += spin * dt; aimT += spinT * dt; const f = exp(-(flat ? 7 : cloth ? 6 : 4.6) * dt); spin *= f; spinT *= f * f; }
       if (abs(aimT) > .56) { aimT += (.56 * Math.sign(aimT) - aimT) * near(11, dt); spinT *= exp(-20 * dt); }
       if (cloth && abs(aim - front) > 3.4) { aim += (3.4 * Math.sign(aim - front) + front - aim) * near(7, dt); spin *= exp(-14 * dt); } // the straps can only be wound so far
       if (touch > .12 && sheet && abs(spin) < 1.2) { const e = wrap(aim - front), h = abs(e) > PI / 2 ? wrap(e - PI) : e; if (abs(h) > .95) aim -= (h - .95 * Math.sign(h)) * near(3.2, dt); } // a sheet never rests on its edge
@@ -510,13 +514,13 @@ void main(){
       if (!mesh) return; move(dt);
       const { t, w: W, h: H } = s, live = s.still ? 0 : s.live, m = mesh, [fw, ml, py, el, wall,, lean, roll, foot, ahead] = lens, mh = ml || home.hi[1] / 2, rad = PI / 180, late = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3), F = n => new Float32Array(n), rest = side('front');
       const size = m.half.map((v, i) => mix(from[i], 1, late(grow))), low = m.lo[1] * size[1], high = m.hi[1] * size[1] - low, wide = max(m.hi[0], -m.lo[0], m.hi[2], -m.lo[2]) * size[0];
-      // It comes to the hand with one small welcoming turn. A leaning sheet leaves its wall as soon as it turns.
+      // A leaning sheet lifts off the wall when it turns.
       const h = max(0, hello), wave = s.still ? 0 : exp(-2.2 * h) * sin(2.6 * h) * 2.73, a = yaw - .28 * wave, off = abs(sin(a - rest)), free = flat ? ease(0, .3, hypot(wrap(a - rest), tilt)) : 1;
       const tl = clamp(tilt, -.62, .62) * (cloth ? .3 : 1) + (cloth ? -.10 * off : lean * rad * (1 - free)), sw = cloth ? swing : roll * rad * (1 - free);
       const c1 = cos(cloth ? 0 : a), s1 = sin(cloth ? 0 : a), c2 = cos(tl), s2 = sin(tl), c3 = cos(sw), s3 = sin(sw), Q = [c1 * c3 - s1 * s2 * s3, c1 * s3 + s1 * s2 * c3, -s1 * c2, -c2 * s3, c2 * c3, s2, s1 * c3 + c1 * s2 * s3, s1 * s3 - c1 * s2 * c3, c1 * c2];
       const up = cloth ? 0 : (lift * .012 + wave * .03 * (flat ? free : 1)) * high + (flat ? free * .02 * high : high / 2 * c2 + min(wide, m.size[0] / 2) * abs(s2) - high / 2), py0 = cloth ? high : high / 2, y0 = foot + (flat ? (home.hi[1] - high) / 2 * (lens === LENS.sticker) : 0) + up;
       const pin = flat ? [Q[3] * py0, y0 + Q[4] * py0, ahead + Q[5] * py0 * (1 - free) + free * max(0, wide * off - wall + 1.5)] : [0, y0 + py0, 0], at = pin.map((v, i) => v - Q[3 + i] * (low + py0)), mid = low + high / 2, ball = at.map((v, i) => v + Q[3 + i] * mid).concat(hypot(wide, high / 2) * 1.04);
-      // The lens of the shot. The living picture lies exactly where the page shows the still, and goes on around it.
+      // Align the lens with the still.
       if (T.W !== W || T.H !== H) {
         const e = canvas.parentNode?.querySelector('.stage-still'), i = e?.offsetWidth ? e : canvas, a = i.getBoundingClientRect(), b = canvas.getBoundingClientRect(), c = getComputedStyle(i), p = c.objectPosition.split(' ').map(v => parseFloat(v) / 100), w = i.offsetWidth || 1, h = i.offsetHeight || 1, k = max(w / 960, h / 1200);
         T.W = W; T.H = H; T.melt = i === e && c.maskImage !== 'none' ? 1 : 0; T.frame = [b.width / 960 / k, b.height / 1200 / k, (b.left - (a.left + a.right - w) / 2 - (w - 960 * k) * p[0]) / 960 / k, (b.top - (a.top + a.bottom - h) / 2 - (h - 1200 * k) * p[1]) / 1200 / k];
@@ -526,7 +530,7 @@ void main(){
       const cx = .5, cy = clamp(py, f0[3], low0), z = fit / zoom, frame = [f0[0] * z, f0[1] * z, cx - (cx - f0[2]) * z, cy - (cy - (low0 - (low0 - f0[3]) * fit)) / zoom];
       const nf = D * .2, fr = D * 3, view = ([fw, fh, fx, fy]) => { const A = 2 * FOCUS / fw, B = 1.6 * FOCUS / fh, mx = (1 - 2 * fx) / fw - 1, my = 1 - 2 * (hy - fy) / fh, za = (fr + nf) / (fr - nf), V = F(16); V[0] = A; V[5] = B; V.set([-mx, -my, -za, -1, -A * eye[0] + mx * D, -B * eye[1] + my * D, za * D - 2 * fr * nf / (fr - nf), D], 8); return V; };
 
-      // The lamps of the shot, and those of the other half of the day.
+
       const S = fw / 1.55, L = F(24), X = F(24), Y = F(24), Z = F(24), C = F(24), E0 = F(24), one = lamps[0], two = lamps[1], moon = [.72, .87, 1.08].map(v => mix(1, v, now.m)), both = key => one[key].map((v, i) => v * now.o * moon[i] + two[key][i] * now.x);
       [...one.lamps, ...two.lamps].forEach(([x, y, z, w, r, g, b, share], i) => {
         const p = [x * S, y * S, z * S], q = p.map((v, j) => v - ball[j]), n = hypot(...q), d = unit(q), u = unit(cross([0, 1, 0], d)), e = [r, g, b].map((v, j) => v * (i < one.lamps.length ? now.o * moon[j] : now.x));
@@ -539,7 +543,7 @@ void main(){
       const { TRIANGLES: TRI, UNSIGNED_SHORT: US, FRAMEBUFFER: FB } = gl, pass = (fb, w, h) => { gl.bindFramebuffer(FB, fb); gl.viewport(0, 0, w, h); }, full = (i, o) => { gl.useProgram(P[i]); put(gl, P[i], o); gl.bindVertexArray(T.none); gl.drawArrays(TRI, 0, 3); };
       const moved = abs(a - rest) + abs(tl - (cloth ? 0 : lean * rad)) + abs(swing) + abs(bend) + abs(up) * .1 + abs(now.o - 1) + now.x + (m === home ? 0 : 1), sign = [a, tl, sw, bend, bendV, up, now.o, now.x, ...size, m.name].join();
 
-      // 1. what has moved throws new shadows, and other light falls on the stone
+      // Relight the stone.
       gl.disable(gl.BLEND);
       if (sign !== T.sign) {
         gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); gl.useProgram(P[1]); pass(T.shade, small * 3, small * 2); gl.clear(gl.DEPTH_BUFFER_BIT); put(gl, P[1], pose); gl.bindVertexArray(m.low);
@@ -547,7 +551,7 @@ void main(){
         gl.disable(gl.CULL_FACE); gl.disable(gl.DEPTH_TEST); pass(T.now, T.fw, T.fh); { const dusk = one.dusk || 1; full(3, { ...share, uAir: air.map(v => v * dusk), 'uD[0]': E0, uAir0: one.air.map(v => v * dusk), uFoot: [m.foot[0] * size[0], m.foot[1] * size[2], up, cloth ? 0 : prod.color === 'black' ? .8 : .5] }); }
         T.sign = sign;
       }
-      // 2. the thing, its picture, the outline of its former size
+      // Piece, print and previous outline.
       pass(null, W, H); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.clear(gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT); const V = view(frame);
       gl.useProgram(P[0]); put(gl, P[0], share); put(gl, P[0], pose); put(gl, P[0], { uVP: V, uLine: [0, W, H], uBreath: 1 + breath, uMean: T.mean, uGlass: both('glass'), uFloor: both('floor'), uUp: cloth ? [0, .7, .7] : [0, 1, 0], uBlack: one.black || 0 }); m.parts.forEach(p => piece(p, m));
       const fires = F(16); if (!s.still) for (let i = 0; i * 3 < T.fires.length; i++) fires.set([...T.fires.slice(i * 3, i * 3 + 3), live * (.10 * noise(t * .9 - i * .4) + .035 * noise(t * 4.3 + i * 7))], i * 4);

@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -557,6 +558,21 @@ class SharedLinkCreditTests(unittest.TestCase):
 
     def test_catalog_holds_only_the_one_label(self):
         self.assertEqual(_read_json_fc(ROOT/'locales/en/shared-links.json'), {'dailyPrayer': 'Daily prayer'})
+
+
+class JavaScriptWordingTests(unittest.TestCase):
+    def test_classic_and_module_wording(self):
+        extractor = ROOT / 'scripts/i18n/extract-js-text.mjs'
+        with tempfile.TemporaryDirectory() as folder:
+            script = Path(folder) / 'scene.js'
+            for prefix in ('', 'export '):
+                script.write_text(prefix + 'const label = "Stop the movement";')
+                words = subprocess.check_output(['node', extractor, script], text=True)
+                self.assertEqual(json.loads(words), ['Stop the movement'])
+            script.write_text('export const label = ;')
+            result = subprocess.run(['node', extractor, script], capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('SyntaxError', result.stderr)
 
 
 class EnglishFirstI18nPolicy(unittest.TestCase):

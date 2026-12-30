@@ -314,11 +314,9 @@ test('the first picture may fail after the window has turned, and the slowest fr
 
 test('the brake: made-up phones, and both scripts brake alike', async ({}, info) => {
   test.skip(info.project.name !== 'laptop', 'no page is needed');
-  // The rule is taken out of the scripts as it stands there and tried on phones that exist only as numbers.
-  const rule = f => { const s = readFileSync(at(f), 'utf8'), a = s.indexOf('const points = (l, a)'), b = s.indexOf('function frame(t)'); expect(a, f).toBeGreaterThan(0); return s.slice(a, b).trim(); };
-  expect(rule('prayer-room.js')).toBe(rule('living-sky.js'));
-  const start = readFileSync(at('living-sky.js'), 'utf8').match(/fine = 1, lv = 0.+?nap = \d+/)[0];
-  const make = new Function(`let ${start}, rest = 0; ${rule('living-sky.js')} return { judge, get fine() { return fine; } };`);
+  // Exercise the actual shared resolution governor independently of the five-second arrival.
+  const { resolution: make } = require('../scene-clock.js');
+  for (const file of ['prayer-room.js', 'living-sky.js']) expect(readFileSync(at(file), 'utf8')).toContain("import('/scene-clock.js')");
   const run = (gap, seconds = 60) => { const b = make(), log = [1]; let t = 0, sum = 0, n = 0; while (t < seconds) { const g = gap(b.fine ** 2, t); t += g; sum += Math.min(g, .2); if (++n === 45 || sum > 1.6) { b.judge(sum / n); n = sum = 0; if (b.fine !== log.at(-1)) log.push(b.fine); } } return { end: b.fine, log }; };
   const beat = ms => Math.ceil(ms / 16.7 - 1e-6) * .0167;
   expect(run(() => .0167).log, 'a fast phone is left alone').toEqual([1]);

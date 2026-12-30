@@ -31,7 +31,18 @@ const countFrames = page => page.addInitScript(() => {
   window.requestAnimationFrame = f => { if ((new Error().stack || '').includes('/vigil.js')) window.vigilFrames++; return real(f); };
 });
 const framesDuring = async (page, ms) => { const a = await page.evaluate(() => window.vigilFrames); await page.waitForTimeout(ms); return await page.evaluate(() => window.vigilFrames) - a; };
-const picture = page => page.evaluate(() => { const c = document.querySelector('.vg-canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let h = 0, on = 0; for (let i = 0; i < d.length; i += 4) { if (d[i + 3]) on++; h = (h * 31 + d[i] + d[i + 3]) | 0; } return { h, on }; });
+// The finished rosary can be either the 2D fallback or a WebGL canvas.
+// Read its pixels without asking the existing canvas to switch context types.
+const picture = page => page.evaluate(() => {
+  const source = document.querySelector('.vg-canvas'), canvas = document.createElement('canvas');
+  canvas.width = source.width; canvas.height = source.height;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(source, 0, 0);
+  const d = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  let h = 0, on = 0;
+  for (let i = 0; i < d.length; i += 4) { if (d[i + 3]) on++; h = (h * 31 + d[i] + d[i + 3]) | 0; }
+  return { h, on };
+});
 
 test('an error that a scene swallows is heard, and one that nobody caught too', async ({ page }) => {
   await page.route('**/vigil3d.js*', r => r.fulfill({ contentType: 'text/javascript', body: `
@@ -2647,6 +2658,9 @@ test('the page ends dark: no light line stands under the footer, whatever the he
 });
 
 test('less motion, or a lost engine, gives the page back as it was', async ({ page }) => {
+  // Isolate the candles on hardware too. A real cave adds its own 185vh
+  // above the prayer, then removes it when the visitor asks for stillness.
+  await page.context().route('**/vigil-cave.js*', r => r.abort());
   await waxStandIn(page);
   await page.route('**/vigil-candles.js*', r => r.abort());
   await page.goto('/');
@@ -2657,7 +2671,7 @@ test('less motion, or a lost engine, gives the page back as it was', async ({ pa
   await page.emulateMedia({ media: 'print' });
   const paper = await spaces();
   await page.emulateMedia({ media: null });
-  for (const end of ['motion', 'lost']) {
+  for (const end of ['motion', 'lost', 'button']) {
     await page.unrouteAll({ behavior: 'ignoreErrors' });
     await arrive(page);
     expect(await height(page)).toBeGreaterThan(before + 300);
@@ -2666,6 +2680,7 @@ test('less motion, or a lost engine, gives the page back as it was', async ({ pa
     await expect(page.locator('.vg-candles')).toBeHidden();
     await page.emulateMedia({ media: null });
     if (end === 'motion') await page.emulateMedia({ reducedMotion: 'reduce' });
+    else if (end === 'button') await page.locator('.sc-motion').evaluate(el => el.click());
     else await page.evaluate(() => document.querySelector('.vg-candles').dispatchEvent(new Event('webglcontextlost')));
     await expect(page.locator('.vg-candles')).toHaveCount(0);
     await expect(page.locator('html')).not.toHaveClass(/vg-wax/);

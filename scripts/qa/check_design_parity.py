@@ -41,6 +41,14 @@ MENU_FILES = {'menu-words.js', 'scripts/i18n/menu_words.py', 'tests/floating-men
 MENU = re.compile(r'[ \t]*/\* menu:start \*/\n.*?/\* menu:end \*/\n?', re.S)
 # The prayer rooms and the living sky (29 December 2026: the pages of prayer and of light may live, too) and their plain form on paper.
 ROOM = re.compile(r'[ \t]*/\* room:start \*/\n.*?/\* room:end \*/\n?', re.S)
+# Only these declarations may override motion on content pages. Keep the
+# selector and declarations together so a lost preference or an extra rule fails.
+CALM = re.compile(r'/\* calm:start \*/\s*(?:/\*[^*]*\*/\s*)?'
+                  r'html\[data-sc-still\], html\[data-sc-still\] body, html\[data-sc-still\] body \*, '
+                  r'html\[data-sc-still\] body \*::before, html\[data-sc-still\] body \*::after \{\s*'
+                  r'scroll-behavior: auto !important;\s*animation: none !important;\s*transition: none !important;\s*\}\s*'
+                  r'html\[data-sc-still\] body \.reveal-pending \{ opacity: 1 !important; transform: none !important; \}\s*'
+                  r'/\* calm:end \*/')
 PAPER = re.compile(r'[ \t]*/\* paper:start \*/\n.*?/\* paper:end \*/\n?', re.S)
 # The approved loader, byte for byte. Only the documented switch may read true or false.
 BLOCK = '''
@@ -505,7 +513,10 @@ def lasting(root):
     room, paper = ROOM.findall(look), PAPER.findall(look)
     if len(room) != 1 or look.count('room:start') != 1 or len(paper) != 1 or look.count('paper:start') != 1:
         problems.append('styles.css: the room block or the paper block is missing or not alone')
-    problems += [f'styles.css design block: {why}' for why in look_problems(PAPER.sub('', ROOM.sub('', MENU.sub('', look))))]
+    if len(CALM.findall(look)) != 1 or look.count('calm:start') != 1:
+        problems.append('styles.css: the stop rules are missing, changed or repeated')
+    plain = CALM.sub('', PAPER.sub('', ROOM.sub('', MENU.sub('', look))))
+    problems += [f'styles.css design block: {why}' for why in look_problems(plain)]
     problems += [f'styles.css room block: {why}' for part in room for why in room_look_problems(part)]
     problems += [f'styles.css paper block: {why}' for part in paper for why in paper_look_problems(part)]
     # The rooms name fonts for their titles. The Arabic pages keep their own letters, and the lists for them must be there.

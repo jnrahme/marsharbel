@@ -59,8 +59,13 @@ async function scroll(page, by) {
     .map(a => a.finished)));
 }
 async function toBar(page, top = 1500) { // Down the page and a little up again: the bar is there.
-  await page.evaluate(y => scrollTo({ top: Math.min(y, document.documentElement.scrollHeight - innerHeight), behavior: 'instant' }), top);
-  await frame(page);
+  // After a resize the home scene can restore the old reading position.
+  // Make sure we actually went down before testing the upward gesture.
+  await expect.poll(async () => {
+    await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), top);
+    await frame(page);
+    return page.evaluate(() => scrollY);
+  }).toBeGreaterThan(120);
   await scroll(page, -120);
   await expect(page.locator('html')).toHaveClass(/sc-menu-afloat/);
 }
@@ -71,7 +76,7 @@ const oneEach = info => test.skip(!['phone', 'laptop'].includes(info.project.nam
 const lineFaults = page => page.evaluate(() => {
   const seen = e => e.getClientRects().length && getComputedStyle(e).visibility === 'visible';
   const range = document.createRange(), wrong = [];
-  const all = [...document.querySelectorAll('.sc-menu-btn,.topbar .brand,.sc-menu-tools > *')].filter(seen).map(e => {
+  const all = [...document.querySelectorAll('.sc-menu-btn,.sc-motion,.topbar .brand,.sc-menu-tools > *')].filter(seen).map(e => {
     const words = e.matches('.brand') ? (range.selectNodeContents(e), [...range.getClientRects()].filter(r => r.width > 1)) : [e.getBoundingClientRect()];
     const r = { left: Math.min(...words.map(w => w.left)), right: Math.max(...words.map(w => w.right)), top: Math.min(...words.map(w => w.top)), bottom: Math.max(...words.map(w => w.bottom)) };
     const target = e.getBoundingClientRect(), name = e.className.split(' ').find(c => c.startsWith('sc')) || e.className;

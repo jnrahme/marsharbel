@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 KEYS = ('navigation.menu', 'navigation.closeMenu', 'navigation.novena', 'navigation.beginNovena', 'navigation.languageShort',
-        'navigation.toteEmpty', 'navigation.toteCount')
+        'navigation.toteEmpty', 'navigation.toteCount', 'motion.stop', 'motion.play')
 
 
 def render(root):

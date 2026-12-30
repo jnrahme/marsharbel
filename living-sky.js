@@ -1,6 +1,6 @@
 /* Living skies. See vigil-visual-revamp.md, Part 7. */
 (() => {
-  const hero = document.querySelector('main > .hero'), calm = matchMedia('(prefers-reduced-motion:reduce)'), root = document.documentElement, kind = hero ? getComputedStyle(hero).getPropertyValue('--sky').trim() : '';
+  const hero = document.querySelector('main > .hero'), calm = window.scMotion?.() || matchMedia('(prefers-reduced-motion:reduce)'), root = document.documentElement, kind = hero ? getComputedStyle(hero).getPropertyValue('--sky').trim() : '';
   if (!kind || navigator.connection?.saveData || matchMedia('(forced-colors:active)').matches) return;
   const { min, max, round, sqrt } = Math, clamp = (v, a, b) => max(a, min(b, v)), chapel = kind === 'chapel', rtl = root.dir === 'rtl';
   const dawn = kind === 'sunrise', photo = dawn && hero.querySelector('figure:has(img),img');
@@ -78,10 +78,10 @@ void main(){
 }`;
 
   const end = new AbortController(), on = (el, type, then) => el.addEventListener(type, then, { passive: true, signal: end.signal }), over = () => end.signal.aborted || gl.isContextLost();
-  let raf = 0, last = 0, seen = false, ready = false, time = 0, begun = 0, sun = [], fine = 1, lv = 0, old = 0, cap = 1 / 42, good = 0, nap = 7, sum = 0, n = 0, rest = 0, W = 0, H = 0, shape = '', asked = '', turn = 0, tex = {}, prog = null, scroll = 0, lean = 0;
+  let wake = () => {}, time = 0, begun = 0, sun = [], fine = 1, W = 0, H = 0, shape = '', asked = '', turn = 0, tex = {}, prog = null, scroll = 0, lean = 0;
   function stop() {
     if (end.signal.aborted) return;
-    end.abort(); cancelAnimationFrame(raf); [eyes, size, menu].forEach(w => w.disconnect()); if (time) root.classList.add('sc-sky-still'); box.remove(); delete window.scLivingSky;
+    end.abort(); size.disconnect(); if (time) root.classList.add('sc-sky-still'); box.remove(); delete window.scLivingSky;
     gl.deleteTexture(tex.a ?? null); gl.deleteTexture(tex.b ?? null); gl.deleteProgram(prog); tex = {}; prog = null; gl.getExtension('WEBGL_lose_context')?.loseContext();
   }
   const load = async name => { const i = new Image(); i.src = `/media/sky/${name}.webp`; await i.decode(); return i; };
@@ -127,27 +127,15 @@ void main(){
     sun = [edge < bw ? beside : bw * .79, dawn ? y : max(bar + 78, min(bh, 900) * .27), r];
     u('uSun', ...sun); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  const looked = () => seen && !document.hidden && !root.classList.contains('sc-menu-open');
-  // Fewer points win no time: the phone saves its battery. The fine picture returns.
-  const points = (l, a) => { fine = [1, .71, .5][lv = l]; old = a; good = 0; rest = 1; };
-  function judge(a) {
-    if (rest) rest--;
-    else if (old && a > old * .88 && a < .045) { cap = .045; points(lv - 1, 0); }
-    else if (a > cap && lv < 2) points(lv + 1, a);
-    else if (old = 0, a > .036 || !lv) good = 0;
-    else if (++good > nap) { nap *= 4; points(lv - 1, 0); }
+  function frame(dt, motion, age, scale) {
+    fine = scale; begun = age; time += motion;
+    if (calm.matches) time ||= 7;
+    draw();
   }
-  function frame(t) {
-    raf = 0; if (over() || !looked() || !shape) { last = sum = n = 0; return; }
-    if (calm.matches) { last = 0; begun = 9; time ||= 7; draw(); box.classList.add('is-lit'); return; }
-    const gap = last ? (t - last) / 1000 : 1 / 60; last = t;
-    sum += min(gap, .2); if (++n === 45 || sum > 1.6) { judge(sum / n); n = sum = 0; }
-    const dt = min(gap, .05); time += dt; begun += dt; draw(); box.classList.add('is-lit'); raf = requestAnimationFrame(frame);
-  }
-  const wake = () => { if (!raf && ready && !over() && looked() && shape) raf = requestAnimationFrame(frame); };
-  const eyes = new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }), size = new ResizeObserver(() => dress().then(wake, stop)), menu = new MutationObserver(wake);
+  const size = new ResizeObserver(() => dress().then(() => wake(), stop));
+  on(canvas, 'webglcontextlost', stop);
   const plain = matchMedia('(forced-colors:active)'), line = navigator.connection; on(plain, 'change', () => { if (plain.matches) stop(); }); if (line?.addEventListener) on(line, 'change', () => { if (line.saveData) stop(); });
-  on(canvas, 'webglcontextlost', stop); on(document, 'visibilitychange', wake); on(calm, 'change', wake); on(window, 'scroll', () => { scroll = clamp(scrollY, 0, 900); }); on(window, 'pointermove', e => { if (e.pointerType === 'mouse' && !calm.matches) lean = e.clientX / innerWidth - .5; });
+  on(window, 'scroll', () => { scroll = clamp(scrollY, 0, 900); }); on(window, 'pointermove', e => { if (e.pointerType === 'mouse' && !calm.matches) lean = e.clientX / innerWidth - .5; });
   const ext = gl.getExtension('KHR_parallel_shader_compile');
   {
     prog = gl.createProgram(); prog.at = {};
@@ -155,12 +143,13 @@ void main(){
     gl.linkProgram(prog);
   }
   hero.append(box); window.scLivingSky = { get state() { return { kind, shape, fine, time, sun }; } };
-  menu.observe(root, { attributes: true, attributeFilter: ['class'] }); size.observe(box); if (photo) size.observe(photo); if (intro) size.observe(intro); eyes.observe(box);
+  size.observe(box); if (photo) size.observe(photo); if (intro) size.observe(intro);
   const fence = ext ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), done = () => ext ? gl.getProgramParameter(prog, ext.COMPLETION_STATUS_KHR) : gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.SIGNALED; gl.flush();
   (async () => {
+    const { sceneClock } = await import('/scene-clock.js');
     const pause = ms => new Promise(go => setTimeout(go, ms)); if (!ext) await pause(120); for (let i = 0; i < 600 && !over() && !done(); i++) await pause(16);
     if (over()) return;
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog) + (gl.getAttachedShaders(prog) ?? []).map(s => gl.getShaderInfoLog(s)).join(''));
-    ready = true; wake();
+    wake = sceneClock({ box, calm, signal: end.signal, ready: () => !over() && shape, draw: frame });
   })().catch(e => { if (!end.signal.aborted) console.warn('living-sky', e.message); stop(); });
 })();

@@ -1,3 +1,70 @@
+// Scenes ask the same question as a reduced-motion media query. The first scene
+// joins the two controls at the start of the bar, once the translated menu exists.
+window.scMotion = (() => {
+  let motion;
+  return () => {
+    if (motion) return motion;
+    motion = new EventTarget();
+    const root = document.documentElement, key = 'scStill';
+    const system = matchMedia('(prefers-reduced-motion:reduce)'), colors = matchMedia('(forced-colors:active)');
+    const required = () => system.matches || colors.matches || navigator.connection?.saveData === true;
+    let stopped = false, button;
+    Object.defineProperty(motion, 'matches', { get: () => required() || stopped });
+    function label() {
+      if (!button) return;
+      const words = window.SC_MENU_WORDS?.[root.lang];
+      const name = words?.[stopped ? 'motion.play' : 'motion.stop'];
+      button.hidden = required() || !name;
+      if (name) {
+        button.title = name;
+        button.setAttribute('aria-label', name);
+      }
+    }
+    function update() {
+      const changed = root.hasAttribute('data-sc-still') !== motion.matches;
+      root.toggleAttribute('data-sc-still', motion.matches);
+      label();
+      if (changed) motion.dispatchEvent(new Event('change'));
+    }
+    function read() {
+      try { stopped = localStorage.getItem(key) === '1'; } catch { /* Keep the choice in memory. */ }
+      update();
+    }
+    function join() {
+      const toggle = document.querySelector('#sc-bar .sc-menu-btn');
+      if (!toggle) return;
+      ready.disconnect();
+      const start = document.createElement('div');
+      start.className = 'sc-menu-start';
+      button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'sc-motion';
+      label();
+      button.addEventListener('click', () => {
+        if (required()) return;
+        stopped = !stopped;
+        try {
+          if (stopped) localStorage.setItem(key, '1');
+          else localStorage.removeItem(key);
+        } catch { /* Storage is optional. */ }
+        update();
+      });
+      toggle.before(start);
+      start.append(toggle, button);
+      new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['lang'] });
+    }
+    read();
+    for (const media of [system, colors, navigator.connection]) media?.addEventListener?.('change', update);
+    addEventListener('storage', e => { if (e.key === key || e.key === null) read(); });
+    addEventListener('pageshow', e => { if (e.persisted) read(); });
+    const ready = new MutationObserver(join);
+    const bar = document.querySelector('.topbar');
+    if (bar) ready.observe(bar, { childList: true, subtree: true });
+    join();
+    return motion;
+  };
+})();
+
 (function () {
   if (window.__scTranslateInitialized) return;
   window.__scTranslateInitialized = true;

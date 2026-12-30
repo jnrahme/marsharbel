@@ -67,6 +67,9 @@ class LastingRulesTest(unittest.TestCase):
         """Each break stands in a copy of the real stylesheet; everything else is the real folder."""
         css, sky = (ROOT / 'styles.css').read_text(), 'media/sky/heaven-wide.webp'
         breaks = {
+            'a lost stop mark': ('/* calm:start */', ''),
+            'motion while stopped': ('/* calm:end */', 'html[data-sc-still] body { animation: spin 1s; }\n/* calm:end */'),
+            'a global stop': ('html[data-sc-still] body *::after {', 'body *::after {'),
             'a word hidden in the room': ('/* room:end */', 'main > .hero > h1 { visibility: hidden; }\n/* room:end */'), 'a color behind a nested block': ("@media (width >= 22.1em) { --fit: 8.51; }", "@media (width >= 22.1em) { --fit: 8.51; } color: black;"),
             'a word hidden on paper': ('/* paper:end */', '@media print { main p { display: none; } }\n/* paper:end */'), 'a lost mark': ('/* room:end */\n', ''), 'a lost paper mark': ('/* paper:start */\n', ''),
             'a missing picture': ('--first: url(/media/prayer/first-tall.webp);', '--first: url(/media/prayer/first-gone.webp);'), 'Latin fonts for Arabic titles': ("font-family: 'Noto Naskh Arabic', 'Room Naskh', 'Room Naskh Apple', serif; ", ''), 'a second room': ('/* heaven:end */', '/* room:start */\nmain p { opacity: 0; }\n/* room:end */\n/* heaven:end */'),

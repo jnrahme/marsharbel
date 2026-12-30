@@ -4528,6 +4528,17 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   #sc-bar#sc-bar#sc-bar > .nav { -webkit-tap-highlight-color: rgba(211, 178, 110, .24); position: absolute; inset: env(safe-area-inset-top) 0 auto; box-sizing: border-box; display: grid; grid-template: 100% / minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); height: calc(var(--sc-top) - env(safe-area-inset-top)); min-height: 0; padding-inline: 7px; }
   #sc-bar#sc-bar#sc-bar :is(.sc-menu-btn, .scs-trigger, .lang-switcher) { appearance: none; position: relative; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 7px; width: auto; min-width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 0 10px; border: 0; border-radius: 22px; background: none; box-shadow: none; color: var(--sc-ink); font-size: .875rem; font-weight: 700; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   #sc-bar#sc-bar#sc-bar > .nav > *, #sc-bar#sc-bar#sc-bar .lang-switcher, #sc-bar#sc-bar#sc-bar .scs-trigger { grid-area: auto; }
+  /* The first column already reserves as much room as the two tools opposite.
+     Keep all four targets separate, including when the bar comes down to follow the reader. */
+  #sc-bar#sc-bar#sc-bar .sc-menu-start { display: flex; align-items: center; justify-self: start; flex: none; }
+  html:not(.sc-menu-wide) #sc-bar#sc-bar#sc-bar .sc-menu-start + .brand { white-space: normal; text-wrap: balance; }
+  #sc-bar#sc-bar#sc-bar .sc-motion:not([hidden]) { appearance: none; box-sizing: border-box; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin: 0; border: 0; border-radius: 50%; color: var(--sc-ink); background: transparent; box-shadow: none; cursor: pointer; }
+  #sc-bar#sc-bar#sc-bar .sc-motion::before, #sc-bar#sc-bar#sc-bar .sc-motion::after { content: ""; grid-area: 1 / 1; box-sizing: border-box; }
+  #sc-bar#sc-bar#sc-bar .sc-motion::before { width: 32px; height: 32px; border: 1.5px solid currentColor; border-radius: 50%; background: var(--sc-on); }
+  #sc-bar#sc-bar#sc-bar .sc-motion::after { width: 10px; height: 12px; border-inline: 3px solid; }
+  [data-sc-still] #sc-bar#sc-bar#sc-bar .sc-motion::after { width: 0; height: 0; border: 7px solid transparent; border-right: none; border-left: 11px solid; margin-left: 3px; }
+  #sc-bar#sc-bar#sc-bar .sc-motion:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+  @media (hover: hover) { #sc-bar#sc-bar#sc-bar .sc-motion:hover { background: var(--sc-wash); } }
   #sc-bar#sc-bar#sc-bar .sc-menu-btn { justify-self: start; }
   #sc-bar#sc-bar#sc-bar .sc-menu-btn > .sc-menu-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   #sc-bar#sc-bar#sc-bar .sc-menu-icon { flex: none; width: 22px; height: 22px; }
@@ -4545,7 +4556,7 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   .sc-menu-afloat.sc-menu-day #sc-bar#sc-bar#sc-bar::before, .sc-menu-afloat:not(.sc-menu-day) #sc-bar#sc-bar#sc-bar::after { opacity: 1; }
   .sc-menu-afloat #sc-bar#sc-bar#sc-bar { position: sticky; top: 0; }
   .sc-menu-afloat #sc-bar#sc-bar#sc-bar > .nav { display: flex; flex-wrap: nowrap; gap: 10px; inset: var(--sc-gap) var(--sc-side) auto; height: var(--sc-tall); padding-inline: 8px 6px; }
-  .sc-menu-afloat #sc-bar#sc-bar#sc-bar .sc-menu-btn { margin-inline-end: -10px; } /* The name stands in the middle between the lines and the seal. */
+  .sc-menu-afloat:not(.sc-menu-wide) #sc-bar#sc-bar#sc-bar > .nav > :is(.sc-menu-start, .sc-menu-btn) { margin-inline-end: -10px; } /* The name stands in the middle between the lines and the seal. */
   .sc-menu-afloat #sc-bar#sc-bar#sc-bar .brand { flex: 1 9999 auto; font-size: min(1.375rem, 5.8vw); white-space: normal; text-wrap: balance; }
   .sc-menu-away #sc-bar#sc-bar#sc-bar:not(:has(:focus-visible)) { transform: translate3d(0, calc(-100% - 4.5rem), 0); }
   /* The Hindi and Thai letters of the site's own fonts stand high in their line. They come down onto the line of the signs beside them. */
@@ -4733,6 +4744,16 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   .topbar :is(.sc-menu-tools, .sc-menu-sheet, .sc-menu-end) { display: contents; }
 }
 /* menu:end */
+
+/* calm:start */
+/* The same choice applies below the fold, even to sections that have not arrived yet. */
+html[data-sc-still], html[data-sc-still] body, html[data-sc-still] body *, html[data-sc-still] body *::before, html[data-sc-still] body *::after {
+  scroll-behavior: auto !important;
+  animation: none !important;
+  transition: none !important;
+}
+html[data-sc-still] body .reveal-pending { opacity: 1 !important; transform: none !important; }
+/* calm:end */
 /* paper:start */
 @media print {
   /* The scene stays on the screen. On paper these pages are plain: black words on white, and the opening may go on over a sheet's end. The home page and the store have their own paper. */

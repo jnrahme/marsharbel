@@ -6,7 +6,7 @@
   const grid = $('#store-grid'), art = window.artStore, shop = new URL(STOREFRONT_ENDPOINT).origin;
   if (!(grid || art) || !window.HTMLDialogElement) return;
 
-  const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)'), book = $('#store-parts').content, words = {};
+  const root = document.documentElement, calm = window.scMotion?.() || matchMedia('(prefers-reduced-motion: reduce)'), book = $('#store-parts').content, words = {};
   $$('[data-word]', book).forEach(p => { words[p.dataset.word] = p.textContent; });
   const say = (key, values) => words[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
   const part = find => $(find, book).cloneNode(true);
@@ -591,7 +591,7 @@
       if (on) room.soon = setTimeout(wake, 250, room);
     });
     watch(views, { threshold: .5 }, (view, on) => { if (on) view.classList.add('is-seen'); });
-    [wide, calm].forEach(media => media.addEventListener('change', () => { if (map) points(); rooms.forEach(room => { rest(room); if (room.near) wake(room); }); }));
+    wide.addEventListener('change', () => { if (map) points(); rooms.forEach(room => { rest(room); if (room.near) wake(room); }); });
   }
   let meant = '';
   const mean = e => {
