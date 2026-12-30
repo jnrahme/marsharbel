@@ -20,7 +20,7 @@ const pairs = snapshot.products.filter(p => snapshot.previews.includes(p.handle)
   return { piece, design, product, section: children(piece) ? '#kids' : '#clothing' };
 });
 // Shown now and sold in one of the next releases. This list and data-previews in src/pages/store.html get shorter together.
-const LATER = ['baby', 'toddler'];
+const LATER = [];
 const sample = (style, pattern) => pairs.find(({ piece, design }) => piece === style && design === pattern);
 const options = variant => Object.fromEntries(variant.selectedOptions.map(o => [o.name, o.value]));
 const prices = p => p.variants.nodes.filter(v => v.availableForSale).map(v => Number(v.price.amount));
@@ -156,7 +156,7 @@ test('when the shop does not answer, a piece of a later release still says so an
   s.down = true;
   await page.goto('/store#clothing');
   await expect(page.locator('#store-shut')).toBeVisible({ timeout: 20000 });
-  const held = await choose(page, sample(LATER.at(-1), 'charbel'));
+  const held = await choose(page, sample(LATER.at(-1) || 'crew', 'charbel'));
   await expect(held.locator('.collection-offer strong')).toHaveText('Coming soon');
   await expect(held.locator('.collection-offer button')).toBeHidden();
   const other = await choose(page, sample('crew', 'still'));
