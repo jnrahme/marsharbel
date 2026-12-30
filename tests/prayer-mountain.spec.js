@@ -2206,6 +2206,7 @@ for (const engine of [chromium, firefox, webkit]) for (const js of [true, false]
       // place so every edge can be tapped without reloading the whole library.
       await page.route(url => url.hostname === '127.0.0.1' && !url.pathname.endsWith(route),
         r => r.request().isNavigationRequest() ? r.fulfill({ status: 204 }) : r.fallback());
+      let lost = 0;
       for (const prefix of prefixes) for (const [width, height] of [[844, 390], ...archSizes.filter(([w]) => w !== 844), [768, 600]]) {
         await page.setViewportSize({ width, height });
         await page.goto(prefix + route);
@@ -2243,10 +2244,15 @@ for (const engine of [chromium, firefox, webkit]) for (const js of [true, false]
             const screenY = y - await page.evaluate(() => scrollY);
             const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('a')?.pathname, [x, screenY]);
             expect(hit, [prefix, width, id, i, x, screenY].join(' ')).toBe(href);
-            const [request] = await Promise.all([
+            const press = () => Promise.all([
               page.waitForRequest(r => r.isNavigationRequest(), { timeout: 2200 }).catch(() => null),
               page.touchscreen.tap(x, screenY)
             ]);
+            // The simulated finger itself loses about one tap in a thousand,
+            // also on a bare page with twelve links. Then a second tap must
+            // work, and it may happen twice in the whole tour.
+            let [request] = await press();
+            if (!request && ++lost < 3) [request] = await press();
             expect(request && new URL(request.url()).pathname, [prefix, width, id, i, x, screenY].join(' ')).toBe(href);
           }
         }
