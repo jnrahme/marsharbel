@@ -3322,3 +3322,95 @@ test('a held turn keeps its height in engines with containers but no small viewp
     expect((await page.locator('.pv-art').boundingBox()).height).toBeGreaterThan(300);
   } finally { release(); }
 });
+
+for (const size of [16, 32]) test('the styled names stay put when Share arrives at ' + size + 'px', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sets the real browser default and four window sizes');
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Page.setFontSizes', { fontSizes: { standard: size } });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  try {
+    for (const [width, height] of [[750, 340], [734, 343], [667, 331], [375, 548]]) {
+      await page.setViewportSize({ width, height });
+      let release;
+      const gate = new Promise(done => { release = done; });
+      await page.route('**/share.js*', async r => { await gate; await r.continue(); }, { times: 1 });
+      const rows = () => page.locator('.pv-cave').evaluateAll(links => links.map(a => {
+        const r = a.getBoundingClientRect();
+        return [r.x, r.y + scrollY, r.width, r.height];
+      }));
+      let before;
+      try {
+        await page.goto(route, { waitUntil: 'commit' });
+        await page.waitForSelector('.pv-stage[data-frame]');
+        await page.evaluate(() => document.fonts.ready);
+        await expect(page.locator('html')).toHaveCSS('font-size', size + 'px');
+        before = await rows();
+        expect(before).toHaveLength(12);
+        await expect(page.locator('.pv-head .share-bar')).toHaveCount(0);
+      } finally { release(); }
+      await page.locator('.pv-head .share-trigger').waitFor();
+      expect.soft(await rows(), width + 'px').toEqual(before);
+      expect.soft(await page.evaluate(archFaults), width + 'px').toEqual([]);
+    }
+  } finally { await cdp.detach(); }
+});
+
+test('a plain menu and unanchored names remain usable before the scene script', async ({ page }) => {
+  await page.addInitScript(() => {
+    const media = matchMedia, supports = CSS.supports.bind(CSS);
+    window.matchMedia = q => media(q.replace(/scripting/g, 'unknown'));
+    CSS.supports = (...args) => !args.join('').includes('anchor(') && supports(...args);
+  });
+  for (const path of ['**/prayer-library', /\.css(\?|$)/]) await page.route(path, async r => {
+    const response = await r.fetch();
+    const body = (await response.text()).replace(/scripting:/g, 'unknown:').replace(/anchor\(/g, 'unknown(');
+    await r.fulfill({ response, body });
+  });
+  for (const [width, height] of [[750, 340], [375, 548], [1366, 768]]) {
+    await page.setViewportSize({ width, height });
+    let release;
+    const gate = new Promise(done => { release = done; });
+    await page.route('**/prayer-scene.js*', async r => { await gate; await r.continue(); }, { times: 1 });
+    // The language selector can change the height of the plain header.
+    // Compare each name to its lower edge to isolate the scene's own inset.
+    const position = () => page.locator('.pv-cave').evaluateAll(links => links.map(el =>
+      el.getBoundingClientRect().y - document.querySelector('.topbar').getBoundingClientRect().bottom));
+    let before;
+    try {
+      await page.goto(route, { waitUntil: 'commit' });
+      await page.locator('.pv-head').waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      before = await position();
+      const problems = await page.evaluate(() => {
+        const bad = [], bar = document.querySelector('.topbar');
+        const top = bar.getBoundingClientRect();
+        if (!bar.contains(document.elementFromPoint(top.width / 2, top.bottom - 8))) bad.push('covered menu');
+        if (document.querySelector('.pv-verse').offsetWidth) bad.push('early verse');
+        for (const a of document.querySelectorAll('.pv-cave')) {
+          const { x, y, width, height } = a.getBoundingClientRect();
+          if (y < top.bottom || y + height > innerHeight) continue;
+          for (const k of [.25, .5, .75])
+            if (!a.contains(document.elementFromPoint(x + width * k, y + height / 2))) bad.push(a.textContent);
+        }
+        return bad;
+      });
+      expect.soft(problems, width + 'px').toEqual([]);
+    } finally { release(); }
+    await page.waitForLoadState('load');
+    await page.waitForSelector('.pv-stage[data-frame]');
+    expect.soft(await position(), width + 'px').toEqual(before);
+    expect.soft(await page.locator('.topbar').evaluate(el => {
+      const b = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(b.width / 2, b.bottom - 8));
+    }), 'the last menu row must be above the mountain').toBe(true);
+  }
+});
+
+test('the full width picture keeps the page clipped without relational selectors', async ({ page }) => {
+  for (const path of ['**/prayer-library', /\.css(\?|$)/]) await page.route(path, async r => {
+    const response = await r.fetch();
+    await r.fulfill({ response, body: (await response.text()).replace(/:has\(/g, ':unsupported(') });
+  });
+  await page.goto(route);
+  expect(await page.locator('body').evaluate(el => getComputedStyle(el).overflowX)).toBe('clip');
+});

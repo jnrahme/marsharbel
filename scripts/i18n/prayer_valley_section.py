@@ -16,8 +16,9 @@ KEYWORDS = re.compile(rb'          <span hidden>[^<]+</span>\n')
 MICHAEL = re.compile(rb'<a href="https://archivum\.pecsiegyhazmegye\.hu/[^>]+>[^<]+</a>')
 SOURCE = 'prayer-library.main-p-st-michael-composed-by-pope-leo-xiii-in'
 BASE_STYLE = re.compile(rb'  <style id="pv-base">.*?</style>\n', re.S)
-BASE_SHA = 'a8e64799d7d480b15fdf6358d1ed32b12827dd106652f6153ec79f46953469c0'
+BASE_SHA = '405b9c35b0c7d8b5f6523e6cddcfd7121a96fa154bcf01c33598674631465465'
 EDITS = (
+    (b'  <noscript><style media="screen">.pv-stage:not([data-well]) .pv-verse { display: block !important; }</style></noscript>\n', b''),
     (b'  <link rel="preload" as="image" href="/media/prayer/valley-first-tall.avif" type="image/avif" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" fetchpriority="low" />\n', b''),
     (b'  <link rel="stylesheet" href="./styles.css?v=20261230-10" />\n', b''),
     (b'  <link rel="stylesheet" href="/prayer-valley.css?v=20261230-13" />\n',

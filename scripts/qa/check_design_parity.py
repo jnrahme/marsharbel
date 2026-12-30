@@ -341,7 +341,7 @@ def valley_hidden(selector, parents):
     if selector == '.pv-stage > :not(.pv-head), .pv-caption':
         return parents == ('@media print',)
     if selector == '.pv-stage:not([data-well]) .pv-verse, [data-well] .pv-invitation':
-        return '@media (scripting: enabled)' in parents
+        return parents == ('@media screen',)
     return selector == 'main:has(> .prayer-valley) > .hero::before, main:has(> .prayer-valley) > .hero::after'
 
 
@@ -643,6 +643,8 @@ def lasting(root):
     if len(CALM.findall(look)) != 1 or look.count('calm:start') != 1:
         problems.append('styles.css: the stop rules are missing, changed or repeated')
     path = root / 'prayer-valley.css'
+    if '<noscript><style media="screen">.pv-stage:not([data-well]) .pv-verse { display: block !important; }</style></noscript>' not in (root / 'prayer-library.html').read_text():
+        problems.append('prayer-library.html: the verse must remain readable without scripts')
     valley = path.read_text() if path.is_file() else ''
     if ('valley:start' in look or 'valley:end' in look or not VALLEY.fullmatch(valley)
             or valley.count('valley:start') != 1 or valley.count('valley:end') != 1 or not rules(valley)):

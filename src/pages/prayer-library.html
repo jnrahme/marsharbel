@@ -15,10 +15,16 @@
   <link rel="stylesheet" href="./styles.css?v=20261230-10" />
   <style id="pv-base">
     @media screen {
+      body { overflow-x: hidden; overflow-x: clip; }
+      @media (max-height: 520px) { body > .topbar { position: relative; } }
+      @media (scripting: enabled) {
+        :root:not(.sc-menu) > body:not(#_#_, .sc-plain) > .topbar :is(.links > a, .nav-parent) { color: #fff7e3; }
+      }
+      @supports (top: anchor(top)) { .pv-caves { --plate-top: anchor(--plate top); } }
       .pv-figure { margin: 0; }
       .pv-stage { display: grid; grid-template-columns: 100%; overflow-wrap: anywhere; }
       /* Reserve the Share button and its bar before the script arrives. */
-      .pv-head { display: grid; justify-items: start; grid-template-rows: auto auto minmax(calc(max(44px, 2.1rem) + 1.3rem), auto); }
+      .pv-head { display: grid; justify-items: start; grid-template-rows: auto auto minmax(var(--share-row, calc(max(44px, 2.1rem) + 1.3rem)), auto); }
       .pv-caves { display: flex; flex-wrap: wrap; width: min(100%, 35rem); margin: 0 auto; }
       .pv-cave {
         flex: 1 0 clamp(31%, 7.5em, 50%); display: flex; align-items: center; justify-content: center;
@@ -68,6 +74,7 @@
       html, body, main, .prayer-valley, .prayer-valley *, .prayer-valley ~ .section::before { transition: none !important; }
     }
   </style>
+  <noscript><style media="screen">.pv-stage:not([data-well]) .pv-verse { display: block !important; }</style></noscript>
   <link rel="stylesheet" href="/prayer-valley.css?v=20261230-13" />
   <link rel="preload" as="image" href="/media/prayer/valley-first-tall.avif" type="image/avif" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" fetchpriority="low" />
   <!-- hreflang:begin -->

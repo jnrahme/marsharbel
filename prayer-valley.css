@@ -9,13 +9,13 @@
     position: relative;
     width: 100vw;
     margin-inline: calc(50% - 50vw);
-    margin-block: calc(-1 * var(--sc-top, 0px)) 24px;
+    margin-block: calc(-1 * var(--sc-top, 28px)) 24px;
     padding: 0;
   }
   .pv-figure { container-name: placed; }
-  .pv-head { display: block; grid-template-rows: none; }
+  .pv-head { --share-row: max(52px, 2.7rem); }
   .pv-stage {
-    padding-top: var(--sc-top, 60px);
+    padding-top: var(--sc-top, 28px);
     --ar: 1.77683; --ay: 1;
     --rx: .39593; --rfy: .91605; --ch: .39;
     --rimx: .24761; --rimy: .87779; --rimw: .29725; --rimh: .11583;
@@ -31,8 +31,8 @@
   @media (max-height: 439px), (max-height: 559px) and (orientation: landscape) {
     .pv-stage { display: flex; flex-direction: column; }
     .pv-art { order: 1; }
-    @container valley (width >= 47em) {
-      .pv-head { display: grid; justify-items: start; }
+    @container valley (width >= 31em) {
+      .pv-head { grid-template-rows: none; }
       .pv-head .share-bar { grid-area: 1/2/3; }
     }
     .pv-blessing { order: 2; }
@@ -64,7 +64,7 @@
   .pv-stage.is-waiting .pv-art { width: var(--W); margin: auto; }
   .pv-scrim {
     z-index: 3; pointer-events: none;
-    background: linear-gradient(rgba(13,10,8,.74), transparent calc(var(--sc-top, 60px) + 5rem));
+    background: linear-gradient(rgba(13,10,8,.74), transparent calc(var(--sc-top, 28px) + 5rem));
   }
   .pv-pool, .pv-still-rim { position: absolute; pointer-events: none; }
   .pv-pool, .pv-still-saint {
@@ -130,7 +130,7 @@
     --x: var(--wx); --y: var(--wy); --width: var(--ww); --height: var(--wh);
     position: fixed;
     inset-inline-start: calc(50% + (var(--x) - .5) * var(--W));
-    top: calc(var(--art-top, anchor(--plate top)) + max(var(--min, 44px) / 2, var(--crop) + var(--y) * var(--H)));
+    top: calc(var(--art-top, var(--plate-top, -200vh)) + max(var(--min, 44px) / 2, var(--crop) + var(--y) * var(--H)));
     width: max(44px, var(--width) * var(--W));
     height: max(var(--min, 44px), var(--height) * var(--H));
     translate: -50% -50%;
@@ -168,9 +168,7 @@
   .pv-invitation, .pv-verse { margin: 0; font-size: 1rem; color: inherit; text-wrap: balance; }
   .pv-verse { font: 600 1rem/1.4 "Cormorant Garamond", serif; }
   .pv-verse cite { display: block; margin-top: 6px; font: .8125rem/1.4 system-ui; }
-  @media (scripting: enabled) {
-    .pv-stage:not([data-well]) .pv-verse, [data-well] .pv-invitation { display: none; }
-  }
+  .pv-stage:not([data-well]) .pv-verse, [data-well] .pv-invitation { display: none; }
   .pv-bless-btn {
     min-height: 44px; padding: 4px;
     font: 600 .875rem/1.4 system-ui; border: none; background: none;
@@ -190,7 +188,8 @@
         display: grid; grid-template-columns: 100%; padding: 0;
       }
       .pv-head {
-        position: absolute; top: calc(var(--sc-top, 60px) + 8px);
+        display: block; grid-template-rows: none;
+        position: absolute; top: calc(var(--sc-top, 28px) + 8px);
         inset-inline-start: 2.25vw; width: min(26vw, 26rem); margin: 0;
       }
       .pv-head::before {
@@ -223,7 +222,7 @@
       @container valley (min-width: 31em) {
         .pv-figure { container-type: inline-size; }
         .pv-stage {
-          --slack: calc(7.65vw - var(--sc-top, 60px) - 2px);
+          --slack: calc(7.65vw - var(--sc-top, 28px) - 2px);
           --art-height: max(50vw, 56.28vw - max(0px, var(--slack)));
           --lift: max(0px, 0px - var(--slack));
         }
@@ -235,7 +234,7 @@
         @container placed (min-width: 0px) {
           .pv-stage > .share-status:not(:empty) {
             position: absolute;
-            top: calc(var(--sc-top, 60px) + 8px);
+            top: calc(var(--sc-top, 28px) + 8px);
             inset-inline-start: 33vw;
             max-width: 40vw;
           }
@@ -272,7 +271,7 @@
     @media (min-height: 560px), (min-height: 440px) and (orientation: portrait) {
       @container valley (min-width: 18.5em) {
         .pv-figure { container-type: inline-size; }
-        .pv-stage { --art-height: min(177.68vw, max(154vw, 136.6vw + 1.17 * var(--sc-top, 60px) + 40px)); }
+        .pv-stage { --art-height: min(177.68vw, max(154vw, 136.6vw + 1.17 * var(--sc-top, 28px) + 40px)); }
       }
       @container placed (min-width: 0px) {
         .pv-art {
@@ -285,7 +284,7 @@
           box-shadow: 0 -4px 6px #17161c;
         }
         .pv-head {
-          top: var(--sc-top, 60px); width: 44vw;
+          top: var(--sc-top, 28px); width: 44vw;
         }
         .pv-head h1 { font-size: min(6.25vw, 2.6rem); }
         .pv-head .kicker { margin: 0; }

@@ -13,9 +13,6 @@
   const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 
   const art = stage.querySelector('.pv-art');
-  // A plain header already sits above the photograph.
-  if (!matchMedia('(scripting:enabled)').matches)
-    stage.closest('.prayer-valley').style.setProperty('--sc-top', '28px');
   let scene, passage;
   const well = window.scPrayerWell(stage, () => scene?.wake());
   if (!await well.styled()) return well.stop();
