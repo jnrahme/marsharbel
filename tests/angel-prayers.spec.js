@@ -373,13 +373,13 @@ test('on every phone the whole foot stands above the first words, with the strap
 // iOS 15 and 16 and Chrome before 120 do not know the media feature `scripting`, so they keep the plain header, which stands above the picture and takes a part of the first window.
 test('under the plain header of older browsers his foot, the title and the first line still share the first window', async ({ browser }, info) => {
   only(info); test.setTimeout(150_000); const older = css => css.replace(/\(\s*scripting\s*(:[^)]*)?\)/g, '(not-known)').replaceAll('(text-wrap: balance)', '(not-known: balance)').replace(/([;{]\s*)text-wrap:[^;}]*/g, '$1');
-  for (const [route, noSvh] of [[ROUTES.en], [ROUTES.hi], [ROUTES.th], [ROUTES.en, true]]) for (const [width, height] of [[375, 548], [390, 844], [360, 640], [320, 568], [768, 1024], [1366, 768], [1366, 650], [1024, 768], [844, 390]].slice(...(route === ROUTES.en ? [0] : [0, 5]))) {
+  for (const [route, noSvh] of [[ROUTES.en], [ROUTES.hi], [ROUTES.th], [ROUTES.en, true]]) for (const [width, height] of [[375, 548], [390, 844], [360, 640], [320, 568], [768, 1024], ...(route === ROUTES.en ? [[1366, 768], [1366, 650], [1024, 768], [844, 390]] : [[390, 548], [360, 581], [390, 581], [393, 600], [430, 681], [320, 640]])]) {
     const context = await browser.newContext({ viewport: { width, height }, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }), page = await context.newPage();
     await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort()); await context.route(/\.css(\?|$)/, async r => { const a = await r.fetch(); await r.fulfill({ response: a, body: noSvh ? older(await a.text()).replace(/(\d)[sdl]vh\b/g, '$1none') : older(await a.text()) }); });
     await page.addInitScript(() => { const real = window.matchMedia; window.matchMedia = q => real.call(window, String(q).replace(/\(\s*scripting\s*(:[^)]*)?\)/g, '(not-known)')); });
     await paper(page); await page.goto(route); await live(page); await page.evaluate(() => document.fonts.ready); await page.evaluate(() => dispatchEvent(new Event('resize'))); await page.waitForTimeout(150); const { sole, top } = await foot(page), at = await page.evaluate(() => { const box = s => document.querySelector(s).getBoundingClientRect(); return { header: box('.topbar').height, view: box('.angel-view').top, glass: box('.angel-open .angel-glass').top, line: box('.angel-open p').bottom }; });
     const where = `${route} ${width}x${height}${noSvh ? ' without svh' : ''}`; expect(at.header, 'the plain header').toBeGreaterThan(90); expect(at.line, `${where}: the first line`).toBeLessThanOrEqual(height); expect(sole + at.view, `${where}: the whole sandal stands ${width < height * 1.25 ? 'above the words' : 'in the window'}`).toBeLessThanOrEqual(width < height * 1.25 ? at.glass : height);
-    if (height > 500) expect(top + at.view, `${where}: and the header does not cut it`).toBeGreaterThanOrEqual(at.header - 1);
+    if (height > 546) expect(top + at.view, `${where}: and the header does not cut it`).toBeGreaterThanOrEqual(at.header - 1);
     await context.close();
   }
 });
