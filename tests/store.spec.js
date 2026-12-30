@@ -383,9 +383,9 @@ test('the shop has fewer than asked for, and says so', async ({ page }, info) =>
   await expect(bag(page).locator('.bag-line').first().locator('[data-step="1"]')).toBeDisabled();
   await expect(bag(page).locator('.bag-sum strong')).toHaveText('$110');
   expect(s.checkouts).toBe(0);
-  /* Later a piece leaves the shop altogether. */
+  /* Later a piece leaves the shop altogether. When he says that he has looked, the store asks the shop once more and tells him by itself. */
   s.rows = CATALOG.filter(x => x[0] !== 'pray-for-us-tumbler');
-  await goOn(page);
+  await page.waitForTimeout(550); await bag(page).locator('.is-review button').click();
   await expect(bag(page).locator('.is-review')).toContainText(say('trouble.gone', { name: 'Pray For Us Tumbler' }));
   await expect(bag(page).locator('.bag-line')).toHaveCount(1);
   expect(s.checkouts).toBe(0);
