@@ -163,6 +163,8 @@ void main(){
     draw();
   }
   const shape = new ResizeObserver(() => dress().then(() => wake(), stop));
+  // The viewport can move the plate without resizing either observed box.
+  on(window, 'resize', () => requestAnimationFrame(wake));
   on(canvas, 'webglcontextlost', stop);
   const plain = matchMedia('(forced-colors:active)'), line = navigator.connection; on(plain, 'change', () => { if (plain.matches) stop(); }); if (line?.addEventListener) on(line, 'change', () => { if (line.saveData) stop(); });
   on(window, 'pointermove', e => { if (e.pointerType === 'mouse' && !calm.matches) aim = [.5 - e.clientX / innerWidth, .5 - e.clientY / innerHeight]; }); on(window, 'scroll', () => { aim[1] = -clamp(scrollY / innerHeight, 0, 1) * 1.6; });
