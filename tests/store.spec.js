@@ -5,7 +5,7 @@ const { default: AxeBuilder } = require('@axe-core/playwright');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const { TEE, ROOT, WORDS, say, SHOP, mug, CATALOG, COLLECTIONS, picture, id, shop, visit, ready, wideScreen, only, line, card, tote, openTote, sheet, bag, goOn } = require('./helpers/shop');
+const { TEE, ROOT, WORDS, say, SHOP, mug, CATALOG, COLLECTIONS, picture, id, shop, visit, ready, wideScreen, only, line, card, tote, openTote, sheet, toPicture, bag, goOn } = require('./helpers/shop');
 test.use({ serviceWorkers: 'block' });
 
 /* ---- The shop itself ---- */
@@ -228,8 +228,7 @@ test('the photographs belong to the chosen size and begin with the motif', async
   await sheet(page).getByLabel('15 oz').check();
   await expect(photos.first()).toHaveAttribute('src', /15-oz-handle-on-left/);
   await expect(sheet(page).getByLabel('15 oz')).toBeChecked();
-  // Choosing a size can scroll the description over the sticky picture. Return to the picture as a shopper would.
-  await sheet(page).locator('.sheet-scroll').evaluate(el => el.scrollTo({ top: 0, behavior: 'instant' }));
+  await toPicture(page);
   await sheet(page).locator('.stage-modes button').click();
   await expect(photos.first()).toBeVisible();
   await sheet(page).locator('.stage-arrow.is-next').click();
@@ -772,6 +771,7 @@ test('stills first; then the light lives, rests under a sheet, and falls back wi
   expect((await log(page, 'thing', 'light')).at(-1)[2], 'a piece stands in the light of its room').toBe(1);
   await sheet(page).getByLabel('20 oz').check();
   expect(await log(page, 'thing', 'size', '20 oz')).toHaveLength(1);
+  await toPicture(page);
   await sheet(page).getByRole('button', { name: WORDS['sheet.back'] }).click();
   expect(await log(page, 'thing', 'side', 'back')).toHaveLength(1);
   const canvas = sheet(page).locator('.stage-canvas'), entries = () => page.evaluate(() => [localStorage, sessionStorage].map(s => Object.entries(s).sort())), before = await entries();
