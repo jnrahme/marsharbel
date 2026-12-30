@@ -155,8 +155,6 @@ def in_order(raw):
 
 def restore(path, raw):
     """The English homepage in the old order. Any other page, and a page still in the old order, passes unchanged."""
-    from i18n.film_card_recheck import strip as film_card_earlier  # the pins keep the earlier check date
-    raw = film_card_earlier(path, raw)
     if path != PATH or not in_order(raw):
         return raw
     binary = isinstance(raw, (bytes, bytearray))
