@@ -30,7 +30,7 @@
 .is-photo .collection-stage.is-enlarged { overflow: clip; } /* It grows within its frame, not over the words. */
 .is-photo .collection-zoom { z-index: 2; }
 .is-photo .collection-stage.is-enlarged img { z-index: 1; transform: translateX(-50%) rotate(-.8deg) scale(1.3); transform-origin: 50% 46%; }
-.is-live:not(.is-photo) .collection-stage img[data-lit] { animation: none; }
+.collection-live ~ * .collection-stage img[data-lit] { animation: none; }
 @media (prefers-reduced-motion: no-preference) {
   .is-photo .collection-stage img[data-lit] { animation: store-hang 1.5s cubic-bezier(.3, .6, .3, 1); }
   /* A chosen candle turns to the visitor, its light is struck and lives on. */

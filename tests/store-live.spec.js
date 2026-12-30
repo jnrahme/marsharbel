@@ -1459,3 +1459,68 @@ for (const late of ['front','back']) test('WebKit renders the enlarged Iron prin
     } finally { release(); await at.end(); }
   });
 });
+
+// Looking only at the final frame misses an empty interval shorter than a tap.
+for (const engine of [chromium, firefox, webkit]) test('a ready photo stays visible until the stand takes over in ' + engine.name(), async ({}, info) => {
+  test.skip(!fs.existsSync(engine.executablePath()), 'browser unavailable');
+  test.setTimeout(85000);
+  await withBrowser(engine, async by => {
+    for (const size of [{...PHONE, isMobile:engine !== firefox}, WIDE]) {
+      const at = await open(info, size, 'high-neck-tee', { by, before: () => {
+        // Delay only the stand's copy on the ordinary design change.
+        const decode = HTMLImageElement.prototype.decode;
+        HTMLImageElement.prototype.decode = async function () {
+          if (!this.isConnected && this.src.includes('high-neck-iron-')) await new Promise(go => setTimeout(go, 950));
+          return decode.call(this);
+        };
+      } });
+      try {
+        const { section, page } = at;
+        await page.keyboard.press('Shift');
+        await wears(at,'high-neck/charbel',1);
+        await expect.poll(async () => (await at.front()).aligned).toBe(true);
+        const canvas = section.locator('canvas');
+        await expect(canvas).toHaveCSS('opacity','1');
+        const flip = section.locator('.collection-flip'), zoom = section.locator('.collection-zoom');
+        const press = control => control[size.hasTouch ? 'tap' : 'click']();
+        for (const path of ['flip','design','model']) {
+          if (path === 'model') {
+            await section.locator('button[data-piece=pants]').click();
+            await wears(at,'pants/iron');
+            await press(flip);
+            await expect(section.locator('img[data-view=model][data-lit]')).toBeVisible();
+            await page.waitForTimeout(600);
+          }
+          await press(flip);
+          await page.waitForTimeout(200);
+          if (path === 'design') await section.locator('select').selectOption('iron');
+          else await press(zoom);
+          const report = await section.evaluate(async e => {
+            const cv = e.querySelector('canvas'), img = e.querySelector('.collection-stage img');
+            const start = performance.now();
+            const sample = { frames:0, photo:0, live:0, low:0, min:1 };
+            do {
+              await new Promise(requestAnimationFrame);
+              if (!img.hasAttribute('data-lit') || img.hidden) continue;
+              const a = +getComputedStyle(cv).opacity, b = +getComputedStyle(img).opacity;
+              sample.frames++;
+              if (b > .3) sample.photo++;
+              if (a > .99 && e.wardrobe.front.aligned) sample.live++;
+              sample.min = Math.min(sample.min, Math.max(a,b));
+              if (a < .3 && b < .3) sample.low++;
+            } while (performance.now() - start < 2300);
+            return sample;
+          });
+          const label = size.viewport.width + ' ' + path;
+          console.log(label, report);
+          expect.soft(report.frames, label).toBeGreaterThan(8);
+          expect.soft(report.photo, label).toBeGreaterThan(0);
+          expect.soft(report.live, label).toBeGreaterThan(0);
+          expect.soft(report.low, label + ' both layers below 30%').toBe(0);
+          await expect(section).toHaveClass(/is-live/);
+          if (path === 'flip') await press(zoom);
+        }
+      } finally { await at.end(); }
+    }
+  });
+});

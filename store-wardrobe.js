@@ -854,12 +854,20 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       end.abort(); cancelAnimationFrame(resize); shown = false; asked++; clearTimeout(late); clearTimeout(gaps); watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo'); canvas.remove(); delete section.wardrobe; api?.destroy();
     }
     const side = (piece, pattern, view) => Number(views(piece, pattern)[1]?.view === view);
-    function right() { const { piece, pattern, view } = now(), g = api.front; return view === 'model' || g.key === `${piece}/${pattern}` && g.stands && g.sides[side(piece, pattern, view)] && (!stage.classList.contains('is-enlarged') || g.aligned); }
+    // Only the entrance fades. A photo stays opaque until its garment is facing us.
+    let returning = false;
+    function photo() {
+      returning = true;
+      canvas.style.transition = 'none';
+      section.classList.remove('is-live');
+    }
+    function right() { const { piece, pattern, view } = now(), g = api.front; return view === 'model' || g.key === `${piece}/${pattern}` && g.stands && g.sides[side(piece, pattern, view)] && (g.aligned || !returning && !stage.classList.contains('is-enlarged')); }
     function check() { // The photograph of the page gives way only to a garment that shows what is chosen. A slow or missing picture brings the photograph back.
       if (!shown) return;
       // A frame can observe the new preference before the media change is delivered.
       if (paper.matches || calm.matches || navigator.connection?.saveData) return watch();
-      if (right()) { clearTimeout(late); late = 0; section.classList.add('is-live'); } else late ||= setTimeout(() => { late = 0; if (shown && !right()) section.classList.remove('is-live'); }, 700);
+      if (right()) { clearTimeout(late); late = 0; returning = false; section.classList.add('is-live'); }
+      else if (section.classList.contains('is-live')) late ||= setTimeout(() => { late = 0; if (shown && !right()) photo(); }, 700);
     }
     const greet = () => { if (shown && inside && !met && was.piece) { met = true; api.enter(); } };
     // Each side arrives independently. Retry a failed side on the next choice.
@@ -877,6 +885,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     }
     async function follow() {
       const { piece, pattern, view } = now(), here = garden ? designs.indexOf(pattern) : kinds.indexOf(piece), fresh = garden ? piece !== was.piece : pattern !== was.pattern, first = !was.piece;
+      if (was.view === 'model' && view !== 'model') photo();
       was = { piece, pattern, view }; api.choose(here); section.classList.toggle('is-photo', view === 'model' && !calm.matches && !paper.matches);
       api.face(here, view !== 'model' && !!side(piece, pattern, view)); close(); check();
       if (fresh) {
@@ -893,7 +902,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     }
     function close() {
       const { piece, pattern, view } = now(), k = KINDS[piece]; if (view === 'model' || !stage.classList.contains('is-enlarged')) return api.near(0);
-      if (!right()) section.classList.remove('is-live');
+      if (!right()) photo();
       api.near((/always|love/.test(pattern) && (view === 'back' || piece === 'toddler') && k.medal) || k[view] || k.zoom, stage.querySelector('img'), side(piece, pattern, view));
     }
     stage.addEventListener('load', close, { capture: true, signal: end.signal });
