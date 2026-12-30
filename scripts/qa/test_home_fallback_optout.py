@@ -1,4 +1,4 @@
-"""The movie opts out of fallback; the legacy behavior remains isolated behind its flag."""
+"""The movie and oil pages opt out of fallback; the legacy behavior remains isolated behind the flags."""
 import json, subprocess, unittest
 from pathlib import Path
 
@@ -8,7 +8,7 @@ const fs=require('fs'),vm=require('vm');
 const ctx={};ctx.window=ctx;vm.createContext(ctx);
 vm.runInContext(fs.readFileSync('same-page-manifest.js','utf8'),ctx);
 let src=fs.readFileSync('same-page-resolver.js','utf8');
-if(process.argv[1]==='off')src=src.replace("'saint-charbel-movie.html': true","'saint-charbel-movie.html': false");
+if(process.argv[1]==='off')src=src.replace("'saint-charbel-movie.html': true","'saint-charbel-movie.html': false").replace("'saint-charbel-oil.html': true","'saint-charbel-oil.html': false");
 const m={exports:{}};new Function('module','exports','root',src)(m,m.exports,{});
 const api=m.exports;
 const out={};
@@ -28,11 +28,11 @@ class HomeFallbackOptOut(unittest.TestCase):
         self.assertEqual(out['movie-fr'], 'english-fallback')
         self.assertEqual(out['oil-fr'], 'published-home-fallback')
 
-    def test_default_on_blocks_only_the_movie_fallback(self):
+    def test_default_on_blocks_both_fallbacks(self):
         out = run('default')
         self.assertEqual(out['movie-fr'], 'translation-unavailable')
         self.assertEqual(out['movie-ar'], 'verified-twin')
-        self.assertEqual(out['oil-fr'], 'published-home-fallback')
+        self.assertEqual(out['oil-fr'], 'translation-unavailable')
 
 
 if __name__ == '__main__':
