@@ -1348,11 +1348,21 @@ for (const engine of [chromium, webkit]) test('a blank outline cannot leave the 
   test.setTimeout(50000);
   await withBrowser(engine, async by => {
     const at = await open(info, { ...PHONE, viewport: { width:320, height:568 } }, 'kids', { by, before: () => {
-      const proto = CanvasRenderingContext2D.prototype, read = proto.getImageData;
-      window.blank = 0;
-      proto.getImageData = function (x, y, w, h) {
+      // Both stands can start together. Blank each bitmap, leaving the
+      // original photo available, and require a retry for this exact garment.
+      const proto = CanvasRenderingContext2D.prototype, draw = proto.drawImage, read = proto.getImageData;
+      const thumbnails = new WeakSet();
+      window.recovered = [];
+      proto.drawImage = function (image) {
+        if (this.canvas.width === 128 && this.canvas.height === 128) {
+          if (image instanceof HTMLImageElement) window.recovered.push(image.src);
+          else thumbnails.add(this);
+        }
+        return draw.apply(this, arguments);
+      };
+      proto.getImageData = function () {
         const frame = read.apply(this, arguments);
-        if (w === 128 && h === 128 && !window.blank++) frame.data.fill(0);
+        if (thumbnails.has(this)) frame.data.fill(0);
         return frame;
       };
     } });
@@ -1380,7 +1390,7 @@ for (const engine of [chromium, webkit]) test('a blank outline cannot leave the 
         expect(Math.max(...positions.map(Math.abs)), design).toBeLessThan(28);
         expect(Math.max(...positions) - Math.min(...positions), design).toBeGreaterThan(.1);
       }
-      expect(await at.page.evaluate(() => window.blank)).toBeGreaterThan(1);
+      expect(await at.page.evaluate(() => window.recovered.some(src => src.includes('/baby-')))).toBe(true);
     } finally { await at.end(); }
   });
 });
