@@ -2086,3 +2086,37 @@ for (const failed of ['valley-', 'prayer-blessing.js', 'charbel-arms.webp']) {
     if (failed !== 'valley-') await expect(page.locator('.pv-still-saint')).toBeVisible();
   });
 }
+
+test('well startup waits for layout and a late Arabic font cannot move its controls', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => {
+    window.earlyReads = [];
+    // Synchronous header measurement here laid out the entire Arabic library.
+    for (const [owner, key] of [[HTMLElement.prototype, 'offsetHeight'], [window, 'scrollY']]) {
+      const descriptor = Object.getOwnPropertyDescriptor(owner, key);
+      Object.defineProperty(owner, key, { ...descriptor, get() {
+        if (document.readyState !== 'complete' && new Error().stack.includes('/prayer-well.js'))
+          earlyReads.push(key);
+        return descriptor.get.call(this);
+      } });
+    }
+  });
+  let release;
+  const waiting = new Promise(resolve => { release = resolve; });
+  const font = '**/noto-sans-arabic-arabic-v3.woff2';
+  await page.route(font, async request => { await waiting; await request.continue(); });
+  const pending = page.waitForRequest(font);
+  const geometry = () => page.locator('.pv-cave:visible span, .pv-invitation, .pv-blessing')
+    .evaluateAll(nodes => nodes.map(el => el.getBoundingClientRect().toJSON()));
+  try {
+    await page.goto('/ar' + route, { waitUntil: 'domcontentloaded' });
+    await pending;
+    await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', /wide|tall/);
+    const before = await geometry();
+    expect(before.length).toBeGreaterThan(5);
+    release();
+    await page.evaluate(() => document.fonts.ready);
+    expect.soft(await page.evaluate(() => earlyReads)).toEqual([]);
+    expect(await geometry()).toEqual(before);
+  } finally { release(); }
+});

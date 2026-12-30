@@ -145,6 +145,7 @@
     color: #fff8e6; isolation: isolate;
     text-shadow: 0 1px 2px #140d08, 0 1px 6px #140d08;
   }
+  :lang(ar):is(.pv-cave,.pv-invitation) { font-family: system-ui; }
   .pv-cave span { position: relative; }
   .pv-cave i {
     --x: var(--wx); --y: var(--wy); --width: var(--ww); --height: var(--wh);

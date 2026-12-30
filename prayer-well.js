@@ -39,7 +39,7 @@ window.scPrayerWell = (stage, wake) => {
   // A return from a second tab may find the visitor reading below the well.
   // Let the browser anchor the line first, then correct any remaining shift.
   function place(change) {
-    if (scrollY < 2) return change();
+    if (!observer || scrollY < 2) return change();
     const caption = stage.nextElementSibling;
     const y = caption.getBoundingClientRect().top;
     change();
@@ -151,20 +151,28 @@ window.scPrayerWell = (stage, wake) => {
     if (!inView) pool.scrollIntoView({ block: 'center', behavior: 'instant' });
     wake();
   });
-  const header = Math.ceil(document.querySelector('.topbar')?.offsetHeight || 60);
-  const observer = new IntersectionObserver(entries => {
-    inView = entries.at(-1).intersectionRatio >= .3;
-    if (!inView && origin != null) finish();
-    wake();
-  }, { rootMargin: [-header, 0, 0].map(n => n + 'px').join(' '), threshold: .3 });
-  function connect() {
+  // Use the header's laid-out size, including changes after a font or window
+  // resize. Reading offsetHeight during startup forces the whole library to lay out.
+  let observer;
+  const header = document.querySelector('.topbar');
+  const top = new ResizeObserver(([entry]) => {
+    observer?.disconnect();
+    const height = header ? Math.ceil(entry.borderBoxSize[0].blockSize) : 0;
+    observer = new IntersectionObserver(entries => {
+      inView = entries.at(-1).intersectionRatio >= .3;
+      if (!inView && origin != null) finish();
+      wake();
+    }, { rootMargin: [-height, 0, 0].map(n => n + 'px').join(' '), threshold: .3 });
     observer.observe(pool);
+  });
+  function connect() {
+    top.observe(header || stage, { box: 'border-box' });
     listen();
     refresh();
   }
   addEventListener('pagehide', () => {
     if (origin != null) finish();
-    channel?.close(); observer.disconnect(); clearTimeout(midnight);
+    channel?.close(); top.disconnect(); observer?.disconnect(); clearTimeout(midnight);
   });
   addEventListener('pageshow', e => { if (e.persisted) connect(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
