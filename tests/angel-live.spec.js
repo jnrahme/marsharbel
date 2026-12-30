@@ -12,7 +12,9 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
   let browser, real = false;
   test.beforeAll(async ({}, info) => {
     if (info.project.name !== 'laptop') return; browser = await START[kind]().catch(() => null); if (!browser) return;
-    const page = await browser.newPage(); real = await page.evaluate(() => { const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }), d = gl?.getExtension('WEBGL_debug_renderer_info'); return !!gl && !/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); }); await page.close();
+    // WebKit on Linux calls every card "Apple GPU", a software one too, so there Chromium is asked whether this computer has a card.
+    const asked = kind === 'webkit' && process.platform === 'linux' ? await START.chromium().catch(() => null) : browser; if (!asked) return;
+    const page = await asked.newPage(); real = await page.evaluate(() => { const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }), d = gl?.getExtension('WEBGL_debug_renderer_info'); return !!gl && !/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); }); await page.close(); if (asked !== browser) await asked.close();
   });
   test.afterAll(() => browser?.close());
   test.beforeEach(({}, info) => { test.skip(info.project.name !== 'laptop', 'opens its own windows'); test.skip(!browser, `${kind} is not installed`); test.skip(!real, 'needs a real graphics card'); });
