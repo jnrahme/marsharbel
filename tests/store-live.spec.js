@@ -947,3 +947,66 @@ for (const input of ['click','keyboard','tap']) for (const late of ['front','bac
     } finally { release(); await at.end(); }
   });
 }
+
+test('one cap at a time and only photographed faces throughout a design change and a turn', async ({}, info) => {
+  const at = await open(info, WIDE, 'clothing', { before: steadyClock });
+  try {
+    await expect.poll(async () => (await seen(at)).length).toBe(5);
+    const trace = await at.section.evaluate(async e => {
+      const frame = () => new Promise(requestAnimationFrame), select = e.querySelector('select');
+      const choose = id => e.querySelector('button[data-piece="' + id + '"]').click();
+      const design = id => { select.value = id; select.dispatchEvent(new Event('change')); };
+      const cloth = e.querySelector('canvas'), copy = document.createElement('canvas');
+      copy.width = 40; copy.height = 9;
+      const ctx = copy.getContext('2d', { willReadFrequently: true });
+      const caps = [], jackets = [], faces = [];
+      async function run(n, read) {
+        while (n--) {
+          await frame();
+          const { items, turnAt } = e.wardrobe.state;
+          for (const i of [0,1,4]) {
+            const item = items[i], yaw = item[8] ?? (i - turnAt) * 2 * Math.PI / 5 + item[2];
+            if (item[7]) faces.push(Math.cos(yaw));
+          }
+          read?.(items);
+        }
+      }
+      await run(85);
+      design('still');
+      await run(80, items => jackets.push([items[0][1], items[0][8] ?? items[0][2]]));
+      choose('pants'); await run(80);
+      choose('caps'); await run(85);
+      design('crown');
+      // Sample the two panels of the actual crown as it changes from dark to white.
+      await run(75, items => {
+        const stage = e.querySelector('.collection-stage').getBoundingClientRect();
+        const r = cloth.getBoundingClientRect(), q = cloth.width / r.width;
+        e.wardrobe.paint();
+        ctx.drawImage(cloth, (stage.left - r.left + stage.width * .5 + r.width * .028 - stage.height * .074) * q,
+          (stage.top - r.top + stage.height * .421) * q, stage.height * .148 * q, stage.height * .058 * q, 0, 0, 40, 9);
+        const data = ctx.getImageData(0, 0, 40, 9).data;
+        const panel = x => {
+          const pixels = [];
+          for (let row = 0; row < 9; row++) for (let col = x; col < x + 10; col++) pixels.push(data[(row * 40 + col) * 4 + 1]);
+          return pixels.sort((a,b) => a-b)[45];
+        };
+        caps.push([panel(0), panel(30), items[4][1], items[4][8]]);
+      });
+      return { caps, jackets, min: Math.min(...faces) };
+    });
+    const { caps, jackets } = trace;
+    expect(caps[0][0]).toBeLessThan(100);
+    expect(caps.at(-1)[0]).toBeGreaterThan(165);
+    expect.soft(caps.filter(([left,right]) => Math.abs(left-right) > 105), 'two designs on the same crown').toEqual([]);
+    expect.soft(trace.min, 'no unseen side, including neighbours').toBeGreaterThan(.2);
+    for (const [piece, frames] of [['denim', jackets], ['caps', caps.map(([, , key, yaw]) => [key, yaw])]]) {
+      const peak = Math.max(...frames.map(([, yaw]) => Math.abs(yaw)));
+      const changes = frames.filter(([key], i) => i && key !== frames[i-1][0]);
+      expect(changes, piece).toHaveLength(1);
+      expect(peak, piece).toBeGreaterThan(.35);
+      expect(peak, piece).toBeLessThan(.9);
+      expect(Math.abs(changes[0][1]), piece).toBeGreaterThan(peak - .08);
+      expect(Math.abs(frames.at(-1)[1]), piece).toBeLessThan(.1);
+    }
+  } finally { await at.end(); }
+});
