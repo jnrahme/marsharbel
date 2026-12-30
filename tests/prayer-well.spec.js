@@ -452,3 +452,25 @@ test('the finished verse and still portrait also pass the accessibility gate', a
     .exclude('iframe[src*="youtube"]').analyze();
   expect(results.violations.map(v => [v.id, v.nodes.map(n => n.target)])).toEqual([]);
 });
+
+for (const asset of ['prayer-amen.css', 'prayer-well.json']) {
+  test('a stalled first request cannot swallow Amen ' + asset, async ({ page }) => {
+    await page.clock.install();
+    const matches = url => url.pathname.endsWith('/' + asset);
+    let resume;
+    const gate = new Promise(done => { resume = done; });
+    await page.route(matches, async route => { await gate; await route.abort(); }, { times: 1 });
+    const pending = page.waitForRequest(request => matches(new URL(request.url())));
+    try {
+      await page.goto('/saint-charbel-prayer-for-healing', { waitUntil: 'domcontentloaded' });
+      await pending;
+      await page.clock.fastForward(8200);
+      await expect(page.locator('.prayer-amen button')).toHaveCount(3, { timeout: 2000 });
+      const first = page.locator('.prayer-amen button').first();
+      await expect(first).toHaveAccessibleName(terms('')['well.amen']);
+      await first.focus();
+      await page.keyboard.press('Enter');
+      await expect(page.locator('.prayer-amen a')).toHaveAttribute('href', entry(''));
+    } finally { resume(); }
+  });
+}

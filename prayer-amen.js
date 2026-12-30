@@ -10,11 +10,21 @@
   style.rel = 'stylesheet'; style.href = '/prayer-amen.css';
   const loaded = new Promise(resolve => { style.onload = style.onerror = resolve; });
   document.head.append(style);
-  const catalog = await fetch('/locales/en/prayer-well.json');
-  if (!catalog.ok) return;
-  const words = await catalog.json();
-  if (!words['well.amen'] || !words['well.return'] || !words['well.back']) return;
-  await loaded;
+  // Native buttons still work without their stylesheet. Give a stuck
+  // catalog one independent request, keeping the first response eligible.
+  async function read(suffix) {
+    const catalog = await fetch('/locales/en/prayer-well.json' + suffix);
+    if (catalog.ok) return catalog.json();
+    throw new Error();
+  }
+  let timer;
+  const late = new Promise(resolve => { timer = setTimeout(resolve, 8000); });
+  const first = read('');
+  let words = await Promise.race([first, late]);
+  if (!words) words = await Promise.any([first, read('?retry=1')]);
+  await Promise.race([loaded, late]);
+  clearTimeout(timer);
+  if (!words?.['well.amen'] || !words['well.return'] || !words['well.back']) return;
   let replies;
   function answer() {
     try {
