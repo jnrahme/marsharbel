@@ -62,8 +62,13 @@ window.storeTote = (() => {
     const lain = new Set(names(ORDER).map(at => order(at)).flatMap(o => o?.pieces || [])), start = first ? '0' : (Math.floor(Date.now() / 6e5) * 6e5).toString(36);
     const anew = !checkout && !all.some(i => i.of); // It has bought, and has begun a new list.
     return [...new Set([...all, ...pieces.values()].map(lineOf))].flatMap((key, line) => {
-      const its = all.filter(i => lineOf(i) === key), i = its[0], most = Math.min(its.reduce((sum, i) => sum + i.quantity, 0), MOST), old = at => lain.has(at) && (anew || pieces.get(at).ask === 2 && !i?.of); // It may be paid, and is not what he chooses there now.
-      const own = keysOf(key).sort((a, b) => old(a) - old(b)), free = own.filter(at => !old(at)).length;
+      const its = all.filter(i => lineOf(i) === key), i = its[0], most = Math.min(its.reduce((sum, i) => sum + i.quantity, 0), MOST);
+      const own = keysOf(key), fresh = own.some(k => !lain.has(k) && pieces.get(k).ask !== 2);
+      // The old plus button keeps the row's stamp. A new choice of the same size
+      // must not reuse an item still waiting for an earlier payment to settle.
+      const old = at => lain.has(at) && (anew || pieces.get(at).ask === 2 && (!i?.of || fresh));
+      own.sort((a, b) => old(a) - old(b));
+      const free = own.filter(at => !old(at)).length;
       let k = 0;
       const next = () => { for (;;) { const at = PIECE + [start, String(line).padStart(3, '0'), i.id, String(k++).padStart(2, '0')].join('.'); if (!pieces.has(at) && !lain.has(at)) return at; } };
       return [...own.map((at, n) => [at, { ...pieces.get(at), ask: n < Math.min(most, free) ? pieces.get(at).ask === 2 ? 1 : pieces.get(at).ask : more && !old(at) ? pieces.get(at).ask : 2 }]), ...Array.from({ length: Math.max(0, most - free) }, () => [next(), { ...plain(i), ask: first ? undefined : 1 }])];

@@ -521,6 +521,65 @@ test('the older page can remove the last unpaid item just after it finishes chec
   expect(s.checkouts).toBe(1);
 });
 
+test('an old tab can increase the same size again while an earlier checkout settles', async ({ page }) => {
+  const [s, old] = await both(page);
+  await old.evaluate(() => { location.hash = 'bag'; });
+  await expect(names(old)).toHaveText(['M, Black']);
+  await pay(old).click();
+  await expect(old).toHaveURL(/\/cart\/c\//);
+  expect(s.bought()).toEqual({ [M]: 1 });
+
+  const payment = () => page.evaluate(() => Object.entries(localStorage)
+    .filter(([key]) => key.startsWith('storeOrder:')).map(([, value]) => !!JSON.parse(value).paid));
+  await expect.poll(payment).toEqual([false]);
+  await page.goto('about:blank');
+  expect(paidAt(s, s.last)).toBe(true);
+  await old.goto('/store#bag');
+  await ready(old);
+  await expect(lines(old)).toHaveCount(0);
+  await expect.poll(() => old.evaluate(() => localStorage.getItem('storeCheckout'))).toBeNull();
+
+  // The shop has already answered the old tab. Delay only the new tab's payment check.
+  const [held, release] = wait();
+  let checking = false;
+  await page.route(`${SHOP}/api/**`, async route => {
+    if (route.request().postDataJSON().query.startsWith('query StoreCart(')) {
+      checking = true;
+      await held;
+    }
+    await route.fallback();
+  });
+  try {
+    await page.goto('/store#colour-tee');
+    await ready(page);
+    await expect.poll(() => checking).toBe(true);
+    await add(page, 'M');
+    await expect(lines(old).locator('output')).toHaveText('1');
+    await lines(old).locator('[data-step="1"]').click();
+    await expect(lines(old).locator('output')).toHaveText('2');
+    await page.evaluate(() => { location.hash = 'bag'; });
+    await expect.poll(() => pieces(page), 'two new shirts and one awaiting payment').toHaveLength(3);
+    await locked(page);
+  } finally {
+    release();
+  }
+
+  await expect.poll(payment).toEqual([true]);
+  await expect(lines(page).locator('output')).toHaveText('2');
+  await locked(page);
+  await page.reload();
+  await ready(page);
+  await expect(lines(page).locator('output')).toHaveText('2');
+  await locked(page);
+  expect(s.checkouts).toBe(1);
+  await confirm(page);
+  await free(page);
+  await pay(page).click();
+  await expect(page).toHaveURL(/\/cart\/c\//);
+  expect(s.bought()).toEqual({ [M]: 2 });
+  expect(s.checkouts).toBe(2);
+});
+
 test('what was paid in the version before leaves this window too as soon as it is noticed there, without a question', async ({ page }) => {
   const [s, old] = await both(page); await page.goto('/store#colour-tee'); await ready(page); await add(page, 'S'); await expect(old.locator('[data-tote] .tote-count').first()).toHaveText('2'); await page.evaluate(() => { location.hash = 'bag'; }); await expect(names(page)).toHaveText(['M, Black', 'S, Black']);
   await old.evaluate(() => { location.hash = 'bag'; }); await lines(old).last().locator('.quiet').click(); await old.waitForTimeout(400); await confirm(page); await old.goto('/store#bag'); await ready(old); await expect(names(old)).toHaveText(['M, Black', 'S, Black']); // He keeps both.

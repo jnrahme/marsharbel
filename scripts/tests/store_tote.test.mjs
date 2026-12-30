@@ -972,3 +972,54 @@ test('a failed price warning yields to a newer confirmation but an unsaved new p
   assert.equal(current.safe(), true);
   assert.deepEqual(saved().map(p => [p.size, p.price]).sort(), [['M', 51], ['S', 48]]);
 });
+
+test('an older tab can increase a new quantity while payment for the same size is being checked', () => {
+  for (const n of [1, 4]) for (const extra of [false, true]) for (const delivery of ['batch', 'early', 'late', 'reopen']) {
+    const { storage } = started(...Array(n).fill('M'));
+    // Only the old window was open when the shop confirmed the first purchase.
+    clear(storage, key, checkout, list, wait);
+    let current = open(storage);
+    if (extra) current.add(garment('S'));
+    current.add(garment('M'));
+    const copy = read(storage, list), line = copy.find(i => i.size === 'M');
+    assert.equal(line.quantity, 1);
+    assert.ok(line.of);
+    line.quantity++; // The old plus button edits the row in place and keeps its original stamp.
+    const events = changed(storage, list, JSON.stringify(copy));
+    if (delivery === 'early') {
+      deliver(current, events);
+      current.load();
+    }
+    const rest = [...changed(storage, wait, '1'), ...changed(storage, key, cart + '7'), ...clear(storage, wait)];
+    if (delivery === 'late') current.load();
+    if (delivery === 'reopen') current = open(storage);
+    else deliver(current, delivery === 'early' ? rest : [...events, ...rest]);
+    current.load();
+    current.paid([cart]);
+    prices(current);
+    const expected = extra ? ['M2?', 'S1'] : ['M2?'];
+    assert.deepEqual(lines(current), expected);
+    assert.deepEqual(lines(open(storage)), expected);
+    assert.equal(read(storage, list).find(i => i.size === 'M').quantity, 2);
+    assert.equal(read(storage, order).paid, 1);
+  }
+});
+
+test('restoring only a checkout row is not a new choice of that size', () => {
+  for (const extra of [false, true]) {
+    const { storage } = started('M');
+    const [removed] = read(storage, list);
+    clear(storage, key, checkout, list, wait);
+    const current = open(storage);
+    if (extra) current.add(garment('S'));
+    // Undo restores the original row, even when the other rows have changed.
+    const restored = [...read(storage, list), removed];
+    deliver(current, [...changed(storage, list, JSON.stringify(restored)), ...changed(storage, wait, '1')]);
+    current.load();
+    current.paid([cart]);
+    prices(current);
+    const expected = extra ? ['S1'] : [];
+    assert.deepEqual(lines(current), expected);
+    assert.deepEqual(lines(open(storage)), expected);
+  }
+});
