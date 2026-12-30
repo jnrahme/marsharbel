@@ -88,6 +88,7 @@
 [laptop] › floating-menu.spec.js › fr: the header stands still while the page loads
 [laptop] › floating-menu.spec.js › hi: every link of the header is within reach, in the words of the language
 [laptop] › floating-menu.spec.js › hi: the header stands still while the page loads
+[laptop] › floating-menu.spec.js › on paper the header stays at the top of the first sheet, wherever the reader stopped
 [laptop] › floating-menu.spec.js › pages with their own look keep their own header
 [laptop] › floating-menu.spec.js › ru: name, seal and tools never touch, from 320 to 1920 px
 [laptop] › floating-menu.spec.js › the pages of the open place stand right from the first moment to the last
@@ -141,11 +142,11 @@
 [laptop] › light-pages.spec.js › /es/fiesta opens in the light with its picture, and the title in the first window
 [laptop] › light-pages.spec.js › /ru/annaya-tour opens in the light, its photographs stay large
 [laptop] › light-pages.spec.js › /saint-charbel-quotes keeps to a window of 320 with letters of 100 %
-[laptop] › light-pages.spec.js › a photograph that comes late moves nothing below it
-[laptop] › living-sky.spec.js › Christmas Week, Oil and St Rafqa show one bronze action with legible ink
-[laptop] › living-sky.spec.js › every opening of light comes to life, a translation under the sky of its English page: part 2
-[laptop] › living-sky.spec.js › no line runs outside the window at double text size on /privacy-policy
-[laptop] › living-sky.spec.js › on a real card › it moves plainly and calmly, and every word stays easy to read: wide
+[laptop] › light-pages.spec.js › the introduction of /terms-of-service keeps "marsharbel.com" in one piece and off the picture
+[laptop] › living-sky.spec.js › every opening of light comes to life, a translation under the sky of its English page: part 1
+[laptop] › living-sky.spec.js › no line runs outside the window at double text size on /de/miracles/
+[laptop] › living-sky.spec.js › on a real card › it moves plainly and calmly, and every word stays easy to read: phone
+[laptop] › living-sky.spec.js › without a card, with Save-Data, with forced colors and after a lost card the still picture stays, and no word moves
 [laptop] › locale-home-navigation.spec.js › /fr/ native section navigation JS=false
 [laptop] › locale-preference-routing.spec.js › /news leaves English copy and LTR on legacy route despite an Arabic preference
 [laptop] › locale-preference-routing.spec.js › paired Arabic twin is offered but never auto-redirects a saved preference
@@ -194,17 +195,16 @@
 [laptop] › prayer-keyed-masters.spec.js › /it/novena full keyed master 320px
 [laptop] › prayer-keyed-masters.spec.js › /it/novena full keyed master 390px
 [laptop] › prayer-keyed-masters.spec.js › /it/preghiere full keyed master 390px
-[laptop] › prayer-live.spec.js › Firefox draws the same room and never waits long for the card
+[laptop] › prayer-live.spec.js › every letter can be read while the lamp burns: /saint-charbel-prayer-for-healing, 390 pixels, 100 percent
 [laptop] › prayer-mirror.spec.js › /de/gebete prayers mirror stays readable and complete
-[laptop] › prayer-room.spec.js › /saint-charbel-novena-day-1 has 1 candles
-[laptop] › prayer-room.spec.js › Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters large by the setting, half 1
-[laptop] › prayer-room.spec.js › a picture that is asked for and no longer needed cannot end the room
-[laptop] › prayer-room.spec.js › every letter on the rock and on the glass can be read, letters of 100 percent
-[laptop] › prayer-room.spec.js › forced colors asked for later ends the room and gives everything back
-[laptop] › prayer-room.spec.js › no prayer moves when the styles of the living scenes come late: /saint-charbel-prayer-for-healing
-[laptop] › prayer-room.spec.js › one small portrait is preloaded and painted for both phone prayers, and the sharp stone follows
-[laptop] › prayer-room.spec.js › the nine candles sit on the level shelf, smaller ones behind larger ones
-[laptop] › prayer-room.spec.js › without a card, with Save-Data and after a lost card the still picture stays, and no word moves
+[laptop] › prayer-room.spec.js › Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters doubled by a style, half 2
+[laptop] › prayer-room.spec.js › a picture that does not come after the window has turned gives way to the still one that fits
+[laptop] › prayer-room.spec.js › every day of the novena lights as many candles as days have been prayed
+[laptop] › prayer-room.spec.js › every prayer page opens in the cave of prayer, and every word has its own place: part 6
+[laptop] › prayer-room.spec.js › no prayer moves when the styles of the living scenes come late: /saint-charbel-novena
+[laptop] › prayer-room.spec.js › on a phone on its side with very large letters the title stands above the one who prays, not across him
+[laptop] › prayer-room.spec.js › the large Day 9 title leaves the upright free on the wide photograph below desktop size
+[laptop] › prayer-room.spec.js › with less motion the lamp burns in one still picture, also when that is asked for midway
 [laptop] › prayer-share-runtime.spec.js › /de/gebete reviewed share labels render and work
 [laptop] › prayer-share-runtime.spec.js › /es/oraciones reviewed share labels render and work
 [laptop] › qadisha-french-mirror.spec.js › /fr/vallee-qadisha retains Qadisha content and the single language selector
@@ -233,26 +233,26 @@
 [laptop] › site-quality.spec.js › /miracles/eucharistic/siena › renders without overflow, broken images, console errors, or serious accessibility issues
 [laptop] › sponsors.spec.js › the sponsor banner and footer have separate destinations
 [laptop] › store-light.spec.js › every piece of the shop stands in its own light, in every size and from behind: group 4
-[laptop] › store-tote.spec.js › a choice made on an old sheet is not counted as the one that has taken its place
-[laptop] › store-tote.spec.js › a key that is held and a finger that taps twice confirm nothing
-[laptop] › store-tote.spec.js › a lock that comes with the press is seen at once and stays in sight: price, letters of 200 percent
-[laptop] › store-tote.spec.js › a piece that was paid in another window is not bought again
-[laptop] › store-tote.spec.js › a tote of the version before goes on with one press, also one that was still waiting for the shop
-[laptop] › store-tote.spec.js › an Undo that is pressed days later asks: what was paid is forgotten by then
-[laptop] › store-tote.spec.js › an answer about the orders that leaves out one of the orders says neither that an open one is paid
-[laptop] › store-tote.spec.js › an old tote without a product code takes the first one it hears, and no later one
-[laptop] › store-tote.spec.js › at ninety-nine the sheet says so and adds no more
-[laptop] › store-tote.spec.js › only an answer that fits line by line leads to the checkout of this shop: its lines
-[laptop] › store-tote.spec.js › the keyboard never loses its place in the tote
-[laptop] › store-tote.spec.js › two currencies are never added up
-[laptop] › store-tote.spec.js › what is added in both versions at the same moment is not lost
-[laptop] › store-tote.spec.js › what the version before writes after the tote was emptied here comes in, and asks
-[laptop] › store-tote.spec.js › who paid and comes back after eight days is asked before the same piece is sold again
+[laptop] › store-tote.spec.js › a checkout that the version before begins later is known here, and takes out just its pieces
+[laptop] › store-tote.spec.js › a higher price is told and stays to be confirmed through every other thing he does
+[laptop] › store-tote.spec.js › a lock that comes with the press is seen at once and stays in sight: price, letters of 100 percent, without motion
+[laptop] › store-tote.spec.js › a piece that was paid does not come back with Undo
+[laptop] › store-tote.spec.js › a tote of the version before goes on with one press
+[laptop] › store-tote.spec.js › an Undo over the end of the week, 5 minutes later, does not bring back what was paid
+[laptop] › store-tote.spec.js › an answer about the orders that leaves out one of the orders says neither that a paid one is open
+[laptop] › store-tote.spec.js › an old tote stays where it is until the new one has room, 500 letters are free
+[laptop] › store-tote.spec.js › another number and back while the catalog is asked for: nothing is bought without a new press
+[laptop] › store-tote.spec.js › only an answer that fits line by line leads to the checkout of this shop: its address
+[laptop] › store-tote.spec.js › the address of another order is never opened: it would sell what lies there
+[laptop] › store-tote.spec.js › three windows of both versions come to rest with one number
+[laptop] › store-tote.spec.js › what else lies in a cart of the shop is nobody's order
+[laptop] › store-tote.spec.js › what the shop refused is asked about, also after a reload and when it is there again
+[laptop] › store-tote.spec.js › when the catalog says that the last piece is gone, the keyboard stands at the question, and then at the way back
 [laptop] › store.spec.js › a device without a graphics card gets the finished stills and a complete shop
-[laptop] › store.spec.js › a photo that fails gives way to the next of its color, and none at all is said
+[laptop] › store.spec.js › a missing garment picture keeps its name and can recover on the next choice
 [laptop] › store.spec.js › a piece shows how many colours it has before it is opened, and all their photographs are asked for
+[laptop] › store.spec.js › garment details stay here and only verified Shopify pages get a size link
 [laptop] › store.spec.js › large letters leave room for the pieces in the open tote
-[laptop] › store.spec.js › preview handles stay off the sales floor even in a mixed Shopify result
 [laptop] › store.spec.js › quick keys on the slider add up, a caught rack is not a tap, and one name is read out
 [laptop] › store.spec.js › the clothes rack lets go with the hand, and another width keeps the garment
 [laptop] › store.spec.js › the keyboard never lands under the bar or the names of the rooms
@@ -417,6 +417,7 @@
 [phone] › floating-menu.spec.js › en: every link of the header is within reach, in the words of the language
 [phone] › floating-menu.spec.js › hi: every link of the header is within reach, in the words of the language
 [phone] › floating-menu.spec.js › hi: name, seal and tools never touch, from 320 to 1920 px
+[phone] › floating-menu.spec.js › on paper the header is only the name of the site, and the words of the menu keep their order for the screen
 [phone] › floating-menu.spec.js › the line, the bar and the menu pass the accessibility rules
 [phone] › floating-menu.spec.js › the page is never wider than the window while the menu is on its way
 [phone] › floating-menu.spec.js › the tote tells what it holds, in every language, and follows other windows
@@ -465,12 +466,12 @@
 [phone] › letters-form.spec.js › a cached editor clears sent text even without submit-testimony.js
 [phone] › letters-form.spec.js › letter editor recovery with older HTML
 [phone] › letters-form.spec.js › turnstile preserves completed verification when the form narrows
-[phone] › light-pages.spec.js › a photograph that comes late moves nothing below it
 [phone] › light-pages.spec.js › the headline of /pl/saint-charbel-medal keeps "błogosławieństwo" in one piece and off the picture
-[phone] › living-sky.spec.js › Christmas Week, Oil and St Rafqa show one bronze action with legible ink
-[phone] › living-sky.spec.js › every opening of light comes to life, a translation under the sky of its English page: part 2
-[phone] › living-sky.spec.js › no line runs outside the window at double text size on /privacy-policy
-[phone] › living-sky.spec.js › on a real card › it moves plainly and calmly, and every word stays easy to read: wide
+[phone] › light-pages.spec.js › the introduction of /privacy-policy keeps "marsharbel.com" in one piece and off the picture
+[phone] › living-sky.spec.js › every letter can be read on the still picture, letters of 200 percent
+[phone] › living-sky.spec.js › it moves while it is seen, and rests out of sight, in a hidden tab and under the open menu
+[phone] › living-sky.spec.js › on a real card › a real card gives everything back too, long openings move as well, and no seam stands above the sun
+[phone] › living-sky.spec.js › with less motion it is one finished picture
 [phone] › locale-home-navigation.spec.js › /ar/ native section navigation JS=true
 [phone] › locale-preference-routing.spec.js › /ar/qannoubine-monastery remains in its authored language with a conflicting saved preference
 [phone] › locale-preference-routing.spec.js › a story does not substitute its pending Arabic identity
@@ -520,17 +521,16 @@
 [phone] › prayer-keyed-masters.spec.js › /pt/oracoes full keyed master 1280px
 [phone] › prayer-keyed-masters.spec.js › /pt/oracoes full keyed master 390px
 [phone] › prayer-library.spec.js › every prayer card carries the five required fact fields
-[phone] › prayer-live.spec.js › Firefox draws the same room and never waits long for the card
+[phone] › prayer-live.spec.js › every letter can be read while the lamp burns: /saint-charbel-prayer-for-healing, 320 pixels, 200 percent
 [phone] › prayer-mirror.spec.js › /pt/oracoes prayers mirror stays readable and complete
-[phone] › prayer-room.spec.js › /saint-charbel-novena-day-1 has 1 candles
-[phone] › prayer-room.spec.js › Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters large by the setting, half 1
-[phone] › prayer-room.spec.js › a picture that is asked for and no longer needed cannot end the room
-[phone] › prayer-room.spec.js › every letter on the rock and on the glass can be read, letters of 100 percent
-[phone] › prayer-room.spec.js › forced colors asked for later ends the room and gives everything back
-[phone] › prayer-room.spec.js › no prayer moves when the styles of the living scenes come late: /saint-charbel-prayer-for-healing
-[phone] › prayer-room.spec.js › one small portrait is preloaded and painted for both phone prayers, and the sharp stone follows
-[phone] › prayer-room.spec.js › the nine candles sit on the level shelf, smaller ones behind larger ones
-[phone] › prayer-room.spec.js › without a card, with Save-Data and after a lost card the still picture stays, and no word moves
+[phone] › prayer-room.spec.js › Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters doubled by a style, half 1
+[phone] › prayer-room.spec.js › a phone that saves its battery keeps the fine picture
+[phone] › prayer-room.spec.js › every day of the novena begins below its candle: /saint-charbel-novena
+[phone] › prayer-room.spec.js › every prayer page opens in the cave of prayer, and every word has its own place: part 5
+[phone] › prayer-room.spec.js › no prayer moves when the styles of the living scenes come late: /ar/novena
+[phone] › prayer-room.spec.js › nobody waits for the card, and the slowest frames ask for fewer points
+[phone] › prayer-room.spec.js › the lamp lives while it is seen, and rests out of sight and in a hidden tab
+[phone] › prayer-room.spec.js › when a script of the menu is lost, its plain links can be read on the dark rock
 [phone] › prayer-share-runtime.spec.js › /it/novena reviewed share labels render and work
 [phone] › prayer-share-runtime.spec.js › /pl/modlitwy reviewed share labels render and work
 [phone] › prayer-share-runtime.spec.js › /pl/nowenna reviewed share labels render and work
@@ -567,24 +567,24 @@
 [phone] › store-light.spec.js › a piece at rest is its own finished picture, and without its empty place the picture stays: group 4
 [phone] › store-light.spec.js › every piece of the shop stands in its own light, in every size and from behind: group 1
 [phone] › store-light.spec.js › the first picture of every room is the still under it
-[phone] › store-tote.spec.js › a choice made on an old sheet is not counted as the one that has taken its place
-[phone] › store-tote.spec.js › a key that is held and a finger that taps twice confirm nothing
-[phone] › store-tote.spec.js › a lock that comes with the press is seen at once and stays in sight: price, letters of 200 percent
-[phone] › store-tote.spec.js › a piece that was paid in another window is not bought again
-[phone] › store-tote.spec.js › a tote of the version before goes on with one press, also one that was still waiting for the shop
-[phone] › store-tote.spec.js › an Undo that is pressed days later asks: what was paid is forgotten by then
-[phone] › store-tote.spec.js › an answer about the orders that leaves out one of the orders says neither that an open one is paid
-[phone] › store-tote.spec.js › an old tote without a product code takes the first one it hears, and no later one
-[phone] › store-tote.spec.js › at ninety-nine the sheet says so and adds no more
-[phone] › store-tote.spec.js › only an answer that fits line by line leads to the checkout of this shop: its lines
-[phone] › store-tote.spec.js › the keyboard never loses its place in the tote
-[phone] › store-tote.spec.js › two currencies are never added up
-[phone] › store-tote.spec.js › what is added in both versions at the same moment is not lost
-[phone] › store-tote.spec.js › what the version before writes after the tote was emptied here comes in, and asks
-[phone] › store-tote.spec.js › who paid and comes back after eight days is asked before the same piece is sold again
+[phone] › store-tote.spec.js › a catalog that forgets a product loses no piece, however often the tote is closed
+[phone] › store-tote.spec.js › a full memory loses nothing in this window and never mixes two totes
+[phone] › store-tote.spec.js › a lock that comes with the press is seen at once and stays in sight: price, letters of 100 percent
+[phone] › store-tote.spec.js › a piece that the shop refused at the press can be chosen again
+[phone] › store-tote.spec.js › a sum or a price that cannot be right never reaches the checkout
+[phone] › store-tote.spec.js › an Undo over the end of the week, 20 minutes later, does not bring back what was paid
+[phone] › store-tote.spec.js › an answer about the orders that has the number of another cart says neither that an open one is paid
+[phone] › store-tote.spec.js › an old tote stays where it is until the new one has room, 1300 letters are free
+[phone] › store-tote.spec.js › another number and back while the cart is asked for: nothing is bought without a new press
+[phone] › store-tote.spec.js › one press buys what lies there: at once, after a reload, and after an order that was begun and left
+[phone] › store-tote.spec.js › six hundred stories by chance: only what he saw is ordered, nothing he paid is ordered again, nothing he chose gets lost
+[phone] › store-tote.spec.js › three chosen on the sheet are three in the row, in the memory and at the checkout
+[phone] › store-tote.spec.js › what asks here is shown and counted in the version before, but not sold there until he has looked
+[phone] › store-tote.spec.js › what only the catalog says at the press counts as well
+[phone] › store-tote.spec.js › when the cart says that the last piece is gone, the keyboard stands at the question, and then at the way back
+[phone] › store.spec.js › a failed jogger view can advance without showing the previous image
 [phone] › store.spec.js › a link to the clothes stays on them, no line shows above them, and a journey given up leaves nothing turned
-[phone] › store.spec.js › a photo that fails gives way to the next of its color, and none at all is said
-[phone] › store.spec.js › preview handles stay off the sales floor even in a mixed Shopify result
+[phone] › store.spec.js › every preview tells its sizes, without a price
 [phone] › store.spec.js › stills first; then the light lives, rests under a sheet, and falls back without a trace
 [phone] › store.spec.js › the evening comes slowly over a bright room, every room keeps its own light, and the words can always be read
 [phone] › store.spec.js › the shop does not answer: every piece still has a way, and trying again works
@@ -735,6 +735,7 @@
 [small-phone] › floating-menu.spec.js › /ar/novena: focus goes into the menu and comes back, the page behind rests
 [small-phone] › floating-menu.spec.js › /ru/veronica-giuliani-story: focus goes into the menu and comes back, the page behind rests
 [small-phone] › floating-menu.spec.js › /saint-charbel-prayers: menu and scenes wait for styles that arrive after the scripts, as they do in Safari
+[small-phone] › floating-menu.spec.js › a browser that cannot tell whether scripting is on keeps the plain header on every kind of page
 [small-phone] › floating-menu.spec.js › a vigil.css that never answers does not keep the menu away
 [small-phone] › floating-menu.spec.js › ar: name, seal and tools never touch, from 320 to 1920 px
 [small-phone] › floating-menu.spec.js › de: name, seal and tools never touch, from 320 to 1920 px
@@ -787,12 +788,12 @@
 [small-phone] › letters-form.spec.js › a saved draft is editable before a delayed script on /ar/submit-testimony
 [small-phone] › letters-form.spec.js › blocked storage protects an editor even without **/same-page-switcher.js*
 [small-phone] › light-pages.spec.js › /ar/charbel-film-premiere has the menu of the site and stands in the light
-[small-phone] › light-pages.spec.js › a photograph that comes late moves nothing below it
 [small-phone] › light-pages.spec.js › the headline of /fr/toussaint keeps "Commémoration" in one piece and off the picture
-[small-phone] › living-sky.spec.js › Christmas Week, Oil and St Rafqa show one bronze action with legible ink
-[small-phone] › living-sky.spec.js › every opening of light comes to life, a translation under the sky of its English page: part 2
-[small-phone] › living-sky.spec.js › no line runs outside the window at double text size on /privacy-policy
-[small-phone] › living-sky.spec.js › on a real card › it moves plainly and calmly, and every word stays easy to read: wide
+[small-phone] › light-pages.spec.js › the headline of /terms-of-service keeps "website" in one piece and off the picture
+[small-phone] › living-sky.spec.js › every letter can be read on the still picture, letters of 100 percent
+[small-phone] › living-sky.spec.js › it is light to carry
+[small-phone] › living-sky.spec.js › on a real card › WebKit draws the same light and never waits long for the card
+[small-phone] › living-sky.spec.js › the verse follows the clouds closely on both Letters pages
 [small-phone] › locale-preference-routing.spec.js › language query preserves English URL, query, fragment and content
 [small-phone] › massabki-story.spec.js › shelf reaches Massabki reader, sources and family safety stay visible
 [small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie fr navigates to stays English: unavailable movie twin
@@ -842,21 +843,20 @@
 [small-phone] › prayer-keyed-masters.spec.js › /it/novena full keyed master 320px
 [small-phone] › prayer-keyed-masters.spec.js › /pl/modlitwy full keyed master 320px
 [small-phone] › prayer-library.spec.js › promises carry Church-status labels and no guaranteed-outcome language
-[small-phone] › prayer-live.spec.js › Firefox draws the same room and never waits long for the card
+[small-phone] › prayer-live.spec.js › every letter can be read while the lamp burns: /saint-charbel-novena-day-9, 390 pixels, 200 percent
 [small-phone] › prayer-mirror.spec.js › /ar/prayers keeps authored prayer copy and refuses pending twins
 [small-phone] › prayer-mirror.spec.js › /fr/prieres keeps authored prayer copy and refuses pending twins
 [small-phone] › prayer-mirror.spec.js › /fr/prieres prayers mirror stays readable and complete
 [small-phone] › prayer-mirror.spec.js › /pt/oracoes prayers mirror stays readable and complete
 [small-phone] › prayer-mirror.spec.js › /ru/molitvy prayers mirror stays readable and complete
-[small-phone] › prayer-room.spec.js › /saint-charbel-novena-day-1 has 1 candles
-[small-phone] › prayer-room.spec.js › Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters large by the setting, half 1
-[small-phone] › prayer-room.spec.js › a picture that is asked for and no longer needed cannot end the room
-[small-phone] › prayer-room.spec.js › every letter on the rock and on the glass can be read, letters of 100 percent
-[small-phone] › prayer-room.spec.js › forced colors asked for later ends the room and gives everything back
-[small-phone] › prayer-room.spec.js › no prayer moves when the styles of the living scenes come late: /saint-charbel-prayer-for-healing
-[small-phone] › prayer-room.spec.js › one small portrait is preloaded and painted for both phone prayers, and the sharp stone follows
-[small-phone] › prayer-room.spec.js › the nine candles sit on the level shelf, smaller ones behind larger ones
-[small-phone] › prayer-room.spec.js › without a card, with Save-Data and after a lost card the still picture stays, and no word moves
+[small-phone] › prayer-room.spec.js › Arabic titles and small lines stand in the Arabic letters of the site, not in those of the device
+[small-phone] › prayer-room.spec.js › Save-Data asked for later ends the room and gives everything back
+[small-phone] › prayer-room.spec.js › every day of the novena begins below its candle: /fr/neuvaine
+[small-phone] › prayer-room.spec.js › every prayer page opens in the cave of prayer, and every word has its own place: part 4
+[small-phone] › prayer-room.spec.js › no candle stands on the one who prays, and all nine are in the picture, also with large letters
+[small-phone] › prayer-room.spec.js › no title and no small line has another number of lines while its letters are on their way: part 4
+[small-phone] › prayer-room.spec.js › the lamp is kindled softly, and nothing but light arrives
+[small-phone] › prayer-room.spec.js › visible centres of the cross, lamp and all nine flames survive the handover from CSS
 [small-phone] › prayer-share-runtime.spec.js › /ar/novena reviewed share labels render and work
 [small-phone] › qadisha-french-mirror.spec.js › /qadisha-valley retains Qadisha content and the single language selector
 [small-phone] › qadisha-mirror.spec.js › Arabic Qadisha has functioning nav and local authored links
@@ -888,26 +888,26 @@
 [small-phone] › store-light.spec.js › every piece of the shop stands in its own light, in every size and from behind: group 2
 [small-phone] › store-light.spec.js › in the evening every motif keeps at least 60 percent of its best contrast
 [small-phone] › store-light.spec.js › the first picture of every room is the still under it
-[small-phone] › store-tote.spec.js › a choice made on an old sheet is not counted as the one that has taken its place
-[small-phone] › store-tote.spec.js › a key that is held and a finger that taps twice confirm nothing
-[small-phone] › store-tote.spec.js › a lock that comes with the press is seen at once and stays in sight: price, letters of 200 percent
-[small-phone] › store-tote.spec.js › a piece that was paid in another window is not bought again
-[small-phone] › store-tote.spec.js › a tote of the version before goes on with one press, also one that was still waiting for the shop
-[small-phone] › store-tote.spec.js › an Undo that is pressed days later asks: what was paid is forgotten by then
-[small-phone] › store-tote.spec.js › an answer about the orders that leaves out one of the orders says neither that an open one is paid
-[small-phone] › store-tote.spec.js › an old tote without a product code takes the first one it hears, and no later one
-[small-phone] › store-tote.spec.js › at ninety-nine the sheet says so and adds no more
-[small-phone] › store-tote.spec.js › only an answer that fits line by line leads to the checkout of this shop: its lines
-[small-phone] › store-tote.spec.js › the keyboard never loses its place in the tote
-[small-phone] › store-tote.spec.js › two currencies are never added up
-[small-phone] › store-tote.spec.js › what is added in both versions at the same moment is not lost
-[small-phone] › store-tote.spec.js › what the version before writes after the tote was emptied here comes in, and asks
-[small-phone] › store-tote.spec.js › who paid and comes back after eight days is asked before the same piece is sold again
+[small-phone] › store-tote.spec.js › a cart without its number is never opened, and the piece is bought once afterwards
+[small-phone] › store-tote.spec.js › a full memory cannot sell the same piece twice, even when nothing in it can make room
+[small-phone] › store-tote.spec.js › a lock that comes with the press is seen at once and stays in sight: last piece, letters of 200 percent, without motion
+[small-phone] › store-tote.spec.js › a paid piece is not sold by the version before either when its checkout is forgotten after a week
+[small-phone] › store-tote.spec.js › a spoiled tote of the version before opens the store
+[small-phone] › store-tote.spec.js › an Undo does not ask because of a checkout in which the piece never lay
+[small-phone] › store-tote.spec.js › an answer about the orders that has the number of another cart says neither that a paid one is open
+[small-phone] › store-tote.spec.js › an old tote stays where it is until the new one has room, 0 letters are free
+[small-phone] › store-tote.spec.js › an order that is paid while the catalog is asked for is not bought again
+[small-phone] › store-tote.spec.js › of two checkouts that are open at once each takes out its own pieces and no others
+[small-phone] › store-tote.spec.js › putting one piece back does not agree to what changed in another
+[small-phone] › store-tote.spec.js › the same values under other names are another piece
+[small-phone] › store-tote.spec.js › what another window does under the finger is neither bought nor confirmed
+[small-phone] › store-tote.spec.js › what is taken out in the version before stays away there, and here he is asked
+[small-phone] › store-tote.spec.js › when nobody has the tote open, a change is told at the edge of the page
+[small-phone] › store.spec.js › a choice that sells out stays chosen and cannot be bought
 [small-phone] › store.spec.js › a device that saves data gets the finished stills and a complete shop
 [small-phone] › store.spec.js › a link to the clothes stays on them, no line shows above them, and a journey given up leaves nothing turned
-[small-phone] › store.spec.js › a photo that fails gives way to the next of its color, and none at all is said
+[small-phone] › store.spec.js › duplicate and blank SKUs stay unavailable across catalog pages
 [small-phone] › store.spec.js › fast presses on a slow line end in one right cart
-[small-phone] › store.spec.js › preview handles stay off the sales floor even in a mixed Shopify result
 [small-phone] › store.spec.js › stills first; then the light lives, rests under a sheet, and falls back without a trace
 [small-phone] › store.spec.js › the candle shelf still identifies all five designs if its images fail
 [small-phone] › store.spec.js › the care of the tumbler is said before it is bought
@@ -952,6 +952,7 @@
 [small-phone] › travel-routing.spec.js › /saint-charbel-hermitage has a real body, working resources, full-page accessibility and route landmarks
 [small-phone] › vigil.spec.js › a picture card keeps its edge under the mouse
 [small-phone] › vigil.spec.js › baseline page remains when: script broken
+[small-phone] › vigil.spec.js › content pages stay still, and so do prayer pages where the card is too weak for their room
 [small-phone] › vigil.spec.js › every family opens in the new look without scripts
 [small-phone] › vigil.spec.js › hover, focus and press add no motion on content pages
 [small-phone] › vigil.spec.js › light never sits behind words: de at 100%
@@ -1111,14 +1112,14 @@
 [tablet] › letters-form.spec.js › en only a receipt removes the draft, including on two trips Back
 [tablet] › letters-form.spec.js › hcaptcha fits a narrow letter form in both directions and keeps the site locale
 [tablet] › light-pages.spec.js › /zh-Hans/annaya-tour opens in the light, its photographs stay large
-[tablet] › light-pages.spec.js › a photograph that comes late moves nothing below it
 [tablet] › light-pages.spec.js › the headline of /de/biografie keeps "Charbel" in one piece and off the picture
 [tablet] › light-pages.spec.js › the headline of /pl/saint-charbel-medal keeps "błogosławieństwo" in one piece and off the picture
+[tablet] › light-pages.spec.js › the headline of /privacy-policy keeps "Privacy" in one piece and off the picture
 [tablet] › light-pages.spec.js › without their own style file the guides and film pages stay light and readable
-[tablet] › living-sky.spec.js › Christmas Week, Oil and St Rafqa show one bronze action with legible ink
-[tablet] › living-sky.spec.js › every opening of light comes to life, a translation under the sky of its English page: part 2
-[tablet] › living-sky.spec.js › no line runs outside the window at double text size on /privacy-policy
-[tablet] › living-sky.spec.js › on a real card › it moves plainly and calmly, and every word stays easy to read: wide
+[tablet] › living-sky.spec.js › every family has its own sky, and pages with a look of their own have none
+[tablet] › living-sky.spec.js › golden light opens below the menu and sunrise stays low above the cloud bank
+[tablet] › living-sky.spec.js › on a real card › Firefox draws the same light and never waits long for the card
+[tablet] › living-sky.spec.js › the sunrise clears the photograph and caption in every Saint of the Day opening
 [tablet] › locale-preference-routing.spec.js › /ar/qannoubine-monastery remains in its authored language with a conflicting saved preference
 [tablet] › locale-preference-routing.spec.js › a stray language query never changes an authored localized URL
 [tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie th navigates to stays English: unavailable movie twin
@@ -1158,19 +1159,18 @@
 [tablet] › prayer-keyed-masters.spec.js › /pl/nowenna full keyed master 390px
 [tablet] › prayer-keyed-masters.spec.js › /pt/oracoes full keyed master 1280px
 [tablet] › prayer-library.spec.js › every prayer card carries the five required fact fields
-[tablet] › prayer-live.spec.js › Firefox draws the same room and never waits long for the card
+[tablet] › prayer-live.spec.js › every letter can be read while the lamp burns: /saint-charbel-novena, 1366 pixels, 100 percent
 [tablet] › prayer-mirror.spec.js › /es/oraciones keeps authored prayer copy and refuses pending twins
 [tablet] › prayer-mirror.spec.js › /es/oraciones prayers mirror stays readable and complete
 [tablet] › prayer-mirror.spec.js › /ru/molitvy keeps authored prayer copy and refuses pending twins
-[tablet] › prayer-room.spec.js › /saint-charbel-novena-day-1 has 1 candles
-[tablet] › prayer-room.spec.js › Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters large by the setting, half 1
-[tablet] › prayer-room.spec.js › a picture that is asked for and no longer needed cannot end the room
-[tablet] › prayer-room.spec.js › every letter on the rock and on the glass can be read, letters of 100 percent
-[tablet] › prayer-room.spec.js › forced colors asked for later ends the room and gives everything back
-[tablet] › prayer-room.spec.js › no prayer moves when the styles of the living scenes come late: /saint-charbel-prayer-for-healing
-[tablet] › prayer-room.spec.js › one small portrait is preloaded and painted for both phone prayers, and the sharp stone follows
-[tablet] › prayer-room.spec.js › the nine candles sit on the level shelf, smaller ones behind larger ones
-[tablet] › prayer-room.spec.js › without a card, with Save-Data and after a lost card the still picture stays, and no word moves
+[tablet] › prayer-room.spec.js › 88 pages open in the room, no page outside prayer does, and the server names the picture of just these
+[tablet] › prayer-room.spec.js › German prayer links use one column before they become narrower than nine rem
+[tablet] › prayer-room.spec.js › every day of the novena begins below its candle: /de/novene
+[tablet] › prayer-room.spec.js › every prayer page opens in the cave of prayer, and every word has its own place: part 3
+[tablet] › prayer-room.spec.js › nine little flames vary in height and stay smaller than the lamp
+[tablet] › prayer-room.spec.js › no title and no small line has another number of lines while its letters are on their way: part 3
+[tablet] › prayer-room.spec.js › the glass leaves the whole habit free and the lamp is mirrored with its picture
+[tablet] › prayer-room.spec.js › the warm wool stops the dust and casts a shadow behind the hem
 [tablet] › prayer-share-runtime.spec.js › /it/preghiere reviewed share labels render and work
 [tablet] › rosary-meditation.spec.js › Start Prayer leads to the words and to the button that pauses them
 [tablet] › russian-first-slice.spec.js › /ru/: Cyrillic, loaded assets, usable links and no horizontal overflow
@@ -1193,28 +1193,29 @@
 [tablet] › source-safeguards.spec.js › it source-first safeguards stay readable
 [tablet] › sponsors.spec.js › the shared footer credits the sponsor outside readers and the novena
 [tablet] › store-light.spec.js › a piece at rest is its own finished picture, and without its empty place the picture stays: group 3
-[tablet] › store-tote.spec.js › a choice made on an old sheet is not counted as the one that has taken its place
-[tablet] › store-tote.spec.js › a key that is held and a finger that taps twice confirm nothing
-[tablet] › store-tote.spec.js › a lock that comes with the press is seen at once and stays in sight: price, letters of 200 percent
-[tablet] › store-tote.spec.js › a piece that was paid in another window is not bought again
-[tablet] › store-tote.spec.js › a tote of the version before goes on with one press, also one that was still waiting for the shop
-[tablet] › store-tote.spec.js › an Undo that is pressed days later asks: what was paid is forgotten by then
-[tablet] › store-tote.spec.js › an answer about the orders that leaves out one of the orders says neither that an open one is paid
-[tablet] › store-tote.spec.js › an old tote without a product code takes the first one it hears, and no later one
-[tablet] › store-tote.spec.js › at ninety-nine the sheet says so and adds no more
-[tablet] › store-tote.spec.js › only an answer that fits line by line leads to the checkout of this shop: its lines
-[tablet] › store-tote.spec.js › the keyboard never loses its place in the tote
-[tablet] › store-tote.spec.js › two currencies are never added up
-[tablet] › store-tote.spec.js › what is added in both versions at the same moment is not lost
-[tablet] › store-tote.spec.js › what the version before writes after the tote was emptied here comes in, and asks
-[tablet] › store-tote.spec.js › who paid and comes back after eight days is asked before the same piece is sold again
+[tablet] › store-tote.spec.js › a cart that only grew old empties nothing, and an order of the version before does
+[tablet] › store-tote.spec.js › a full memory cannot sell the same piece twice
+[tablet] › store-tote.spec.js › a lock that comes with the press is seen at once and stays in sight: last piece, letters of 200 percent
+[tablet] › store-tote.spec.js › a page that comes back from the memory of the browser looks again
+[tablet] › store-tote.spec.js › a spoiled piece in the memory takes no other piece with it
+[tablet] › store-tote.spec.js › after presses at the same moment in three windows every page shows the right number
+[tablet] › store-tote.spec.js › an answer about the orders that has no number says neither that an open one is paid
+[tablet] › store-tote.spec.js › an answer about the orders that says no without saying nothing says neither that an open one is paid
+[tablet] › store-tote.spec.js › an order that is paid while the cart is asked for is not bought again
+[tablet] › store-tote.spec.js › in a full memory the pieces count more than the number in the menu
+[tablet] › store-tote.spec.js › presses at the same moment in three windows are all kept
+[tablet] › store-tote.spec.js › the same addition, found only when the store is opened again
+[tablet] › store-tote.spec.js › what an older version of the store writes in another window comes in, takes nothing out and confirms nothing
+[tablet] › store-tote.spec.js › what is taken out and put back in the version before is there again, and can be bought there
+[tablet] › store-tote.spec.js › what was paid in the version before leaves this window too as soon as it is noticed there, without a question
+[tablet] › store.spec.js › Adults in the room strip leads to the live clothing rail
 [tablet] › store.spec.js › a currency nobody knows is written as it came
-[tablet] › store.spec.js › a photo that fails gives way to the next of its color, and none at all is said
+[tablet] › store.spec.js › deep links stay on their heading after late styles and leave the visitor free to move
 [tablet] › store.spec.js › large letters on a small phone cut no word
 [tablet] › store.spec.js › on a small screen the printed preview address clears the no-script header
-[tablet] › store.spec.js › preview handles stay off the sales floor even in a mixed Shopify result
 [tablet] › store.spec.js › the chosen size goes with the piece: from the card to the sheet, to the tote and back
 [tablet] › store.spec.js › the shop does not answer: every piece still has a way, and trying again works
+[tablet] › store.spec.js › two sizes of one piece have buttons with their own names, and a long color fits with large letters
 [tablet] › storybook-art-frame.spec.js › anthony-story art stays centered at 360
 [tablet] › storybook-art-frame.spec.js › augustine-story art stays centered at 360
 [tablet] › storybook-art-frame.spec.js › joseph-story art stays centered at 1280
@@ -1416,11 +1417,11 @@
 [wide-desktop] › light-pages.spec.js › /annaya-tour opens in the light, its photographs stay large
 [wide-desktop] › light-pages.spec.js › /charbel-film-premiere has the menu of the site and stands in the light
 [wide-desktop] › light-pages.spec.js › /de/charbel-film-premiere has the menu of the site and stands in the light
-[wide-desktop] › light-pages.spec.js › a photograph that comes late moves nothing below it
-[wide-desktop] › living-sky.spec.js › Christmas Week, Oil and St Rafqa show one bronze action with legible ink
-[wide-desktop] › living-sky.spec.js › every opening of light comes to life, a translation under the sky of its English page: part 2
-[wide-desktop] › living-sky.spec.js › no line runs outside the window at double text size on /privacy-policy
-[wide-desktop] › living-sky.spec.js › on a real card › it moves plainly and calmly, and every word stays easy to read: wide
+[wide-desktop] › light-pages.spec.js › the headline of /accessibility keeps "Accessibility" in one piece and off the picture
+[wide-desktop] › living-sky.spec.js › a picture that does not come after the window has turned gives way to the still one that fits
+[wide-desktop] › living-sky.spec.js › forced colors asked for later ends the living picture and gives everything back
+[wide-desktop] › living-sky.spec.js › nobody waits for a photograph: at first only its colors are there
+[wide-desktop] › living-sky.spec.js › the sun follows the last line of News as the words wrap in either direction
 [wide-desktop] › locale-home-navigation.spec.js › /ar/ native section navigation JS=true
 [wide-desktop] › locale-preference-routing.spec.js › /fr/vallee-qadisha remains in its authored language with a conflicting saved preference
 [wide-desktop] › locale-preference-routing.spec.js › language query preserves English URL, query, fragment and content
@@ -1458,18 +1459,17 @@
 [wide-desktop] › prayer-keyed-masters.spec.js › /de/gebete full keyed master 1280px
 [wide-desktop] › prayer-keyed-masters.spec.js › /es/novena full keyed master 1280px
 [wide-desktop] › prayer-keyed-masters.spec.js › /fr/neuvaine full keyed master 1280px
-[wide-desktop] › prayer-live.spec.js › Firefox draws the same room and never waits long for the card
+[wide-desktop] › prayer-live.spec.js › every letter can be read while the lamp burns: /ar/novena, 390 pixels, 100 percent
 [wide-desktop] › prayer-mirror.spec.js › /fr/prieres keeps authored prayer copy and refuses pending twins
 [wide-desktop] › prayer-mirror.spec.js › /it/preghiere keeps authored prayer copy and refuses pending twins
-[wide-desktop] › prayer-room.spec.js › /saint-charbel-novena-day-1 has 1 candles
-[wide-desktop] › prayer-room.spec.js › Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters large by the setting, half 1
-[wide-desktop] › prayer-room.spec.js › a picture that is asked for and no longer needed cannot end the room
-[wide-desktop] › prayer-room.spec.js › every letter on the rock and on the glass can be read, letters of 100 percent
-[wide-desktop] › prayer-room.spec.js › forced colors asked for later ends the room and gives everything back
-[wide-desktop] › prayer-room.spec.js › no prayer moves when the styles of the living scenes come late: /saint-charbel-prayer-for-healing
-[wide-desktop] › prayer-room.spec.js › one small portrait is preloaded and painted for both phone prayers, and the sharp stone follows
-[wide-desktop] › prayer-room.spec.js › the nine candles sit on the level shelf, smaller ones behind larger ones
-[wide-desktop] › prayer-room.spec.js › without a card, with Save-Data and after a lost card the still picture stays, and no word moves
+[wide-desktop] › prayer-room.spec.js › /saint-charbel-prayer-for-anxiety has 0 candles
+[wide-desktop] › prayer-room.spec.js › Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters usual, half 2
+[wide-desktop] › prayer-room.spec.js › every day of the novena begins below its candle: /ar/novena
+[wide-desktop] › prayer-room.spec.js › every prayer page opens in the cave of prayer, and every word has its own place: part 2
+[wide-desktop] › prayer-room.spec.js › long phone titles leave the top of the cross free in both directions
+[wide-desktop] › prayer-room.spec.js › no title and no small line has another number of lines while its letters are on their way: part 2
+[wide-desktop] › prayer-room.spec.js › the first picture may fail after the window has turned: the other one is fetched, and the room opens
+[wide-desktop] › prayer-room.spec.js › the visual rosary actions clear the photograph before and after their reveal
 [wide-desktop] › prayer-share-runtime.spec.js › /it/novena reviewed share labels render and work
 [wide-desktop] › prayer-share-runtime.spec.js › /it/preghiere reviewed share labels render and work
 [wide-desktop] › prayer-share-runtime.spec.js › /pt/oracoes reviewed share labels render and work
@@ -1500,31 +1500,32 @@
 [wide-desktop] › store-light.spec.js › every piece of the shop stands in its own light, in every size and from behind: group 1
 [wide-desktop] › store-light.spec.js › the hand turns a piece, it runs on, and with reduced motion only the hand moves it
 [wide-desktop] › store-light.spec.js › without a card, with Save-Data or without files the stills stay, and nothing breaks
-[wide-desktop] › store-tote.spec.js › a choice made on an old sheet is not counted as the one that has taken its place
-[wide-desktop] › store-tote.spec.js › a key that is held and a finger that taps twice confirm nothing
-[wide-desktop] › store-tote.spec.js › a lock that comes with the press is seen at once and stays in sight: price, letters of 200 percent
-[wide-desktop] › store-tote.spec.js › a piece that was paid in another window is not bought again
-[wide-desktop] › store-tote.spec.js › a tote of the version before goes on with one press, also one that was still waiting for the shop
-[wide-desktop] › store-tote.spec.js › an Undo that is pressed days later asks: what was paid is forgotten by then
-[wide-desktop] › store-tote.spec.js › an answer about the orders that leaves out one of the orders says neither that an open one is paid
-[wide-desktop] › store-tote.spec.js › an old tote without a product code takes the first one it hears, and no later one
-[wide-desktop] › store-tote.spec.js › at ninety-nine the sheet says so and adds no more
-[wide-desktop] › store-tote.spec.js › only an answer that fits line by line leads to the checkout of this shop: its lines
-[wide-desktop] › store-tote.spec.js › the keyboard never loses its place in the tote
-[wide-desktop] › store-tote.spec.js › two currencies are never added up
-[wide-desktop] › store-tote.spec.js › what is added in both versions at the same moment is not lost
-[wide-desktop] › store-tote.spec.js › what the version before writes after the tote was emptied here comes in, and asks
-[wide-desktop] › store-tote.spec.js › who paid and comes back after eight days is asked before the same piece is sold again
+[wide-desktop] › store-tote.spec.js › a browser that keeps nothing still buys what lies there
+[wide-desktop] › store-tote.spec.js › a discount of the shop, a gift and another order of the choices are no reason to ask
+[wide-desktop] › store-tote.spec.js › a lock that comes with the press is seen at once and stays in sight: last piece, letters of 100 percent, without motion
+[wide-desktop] › store-tote.spec.js › a new title keeps the name under which it was chosen
+[wide-desktop] › store-tote.spec.js › a spoiled order in the memory keeps nobody from buying
+[wide-desktop] › store-tote.spec.js › a window with the version before sells what it shows, also when the tote was changed here
+[wide-desktop] › store-tote.spec.js › an answer about the orders that has no number says neither that a paid one is open
+[wide-desktop] › store-tote.spec.js › an answer about the orders that says no without saying nothing says neither that a paid one is open
+[wide-desktop] › store-tote.spec.js › an order that is paid takes out its pieces for seven days: an hour before a week is over
+[wide-desktop] › store-tote.spec.js › closed and opened again while the catalog is asked for: nothing is bought without a new press
+[wide-desktop] › store-tote.spec.js › pieces that the browser has no room for are not said to be safe, and are kept as soon as there is room
+[wide-desktop] › store-tote.spec.js › the photograph comes with the catalog, and the number in the menu follows
+[wide-desktop] › store-tote.spec.js › two windows that take over the old tote together do not double it
+[wide-desktop] › store-tote.spec.js › what is left can be looked at however much is gone, and the most is 99
+[wide-desktop] › store-tote.spec.js › what was paid here is not sold once more by the version before, when he has come back here
+[wide-desktop] › store.spec.js › Adults and Kids are distinct, visible destinations and the current category follows the visitor
 [wide-desktop] › store.spec.js › a currency nobody knows is written as it came
 [wide-desktop] › store.spec.js › a link to the clothes stays on them, no line shows above them, and a journey given up leaves nothing turned
-[wide-desktop] › store.spec.js › a photo that fails gives way to the next of its color, and none at all is said
+[wide-desktop] › store.spec.js › color photos stay exact without the optional rack and missing photos never show another color
 [wide-desktop] › store.spec.js › large letters leave room for the pieces in the open tote
 [wide-desktop] › store.spec.js › large letters on a small phone cut no word
-[wide-desktop] › store.spec.js › preview handles stay off the sales floor even in a mixed Shopify result
 [wide-desktop] › store.spec.js › the candle shelf still identifies all five designs if its images fail
 [wide-desktop] › store.spec.js › the chosen size goes with the piece: from the card to the sheet, to the tote and back
 [wide-desktop] › store.spec.js › the golden points breathe once, name their piece, and let the light answer
 [wide-desktop] › store.spec.js › the shop has fewer than asked for, and says so
+[wide-desktop] › store.spec.js › the six joggers cycle through the correct front, model and back without leaking a different design
 [wide-desktop] › store.spec.js › the whole purchase with the keyboard alone
 [wide-desktop] › storybook-art-frame.spec.js › anthony-story art stays centered at 1280
 [wide-desktop] › storybook-art-frame.spec.js › marina-story art stays centered at 360
