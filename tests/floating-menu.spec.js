@@ -1,8 +1,11 @@
 // The menu: a quiet line at the top of a page, a slim glass bar once it is scrolled, and one page with every place.
 // It rearranges the header that is in the page, so every link of that header must stay within reach.
 const { test, expect } = require('@playwright/test');
+const arabicLetters = require('./helpers/arabic-letters');
 const { default: AxeBuilder } = require('@axe-core/playwright');
 const fs = require('node:fs');
+
+test.beforeEach(({ context }) => arabicLetters(context));
 
 const REGISTRY = require('../locales/registry.json').locales;
 const LANGUAGES = Object.keys(REGISTRY);
@@ -59,8 +62,13 @@ async function scroll(page, by) {
     .map(a => a.finished)));
 }
 async function toBar(page, top = 1500) { // Down the page and a little up again: the bar is there.
-  await page.evaluate(y => scrollTo({ top: Math.min(y, document.documentElement.scrollHeight - innerHeight), behavior: 'instant' }), top);
-  await frame(page);
+  // After a resize the home scene can restore the old reading position.
+  // Make sure we actually went down before testing the upward gesture.
+  await expect.poll(async () => {
+    await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), top);
+    await frame(page);
+    return page.evaluate(() => scrollY);
+  }).toBeGreaterThan(120);
   await scroll(page, -120);
   await expect(page.locator('html')).toHaveClass(/sc-menu-afloat/);
 }
@@ -71,7 +79,7 @@ const oneEach = info => test.skip(!['phone', 'laptop'].includes(info.project.nam
 const lineFaults = page => page.evaluate(() => {
   const seen = e => e.getClientRects().length && getComputedStyle(e).visibility === 'visible';
   const range = document.createRange(), wrong = [];
-  const all = [...document.querySelectorAll('.sc-menu-btn,.topbar .brand,.sc-menu-tools > *')].filter(seen).map(e => {
+  const all = [...document.querySelectorAll('.sc-menu-btn,.sc-motion,.topbar .brand,.sc-menu-tools > *')].filter(seen).map(e => {
     const words = e.matches('.brand') ? (range.selectNodeContents(e), [...range.getClientRects()].filter(r => r.width > 1)) : [e.getBoundingClientRect()];
     const r = { left: Math.min(...words.map(w => w.left)), right: Math.max(...words.map(w => w.right)), top: Math.min(...words.map(w => w.top)), bottom: Math.max(...words.map(w => w.bottom)) };
     const target = e.getBoundingClientRect(), name = e.className.split(' ').find(c => c.startsWith('sc')) || e.className;
@@ -245,6 +253,41 @@ for (const route of ['/history', '/ar/novena', '/mysteries/glorious-1', '/ru/sto
     await expect(box(page)).not.toHaveAttribute('role', 'dialog');
   });
 }
+
+test('a name that grows when the menu opens stays clear of the stop button on every frame', async ({ page }, info) => {
+  oneEach(info);
+  for (const width of [360, 390]) {
+    await page.setViewportSize({ width, height: 664 });
+    await open(page, '/ru/');
+    await expect(page.locator('.sc-motion')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    // Wait for the bar to receive the first move. WebKit can combine opposite scrolls in one frame.
+    const down = await page.evaluate(() => new Promise(resolve => {
+      addEventListener('scroll', () => requestAnimationFrame(() => requestAnimationFrame(() => resolve(scrollY))), { once: true });
+      scrollTo({ top: 1750, behavior: 'instant' });
+    }));
+    expect(down).toBeGreaterThan(1300);
+    await scroll(page, -450);
+    await expect(page.locator('html')).toHaveClass(/sc-menu-afloat/);
+    const gap = await page.evaluate(async () => {
+      const control = document.querySelector('.sc-motion'), name = document.createRange();
+      name.selectNodeContents(document.querySelector('.topbar .brand'));
+      const distance = () => name.getBoundingClientRect().left - control.getBoundingClientRect().right;
+      document.querySelector('.sc-menu-btn').click();
+      let least = distance();
+      const until = performance.now() + 350;
+      do {
+        await new Promise(requestAnimationFrame);
+        least = Math.min(least, distance());
+      } while (performance.now() < until);
+      return least;
+    });
+    await expect(button(page)).toHaveAttribute('aria-expanded', 'true');
+    expect(gap, String(width)).toBeGreaterThanOrEqual(-.5);
+    await closeMenu(page);
+    await scroll(page, -5000);
+  }
+});
 
 test('nothing leaves the window while the menu opens and closes', async ({ page }) => {
   await open(page, '/history');
@@ -551,7 +594,7 @@ test('the words of the bar stay readable over everything that passes behind the 
 test('the page is never wider than the window while the menu is on its way', async ({ page }, info) => {
   oneEach(info);
   await page.route(url => !here(url), r => r.abort());
-  await page.route('**/menu-words.js', () => {}); // The words never arrive.
+  await page.route('**/menu-words.js*', () => {}); // The words never arrive.
   for (const [width, height] of info.project.name === 'phone' ? [[320, 568], [390, 664]] : [[1100, 800], [1366, 768]]) {
     await page.setViewportSize({ width, height });
     for (const route of ['/saint-charbel-pilgrimage', '/', '/ru/', '/ar/']) {

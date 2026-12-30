@@ -1,7 +1,7 @@
 {
   "copy": {
     "hero.heading": "Privacy on this website and in our iPhone app",
-    "hero.intro": "This policy says what happens to your data when you read marsharbel.com, receive the daily prayer by email, write to us, visit the store, or use the Saint Charbel Mobile iPhone app. Last updated December 28, 2026.",
+    "hero.intro": "This policy says what happens to your data when you read marsharbel.com, receive the daily prayer by email, write to us, visit the store, or use the Saint Charbel Mobile iPhone app. Last updated December 30, 2026.",
     "summary.account": "You need no account to read, to pray or to write to us.",
     "summary.statistics": "We use Google Analytics to count visits. On most pages it starts when you open the page and can set two cookies in your browser.",
     "summary.email": "We ask for your email address only to send you the daily prayer or, if you wish, to answer your feedback.",
@@ -32,6 +32,7 @@
     "browser.heading": "What your browser keeps",
     "browser.intro": "To make the site easier to use, your browser remembers:",
     "browser.language": "your language",
+    "browser.motion": "your choice to stop moving scenes until you start them again",
     "browser.books": "in the children’s books: your page, the reading voice and your settings",
     "browser.rosary": "in the Rosary and the audio player: where you stopped, your settings and the place of the player",
     "browser.search": "in the search: your last five searches",
@@ -100,12 +101,12 @@
     "contact.write": "For privacy questions or requests about marsharbel.com or the Saint Charbel Mobile iPhone app, write to:",
     "contact.reference": "If you write about a letter or a feedback message, please add its reference number.",
     "contact.updates": "We change this policy when the website or the app changes what it does with data. The “Last updated” date at the top of this page reflects the current version.",
-    "footer.text": "Privacy policy for marsharbel.com and the Saint Charbel Mobile iPhone app. Last updated December 28, 2026."
+    "footer.text": "Privacy policy for marsharbel.com and the Saint Charbel Mobile iPhone app. Last updated December 30, 2026."
   },
   "values": {
     "privacy-policy.html": {
       "Privacy on this website and in our iPhone app": 1,
-      "This policy says what happens to your data when you read marsharbel.com, receive the daily prayer by email, write to us, visit the store, or use the Saint Charbel Mobile iPhone app. Last updated December 28, 2026.": 1,
+      "This policy says what happens to your data when you read marsharbel.com, receive the daily prayer by email, write to us, visit the store, or use the Saint Charbel Mobile iPhone app. Last updated December 30, 2026.": 1,
       "You need no account to read, to pray or to write to us.": 1,
       "We use Google Analytics to count visits. On most pages it starts when you open the page and can set two cookies in your browser.": 1,
       "We ask for your email address only to send you the daily prayer or, if you wish, to answer your feedback.": 1,
@@ -136,6 +137,7 @@
       "What your browser keeps": 1,
       "To make the site easier to use, your browser remembers:": 1,
       "your language": 1,
+      "your choice to stop moving scenes until you start them again": 1,
       "in the children’s books: your page, the reading voice and your settings": 1,
       "in the Rosary and the audio player: where you stopped, your settings and the place of the player": 1,
       "in the search: your last five searches": 1,
@@ -204,7 +206,7 @@
       "For privacy questions or requests about marsharbel.com or the Saint Charbel Mobile iPhone app, write to:": 1,
       "If you write about a letter or a feedback message, please add its reference number.": 1,
       "We change this policy when the website or the app changes what it does with data. The “Last updated” date at the top of this page reflects the current version.": 1,
-      "Privacy policy for marsharbel.com and the Saint Charbel Mobile iPhone app. Last updated December 28, 2026.": 1
+      "Privacy policy for marsharbel.com and the Saint Charbel Mobile iPhone app. Last updated December 30, 2026.": 1
     }
   }
 }

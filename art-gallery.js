@@ -128,8 +128,25 @@ precision mediump float; in float A; out vec4 o; void main(){ float r=length(gl_
   const v = { s: opts.start ?? ENTRY, vs: 0, to: opts.start ?? ENTRY, yaw: 0, pitch: 0, shift: 0, x: 0, y: EYE, z: ENTRY, focus: null, near: 0, open: .30, px: 0, py: 0 }; const byId = new Map(parts.flatMap(p => p.pics).map(q => [q.pic.id, q]));
   const all = rooms.flatMap(room => room.pictures.map(pic => byId.get(pic.id))), min = end + 2.6;
   const api = { rooms: parts, all, v, min, walk(d) { v.focus = null; v.to = clamp(v.to - d, min, ENTRY); }, room(i) { v.focus = null; v.to = i < 0 ? ENTRY : parts[i].z0 - (i === parts.length - 1 ? .5 : 2.2); }, look(q) { v.focus = q; v.to = q ? q.z : clamp(v.to, min, ENTRY); }, pick(cx, cy) { if (!api.cam) return null; const r = canvas.getBoundingClientRect(), nx = (cx - r.left) / r.width * 2 - 1, ny = 1 - (cy - r.top) / r.height * 2; let best = null, bd = 1e9; const m = api.cam; for (const q of v.z > 1 ? heroes : all) { const P = [[-1, -1], [1, 1]].map(([a, b]) => { const p = [q.front ? q.x + a * q.w / 2 : q.x, q.y + b * q.h / 2, q.front ? q.z : q.z + a * q.w / 2, 1], o = [0, 1, 2, 3].map(i => m[i] * p[0] + m[4 + i] * p[1] + m[8 + i] * p[2] + m[12 + i]); return o[3] > .1 ? [o[0] / o[3], o[1] / o[3], o[3]] : null; }); if (!P[0] || !P[1]) continue; const inx = nx > Math.min(P[0][0], P[1][0]) && nx < Math.max(P[0][0], P[1][0]), iny = ny > Math.min(P[0][1], P[1][1]) && ny < Math.max(P[0][1], P[1][1]); if (inx && iny && P[0][2] < bd) { bd = P[0][2]; best = q; } } return best && byId.get(best.pic.id); } };
-  let was = 0, run = false, hover = null, pace = .016, beat = 0, slow = 0, fine = 1; api.hover = q => { hover = q; }; const spring = (o, k, dk, to, w, dt) => { const q = o[dk] || 0; o[dk] = q + (w * w * (to - o[k]) - 2 * w * q) * dt; o[k] += o[dk] * dt; };
-  api.frame = t => { const got = ready.shift(); if (got) { got[0].tex = texture(got[1]); got[1].close(); got[0].born = t; } const dt = Math.min(.12, (t - (was || t - 16)) / 1000); was = t; const w = canvas.width, h = canvas.height, asp = w / h, tall = asp < .8;
+  let frozen = null;
+  let was = 0, run = false, hover = null, pace = .016, beat = 0, slow = 0, fine = 1; api.hover = q => { if (!motion.matches) hover = q; };
+  const spring = (o, k, dk, to, w, dt) => {
+    if (frozen !== null) { o[k] = to; o[dk] = 0; return; }
+    const q = o[dk] || 0;
+    o[dk] = q + (w * w * (to - o[k]) - 2 * w * q) * dt;
+    o[k] += o[dk] * dt;
+  };
+  api.frame = t => {
+    // Moving rooms spread uploads across frames. A still room paints the
+    // pictures already decoded together, without a queue of spare frames.
+    while (ready.length) {
+      const [picture, bitmap] = ready.shift();
+      picture.tex = texture(bitmap);
+      bitmap.close();
+      picture.born = t;
+      if (frozen === null) break;
+    }
+    const dt = Math.min(.12, (t - (was || t - 16)) / 1000); was = t; const w = canvas.width, h = canvas.height, asp = w / h, tall = asp < .8;
     const half = Math.tan((tall ? 62 : 52) * Math.PI / 360);
     const q = v.focus;
     let X = 0, Y = EYE, Z = v.to, yaw = -v.px * .16, pit = v.py * .05, field = half;
@@ -153,10 +170,10 @@ precision mediump float; in float A; out vec4 o; void main(){ float r=length(gl_
     }
     v.lens ??= half;
     // On a slow GPU, let the camera keep pace with elapsed time without taking large spring steps.
-    const steps = Math.max(4, Math.ceil(dt / .01));
+    const steps = frozen === null ? Math.max(4, Math.ceil(dt / .01)) : 1;
     for (let k = 0; k < steps; k++) {
       const e = dt / steps;
-      const wait = v.z > 2.5 && v.to < 2.5 && v.open < .82;
+      const wait = frozen === null && v.z > 2.5 && v.to < 2.5 && v.open < .82;
       spring(v, 'z', 'vz', wait ? Math.max(Z, 5.2) : Z, v.scrolling ? 14 : q ? 6 : 3.8, e);
       spring(v, 'x', 'vx', X, 6, e);
       spring(v, 'y', 'vy', Y, 6, e);
@@ -176,13 +193,13 @@ precision mediump float; in float A; out vec4 o; void main(){ float r=length(gl_
     const entrance = v.z > 5 && v.to > 5;
     const seen = software && entrance ? parts.slice(0, 1) : parts.slice(Math.max(0, here - 1), here + 4);
     const near = p => p.pics.filter(q => !q.asked).sort((m, n) => Math.abs(m.z - v.z) - Math.abs(n.z - v.z)); if (entrance) { if (!tall) fetchArt(heroes); if (tall || heroes.every(q => q.tex || q.dead)) fetchArt(near(parts[0]).slice(0, Math.max(0, 4 - parts[0].pics.filter(q => q.asked).length))); } else { const next = Math.max(0, parts.findLastIndex(p => v.to <= p.z0)); for (const i of new Set([next, here, next + 1])) if (parts[i]) fetchArt(near(parts[i])); if (next > parts.length - 5) fetchArt(parts.at(-1).pics.filter(q => q.front)); } parts.forEach(p => p.signTex ||= seen.includes(p) ? words(p === parts[0] && opts.sign || p.room.title) : null);
-    for (const q of all) { const to = v.z < 3 && (q.front || q.z > v.z - 15) ? 1 : .12; q.on += (to - q.on) * Math.min(1, dt * (q === hover ? 6 : 1.9)); }
+    for (const q of all) { const to = v.z < 3 && (q.front || q.z > v.z - 15) ? 1 : .12; q.on = frozen !== null ? to : q.on + (to - q.on) * Math.min(1, dt * (q === hover ? 6 : 1.9)); }
     // Door leaves swing inward.
     const a = ease(clamp(v.open, 0, 1)) * 1.75, dv = []; for (const s of [-1, 1]) { const hx = s * ARCH, c = Math.cos(a), n = Math.sin(a), ex = hx - s * ARCH * c, ez = -.12 - ARCH * n, top = SPRING + ARCH, N = [n * s * -1, 0, c]; const V = (x, y, z, u, vv) => dv.push(x, y, z, ...N, u, vv); V(hx, 0, -.12, 0, 1); V(ex, 0, ez, 1, 1); V(ex, top, ez, 1, 0); V(hx, 0, -.12, 0, 1); V(ex, top, ez, 1, 0); V(hx, top, -.12, 0, 0); } gl.bufferSubData(gl.ARRAY_BUFFER, doors * 32, new Float32Array(dv));
     const haze = rgb(parts[here].room.haze || '#15120f');
     const draw = (r, kind) => { gl.uniform1f(U.kind, kind); gl.drawArrays(gl.TRIANGLES, r[0], r[1]); }, tint = c => gl.uniform3fv(U.tint, c);
     const light = list => { const near = [...list].sort((m, n) => Math.abs(m.z - v.z) - Math.abs(n.z - v.z)).slice(0, 14), L = new Float32Array(56), A = new Float32Array(56), Q = new Float32Array(28); near.forEach((q, i) => { L.set([...q.lamp, q.on], i * 4); A.set(q.aim, i * 4); Q.set([q.w / 2 + .07, q.h / 2 + .07], i * 2); }); gl.uniform4fv(U.lamp, L); gl.uniform4fv(U.aim, A); gl.uniform2fv(U.half_, Q); gl.uniform1i(U.count, near.length); };
-    const hang = (q, wood) => { tint(rgb(wood)); gl.uniform1f(U.kind, 4); gl.drawArrays(gl.TRIANGLES, q.frame[0][0], q.frame.length * 6); gl.uniform1f(U.lit, .50 + .50 * q.on + (q === hover ? .07 : 0)); if (q.tex) { gl.uniform1f(U.open, ease(clamp((t - q.born) / 700, 0, 1))); gl.bindTexture(gl.TEXTURE_2D, q.tex); draw(q.face, 3); gl.uniform1f(U.open, 0); } else { tint([.5, .47, .43]); draw(q.face, 4); } };
+    const hang = (q, wood) => { tint(rgb(wood)); gl.uniform1f(U.kind, 4); gl.drawArrays(gl.TRIANGLES, q.frame[0][0], q.frame.length * 6); gl.uniform1f(U.lit, .50 + .50 * q.on + (q === hover ? .07 : 0)); if (q.tex) { gl.uniform1f(U.open, frozen !== null ? 1 : ease(clamp((t - q.born) / 700, 0, 1))); gl.bindTexture(gl.TEXTURE_2D, q.tex); draw(q.face, 3); gl.uniform1f(U.open, 0); } else { tint([.5, .47, .43]); draw(q.face, 4); } };
     const world = f => { gl.uniform1f(U.flip, f); for (const p of [...seen].reverse()) { const own = rgb(p.room.wall), prev = parts[parts.indexOf(p) - 1]; gl.uniform3fv(U.glow, rgb(p.room.light || '#ffe2b8')); gl.uniform2f(U.span, p.z0 - T, p.z1); light(p.pics); tint(own); draw(p.wall[0], 0); draw(p.wall[1], 0); draw(p.wall[2], 0); if (p === parts.at(-1)) draw(back, 0); draw(p.ceil, 2);
         for (const q of p.pics) hang(q, FRAMES[p.room.frame] || p.room.wall);
         tint([.09, .082, .075]); draw(p.rail, 4); for (const q of p.pics) if (!q.front) { gl.uniform1f(U.lit, q.on); draw(q.glass, 6); }
@@ -200,9 +217,20 @@ precision mediump float; in float A; out vec4 o; void main(){ float r=length(gl_
     if (software) return;
     if (dt >= .04) { if (++slow > 5 && fine > .3) { fine = Math.max(.3, fine * .6); slow = 0; api.size(); } } else { pace += (dt - pace) * .04; if (++beat > 90 && pace > .0215 && fine > .55) { fine *= .84; beat = 0; api.size(); } } };
   // Nothing moves: nothing is drawn. Under an open menu or sheet the rooms wait, and a quiet room breathes at half speed.
-  const now = () => [v.to, v.focus?.pic.id, v.px, v.py, v.frameWidth, v.frameHeight, v.frameOffset, v.entryLens, hover?.pic.id, ready.length, canvas.width, canvas.height].join(); let rest = '', odd = 0;
+  const now = () => [motion.matches, v.to, v.focus?.pic.id, v.px, v.py, v.frameWidth, v.frameHeight, v.frameOffset, v.entryLens, hover?.pic.id, ready.length, canvas.width, canvas.height].join(); let rest = '', odd = 0;
   const quiet = t => !busy && !ready.length && Math.abs(v.vz || 0) + Math.abs(v.vx || 0) + Math.abs(v.vy || 0) + Math.abs(v.vyaw || 0) + Math.abs(v.vp || 0) + Math.abs(v.vo || 0) + Math.abs(v.vlens || 0) + Math.abs(v.vshift || 0) < .004 && ![...heroes, ...all].some(q => q.tex && t - q.born < 800);
-  let raf = 0; const loop = t => { if (!run) return; raf = requestAnimationFrame(loop); if (opts.hidden?.()) { was = 0; return; } if (rest === now() && (v.z > 1 || (odd ^= 1))) { was = 0; return; } api.frame(t); rest = quiet(t) ? now() : ''; }; api.start = () => { if (raf && run) return; run = true; was = 0; raf = requestAnimationFrame(loop); }; api.stop = () => { run = false; cancelAnimationFrame(raf); raf = 0; }; api.end = () => { api.stop(); requests.abort(); for (const [, bitmap] of ready) bitmap.close(); gl.getExtension('WEBGL_lose_context')?.loseContext(); };
+  let raf = 0;
+  const loop = t => {
+    if (!run) return;
+    raf = requestAnimationFrame(loop);
+    if (opts.hidden?.()) { was = 0; return; }
+    const still = motion.matches;
+    if (rest === now() && (still || v.z > 1 || (odd ^= 1))) { was = 0; return; }
+    frozen = still ? (frozen ?? t) : null;
+    api.frame(frozen ?? t);
+    rest = (still ? !ready.length : quiet(t)) ? now() : '';
+  };
+  api.start = () => { if (raf && run) return; run = true; was = 0; raf = requestAnimationFrame(loop); }; api.stop = () => { run = false; cancelAnimationFrame(raf); raf = 0; }; api.end = () => { api.stop(); requests.abort(); for (const [, bitmap] of ready) bitmap.close(); gl.getExtension('WEBGL_lose_context')?.loseContext(); };
   api.size = () => {
     const { clientWidth: width, clientHeight: height } = canvas;
     const scale = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.75 : 1.6) * fine;
@@ -221,6 +249,9 @@ precision mediump float; in float A; out vec4 o; void main(){ float r=length(gl_
    whether the visitor uses the wheel, touch, the scroll bar or the room buttons. */
 const box = document.querySelector('[data-gallery]'), art = window.artGallery;
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
+// Keep the chosen room and its controls when the reader stops movement.
+// The system setting still selects the plain catalogue, as before.
+const motion = window.scMotion?.() || calm;
 const scene = box.querySelector('.gallery-scene'), viewport = box.querySelector('.gallery-viewport');
 const catalogue = document.getElementById('everything');
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
@@ -490,8 +521,10 @@ function mount(rooms, resume) {
   canvas.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
     const r = canvas.getBoundingClientRect();
-    v.px = (e.clientX - r.left) / r.width * 2 - 1;
-    v.py = (e.clientY - r.top) / r.height * 2 - 1;
+    if (!motion.matches) {
+      v.px = (e.clientX - r.left) / r.width * 2 - 1;
+      v.py = (e.clientY - r.top) / r.height * 2 - 1;
+    }
     if (!held) {
       const q = view.pick(e.clientX, e.clientY);
       view.hover(q);
@@ -596,6 +629,7 @@ function mount(rooms, resume) {
           sheetPicture = false;
           align();
         });
+        return true;
       }
     },
     end() {
@@ -644,8 +678,9 @@ function signature(state) {
 function follow(event) {
   clearTimeout(pending);
   const state = event.detail;
-  if (signature(state) === shown) tour?.focus(state.picture);
-  else if (state.typing && state.rooms.length)
+  if (signature(state) === shown) {
+    if (tour?.focus(state.picture)) event.preventDefault();
+  } else if (state.typing && state.rooms.length)
     pending = setTimeout(() => render(art.state()), 220);
   else render(state);
 }

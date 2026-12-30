@@ -262,7 +262,7 @@
       if (!name?.startsWith('picture-')) sheetOrder = undefined;
       else if (Array.isArray(history.state?.artOrder)) sheetOrder = history.state.artOrder;
       current = name;
-      notify();
+      return notify(); // True: the gallery keeps the place of the page itself.
     }
   };
   if (!root) return;
@@ -290,7 +290,7 @@
     };
   }
   function notify(typing = false) {
-    if (root) window.dispatchEvent(new CustomEvent('art:change', { detail: { ...state(), typing } }));
+    return !!root && !window.dispatchEvent(new CustomEvent('art:change', { cancelable: true, detail: { ...state(), typing } }));
   }
   // Index only descriptive fields. Purchase messages and source links aren't search results.
   const tokens = s => s.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '').match(/[\p{L}\p{N}]+/gu) || [];
@@ -478,7 +478,7 @@
   window.addEventListener('load', () => {
     const calm = matchMedia('(prefers-reduced-motion:reduce)');
     if (!location.hash && !scrollY && (search.value || filter.value)) catalogue.scrollIntoView({ behavior: 'instant' });
-    const load = () => import('/art-gallery.js?v=20261228-3').catch(() => {
+    const load = () => import('/art-gallery.js?v=20261230-1').catch(() => {
       // The searchable catalogue and its links work without the optional room renderer.
       const gallery = document.querySelector('[data-gallery]');
       if (gallery) gallery.hidden = true;

@@ -1,5 +1,6 @@
 // The room of the prayer pages. Contract: docs/specs/vigil-visual-revamp.md, Part 6.
 const { test, expect, chromium } = require('@playwright/test');
+const arabicLetters = require('./helpers/arabic-letters');
 const { readFileSync, readdirSync, statSync } = require('node:fs');
 const { gzipSync } = require('node:zlib');
 const path = require('node:path');
@@ -15,7 +16,11 @@ const PAGES = ['', 'ar', 'de', 'en', 'es', 'fr', 'hi', 'it', 'pl', 'pt', 'ru', '
 const ROUTES = PAGES.filter(p => p.room).map(p => p.route);
 const wide = page => page.viewportSize().width >= 980, shape = page => { const { width, height } = page.viewportSize(); return width >= 600 || width >= height ? 'wide' : 'tall'; };
 
-test.beforeEach(({ context }) => context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort()));
+test.use({ context: async ({ context }, use) => {
+  await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+  await arabicLetters(context);
+  await use(context);
+} });
 
 // This browser draws in software, which the room refuses. A card made of paper says yes to everything and writes down what is asked of it.
 const paper = page => page.addInitScript(() => {
@@ -442,6 +447,7 @@ async function withRoomCard(info, check) {
   const browser = await chromium.launch({ args: [process.platform === 'darwin' ? '--use-angle=metal' : '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist'] });
   try {
     const context = await browser.newContext({ baseURL: info.project.use.baseURL, reducedMotion: 'reduce', serviceWorkers: 'block' });
+    await arabicLetters(context);
     await context.route(u => !['127.0.0.1', 'localhost'].includes(u.hostname), r => r.abort());
     await context.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'test' }; });
     const page = await context.newPage();
@@ -762,8 +768,6 @@ for (let part = 0; part < PARTS; part++) test(`no title and no small line has an
   }
   await browser.close(); expect(seen).toBeGreaterThan(500); expect(bad).toEqual([]);
 });
-// The Arabic letters of the live site (-v3) are not in this repository, so that the host cannot serve them in an old state. The files of the version before (-v2) are the same, byte for byte.
-const arabicLetters = page => page.route(/\/media\/fonts\/noto-(naskh|sans)-arabic-arabic-v3\.woff2/, r => r.fulfill({ contentType: 'font/woff2', body: readFileSync(at('media/fonts', path.basename(new URL(r.request().url()).pathname).replace('-v3', '-v2'))) }));
 const ARABIC = ROUTES.filter(route => route.startsWith('/ar/'));
 test('when a script of the menu is lost, its plain links can be read on the dark rock', async ({ page }, info) => {
   test.skip(!['phone', 'laptop'].includes(info.project.name), 'phone and laptop cover it');

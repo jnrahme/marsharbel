@@ -589,6 +589,10 @@ The first promotion compared against an October 2 base, so 16 pages already live
 
 Git quoted an accented filename, so its reported name ended with a quote and the new-page check missed the HTML suffix. Use NUL-delimited names and test real additions and renames with Git quoting enabled.
 
+## 2026-12-30 — Returning from a clothing sheet
+
+On a direct link to a clothing section, Chromium focused the original button when the sheet closed, then moved focus to the page and scrolled back to the section heading. Returning to a garment link could also replace a later selection. Check the focused control, scroll position, piece, design and side after fragment navigation finishes. Exercise both Escape and Back, including with reduced motion.
+
 ## Living scenes (2026-12-29)
 
 - Firefox drew no stand under the clothes and thin lines around the plants, while Chromium and WebKit were right. Its card leaves a shader early for good: a picture that is asked for after a `discard` or an early `return` has no size, and a program whose shadow pass left early drew nothing. Ask for every picture first, and give a shader one way through.
@@ -625,6 +629,7 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - The page grows no wider than 1180 px, however large the letters are. A column in per cent of it becomes the edge again on wide screens with letters of 20 px. There, too, the title gives way (`--wall`).
 - After a resize in one page wait for two animation frames before measuring: Chromium counts the rules of the new width only from the next picture on.
 - Chromium on GitHub's Linux rounds every letter to whole pixels. The titles passed on the Mac and failed there, although no phone rounds. A test of line breaks starts its browser with `--font-render-hinting=none`.
+- The same rounding pushed the button "Try again" below its words in the tote at 320 px; two pixels were left. To find such a place at home, add `* { letter-spacing: .4px !important }` to the page: about what the rounding adds. If the layout breaks, give it more room; do not loosen the test.
 
 
 ## The angel page in eleven languages (2026-12-29)
@@ -660,6 +665,11 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - `round()` with `lh` is accepted by Safari 16.4 and worked out as nothing: the captions of the gallery had no height. `@supports` cannot tell; ask for something younger (`text-wrap: balance`).
 - One look behind (`(?<=…)`) in a script and Safari before 16.4 refuses the whole file. `querySelector(':has(…)')` stops a script in Firefox before 121.
 - Whoever moves rules from `vigil.css` to `styles.css` for the first paint keeps them in `vigil.css` for browsers that cannot read the new place (`forced-colors` before Safari 16, `:has()` before Firefox 121).
+- A value with `var()` in it is accepted when it is read and fails only when it is worked out, so an earlier plain line does not help: `background: color-mix(in srgb, var(--tab) 68%, transparent)` left dark words without a ground on a dark wall (Chrome before 111, Safari before 16.2). The plain value is the rule, `color-mix()` stands in `@supports`.
+- What moves from `@media` to `@container` keeps a line in `@supports not (container-type: inline-size)` for iOS 15. Beside every `svh` without `var()` stands the same line in `vh`: on Android 6 the tote was 0 by 0 and nobody could check out.
+- Chrome 115 to 120 can lose the whole tab when a named colour (`transition: --ink .4s`) is on its way while a script sets the same name elsewhere. Chrome 120 still does. The strip therefore animates its real `color`, never the name; the rooms keep the named colours where `scripting` is known (`--turn` in `store.css`). The crash reports in `~/Library/Logs/DiagnosticReports` name the function; `--js-flags=--expose-gc` with `gc()` in a loop makes it happen every time.
+- Reading the code found all of these; pretended old browsers had shown none. Look at a real one: the Intel builds of Chromium 106, 109 and 115 from the Playwright download run under Rosetta (`executablePath`, with the Playwright version of their time); macOS 27 refuses their Apple builds.
+
 - Reading the code found all of these; pretended old browsers had shown none. Look at a real one: the Intel builds of Chromium 106, 109 and 115 from the Playwright download run under Rosetta (`executablePath`, with the Playwright version of their time); macOS 27 refuses their Apple builds. WebKit 1837 (nests) and 1792 (does not) from the same place run as they are (`pw_run.sh`).
 
 - A scene with less motion is drawn once, so it must be drawn when everything stands. Just after a window has turned, `offsetTop` of an element placed in container units (`cqh`) still tells the old place for a frame or two, and the picture stayed 173 px beside the still one. `prayer-room.js` draws again a tenth of a second later.
@@ -677,6 +687,12 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - Scrolling away after choosing a cave used to lose that visit. Keep the destination and timer independent of drawing, finish the visit on teardown and cancel it on page departure. Only a persisted pageshow is a restoration.
 - A resize can reach the drawing code before the browser selects the next picture. Decode a specific source for that request, commit the matching scene together and test a late failure after a second rotation.
 - The library also has a prayer hero. Classifying by that hero alone can preload both the room and the mountain. Check the image hints against the published pages in both clean and .html form, including a language that keeps the earlier library.
+
+## Focus that nobody asked for (2026-12-30)
+
+- A dialog that closes gives the focus back by itself to whatever had it when it opened. The store then focused the button of an earlier sheet, although the present one had come by its address. Nobody saw it until the page began to follow the focus: in Safari it jumped several screens back. Rule: remember who opened something together with its address, use it only at that address, forget it after closing. Whoever adds a scroll to a focus tries every way in and out, also a direct link after an earlier sheet.
+- On the way back in the history Chrome shows the place of the address for some pictures before a script restores the old one. Restore it in the first frame, not when the closing movement is over; with less motion the browser moves the page once more after `popstate`, so the later correction stays, too.
+- Weigh files the way the test does: `gzipSync(file)` without a level is 20 to 60 bytes more than level 9.
 
 ## What the independent check of the angel page found (2026-12-30)
 
@@ -696,7 +712,7 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 ## Arabic letters that nobody sees at home (2026-12-30)
 
 - The Arabic letter files of the live site (`-v3`) are not in this repository. On every local server Arabic titles therefore stand in the letters of the computer, on the old page and on the new one alike. The prayer rooms named only Latin fonts for their titles, and 20 Arabic titles would have gone live in Times New Roman. No picture and no test showed it.
-- Rule: before you look at an Arabic page or measure it, answer `-v3` with the file `-v2`; they are the same, byte for byte (`arabicLetters` in `tests/prayer-room.spec.js`). Then ask the browser which letters it really draws (`CSS.getPlatformFontsForNode`), not which ones the stylesheet names.
+- Rule: before you look at an Arabic page or measure it, answer `-v3` with the file `-v2`; they are the same, byte for byte (`tests/helpers/arabic-letters.js`). Then ask the browser which letters it really draws (`CSS.getPlatformFontsForNode`), not which ones the stylesheet names.
 - Rule: a new `font-family` for a heading names the letters of every script that can stand there. Arabic also needs its own columns and lines (1.2 and more), and no letter spacing.
 - Rule: a column in per cent of the page is an edge that some title always hits. Where a title has only a part of the page (beside the cross, beside the one who prays), its letters give way to that part, so that the column fits whole (`--part`). Test every title in every shape of window with usual letters, with 32 points by the setting of the browser (`Page.setFontSizes`) and with a style that doubles them; the three behave differently.
 - Mistake: I took the free part of the page from single pictures (45 %, 47 %) and guarded that number in the test. With large letters on a phone on its side the monk is wider than that, and the check itself had slipped behind a `//` on its line and never ran. Rule: what a title must not touch is measured itself. The test lays the letters of every title over the outline of the one who prays and over the cross. After writing a check, run it once against the state it should refuse.
@@ -710,6 +726,11 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - A frame can be correct on its own and still interrupt a gesture. Step across the entire movement, compare neighbouring frames and track the same point on the moving wrist. Start the silhouette with the hood and paint the sleeve once the underlying robe is opaque.
 - A camera can come to rest while the water still moves. Check changes in the basin after the first few seconds and again near a minute. Count draws after scrolling away.
 - Measure the first words separately from the largest image. A smaller first image can improve the latter while competition for the stylesheet delays the title.
+
+## The first frame and the saved preference (2026-12-30)
+
+- On the All Saints pages navigation can run before the translation script that provides `scMotion()`. A slow script let the sky start despite a saved stop. Wait for the preference before loading the scene and repeat the test with translation held back.
+- With a tight file limit, measure the exact gzip settings used in each test on both Node 20 and the local Node version. The larger result can come from either one.
 
 ## The first picture goes before the scene (2026-12-30)
 

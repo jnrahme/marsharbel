@@ -53,7 +53,7 @@ const animateCounter = el => {
   const start = performance.now();
 
   const step = now => {
-    const progress = Math.min((now - start) / duration, 1);
+    const progress = document.documentElement.hasAttribute('data-sc-still') ? 1 : Math.min((now - start) / duration, 1);
     const eased = 1 - Math.pow(1 - progress, 3);
     const value = Math.floor(target * eased);
     el.textContent = `${written(value)}${el.dataset.suffix || ''}`;

@@ -49,6 +49,18 @@ test.describe('scripts and styles in the service worker', () => {
     return [...live.sent];
   };
 
+  const renew = async page => {
+    live.changed.set('/service-worker.js', '\n// Simulate an update\n');
+    await page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.ready;
+      const active = new Promise(done => navigator.serviceWorker.addEventListener('controllerchange', () => done(), { once: true }));
+      await registration.update();
+      await active;
+    });
+    // controllerchange can precede completion of the activate event's cleanup.
+    await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
+  };
+
   // Cache.match ignores fragments. Inspect the full stored addresses too.
   const savedURLs = page => page.evaluate(async () => {
     const name = (await caches.keys()).find(k => k.startsWith('st-charbel-pwa-'));
@@ -85,15 +97,7 @@ test.describe('scripts and styles in the service worker', () => {
       for (const address of entries) await cache.put(address, new Response('legacy'));
     }, entries);
     expect(await savedURLs(page)).toContain(base + entries.at(-1));
-    live.changed.set('/service-worker.js', '\n// Simulate an update\n');
-    await page.evaluate(async () => {
-      const registration = await navigator.serviceWorker.ready;
-      const active = new Promise(done => navigator.serviceWorker.addEventListener('controllerchange', () => done(), { once: true }));
-      await registration.update();
-      await active;
-    });
-    // controllerchange can precede completion of the activate event's cleanup.
-    await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
+    await renew(page);
     const results = await page.evaluate(async paths => Promise.all(paths.map(async p => !!(await caches.match(p)))), [...entries, '/history']);
     expect(results).toEqual([...entries.map(() => false), true]);
     expect((await savedURLs(page)).filter(url => url.includes('?check='))).toEqual([]);
@@ -116,6 +120,70 @@ test.describe('scripts and styles in the service worker', () => {
       try { return await (await fetch(url)).text(); } catch { return ''; }
     })), scripts);
     expect(results).toEqual(scripts.map(() => ''));
+  });
+
+  for (const missing of ['/home.css', '/letters-globe.js']) test(`without ${missing} the earlier worker stays in charge`, async ({ page }) => {
+    live.link.unavailable = [missing];
+    await page.goto(base + '/menu-words.js');
+    const state = await page.evaluate(async () => {
+      const reg = await navigator.serviceWorker.register('/service-worker.js');
+      const worker = reg.installing || reg.waiting || reg.active;
+      return new Promise(resolve => {
+        const check = () => { if (['redundant','activated'].includes(worker.state)) resolve(worker.state); };
+        worker.addEventListener('statechange', check);
+        check();
+      });
+    });
+    expect(state).toBe('redundant');
+  });
+
+  test('after the update Letters keep a globe without a network, and no saved scene moves past a stop', async ({ page }) => {
+    await open(page, '/history');
+    // What earlier releases saved. The first ones move without asking whether the reader has stopped the movement.
+    const deaf = ['/letters-globe.js?v=2', '/media-motion.js', '/angel-start.js', '/angel-scene.js', '/art-gallery.js?v=20261228-3', '/store.js?v=20261230-2', '/store3d.js?v=4', '/store-rail.js?v=4'];
+    const kept = ['/read-aloud.js', '/store-rack.js?v=3', '/prayer-finder.js?v=20260925-1'];
+    await page.evaluate(async urls => {
+      const cache = await caches.open((await caches.keys()).find(k => k.startsWith('st-charbel-pwa-')));
+      for (const url of urls) await cache.put(url, new Response('window.earlier = true;', { headers: { 'Content-Type': 'application/javascript' } }));
+    }, [...deaf, ...kept]);
+    await renew(page);
+    live.link.down = true;
+    const read = urls => page.evaluate(urls => Promise.all(urls.map(url => fetch(url).then(r => r.text(), () => 'nothing'))), urls);
+    const [globe, ...others] = await read(deaf);
+    expect(globe, 'the globe of this release').toContain('scMotion');
+    expect(others).toEqual(others.map(() => 'nothing'));
+    expect(await read(kept)).toEqual(kept.map(() => 'window.earlier = true;'));
+  });
+
+  test('returning readers use the new motion scripts and styles even with obsolete offline copies', async ({ page }) => {
+    await open(page, '/history');
+    const scenes = ['/angel-start.js', '/angel-scene.js', '/letters-globe.js?v=2', '/media-motion.js', '/scene-clock.js'];
+    const old = [...scenes, '/translate.js?v=20260922-1', '/app.js', '/styles.css?v=20260922-1', '/home.css?v=20261003-1',
+      '/menu-words.js', '/vigil.js?v=1', '/vigil.js?v=2', '/vigil.css?v=1', '/nav.js?v=20260922-1', '/nav.js?v=20261230-1'];
+    await page.evaluate(async urls => {
+      const cache = await caches.open((await caches.keys()).find(k => k.startsWith('st-charbel-pwa-')));
+      for (const url of urls) await cache.put(url, new Response('window.obsolete = true;', {
+        headers: { 'Content-Type': 'application/javascript', ETag: '"obsolete"' }
+      }));
+    }, old);
+    await page.evaluate(paths => Promise.all(paths.map(async url => (await fetch(url)).text())), scenes);
+    await open(page, '/');
+    await expect(page.locator('.sc-motion')).toBeVisible();
+    await page.locator('.sc-motion').click();
+    const urls = await savedURLs(page);
+    for (const path of old) {
+      const name = path.split('?')[0];
+      expect(urls, name).toContain(base + name + '?v=' + (name === '/vigil.js' ? '3' : name === '/vigil.css' ? '2' : '20261230-4'));
+    }
+    // A tab opened before the worker took over can still ask for the earlier addresses.
+    live.link.down = true;
+    const legacy = await page.evaluate(async paths => Promise.all(paths.map(async path =>
+      (await (await fetch(path)).text()).includes('window.obsolete'))), old);
+    expect(legacy).toEqual(old.map(() => false));
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-sc-still', '');
+    await expect(page.locator('.sc-motion')).toHaveAccessibleName(require('../locales/en/common.json')['motion.play']);
+    expect(await page.evaluate(() => window.obsolete)).toBeUndefined();
   });
 
   test('a file that a page has loaded is not loaded again, and a changed file comes at once', async ({ page }) => {

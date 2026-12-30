@@ -41,6 +41,8 @@
   "navigation.beginNovena": "Rozpocznij nowennę",
   "navigation.languageShort": "PL",
   "navigation.toteEmpty": "Sklep: torba jest pusta",
+  "motion.stop": "Zatrzymaj ruch",
+  "motion.play": "Wznów ruch",
   "navigation.toteCount": "Torba, liczba rzeczy: {count}",
   "rosaryVideo.heading": "Módl się z nami: codzienny różaniec na YouTube",
   "rosaryVideo.sub": "Prowadzone nagranie tajemnic każdego dnia, publikowane dzień po dniu. Osadzone filmy korzystają z youtube-nocookie.com - YouTube nie zapisuje plików cookie, dopóki nie wciśniesz odtwarzania.",

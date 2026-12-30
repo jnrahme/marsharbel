@@ -1,5 +1,6 @@
 // The living sky of the pages of light. Contract: docs/specs/vigil-visual-revamp.md, Part 7.
 const { test, expect, chromium, firefox, webkit } = require('@playwright/test');
+const arabicLetters = require('./helpers/arabic-letters');
 const { existsSync, readFileSync, readdirSync, statSync } = require('node:fs');
 const { gzipSync } = require('node:zlib');
 const path = require('node:path');
@@ -16,8 +17,13 @@ const OTHERS = ['/', '/ar/', '/travel', '/visit-annaya', '/qadisha-valley', '/st
 const LANGUAGES = ['', 'ar', 'de', 'es', 'fr', 'hi', 'it', 'pl', 'pt', 'ru', 'th', 'zh-Hans'];
 const PAGES = LANGUAGES.flatMap(lang => (existsSync(at(lang)) ? readdirSync(at(lang)) : []).filter(f => f.endsWith('.html')).map(f => ({ route: [lang && `/${lang}`, f.slice(0, -5)].join('/').replace(/^(?!\/)/, '/'), html: readFileSync(at(lang, f), 'utf8') }))).filter(p => /<main[^>]*site-shell/.test(p.html) && /<section class="hero[" ]/.test(p.html) && !/http-equiv="refresh"|<meta name="robots" content="[^"]*noindex/i.test(p.html)).map(({ route, html }) => ({ route, twin: /<link[^>]*hreflang="en"[^>]*>/.exec(html)?.[0].match(/href="https:\/\/marsharbel\.com([^"]*)"/)?.[1] || route }));
 const box = page => page.locator('main > .hero > .living-sky');
-const local = context => context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
-test.beforeEach(({ context }) => local(context));
+const local = async context => {
+  await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+  await arabicLetters(context);
+};
+// Tests that compare two engines create and isolate their own contexts below.
+// Set up the default context only in tests that use it, so no third browser starts.
+test.use({ context: async ({ context }, use) => { await local(context); await use(context); } });
 
 // A card made of paper says yes to everything and writes down what is asked of it. See prayer-room.spec.js.
 const paper = page => page.addInitScript(() => {
@@ -314,11 +320,9 @@ test('the first picture may fail after the window has turned, and the slowest fr
 
 test('the brake: made-up phones, and both scripts brake alike', async ({}, info) => {
   test.skip(info.project.name !== 'laptop', 'no page is needed');
-  // The rule is taken out of the scripts as it stands there and tried on phones that exist only as numbers.
-  const rule = f => { const s = readFileSync(at(f), 'utf8'), a = s.indexOf('const points = (l, a)'), b = s.indexOf('function frame(t)'); expect(a, f).toBeGreaterThan(0); return s.slice(a, b).trim(); };
-  expect(rule('prayer-room.js')).toBe(rule('living-sky.js'));
-  const start = readFileSync(at('living-sky.js'), 'utf8').match(/fine = 1, lv = 0.+?nap = \d+/)[0];
-  const make = new Function(`let ${start}, rest = 0; ${rule('living-sky.js')} return { judge, get fine() { return fine; } };`);
+  // Exercise the actual shared resolution governor independently of the five-second arrival.
+  const { resolution: make } = require('../scene-clock.js');
+  for (const file of ['prayer-room.js', 'living-sky.js']) expect(readFileSync(at(file), 'utf8')).toContain("import('/scene-clock.js?v=20261230-4')");
   const run = (gap, seconds = 60) => { const b = make(), log = [1]; let t = 0, sum = 0, n = 0; while (t < seconds) { const g = gap(b.fine ** 2, t); t += g; sum += Math.min(g, .2); if (++n === 45 || sum > 1.6) { b.judge(sum / n); n = sum = 0; if (b.fine !== log.at(-1)) log.push(b.fine); } } return { end: b.fine, log }; };
   const beat = ms => Math.ceil(ms / 16.7 - 1e-6) * .0167;
   expect(run(() => .0167).log, 'a fast phone is left alone').toEqual([1]);
@@ -346,12 +350,17 @@ test('it is light to carry', () => {
 /* ---- On a real graphics card. GitHub's machines have none. ---- */
 test.describe('on a real card', () => {
   let own, real;
+  const startChrome = () => chromium.launch({ args: [process.platform === 'darwin' ? '--use-angle=metal' : '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist'] });
   test.beforeAll(async ({}, info) => {
-    if (info.project.name !== 'laptop') return; own = await chromium.launch({ args: [process.platform === 'darwin' ? '--use-angle=metal' : '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist'] }); const page = await own.newPage();
+    if (info.project.name !== 'laptop') return; own = await startChrome(); const page = await own.newPage();
     real = await page.evaluate(() => { const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }), d = gl?.getExtension('WEBGL_debug_renderer_info'); return !!gl && !/swiftshader|llvmpipe|software/i.test(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); }); await page.close();
   });
   test.afterAll(() => own?.close());
-  test.beforeEach(({}, info) => { test.skip(info.project.name !== 'laptop', 'opens its own windows'); test.skip(!real, 'needs a real graphics card'); });
+  test.beforeEach(async ({}, info) => {
+    test.skip(info.project.name !== 'laptop', 'opens its own windows');
+    test.skip(!real, 'needs a real graphics card');
+    if (!own.isConnected()) own = await startChrome();
+  });
   for (const [name, size] of [['phone', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }], ['wide', { viewport: { width: 1366, height: 768 } }]]) test(`it moves plainly and calmly, and every word stays easy to read: ${name}`, async ({}, info) => {
     test.setTimeout(120_000); const context = await own.newContext({ ...size, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }); await local(context);
     for (const route of ['/history', '/saints', '/news', '/testimonies', '/ar/biography']) {
@@ -382,10 +391,17 @@ test.describe('on a real card', () => {
     await context.close();
   });
   for (const [name, kind] of [['Firefox', firefox], ['WebKit', webkit]]) test(`${name} draws the same light and never waits long for the card`, async ({}, info) => {
-    test.skip(!existsSync(kind.executablePath()), 'needs this browser of Playwright'); test.setTimeout(120_000); const other = await kind.launch(), before = () => {
+    test.skip(!existsSync(kind.executablePath()), 'needs this browser of Playwright'); test.setTimeout(120_000); const before = () => {
       const real = window.matchMedia; window.matchMedia = q => /reduced-motion: ?reduce/.test(q) ? { matches: true, addEventListener() {}, removeEventListener() {} } : real.call(window, q);
       window.waited = 0; const ask = WebGL2RenderingContext.prototype.getProgramParameter; WebGL2RenderingContext.prototype.getProgramParameter = function (...a) { const t = performance.now(), r = ask.apply(this, a); window.waited = Math.max(window.waited, performance.now() - t); return r; };
     };
+    const look = async (by, route) => { const c = await by.newContext({ viewport: { width: 1366, height: 768 }, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }); await local(c); await c.addInitScript(before); const page = await c.newPage(); await page.goto(route); await expect(box(page)).toHaveClass(/is-lit/, { timeout: 15_000 }); await page.waitForTimeout(1400); const png = (await page.screenshot()).toString('base64'), waited = await page.evaluate(() => window.waited);
+      const data = await page.evaluate(async png => { const i = new Image(); i.src = 'data:image/png;base64,' + png; await i.decode(); const c = document.createElement('canvas'); c.width = 60; c.height = 30; const h = Math.min(innerHeight, document.querySelector('main > .hero').getBoundingClientRect().bottom - 100); c.getContext('2d').drawImage(i, innerWidth * .56, 60, innerWidth * .44, h - 60, 0, 0, 60, 30); return [...c.getContext('2d').getImageData(0, 0, 60, 30).data]; }, png); await c.close(); return { data, waited }; };
+    // Compare the same pixels without holding two graphics cards at once.
+    const samples = new Map();
+    for (const route of ['/history', '/saints', '/news', '/testimonies']) samples.set(route, await look(own, route));
+    await own.close();
+    const other = await kind.launch();
     try {
       // Firefox gives the last Arabic line a taller ink box. Leave room for the sun above the fade.
       const context = await other.newContext({ viewport: { width: 740, height: 360 }, reducedMotion: 'reduce', baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' });
@@ -397,10 +413,8 @@ test.describe('on a real card', () => {
       const gap = await box(page).evaluate(el => el.getBoundingClientRect().height - window.scLivingSky.state.sun[1]);
       expect(gap).toBeGreaterThan(35);
       await context.close();
-      for (const route of ['/history', '/saints', '/news', '/testimonies']) {
-        const look = async by => { const c = await by.newContext({ viewport: { width: 1366, height: 768 }, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }); await local(c); await c.addInitScript(before); const page = await c.newPage(); await page.goto(route); await expect(box(page)).toHaveClass(/is-lit/, { timeout: 15_000 }); await page.waitForTimeout(1400); const png = (await page.screenshot()).toString('base64'), waited = await page.evaluate(() => window.waited);
-          const data = await page.evaluate(async png => { const i = new Image(); i.src = 'data:image/png;base64,' + png; await i.decode(); const c = document.createElement('canvas'); c.width = 60; c.height = 30; const h = Math.min(innerHeight, document.querySelector('main > .hero').getBoundingClientRect().bottom - 100); c.getContext('2d').drawImage(i, innerWidth * .56, 60, innerWidth * .44, h - 60, 0, 0, 60, 30); return [...c.getContext('2d').getImageData(0, 0, 60, 30).data]; }, png); await c.close(); return { data, waited }; };
-        const a = await look(own), b = await look(other); let far = 0; for (let i = 0; i < a.data.length; i += 4) if (Math.max(...[0, 1, 2].map(k => Math.abs(a.data[i + k] - b.data[i + k]))) > 40) far++; expect(far / 1800, route).toBeLessThan(.05); expect(b.waited, route).toBeLessThan(50);
+      for (const [route, a] of samples) {
+        const b = await look(other, route); let far = 0; for (let i = 0; i < a.data.length; i += 4) if (Math.max(...[0, 1, 2].map(k => Math.abs(a.data[i + k] - b.data[i + k]))) > 40) far++; expect(far / 1800, route).toBeLessThan(.05); expect(b.waited, route).toBeLessThan(50);
       }
     } finally { await other.close(); }
   });

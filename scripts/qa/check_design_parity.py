@@ -41,6 +41,14 @@ MENU_FILES = {'menu-words.js', 'scripts/i18n/menu_words.py', 'tests/floating-men
 MENU = re.compile(r'[ \t]*/\* menu:start \*/\n.*?/\* menu:end \*/\n?', re.S)
 # The prayer rooms and the living sky (29 December 2026: the pages of prayer and of light may live, too) and their plain form on paper.
 ROOM = re.compile(r'[ \t]*/\* room:start \*/\n.*?/\* room:end \*/\n?', re.S)
+# Only these declarations may override motion on content pages. Keep the
+# selector and declarations together so a lost preference or an extra rule fails.
+CALM = re.compile(r'/\* calm:start \*/\s*(?:/\*[^*]*\*/\s*)?'
+                  r'html\[data-sc-still\], html\[data-sc-still\] body, html\[data-sc-still\] body \*, '
+                  r'html\[data-sc-still\] body \*::before, html\[data-sc-still\] body \*::after \{\s*'
+                  r'scroll-behavior: auto !important;\s*animation-duration: \.01ms !important;\s*animation-iteration-count: 1 !important;\s*animation-timeline: auto !important;\s*transition: none !important;\s*\}\s*'
+                  r'html\[data-sc-still\] body \.reveal-pending \{ opacity: 1 !important; transform: none !important; \}\s*'
+                  r'/\* calm:end \*/')
 PAPER = re.compile(r'[ \t]*/\* paper:start \*/\n.*?/\* paper:end \*/\n?', re.S)
 VALLEY = re.compile(r'[ \t]*/\* valley:start \*/\n.*?/\* valley:end \*/\n?', re.S)
 # The approved loader, byte for byte. Only the documented switch may read true or false.
@@ -53,11 +61,11 @@ BLOCK = '''
   window.scVigilRequested = true;
   try {
     var script = document.createElement('script');
-    script.src = '/vigil.js?v=1';
+    script.src = '/vigil.js?v=3';
     script.async = true;
     document.head.appendChild(script);
     var look = document.createElement('link'); /* Asked for together, so the look arrives early. */
-    look.rel = 'preload'; look.as = 'style'; look.href = '/vigil.css?v=1';
+    look.rel = 'preload'; look.as = 'style'; look.href = '/vigil.css?v=2';
     document.head.appendChild(look);
   } catch (e) { /* The page is complete without it. */ }
 })();
@@ -95,7 +103,7 @@ def changes(root):
 
 def plain_nav(root):
     """nav.js of the live version without the loader: what a rollback writes."""
-    return MENU.sub('', git(root, 'show', f'{BASELINE}:nav.js').decode().replace(BLOCK, '')) # The menu is live since #1378 and does not count on either side.
+    return MENU.sub('', git(root, 'show', f'{BASELINE}:nav.js').decode().replace(BLOCK.replace('vigil.js?v=3', 'vigil.js?v=1').replace('vigil.css?v=2', 'vigil.css?v=1'), '').replace(BLOCK, '')) # The menu is live since #1378 and does not count on either side.
 
 
 def loader_state(root, reference):
@@ -144,7 +152,7 @@ def css_problems(text):
     bare = re.sub(r'/\*.*?\*/|"[^"]*"|\'[^\']*\'', ' ', text, flags=re.S).lower()
     # Only the shared header and sky feature queries. Inspect every declaration
     # inside them, including in older engines' fallback rules.
-    bare = re.sub(r'@supports (?:selector\(&\) and \(animation-composition: add\)|not selector\((?:&|:nth-child\(1 of a\))\)) (?=\{)',
+    bare = re.sub(r'@supports (?:selector\(&\) and \(animation-composition: add\)|not selector\((?:&|:nth-child\(1 of a\))\))\s*(?=\{)',
                   '@supports ', bare)
     found = ['uses a backslash, which can disguise a name'] if '\\' in bare else []
     for name in set(re.findall(r'([a-z][a-z0-9-]*)\(', bare)) - CSS_FUNCTIONS:
@@ -486,6 +494,8 @@ def menu_look_problems(part):
 def hidden_problems(part):
     """Whatever the closed line hides must be named above with the place where it is found, and paper hides only what the menu added."""
     found, paper = [], ''.join(re.findall(r'@media print \{(?:[^{}]|\{[^{}]*\})*\}', part))
+    # A system preference overrides Play. Never hide the button for other readers.
+    part = part.replace('@media (prefers-reduced-motion: reduce) { #sc-bar#sc-bar#sc-bar .sc-motion.sc-motion { display: none; } }', '')
     for selector, prop, value in rules(part.replace(paper, '') if paper else part):
         if not re.fullmatch(r'display: none.*|visibility: (hidden|collapse).*|opacity: 0(\.\d+)?|clip-path: (?!none).*|(font-size|max-height): 0\D*', f'{prop}: {value}') or selector in ('from', 'to'):
             continue
@@ -630,6 +640,8 @@ def lasting(root):
     room, paper = ROOM.findall(look), PAPER.findall(look)
     if len(room) != 1 or look.count('room:start') != 1 or len(paper) != 1 or look.count('paper:start') != 1:
         problems.append('styles.css: the room block or the paper block is missing or not alone')
+    if len(CALM.findall(look)) != 1 or look.count('calm:start') != 1:
+        problems.append('styles.css: the stop rules are missing, changed or repeated')
     path = root / 'prayer-valley.css'
     valley = path.read_text() if path.is_file() else ''
     if ('valley:start' in look or 'valley:end' in look or not VALLEY.fullmatch(valley)
@@ -637,7 +649,7 @@ def lasting(root):
         problems.append('prayer-valley.css: the valley block is missing, empty, repeated or unconfined')
     if (root / 'prayer-library.html').read_text().count('<link rel="stylesheet" href="/prayer-valley.css?') != 1:
         problems.append('prayer-library.html: the mountain needs its own stylesheet once')
-    rest = PAPER.sub('', ROOM.sub('', MENU.sub('', look)))
+    rest = CALM.sub('', PAPER.sub('', ROOM.sub('', MENU.sub('', look))))
     problems += [f'styles.css design block: {why}' for why in look_problems(rest)]
     problems += [f'prayer-valley.css: {why}' for why in valley_look_problems(valley)]
     for picture in VALLEY_PICTURES.values():

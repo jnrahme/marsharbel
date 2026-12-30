@@ -550,3 +550,7 @@ The pictures in `media/prayer/` (the cave, the one who prays seen from behind, i
 ### Light and sky behind the titles (2026-12-29)
 
 `media/sky/` (golden clouds, a sea of cloud, the window of an old chapel with a jug, the shadow of olive leaves) was made for this site with the image generator of OpenAI (ImageGen) on 2026-12-29. The pictures show no real place and no person, and they only stand behind the titles. The documentary photographs of these pages are separate and unchanged.
+
+### Clothing line and alcove study (2026-12-29)
+
+OpenAI ImageGen made the empty limestone wall in `media/store/garden/stone.webp` and the empty evening recess in `media/store/room/alcove.webp` for this store study at the owner's request. Both are imagined settings. Neither depicts a specific house, person or product. The clothing, prints and photographs of models come from the existing collection files.

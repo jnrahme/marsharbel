@@ -33,6 +33,15 @@ class LastingRulesTest(unittest.TestCase):
         self.assertTrue(guard.css_problems('@supports selector(&) { p { margin: 0; } }'))
         self.assertTrue(guard.css_problems('p { color: selector(&); }'))
 
+    def test_only_the_two_plain_header_feature_checks_are_known(self):
+        for query in ('&', ':nth-child(1 of a)'):
+            header = '@supports not selector(' + query + ')'
+            self.assertEqual(guard.css_problems(header + ' { main { margin: 0; } }'), [])
+            self.assertTrue(guard.css_problems(header + ' { main { color: red; } }'))
+            self.assertTrue(guard.css_problems(header + ' { main { color: unknown(1); } }'))
+        self.assertTrue(guard.css_problems('@supports not selector(x) { main { margin: 0; } }'))
+        self.assertTrue(guard.css_problems('main { --x: selector(&); }'))
+
     def test_hidden_faded_and_moving_words_are_found(self):
         for rule in ('main p { display: none; }', 'main p { DISPLAY: NONE; }', '@media print { main p { display: none } }', 'main p { visibility: hidden; }', 'main p { opacity: 0; }',
                      'main p { opacity: .3; }', 'main p { font-size: 0; }', 'main { direction: ltr; }', 'main { unicode-bidi: bidi-override; }', 'main p { font: 1rem Arial; }',
@@ -44,6 +53,12 @@ class LastingRulesTest(unittest.TestCase):
         self.assertTrue(guard.word_problems('.sc-vigil[data-vigil="full"] main h2 { transition: color 1s; }', False))
         self.assertTrue(guard.css_problems('main { --c1: red; }'))
         self.assertTrue(guard.script_problems('el.animate([], 100)'))
+
+    def test_a_system_stop_alone_can_hide_the_movement_control(self):
+        rule = '#sc-bar#sc-bar#sc-bar .sc-motion.sc-motion { display: none; }'
+        self.assertEqual(guard.menu_look_problems('@media (prefers-reduced-motion: reduce) { ' + rule + ' }'), [])
+        self.assertTrue(guard.menu_look_problems(rule))
+        self.assertTrue(guard.menu_look_problems('@media (prefers-reduced-motion: reduce) { ' + rule.replace('motion', 'menu-place') + ' }'))
 
     def test_the_menu_may_close_its_header_and_nothing_else(self):
         for rule in ('main p { display: none; }', 'main p { color: #231d16; }', '.footer a { visibility: hidden; }', '.topbar a, main a { display: none; }', '.topbar a { content: "Menu"; }',
@@ -122,6 +137,10 @@ class LastingRulesTest(unittest.TestCase):
         """Each break stands in a copy of the real stylesheet; everything else is the real folder."""
         css, sky = (ROOT / 'styles.css').read_text(), 'media/sky/heaven-wide.webp'
         breaks = {
+            'a disabled header fallback': ('animation-duration: .01ms !important;', 'animation: none !important;'),
+            'a lost stop mark': ('/* calm:start */', ''),
+            'motion while stopped': ('/* calm:end */', 'html[data-sc-still] body { animation: spin 1s; }\n/* calm:end */'),
+            'a global stop': ('html[data-sc-still] body *::after {', 'body *::after {'),
             'a word hidden in the room': ('/* room:end */', 'main > .hero > h1 { visibility: hidden; }\n/* room:end */'), 'a color behind a nested block': ("@media (width >= 22.1em) { --fit: 8.51; }", "@media (width >= 22.1em) { --fit: 8.51; } color: black;"),
             'a word hidden on paper': ('/* paper:end */', '@media print { main p { display: none; } }\n/* paper:end */'), 'a lost mark': ('/* room:end */\n', ''), 'a lost paper mark': ('/* paper:start */\n', ''),
             'a missing picture': ('--first: url(/media/prayer/first-tall.webp);', '--first: url(/media/prayer/first-gone.webp);'), 'Latin fonts for Arabic titles': ("font-family: 'Noto Naskh Arabic', 'Room Naskh', 'Room Naskh Apple', serif; ", ''), 'a second room': ('/* heaven:end */', '/* room:start */\nmain p { opacity: 0; }\n/* room:end */\n/* heaven:end */'),

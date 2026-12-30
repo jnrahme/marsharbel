@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -380,6 +381,29 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'missing keys'):
             load_catalog(self.root)
 
+    def test_motion_review_holds_only_the_two_new_words(self):
+        from i18n.menu_words import render
+        registry, catalogs = load_catalog(self.root)
+        menu = json.loads(render(self.root).split(' = ', 1)[1].rstrip(';\n'))
+        for code in registry['locales']:
+            for key in ('motion.stop', 'motion.play'):
+                self.assertEqual(key in catalogs[code]['common'], code not in ('ar', 'de'), (code, key))
+                self.assertEqual(key in menu[code], code not in ('ar', 'de'), (code, key))
+        for code, key in [('ar', 'navigation.menu'), ('de', 'navigation.toteCount'), ('fr', 'motion.play'), ('it', 'motion.stop')]:
+            with self.subTest(code=code, key=key):
+                name = code + '/common.json'
+                self.edit(name, lambda data: data.pop(key))
+                with self.assertRaisesRegex(ValueError, 'missing keys'):
+                    load_catalog(self.root)
+                with self.assertRaises(KeyError):
+                    render(self.root)
+                shutil.copyfile(ROOT/'locales'/name, self.root/'locales'/name)
+        self.edit('ar/common.json', lambda data: data.update({'motion.stop': 'test'}))
+        with self.assertRaisesRegex(ValueError, 'extra keys'):
+            load_catalog(self.root)
+        with self.assertRaisesRegex(ValueError, 'unreviewed'):
+            render(self.root)
+
     def test_empty_translation_is_rejected(self):
         self.edit('de/common.json',lambda d:d.update({'navigation.home':' '}))
         with self.assertRaisesRegex(ValueError,'nonempty'):
@@ -565,6 +589,21 @@ class SharedLinkCreditTests(unittest.TestCase):
 
     def test_catalog_holds_only_the_one_label(self):
         self.assertEqual(_read_json_fc(ROOT/'locales/en/shared-links.json'), {'dailyPrayer': 'Daily prayer'})
+
+
+class JavaScriptWordingTests(unittest.TestCase):
+    def test_classic_and_module_wording(self):
+        extractor = ROOT / 'scripts/i18n/extract-js-text.mjs'
+        with tempfile.TemporaryDirectory() as folder:
+            script = Path(folder) / 'scene.js'
+            for prefix in ('', 'export '):
+                script.write_text(prefix + 'const label = "Stop the movement";')
+                words = subprocess.check_output(['node', extractor, script], text=True)
+                self.assertEqual(json.loads(words), ['Stop the movement'])
+            script.write_text('export const label = ;')
+            result = subprocess.run(['node', extractor, script], capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('SyntaxError', result.stderr)
 
 
 class EnglishFirstI18nPolicy(unittest.TestCase):
