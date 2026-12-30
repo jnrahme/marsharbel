@@ -17,6 +17,8 @@
     @media screen {
       .pv-figure { margin: 0; }
       .pv-stage { display: grid; grid-template-columns: 100%; overflow-wrap: anywhere; }
+      /* Reserve the Share button and its bar before the script arrives. */
+      .pv-head { display: grid; justify-items: start; grid-template-rows: auto auto minmax(calc(max(44px, 2.1rem) + 1.3rem), auto); }
       .pv-caves { display: flex; flex-wrap: wrap; width: min(100%, 35rem); margin: 0 auto; }
       .pv-cave {
         flex: 1 0 clamp(31%, 7.5em, 50%); display: flex; align-items: center; justify-content: center;
@@ -31,8 +33,12 @@
       }
       .pv-stage:not([data-frame]) .pv-still-saint { clip-path: ellipse(60% 48% at 50% 7.5%); }
     }
+    @media screen and (prefers-reduced-motion: reduce) {
+      /* Even a .01ms transition delays inherited type and size queries in Firefox. */
+      html, body, main, .prayer-valley, .prayer-valley * { transition: none !important; }
+    }
   </style>
-  <link rel="stylesheet" href="/prayer-valley.css?v=20261230-11" />
+  <link rel="stylesheet" href="/prayer-valley.css?v=20261230-12" />
   <link rel="preload" as="image" href="/media/prayer/valley-first-tall.avif" type="image/avif" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" fetchpriority="low" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/prayer-library" />
@@ -642,8 +648,8 @@
   <script defer src="/locale-routes.js"></script>
   <script defer src="./translate.js?v=20260922-1"></script>
   <script defer src="prayer-finder.js?v=20261229-4"></script>
-  <script defer src="/prayer-well.js?v=20261230-11"></script>
-  <script defer src="/prayer-scene.js?v=20261230-11"></script>
+  <script defer src="/prayer-well.js?v=20261230-12"></script>
+  <script defer src="/prayer-scene.js?v=20261230-12"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
   <script defer src="share.js?v=20261229-5" data-share-mode="page"></script>
 </body>

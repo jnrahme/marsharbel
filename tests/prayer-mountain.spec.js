@@ -1424,6 +1424,53 @@ test.describe('a held touch keeps its prayer', () => {
   }
 });
 
+test('late Share leaves every fallback link in place under a held press at both text sizes', async ({ page }, info) => {
+  const touch = info.project.name === 'phone';
+  const cdp = await page.context().newCDPSession(page);
+  await page.route('**/prayer-valley.css*', r => r.abort());
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  try {
+    for (const size of [16, 32]) {
+      // Set the reader's preference before first paint. A later change would
+      // resize the site header in the middle of this Share-only measurement.
+      await cdp.send('Page.setFontSizes', { fontSizes: { standard: size } });
+      let release;
+      const gate = new Promise(resolve => { release = resolve; });
+      await page.route('**/share.js*', async r => { await gate; await r.continue(); }, { times: 1 });
+      try {
+        await page.goto(route, { waitUntil: 'commit' });
+        const name = page.locator(touch ? '[data-wide=W03]' : '[data-wide=W05]');
+        await name.waitFor();
+        await expect(page.locator('html')).toHaveCSS('font-size', size + 'px');
+        await page.evaluate(() => document.fonts.ready);
+        const href = await name.evaluate(a => {
+          a.scrollIntoView({ block: 'center', behavior: 'instant' });
+          return a.href;
+        });
+        const rows = () => page.locator('.pv-cave').evaluateAll(links => links.map(a => {
+          const r = a.getBoundingClientRect();
+          return [r.x, r.y, r.width, r.height];
+        }));
+        const before = await rows();
+        expect(before).toHaveLength(12);
+        await expect(page.locator('.pv-head .share-bar')).toHaveCount(0);
+        const b = await name.boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2;
+        if (touch) await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+        else { await page.mouse.move(x, y); await page.mouse.down(); }
+        release();
+        await page.locator('.pv-head .share-trigger').waitFor();
+        const during = await rows();
+        const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('a')?.href, [x, y]);
+        if (touch) await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        else await page.mouse.up();
+        expect.soft(during, size + 'px').toEqual(before);
+        expect.soft(hit, size + 'px').toBe(href);
+        await expect.soft(page).toHaveURL(href);
+      } finally { release(); }
+    }
+  } finally { await cdp.detach(); }
+});
+
 test('a missing valley stylesheet keeps the names first, the still blessing in its ring and paper clear', async ({ page }) => {
   await page.addInitScript(instrument);
   await page.route('**/prayer-valley.css*', r => r.abort());
@@ -1977,6 +2024,37 @@ test('Firefox doubling text after load moves every name into the list before a t
       await expect(heading).toHaveCSS('position', 'relative');
       const anxiety = page.locator('[data-wide=W03] span');
       await anxiety.tap();
+      await expect(page).toHaveURL(/for-anxiety$/);
+      await ctx.close();
+    }
+  } finally { await browser.close(); }
+});
+
+test('WebKit can resize the type repeatedly without a ResizeObserver loop or a missed tap', async ({ baseURL }, info) => {
+  test.skip(info.project.name !== 'laptop', 'checks both phone widths in WebKit');
+  const browser = await webkit.launch();
+  try {
+    for (const [width, height] of [[320, 568], [390, 844]]) {
+      const ctx = await browser.newContext({ baseURL, viewport: { width, height }, hasTouch: true,
+        serviceWorkers: 'block', reducedMotion: 'reduce' });
+      await local(ctx);
+      const page = await ctx.newPage();
+      await page.goto(route);
+      await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', 'tall');
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        window.resizeErrors = [];
+        addEventListener('error', e => { if (/ResizeObserver/.test(e.message)) resizeErrors.push(e.message); });
+      });
+      for (const size of [200, 100, 200, 100, 200]) {
+        await page.evaluate(size => new Promise(done => {
+          document.documentElement.style.fontSize = size + '%';
+          requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => done())));
+        }), size);
+        await expect(page.locator('.pv-head')).toHaveCSS('position', size === 200 ? 'relative' : 'absolute');
+      }
+      expect.soft(await page.evaluate(() => resizeErrors), width + 'px').toEqual([]);
+      await page.locator('[data-wide=W03] span').tap();
       await expect(page).toHaveURL(/for-anxiety$/);
       await ctx.close();
     }

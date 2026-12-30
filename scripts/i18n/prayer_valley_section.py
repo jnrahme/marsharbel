@@ -16,18 +16,18 @@ KEYWORDS = re.compile(rb'          <span hidden>[^<]+</span>\n')
 MICHAEL = re.compile(rb'<a href="https://archivum\.pecsiegyhazmegye\.hu/[^>]+>[^<]+</a>')
 SOURCE = 'prayer-library.main-p-st-michael-composed-by-pope-leo-xiii-in'
 BASE_STYLE = re.compile(rb'  <style id="pv-base">.*?</style>\n', re.S)
-BASE_SHA = 'dc6824877287080b2cf018be7663696a3045354fa67b22bc90b8db8deed4807c'
+BASE_SHA = '5980b92d4fcd84c8cd6c0d886d5112b41748cfe1e3940d78e340abb28ac85cf4'
 EDITS = (
     (b'  <link rel="preload" as="image" href="/media/prayer/valley-first-tall.avif" type="image/avif" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" fetchpriority="low" />\n', b''),
     (b'  <link rel="stylesheet" href="./styles.css?v=20261230-10" />\n', b''),
-    (b'  <link rel="stylesheet" href="/prayer-valley.css?v=20261230-11" />\n',
+    (b'  <link rel="stylesheet" href="/prayer-valley.css?v=20261230-12" />\n',
      b'  <link rel="preload" href="./media/fonts/cormorant-garamond-latin-v1.woff2" as="font" type="font/woff2" crossorigin />\n'
      b'  <link rel="preload" href="./media/fonts/manrope-latin-v1.woff2" as="font" type="font/woff2" crossorigin />\n'
      b'  <link rel="stylesheet" href="./styles.css?v=20261002-share-2" />\n'),
     (b'src="prayer-finder.js?v=20261229-4', b'src="prayer-finder.js?v=20260925-1'),
     (b'href="/prayer-library-print.css?v=20261230-11"', b'href="/prayer-library-print.css"'),
-    (b'  <script defer src="/prayer-well.js?v=20261230-11"></script>\n', b''),
-    (b'  <script defer src="/prayer-scene.js?v=20261230-11"></script>\n', b''),
+    (b'  <script defer src="/prayer-well.js?v=20261230-12"></script>\n', b''),
+    (b'  <script defer src="/prayer-scene.js?v=20261230-12"></script>\n', b''),
     (b'src="share.js?v=20261229-5', b'src="share.js?v=20261002-share-2'),
 )
 

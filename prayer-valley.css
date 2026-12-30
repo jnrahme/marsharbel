@@ -13,6 +13,7 @@
     padding: 0;
   }
   .pv-figure { container-name: placed; }
+  .pv-head { display: block; grid-template-rows: none; }
   .pv-stage {
     padding-top: var(--sc-top, 60px);
     --ar: 1.77683; --ay: 1;

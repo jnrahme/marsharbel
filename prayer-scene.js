@@ -25,22 +25,13 @@
   const shape = () => media.matches ? 'tall' : 'wide';
   const figure = stage.parentElement;
   const anchored = CSS.supports('top', 'anchor(top)');
-  // A zoom can leave Firefox's em breakpoints stale until the next click.
-  let lastEm;
   function place() {
     const width = figure.clientWidth, em = parseFloat(getComputedStyle(figure).fontSize);
-    if (lastEm && lastEm !== em) {
-      const valley = figure.parentElement;
-      valley.style.containerType = 'normal';
-      void getComputedStyle(valley).containerType;
-      valley.style.containerType = '';
-    }
-    lastEm = em;
     const room = innerHeight >= 560 && width >= (media.matches ? 18.5 * em : max(896, 31 * em));
     figure.style.containerType = room && !stage.classList.contains('is-waiting') ? 'inline-size' : 'normal';
     if (!anchored) stage.style.setProperty('--art-top', art.offsetTop + 'px');
   }
-  const placement = new ResizeObserver(place);
+  const placement = new ResizeObserver(() => requestAnimationFrame(place));
   for (const box of [stage, art, stage.querySelector('.kicker')]) placement.observe(box);
   const sources = [plate, rim].map(img => {
     // Gecko needs both requests before decode.
