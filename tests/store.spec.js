@@ -884,6 +884,21 @@ test('with less movement the evening is simply there, words and ground together'
   await expect(page.locator('#morning .room-title')).toHaveCSS('color', 'rgb(255, 247, 227)');
 });
 
+test('a stop while the store is still loading breaks nothing', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  let release; const wait = new Promise(done => { release = done; });
+  await page.route('**/store3d.js*', async r => { await wait; await r.fulfill({ contentType: 'text/javascript', body: ENGINE }); });
+  await shop(page); await visit(page);
+  const stop = page.locator('.sc-motion');
+  await expect(stop).toBeVisible();
+  for (let i = 0; i < 3; i++) await stop.evaluate(e => e.click());
+  release();
+  await expect(page.locator('#morning')).toHaveClass(/is-alive/, { timeout: 10000 });
+  await expect(page.locator('html')).toHaveAttribute('data-sc-still', '');
+  expect(errors).toEqual([]);
+});
+
 test('a stop in the middle of the evening turns the words with the picture', async ({ page }, info) => {
   only(info, 'phone', 'laptop');
   await page.addInitScript(() => {
