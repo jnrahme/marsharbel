@@ -22,7 +22,7 @@ window.scPrayerWell = (stage, wake) => {
     save(prayer);
   }
   // A device that slept delivers the midnight timer late. Every step that
-  // shows or asks for something looks at the clock first.
+  // asks for, shows or draws something looks at the clock first.
   const over = () => prayer && Date.now() >= until && (refresh(), true);
   // Whole or not at all. A lost or stuck file is asked for three more times,
   // each after its own eight seconds or failure, and the first good one wins.
@@ -74,8 +74,7 @@ window.scPrayerWell = (stage, wake) => {
       if (pending) receive(pending, true);
     }
   }, { passive: true });
-  // Only the ink and its shade recede. The accessible name, hit area,
-  // focus outline and the actual doorway never leave the document.
+  // Only the ink recedes. The name, hit area, focus and doorway stay.
   const names = {
     wide: stage.querySelector('[data-wide=W05] span'),
     tall: stage.querySelector('[data-tall=T11] span')
@@ -88,7 +87,7 @@ window.scPrayerWell = (stage, wake) => {
     bright = next;
     if (bright) bright.style.opacity = Math.max(0, 1 - Math.min((age - 3.5) / .3, (8.2 - age) / .6)).toFixed(3);
   }
-  // Animate only the two arrivals. Recover a cancelled cave visit immediately.
+  // Animate only the two arrivals.
   let fade;
   function show(element, duration) {
     fade?.cancel();
@@ -231,8 +230,7 @@ window.scPrayerWell = (stage, wake) => {
     if (!inView) reveal();
     wake();
   });
-  // The observed size of the header. Reading offsetHeight during startup
-  // forces the whole library to lay out.
+  // Reading offsetHeight during startup lays out the whole library.
   let observer;
   const header = document.querySelector('.topbar');
   function land() {
@@ -342,13 +340,13 @@ window.scPrayerWell = (stage, wake) => {
         check();
       });
     },
-    get active() { return !!prayer; },
+    get active() { return !!prayer && !over(); },
     get source() { return door?.dataset[stage.dataset.frame]; },
     get time() { return time; },
     start() { stopped = false; },
     ready() {
       available = true;
-      if (time >= 10) {
+      if (!over() && time >= 10) {
         again.hidden = false;
         again.style.visibility = '';
       }
@@ -363,7 +361,7 @@ window.scPrayerWell = (stage, wake) => {
     },
     leave() { if (origin != null) finish(); },
     tick(now) {
-      if (!prayer || !available || (!inView && origin == null) || time >= 10 || over()) return;
+      if (!prayer || over() || !available || (!inView && origin == null) || time >= 10) return;
       cancelWait();
       if (origin == null) { origin = now; remember(); }
       // The previous picture is held during a turn. If the water is still

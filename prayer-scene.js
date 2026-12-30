@@ -568,7 +568,7 @@ void main(){
       if (!stage.classList.contains('is-live')) {
         stage.classList.add('is-live'); stage.classList.remove('is-held');
       }
-      raf = requestAnimationFrame(loop);
+      raf ||= requestAnimationFrame(loop); // or already asked at midnight
     }
 
     const print = matchMedia('print');
@@ -628,7 +628,8 @@ void main(){
     async function prepare() {
       await import('/prayer-blessing.js?v=20261230-11').then(well.progress);
       moment = window.scPrayerWell.painting;
-      if (signal.aborted) return;
+      // A new day needs its own prayer first.
+      if (signal.aborted || !well.active) return loading = null;
       const [torso, arms] = await Promise.all([
         picture('/media/prayer/charbel-torso.webp', true),
         picture('/media/prayer/charbel-arms.webp', true),

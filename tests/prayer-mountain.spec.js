@@ -2671,6 +2671,46 @@ test('midnight clears the painted frame even before the next draw or the next ph
   });
 });
 
+// The files of the figure are held through the night. The verse of last evening may stand, he may not come for it.
+for (const cleaned of [false, true]) test('a figure that arrives in the morning does not appear for the prayer of yesterday' + (cleaned ? ', and nothing more is loaded for him' : ''), async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'one run covers all sizes');
+  const asked = [];
+  page.on('request', r => { if (/charbel-(torso|arms)/.test(r.url())) asked.push(r.url()); });
+  let release;
+  const gate = new Promise(done => { release = done; });
+  await page.route('**/prayer-blessing.js*', async r => { await gate; await r.continue(); });
+  await page.route('**/charbel-resting.webp*', async r => { await gate; await r.abort(); });
+  try {
+    await page.clock.install({ time: new Date(2026, 9, 1, 23, 50) });
+    await page.addInitScript(instrument, { replay: true });
+    await page.goto(route);
+    await page.waitForFunction(() => !!window.card.step);
+    await page.evaluate(() => card.step(1));
+    const script = page.waitForRequest('**/prayer-blessing.js*');
+    await page.evaluate(prayerCompleted, true);
+    await page.evaluate(() => card.step(34));
+    await script;
+    await page.clock.fastForward(8100);
+    await expect(page.locator('.pv-verse')).toBeVisible();
+    await page.clock.setSystemTime(new Date(2026, 9, 2, 7));
+    if (cleaned) await page.clock.fastForward(30000);
+    release();
+    await page.waitForTimeout(400);
+    await page.evaluate(() => { for (let i = 0; i < 4; i++) card.step(34); });
+    await expect(page.locator('.pv-invitation')).toBeVisible();
+    await expect(page.locator('.pv-bless-btn')).toBeHidden();
+    await expect(page.locator('.pv-still-saint')).toHaveCount(0);
+    expect(await page.evaluate(() => window.__VALLEY_STATE__.well)).toBe(-1);
+    expect(asked).toEqual([]);
+    // A prayer of the new day still finds him.
+    await page.evaluate(prayerCompleted, true);
+    await expect.poll(async () => {
+      await page.evaluate(() => { if (card.step) card.step(34); });
+      return asked.length;
+    }).toBe(2);
+  } finally { release(); }
+});
+
 test('the remembered prayer lights its own entrance and follows the path to the ring', async ({ page }) => {
   const data = require('../media/prayer/valley-data.json');
   await waitingWell(page);
