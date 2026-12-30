@@ -197,6 +197,22 @@ window.scPrayerWell = (stage, wake) => {
   queueMicrotask(connect);
 
   return {
+    // Safari can start deferred scripts before their styles arrive. The
+    // receipt still works while we wait, even if the sheet fails entirely.
+    styled() {
+      return new Promise(resolve => {
+        function check() {
+          const ready = getComputedStyle(stage).getPropertyValue('--art-height');
+          if (!ready && document.readyState !== 'complete') return;
+          removeEventListener('load', check, true);
+          removeEventListener('error', check, true);
+          resolve(ready);
+        }
+        addEventListener('load', check, true);
+        addEventListener('error', check, true);
+        check();
+      });
+    },
     get active() { return !!prayer; },
     get source() { return door?.dataset[stage.dataset.frame]; },
     get time() { return time; },

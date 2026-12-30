@@ -3089,3 +3089,25 @@ test('the well stays alive, lit names remain readable and the painted gesture ha
   });
   test.skip(!ran, 'hardware Chromium unavailable');
 });
+
+test('a late mountain style still starts the sharp picture and the blessing', async ({ page }) => {
+  await page.addInitScript(instrument);
+  let release;
+  const gate = new Promise(done => { release = done; });
+  await page.route('**/prayer-valley.css*', async r => { await gate; await r.continue(); });
+  await page.route('**/prayer-library', async r => {
+    const response = await r.fetch();
+    const html = (await response.text()).replace(/<link [^>]*href="\/prayer-valley\.css[^>]*>/,
+      tag => `<script>const style = document.createElement('link'); style.rel = 'stylesheet'; style.href = ` +
+        JSON.stringify(tag.match(/href="([^"]+)"/)[1]) + ';document.head.append(style)</script>');
+    await r.fulfill({ response, body: html });
+  });
+  try {
+    await page.goto(route, { waitUntil: 'domcontentloaded' });
+    expect(await page.locator('.pv-stage').evaluate(el => getComputedStyle(el).getPropertyValue('--art-height'))).toBe('');
+    await page.evaluate(prayerCompleted, true);
+  } finally { release(); }
+  await expect(page.locator('.pv-stage')).toHaveClass(/is-live/);
+  await expect(page.locator('.pv-plate')).toHaveCSS('opacity', '1');
+  await expect.poll(() => page.evaluate(() => window.__VALLEY_STATE__.well)).toBeGreaterThan(0);
+});

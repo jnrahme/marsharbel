@@ -1,5 +1,5 @@
 /* Mountain of prayer · WebGL2 */
-(() => {
+(async () => {
   const stage = document.querySelector('.pv-stage');
   if (!stage) return;
   const root = document.documentElement, rtl = () => root.dir === 'rtl';
@@ -18,7 +18,7 @@
     stage.closest('.prayer-valley').style.setProperty('--sc-top', '28px');
   let scene, passage;
   const well = window.scPrayerWell(stage, () => scene?.wake());
-  if (!getComputedStyle(stage).getPropertyValue('--art-height')) return well.stop();
+  if (!await well.styled()) return well.stop();
   let plate = art.querySelector('.pv-plate'), rim = art.querySelector('.pv-still-rim>img');
   if (!plate || !rim) return;
   const media = matchMedia(plate.previousElementSibling.media);
