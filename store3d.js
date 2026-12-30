@@ -33,7 +33,7 @@
 
   // ---- Size, frames and rest of a canvas
   const owners = new Map();
-  function stage(canvas, api, draw, busy) {
+  function stage(canvas, api, draw, busy, idle = IDLE) {
     const s = { t: 0, live: 0, w: 2, h: 2, px: 1, bin: [], gl: null }, still = window.scMotion?.() || matchMedia('(prefers-reduced-motion:reduce)'), signs = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'scroll', 'touchmove'];
     let raf = 0, last = 0, seen = true, held = false, since = performance.now(), box = [canvas.clientWidth, canvas.clientHeight], n = 0, sum = 0, was = 0, fine = 1, good = 0;
     const awake = () => s.gl && !s.dead && !held && seen && !document.hidden;
@@ -52,7 +52,7 @@
     };
     function frame(now) {
       raf = 0; if (!awake()) { last = 0; return; }
-      const gap = last ? (now - last) / 1000 : 1 / 60, dt = clamp(gap, .001, .05), rest = performance.now() - since > IDLE;
+      const gap = last ? (now - last) / 1000 : 1 / 60, dt = clamp(gap, .001, .05), rest = performance.now() - since > idle;
       if (last) pace(gap);
       s.real = min(gap, .5); // Lights and rests follow the clock, also where one picture takes half a second.
       last = now; s.t += dt; s.live = s.still ? 0 : clamp(s.live + (rest ? -.8 * s.real : .9 * dt), 0, 1); s.paint(dt); s.real = 0;
@@ -69,7 +69,7 @@
     api.play = () => { held = false; wake(); };
     api.destroy = () => {
       if (s.dead) return;
-      s.dead = true; hush(); io.disconnect(); ro.disconnect(); still.removeEventListener('change', calm); document.removeEventListener('visibilitychange', hidden); canvas.removeEventListener('webglcontextlost', lost);
+      s.dead = true; clearTimeout(s.snap); hush(); io.disconnect(); ro.disconnect(); still.removeEventListener('change', calm); document.removeEventListener('visibilitychange', hidden); canvas.removeEventListener('webglcontextlost', lost);
       signs.forEach(k => removeEventListener(k, wake, { capture: true }));
       if (s.gl && !s.gl.isContextLost()) s.bin.forEach(f => f());
       s.gl = null; owners.set(canvas, null);
@@ -446,11 +446,17 @@ void main(){
   }
 
   function thing(canvas, { handle, size: first, base = '/media/store', onLost } = {}) {
-    const api = { onLost }, T = {}, meshes = {}, own = { o: 1, x: 0, m: 0 }, s = stage(canvas, api, draw, () => k < 1 || grow < 1 || ghost > 0 || hello < 2.4 || way || pend[0] || pend[1] || touch < .3 || abs(spin) + abs(spinT) > .004 || abs(aim - yaw) + abs(aimT - tilt) + abs(aimZ - zoom) > .002);
+    const api = { onLost }, T = {}, meshes = {}, own = { o: 1, x: 0, m: 0 }, s = stage(canvas, api, draw, () => k < 1 || grow < 1 || ghost > 0 || hello < 2.4 || way || pend[0] || pend[1] || touch < .3 || abs(spin) + abs(spinT) > .004 || abs(aim - yaw) + abs(aimT - tilt) + abs(aimZ - zoom) > .002, 3500);
     let gl, P, all, prod, kind, mesh, home, old, room, lamps, lens, way, now = own, last = own, to = own, k = 1, span = 1, flat, cloth, cup, small, middle = 0, fit = 1, from = [1, 1, 1], pend = [0, 0];
     let yaw = 0, aim = 0, spin = 0, tilt = 0, aimT = 0, spinT = 0, zoom = 1, aimZ = 1, lift = 0, touch = 9, grow = 1, ghost = 0, hello = -.5, swing = 0, swingV = 0, bend = 0, bendV = 0;
 
-    api.turn = (dx, dy) => { way = null; pend[0] += +dx || 0; pend[1] += +dy || 0; touch = 0; s.wake(); };
+    api.turn = (dx, dy) => {
+      way = null; pend[0] += +dx || 0; pend[1] += +dy || 0; touch = 0; s.wake();
+      if (s.still && (flat || cloth)) {
+        clearTimeout(s.snap);
+        s.snap = setTimeout(() => { touch = 1; s.wake(); }, 150);
+      }
+    };
     api.zoom = f => { aimZ = clamp(+f || 1, 1, 2.6); s.wake(); };
     api.side = name => { if (!mesh) return; const a = side(name === 'back' ? 'back' : 'front'); way = { t: 0, a: yaw, b: cloth ? a : yaw + wrap(a - yaw), c: tilt }; spin = spinT = 0; s.wake(); };
     api.size = name => { const next = prod?.sizes?.[name] || name; if (next && next !== kind && all?.[next]) show(next); };
@@ -488,7 +494,13 @@ void main(){
       const was = yaw, front = side('front'), sheet = flat || cloth;
       if (k < 1) { k = s.still ? 1 : min(1, k + (s.real || dt) / span); const f = ease(0, 1, k); now = {}; for (const q in own) now[q] = mix(last[q], to[q], f); }
       if (s.still) {
-        yaw = aim = (way ? way.b : aim) + pend[0];
+        aim = (way ? way.b : aim) + pend[0];
+        if (cloth) aim = clamp(aim, front - 3.4, front + 3.4);
+        if (sheet && touch) {
+          const a = aim - front - PI * Math.round((aim - front) / PI);
+          aim += clamp(a, -.95, .95) - a;
+        }
+        yaw = aim;
         tilt = aimT = way ? 0 : clamp(aimT + pend[1], -.56, .56);
         way = null; zoom = aimZ; hello = 9; grow = 1;
         pend[0] = pend[1] = ghost = spin = spinT = bend = bendV = swing = swingV = 0;

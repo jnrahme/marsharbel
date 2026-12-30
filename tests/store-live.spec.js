@@ -2032,10 +2032,7 @@ for (const [mode, seconds] of [['capped',9], ['slow',18], ['loading',14], ['fast
 
 test('the shared stop keeps each chosen photograph and cancels drawing until play', async ({}, info) => {
   const at = await open(info, WIDE, 'clothing', { before: () => {
-    const calm = new EventTarget();
-    calm.matches = true;
-    window.scMotion = () => calm;
-    window.motion = value => { calm.matches = value; calm.dispatchEvent(new Event('change')); };
+    localStorage.setItem('scStill','1');
     window.paints = 0;
     const proto = WebGL2RenderingContext.prototype, draw = proto.drawElements;
     proto.drawElements = function (...args) {
@@ -2048,20 +2045,20 @@ test('the shared stop keeps each chosen photograph and cancels drawing until pla
     await page.keyboard.press('Shift');
     await page.waitForFunction(() => window.scWardrobe);
     await expect(page.locator('canvas.collection-live')).toHaveCount(0);
-    await page.evaluate(() => motion(false));
+    await page.locator('.sc-motion').evaluate(el => el.click());
     await wears(at,'denim/charbel');
     for (const id of ['clothing','kids']) {
       const section = page.locator('#' + id);
       await section.evaluate(e => e.scrollIntoView({ block:'center', behavior:'instant' }));
       await expect(section).toHaveClass(/is-live/, {timeout:10000});
       await section.locator('select').selectOption('iron');
-      const before = await page.evaluate(() => { motion(true); return window.paints; });
+      const before = await page.locator('.sc-motion').evaluate(el => { el.click(); return window.paints; });
       await expect(section).not.toHaveClass(/is-live/);
       await expect(section.locator('.collection-stage img')).toHaveAttribute('data-pattern','iron');
       await expect(section.locator('.collection-stage img')).toHaveCSS('opacity','1');
       await page.waitForTimeout(300);
       expect(await page.evaluate(() => window.paints)).toBe(before);
-      await page.evaluate(() => motion(false));
+      await page.locator('.sc-motion').evaluate(el => el.click());
       await expect(section).toHaveClass(/is-live/, {timeout:10000});
       await expect.poll(() => page.evaluate(() => window.paints)).toBeGreaterThan(before);
     }
