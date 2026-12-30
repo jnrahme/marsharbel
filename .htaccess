@@ -133,6 +133,9 @@ RewriteRule ^(.+)/$ /$1 [R=301,L]
 RewriteCond %{DOCUMENT_ROOT}/$1/ !-d
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^([a-z0-9-]+)/.+$ - [R=404,L]
+# The store keeps its pieces in a real directory, so they need their own line.
+RewriteCond %{DOCUMENT_ROOT}/store/$1.html -f
+RewriteRule ^store/([a-z0-9-]+)/.+$ - [R=404,L]
 RewriteCond %{DOCUMENT_ROOT}/$1/$2/ !-d
 RewriteCond %{DOCUMENT_ROOT}/$1/$2.html -f
 RewriteRule ^(ar|fr|es|pt|it|de|pl|ru|hi|th|zh-Hans)/([a-z0-9-]+)/.+$ - [R=404,L]

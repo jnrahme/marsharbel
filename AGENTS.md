@@ -202,6 +202,14 @@ or product HTML: it holds a private address. Link to it instead.
 - Keep the clothing studies in `#clothing` and `#kids` separate from the live apparel rail and the cart. Use the exact garment, design and side for each view. Match front, model and back to the same Printful product. A jogger’s printed color can differ from its unprinted base. Match the two leg panels and stitch color before using its photos. The baby and toddler collection uses the five family designs and two printed medals. Keep It Is Finished adult-only.
 - Color and size belong to one variant. If that combination is missing, unavailable or has no matching picture, keep the visitor’s choice visible. Never substitute a neighboring color, size or photo. Each sellable variant must have a unique, nonblank SKU. Preserve it when restoring the tote and compare it with the latest cart and the catalog before checkout. Read the cart again, clear zero-quantity lines, and require review when the items, availability, currency or total change. Check the color in the hosted checkout as well as on the site. Never place a test order.
 
+### One page for each piece of the rooms
+
+- `/store/<Shopify handle>` is made by `scripts/lib/store-products.mjs` from `src/pages/store-product.tpl` and the `.line` entries of `src/pages/store.html`. Never edit `store/*.html` by hand. A piece without our own words and two pictures gets no page. Every page also needs its line in `sitemap.xml`.
+- The page is complete without scripts. `store-product.js` adds price, sizes, stock and the Product data for search engines, all from one answer of the shop, so they always agree. If the shop does not answer there is no Product data.
+- These pages have no cart of their own: the button leads to `/store#<handle>`. Endpoint, version and public token must equal those in `store.js`; `test_hidden_store.py` compares them.
+- In the store a plain press opens the piece in place. The link itself leads to the page, so search engines and new tabs find it.
+- Do not give these pages the class `store-page`: `nav.js` would then point the tote at a dialog that is not there.
+
 ## Personal links and offline storage
 
 Feedback includes only the HTTPS site origin and page path. Discard query strings and fragments from both the referring address and an explicit page link. Omit an invalid or oversized source so it cannot block a valid message.

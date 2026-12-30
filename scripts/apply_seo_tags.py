@@ -199,6 +199,11 @@ def breadcrumb_for(path: Path, title: str) -> dict | None:
                 {'@type':'ListItem','position':1,'name':'Home','item':SITE+'/'},
                 {'@type':'ListItem','position':2,'name':'Travel','item':SITE+travel['hub']},
                 {'@type':'ListItem','position':3,'name':heading_label(path,title),'item':path_to_url(path)}]}
+    if rel.startswith("store/"):
+        return {'@type':'BreadcrumbList','itemListElement':[
+            {'@type':'ListItem','position':1,'name':'Home','item':SITE+'/'},
+            {'@type':'ListItem','position':2,'name':'Store','item':SITE+'/store'},
+            {'@type':'ListItem','position':3,'name':heading_label(path,title),'item':path_to_url(path)}]}
     if rel.startswith("mysteries/"):
         section, label = "rosary", mystery_name(title).split(" - ")[0]
     elif rel in BREADCRUMBS:
@@ -348,6 +353,8 @@ def og_image_for(path: Path, html: str = "") -> str:
     authored = composed_social_image(path)
     if authored:
         return authored
+    if path.relative_to(ROOT).as_posix().startswith("store/"):
+        return f"{SITE}/media/store/shots/{path.stem}.webp"
     if path.relative_to(ROOT).as_posix() in TEXT_LED_PAGES:
         return DEFAULT_IMAGE
     # pio-story.html renders its cover via storybook.js (no static hero <img>),
@@ -749,6 +756,7 @@ def update_file(path: Path) -> bool:
 def main() -> None:
     files = [Path(p) for p in glob.glob(str(ROOT / "*.html"))]
     files += ROOT.glob("art/*.html")
+    files += ROOT.glob("store/*.html")
     files += [Path(p) for p in glob.glob(str(ROOT / "mysteries" / "*.html"))]
     files += [ROOT / "miracles" / "index.html"]
 
