@@ -938,6 +938,11 @@ void main(){
   };
 
   // ---- Follow the page selection
+  const catalog = document.getElementById('store-grid');
+  const waiting = () => catalog?.hidden || catalog?.hasAttribute('aria-busy');
+  const observeCatalog = observer => {
+    if (catalog) observer.observe(catalog, { attributes: true, attributeFilter: ['hidden', 'aria-busy'] });
+  };
   function live(section) {
     const stage = section.querySelector('.collection-stage'), garden = section.id === 'kids', select = section.querySelector('select'), flip = section.querySelector('.collection-flip'), buttons = [...section.querySelectorAll('.collection-pieces button')];
     const offer = section.querySelector('.collection-offer');
@@ -966,7 +971,7 @@ void main(){
     function check() {
       if (!shown) return;
       // A frame can observe the new preference before the media change is delivered.
-      if (paper.matches || calm.matches || navigator.connection?.saveData) return watch();
+      if (paper.matches || calm.matches || waiting() || navigator.connection?.saveData) return watch();
       const ready = right();
       section.classList.toggle('is-changing', !ready && !!offer && !offer.hidden);
       if (ready) { clearTimeout(late); late = 0; returning = false; section.classList.add('is-live'); }
@@ -1047,7 +1052,7 @@ void main(){
     let resize = 0, visible = false;
     function watch() {
       if (navigator.connection?.saveData) return plain();
-      const photo = calm.matches || paper.matches;
+      const photo = calm.matches || paper.matches || waiting();
       if (photo) section.classList.remove('is-live', 'is-photo', 'is-changing');
       else section.classList.toggle('is-photo', now().view === 'model');
       api.look(!photo && visible && !document.hidden && !document.documentElement.classList.contains('sc-menu-open'));
@@ -1060,6 +1065,7 @@ void main(){
       watch(); greet();
     }, { rootMargin: '-60px', threshold: [0, .1, .2, .3, .4, .5] });
     const menu = new MutationObserver(watch);
+    observeCatalog(menu);
     menu.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     eye.observe(canvas); watchers.push(seen, wide, eye, menu);
     on(document, 'visibilitychange', watch); on(calm, 'change', watch); on(paper, 'change', watch);
@@ -1091,10 +1097,12 @@ void main(){
     const pending = new AbortController();
     let close = section.contains(document.querySelector(':target'));
     const start = () => {
-      if (!close || calm.matches || paper.matches || navigator.connection?.saveData) return;
-      near.disconnect(); pending.abort();
+      if (!close || calm.matches || paper.matches || waiting() || navigator.connection?.saveData) return;
+      near.disconnect(); availability.disconnect(); pending.abort();
       live(section);
     };
+    const availability = new MutationObserver(start);
+    observeCatalog(availability);
     const near = new IntersectionObserver(l => { close = l.at(-1).isIntersecting; start(); }, { rootMargin: round(innerHeight / 3) + 'px' });
     for (const q of [calm, paper]) q.addEventListener('change', start, { signal: pending.signal });
     near.observe(section); start();

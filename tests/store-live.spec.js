@@ -48,7 +48,10 @@ async function open(info, size, hash, { routes = {}, before, setup, by = browser
     if (!/network|fetch/i.test(e.message)) errors.push(e.message);
   });
   page.on('console', m => { if (/^wardrobe\b/.test(m.text())) errors.push(m.text()); });
-  await setup?.(page);
+  // Unless the test supplies its own shop, keep the catalog available while
+  // exercising just the renderer. A failed shop deliberately uses the photos.
+  if (setup) await setup(page);
+  else await require('./helpers/shop').shop(page);
   await page.goto(hash ? '/store#' + hash : '/store'); const section = page.locator(/kids|baby|toddler/.test(hash) ? '#kids' : '#clothing');
   if (hash) await section.evaluate(e => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, e.getBoundingClientRect().top + scrollY); });
   return { page, section, errors, end: () => context.close(), front: () => section.evaluate(e => e.wardrobe?.front), state: () => section.evaluate(e => e.wardrobe?.state) };
@@ -2352,4 +2355,37 @@ test('a real touch swipe on the line changes the offer and opens the matching co
     await checkedOffer(at, 'Pink');
     await wears(at, 'baby/love');
   } finally { await at.end(); }
+});
+
+test('the sale photograph lasts through a stalled and failed catalog and gives its choice to the stand on retry', async ({}, info) => {
+  let state, release;
+  const pending = new Promise(resolve => { release = resolve; });
+  const at = await open(info, PHONE, 'crewneck', { setup: async page => {
+    state = await salePage(page);
+    state.down = true;
+    state.loading = pending;
+  } });
+  const { page, section } = at;
+  try {
+    const photo = section.locator('.collection-stage img');
+    await expect(page.locator('#store-grid')).toHaveAttribute('aria-busy', 'true');
+    await section.locator('select').selectOption('iron');
+    await expect(photo).toHaveAttribute('src', /crew-iron-front/);
+    await expect(photo).toHaveCSS('opacity', '1');
+    await expect(section.locator('canvas')).toHaveCount(0);
+    release();
+    await expect(page.locator('#store-shut')).toBeVisible({ timeout: 10000 });
+    await expect(photo).toHaveCSS('opacity', '1');
+    await expect(section.locator('.collection-offer')).toBeHidden();
+    await expect(page.locator('#store-shut a')).toHaveAttribute('href', /\/collections\/all$/);
+    state.down = false;
+    await page.locator('#store-again').click();
+    await section.evaluate(e => e.scrollIntoView({ behavior: 'instant' }));
+    await wears(at, 'crew/iron');
+    await expect(section.locator('.collection-offer strong')).toHaveText('from $48');
+    await section.locator('.collection-offer button').tap();
+    await expect(page.locator('#store-piece[open]')).toHaveAttribute('data-handle', 'iron-sharpens-iron-gildan-18000-crewneck');
+    expect(state.checkouts).toBe(0);
+    expect(at.errors).toEqual([]);
+  } finally { release(); await at.end(); }
 });
