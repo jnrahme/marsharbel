@@ -12,6 +12,7 @@ import importlib.util
 import json
 import os
 import subprocess
+import re
 import unittest
 from pathlib import Path
 
@@ -480,6 +481,12 @@ def job_ids(text):
     return found
 
 
+def job_block(text, job):
+    """The lines of one job, from its key to the next job key."""
+    body = text.split("\n  %s:\n" % job, 1)[1]
+    return re.split(r"\n  [A-Za-z0-9_-]+:\n", body, maxsplit=1)[0]
+
+
 def workflow_display_name(path):
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("name:"):
@@ -770,7 +777,7 @@ class Workflow(unittest.TestCase):
         self.assertNotIn("merge_group:", block)
         self.assertNotIn("schedule:", block)
 
-    def test_reporters_share_one_group_and_do_not_cancel(self):
+    def test_only_reporter_jobs_share_the_group(self):
         block = on_block(self.text)
         self.assertIn("workflow_dispatch:", block)
         self.assertIn("workflow_run:", block)
@@ -800,10 +807,17 @@ class Workflow(unittest.TestCase):
         for filename, (required_job, marker) in producers.items():
             text = (ROOT / ".github/workflows" / filename).read_text(encoding="utf-8")
             self.assertIn("python3 -u scripts/ci/ci_ok.py", text, filename)
-            self.assertIn(SHA_GROUP, text, filename)
-            self.assertIn("cancel-in-progress: false", text, filename)
             self.assertIn(marker, text, filename)
             self.assertIn("\n  %s:\n" % required_job, text, filename)
+            # A required job must never wait in a concurrency group: a newer
+            # waiter cancels it and the required context reads cancelled.
+            job = job_block(text, required_job)
+            self.assertNotIn("concurrency:", job, "%s %s" % (filename, required_job))
+        for filename in ("dead-code-check.yml", "fast-gates.yml"):
+            text = (ROOT / ".github/workflows" / filename).read_text(encoding="utf-8")
+            report = job_block(text, "ci-ok-report")
+            self.assertIn(SHA_GROUP, report, filename)
+            self.assertIn("cancel-in-progress: false", report, filename)
         qa = (ROOT / ".github/workflows/qa.yml").read_text(encoding="utf-8")
         quality = (ROOT / ".github/workflows/quality.yml").read_text(encoding="utf-8")
         # A new job name fails deploy admission's exact push multiset.
@@ -825,10 +839,11 @@ class Workflow(unittest.TestCase):
         self.assertIn("GH_TOKEN: ${{ github.token }}", job)
         self.assertIn("python3 -u scripts/ci/ci_ok.py", job)
         uses = [line.strip() for line in self.text.splitlines() if line.strip().startswith("uses:")]
-        self.assertEqual(
-            uses,
-            ["uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0"],
-        )
+        # The pin itself is not repeated here: an update moves the workflows, and this reads them.
+        # One checkout, pinned to a full commit, and it is a pin that a required workflow uses too.
+        self.assertEqual(len(uses), 1, uses)
+        self.assertRegex(uses[0], r"^uses: actions/checkout@[0-9a-f]{40} # v\d+\.\d+\.\d+$")
+        self.assertIn(uses[0], (ROOT / ".github/workflows/quality.yml").read_text(encoding="utf-8"))
         self.assertIn("persist-credentials: false", self.text)
 
     def test_autosync_does_not_dispatch_ci_ok_yet(self):
