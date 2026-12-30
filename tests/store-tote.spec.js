@@ -139,14 +139,14 @@ test('a sum or a price that cannot be right never reaches the checkout', async (
 });
 
 for (const [what, answers] of Object.entries({ 'its address': {
-    'no address': c => { c.checkoutUrl = null; }, 'another house': c => { c.checkoutUrl = 'https://example.invalid/cart/c/1'; }, 'another page': c => { c.checkoutUrl = SHOP + '/products/other'; }, 'more lines than told': c => { c.lines.pageInfo.hasNextPage = true; }
+    'no address': c => { c.checkoutUrl = null; }, 'another house': c => { c.checkoutUrl = 'https://example.invalid/cart/c/1'; }, 'another page': c => { c.checkoutUrl = SHOP + '/products/other'; }, 'another cart': c => { c.checkoutUrl = SHOP + '/cart/c/99?key=pay'; }, 'no cart': c => { c.checkoutUrl = SHOP + '/cart/c/'; }, 'a longer one': c => { c.checkoutUrl = c.checkoutUrl.replace('?', '7?'); }, 'more lines than told': c => { c.lines.pageInfo.hasNextPage = true; }
   }, 'its lines': {
     'a second line': c => { c.lines.nodes.push({ quantity: 1, merchandise: { ...c.lines.nodes[0].merchandise, id: id('colour-tee', 'S / Black') } }); }, 'the same line twice': c => { c.lines.nodes.push({ ...c.lines.nodes[0] }); }, 'more pieces': c => { c.lines.nodes[0].quantity = 2; }, 'another product': c => { c.lines.nodes[0].merchandise.product = { handle: 'ms-candle-mary' }; }
   }, 'its pieces': {
     'sold out': c => { c.lines.nodes[0].merchandise.availableForSale = false; }, 'not said whether it is there': c => { delete c.lines.nodes[0].merchandise.availableForSale; }, 'no piece at all': c => { c.lines.nodes[0].quantity = 0; }, 'an empty cart': c => { c.lines.nodes = []; }, 'no lines told': c => { delete c.lines.nodes; }, 'no code': c => { c.lines.nodes[0].merchandise.sku = ''; }
 } })) test(`only an answer that fits line by line leads to the checkout of this shop: ${what}`, async ({ page }) => {
-  const s = await withTee(page); await s.again(); const real = SHOP + '/cart/c/1';
-  for (const [why, f] of Object.entries(answers)) { s.review = c => { c.checkoutUrl = real; c.lines.nodes.forEach(l => { l.merchandise = { ...l.merchandise }; }); f(c); return c; }; await finger(page); await expect(pay(page)).not.toHaveClass(/is-done/); await expect(bag(page).locator('.bag-trouble')).not.toBeEmpty(); expect(s.checkouts, why).toBe(0); s.review = null; await s.again(); if (what === 'its pieces' && !['no code', 'no lines told'].includes(why)) { await locked(page); await confirm(page); } await free(page); } // What he was told is gone asks when it is there again.
+  const s = await withTee(page); await s.again();
+  for (const [why, f] of Object.entries(answers)) { s.review = c => { c.lines.nodes.forEach(l => { l.merchandise = { ...l.merchandise }; }); f(c); return c; }; await finger(page); await expect(pay(page)).not.toHaveClass(/is-done/); await expect(bag(page).locator('.bag-trouble')).not.toBeEmpty(); expect(s.checkouts, why).toBe(0); s.review = null; await s.again(); if (what === 'its pieces' && !['no code', 'no lines told'].includes(why)) { await locked(page); await confirm(page); } await free(page); } // What he was told is gone asks when it is there again.
   await pay(page).click(); await bought(page, s, { [M]: 1 });
 });
 
@@ -479,8 +479,9 @@ test('what was bought in the version before while this store was closed is not s
 });
 
 test('a price that was heard here stands in the version before too, so it sells nothing at a price it has not shown', async ({ page }) => {
-  const [s, old] = await both(page); s.rows = s.rows.map(r => (r[0] === 'colour-tee' ? [r[0], r[1], { ...r[2], 'M / Black': 60 }, ...r.slice(3)] : r)); await page.goto('about:blank'); await page.goto('/store#bag'); await ready(page); await locked(page); await expect(lines(page).locator('.bag-price')).toHaveText('$60');
-  await old.evaluate(() => { location.hash = 'bag'; }); await expect(lines(old).locator('.bag-price')).toHaveText('$60'); await rests(page, old); await locked(page); await expect(lines(page)).toHaveCount(1); await pay(old).click(); await expect(old).toHaveURL(/\/cart\/c\//); expect(s.bought()).toEqual({ [M]: 1 });
+  const [s, old] = await both(page), third = await window2(page, '/store#bag'); s.rows = s.rows.map(r => (r[0] === 'colour-tee' ? [r[0], r[1], { ...r[2], 'M / Black': 60 }, ...r.slice(3)] : r)); await page.goto('about:blank'); await page.goto('/store#bag'); await ready(page); await locked(page); await expect(lines(page).locator('.bag-price')).toHaveText('$60');
+  await old.evaluate(() => { location.hash = 'bag'; }); await expect(lines(old).locator('.bag-price')).toHaveText('$60'); await rests(page, old, third); await locked(page); await expect(lines(page)).toHaveCount(1);
+  await expect(lines(third).locator('.bag-price'), 'this one has not heard it yet').toHaveText('$48'); await bag(third).locator('[data-step="1"]').click(); await expect(lines(old).locator('.bag-price'), 'and does not bring the old price back').toHaveText('$120'); await rests(page, old, third); await pay(old).click(); await expect(old).toHaveURL(/\/cart\/c\//); expect(s.bought()).toEqual({ [M]: 2 });
 });
 
 test('a checkout that the version before begins later is known here, and takes out just its pieces', async ({ page }) => {
@@ -531,7 +532,7 @@ test('the address of another order is never opened: it would sell what lies ther
   s.review = null; await pay(page).click(); await expect(page).toHaveURL(/\/cart\/c\/3/); expect(s.bought()).toEqual({ [XL]: 1 });
 });
 
-const HALF = { 'leaves out one of the orders': all => { delete all.c0; return all; }, 'says no without saying nothing': () => ({ c0: false }), 'has no number': () => ({ c0: {} }), 'has the number of another cart': () => ({ c0: { id: 'gid://shopify/Cart/51' } }), 'has a number that is none': () => ({ c0: { id: 50 } }) };
+const HALF = { 'leaves out one of the orders': all => { delete all.c0; return all; }, 'says no without saying nothing': () => ({ c0: false }), 'has no number': () => ({ c0: {} }), 'has the number of another cart': () => ({ c0: { id: 'gid://shopify/Cart/51' } }), 'has a number that is none': () => ({ c0: { id: 50 } }), 'names another thing with the same number': () => ({ c0: { id: 'gid://shopify/Product/50' } }) };
 for (const [what, half] of Object.entries(HALF)) for (const paid of [false, true]) test(`an answer about the orders that ${what} says neither that ${paid ? 'a paid one is open' : 'an open one is paid'}`, async ({ page }) => {
   const s = await withTee(page), [{ at }] = await pieces(page); if (!paid) s.carts.set('gid://shopify/Cart/50', { id: 'gid://shopify/Cart/50', lines: [] }); await page.evaluate(at => localStorage.setItem('storeOrder:gid://shopify/Cart/50', JSON.stringify({ at: Date.now(), pieces: [at] })), at);
   s.settled = half; await s.again(); await expect(lines(page)).toHaveCount(1); await nothing(page, s); await expect(bag(page).locator('.bag-trouble')).toContainText(WORDS['trouble.tote']); await expect(lines(page)).toHaveCount(1); expect((await pieces(page)).length).toBe(1);

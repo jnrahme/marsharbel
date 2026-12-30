@@ -125,7 +125,7 @@
   /* The tote itself is store-tote.js. Here it is shown. Every press on the checkout asks for a new cart of just these lines and compares. */
   const ORDER = `mutation($input: CartInput) { change: cartCreate(input: $input) { cart { id checkoutUrl cost { subtotalAmount { amount currencyCode } } lines(first: 250) { pageInfo { hasNextPage } nodes { quantity merchandise { ... on ProductVariant { id sku availableForSale price { amount currencyCode } selectedOptions { name value } product { handle } } } } } } userErrors { message } } }`;
   const kept = window.storeTote, choice = kept.choice, full = l => [l.name, l.size].filter(Boolean).join(', '), cents = n => Math.round(n * 100);
-  const number = at => at.split('?')[0].split('/').pop(); // The last word of a cart's name, and of its address.
+  const bare = at => at.split('?')[0]; // A cart's name, and its address, without the key.
   let attempt = 0, strange = false;
   const seen = () => kept.lines().filter(l => l.quantity); // The tote as it stands there now.
   const mark = () => JSON.stringify(seen().map(l => [l.key, l.name, l.size, l.price, l.cost, l.currency, l.quantity, l.asks && kept.named(l)]).sort());
@@ -160,7 +160,7 @@
     if (!ids.length) return;
     const all = await ask(`query StoreCart(${ids.map((_, n) => `$c${n}: ID!`)}) { ${ids.map((_, n) => `c${n}: cart(id: $c${n}) { id }`)} }`, Object.fromEntries(ids.map((id, n) => ['c' + n, id])));
     const done = ids.filter((_, n) => all['c' + n] === null);
-    if (ids.some((id, n) => !done.includes(id) && number(all['c' + n].id) !== number(id))) throw all; // Only a plain no means gone, only its own number still there.
+    if (ids.some((id, n) => !done.includes(id) && bare(all['c' + n].id) !== bare(id))) throw all; // Only a plain no means gone, only its own number still there.
     if (!done.length) return;
     load(); // What other windows did meanwhile is strange to him; what he paid is not.
     kept.paid(done);
@@ -838,9 +838,9 @@
           if (all.some(l => line(l) && !(identified(line(l).merchandise) && l.codes.every(code => code === line(l).merchandise.sku)))) message = grid.dataset.code;
           else all.forEach(l => { if (cart || lost(l)) kept.hear(l.key, line(l) && option(line(l).merchandise), line(l)?.quantity < l.quantity ? line(l).quantity : 99); });
           if (message !== grid.dataset.code && !news() && nodes.length === all.length && cart.lines.pageInfo?.hasNextPage === false && nodes.every(({ quantity, merchandise: v }) => all.some(l => l.id === v.id && l.quantity === quantity && l.handle === v.product.handle)) &&
-            amount(total) >= 0 && cents(amount(total)) <= sum && all.every(l => l.currency === total.currencyCode) && /^gid:\/\/shopify\/Cart\/./.test(cart.id) && cart.checkoutUrl?.startsWith?.(shop + '/cart/c/')) {
+            amount(total) >= 0 && cents(amount(total)) <= sum && all.every(l => l.currency === total.currencyCode) && /^gid:\/\/shopify\/Cart\/./.test(cart.id) && bare(cart.checkoutUrl) === bare(cart.id).replace('gid://shopify/Cart', shop + '/cart/c')) { // Its own address, in our shop.
             await settle(); // Last of all: was one of them paid meanwhile, in another window?
-            if (still() && !kept.open().some(id => number(id) === number(cart.checkoutUrl))) { // The address of another order.
+            if (still()) {
               count('begin_checkout', all);
               kept.begin(cart.id);
               window.location.href = cart.checkoutUrl;
