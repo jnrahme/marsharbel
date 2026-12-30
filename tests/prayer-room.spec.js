@@ -314,7 +314,7 @@ test('the large Day 9 title leaves the upright free on the wide photograph below
   await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
   await expect(room(page)).toHaveClass(/is-lit/);
   await page.evaluate(() => document.fonts.ready);
-  for (const [width, height] of [[568, 320], [600, 800], [740, 360], [820, 1180], [844, 390], [979, 900]]) {
+  for (const [width, height] of [[600, 800], [740, 360], [820, 1180], [844, 390], [979, 900]]) {
     await resize(page, width, height);
     const { size, gap } = await room(page).evaluate(box => {
       const title = box.parentElement.querySelector('h1'), words = document.createRange();
@@ -323,8 +323,18 @@ test('the large Day 9 title leaves the upright free on the wide photograph below
       // The wood begins at about 69% of the wide plate.
       return { size: parseFloat(getComputedStyle(title).fontSize), gap: plate.left + plate.width * .69 - words.getBoundingClientRect().right };
     });
-    expect(size, String(width)).toBeGreaterThanOrEqual(width < 600 ? 64 : 80); // In the smallest window the title gives way, so that its column fits.
+    expect(size, String(width)).toBeGreaterThanOrEqual(width < 700 ? 64 : 80); // Where its column would not fit, the title gives way.
     expect(gap, String(width)).toBeGreaterThan(0);
+  }
+});
+
+test('on a phone on its side with very large letters the title stands above the one who prays, not across him', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sets its own windows');
+  await paper(page); await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const route of ['/saint-charbel-novena-day-6', '/st-john-paul-ii-prayer', '/de/gebete']) for (const [width, height] of [[422, 195], [284, 160], [480, 300]]) { // 844, 568 and 960 points wide, letters of 200 %.
+    await page.setViewportSize({ width, height }); await page.goto(route); await expect(room(page)).toHaveClass(/is-lit/); await page.evaluate(() => document.fonts.ready);
+    const ends = await room(page).evaluate(box => { const words = document.createRange(), plate = box.querySelector('i').getBoundingClientRect(); words.selectNodeContents(box.parentElement.querySelector('h1')); return (words.getBoundingClientRect().bottom - plate.top) / plate.height; });
+    expect(ends, `${route} ${width}x${height}: the hood begins at .405 of the wide plate`).toBeLessThan(.405);
   }
 });
 

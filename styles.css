@@ -3773,7 +3773,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
     .read-aloud-btn[aria-pressed="true"] { background: #473325; border-color: #473325; color: #fff7e3; }
     > .cta-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, 47%)), 1fr)); }
     @media (width < 61.25em) { /* The words of a prayer come first. The page's own picture stands small beside its caption. */
-      @media (width >= 37.5em), (min-aspect-ratio: 1/1) { :root:is(:lang(ar), :lang(hi), :lang(th), :lang(zh)) & > h1 { padding-inline-end: max(36%, 100% - var(--fit) * 1em); } }
+      @media (width >= 37.5em), (width >= 31.85em) and (min-aspect-ratio: 1/1) { > h1 { padding-inline-end: max(36%, 100% - var(--fit) * 1em); } } /* The column is narrower than that. Only where somebody makes the letters larger by a style of their own the cross needs its room. */
       @media (max-height: 25em) and (min-aspect-ratio: 1/1) { :root:lang(ar) & > h1 { padding-inline-end: max(48%, 100% - var(--fit) * 1em); } } /* On a phone on its side the Arabic title stays beside the monk. */
       > .cta-row.reveal-pending:not(.on):has(+ .hero-figure) { transform: translateY(min(14px, .875rem)); }
       > .hero-figure:has(> figcaption) { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
