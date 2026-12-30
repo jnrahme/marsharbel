@@ -158,6 +158,25 @@ void main(){
   }
   float z=deep(p),w=1e-3,f=1e-3;vec3 day=light(uDay,p),fire=light(uFire,p),add=vec3(0);day=mix(day,dot(day,vec3(.2126,.7152,.0722))*uH,clamp(uD.g*.2-.2,0.,.65)); // a dark pass opened wide shows no stains of color
   
+  // Morning light crosses the plaster before it reaches the table. Keep the shadow
+  // in the room as the eye moves. A near object intercepts the same ray sooner.
+  if(uQ.w>0.){
+    float breeze=uQ.z,open=smoothstep(.2,3.7,t),sun=smoothstep(.08,.76,uD.g)*uQ.w;
+    vec2 q=(p-vec2(asp>1.?.765:.65,asp>1.?.27:.36))*a;
+    q+=vec2(.14,.07)*(z-.16)+vec2(.024*sin(t*.46)+breeze*.09,.017*sin(t*.71));
+    vec2 ray=vec2(.87,-.493),r=vec2(dot(q,ray),dot(q,vec2(.493,.87)));
+    float band=r.x+.55*(1.-open)-.042*sin(t*.38);
+    float fall=exp(-band*band*17.),dust=exp(-band*band*54.);
+    float pen=smoothstep(.08,.46,z),plaster=(1.-pen)*(1.-smoothstep(.46,.74,p.y));
+    if(plaster>.0&&abs(r.x)<.43){
+      float twig=r.x+.067*sin(7.*r.y+t*.32)+.28*r.y;
+      float n=noise(vec2(twig*21.,r.y*34.)+vec2(.4*sin(.8*t+9.*r.y),.16*t));
+      float shade=(1.-smoothstep(.01,.24,abs(twig)))*smoothstep(.25,.83,n);
+      day*=1.-sun*plaster*shade*.32;
+    }
+    day*=1.+sun*(fall*.31-.070)*vec3(1.,.87,.61);
+    add+=vec3(.041,.028,.009)*sun*(.25+.75*plaster)*dust;
+  }
   for(int i=0;i<int(uN.x);i++){
     vec4 A=uA[i],B=uB[i];vec2 d=(p-A.xy)*a;float q=z-A.w,k=A.z/(dot(d,d)+q*q*.5+.006);w+=k;f+=k*B.x;
     d=(b+s*(A.w-uT.w)-A.xy)*a/A.z;d.y=-d.y;float open=before(z,A.w)*alive,r=length(d-vec2(B.y*.35,.45));
@@ -181,7 +200,7 @@ void main(){
   }
   for(int i=0;i<int(uN.y);i++){
     vec4 S=uS[i];vec2 q=(b+s*(S.w-uT.w)-S.xy)*a/S.z;q.y=-q.y;if(abs(q.x)>.7||q.y<-.03||q.y>1.25)continue;
-    float y=max(q.y,0.),W=.11+.17*y;q.x-=(.055*sin(t*.46-y*3.2)+.030*sin(t*.29+y*5.6))*y;
+    float y=max(q.y,0.),W=.11+.17*y;q.x-=(.075*sin(t*.66-y*3.2)+.041*sin(t*.31+y*5.6)+uQ.z*.48*y)*y;
     vec2 u=vec2(q.x*4.2,y*1.9-t*.27);float n=noise(u*.8+7.);u+=(n-.5)*vec2(1.7,.8);u+=.30*vec2(sin(u.y*2.5+t*.31),cos(u.x*2.1-t*.23));
     float g=noise(u*1.35+vec2(0,-t*.10)),k=1.-abs(g*1.45+noise(u*vec2(3.1,1.4)+g*1.8)*.28-.82)*1.25,sheet=.55*pow(clamp(k,0.,1.),2.2)*(.2+n)+.62*smoothstep(.30,.95,g*.55+n*.60);
     float m=exp(-q.x*q.x/(W*W)*1.5)*smoothstep(-.02,.14,y)*smoothstep(1.15,.12,y)*before(z,S.w+.05)*alive;
@@ -236,7 +255,9 @@ void main(){
       const { gl, t, still } = s, live = still ? 0 : s.live, c = canvas.width / canvas.height;
       if (k < 1) { k = min(1, k + (s.real || dt) / span); const q = ease(0, 1, k), blend = n => from[n].map((v, i) => mix(v, to[n][i], q)); now = { d: blend('d'), f: blend('f') }; }
       const f = still ? 1 : near(4.2, dt); shine += (want - shine) * near(9, dt); gust *= exp(-3 * dt);
-      eye[0] += ((still ? 0 : aim[0] * .0125) - eye[0]) * f; eye[1] += ((still ? 0 : aim[1] * .006 - aim[2] * .014) - eye[1]) * f;
+      const pull = room === 'morning' ? .0065 * live * (1 - ease(.65, 4, t)) : 0;
+      eye[0] += ((still ? 0 : aim[0] * .0125 + pull) - eye[0]) * f;
+      eye[1] += ((still ? 0 : aim[1] * .006 - aim[2] * .014 - .45 * pull) - eye[1]) * f;
       // One draught for all; every flame answers in its own time.
       flames.forEach((f, i) => {
         const puff = ease(.45, .95, noise(t * .13 - f.x * .35 + 7)), wind = .035 * noise(t * .42 - f.x * 1.1) + puff * (.17 + .07 * noise(t * 6.3 + i * 5)) + gust * .22, own = noise(t * 1.55 + i * 19.7) * .5 + noise(t * 4.7 + i * 7.3) * .28;
@@ -251,7 +272,7 @@ void main(){
         K.set([p.x, p.y, p.x - p.u * .03, p.y - p.v * .03, live * ease(0, .06, q) * (1 - ease(.35, 1, q)) * (.75 + .25 * noise(t * 17 + i * 3)), .00105 * (1.2 - .5 * q) * (asp < 1 ? 1 : 1.25), e.z + .05, 0], j);
       }
       gl.viewport(0, 0, s.w, s.h); gl.useProgram(prog);
-      put(gl, prog, { uView: [min(1, c / asp), min(1, asp / c), ...eye], uT: [t, still ? 1 : live, asp, .56], uD: now.d, uF: now.f, uH: hue, uN: count, uP: held ? [held.x + held.w / 2, held.y + held.h / 2, held.w / 2, held.h / 2] : [0, 0, 1, 1], uQ: [held ? held.z : 0, shine, 0, 0], 'uA[0]': A, 'uB[0]': B, 'uS[0]': S, 'uW[0]': W, 'uE[0]': E, 'uK[0]': K });
+      put(gl, prog, { uView: [min(1, c / asp), min(1, asp / c), ...eye], uT: [t, still ? 1 : live, asp, .56], uD: now.d, uF: now.f, uH: hue, uN: count, uP: held ? [held.x + held.w / 2, held.y + held.h / 2, held.w / 2, held.h / 2] : [0, 0, 1, 1], uQ: [held ? held.z : 0, shine, live * gust, room === 'morning' ? live : 0], 'uA[0]': A, 'uB[0]': B, 'uS[0]': S, 'uW[0]': W, 'uE[0]': E, 'uK[0]': K });
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     function survey(day, fire, deep) {
@@ -568,5 +589,63 @@ void main(){
   }
 
   const vigil = (h = new Date().getHours() + new Date().getMinutes() / 60) => h < 6.5 || h >= 18 ? 1 : 0;
-  window.scStore3D = { can, vigil, rooms, thing };
+  function lightRooms(rooms, { vigil, lamps, asked, calm, dusk }) {
+    rooms.forEach(room => {
+      const { classList } = room.el, late = !!vigil[room.name] && lamps.has(room.engine), mine = asked.has(room.name);
+      classList.toggle('is-chosen', mine);
+      if (late === classList.contains('is-vigil')) return;
+      classList.toggle('is-vigil', late);
+      clearTimeout(room.turn);
+      room.turn = setTimeout(() => { classList.toggle('is-late', late); dusk(); }, calm.matches ? 0 : mine ? 260 : 1500);
+    });
+  }
+
+  // Bind once, and resolve the current model when an interaction begins.
+  function gestures(stage, target, turned, rooms, lamps) {
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      for (const { engine } of rooms) {
+        if (lamps.has(engine)) engine.pointer(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
+      }
+    }, { passive: true });
+    addEventListener('scroll', () => {
+      for (const { engine, view, near } of rooms) {
+        if (!near || !lamps.has(engine)) continue;
+        const r = view.getBoundingClientRect();
+        engine.scroll((r.top + r.height / 2) / innerHeight - .5);
+      }
+    }, { passive: true });
+    let held;
+    const current = () => (held = target());
+    const fingers = new Map(), onModel = e => current() && e.target === stage.querySelector('.stage-canvas'), closer = by => held.zoom(held.near = clamp((held.near || 1) * by, .75, 2.6));
+    let spread = 0;
+    stage.addEventListener('pointerdown', e => {
+      if (!onModel(e)) return;
+      fingers.set(e.pointerId, e);
+      e.target.setPointerCapture(e.pointerId);
+      spread = 0;
+    });
+    stage.addEventListener('pointermove', e => {
+      const was = fingers.get(e.pointerId);
+      if (!was || held !== target() || !held) return;
+      fingers.set(e.pointerId, e);
+      if (fingers.size > 1) {
+        const [a, b] = [...fingers.values()], apart = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+        if (spread) closer(apart / spread);
+        spread = apart;
+      } else held.turn((e.clientX - was.clientX) * .009, (e.clientY - was.clientY) * .006);
+      turned();
+    });
+    ['pointerup', 'pointercancel'].forEach(type => stage.addEventListener(type, e => { fingers.delete(e.pointerId); spread = 0; }));
+    stage.addEventListener('dblclick', e => { if (onModel(e)) closer(held.near > 1.2 ? 1 / held.near : 1.8); });
+    stage.addEventListener('keydown', e => {
+      const by = { ArrowLeft: [-.26, 0], ArrowRight: [.26, 0], ArrowUp: [0, -.14], ArrowDown: [0, .14] }[e.key];
+      if (!by || !onModel(e)) return;
+      e.preventDefault();
+      held.turn(...by);
+      turned();
+    });
+  }
+
+  window.scStore3D = { can, vigil, rooms, thing, gestures, lightRooms };
 })();
