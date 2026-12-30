@@ -116,6 +116,8 @@ async function openTote(page) {
   await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
 }
 const sheet = page => page.locator('#store-piece');
+// Choosing a size may scroll the words over the picture, which stays where it is. A shopper goes back up to it.
+const toPicture = page => sheet(page).locator('.sheet-scroll').evaluate(el => el.scrollTo({ top: 0, behavior: 'instant' }));
 const bag = page => page.locator('#store-bag');
 /* What the shop has changed is confirmed first; then the checkout is pressed. */
 const goOn = async page => {
@@ -127,4 +129,4 @@ const goOn = async page => {
 /* A piece in sizes and colors. */
 const TEE = ['colour-tee', 'Colour Tee', { 'S / Black': 48, 'M / Black': 48, 'XL / Black': 52, 'XL / White': 52 }, ['unisex-tee-black-front-1.jpg', 'unisex-tee-tone_black-front-2.jpg', 'unisex-tee-tone_white-front-3.jpg'], ['saint-charbel']];
 
-module.exports = { TEE, ROOT, WORDS, say, SHOP, mug, CATALOG, COLLECTIONS, picture, id, shop, visit, ready, wideScreen, only, line, card, tote, openTote, sheet, bag, goOn };
+module.exports = { TEE, ROOT, WORDS, say, SHOP, mug, CATALOG, COLLECTIONS, picture, id, shop, visit, ready, wideScreen, only, line, card, tote, openTote, sheet, toPicture, bag, goOn };
