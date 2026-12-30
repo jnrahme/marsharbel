@@ -41,6 +41,7 @@
       } catch {}
       const link = document.createElement('a');
       link.href = '/prayer-library#blessing';
+      link.lang = 'en';
       link.textContent = words[saved ? 'well.return' : 'well.back'];
       result.replaceChildren(link);
       if (navigator.connection?.saveData || window.scMotion?.('read').matches ||

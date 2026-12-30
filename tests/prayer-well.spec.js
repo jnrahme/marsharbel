@@ -339,3 +339,39 @@ test.describe('returning to a scrolled well', () => {
     });
   }
 });
+
+test('the Amen link brings the whole ring into the window once, even with Arabic saved', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'one tour including the phone');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => {
+    localStorage.setItem('sc_last_explicit_language', 'ar');
+    localStorage.setItem('sc_lang_pref', 'ar');
+  });
+  for (const [width, height] of [[750, 340], [375, 548], [1366, 641], [810, 1010], [390, 844]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(prayers[2]);
+    const link = await amen(page);
+    await link.click();
+    await page.waitForURL('**' + entry(''));
+    await expect(page.locator('.pv-still-saint')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(300); // includes the old delayed share scroll
+    const spot = await page.evaluate(() => {
+      const q = s => document.querySelector(s);
+      const box = q('.pv-still-rim').getBoundingClientRect();
+      return {
+        seen: box.bottom <= innerHeight - 14 && box.top > q('.topbar').offsetHeight,
+        y: scrollY, inside: q('.pv-art').scrollTop,
+        overshoot: scrollY > 4 && box.bottom < innerHeight - 20,
+        arabic: !q('#sc-language-select option[value=ar]').disabled, notice: q('#sc-language-status').textContent
+      };
+    });
+    expect.soft(spot, width + 'px').toMatchObject({ seen: true, inside: 0, overshoot: false, arabic: true, notice: '' });
+    if (width === 750) {
+      await page.evaluate(() => scrollTo(0, 61));
+      await page.reload();
+      await page.waitForTimeout(300);
+      expect(await page.evaluate(() => scrollY)).toBe(61);
+    }
+  }
+});

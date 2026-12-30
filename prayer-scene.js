@@ -431,7 +431,7 @@ void main(){
         const at = .9 + s.c.slot * 3.6, age = (pathTime - at + period) % period;
         const end = min(period - s.duration - 5, 29 + 7 * s.seed);
         s.lamp = at - pathTime > 0 && at < period - 13 ? 0 : smooth(0, 2.1, age) * (1 - smooth(end - 3, end, age));
-        if (well.active) {
+        if (well.time > 0) {
           const wave = well.time - (2.84 + 2.51 * s.order);
           const first = s.c.id === well.source && well.time < 2;
           s.lamp = mix(first ? 3.35 * smooth(0, .33, well.time) * smooth(1.93, .46, well.time) : 0,

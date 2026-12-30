@@ -318,6 +318,9 @@ if (current.page.sourcePath === 'saint-charbel-movie.html' && requested !== 'ar'
     }
     if (!travelIdentity(current.page,current.variant,language) || !travelIdentity(current.page,target,requested) ||
         !verifiedEither(current.page, current.variant, language) || !verifiedEither(current.page, target, requested)) return result;
+    // The English well is the start of the library. Its arrival marker
+    // has no counterpart inside the other editions of the library.
+    if (pathKey(url.pathname) === '/prayer-library' && url.hash === '#blessing') url.hash = '';
     if (url.hash) {
       var key;
       try { key = decodeURIComponent(url.hash.slice(1)); } catch (_) { return result; }

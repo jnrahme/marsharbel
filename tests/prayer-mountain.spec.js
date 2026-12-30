@@ -3111,3 +3111,19 @@ test('a late mountain style still starts the sharp picture and the blessing', as
   await expect(page.locator('.pv-plate')).toHaveCSS('opacity', '1');
   await expect.poll(() => page.evaluate(() => window.__VALLEY_STATE__.well)).toBeGreaterThan(0);
 });
+
+test('lamps keep burning until the blessing can start', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 590 });
+  await page.addInitScript(instrument, { replay: true });
+  await page.goto(route);
+  await expect(page.locator('.pv-pool')).not.toBeInViewport();
+  await page.waitForFunction(() => !!card.step);
+  const lit = () => page.evaluate(() => window.__VALLEY_STATE__.litCaves);
+  await page.evaluate(() => { for (let t = 1; t <= 120; ++t) card.step(t * 40); });
+  expect(await lit()).toBeGreaterThan(0);
+  await page.evaluate(prayerCompleted, true);
+  await page.waitForFunction(() => card.queries.length === 9);
+  await page.evaluate(() => card.step(4840));
+  expect(await page.evaluate(() => window.__VALLEY_STATE__.well)).toBe(0);
+  expect(await lit()).toBeGreaterThan(0);
+});

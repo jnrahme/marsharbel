@@ -45,8 +45,10 @@ window.scPrayerWell = (stage, wake) => {
     verse.hidden = !active;
     invitation.hidden = active;
   }
-  let pending;
+  let pending, arrival = location.hash === '#blessing' &&
+    performance.getEntriesByType('navigation')[0]?.type === 'navigate';
   addEventListener('scroll', () => {
+    if (scrollY > 1) arrival = false;
     if ((pending || band.style.minHeight) && scrollY < 2) {
       band.style.minHeight = '';
       if (pending) receive(pending, true);
@@ -161,13 +163,19 @@ window.scPrayerWell = (stage, wake) => {
     // Leave the verse and keyboard focus in place on replay.
     origin = null; time = 0;
     announce.textContent = '';
-    if (!inView) pool.scrollIntoView({ block: 'center', behavior: 'instant' });
+    if (!inView) reveal();
     wake();
   });
   // Use the header's laid-out size, including changes after a font or window
   // resize. Reading offsetHeight during startup forces the whole library to lay out.
   let observer;
   const header = document.querySelector('.topbar');
+  function reveal() {
+    const { top, bottom } = stage.querySelector('.pv-still-rim').getBoundingClientRect();
+    const inset = (header?.offsetHeight || 0) + 16;
+    const dy = top < inset ? top - inset : Math.max(0, bottom + 16 - innerHeight);
+    if (dy) window.scrollBy({ top: dy, behavior: 'instant' });
+  }
   function waterInWindow() {
     const { top, bottom, height } = pool.getBoundingClientRect();
     return height > 0 && Math.min(innerHeight, bottom) - Math.max(header?.offsetHeight || 0, top) >= height * .3;
@@ -177,6 +185,10 @@ window.scPrayerWell = (stage, wake) => {
     const height = header ? Math.ceil(entry.borderBoxSize[0].blockSize) : 0;
     observer = new IntersectionObserver(entries => {
       inView = entries.at(-1).intersectionRatio >= .3;
+      if (arrival && prayer && entries.at(-1).boundingClientRect.height) {
+        arrival = false;
+        if (scrollY < 2) reveal();
+      }
       if (inView && pending) receive(pending, true);
       if (!inView && origin != null) finish();
       wake();
@@ -189,6 +201,7 @@ window.scPrayerWell = (stage, wake) => {
     refresh();
   }
   addEventListener('pagehide', () => {
+    arrival = false;
     if (origin != null) finish();
     channel?.close(); top.disconnect(); observer?.disconnect(); clearTimeout(midnight);
   });

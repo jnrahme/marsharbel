@@ -289,7 +289,8 @@
       const target = document.getElementById(id);
       // After a reload or on the way back the browser returns to the place of the reader by itself.
       const arrived = performance.getEntriesByType('navigation')[0]?.type;
-      if (target && (!arrived || arrived === 'navigate')) {
+      // The well positions the stones once, after their layout is known.
+      if (target && !target.matches('.pv-figure#blessing') && (!arrived || arrived === 'navigate')) {
         // Gallery IDs now exist. A later scroll could move the photo under a visitor's finger.
         if (mode === 'gallery') target.scrollIntoView({ block: 'start', behavior: 'instant' });
         else setTimeout(() => target.scrollIntoView({ block: 'start' }), 150);
