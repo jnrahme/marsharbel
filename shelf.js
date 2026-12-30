@@ -145,7 +145,7 @@
       if (progress===1) boards.delete(board);
       else { boards.set(board,t+dt);more=true; }
     }
-    const held=[...visible].some(b=>b.press||b.hover||b.focus);
+    const held=[...visible].some(b=>b.painted && (b.press||b.hover||b.focus));
     if (!current && !held && ![...visible].some(b=>b.angle)) {
       // DOM order follows the reading direction even on Arabic shelves.
       // A book takes its turn while a child can see it: whole, and painted. The row waits
@@ -159,7 +159,8 @@
       next=0;
     }
     for (const book of visible) {
-      let target=book.press ? 78 : book.hover||book.focus ? 54 : 0;
+      // No blank cover opens, not even under a finger. The link never waits.
+      const target=!book.painted ? 0 : book.press ? 78 : book.hover||book.focus ? 54 : 0;
       if (current===book && !held) {
         next+=dt;
         turn(book, next>=1100 ? 0 : 39*Math.sin(Math.PI*next/1100)**1.45);
@@ -220,8 +221,8 @@
     observer.observe(picture);
     function press() {
       if (hidden() || still() || !visible.has(book)) return;
-      book.press=book.done=true;
-      turn(book,78);
+      book.press=true;
+      if (book.painted) turn(book,78);
       wake();
     }
     function release() { book.press=false;wake(); }

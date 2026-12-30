@@ -178,6 +178,33 @@ test('half a painting opens no book, and the row waits for the rest of it',async
   });
 });
 
+test('half a painting opens for no finger, mouse or key, and the way to the story never waits',async({page,baseURL},info)=>{
+  await stuck(page,baseURL,async finish=>{
+    const card=first(page), link=card.locator('.promo-link'), phone=info.project.name==='phone';
+    await link.focus();
+    await page.waitForTimeout(400);
+    expect(await angle(card),'focus').toBe(0);
+    const box=await card.locator('picture').boundingBox();
+    if(!phone) {
+      await page.mouse.move(box.x+60,box.y+60);
+      await page.waitForTimeout(400);
+      expect(await angle(card),'mouse').toBe(0);
+    }
+    await card.locator('.promo-link').dispatchEvent('pointerdown',{button:0,bubbles:true,pointerType:phone?'touch':'mouse'});
+    await page.waitForTimeout(300);
+    expect(await angle(card),'press').toBe(0);
+    await expect(card.locator('.book-light')).toHaveCount(0);
+    // The finger still rests there when the rest of the painting comes.
+    finish();
+    await expect.poll(()=>angle(card)).toBe(78);
+    await card.locator('.promo-link').dispatchEvent('pointerup',{bubbles:true});
+  });
+  await stuck(page,baseURL,async ()=>{
+    await first(page).locator('.promo-link').click();
+    await expect(page).toHaveURL(/\/joyful-annunciation$/);
+  });
+});
+
 test('a row passes over a painting that stays away, and the eye never has to jump back',async({page,baseURL},info)=>{
   test.skip(info.project.name!=='laptop','A whole row in sight');
   await stuck(page,baseURL,async (finish,turns)=>{
