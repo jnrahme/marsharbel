@@ -517,3 +517,7 @@ The twelve new pictures at [Sacred art](https://marsharbel.com/art) are AI-assis
 ### Pictures of the live clothes in the store (2026-12-29)
 
 `media/store/garden/garden-wide.webp`, `garden-tall.webp` and `flowers.webp`, `media/store/room/wall.webp` and `floor.webp` were made for this site with the image generator of OpenAI (ImageGen) on 2026-12-29, at the owner's wish for scenes that look real. They show no real place, no person and no work of somebody else, and no outside source was copied. They only stand behind the clothes. The clothes themselves are the shop's own product mockups.
+
+### Clothing line and alcove study (2026-12-29)
+
+OpenAI ImageGen made the empty limestone wall in `media/store/garden/stone.webp` and the empty evening recess in `media/store/room/alcove.webp` for this store study at the owner's request. Both are imagined settings. Neither depicts a specific house, person or product. The clothing, prints and photographs of models come from the existing collection files.
