@@ -59,9 +59,10 @@ html:not(.sc-menu) .strip { padding-inline-end: 46px; }
 [data-fill="0"] .tote-inside { transform: translateY(16px) scaleX(.8); }
 [data-fill="1"] .tote-inside { transform: translateY(7px); }
 
-.strip { --turn: 0s; transition: top .3s var(--settle), transform .3s var(--settle), opacity .2s, visibility .2s, --ink var(--turn), --soft var(--turn); }
-@media (scripting: enabled) { .strip, .room.is-alive { --turn: .4s; } } /* Chrome 115 can crash while such a color is on its way. */
-.sc-menu-down .strip:not(:has(:focus-visible)) { transform: translateY(-3.5rem); opacity: 0; visibility: hidden; transition: transform .3s ease-in, opacity .09s, visibility .09s, top 0s .3s, --ink var(--turn), --soft var(--turn); }
+.strip { transition: top .3s var(--settle), transform .3s var(--settle), opacity .2s, visibility .2s, color .4s; }
+.strip :is(a, button) { transition: color .4s; } /* The real colors: Chrome 115 to 120 can crash while a named one is on its way. */
+@media (scripting: enabled) { .room.is-alive { --turn: .4s; } }
+.sc-menu-down .strip:not(:has(:focus-visible)) { transform: translateY(-3.5rem); opacity: 0; visibility: hidden; transition: transform .3s ease-in, opacity .09s, visibility .09s, top 0s .3s, color .4s; }
 .sc-menu-afloat .strip { top: calc(max(12px, env(safe-area-inset-top)) + max(56px, 2.6rem) + 2px); } /* The height of the bar in styles.css. */
 .sc-menu-open .strip { visibility: hidden; }
 @media (max-width: 559px) { .strip-rooms a { padding-inline: .16rem; font-size: clamp(.7rem, 3.1vw, .875rem); } }

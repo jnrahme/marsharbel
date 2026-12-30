@@ -240,6 +240,25 @@ test('without a network the picture stays when the phone is turned, and a stop b
   s = await state(page); expect(s.time, 'the journey does not run behind the prayers').toBeGreaterThanOrEqual(s.way); expect(faults).toEqual([]);
 });
 
+test('the Earth does not reappear after a live scene loses its graphics context', async ({ page }) => {
+  await paper(page);
+  let release;
+  const wait = new Promise(done => { release = done; });
+  await page.route('**/angel-whole-*', async route => { await wait; await route.continue(); });
+  try {
+    await page.goto(ROUTE);
+    await live(page);
+    const request = page.waitForRequest('**/angel-whole-*');
+    await view(page).locator('canvas').dispatchEvent('webglcontextlost');
+    await request;
+    await expect(view(page).locator('img')).toHaveCSS('opacity', '0');
+    release();
+    await expect(view(page)).toHaveClass(/is-whole/);
+    await expect(view(page).locator('img')).toHaveCSS('opacity', '1');
+    expect(await shown(page)).toEqual([expect.stringMatching(/^angel-whole-/), true]);
+  } finally { release(); }
+});
+
 test('with less motion his foot stands still, also when that is asked for midway', async ({ page }) => {
   await paper(page); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto(ROUTE); await expect.poll(() => page.evaluate(() => !!document.querySelector('.angel-view canvas').scene), { timeout: 8000 }).toBe(true); await page.waitForTimeout(500);
   expect(await page.evaluate(() => card.asked)).toBe(0); expect(await shown(page)).toEqual([expect.stringMatching(/^angel-whole-(tall|wide)\.webp$/), true]);
@@ -373,7 +392,7 @@ test('on every phone the whole foot stands above the first words, with the strap
 // iOS 15 and 16 and Chrome before 120 do not know the media feature `scripting`, so they keep the plain header, which stands above the picture and takes a part of the first window.
 test('under the plain header of older browsers his foot, the title and the first line still share the first window', async ({ browser }, info) => {
   only(info); test.setTimeout(60_000); const plain = text => text.replace(/\(\s*scripting\s*(:[^)]*)?\)/g, '(not-known)');
-  for (const [width, height] of [[375, 548], [390, 844], [360, 640], [768, 1024], [1366, 768]]) {
+  for (const [width, height] of [[375, 548], [390, 844], [360, 640], [320, 568], [768, 1024], [1366, 768], [1366, 650], [1024, 768], [844, 390]]) {
     const context = await browser.newContext({ viewport: { width, height }, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }), page = await context.newPage();
     await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort()); await context.route(/\.css(\?|$)/, async r => { const a = await r.fetch(); await r.fulfill({ response: a, body: plain(await a.text()) }); });
     await page.addInitScript(() => { const real = window.matchMedia; window.matchMedia = q => real.call(window, String(q).replace(/\(\s*scripting\s*(:[^)]*)?\)/g, '(not-known)')); });
@@ -387,19 +406,21 @@ test('under the plain header of older browsers his foot, the title and the first
       });
       await page.goto(ROUTE);
       await expect(page.locator('.sc-menu-btn, .sc-motion')).toHaveCount(0);
-      let sole;
+      let sole, top;
       if (moving) {
         await live(page);
-        sole = (await foot(page)).sole;
+        ({ sole, top } = await foot(page));
       } else {
         await expect(view(page)).toHaveClass(/is-whole/);
         expect(await shown(page)).toEqual([expect.stringMatching(/^angel-whole-/), true]);
         expect(await page.evaluate(() => card.asked)).toBe(0);
-        sole = await page.evaluate(() => {
+        ({ sole, top } = await page.evaluate(() => {
           const image = document.querySelector('.angel-view img').getBoundingClientRect();
           const view = document.querySelector('.angel-view').getBoundingClientRect();
-          return image.top - view.top + image.width * (innerWidth / innerHeight >= 1.25 ? .9107 * 941 / 1672 : .7249 * 1672 / 941);
-        });
+          const tall = innerWidth / innerHeight < 1.25;
+          const y = image.top - view.top, h = image.width * (tall ? 1672 / 941 : 941 / 1672);
+          return { sole: y + h * (tall ? .7249 : .9107), top: y + h * (tall ? .4222 : .3486) };
+        }));
       }
       const at = await page.evaluate(() => {
         const box = s => document.querySelector(s).getBoundingClientRect();
@@ -407,10 +428,10 @@ test('under the plain header of older browsers his foot, the title and the first
       });
       expect(at.header, 'the plain header').toBeGreaterThan(90);
       expect(at.line, `${width}x${height}: the first line`).toBeLessThanOrEqual(height);
-      if (width < height * 1.25) {
-        expect(sole).toBeGreaterThan(0);
-        expect(sole + at.view, `${width}x${height}: his foot stands above the words`).toBeLessThanOrEqual(at.glass);
-      }
+      const where = `${width}x${height} ${moving ? 'live' : 'still'}`;
+      expect(sole, where).toBeGreaterThan(0);
+      expect(sole + at.view, where + ' whole sandal in view').toBeLessThanOrEqual(width < height * 1.25 ? at.glass : height);
+      if (height > 500) expect(top + at.view, where + ' clear of header').toBeGreaterThanOrEqual(at.header - 1);
     }
     await context.close();
   }

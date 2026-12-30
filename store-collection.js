@@ -227,7 +227,7 @@ window.storeGlide = (from, place, bag, still) => {
     return groups => {
       if (!offer) return;
       const items = handles.filter(h => catalog.has(h));
-      kicker.textContent = catalog.size && !items.some(h => catalog.get(h).open) ? section.dataset.soon : live; // A shop that cannot be reached says nothing about the clothes.
+      kicker.textContent = catalog.size && !items.length ? section.dataset.soon : live; // Neither a shop that cannot be reached nor clothes that are sold out are "coming soon".
       for (const h of items) {
         const product = catalog.get(h);
         product.name = product.name.replace(' · ', '\u00a0· ');

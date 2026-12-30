@@ -211,10 +211,16 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   }
   const off = new AbortController(), hear = (who, what, does) => who?.addEventListener?.(what, does, { passive: true, signal: off.signal });
   const eyes = new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }, { rootMargin: '64px' }), ears = new MutationObserver(wake);
-  // Where nothing moves, his foot is the picture, not the Earth.
-  const show = () => { if (first.naturalWidth && /angel-whole-/.test(first.currentSrc)) view.classList.add('is-whole'); };
+  // Leave the Earth in its own frame until the still arrives. After a live scene, do not show it a second time.
+  const show = () => {
+    if (!first.naturalWidth || !/angel-whole-/.test(first.currentSrc)) return;
+    view.classList.add('is-whole'); first.style.opacity = '';
+  };
   first.addEventListener('load', show);
-  const whole = () => { view.querySelectorAll('source[data-whole]').forEach(s => { s.media = s.dataset.whole; }); show(); };
+  const whole = () => {
+    if (view.classList.contains('is-live')) first.style.opacity = 0;
+    view.querySelectorAll('source[data-whole]').forEach(s => { s.media = s.dataset.whole; }); show();
+  };
   // Stop: the journey is over at once, and his foot stands still where it is.
   const halt = () => { cancelAnimationFrame(raf); raf = 0; if (over) return; time = max(time, WAY_IN + 2); if (!ready || !side) return whole(); draw(); view.classList.add('is-live'); };
   function end() {
