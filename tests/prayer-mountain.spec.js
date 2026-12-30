@@ -1179,10 +1179,11 @@ for (const type of [chromium, firefox, webkit]) {
 
 test.describe('a held touch keeps its prayer', () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
-  for (const lang of ['en', 'ar']) for (const change of ['valley-tall', 'charbel-resting', 'valley-tall-rim', 'rotation', 'text', 'arrival', 'context loss']) {
+  for (const lang of ['en', 'ar']) for (const change of ['valley-tall', 'charbel-resting', 'valley-tall-rim', 'rotation', 'text', 'arrival', 'context loss', 'late script with missing saint']) {
     test(lang + ' through ' + change, async ({ page, browserName }) => {
       test.skip(browserName !== 'chromium', 'Split native touch input uses CDP');
       const target = change === 'charbel-resting' || change === 'rotation' ? 'T11' : 'T09';
+      const script = change === 'late script with missing saint';
       const late = change.includes('-') || change === 'arrival';
       const arabic = lang === 'ar';
       const name = target === 'T09' ? (arabic ? 'العائلة' : 'Family') : (arabic ? 'عجيبة' : 'A miracle');
@@ -1192,6 +1193,10 @@ test.describe('a held touch keeps its prayer', () => {
       const photo = '**/' + (change === 'arrival' ? 'valley-tall' : change) + '.webp';
       let release;
       const gate = new Promise(resolve => { release = resolve; });
+      if (script) {
+        await page.route('**/charbel-resting.webp', r => r.abort());
+        await page.route('**/prayer-scene.js*', async r => { await gate; await r.continue(); });
+      }
       if (late) await page.route(photo, async r => {
         await gate;
         await (change === 'arrival' ? r.continue() : r.abort());
@@ -1199,20 +1204,26 @@ test.describe('a held touch keeps its prayer', () => {
       if (change === 'context loss') await page.addInitScript(instrument);
       else if (change === 'charbel-resting') await page.emulateMedia({ reducedMotion: 'reduce' });
       try {
-        await page.goto((arabic ? '/ar' : '') + route, { waitUntil: 'domcontentloaded' });
+        await page.goto((arabic ? '/ar' : '') + route, { waitUntil: script ? 'commit' : 'domcontentloaded' });
+        if (script) await page.waitForFunction(() => performance.getEntriesByType('paint').length && document.querySelector('.pv-cave'));
         await page.evaluate(() => document.fonts.ready);
         const stage = page.locator('.pv-stage');
         if (change === 'context loss') await expect(stage).toHaveClass(/is-live/);
-        else if (!late) await expect(stage).toHaveAttribute('data-frame', 'tall');
+        else if (!late && !script) await expect(stage).toHaveAttribute('data-frame', 'tall');
         const link = page.locator('[data-tall="' + target + '"]');
         await expect(link).toHaveText(name);
         expect(new URL(await link.evaluate(a => a.href)).pathname).toBe(href);
-        const boxes = () => page.locator('.pv-cave:visible,.pv-bless-btn,.pv-head .share-trigger').evaluateAll(list =>
+        // The deferred Share script follows the scene and may still be waiting.
+        const boxes = () => page.locator('.pv-cave:visible,.pv-bless-btn' + (script ? '' : ',.pv-head .share-trigger')).evaluateAll(list =>
           list.map(e => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(Math.round); }));
         const before = await boxes(), r = await link.boundingBox();
         const x = r.x + r.width / 2, y = r.y + r.height / 2;
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
-        if (late) {
+        if (script) {
+          release();
+          await page.waitForLoadState('load');
+          await page.waitForFunction(() => window.__VALLEY_STATE__);
+        } else if (late) {
           const settled = page.waitForEvent(change === 'arrival' ? 'requestfinished' : 'requestfailed', req => req.url().endsWith(photo.slice(3)));
           release();
           await settled;

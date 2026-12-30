@@ -25,8 +25,9 @@
     else source.remove();
     return { tall: source.srcset, wide: img.src };
   });
-  let shown, pair, requested, touched, frozen, thaw;
-  // A touch click is hit-tested again after pointerup, even on a dead GPU.
+  let shown, pair, requested, frozen, thaw;
+  // A finger may already be down if the links painted before this script.
+  let keepLayout = performance.getEntriesByType('paint').length > 0;
   function releaseLayout() {
     clearTimeout(thaw);
     frozen?.forEach(([el, style]) => el.style.cssText = style);
@@ -35,7 +36,7 @@
   stage.addEventListener('pointerdown', e => {
     if (!e.isPrimary) return;
     releaseLayout();
-    touched = true;
+    keepLayout = true;
     const props = ['display', 'position', 'order', 'top', 'right', 'bottom', 'left', 'width', 'height',
       'margin', 'padding', 'transform', 'font-size', 'grid-template-columns', 'grid-area', 'gap', 'align-items', 'justify-self'];
     frozen = [stage, ...stage.querySelectorAll(':scope > *, .pv-head *, .pv-cave, summary')].map(el => {
@@ -76,7 +77,7 @@
       images.every((img, i) => fits(img, next, i)) ? images : null, () => null);
     request.then(photos => {
       if (pair !== request) return;
-      if (!photos && !touched) stage.classList.add('is-waiting');
+      if (!photos && !keepLayout) stage.classList.add('is-waiting');
       else if (!ready || signal.aborted) display(next, photos);
       wake();
     });
