@@ -78,15 +78,7 @@ window.storeGlide = (from, place, bag, still) => {
 (() => {
   const copy = document.getElementById('garment-facts')?.dataset;
   const available = product => product.variants.filter(v => v.open);
-  let catalog, money, open, back;
-  addEventListener('close', () => requestAnimationFrame(() => {
-    if (!back || document.querySelector('dialog[open]')) return;
-    if (location.hash === back.hash && [document.body, back.action].includes(document.activeElement)) {
-      scrollTo({ top: back.y, behavior: 'instant' });
-      back.action.focus({ preventScroll: true });
-    }
-    back = null;
-  }), true);
+  let catalog, money, open;
 
   function photographs(product, variant) {
     const photo = variant.image;
@@ -138,8 +130,7 @@ window.storeGlide = (from, place, bag, still) => {
         price.textContent = low === Math.max(...prices) ? cost : copy.from.replace('{price}', cost);
         action.textContent = piece === 'caps' ? copy.add : copy.choose;
         action.onclick = () => {
-          action.focus({ preventScroll: true });
-          back = { action, hash: location.hash, y: scrollY };
+          action.focus({ preventScroll: true }); // Safari does not.
           open(product.handle);
         };
       }
@@ -217,7 +208,7 @@ window.storeGlide = (from, place, bag, still) => {
     section.addEventListener('keydown', e => {
       if (e.key === 'Escape' && !e.defaultPrevented) enlarge(false);
     });
-    // For Safari.
+    // Safari leaves an enlarged page where it was, and undoes a scroll in the same frame.
     section.addEventListener('focusin', ({ target }) => requestAnimationFrame(() => {
       if (target.matches(':focus-visible')) target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     }));

@@ -369,6 +369,70 @@ test('a sheet that came by its address gives the page back where it was, not at 
   expect(await page.locator('#candles').evaluate(el => Math.abs(el.getBoundingClientRect().top))).toBeLessThan(160);
 });
 
+test('a card of the grid gets the page and the focus back, also when the page was opened at another address', async ({ page }) => {
+  await replay(page, null);
+  for (const address of ['/store#vespers', '/store']) {
+    await page.goto('about:blank');
+    await page.goto(address);
+    await ready(page);
+    const card = page.locator('#store-grid .card-look[href="#found-boxy-tee"]').first();
+    // A wheel, not a script: Chrome remembers the place of an address only when a person has scrolled.
+    await page.mouse.move(180, 300);
+    for (let i = 0; i < 40; i++) {
+      const by = await card.evaluate(el => el.getBoundingClientRect().top - innerHeight * .4);
+      if (Math.abs(by) < 40) break;
+      await page.mouse.wheel(0, by);
+      await page.evaluate(() => new Promise(go => setTimeout(go, 60)));
+    }
+    await card.focus();
+    await page.evaluate(() => new Promise(go => setTimeout(go, 150)));
+    const y = await page.evaluate(() => scrollY);
+    expect(y).toBeGreaterThan(3000);
+    await page.keyboard.press('Enter');
+    await expect(sheet(page)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(sheet(page)).toBeHidden();
+    await page.evaluate(() => new Promise(go => setTimeout(go, 200)));
+    expect(Math.abs(await page.evaluate(() => scrollY) - y), address).toBeLessThan(3);
+    await expect(card).toBeFocused();
+  }
+});
+
+test('at the address of one piece the sheet of another one opens again after it was closed', async ({ page }) => {
+  const jacket = sample('denim', 'michael');
+  await replay(page, [sample('crew', 'charbel'), sample('crew', 'michael'), jacket]);
+  await page.goto('/store#crewneck');
+  await ready(page);
+  const section = await choose(page, jacket), action = await panel(section, jacket);
+  for (let i = 0; i < 3; i++) {
+    await action.focus();
+    await page.keyboard.press('Enter');
+    await expect(sheet(page)).toHaveAttribute('data-handle', jacket.product.handle);
+    await page.keyboard.press('Escape');
+    await expect(sheet(page)).toBeHidden();
+    await page.evaluate(() => new Promise(go => setTimeout(go, 80)));
+    await panel(section, jacket);
+    await expect(action).toBeFocused();
+  }
+});
+
+test('"See everything" in the tote leads the keyboard into the grid', async ({ page }) => {
+  await replay(page, null);
+  await page.goto('/store');
+  await ready(page);
+  await page.keyboard.press('Tab');
+  await page.locator('.sc-menu-tote').focus();
+  await page.keyboard.press('Enter');
+  await expect(bag(page)).toBeVisible();
+  await bag(page).locator('.bag-browse').focus();
+  await page.keyboard.press('Enter');
+  await expect(bag(page)).toBeHidden();
+  await expect(page.locator('#all-title')).toBeFocused();
+  await expect(page.locator('#all-title')).toBeInViewport();
+  await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => !!document.activeElement.closest('#everything'))).toBe(true);
+});
+
 test('the page behind a closing sheet stands still from the first picture on, also at the address of a piece', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const pair = sample('crew', 'charbel');

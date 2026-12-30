@@ -157,12 +157,12 @@
     halt();
     draw();
   }
-  async function settle() { // A paid order takes its pieces out of the tote, whichever window began it.
+  async function settle() { // What is paid leaves the tote, in every window.
     const ids = kept.open();
     if (!ids.length) return;
     const all = await ask(`query StoreCart(${ids.map((_, n) => `$c${n}: ID!`)}) { ${ids.map((_, n) => `c${n}: cart(id: $c${n}) { id }`)} }`, Object.fromEntries(ids.map((id, n) => ['c' + n, id])));
     const done = ids.filter((_, n) => all['c' + n] === null);
-    if (ids.some((id, n) => !done.includes(id) && bare(all['c' + n].id) !== bare(id))) throw all; // Only a plain no means gone, only its own number still there.
+    if (ids.some((id, n) => !done.includes(id) && bare(all['c' + n].id) !== bare(id))) throw all; // Only a plain no means gone.
     if (!done.length) return;
     load(); // What other windows did meanwhile is strange to him; what he paid is not.
     kept.paid(done);
@@ -270,7 +270,7 @@
     return true;
   }
   const look = () => $('.is-review button', bag), next = () => look() || (seen().length ? checkout : $('.bag-browse', bag));
-  let pressed = '', there = '', lifted = 0; // What was in sight when a finger or a key went down, and then at the click.
+  let pressed = '', there = '', lifted = 0; // What was in sight at the press, and then at the click.
   function takeOut(key, el) {
     load();
     const l = seen().find(l => l.key === key), out = part('.bag-out');
@@ -463,7 +463,7 @@
       const before = pieces, at = [...known.keys()], order = p => (p.open ? 0 : 1e6) + (at.includes(p.handle) ? at.indexOf(p.handle) : 1e3);
       pieces = new Map(all.filter(p => p.variants.nodes.length && !preview(p.handle)).map(read).sort((a, b) => order(a) - order(b)).map(p => [p.handle, p]));
       if (!pieces.size) throw all;
-      before.forEach((old, handle) => { // What was chosen stays chosen, also when it has sold out since.
+      before.forEach((old, handle) => { // A choice stays, also when it has sold out.
         const piece = pieces.get(handle), { picks } = old.last || first(old);
         if (piece) piece.last = piece.variants.find(v => Object.keys({ ...picks, ...v.picks }).every(k => v.picks[k] === picks[k])) || { picks };
       });
@@ -764,10 +764,15 @@
   });
 
   let from = {};
+  const here = () => from.hash === location.hash, stay = () => { if (here()) scrollTo({ top: from.y, behavior: 'instant' }); };
+  function home() {
+    stay();
+    (here() && from.el.isConnected && from.el !== document.body ? from.el : tote()).focus({ preventScroll: true });
+  }
   const now = () => (bag.open ? 'bag' : sheet.open ? sheet.dataset.handle : '');
-  function go(name) {
+  function go(name, el = document.activeElement) {
     if (name === now()) return;
-    if (!now()) from = { el: document.activeElement, y: scrollY, hash: location.hash };
+    if (!now()) from = { el, y: scrollY, hash: location.hash };
     if (!name) { if (history.state?.store) history.back(); else plain(); return; }
     if (sheet.open && name !== 'bag') history.replaceState(history.state, '', `#${name}`); else history.pushState({ store: (history.state?.store || 0) + 1 }, '', `#${name}`);
     route();
@@ -782,10 +787,7 @@
     art?.change(name);
     note('');
     [sheet, bag].forEach(d => { if (d.open && d !== next) shut(d, !next); });
-    if (!next) { // Chrome would jump first.
-      if (from.hash === location.hash) requestAnimationFrame(() => scrollTo({ top: from.y, behavior: 'instant' }));
-      return;
-    }
+    if (!next) return requestAnimationFrame(stay);
     next.classList.remove('is-leaving');
     load();
     if (!next.open) next.showModal();
@@ -806,17 +808,20 @@
       dialog.classList.remove('is-leaving');
       dialog.close();
       if (dialog === sheet) { dropModel(); hold = null; }
-      if (last) {
-        (from.el?.isConnected && from.el !== document.body && from.hash === location.hash ? from.el : tote()).focus({ preventScroll: true });
-        from = {};
-      }
+      if (last) home();
     };
     dialog.classList.add('is-leaving');
     if (dialog === bag) halt();
     if (last) { root.classList.remove('store-open'); alive().forEach(one => one.play()); }
     if (calm.matches || !last) end(); else setTimeout(end, 200);
   }
-  ['popstate', 'hashchange'].forEach(type => addEventListener(type, () => route()));
+  ['popstate', 'hashchange'].forEach(type => addEventListener(type, () => {
+    const was = now();
+    route();
+    if (was) return;
+    if (!now() && here()) home(); // Chrome has moved the page and the focus once more.
+    from = {};
+  }));
   [sheet, bag].forEach(dialog => {
     dialog.addEventListener('cancel', e => { e.preventDefault(); go(''); });
     dialog.addEventListener('click', e => { if (e.target === dialog || e.target.closest('.sheet-close')) go(''); });
@@ -832,10 +837,10 @@
     }
     if (e.metaKey || e.ctrlKey || e.shiftKey || name !== 'bag' && !pieceOf(name)) return;
     e.preventDefault();
-    go(name);
+    go(name, e.target.closest('a, button') || undefined);
   });
   $('.bag-browse', bag).addEventListener('click', () => {
-    const back = history.state?.store, there = () => { plain(); setTimeout(() => $('#everything').scrollIntoView(), 220); };
+    const back = history.state?.store, there = () => { plain(); setTimeout(() => { $('#all-title').focus({ preventScroll: true }); $('#everything').scrollIntoView(); }, 220); };
     if (back) { addEventListener('popstate', there, { once: true }); history.go(-back); } else there();
   });
   for (const type of ['pointerdown', 'keydown']) bag.addEventListener(type, e => {
@@ -871,7 +876,7 @@
           else all.forEach(l => { if (cart || lost(l)) kept.hear(l.key, line(l) && option(line(l).merchandise), line(l)?.quantity < l.quantity ? line(l).quantity : 99, true); });
           if (message !== grid.dataset.code && !news() && nodes.length === all.length && cart.lines.pageInfo?.hasNextPage === false && nodes.every(({ quantity, merchandise: v }) => all.some(l => l.id === v.id && l.quantity === quantity && l.handle === v.product.handle)) &&
             amount(total) >= 0 && cents(amount(total)) <= sum && all.every(l => l.currency === total.currencyCode) && /^gid:\/\/shopify\/Cart\/./.test(cart.id) && bare(cart.checkoutUrl) === bare(cart.id).replace('gid://shopify/Cart', shop + '/cart/c')) { // Its own address, in our shop.
-            await settle(); // Last of all: was one of them paid meanwhile, in another window?
+            await settle(); // Was one of them paid meanwhile?
             if (still()) {
               count('begin_checkout', all);
               kept.begin(cart.id);
