@@ -210,16 +210,16 @@
     });
     return routes;
   }
-  // Locale story shelves are published twins of /stories, but they are not a reviewed
-  // same-page family. englishSources already records each locale shelf as an escape to English.
-  function storiesShelfRoutes(manifest) {
-    var english = '/stories';
+  // Locale story shelves and the angel prayers are published twins of their English page, but they are
+  // not a reviewed same-page family. englishSources already records each of them as an escape to English.
+  var PUBLISHED_TWINS = {'/stories': 'stories-locale', '/angel-prayers': 'angel-prayers-locale'};
+  function publishedTwins(manifest, english) {
     var routes = {en: english};
     var sources = manifest && manifest.englishSources || {};
     Object.keys(sources).forEach(function (path) {
       if (pathKey(sources[path]) !== english) return;
       var parts = pathKey(path).split('/');
-      if (parts.length === 3 && parts[2] === 'stories' && parts[1]) routes[parts[1]] = pathKey(path);
+      if (parts.length === 3 && (manifest.languages || []).includes(parts[1])) routes[parts[1]] = pathKey(path);
     });
     return routes;
   }
@@ -277,17 +277,16 @@
         return result;
       }
     }
-    // Story shelves: open that language's own shelf when one is published.
-    var shelfRoutes = storiesShelfRoutes(manifest);
-    var onShelf = Object.keys(shelfRoutes).some(function (code) { return pathKey(shelfRoutes[code]) === sourcePath; });
-    if (onShelf && (manifest.languages || []).includes(requested)) {
-      var shelfTarget = shelfRoutes[requested];
-      if (shelfTarget) {
-        url.pathname = shelfTarget; url.searchParams.delete('lang'); url.hash = '';
-        result.available = true; result.href = url.toString(); result.contentLanguage = requested;
-        result.reason = 'stories-locale';
-        return result;
-      }
+    // Story shelves and angel prayers: open that language's own page when one is published.
+    var twinPage = Object.keys(PUBLISHED_TWINS).find(function (page) {
+      var twins = publishedTwins(manifest, page);
+      return Object.keys(twins).some(function (code) { return twins[code] === sourcePath; });
+    });
+    var twinTarget = twinPage && publishedTwins(manifest, twinPage)[requested];
+    if (twinTarget) {
+      url.pathname = twinTarget; url.searchParams.delete('lang'); url.hash = '';
+      result.available = true; result.href = url.toString(); result.contentLanguage = requested;
+      result.reason = PUBLISHED_TWINS[twinPage]; return result;
     }
     if (!current || !(manifest.languages || []).includes(requested)) return result;
     var target = current.page.variants[requested];
