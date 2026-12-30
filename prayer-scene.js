@@ -42,7 +42,7 @@
     keepLayout = true;
     const props = ['display', 'position', 'order', 'top', 'right', 'bottom', 'left', 'width', 'height',
       'margin', 'padding', 'transform', 'font-size', 'grid-template-columns', 'grid-area', 'gap', 'align-items', 'justify-self'];
-    frozen = [stage, ...stage.querySelectorAll(':scope > *, .pv-head *, .pv-cave, i, .pv-bless-btn')].map(el => {
+    frozen = [stage, ...stage.querySelectorAll(':scope > *, .pv-head *, .pv-cave, i, .pv-blessing *')].map(el => {
       const css = getComputedStyle(el);
       return [el, el.style.cssText, props.map(k => k + ':' + css.getPropertyValue(k)).join(';')];
     });
