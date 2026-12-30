@@ -36,10 +36,11 @@
     if (!e.isPrimary) return;
     releaseLayout();
     touched = true;
+    const props = ['display', 'position', 'order', 'top', 'right', 'bottom', 'left', 'width', 'height',
+      'margin', 'padding', 'transform', 'font-size', 'grid-template-columns', 'grid-area', 'gap', 'align-items', 'justify-self'];
     frozen = [stage, ...stage.querySelectorAll(':scope > *, .pv-head *, .pv-cave, summary')].map(el => {
       const css = getComputedStyle(el);
-      const props = 'display position order top right bottom left width height margin padding transform font-size grid-template-columns grid-area gap align-items justify-self';
-      return [el, el.style.cssText, props.split(' ').map(k => k + ':' + css.getPropertyValue(k)).join(';')];
+      return [el, el.style.cssText, props.map(k => k + ':' + css.getPropertyValue(k)).join(';')];
     });
     frozen.forEach(([el, style, box]) => el.style.cssText = style + ';' + box);
     stage.style.marginRight = 'auto';
