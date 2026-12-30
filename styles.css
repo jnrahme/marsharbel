@@ -1451,6 +1451,39 @@ h3 {
   display: none !important;
 }
 
+/* Let a long caption scroll while the photo and the controls stay in view. */
+@media screen {
+  #gallery-lightbox.gallery-lightbox {
+    overflow: auto;
+    overscroll-behavior: contain;
+    gap: min(.8rem, 2dvh);
+    padding: clamp(60px, 15dvh, 72px) min(1rem, 4vw) min(1rem, 3dvh);
+  }
+
+  #gallery-lightbox #lightbox-close {
+    top: min(.75rem, 2.5dvh);
+    right: min(1rem, 4vw);
+  }
+
+  #gallery-lightbox .btn {
+    min-height: 44px;
+    padding: min(.7rem, 10px) min(1rem, 4vw);
+  }
+
+  #gallery-lightbox #lightbox-caption {
+    max-height: 30dvh;
+    max-height: max(1lh, round(down, 30dvh, 1lh));
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+  }
+
+  #gallery-lightbox #lightbox-caption:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
 .shop-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4898,4 +4931,8 @@ body.layout-open > main.site-shell > .home-pair .home-gallery-card { grid-templa
   body.layout-open > .footer .site-shell { width: calc(100% - 2rem); }
   body.layout-open > .footer .sponsor-line { margin-bottom: .5rem; }
   body.layout-open > .footer .sponsor-line::before { width: 1.5rem; height: 1.5rem; margin-inline-end: .4rem; }
+}
+@media screen {
+/* Safari took "the whole height" of the picture for that of the window, and the words lay on it. */
+.gallery-lightbox#gallery-lightbox img { height: auto; align-self: stretch; }
 }
