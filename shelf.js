@@ -90,6 +90,7 @@
   function turn(book, angle) {
     if (book.angle===angle) return;
     if (!book.light && angle) decorate(book);
+    if ((book.angle>0) !== (angle>0)) book.picture.classList.toggle('book-open', angle>0);
     book.angle=angle;
     if (!angle) book.picture.style.removeProperty('--open');
     else book.picture.style.setProperty('--open',angle.toFixed(2)+'deg');

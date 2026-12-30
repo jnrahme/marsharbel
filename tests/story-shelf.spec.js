@@ -173,6 +173,9 @@ test('the original shelf works while its new script is delayed or refused',async
     return [x,y,width,height];
   }));
   const before=await positions();
+  expect(await page.locator(book+' picture').evaluateAll(pictures=>pictures.every(p=>
+    getComputedStyle(p).containerType==='normal' && getComputedStyle(p.querySelector('img')).transform==='none'
+  ))).toBe(true);
   release();
   await expect(page.locator('.shelf-flight')).toBeAttached();
   expect(await positions()).toEqual(before);

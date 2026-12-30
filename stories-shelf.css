@@ -85,7 +85,7 @@ body.is-story-shelf .promo-card:nth-child(5n) { --cloth: #85512b; --edge: #4c2b1
 html[dir=rtl] body.is-story-shelf .promo-card { --hinge: right; --turn: 1; --across: 270deg; }
 body.is-story-shelf .shelf-section .promo-card picture {
   position: relative; align-self: start; width: 100%; box-sizing: border-box;
-  padding: 7% 6% 8%; isolation: isolate; pointer-events: none; container-type: inline-size;
+  padding: 7% 6% 8%; isolation: isolate; pointer-events: none;
   background: radial-gradient(ellipse at 50% 98%, #c5814266, transparent 68%), #fff7e7;
 }
 body.is-story-shelf .promo-card picture::before {
@@ -103,8 +103,12 @@ body.is-story-shelf .shelf-section .promo-grid .promo-card picture img {
   box-shadow: inset 0 0 0 2px #ffe08a, inset 0 0 0 4px var(--cloth), inset 0 0 0 5px #e6b95a,
     2px 4px 6px #33180061;
   position: relative; z-index: 1; transform-origin: var(--hinge) center;
-  transform: perspective(660cqi) rotateY(calc(var(--turn) * var(--open, 0deg)));
-  transition: none;
+  transform: none; transition: none;
+}
+/* No perspective or query containers on the forty closed covers at first paint. */
+body.is-story-shelf .shelf-section .promo-card picture.book-open { container-type: inline-size; }
+body.is-story-shelf .shelf-section .promo-grid .promo-card picture.book-open img {
+  transform: perspective(660cqi) rotateY(calc(var(--turn) * var(--open)));
 }
 body.is-story-shelf main .shelf-section .promo-kicker {
   position: static; width: fit-content; max-width: 100%; background: none; box-shadow: none; padding: 0;
