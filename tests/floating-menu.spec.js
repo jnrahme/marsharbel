@@ -256,12 +256,19 @@ for (const route of ['/history', '/ar/novena', '/mysteries/glorious-1', '/ru/sto
 
 test('a name that grows when the menu opens stays clear of the stop button on every frame', async ({ page }, info) => {
   oneEach(info);
-  await open(page, '/ru/');
-  await expect(page.locator('.sc-motion')).toBeVisible();
-  await page.evaluate(() => document.fonts.ready);
   for (const width of [360, 390]) {
     await page.setViewportSize({ width, height: 664 });
-    await toBar(page);
+    await open(page, '/ru/');
+    await expect(page.locator('.sc-motion')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    // Wait for the bar to receive the first move. WebKit can combine opposite scrolls in one frame.
+    const down = await page.evaluate(() => new Promise(resolve => {
+      addEventListener('scroll', () => requestAnimationFrame(() => requestAnimationFrame(() => resolve(scrollY))), { once: true });
+      scrollTo({ top: 1750, behavior: 'instant' });
+    }));
+    expect(down).toBeGreaterThan(1300);
+    await scroll(page, -450);
+    await expect(page.locator('html')).toHaveClass(/sc-menu-afloat/);
     const gap = await page.evaluate(async () => {
       const control = document.querySelector('.sc-motion'), name = document.createRange();
       name.selectNodeContents(document.querySelector('.topbar .brand'));
