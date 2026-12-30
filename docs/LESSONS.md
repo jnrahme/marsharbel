@@ -653,6 +653,13 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - Rule: a page that appears in all languages at once meets three lists that no single check names together: `check_new_page_locales.py`, the families of Hindi and Thai in `test_limited_launch.py`, and the published twins in `test_static_language_fallback.py`. Run these three before the full static gate, which finds them after half an hour.
 - Mistake: letters were hidden for the contrast check while a color transition was running, so the check read black instead of white. Rule: switch transitions off for the whole page before a test reads computed colors.
 
+## Browsers that know half of what we use (2026-12-30)
+
+- Mistake: the dark opening of the prayer rooms set `--sc-ink` on the header inside `@supports selector(&)`, but not inside `@media (scripting: enabled)`. `nav.js` takes this color as the sign that the browser has the styles of the menu. iOS 16.5 to 16.7 (the last system of iPhone 8 and X) and Chrome 112 to 119 know nested styles and do not know `scripting`: there it built a menu without any style, 2000 px high, over all 88 prayers. Thirteen independent rounds and every test had passed, all in current browsers. A reader of the code found it an hour before the release.
+- Rule: a sign that a script asks for is set only where everything it stands for is there. Every `--sc-ink` belongs inside `@media (scripting: enabled)`.
+- Rule: a new look is also opened in a browser that lacks one of its parts. `tests/floating-menu.spec.js` ("a browser that cannot tell whether scripting is on…") takes the media feature away; new kinds of pages join its list. The same trick works for `@supports`, `:has()` and WebGL2.
+- Nested rules never begin with a letter (`h1 { … }` inside a rule): these browsers drop them.
+
 ## New looks need their own marked part in styles.css (2026-12-30)
 
 - Mistake: the styles of the prayer rooms and of the living sky stood in the design block, and their paper rules in the menu block. Both blocks have strict rules of their own. `scripts/qa/test_design_parity.py` refused it, but GitHub does not run that test, so it came up only in the last check by hand.

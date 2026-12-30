@@ -3720,7 +3720,9 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
    Where styles cannot be nested, the golden sky stays. */
 @supports selector(&) {
 @media (forced-colors: none) {
-  :root:not(:has(> body > main > .prayer-valley)):is(:has(> body > main.prayer-page > .hero), :has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"]))):not(.sc-menu-afloat, .sc-menu-open) > body:not(#_#_) > .topbar { --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important;
+  :root:not(:has(> body > main > .prayer-valley)):is(:has(> body > main.prayer-page > .hero), :has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"]))):not(.sc-menu-afloat, .sc-menu-open) > body:not(#_#_) > .topbar {
+    /* nav.js takes --sc-ink as the sign that this browser has the styles of the menu. They ask for `scripting`; iOS 16 and Chrome before 120 do not know it and keep the plain header. */
+    @media (scripting: enabled) { --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important; }
     @media (scripting: enabled) { :root:not(.sc-menu) body:not(.sc-plain) > & :is(.links > a, .nav-parent) { color: #fff7e3; } } /* If nav.js never comes, the plain links return: on this dark rock they are light. */
     @media (max-height: 520px) { :root:not(.sc-menu) & { position: relative; } } /* A low window sets the plain header free; the dark of the title would lie on it. */
   }

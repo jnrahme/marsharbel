@@ -945,6 +945,26 @@ test('the signs of Share stay in the window with large letters, five in a row wh
     expect(new Set(signs.map(s => s[0])).size, `${width} px, ${letters} %`).toBe(columns);
     expect(Math.max(...signs.map(s => s[1])), `${width} px, ${letters} %`).toBeLessThanOrEqual(width);
   }
+
+// iOS 16 (the last system of iPhone 8 and X) and Chrome before 120 know nested styles, but not the media feature `scripting`, on which all styles of the menu depend.
+// One page style that sets --sc-ink without asking for it, and nav.js builds a menu there that nothing dresses: 2000 px of open menu over a prayer.
+test('a browser that cannot tell whether scripting is on keeps the plain header on every kind of page', async ({ browser, baseURL }, info) => {
+  test.skip(!['phone', 'laptop'].includes(info.project.name), 'phone and laptop cover it');
+  test.setTimeout(120_000);
+  const old = await browser.newContext({ baseURL, viewport: info.project.use.viewport, serviceWorkers: 'block' });
+  await old.route(url => !here(url), r => r.abort());
+  await old.route(/\.css(\?|$)/, async r => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text()).replace(/\(\s*scripting\s*(:[^)]*)?\)/g, '(not-known)') }); });
+  await old.addInitScript(() => { const real = window.matchMedia; window.matchMedia = q => real.call(window, String(q).replace(/\(\s*scripting\s*(:[^)]*)?\)/g, '(not-known)')); });
+  const page = await old.newPage();
+  for (const route of ['/', '/ar/', '/saint-charbel-prayer-for-healing', '/saint-charbel-novena-day-9', '/litany-of-saint-charbel', '/ar/rosary', '/prayer-library', '/saints', '/history', '/news', '/travel', '/store', '/art', '/stories', '/gallery']) {
+    await page.goto(route, { waitUntil: 'load' });
+    await page.waitForTimeout(250);
+    await expect(page.locator('.sc-menu-btn'), route).toHaveCount(0);
+    const { high, links } = await page.locator('.topbar').evaluate(e => ({ high: e.getBoundingClientRect().height, links: [...e.querySelectorAll('.links > a, .nav-parent')].filter(a => a.checkVisibility()).length }));
+    expect(high, route + ': the header').toBeLessThan(230);
+    expect(links, route + ': its links').toBeGreaterThan(4);
+  }
+  await old.close();
 });
 
 test('on paper the header is only the name of the site, and the words of the menu keep their order for the screen', async ({ page }) => {
