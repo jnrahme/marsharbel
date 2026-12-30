@@ -185,15 +185,11 @@
 .sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:not(.travel-split-hero):has(> .hero-figure) { grid-template-rows: none; }
 
 /* Novena: nine days, nine candles. */
-.sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card { position: relative; padding-block-start: 7.6rem; }
-.sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card::before { content: ""; position: absolute; inset-inline-start: 1.9rem; inset-block-start: 3.7rem; width: 15px; height: 3.1rem; border-radius: 3px 3px 2px 2px; background: linear-gradient(90deg, #bda98f, var(--vg-ivory) 45%, #bda98f); }
-.sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card::after { content: ""; position: absolute; inset-inline-start: calc(1.9rem - 2.6rem); inset-block-start: .25rem; width: calc(5.2rem + 15px); height: 5.2rem; background: radial-gradient(5px 12px at 50% 2.6rem, var(--vg-ivory) 45%, transparent), radial-gradient(9px 18px at 50% 2.45rem, var(--vg-gold) 40%, transparent), radial-gradient(circle closest-side, rgba(211, 178, 110, .5), transparent); }
-.sc-vigil[data-vg-wide][data-vg-page="saint-charbel-novena"] :is(#main-content, main) .prayer-grid:has(> :nth-child(9)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* One clear next step */
 .sc-vigil[data-vg-kind]:not([data-vg-page="saint-charbel-movie"], [data-vg-page="saint-charbel-oil"]) main > .hero > .cta-row:not(.cta-row ~ .cta-row, :has(.read-aloud-btn)) > .btn:first-child,
-.sc-vigil[data-vg-kind] main > .hero > .cta-row > .read-aloud-btn,
-.sc-vigil[data-vg-page="saint-charbel-oil"] main > .hero > .cta-row > .btn:nth-child(2),
+.sc-vigil[data-vg-kind] main > .hero > .cta-row > .read-aloud-btn:not([aria-pressed="true"]),
+.sc-vigil[data-vg-page="saint-charbel-oil"] main > .hero > .cta-row > .btn[href$="/saint-charbel-prayer-for-healing"],
 .sc-vigil[data-vg-kind] main > .section:has(> h2) > .cta-row:has(> .btn:nth-child(-n+3):last-child) > .btn:first-child { background: linear-gradient(180deg, var(--theme-button), var(--theme-button-end)); color: var(--theme-button-ink); border-color: transparent; box-shadow: 0 0 0 1px rgba(255, 247, 227, .35) inset, 0 10px 34px rgba(211, 178, 110, .26); }
 .sc-vigil[data-vg-kind] main .cta-row > .btn { border-radius: 12px; }
 .sc-vigil[data-vg-kind] main > .section .cta-row > .btn { min-height: 48px; }
@@ -238,8 +234,6 @@
 }
 
 /* A whole prayer printed as one paragraph gets the same prayer-book page as the prayer cards. */
-.sc-vigil[data-vg-page^="saint-charbel-prayer-for"] :is(#main-content, main) .card.story:has(> p:only-child > em:only-child) { padding: min(2.3rem, 9vw) min(2.1rem, 7vw); overflow-wrap: break-word; border: 1px solid rgba(143, 114, 84, .34); border-radius: 18px; outline: 1px solid rgba(143, 114, 84, .5); outline-offset: -10px; background: var(--panel); box-shadow: 0 18px 44px rgba(143, 114, 84, .16); }
-.sc-vigil[data-vg-page^="saint-charbel-prayer-for"]:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) main .card.story > p:only-child:has(> em:only-child) { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.5; color: var(--theme-ink); }
 
 /* Oil: the practical steps hang on one thread. */
 .sc-vigil[data-vg-page="saint-charbel-oil"] main .card.story > ul:has(> li:nth-child(4):last-child > strong:first-child) { list-style: none; margin-inline: .4rem 0; padding-inline-start: 0; border-inline-start: 1px solid rgba(211, 178, 110, .45); }
@@ -272,9 +266,6 @@
 
 /* Novena: nine equal day buttons, and each day lands just under the header. */
 /* Three in a row, or fewer when enlarged text needs the room. */
-.sc-vigil main #nine-days > nav.cta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(5.2rem, calc(33.3% - .6rem)), 1fr)); gap: .6rem; }
-.sc-vigil main #nine-days > nav.cta-row > .btn { min-width: 0; padding-inline: .4rem; text-align: center; }
-.sc-vigil[data-vg-wide] main #nine-days > nav.cta-row { grid-template-columns: repeat(9, minmax(0, 1fr)); }
 .sc-vigil #main-content #nine-days > nav.cta-row .btn:focus-visible {
   outline: 3px solid #fff7e3; outline-offset: 2px; box-shadow: 0 0 0 6px #473325;
 }

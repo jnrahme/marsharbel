@@ -166,7 +166,7 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
   existing footage, which stays. The camera answers scroll and pointer. Same palette, same bead count and prayed order.
 - **D14 Depth on the homepages.** Picture cards have real perspective and lean gently toward a mouse, and picture bands
   arrive from a little further away. Words are never blurred or faded, and prayers and running text never lean.
-- **D16 Motion stays on the homepages.** The site rule "never generated or animated images on content pages" stands
+- **D16 Motion stays on the homepages.** (Until 2026-12-29. Since then Part 6 decides for prayer pages.) The site rule "never generated or animated images on content pages" stands
   unchanged. Every canvas, 3D scene, animation and pointer effect of this work runs only on the 12 homepages. On content
   and prayer pages its light, threads and candles are still ornaments. This replaces the wording on soft reveals and
   the drawn line in D4 and on motion elsewhere in Part 1.
@@ -179,7 +179,7 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
 | R31 | No WebGL2, a slow software renderer, a failed shader or a lost context falls back to the Part 1 drawing without layout change | motion test (no WebGL2, software renderer, stand-in engine lost); a failed shader by hand |
 | R32 | `vigil3d.js` is requested only on the 12 homepages, after the page has loaded, and is at most 24 KiB gzip -9 (16 KiB until 2026-12-25, see R25 and D61) | network check |
 | R33 | On the test laptop's GPU: 95th percentile frame at most 20 ms while moving; no frames at rest | performance check by hand on the test laptop, not repeatable in CI |
-| R35 | On every `ambient` and `quiet` route tested: no canvas, no 3D request, no running animation or transition from `vigil.css`, no frame from `vigil.js` after placement | motion test, G1 |
+| R35 | (Until 2026-12-29; since then Parts 6 and 7 decide where a canvas lives.) On every `ambient` and `quiet` route tested: no canvas, no 3D request, no running animation or transition from `vigil.css`, no frame from `vigil.js` after placement | motion test, G1 |
 | R34 | Tilt at most 5 degrees, only with a mouse and without reduced motion; keyboard focus shows no tilt | motion test |
 
 ## Part 4: Heaven, a brand-new look (Owner: "a brand-new look", "as if it comes from the heavens")
@@ -266,7 +266,7 @@ G1 has two parts. The comparison with the live version belongs to this release (
   pixel, 1.5 on phones, and still at most 2.6 million pixels.
 - D34: white doves live in the clouds of the homepages, drawn by the sky engine in the space, camera and light of the clouds. Each dove has a modelled body, arms and separate feathers, and two joints in each wing. It flies with a raised breast, so broad wings are seen from every side: rising it shows its back and the open tail, coming down its breast. Flat wings seen from the front look like a gull. The feathers are white with a warm shade, and a soft breath of deeper gold lies behind each dove, so that white stands out on white cloud. The clouds hide the doves that fly far behind them; a near one shines through the mist. How they fly, and how many, is D56, D57 and D59.
 - The host tells the engine where the words are, where the menu ends, how the rosary hangs and where the sky is free. That includes words below the opening that stand on the open sky: the photo credit and the title above the footer. The host lists the free places once for each layout: one in the opening, one in every gap between two pages, and on wide windows the margin beside them. A dove belongs to one place and moves with the page. The doves make way for a mouse or a finger and come back to their way. When the sky rests they hang in a glide.
-- Content and prayer pages still do not move.
+- Content and prayer pages still do not move. (Prayer pages do since 2026-12-29, see Part 6.)
 
 | ID | Requirement | Proof |
 |---|---|---|
@@ -686,3 +686,55 @@ It replaces the old place of the cave and the way out through the roof (D77, D78
 | R193 | A menu that was opened before the look came leads back to the place when it closes, and after a reload the bar does not come by itself | motion tests |
 | R194 | With less motion a reload ends within 3 px of the place | motion test with a browser that finds no place by itself |
 | R195 | Whoever moves by himself while the look is on its way, also by 40 px, or writes in a field, stays there | motion test |
+
+## Part 6: the prayer pages live (the owner, 2026-12-29: "all of our prayer pages beautifully animated", "now make them look real")
+
+Replaces for the prayer pages what earlier parts say about stillness and about pictures that never move. The words, their order and their sources stay as they are.
+
+### The room of prayer
+
+- D145: every prayer page opens inside a monk's cave: `main.prayer-page`, and the litany, the chaplet, the 22nd, the prayer request and the rosary guides with all their translations, which the stylesheet knows by their English twin (`link[hreflang="en"]`). No page was changed for it. The guided mysteries, the children's books and the standalone guides keep their own look.
+- D146: the still picture is complete and belongs to `styles.css` (`--room: 1`): it is there before the first paint, without scripts, without a graphics card, with Save-Data and in old browsers that cannot nest styles (those keep the golden sky). `prayer-room.js` adds a light, never a word, and no word moves when it comes. The sizes of a prayer never come late either: the candles above the nine days, the page of a prayer book and the row of the days stand in `styles.css`, no longer in `vigil.css`.
+- D146a: the first picture (`first-tall`, `first-wide`) is the room itself before the lamp is lit, with the one who prays already in it. `scripts/render-first-cave.mjs` lets `prayer-room.js` draw it, so the living room takes over without a trace, and nobody fades in: for two seconds one had seen the stone through his back. The stone of the living room (`cave-tall`, `cave-wide`) is a separate, sharper file that is asked for after the first paint. After every change of the light the first picture is drawn again; a test compares both. AVIF, 10 bit, about 14 and 26 KB; WebP for browsers without it.
+- D146b: the lamp is amber, and the daylight steps back while it burns: only then does one see that a lamp lights this room. The candles of the days before burn on arrival, today's candle catches as the last thing, after about two seconds. After three seconds only the flames, his breath, the leaves and the dust live on.
+- D147: what lives: a lamp is struck about a second after the arrival, its light searches the relief of the rock and throws shadows, the one who prays breathes, ivy and thyme move in the draught, dust rises, and what falls in from outside has the light of the visitor's own hour. On the pages of a novena day as many candles burn as the day has.
+- D148: the one who prays is an unknown monk seen from behind. Saint Charbel was a real man: no picture that looks like a photograph of him is made (AGENTS.md). The caves, the plants and the monk are pictures made for this site, never presented as a real place.
+- D149: narrow windows show the title in the picture, then the words on light glass that begins over the floor of the cave, below the lamp and candles. The overlap is at most 4.5rem, capped at 22vw in the tall picture and 6vw in the wide one. The wide picture is used from 600 px or in landscape, and the dark of the title keeps to its side, so that the whole cross can be seen. From 980 px on, the words stand in the room on a glass card in the first 40 percent of the line, so that nothing crosses the one who prays, and the page's own picture follows below the room. In windows up to 900 px high the lamp stays in the first window however long the words are; below the picture the floor goes on in the dark. Only the next step is a gold button, the others are clear glass. Arabic mirrors all of it. The dark above the lamp belongs to the title (`h1::before`) and lies above the living picture, so that every letter can be read whatever the light does and however large the letters are.
+- D150: less motion shows the same room as one finished picture with the lamp burning. Forced colors, Save-Data or a lost card end the room at any moment, and everything goes back to the card.
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R196 | On every prayer page, in every language and at five window sizes no two things of the opening lie on each other, nothing leaves the window, and the menu is ivory on the rock | `tests/prayer-room.spec.js` |
+| R197 | Title, small line, words and menu reach 4.5:1 (large letters 3:1) against the real pixels behind every single letter, also in letters of 200 percent | `tests/prayer-room.spec.js`; while the lamp burns `tests/prayer-live.spec.js` on a real card; axe in `accessibility-gate.spec.js` |
+| R198 | Frames only while the room is in view and the tab is shown; none with less motion. Firefox and WebKit draw the same room, and no question to the card holds the page for 50 ms | `tests/prayer-room.spec.js`; `tests/prayer-live.spec.js` |
+| R199 | Without WebGL2, with a software renderer, with Save-Data and after a lost card the still picture stays and every word keeps its place to the pixel | `tests/prayer-room.spec.js` |
+| R200 | Day n of the novena has n candles, each on a stone | `tests/prayer-room.spec.js`; the place on the stone by eye |
+| R200a | The first picture and the living room before its lamp is lit are the same picture, in both shapes and mirrored, and the one who prays is in both | `tests/prayer-room.spec.js` on a real card |
+| R201 | `prayer-room.js` is at most 9 KiB gzip -9; one cave with its depth at most 125 KiB, monk and plants together at most 115 KiB, all asked for after the page; the first picture at most 16 KiB on a phone and 28 KiB in a wide window | `tests/prayer-room.spec.js` |
+
+### Measuring cold phone LCP for the novena (P2)
+
+Run `node scripts/qa/measure_novena_lcp.mjs 4972 4977 10` with the local ports of the version before the cave and the current checkout, in that order. The plain development server omits compression and the image hints, which changes the order and cost of the downloads. The script serves both versions with gzip for text on temporary loopback ports. On the candidate's novena document it sends the two existing media-specific `Link` headers from this checkout's `.htaccess`. The phone must fetch exactly one first picture, the tall AVIF, through the matching hint. Run `node --test scripts/qa/measure_novena_lcp.test.mjs` to check the delivery rules.
+
+Use ten pairs of cold Chromium loads, alternating which version goes first. Each load gets a fresh context at 390 × 844, DPR 3, with cache and service workers off, 4× CPU slowdown, 150 ms latency, 1.6 Mbit/s down and 750 kbit/s up. Read the last largest contentful paint (LCP) 1.3 seconds after load and inspect layout shift for every sample. Subtract the baseline median from the candidate median. The phone limit is +150 ms and layout shift should be zero. This local check models delivery and cannot verify the deployed headers.
+
+## Part 7: living light on nearly every other page (the owner, 2026-12-29: "almost all of our pages have, like, amazing animation", "make them look real")
+
+Replaces the painted skies of D61 and the ornament behind titles on these pages. Words, order and colors of the text stay.
+
+- D151: three openings, chosen by the stylesheet (`--sky`): the window of an old chapel for the pages of his life, history, tomb and relics (`chapel`); sunrise over a sea of cloud for news, videos, music and pictures (`sunrise`); sunbeams through golden clouds for the rest and for the saints (`heaven`). A fourth one, a halo of the sun with two mock suns for the saints, was taken out before the release: a perfect circle that ran into the title looked drawn with a compass. Translations follow their English twin. Travel pages keep their photographs, the store, the children's books, the homepages, the mysteries and the prayer pages their own look.
+- D152: at first only the colors of the sky are there (`styles.css`), so that no reader waits for a photograph. `living-sky.js` paints the picture over them; when it ends, and without scripts, the finished still picture stands there; where nothing can be painted the colors stay. Clouds and wall are pictures made for this site (at most 32 KiB for a page), not photographs of a real place. The script moves them: clouds boil and drift, beams wander, dust glints; on the chapel wall the shadow of an olive tree moves in the wind. Documentary photographs are never touched. The first button of an opening is bronze: the grey one looked switched off on the gold.
+- D153: the light must be seen to move, and stay calm: in a second and a half at least 2 and at most 75 percent of the points of the opening change.
+- D154: the rules for frames, slow devices, a lost card, Save-Data, less motion, forced colors and old browsers are those of Part 6.
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R202 | Every family has its own opening, pages with a look of their own have none, nothing leaves the window | `tests/living-sky.spec.js` |
+| R203 | Every single letter of the opening reaches 4.5:1 (large letters 3:1) against the real pixels behind it, in letters of 100 and 200 percent, on the still and on the moving picture | `tests/living-sky.spec.js`; the moving picture on a real card, by hand on a Mac |
+| R204 | Movement within the limits of D153 | `tests/living-sky.spec.js` on a real card |
+| R205 | Frames only while the opening is in view, the tab shown and the menu closed; one finished picture with less motion; the still picture and every word's place without a card. Forced colors, Save-Data or a lost card end it at any moment. Firefox and WebKit draw the same light, and no question to the card holds the page for 50 ms | `tests/living-sky.spec.js` |
+| R206 | `living-sky.js` at most 7 KiB gzip -9 | `tests/living-sky.spec.js` |
+| R207 | Every opening of every language comes to life, under the sky of its English page, with at most one highlighted button, and the living layer changes no height | `tests/living-sky.spec.js` |
+| R208 | No picture of a sky is asked for before the script; no ring is drawn around the sun | `tests/living-sky.spec.js`, the seam on a real card |
+| R209 | At the end every texture and program is given back, also on a real card, and a picture that does not come after the window has turned gives way to the still one | `tests/living-sky.spec.js`, `tests/prayer-room.spec.js` |
+| R210 | Every day of the novena begins below its candle, and neither the days nor their numbers move when the late styles come | `tests/prayer-room.spec.js` |
