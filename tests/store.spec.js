@@ -690,7 +690,7 @@ test('the room links stay put as the header takes the tote', async ({ page }, in
   await shop(page);
   let release;
   const words = new Promise(resolve => { release = resolve; });
-  await page.route('**/menu-words.js', async route => { await words; await route.continue(); });
+  await page.route('**/menu-words.js*', async route => { await words; await route.continue(); });
   const positions = () => page.locator('.strip-rooms a').evaluateAll(links => links.map(link => {
     const { x, y } = link.getBoundingClientRect();
     return [x, y];
@@ -714,7 +714,7 @@ test('the room links stay put as the header takes the tote', async ({ page }, in
 test('the strip tote works when the menu or its words never arrive', async ({ page }, info) => {
   only(info, 'phone');
   await shop(page);
-  for (const script of ['**/menu-words.js', '**/nav.js*']) {
+  for (const script of ['**/menu-words.js*', '**/nav.js*']) {
     await page.route(script, route => route.abort());
     await page.goto('/store');
     await ready(page);
