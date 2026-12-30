@@ -228,6 +228,7 @@ test('a shop failure clears both offers, including after a good read, and retry 
   await page.goto('/store#kids');
   const offline = async () => {
     await expect(page.locator('#store-shut')).toBeVisible();
+    for (const [stand, words] of [['#clothing', 'Adults'], ['#kids', 'Kids · Baby and toddler']]) await expect(page.locator(stand + ' .room-kicker'), 'clothes that are on sale are not announced').toHaveText(words);
     await expect(page.locator('.collection-offer:visible')).toHaveCount(0);
     await expect(page.locator('.collection-info').filter({ hasText: '$' })).toHaveCount(0);
     expect(await schema(page)).toEqual([]);
