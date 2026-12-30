@@ -73,7 +73,7 @@ function story(seed, { late = false, room = Infinity, steps = 60, old = false, b
     listen(w, true);
     return w;
   }
-  const listen = (w, anew) => w.tote.lines().forEach(l => { if (anew || !l.heard) w.tote.hear(l.key, w.shop[l.id]); });
+  const listen = (w, anew) => w.tote.lines().forEach(l => { if (anew || !l.heard) w.tote.hear(l.key, w.shop[l.id], undefined, anew); });
   const load = w => { w.tote.load(); listen(w); };
   const seen = w => w.tote.lines().filter(l => l.quantity), look = w => JSON.stringify(seen(w).map(l => [l.key, l.size, l.price, l.cost, l.quantity, l.asks && w.tote.named(l)]).sort()), asks = w => w.tote.lines().some(l => l.asks);
   const pieces = w => new Map(w.tote.pieces()), keysOf = (w, key) => [...pieces(w)].filter(([, p]) => w.tote.lineOf(p) === key).map(([at]) => at);
@@ -122,7 +122,7 @@ function story(seed, { late = false, room = Infinity, steps = 60, old = false, b
     return c;
   }
   const listed = w => Object.entries(many(w)).forEach(([id, n]) => { wish[id].low = Math.min(wish[id].low, n); wish[id].high = Math.max(wish[id].high, n); }); // What it lists comes into the tote, and asks. What it does not list any more stays there, and asks.
-  const many = w => Object.fromEntries(['1', '2', '3'].map(id => [id, w.cart.want.get(id)?.quantity || 0]));
+  const real = id => id.replace('!', ''), many = w => Object.fromEntries(['1', '2', '3'].map(id => [id, (w.cart.want.get(id)?.quantity || 0) + (w.cart.want.get('!' + id)?.quantity || 0)])); // With ! what asks in the new tote: it is shown there, and the shop refuses it.
   function sync(w, then) {
     if (then) w.then = then;
     if (w.work) return;
@@ -131,7 +131,7 @@ function story(seed, { late = false, room = Infinity, steps = 60, old = false, b
   }
   function answer(w, begin) { // The next answer of the shop, or none at all.
     let r;
-    try { r = begin ? w.work.next() : w.offline ? w.work.throw(new Error('offline')) : w.work.next(serve(w.asked)); } catch (e) { if (e.message !== 'offline' && e.message !== 'cart') throw e; w.cart.cart = null; }
+    try { r = begin ? w.work.next() : w.offline || JSON.stringify(w.asked.variables || {}).includes('"!') ? w.work.throw(new Error('offline')) : w.work.next(serve(w.asked)); } catch (e) { if (e.message !== 'offline' && e.message !== 'cart') throw e; w.cart.cart = null; }
     if (r && !r.done) { w.asked = r.value; return; }
     w.work = null;
     w.cart.remember();
@@ -179,11 +179,11 @@ function story(seed, { late = false, room = Infinity, steps = 60, old = false, b
       if (!it) return;
       const n = Math.min(99, Math.max(1, it.quantity + by)) - it.quantity;
       it.quantity += n;
-      if (n > 0) { wish[it.id].low++; wish[it.id].high++; }
+      if (n > 0) { const w = wish[real(it.id)]; w.low++; w.high++; }
       changed(w);
     },
     takeOut(w) { const id = one([...w.cart.want.keys(), null]); if (id) { w.gone = w.cart.want.get(id); w.cart.want.delete(id); changed(w); } },
-    putBack(w) { if (w.gone) { const { id, quantity } = w.gone; w.cart.want.set(id, w.gone); wish[id].high += quantity; w.gone = null; changed(w); } },
+    putBack(w) { if (w.gone) { const { id, quantity } = w.gone; w.cart.want.set(id, w.gone); wish[real(id)].high += quantity; w.gone = null; changed(w); } },
     press(w) {
       const still = count([...unknown].filter(at => disk.has(at))), high = Object.fromEntries(Object.entries(wish).map(([id, x]) => [id, x.high + still[id] + alone[id]]));
       sync(w, ok => {
@@ -244,6 +244,7 @@ function story(seed, { late = false, room = Infinity, steps = 60, old = false, b
       all.forEach(l => wants(l.id, open_(w, l), before ? l.quantity : open_(w, l))); // What he confirms may be paid without this window knowing it yet. Then it is his wish once more, until the shop says so.
       noting(w, () => w.tote.agree());
       mine.forEach((l, key) => { keysOf(w, key).forEach(at => { see(at, terms(l)); if (room < Infinity) { paid.delete(at); carts.forEach(c => c.pieces?.delete(at)); } }); }); // Where the memory was too full for the order he is asked again. If he says yes, it is his own wish.
+      if (!late || chance(2)) { w.shop = now(); listen(w, true); } // The store reads its catalog anew.
     },
     shop() {
       const v = truth[one(['1', '2', '3'])], what = chance(9);
@@ -274,7 +275,7 @@ function story(seed, { late = false, room = Infinity, steps = 60, old = false, b
       if (!still()) return;
       const answer = now(), all = seen(w);
       if (all.some(l => answer[l.id].open && l.codes.some(code => code !== answer[l.id].sku))) return;
-      all.forEach(l => { const v = answer[l.id]; w.tote.hear(l.key, v, v.most < l.quantity ? v.most : 99); });
+      all.forEach(l => { const v = answer[l.id]; w.tote.hear(l.key, v, v.most < l.quantity ? v.most : 99, true); });
       if (asks(w)) return;
       meanwhile();
       const known = new Set(paid), done = w.tote.open().filter(id => !carts.has(bare(id))); // The shop's answer: which of the carts are gone.

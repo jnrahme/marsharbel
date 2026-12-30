@@ -77,6 +77,7 @@ async function shop(page, { rows = CATALOG, currency = 'USD', closed = [], few =
     if (s.slow) await new Promise(done => setTimeout(done, s.slow));
     if (s.loading && query.includes('StoreCatalog')) await s.loading;
     if (s.down || s.offlineCatalog && query.includes('StoreCatalog')) return r.fulfill({ status: 503, contentType: 'application/json', body: '{"errors":[{"message":"down"}]}' });
+    if ([...variables.input?.lines || [], ...variables.lines || []].some(l => l.merchandiseId?.startsWith('!'))) return r.fulfill({ contentType: 'application/json', body: '{"errors":[{"message":"Variable was provided invalid value for merchandiseId (Invalid global id)"}]}' }); // As the real shop does.
     let data;
     if (/query StoreCatalog/.test(query)) {
       const from = Number(variables.after || 0), nodes = s.rows.slice(from, from + pageSize);
