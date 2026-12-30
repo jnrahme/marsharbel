@@ -1,0 +1,57 @@
+{
+ "photo": 6,
+ "tells": [
+  {
+   "what": "The way is a drawn ribbon. 71% of its length has one width (half width 0.92 m), three of the four bends have the same radius (3.9 m), and the legs are nearly equal (38, 35, 28, 32 m). The kerb is even and continuous, the carrying wall is low nearly everywhere (median 0.46 m), and tread, kerb and wall have almost one tone. Real mule paths (Aradena in Crete, the paved way in the Qadisha valley) have sharp unequal corners, walls that grow as a wedge under the outside of a bend, and rock and grass standing into the tread.",
+   "where": "All pictures, whole length of the way. Worst at phone size, and at dawn, where it looks like asphalt. Also the terrace wall below the chapel (wide 1225-1350, 545-570), where vertical joints run through the whole height.",
+   "fix": "shape.py, WAY and _turn: radii 1.6 / 3.2 / 2.2 / 1.4 instead of 3.9 / 3.9 / 3.9 / 3.2, one leg clearly shorter, two kinks of 10-15 degrees in each leg, same number of bends. w.half times (1 + 0.28 x noise, waves of 5-14 m), 1.8 m on average, with ledges standing 30-50 cm into the way at three places. hill.py, paving: leave out half of the kerb on the valley side in runs of 2-7 m (now 17%, stone by stone) and 85% above the way (now 42%). Add stretches of 3-9 m with 70% of the slabs gone, showing gravel and earth, and grass tongues 40 cm into the tread. walls: no carrying wall on a third of the length, but 1.5-2.2 m high under the outside of the bends at LANTERN_06, _13 and _19, dying out over 8-12 m. block_mat: bright .262 to about .19 and greyer, so walls are 20-25% darker than the tread. stones.pack: tolerance .03 to .06, start each stone 5-12 cm beyond the joint below, common course heights, top line varying by 10 cm."
+  },
+  {
+   "what": "The surface looks brushed, not photographed. Each grass blade is 9.5 mm wide, only 0.14-0.23 of a pixel, so the denoiser turns the grass into soft horizontal strokes. Fine detail (1 px) against blotches (8 px) is 0.63-0.67 in the render and 1.1-2.4 in nine samples from digital photographs; two old film scans gave 0.65 and 0.92.",
+   "where": "All grass on the near slope at real size, in every picture. Clearest in wide day 1400-1900, 600-850 and tall day 120-1000, 860-1170.",
+   "fix": "hill.py, tuft: a third of the blades, three times as wide (0.028 m). Final render: 400 samples, adaptive threshold .01, 1.5 times larger and reduced with Lanczos, filter_width 1.5 to 1.1. bake.run has samples=128 as its default, so pass 400. Mix about 30% of the picture without denoising back in where depth is below 330 m, then put one fine grain of 1-1.5% over the whole picture so near and far match."
+  },
+  {
+   "what": "A limestone mountain with hardly any limestone. Ledge fronts cover 5.5% of the visible slope and nothing at all within 4 m of the way. Grey stone fills 1-11% of my samples, against 17-48% in eight of nine samples from photographs. Much of the rock that is there is the bare height field: smooth plaster ramps with vertical scratches at dusk, and sand-smooth patches without one stone.",
+   "where": "Whole slope, above all between the bends. Ramps and scratches: wide 1408-1450, 630-664 and 1640-1800, 780-830. Sand patches: wide 1452-1472, 664-696 and tall 790-915, 725-830.",
+   "fix": "shape.build: free from sstep(3.2,7.5) to sstep(.5,2.0), so rock reaches the way. on from sstep(.05,.75) to about sstep(-.5,.2), so beds run on for 20-60 m. a .76 to .90 for steeper fronts, bed height T 1.2-2.4 m instead of 3.0 everywhere. hill.py, rocks: spacing on the ledge fronts .40-.85 m (now .62-1.35) so no bare front shows, boulder limit 420 to 1500, 40% of the loose stones with a median of 20 cm (now about 7 cm), base density .030 to .12. ground: no fine height noise where rock is above .3. rock_color: stretch the pattern along the beds, not down the face. Bare earth: red-brown with 10-25 stones of 3-12 cm per square metre."
+  },
+  {
+   "what": "August hay in March. Snow on the ridge, almond blossom and anemones say March; knee-high orange straw says August. The near slope has hue 41 and saturation .50-.57. Real Lebanese spring slopes (17 March 2018, 28 April 2025 at Bsharri) have hue 46-65 and saturation .25-.44. The green valley slope behind has hue 69, so near and far look like two different pictures. Tufts of 40-60 cm also make the chapel look like a model.",
+   "where": "Whole near slope, strongest in both day pictures. It stays as muddy brown in evening and night.",
+   "fix": "hill.py, grass_mat: dry middle colour from (.76,.60,.315) to about (.54,.50,.40), last year's grass lying flat; fresh from (.24,.275,.072) to about (.19,.26,.10). ground: base of h.green .36 to .62. plants: tuft heights x .45 (8-22 cm), stalks of 50 cm only at wall feet and under bushes, 3% of all. Goal in the finished day picture: hue 55-65, saturation .25-.35."
+  },
+  {
+   "what": "The hill is a cushion: smooth outline, no relief, flat front light by day. Relief is faded out within 14 m of the crest, and bushes on the left edge may not exceed 0.62 m. Three short field walls (12-20 m) stand like props in open grass. On Mount Lebanon terraces run across the whole slope, and a shoulder above the Qadisha breaks off in stacked limestone beds with a bristly skyline.",
+   "where": "Left edge from the chapel down (wide 480-1180, tall 0-560) and the open right third. The flat light shows in both day pictures.",
+   "fix": "shape.py, TERR: 3 to about 8 walls, 0.9-1.5 m high, 3-4 m of height apart, on the right running out of the picture, broken by outcrops, a fifth of their length fallen in. base: away from sstep(2,14,d) to sstep(.3,4,d), and let ledges reach the crest. hill.py: the three left CRAGS at size 1.6-2.4 instead of about 1, and 6-8 bushes of 1-1.4 m on the edge at x -30 to -6. Nothing above 1 m between x -6 and 6, so the gorge stays open. Day: one soft cloud shadow (edge 12-20 m, depth .55, made like CLOUD_SHADE in light.py) over the lower right third; the chapel and the upper two legs stay in the sun."
+  },
+  {
+   "what": "The hill sinks into black while the valley under the same moon is well lit. At night 44% of the wide right slope is black, against 2% of the cliffs. Brightness of hill to cliff is .59 by day but .26 at night. There is a black hole left of the single cedar.",
+   "where": "Night wide 1500-1900, 600-850, with the hole at 1660-1800, 650-700. Also the right third of the evening pictures and the lower right of tall night.",
+   "fix": "Paler stone and shorter turf (tells 3 and 4) come first. Then a weak sun lamp HILL_FILL, light-linked to the collection HILL only: azimuth 300, height 35, angle 40 degrees, colour (.55,.75,1.0), 12-18% of SUN_MOON, evening and night only; proof.py only=1 must switch it off too. Remove CEDAR_1_YOUNG at (49.5,147) and make the hollow in shape.base there 0.8 m deep instead of 1.8."
+  },
+  {
+   "what": "The lamps are a runway. On the legs the gaps are 77-94 px, and every lamp has the same post and 205 W. By day and at dawn they are a row of equal dark stubs like garden bollards. At three bends the lamp burns the bank behind it to a flat yellow patch. At dawn one lantern has a pure white spark.",
+   "where": "Evening and night along the whole way. Burnt patches: tall 190,865 (LANTERN_13), 740,1035 (_06) and 704,773 (_19); wide 722,838. White spark: wide dawn 987,617 (LANTERN_24).",
+   "fix": "hill.py, lanterns_where: move each lamp by up to 15% of the gap. lanterns: energy 110-230 W, colour between (1,.50,.17) and (1,.60,.28), a third directly on kerb or rock without a post, the others .15-.65 m high and some leaning. For LANTERN_06, _13 and _19: no bank within 2.5 m, or 35% of the energy. Glass roughness .25 to .5 against the spark."
+  },
+  {
+   "what": "Round yellow bushes and pink balls. The bushes have hue 50-54 and saturation .66-.79; in photographs green plants have hue 57-124 and saturation .15-.42. They are sprinkled evenly over the slope. The almond trees have no trunk and no gaps, are too pink, and at dusk they glow against the dark slope.",
+   "where": "Bushes everywhere. Almond trees: wide 1735,557 / 1650,623 / 1630,840 and tall 948,687 / 932,868.",
+   "fix": "hill.py, tint in plants: blue .57 to .84, saturation .92 to .50, value x .8. A quarter of the bushes without leaves, as deciduous oak and hawthorn are bare in March. Two thirds of all bushes along ledges and wall feet. blossom and trees: trunk of 1-1.3 m, half of the blossom cards, nearly white (.90,.86,.84) on dark twigs, 7-9 trees in a loose row on the field behind the right wall (z -11.6), no single ones on open slope."
+  }
+ ],
+ "keep": [
+  "The composition in both shapes: the shoulder falls to the left, the gorge stays open, the chapel stands at about 0.72, and the way can be followed even at 390 px width.",
+  "Dawn: the thin gold line on the crest and the glowing haze behind it.",
+  "Evening: rose snow, blue valley and warm lamps together, with the chapel door as the brightest goal.",
+  "The warm lamp colour (1, .545, .215) and how the light picks out steps and stones on the tread.",
+  "The low steps in the bends and the stair to the chapel door; they give the scale.",
+  "The nest of grey scanned blocks with bushes in its cracks at the lower left (tall 0-140, 980-1130): the best piece of the hill and the pattern for the rest.",
+  "The fallen ends of the field walls with bushes in front of them.",
+  "The sizes of way, wall stones, lanterns and chapel to each other.",
+  "The single cedar at the left edge against the pale cliff.",
+  "The way must stay unhidden. Point 19 of the wide picture is hidden only by the post of LANTERN_18 (9 cm beside the line of sight, 1.1 m before the point), which is harmless."
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "photo": 6,
+ "tells": [
+  {
+   "what": "The rock looks like worn clay. (1) Wrong size: in the real gorge wall 55% of the contrast sits in ribs and cracks narrower than 9 m, in ours 32% (near wall) and 20% (middle wall). The slabs are 27 m wide in the code and grow with distance (39 m at 3.7 km, 98 m on the ridge), which turns a 300 m wall into a model. (2) Painted shade: the pattern of light and dark is the same in full sun, in evening shade and under the moon (correlation .92 to .95). (3) Soft: detail of 1 point against blotches is .77 to .82, real walls 1.1 to 1.9.",
+   "where": "All hours. Wide x 0-600, y 560-860 and x 560-980, y 470-640; tall x 0-420, y 590-860.",
+   "fix": "ground.py dress(): true sizes at every distance, L=sc**.8 to L=1. facets (27*L,1.55) to (8,3.5), (11*L,1.35) to (4,2.5), (4.6*L,1.0) to (1.8,1.5), so ribs stand upright. Depths in r3: 4.6 to 3.5, second to about 1.6, third to .7. masonry (7*L,12*L) to (2.4,4). Fade out what is smaller than two points with smooth(1.2,2.5,size/pm) instead of enlarging it. Take the painted shade out, Cycles already darkens clefts: cav to 1+.45*ra, clip .75..1.12; no rc in stain and warm; jo_ .50 to .25; bl_ .20 to .10. Multiply push by smooth(.12,.35,oq), which also removes the ladder at 383,690. Done when detail against blotches is above 1.1 and the day and evening walls correlate below about .75. Read from the code, not rendered."
+  },
+  {
+   "what": "Bare rock where the real gorge is green, and plants like pepper. I laid a Commons photograph taken 0.8 km from our eye (2006 Kadisha Valley.JPG, skyline fits within 3.7 points) over our view. On the same ground pale rock and houses take 19% there, in ours about 80% is bare pale rock. It looks like a desert canyon, not Qadisha. Our plants are blue-black dots of one size (48,56,59, hue 195 to 217); real ones nearby are 75,71,44 to 46,52,46.",
+   "where": "Measured at wide x 700-985, y 455-615. Also the whole near wall and the pale ramps at x 0-220, y 306-400 and x 130-520, y 450-620; tall x 0-420, y 560-860. All hours, worst by day.",
+   "fix": "ground.py: rock smooth(.84,1.26) to (1.15,1.65), crop smooth(.30,.70) to (.60,1.05) at half strength. scatter.py wood(): 1-.80*smooth(.95,1.5,s) to 1-.75*smooth(1.5,2.3,s); gorge 1+.35*smooth(0,-160,z) to 1+.9*smooth(60,-80,z). plan(): 1-.5*steep to 1-.15*steep, size .62+.62*r**1.3 to .45+1.15*r**2. plants.py: all leaf colours x 1.7 and more olive, oak to (.16,.18,.065), pine to (.145,.19,.07); puff dark .42 to .65; ground under the wood to (.10,.10,.048). Done when at most 35% of the measured field is bare pale rock and plants have brightness 75 to 95 at hue 60 to 100. This also hides about half of the first tell."
+  },
+  {
+   "what": "A day without light. The brightest snow is 206 of 255 and only .02% of the picture is above 215; in seven real photographs it is 3 to 21%. The sky is steel (98,135,165); real spring sky over this valley is 106,146,200, over the Cedars 135,183,230. The sun stands behind the camera, so only 1% of the near wall is in shade.",
+   "where": "Both day pictures, whole frame.",
+   "fix": "light.py, HOURS day (shared by all packages): sun (4.85,4.10,3.15) to (6.8,5.7,4.4); sky strength .031 to .070, as the cedar judge asks; amb and glow x 1.4; look 'AgX - High Contrast'; back .95 to a colour that only the camera sees, (.40,.50,.72). Add one large soft cloud shadow (edge 60 to 100 m, depth .5) on the lower two thirds of the near wall (x -700..-100, y 1400..2300); the rim stays in the sun. Done when sunlit snow is 220 to 230, the sky at the upper edge about 105,150,202 and less than 3% is below 16. I tried similar tones on a copy (all light x 1.5, High Contrast, bluer sky): cheapest change, largest effect. The hill2 and cedar2 builders are measuring under the old light, so set this before they finish or tell them."
+  },
+  {
+   "what": "Crags in the snow that do not exist. 274 rock patches are strewn over the ridge, half of them above 23 x 46 m, a tenth above 63 m high, with soft bluish edges like cotton; at dawn they are beige blots. The real face is smooth and one long thin bench crosses it. The lower snow edge looks sprayed: over 72 m of height the snow is half transparent. By day a far crest without snow is a brown smear on the sky.",
+   "where": "Wide x 0-680, y 95-260; x 600-1080, y 195-310; x 1320-1510, y 190-237; x 1516-1735, y 247-294. Smear at x 690-830, y 187-197. Tall x 0-1000, y 330-450. All hours.",
+   "fix": "valley.py ZONES, third grid: amount 1.2 to .35. ground.py: compute the snow before the displacement and use push*(1-sn). snow_cover: lim .86 to 1.05; k to smooth(-6,6,e+45*fbm2(x/14,y/14,2,89)) for hard-edged patches; clip(c)*20 to *38 and clip(C)*3.6 to *7, so snow runs 200 to 300 m further down the gullies. Keep one or two benches 8 to 15 m high; the real one lies at wide x 33-367, y 144-165. Snow on the last crest. Done when there are fewer than 80 patches and nine of ten are under 5 points high."
+  },
+  {
+   "what": "Night is the day picture turned down. Meadows stay green and rock stays brown, and the village lamps light nothing: between the lamps of Bqaa Kafra the ground has .24 of its day brightness, the empty slope beside it .19. In a real night photograph of Bsharri walls, roofs and church fronts glow.",
+   "where": "Night, wide: villages at x 370-545, y 368-435; x 790-945, y 430-460; x 1650-1748, y 318-374; meadows x 0-780, y 380-520. The same places in tall.",
+   "fix": "village.py, material 'VILLAGE lamps': Light Path node, strength x 8 for rays that do not come from the camera, so lamps light walls and ground while the points stay as they are (the lantern pass hides the collection, so it stays clean). One warm spot of about 10 kW, 15 m in front of each church, in VILLAGE_LIGHTS. light.py, group AIR: at night mix the incoming colour 65% toward its own grey. The night sky values of the cedar judge (.014, back .38) go together with this. Done when the ground between the lamps is at 45 to 60 (now 25 to 30) and walls beside a lamp at 90 to 140. Tried on a copy, clearly better."
+  },
+  {
+   "what": "Lawns instead of terraces. Round Bsharri every gentle slope is a staircase of dry walls, the signature of this landscape. Ours exist in the code but are 3.3 m high at 2.6 km, which is 3 points, and blur away at real size.",
+   "where": "Wide x 0-780, y 330-500; tall x 0-330, y 440-590. Strongest by day.",
+   "fix": "ground.py terraces(): step to 2.4+.0011*y; groups of 5 to 12 steps, 80 to 250 m long, with gaps between them; field smooth(-.22,.12) to (-.55,-.20); slope limit smooth(.60,.40) to (.75,.55). Wall faces (.27,.255,.225) to (.42,.39,.34) at weight .9, with a dark line (.07,.06,.045) at the foot. In wood(): d*(1-.9*tm), so trees stand in rows on the steps. Done when the lines can be followed at real size in three places."
+  },
+  {
+   "what": "Nobody lives on the rim. Hadchit, the village on the brink of the gorge, stands 0.9 km too far back. The brief says -1098, 4535; OpenStreetMap (425 mapped houses), Wikipedia and the 2006 photograph put it at about -500, 3860, some 100 houses of it close to the edge. Where it belongs is bare rock, so the wall has no scale.",
+   "where": "Empty at wide x 620-850, y 440-515 and tall x 100-300, y 540-600; built instead at wide x 370-540, y 368-435.",
+   "fix": "village.py PLACES: hadchit middle (-500,3860), 200 houses, half lengths 600 and 300, floors (2,6), plus a dense heart of 100 houses at (-200,3800) up to 15 m from the edge, one church tower; 50 houses at (-600,2600). hasroun to (900,3415): most of it then leaves the place behind bell and cross, about 14 houses stay there, so keep quiet(). Every fifth house raw grey concrete; trees between the houses (distance 10.5 to 6 m). Whoever keeps BRIEF.md must correct the two places. Done when houses and evening windows stand on the edge at wide x 760-830, y 495-512 and tall x 220-280, y 583-598."
+  },
+  {
+   "what": "The evening shade ends where the snow ends. In the middle of the picture the last sun stops 0 to 10 points from the snow edge, so it looks like two layers, snow tinted pink and earth tinted blue. The last light is dull too: lit snow is 206,162,155.",
+   "where": "Wide evening x 880-1500, y 318-340; tall evening x 250-690, y 440-452.",
+   "fix": "light.py: WEST 1477 to 1700 (computed from the true heights: 29 points of blue snow in the middle, 86 of 121 points of lit ridge remain); evening sun x 2.2, from (8.6,2.45,.74) to (18.9,5.4,1.6). Done when blue snow lies under the light along the whole width and lit snow is about 230,187,174. Tried on a copy, it looks natural at once."
+  }
+ ],
+ "keep": [
+  "The large shape: skyline, gorge and valley head are true. The skyline of the real photograph fits the heights within 3.7 points.",
+  "Dawn as a whole: sun on the ridge, layers of haze, mist in the gorge. It passes at first glance and glows like a real photograph of the sun on the rim of this valley.",
+  "The evening idea: rose ridge, blue valley, first windows. With dawn the best pictures, most of all in the tall shape.",
+  "The air by true distance: far rock is paler and bluer in the right measure.",
+  "The soft wind forms of the snow and the blue in its hollows.",
+  "Bsharri as a chain of houses along its road at its true place, and the number and warm colour of the village lights.",
+  "The grove of the Cedars of God as a dark stripe at the snow edge, right to within about 10 points.",
+  "The net with one point per .85 picture points, and the short build time.",
+  "The hour of the day light: at one o'clock still only 1% of the near wall is in shade, and noon would take the sun off the chapel front.",
+  "The steepness of the walls: half of what one sees is steeper than 70 degrees, which is right.",
+  "Admitted by the builder but not visible at real size, so leave it: dotted crest lines, repeated tree crowns, stars that are not the true ones.",
+  "Bqaa Kafra where it is: about 0.5 km off, but at its true middle it would stand behind the tall cedar."
+ ]
+}
