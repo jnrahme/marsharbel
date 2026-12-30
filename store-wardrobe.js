@@ -902,16 +902,16 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     section.wardrobe = api;
   }
   if (navigator.connection?.saveData) return;
-  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=2' });
+  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=3' });
   sheet.onload = () => document.querySelectorAll('.store-page .collection').forEach(section => {
-    let close = false;
+    let close = section.contains(document.querySelector(':target'));
     const start = () => {
       if (!close || calm.matches || paper.matches || navigator.connection?.saveData) return;
       near.disconnect(); calm.removeEventListener('change', start); paper.removeEventListener('change', start);
       live(section);
     };
-    const near = new IntersectionObserver(l => { close = l.at(-1).isIntersecting; start(); }, { rootMargin: '700px 0px' });
-    near.observe(section); calm.addEventListener('change', start); paper.addEventListener('change', start);
+    const near = new IntersectionObserver(l => { close = l.at(-1).isIntersecting; start(); }, { rootMargin: round(innerHeight / 3) + 'px 0px' });
+    near.observe(section); calm.addEventListener('change', start); paper.addEventListener('change', start); start();
   });
   document.head.append(sheet);
 })();

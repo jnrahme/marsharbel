@@ -1195,8 +1195,12 @@ test('the new clothing shares six designs without changing the tote', async ({ p
   await expect(image).toHaveAttribute('src', './media/store/collection/crew-charbel-front.webp');
   await expect(adult.locator('.collection-flip')).toBeHidden();
   await expect(adult.locator('select option')).toHaveCount(6);
-  const views = [];
-  page.on('request', request => { if (request.url().includes('/media/store/collection/')) views.push(request.url()); });
+  const views = new Set();
+  page.on('request', request => {
+    const url = request.url();
+    // The first design may still be loading on the rack when the visitor changes it.
+    if (/\/media\/store\/collection\/(denim|crew|high-neck|pants|caps)-(?!charbel-)/.test(url)) views.add(url);
+  });
   for (const [piece, side] of [['crew', 'front'], ['denim', 'back'], ['high-neck', 'back'], ['pants', 'front'], ['caps', 'front']]) {
     await adult.locator('button[data-piece="' + piece + '"]').click();
     await adult.locator('select').selectOption('still');
@@ -1209,7 +1213,8 @@ test('the new clothing shares six designs without changing the tote', async ({ p
       await expect(image).toHaveAttribute('data-view', 'front');
     }
   }
-  expect(views.length, 'changing pieces does not preload the whole collection').toBeLessThan(12);
+  expect(views.size, 'all six adult photographs requested').toBeGreaterThanOrEqual(6);
+  expect(views.size, 'changing pieces does not preload the whole collection').toBeLessThan(12);
   await expect(adult.locator('a, form, [data-handle], [data-preview]')).toHaveCount(0);
   expect(shopState.carts.size).toBe(0);
   expect(shopState.checkouts).toBe(0);

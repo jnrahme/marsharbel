@@ -66,7 +66,6 @@ window.storeGlide = (from, place, bag, still) => {
   place.append(light);
 };
 
-// Deferred views.
 (() => {
   function prepare(section) {
     const find = selector => section.querySelector(selector);
@@ -79,11 +78,12 @@ window.storeGlide = (from, place, bag, still) => {
     const error = find('.collection-error'), loading = find('.collection-loading'), status = find('[role="status"]');
     let image = find('img');
     const views = section.collectionViews = [image, ...find('template').content.querySelectorAll('img')];
-    const defaults = image.dataset;
+    const defaults = image.dataset, links = [...section.querySelectorAll('.collection-targets span')];
+    const link = () => links.find(el => '#' + el.id === location.hash);
     let piece = defaults.piece;
     function remember() {
       const { piece, pattern, view } = image.dataset;
-      try { history.replaceState({ ...history.state, [section.id]: { piece, pattern, view } }, ''); } catch {}
+      try { history.replaceState({ ...history.state, [section.id]: { piece, pattern, view } }, '', link() ? '#' + links.find(el => el.dataset.piece === piece).id : location.href); } catch {}
     }
 
     function enlarge(pressed) {
@@ -151,12 +151,11 @@ window.storeGlide = (from, place, bag, still) => {
       if (e.key === 'Escape' && !e.defaultPrevented) enlarge(false);
     });
     function restore(initial = false) {
-      const link = Array.from(section.querySelectorAll('.collection-targets span')).find(el => '#' + el.id === location.hash);
       const saved = history.state?.[section.id];
       const current = initial ? defaults : image.dataset;
       const valid = views.find(({ dataset: d }) => d.piece === saved?.piece && d.pattern === saved.pattern && d.view === saved.view);
       const choice = valid?.dataset || current;
-      piece = link?.dataset.piece || choice.piece;
+      piece = link()?.dataset.piece || choice.piece;
       pattern.value = choice.pattern;
       if (initial || piece !== current.piece || choice.pattern !== current.pattern || choice.view !== current.view) {
         show(piece === choice.piece ? choice.view : null, initial);
@@ -166,20 +165,21 @@ window.storeGlide = (from, place, bag, still) => {
     find('.collection-choices').hidden = false;
     for (const event of ['pageshow', 'popstate', 'hashchange']) addEventListener(event, () => restore());
   }
-  document.querySelectorAll('.store-page .collection').forEach(prepare);
-
-  // The live clothes.
-  const near = new IntersectionObserver(l => {
-    if (!l.some(e => e.isIntersecting)) return;
-    near.disconnect();
-    const script = document.createElement('script');
-    script.src = '/store-wardrobe.js?v=2';
-    document.head.append(script);
-  }, { rootMargin: '900px 0px' });
-  if (!navigator.connection?.saveData) document.querySelectorAll('.collection').forEach(el => near.observe(el));
-
-  // Fix early jumps only.
+  const sections = document.querySelectorAll('.store-page .collection');
+  sections.forEach(prepare);
   const fragment = location.hash, target = document.getElementById(fragment.slice(1));
+  if (!navigator.connection?.saveData) {
+    const load = () => {
+      near.disconnect();
+      document.head.append(Object.assign(document.createElement('script'), { src: '/store-wardrobe.js?v=3' }));
+    };
+    const near = new IntersectionObserver(list => {
+      if (list.some(e => e.isIntersecting)) load();
+    }, { rootMargin: Math.round(innerHeight / 3) + 'px 0px' });
+    if (target?.closest('.collection')) load();
+    else sections.forEach(el => near.observe(el));
+  }
+
   if (!target?.matches('.collection, .collection-targets span, #candlelight, #candles, #bench, #everything') ||
       performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return;
   const guard = new AbortController();
@@ -191,7 +191,6 @@ window.storeGlide = (from, place, bag, still) => {
     if (guard.signal.aborted || location.hash !== fragment || document.querySelector('dialog[open]')) return;
     const above = target.getBoundingClientRect().top < 0;
     target.scrollIntoView({ block: 'start', behavior: 'instant' });
-    // Returning header.
     if (above || document.documentElement.classList.contains('is-up')) {
       const title = target.closest('section').querySelector('.room-kicker, h2');
       const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);

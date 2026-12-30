@@ -31,7 +31,7 @@ function atRest() {
   });
 }
 
-async function open(info, size, hash, { routes = {}, before, by = browser } = {}) {
+async function open(info, size, hash, { routes = {}, before, setup, by = browser } = {}) {
   const context = await by.newContext({ ...size, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }); await context.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'look' }; });
   const blocked = new Set();
   await context.route(url => url.hostname !== '127.0.0.1', r => {
@@ -48,8 +48,9 @@ async function open(info, size, hash, { routes = {}, before, by = browser } = {}
     if (!/network|fetch/i.test(e.message)) errors.push(e.message);
   });
   page.on('console', m => { if (/^wardrobe\b/.test(m.text())) errors.push(m.text()); });
-  await page.goto('/store#' + hash); const section = page.locator(/kids|baby|toddler/.test(hash) ? '#kids' : '#clothing');
-  await section.evaluate(e => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, e.getBoundingClientRect().top + scrollY); });
+  await setup?.(page);
+  await page.goto(hash ? '/store#' + hash : '/store'); const section = page.locator(/kids|baby|toddler/.test(hash) ? '#kids' : '#clothing');
+  if (hash) await section.evaluate(e => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, e.getBoundingClientRect().top + scrollY); });
   return { page, section, errors, end: () => context.close(), front: () => section.evaluate(e => e.wardrobe?.front), state: () => section.evaluate(e => e.wardrobe?.state) };
 }
 const wears = (at, key, side = 0) => expect.poll(async () => { const f = await at.front(); return f && [f.key, f.stands, f.sides[side]]; }, { timeout: 8000 }).toEqual([key, true, true]);
@@ -284,6 +285,7 @@ for (const engine of [chromium, firefox, webkit]) test(`Back restores both colle
     await section.locator('select').selectOption('still');
     await section.locator('.collection-flip').click();
     await wears(at, 'toddler/still', 1);
+    await expect(page).toHaveURL(/#kids$/);
     for (const visit of [() => page.reload(), async () => { await page.goto('/store-collection.css'); await page.goBack(); }]) {
       await visit();
       await section.evaluate(e => e.scrollIntoView({ behavior: 'instant' }));
@@ -297,6 +299,20 @@ for (const engine of [chromium, firefox, webkit]) test(`Back restores both colle
     await expect(adult.locator('.collection-stage img')).toHaveAttribute('src', /caps-charbel-front/);
     await page.evaluate(() => { location.hash = 'baby-one-piece'; });
     await expect(section.locator('.collection-stage img')).toHaveAttribute('src', /baby-still-front/);
+    const entries = await page.evaluate(() => history.length);
+    await section.locator('button[data-piece=toddler]').click();
+    await expect(page).toHaveURL(/#toddler-tee$/);
+    await section.locator('.collection-flip').click();
+    await page.reload();
+    await expect(section.locator('.collection-stage img')).toHaveAttribute('src', /toddler-still-front/);
+    await page.evaluate(() => { location.hash = 'high-neck-tee'; });
+    await expect(adult.locator('.collection-stage img')).toHaveAttribute('data-piece', 'high-neck');
+    await adult.locator('button[data-piece=pants]').click();
+    await adult.locator('select').selectOption('iron');
+    await expect(page).toHaveURL(/#joggers$/);
+    expect(await page.evaluate(() => history.length)).toBe(entries + 1);
+    await page.reload();
+    await expect(adult.locator('.collection-stage img')).toHaveAttribute('src', /pants-iron-front/);
     expect(at.errors).toEqual([]);
     await at.end();
   });
@@ -1010,3 +1026,34 @@ test('one cap at a time and only photographed faces throughout a design change a
     }
   } finally { await at.end(); }
 });
+
+for (const [device, size] of [['phone', PHONE], ['laptop', WIDE]]) for (const catalog of [false, true]) {
+  test(`first view and a short scroll keep both live stands asleep on ${device}, catalog ${catalog}`, async ({}, info) => {
+    const requests = new Set();
+    const at = await open(info, size, '', { setup: async page => {
+      page.on('request', req => {
+        const path = new URL(req.url()).pathname;
+        if (/^\/(store-(wardrobe\.js|live\.css)|media\/store\/(collection|room|garden)\/)/.test(path)) requests.add(path.split('/').pop());
+      });
+      if (catalog) await require('./helpers/shop').shop(page);
+    } });
+    try {
+      const { page, section } = at;
+      await page.evaluate(() => document.fonts.ready);
+      for (const y of [0, device === 'phone' ? 450 : 120]) {
+        await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y);
+        await page.waitForTimeout(y ? 650 : 1300);
+        const gap = await section.evaluate(e => (e.getBoundingClientRect().top - innerHeight) / innerHeight);
+        expect(gap).toBeGreaterThan(.34);
+        console.log({y, gap, requests: [...requests]});
+        expect([...requests].filter(path => !['denim-charbel-back.webp','baby-always-front.webp'].includes(path))).toEqual([]);
+      }
+      await section.evaluate(e => scrollBy({ top: e.getBoundingClientRect().top - innerHeight * 1.25, behavior: 'instant' }));
+      await expect.poll(() => requests.has('crew-charbel-front.webp')).toBe(true);
+      expect(requests.has('store-wardrobe.js')).toBe(true);
+      expect([...requests].filter(f => /^(toddler-|garden-|flowers)/.test(f))).toEqual([]);
+      await page.locator('#kids').evaluate(e => scrollBy({ top: e.getBoundingClientRect().top - innerHeight * 1.25, behavior: 'instant' }));
+      await expect.poll(() => requests.has('baby-still-back.webp')).toBe(true);
+    } finally { await at.end(); }
+  });
+}
