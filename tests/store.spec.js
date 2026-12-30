@@ -650,7 +650,8 @@ test('the tote is always within reach', async ({ page }) => {
   for (const place of ['#morning', '#candlelight', '#bench', '#everything', '.policies']) {
     await page.locator(place).evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
     await page.waitForTimeout(450);
-    expect(await tote(page).evaluate(el => { const r = el.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return r.top >= 0 && r.bottom < innerHeight && el.contains(hit); }), place).toBe(true);
+    /* The seal flies back up after a jump; on a busy machine that takes longer than the wait. */
+    await expect.poll(() => tote(page).evaluate(el => { const r = el.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return r.top >= 0 && r.bottom < innerHeight && el.contains(hit); }), { message: place }).toBe(true);
   }
   /* The names of the rooms come back with the first bit of the way up. */
   const room = async word => {
@@ -1155,8 +1156,11 @@ test('the standard shop events carry names and prices only', async ({ page }, in
   ]);
   await bag(page).locator('.sheet-close').click();
   await sheet(page).locator('.sheet-close').click();
-  await page.locator('#store-grid').scrollIntoViewIfNeeded();
-  await expect.poll(async () => (await counted(page)).filter(([name]) => name === 'view_item_list').length, 'once, when it is seen').toBe(1);
+  /* A closing sheet brings the page back to its place a moment later, on a slow machine after our scroll. A shopper scrolls again. */
+  const lists = async () => { await page.locator('#store-grid').scrollIntoViewIfNeeded(); return (await counted(page)).filter(([name]) => name === 'view_item_list').length; };
+  await expect.poll(lists, 'once, when it is seen').toBe(1);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(150);
+  expect(await lists(), 'and not again when it is seen again').toBe(1);
   const list = (await counted(page)).find(([name]) => name === 'view_item_list')[1];
   expect(list.items).toHaveLength(14);
   expect(Object.keys(list.items[0])).toEqual(['item_name', 'price', 'quantity']);

@@ -251,3 +251,16 @@ test('a candle stays awake only during visible silence, even on late grants', as
   await page.evaluate(() => window.pending.pop()());
   await check(page,['screen','off']);
 });
+
+test('the accessibility statement explains the button and the lit screen', async ({ page }) => {
+  const copy = require('../locales/en/a11y-statement-copy.json').copy;
+  await page.goto('/accessibility');
+  const body = page.locator('main');
+  await expect(body).not.toContainText('no button yet');
+  await expect(body).toContainText(copy['done.motion']);
+  await expect(body).toContainText(copy['done.screen']);
+  expect(copy['done.motion']).toMatch(/beside Menu.*remember.*reduced motion/i);
+  expect(copy['done.motion']).toContain('Arabic or German');
+  expect(copy['done.screen']).toMatch(/read aloud.*up to ten minutes/i);
+  await expect(page.locator('.sc-motion')).toHaveCount(0);
+});

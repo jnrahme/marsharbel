@@ -825,10 +825,11 @@ class Workflow(unittest.TestCase):
         self.assertIn("GH_TOKEN: ${{ github.token }}", job)
         self.assertIn("python3 -u scripts/ci/ci_ok.py", job)
         uses = [line.strip() for line in self.text.splitlines() if line.strip().startswith("uses:")]
-        self.assertEqual(
-            uses,
-            ["uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0"],
-        )
+        # The pin itself is not repeated here: an update moves the workflows, and this reads them.
+        # One checkout, pinned to a full commit, and it is a pin that a required workflow uses too.
+        self.assertEqual(len(uses), 1, uses)
+        self.assertRegex(uses[0], r"^uses: actions/checkout@[0-9a-f]{40} # v\d+\.\d+\.\d+$")
+        self.assertIn(uses[0], (ROOT / ".github/workflows/quality.yml").read_text(encoding="utf-8"))
         self.assertIn("persist-credentials: false", self.text)
 
     def test_autosync_does_not_dispatch_ci_ok_yet(self):
