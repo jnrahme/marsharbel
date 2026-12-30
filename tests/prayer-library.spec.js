@@ -237,6 +237,42 @@ for (const prefix of ['', '/ar']) {
 
 test.describe('landscape sharing', () => {
   test.use({ hasTouch: true, reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
+  test('a news Copy confirmation wraps below its headline at double text', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: async url => { window.copied = url; } } });
+    });
+    await page.goto('/news');
+    await page.evaluate(() => document.documentElement.style.setProperty('font-size', '200%', 'important'));
+    const row = page.locator('.news-row:has(.news-row-title)').first();
+    for (const [width, height] of [[390, 844], [667, 375], [680, 240], [844, 390]]) {
+      await page.setViewportSize({ width, height });
+      await row.locator('.share-trigger').tap();
+      await page.locator('.share-copy:visible').tap();
+      const status = row.getByRole('status');
+      await expect(status).toContainText('Link copied');
+      expect(new URL(await page.evaluate(() => window.copied)).hash).toBe('#' + await row.getAttribute('id'));
+      const r = await row.boundingBox(), s = await status.boundingBox(), h = await row.locator('.news-row-title').boundingBox();
+      expect(s.x).toBeGreaterThanOrEqual(Math.max(0, r.x) - 1);
+      expect(s.x + s.width).toBeLessThanOrEqual(Math.min(width, r.x + r.width) + 1);
+      expect(s.y).toBeGreaterThanOrEqual(h.y + h.height);
+      expect(s.y + s.height).toBeLessThanOrEqual(r.y + r.height + 1);
+      expect(await status.evaluate(e => e.scrollWidth <= e.clientWidth)).toBeTruthy();
+    }
+  });
+  for (const path of ['/prayer-library', '/ar/prayer-library', '/saint-charbel-novena', '/ar/novena']) {
+    test('printing an open Share sheet leaves the page visible ' + path, async ({ page }) => {
+      await page.goto(path);
+      await page.locator('.share-trigger:visible').first().tap();
+      const panel = page.locator('.share-menu:not([hidden])');
+      await expect(panel).toBeVisible();
+      await page.emulateMedia({ media: 'print' });
+      await expect(panel).toBeHidden();
+      await expect(page.locator('.share-backdrop:visible')).toHaveCount(0);
+      await expect(page.locator('main h1').first()).toBeVisible();
+      await page.emulateMedia({ media: 'screen' });
+      await expect(panel).toBeVisible();
+    });
+  }
   for (const path of ['/prayer-library', '/ar/prayer-library', '/saint-charbel-novena']) {
     test('all destinations remain reachable after a turn at double text ' + path, async ({ page }) => {
       await page.addInitScript(() => {
@@ -264,6 +300,23 @@ test.describe('landscape sharing', () => {
         const dialog = page.getByRole('dialog').filter({ has: page.locator('.share-copy') });
         await expect(dialog).toBeInViewport({ ratio: .999 });
         await expect(dialog.locator('.share-native-row')).toBeFocused();
+        // scrollIntoView can move even an overflow:hidden panel. A finger cannot.
+        if (height === 200 && page.context().browser().browserType().name() === 'chromium') {
+          const cdp = await page.context().newCDPSession(page);
+          const r = await dialog.boundingBox(), before = await page.evaluate(() => scrollY);
+          expect(await dialog.evaluate(e => e.scrollTop)).toBe(0);
+          for (let i = 0; i <= 10; i++) {
+            await cdp.send('Input.dispatchTouchEvent', {
+              type: !i ? 'touchStart' : i === 10 ? 'touchEnd' : 'touchMove',
+              touchPoints: i === 10 ? [] : [{ x: r.x + r.width / 2, y: r.y + r.height - 22 - (r.height - 44) * i / 9 }]
+            });
+            await page.waitForTimeout(22);
+          }
+          await cdp.detach();
+          await expect.poll(() => dialog.evaluate(e => e.scrollTop)).toBeGreaterThan(0);
+          await expect(dialog.locator('.share-copy')).toBeInViewport({ ratio: .95 });
+          expect(await page.evaluate(() => scrollY)).toBe(before);
+        }
         const result = await dialog.evaluate(el => {
           const start = scrollY;
           const actions = [...el.querySelectorAll('a,button')];

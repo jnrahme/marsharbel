@@ -82,7 +82,7 @@
 .news-row .share-bar{position:absolute;inset-inline-end:2.75rem;inset-block-start:50%;transform:translateY(-50%);margin:0;padding:0}
 .news-row .share-trigger{min-width:44px;min-height:44px;justify-content:center;padding:.4rem}
 .news-row .share-trigger .share-text{display:none}
-.news-row .share-status{position:absolute;inset-block-start:100%;inset-inline-end:0;background:var(--theme-surface);padding:.25rem .55rem;border-radius:8px;white-space:nowrap;font-size:.8rem}
+.news-row .share-status{grid-column:1/-1;min-width:0;overflow-wrap:anywhere;background:var(--theme-surface);padding:.25rem .55rem;border-radius:8px;font-size:.8rem}
 
 @media (max-width:520px){
   /* Stack rows: at 200% text zoom the 96px thumb + arrow leave the text track

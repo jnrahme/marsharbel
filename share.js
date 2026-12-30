@@ -246,6 +246,11 @@
   const slug = text => clean(text).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 
   const init = () => {
+    // These two layers live on body, outside every printable article.
+    const print = document.createElement('style');
+    print.media = 'print';
+    print.textContent = '.share-backdrop,.share-menu{display:none!important}';
+    document.head.appendChild(print);
     if (mode === 'gallery') {
       document.querySelectorAll('.gallery-card').forEach((card, index) => {
         const img = card.querySelector('img');
@@ -262,7 +267,9 @@
         const heading = card.querySelector('h2, h3');
         const title = clean(heading?.textContent) || pageTitle;
         if (!card.id && heading) card.id = 'news-' + slug(title);
-        card.appendChild(makeBar({ title, hash: card.id }));
+        const bar = makeBar({ title, hash: card.id });
+        card.appendChild(bar);
+        if (card.matches('.news-row')) bar.after(bar.querySelector('.share-status'));
       });
     } else {
       const h1 = document.querySelector('main h1');
