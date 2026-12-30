@@ -2,6 +2,7 @@
 
 .store-page .collection, .store-page .collection-targets span { scroll-margin-block-start: -86px !important; }
 .collection {
+  position: relative; isolation: isolate; overflow: clip;
   container: collection / inline-size; --entry: 6rem;
   --ink: #233349; --soft: #424f5a; --gold: #694523; --rule: #a8a79d;
   --paper: #eeede6; --cloth: #d4d8d6; --tab: #fffdf8;
@@ -35,13 +36,13 @@
   .is-up .store-page .collection + .room { scroll-margin-block-start: -38px !important; }
 }
 .collection-inner {
-  width: min(1080px, var(--wrap)); margin: auto; position: relative; display: grid;
-  grid-template: ". picture" minmax(0, 1fr) "title picture" auto "select picture" auto "caption picture" auto ". picture" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.06fr);
-  gap: 0 3rem;
+  width: min(1240px, var(--wrap)); margin: auto; position: relative; display: grid;
+  grid-template: ". picture" minmax(0, 1fr) "title picture" auto "select picture" auto "caption picture" auto ". picture" minmax(0, 1fr) / minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: 0 3.5rem;
 }
 #kids .collection-inner {
   grid-template-areas: "picture ." "picture title" "picture select" "picture caption" "picture .";
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
 }
 .collection-targets, .collection-targets span { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
 .collection-targets { top: calc(-1 * var(--entry)); }
@@ -56,7 +57,7 @@
 }
 .collection-stage img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
-  transition: transform .42s var(--settle); --scale: 2.5; --rise: 5%; --across: 0%;
+  --scale: 2.5; --rise: 5%;
 }
 .collection-stage[aria-busy="true"] img { opacity: 0; }
 .collection-stage img[data-piece="denim"] { --scale: 2.8; }
@@ -69,7 +70,7 @@
 .collection-stage img:is([data-pattern="always"], [data-pattern="love"]) { --scale: 2.6; --rise: 12%; }
 .collection-stage img[data-piece="toddler"][data-view="back"] { --rise: 10%; }
 .collection-stage img[data-piece="toddler"][data-view="front"]:is([data-pattern="always"], [data-pattern="love"]) { --scale: 2.6; --rise: 5%; }
-.collection-stage.is-enlarged img { transform: scale(var(--scale)) translate(var(--across), var(--rise)); }
+.collection-stage.is-enlarged img { transform: scale(var(--scale)) translateY(var(--rise)); }
 .collection-stage:has(.collection-error:not([hidden])) { min-height: 14rem; }
 .collection-loading, .collection-error { position: relative; max-width: 24ch; padding: 1rem; border-radius: 16px; text-align: center; color: var(--ink); background: var(--tab); }
 .collection-loading { font-size: 1rem; line-height: 1.35; }
@@ -79,9 +80,12 @@
 .collection-zoom[aria-pressed="true"] { cursor: zoom-out; }
 .collection-zoom[aria-pressed="true"] .collection-plus { display: none; }
 .store-page .collection-zoom:focus-visible { outline-offset: -5px; outline: 3px solid var(--ink); box-shadow: inset 0 0 0 7px var(--tab); }
-.collection-figure figcaption { display: flex; align-items: center; gap: 1rem; justify-content: space-between; min-height: 48px; color: var(--soft); font-size: .8125rem; line-height: 1.4; }
-.collection-flip { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; min-width: 44px; border: 0; color: var(--ink); font-weight: 700; }
-.collection-flip span, .collection-links a { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.collection-figure figcaption { display: flex; align-items: center; gap: 1rem; position: relative; justify-content: center; text-align: center; min-height: 48px; color: var(--soft); font-size: .8125rem; line-height: 1.4; }
+.collection-flip {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; min-width: 44px; border: 0; color: var(--ink); font-weight: 700;
+  position: absolute; z-index: 1; inset-inline-start: 8px; bottom: calc(100% + 8px); max-width: 70%; padding: .25rem 1rem; background: var(--tab); border-radius: 23px; box-shadow: 0 1px 5px #291d1126;
+}
+.collection-links a { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .collection-choices { grid-area: select; margin-top: 2rem; container-type: inline-size; }
 .collection-pieces { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-block: 1px solid var(--rule); }
 #kids .collection-pieces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -107,7 +111,7 @@
 .collection-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); font-weight: 650; }
 @media (hover: hover) {
   .collection-pieces button:hover { background: var(--tab); }
-  .collection-flip:hover span, .collection-links a:hover { text-decoration-thickness: 2px; }
+  .collection-links a:hover { text-decoration-thickness: 2px; }
 }
 @container collection (max-width: 53.75em) {
   .collection-inner, #kids .collection-inner { width: min(32rem, var(--wrap)); grid-template: "title" auto "picture" auto "select" auto "caption" auto / minmax(0,1fr); }
@@ -117,11 +121,12 @@
   .collection-figure { width: 100%; margin-inline: auto; }
   .collection-stage { max-height: 68svh; width: 100%; }
   .collection-stage img[data-piece="pants"] { --scale: 1.9; }
-  .collection-stage img[data-piece="denim"] { transform: scale(1.16); }
-  .collection-stage.is-enlarged img[data-piece="denim"] { transform: scale(var(--scale)) translateY(var(--rise)); }
-  .collection-choices { margin-top: 1rem; }
+  .collection-stage:not(.is-enlarged) img[data-piece="denim"] { transform: scale(1.16); }
+  .collection-choices { margin-top: .5rem; }
   .collection-pieces { grid-template-columns: .94fr 1.26fr .68fr 1.15fr .82fr; }
-  .collection-pattern { gap: .5rem; }
+  .collection-pattern { margin-top: .5rem; gap: .5rem; }
+  .collection-info { padding-top: .5rem; }
+  .collection-figure figcaption { min-height: 40px; }
 }
 @container (max-width: 20.25rem) {
   .collection-pattern { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
@@ -130,6 +135,7 @@
   #clothing .collection-pieces button:nth-last-child(-n+2) { grid-column: span 3; }
 }
 @container (max-width: 15rem) {
+  .collection-flip { position: static; max-width: 100%; }
   .collection-figure figcaption { flex-direction: column; gap: .5rem; align-items: start; padding-block: .5rem; }
 }
 @container (max-width: 12rem) {
@@ -138,13 +144,12 @@
   #clothing .collection-pieces button:first-child { grid-column: 1/-1; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .collection-stage img[data-lit] { animation: store-unfold .28s var(--settle); }
+  .collection-stage img[data-lit] { transition: transform .42s var(--settle); animation: store-unfold .28s var(--settle); }
   @keyframes store-unfold { from { opacity: .32; translate: 0 8px; } }
   .collection-pieces svg { transition: transform .23s var(--settle); }
   .collection-pieces button[aria-pressed="true"] svg { transform: translateY(-2px); }
 }
 .collection-stage:not(.is-enlarged) img { filter: drop-shadow(0 7px 6px #30201220); }
-@media (prefers-reduced-motion: reduce) { .collection-stage img { transition: none; } }
 @media (forced-colors: active) { .collection-pieces button[aria-pressed="true"] { outline: 3px solid; outline-offset: -4px; } }
 @media print {
   .collection { break-inside: avoid; padding-block: 1rem; }
@@ -152,16 +157,9 @@
   .collection-choices, .collection-flip, .collection-zoom, .collection-offer, .collection-links { display: none; }
   .collection-stage img { transform: none !important; }
 }
-.collection { position: relative; isolation: isolate; overflow: clip; }
-.collection-figure figcaption { position: relative; justify-content: center; text-align: center; }
 .collection-figure figcaption > span { padding: .25rem .5rem; border-radius: 1rem; }
-.collection-flip { position: absolute; z-index: 1; inset-inline-start: 8px; bottom: calc(100% + 8px); max-width: 70%; padding: .25rem 1rem; background: var(--tab); border-radius: 23px; box-shadow: 0 1px 5px #291d1126; }
-@container (max-width: 15rem) { .collection-flip { position: static; max-width: 100%; } }
-.collection-flip span { text-decoration: none; }
 @container collection (max-width: 37.5em) { .collection-stage { aspect-ratio: 6 / 5; } }
 @media (width > 53.75em) { #clothing { padding-block-end: 7rem; } }
 @container collection (width > 53.75em) {
-  .collection-inner { width: min(1240px, var(--wrap)); grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 0 3.5rem; }
-  #kids .collection-inner { grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); }
   .collection-stage { aspect-ratio: auto; height: min(70svh, 620px); }
 }

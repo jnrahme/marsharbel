@@ -1068,7 +1068,7 @@ test('repeated mouse brushes cannot fold the hem up the chest', async ({}, info)
 });
 
 test('the first phone window clears the returning menu and shows the garment, tabs and name', async ({}, info) => {
-  const at = await open(info, PHONE, '', { before: atRest });
+  const at = await open(info, PHONE, '', { before: atRest, setup: salePage });
   for (const id of ['clothing', 'kids']) {
     const section = at.page.locator('#' + id);
     await section.evaluate(e => scrollBy({ top: e.getBoundingClientRect().top, behavior: 'instant' }));
@@ -1293,12 +1293,15 @@ test('one cap at a time and only photographed faces throughout a design change a
 for (const [device, size] of [['phone', PHONE], ['laptop', WIDE]]) for (const catalog of [false, true]) {
   test(`first view and a short scroll keep both live stands asleep on ${device}, catalog ${catalog}`, async ({}, info) => {
     const requests = new Set();
+    let release;
+    const hold = new Promise(resolve => { release = resolve; });
     const at = await open(info, size, '', { setup: async page => {
       page.on('request', req => {
         const path = new URL(req.url()).pathname;
         if (/^\/(store-(wardrobe\.js|live\.css)|media\/store\/(collection|room|garden)\/)/.test(path)) requests.add(path.split('/').pop());
       });
-      if (catalog) await require('./helpers/shop').shop(page);
+      const state = await require('./helpers/shop').shop(page);
+      if (!catalog) state.loading = hold;
     } });
     try {
       const { page, section } = at;
@@ -1312,6 +1315,15 @@ for (const [device, size] of [['phone', PHONE], ['laptop', WIDE]]) for (const ca
         expect([...requests].filter(path => !['denim-charbel-back.webp','baby-always-front.webp'].includes(path))).toEqual([]);
       }
       await section.evaluate(e => scrollBy({ top: e.getBoundingClientRect().top - innerHeight * 1.25, behavior: 'instant' }));
+      if (!catalog) {
+        // A slow catalog still gets the ordinary photographs. Start the live
+        // textures only after the catalog arrives, even at the load boundary.
+        await expect.poll(() => requests.has('store-live.css')).toBe(true);
+        await expect(page.locator('#store-grid')).toHaveAttribute('aria-busy', 'true');
+        expect(requests.has('alcove.webp')).toBe(false);
+        expect(requests.has('crew-charbel-front.webp')).toBe(false);
+        release();
+      }
       await expect.poll(() => requests.has('crew-charbel-front.webp')).toBe(true);
       expect(requests.has('store-wardrobe.js')).toBe(true);
       expect(requests.has('alcove.webp')).toBe(true);
@@ -1326,7 +1338,7 @@ for (const [device, size] of [['phone', PHONE], ['laptop', WIDE]]) for (const ca
         await expect(stage.locator('.collection-loading')).toBeHidden();
         await expect(stage.locator('img')).toHaveAttribute('data-lit', '');
       }
-    } finally { await at.end(); }
+    } finally { release(); await at.end(); }
   });
 }
 
