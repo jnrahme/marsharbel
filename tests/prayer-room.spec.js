@@ -719,8 +719,14 @@ const ROOM_STYLES = (css => css.slice(css.indexOf('Prayer pages open inside a ca
 const every = (text, pattern) => [...new Set([...text.matchAll(pattern)].map(m => +m[1]))].sort((a, b) => a - b), LINES = ROOM_STYLES.slice(ROOM_STYLES.indexOf('> .kicker { letter-spacing'));
 const COLUMNS = { h1: every(ROOM_STYLES, /--fit: ([\d.]+)/g), '.kicker': every(LINES.slice(0, LINES.indexOf('> h1')), /max-inline-size: ([\d.]+)em/g) };
 const LATE = ROUTES.filter(route => !/^\/(ar|hi|th|zh-Hans)\//.test(route)), PARTS = 4;
-for (let part = 0; part < PARTS; part++) test(`no title and no small line has another number of lines while its letters are on their way: part ${part + 1}`, async ({ page }, info) => {
-  test.skip(info.project.name !== 'phone', 'the small line has its narrow letters there'); test.setTimeout(120_000); const bad = []; let seen = 0; expect(COLUMNS.h1.length).toBeGreaterThan(6); expect(COLUMNS['.kicker'].length).toBeGreaterThan(5);
+for (let part = 0; part < PARTS; part++) test(`no title and no small line has another number of lines while its letters are on their way: part ${part + 1}`, async ({}, info) => {
+  test.skip(info.project.name !== 'phone', 'the small line has its narrow letters there'); test.setTimeout(120_000);
+  // Phones, tablets and Macs place every letter exactly. A Linux browser without a screen rounds each of them to whole pixels, unless it is told not to; the columns are not made for that.
+  const { viewport, deviceScaleFactor, isMobile, hasTouch, userAgent, baseURL } = info.project.use, browser = await chromium.launch({ args: ['--font-render-hinting=none'] });
+  const page = await browser.newPage({ viewport, deviceScaleFactor, isMobile, hasTouch, userAgent, baseURL: baseURL || process.env.BASE_URL, serviceWorkers: 'block' });
+  const exact = await page.evaluate(() => { const g = document.createElement('canvas').getContext('2d'), width = px => { g.font = `700 ${px}px serif`; return g.measureText('i').width / px; }; return Math.abs(width(13) - width(1300)) < .004; });
+  if (!exact) await browser.close(); test.skip(!exact, 'this browser rounds letters to whole pixels');
+  const bad = []; let seen = 0; expect(COLUMNS.h1.length).toBeGreaterThan(6); expect(COLUMNS['.kicker'].length).toBeGreaterThan(5);
   await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname) || /\.(mp4|webm|mp3|js)$/.test(url.pathname), r => r.abort()); await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const route of LATE.filter((_, i) => i % PARTS === part)) {
     await page.goto(route, { waitUntil: 'domcontentloaded' }); await page.evaluate(() => document.fonts.ready);
@@ -740,7 +746,7 @@ for (let part = 0; part < PARTS; part++) test(`no title and no small line has an
     test.skip(!found, 'no Times or Arial of any kind on this computer'); seen += found.length;
     for (const [what, column, real, late] of found) if (Math.abs(real - late) > 3) bad.push(`${route} ${what}, ${column.toFixed(3)}em: ${late} instead of ${real}`);
   }
-  expect(seen).toBeGreaterThan(500); expect(bad).toEqual([]);
+  await browser.close(); expect(seen).toBeGreaterThan(500); expect(bad).toEqual([]);
 });
 test('a window only decides which column a title takes, and never narrows it', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop', 'sets its own windows'); test.setTimeout(90_000); await page.emulateMedia({ reducedMotion: 'reduce' }); const bad = [];
