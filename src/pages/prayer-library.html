@@ -12,10 +12,10 @@
   <link rel="canonical" href="https://marsharbel.com/prayer-library" />
   {{> head-social "article" "Prayer Library | Catholic & Maronite Prayers with Sources" "A sourced Catholic and Maronite prayer library: traditional prayers, Syriac devotion, and prayers for specific needs, each with purpose and source." "https://marsharbel.com/prayer-library" "https://marsharbel.com/media/annaya/annaya-church-interior.webp" "Prayer Library | Catholic & Maronite Prayers with Sources" "A sourced Catholic and Maronite prayer library: traditional prayers, Syriac devotion, and prayers for specific needs, each with purpose and source." "https://marsharbel.com/media/annaya/annaya-church-interior.webp"}}
   {{> ld-webpage-article "Catholic & Maronite Prayer Library" "https://marsharbel.com/media/annaya/annaya-church-interior.webp" "2026-09-20" "Prayer Library | Catholic & Maronite Prayers with Sources" "A sourced Catholic and Maronite prayer library: traditional prayers, Syriac devotion, and prayers for specific needs, each with purpose and source." "https://marsharbel.com/prayer-library" "Home" "https://marsharbel.com/" "Prayer Library" "https://marsharbel.com/prayer-library"}}
-  <link rel="preload" as="image" href="/media/prayer/valley-tall.webp" media="(max-width: 480px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="/media/prayer/valley-tall.webp" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" fetchpriority="high" />
   {{> head-font-preloads}}
   <link rel="stylesheet" href="./styles.css?v=20261229-4" />
-  <link rel="stylesheet" href="/prayer-scene.css?v=20261229-4" />
+  <link rel="stylesheet" href="/prayer-scene.css?v=20261229-5" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/prayer-library" />
   <link rel="alternate" hreflang="en" href="https://marsharbel.com/prayer-library" />
@@ -33,16 +33,30 @@
         <div class="pv-stage" data-valley-data="/media/prayer/valley-data.json">
           <div class="pv-art">
             <picture class="pv-picture">
-              <source media="(max-width: 480px)" srcset="/media/prayer/valley-tall.webp" width="624" height="1109" />
+              <source media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" srcset="/media/prayer/valley-tall.webp" width="624" height="1109" />
               <img class="pv-plate" src="/media/prayer/valley-wide.webp" alt="A Lebanese mountainside at dusk dotted with small stone-framed prayer caves connected by winding paths, and a low stone ring on the terrace" width="1536" height="864" fetchpriority="high" decoding="async" />
             </picture>
             <img class="pv-still-saint" src="/media/prayer/charbel-resting.webp" alt="" width="512" height="768" decoding="async" aria-hidden="true" />
             <picture class="pv-still-rim" aria-hidden="true">
-              <source media="(max-width: 480px)" srcset="/media/prayer/valley-tall-rim.webp" width="475" height="124" />
+              <source media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" srcset="/media/prayer/valley-tall-rim.webp" width="475" height="124" />
               <img src="/media/prayer/valley-wide-rim.webp" alt="" width="497" height="109" decoding="async" />
             </picture>
             <div class="pv-scrim" aria-hidden="true"></div>
-            <div class="pv-veil" aria-hidden="true"></div>
+            <svg class="pv-veil" aria-hidden="true" width="0" height="0" focusable="false">
+              <filter id="pv-evening" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+                <feGaussianBlur in="SourceAlpha" stdDeviation=".012 .006" result="soft" />
+                <feOffset in="soft" dx=".036" />
+                <feComposite in="SourceAlpha" operator="out" result="shade" />
+                <feFlood flood-color="#201812" flood-opacity=".86" />
+                <feComposite in2="shade" operator="in" />
+                <feComposite in2="SourceGraphic" operator="atop" result="cloth" />
+                <feOffset in="soft" dx="-.012" />
+                <feComposite in="SourceAlpha" operator="out" result="edge" />
+                <feFlood flood-color="#e09a52" flood-opacity=".7" />
+                <feComposite in2="edge" operator="in" />
+                <feComposite in2="cloth" operator="atop" />
+              </filter>
+            </svg>
           </div>
           <div class="pv-head">
             <span class="kicker">Prayer Library</span>
@@ -603,9 +617,9 @@
   <script defer src="/locale-routes.js"></script>
   <script defer src="./translate.js?v=20260922-1"></script>
   <script defer src="prayer-finder.js?v=20261229-4"></script>
-  <script defer src="/prayer-scene.js?v=20261229-4"></script>
+  <script defer src="/prayer-scene.js?v=20261229-5"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
-  <script defer src="share.js?v=20261229-4" data-share-mode="page"></script>
+  <script defer src="share.js?v=20261229-5" data-share-mode="page"></script>
 </body>
 </html>
 
