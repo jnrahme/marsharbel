@@ -97,4 +97,19 @@ const colours = async (page, x, y, width, height) => {
   return page.evaluate(async shot => { const img = new Image(); img.src = 'data:image/png;base64,' + shot; await img.decode(); const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0); return Array.from({ length: c.height }, (_, y) => { const d = g.getImageData(0, y, c.width, 1).data; return Array.from({ length: c.width }, (_, x) => [d[x * 4], d[x * 4 + 1], d[x * 4 + 2]]); }); }, shot);
 };
 
-module.exports = { ROUTES, MUTE, unreadable, misplaced, torn, paper, foot, colours };
+// How much of the opening's glass lies on him once we have landed, in per cent: [on skin and leather, on silk]. The pictures of the scene know where he is.
+const onHim = page => page.evaluate(async () => {
+  const { scene } = document.querySelector('.angel-view canvas'), box = s => document.querySelector(s).getBoundingClientRect(); scene.hold(0, 14);
+  const { side, fit: [x, y, w, h] } = scene.state, glass = box('.angel-open .angel-glass'), view = box('.angel-view'), flip = document.documentElement.dir === 'rtl' && side === 'wide', cloth = side === 'tall' ? .5658 : .6121;
+  const read = async name => { window.maps ??= {}; return maps[side + name] ??= await (async () => { const img = await createImageBitmap(await (await fetch(`/media/prayer/angel-${side}-${name}.webp`)).blob()), c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d'); g.drawImage(img, 0, 0); return g.getImageData(0, 0, img.width, img.height); })(); };
+  const kinds = await read('kinds'), robe = await read('robe'), at = (m, u, v) => { const i = (Math.min(m.height - 1, Math.floor(v * m.height)) * m.width + Math.min(m.width - 1, Math.floor(u * m.width))) * 4; return m.data.subarray(i, i + 4); };
+  let n = 0, foot = 0, silk = 0;
+  for (let i = 0; i < 48; i++) for (let j = 0; j < 48; j++) {
+    const left = glass.left + (i + .5) / 48 * glass.width, top = glass.top + (j + .5) / 48 * glass.height; if (top > innerHeight) continue; n++;
+    const u = x + (flip ? 1 - (left - view.left) / view.width : (left - view.left) / view.width) * w, v = y + (top - view.top) / view.height * h; if (u < 0 || u > 1 || v < 0 || v > 1) continue;
+    const k = at(kinds, u, v); if (k[0] + k[1] > 90) foot++; if (v < cloth && at(robe, u, v / cloth)[3] > 128) silk++;
+  }
+  return [foot, silk].map(k => Math.round(k / n * 1000) / 10);
+});
+
+module.exports = { ROUTES, MUTE, unreadable, misplaced, torn, paper, foot, colours, onHim };

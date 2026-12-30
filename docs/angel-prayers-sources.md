@@ -20,19 +20,20 @@ An ellipsis marks a passage that ends or begins inside a sentence of its edition
 
 ## Prayer to the Guardian Angel
 
-- French, Spanish, Portuguese, Italian, German: [Compendium of the Catechism](https://www.vatican.va/archive/ccc/index.htm) (vatican.va), the same words at Vatican News. Portuguese ends with Amém, as the rest of the page.
+- English, French, Spanish, Portuguese, Italian, German: [Compendium of the Catechism](https://www.vatican.va/archive/ccc/index.htm) (vatican.va), the same words at Vatican News. Letter for letter: the Italian has no comma after "custode", the Portuguese ends with "Ámen".
 - Polish: the wording the Polish bishops settled on in 2020, [Akta KEP 32](https://episkopat.pl/files/24.bkt/04/04/242488_HSZP_32_Akta_KEP_2020.pdf), page 105, no. 18, the same as in the Polish Compendium of the Catechism.
 - Arabic: the wording that two Catholic sites publish, [sawtabba.com](https://www.sawtabba.com/pages/prieres/prieressupplementaires/prierepourlangegardien.html) and [fcdj.org](https://www.fcdj.org/ar/prier/post/salat-lel-malak-al-hares). It follows the Latin "Angele Dei".
-- Hindi: [Vatican News in Hindi](https://www.vaticannews.va/hi/prayers/angel-of-god.html). Two forms were put right: "ईश्वर के भले दूत" for "ईश्वर का भला दूत", "उजियाला" for "उंजियाला".
+- Hindi: [Vatican News in Hindi](https://www.vaticannews.va/hi/prayers/angel-of-god.html). Its words exactly, also "ईश्वर का भला दूत" and "उंजियाला"; only the ends of its lines are written as commas.
 - Simplified Chinese: [Vatican News in Chinese](https://www.vaticannews.va/zh/prayers/angel-of-god.html).
 - Thai: no published wording of the Church was found, only forums. This is the site's own translation of the English text, and the source line says so.
 
 ## Prayer to Saint Michael
 
-- French, Spanish, Portuguese, Italian, German: Vatican News ([French](https://www.vaticannews.va/fr/priere/saint-michel-archange.html), [Spanish](https://www.vaticannews.va/es/oraciones/san-miguel-arcangel.html), [Portuguese](https://www.vaticannews.va/pt/oracoes/sao-miguel-arcanjo.html), [Italian](https://www.vaticannews.va/it/preghiere/san-michele-arcangelo.html), [German](https://www.vaticannews.va/de/gebete/heiliger-erzengel-michael.html)).
+- French, Spanish, Portuguese, Italian, German: Vatican News (letter for letter, also "satana" in the Italian; [French](https://www.vaticannews.va/fr/priere/saint-michel-archange.html), [Spanish](https://www.vaticannews.va/es/oraciones/san-miguel-arcangel.html), [Portuguese](https://www.vaticannews.va/pt/oracoes/sao-miguel-arcanjo.html), [Italian](https://www.vaticannews.va/it/preghiere/san-michele-arcangelo.html), [German](https://www.vaticannews.va/de/gebete/heiliger-erzengel-michael.html)).
 - Polish: the traditional wording, [pl.wikipedia.org](https://pl.wikipedia.org/wiki/Modlitwa_do_św._Michała_Archanioła).
 - Arabic: the wording this site publishes at `/ar/prayer-library`, with the vowel signs of one word put right (لِيَزجُرْهُ).
-- Simplified Chinese: the wording published by the [Catholic Diocese of Hong Kong](https://dpcmf.catholic.org.hk/2025/05/22/shengmieerzonglingtianshidaoci/), in simplified characters.
+- Simplified Chinese: the wording published by the [Catholic Diocese of Hong Kong](https://dpcmf.catholic.org.hk/2025/05/22/shengmieerzonglingtianshidaoci/), in simplified characters (牠 becomes 它, 亞孟 becomes 亚孟). One misprint is put right, 遣責 for 譴責 (谴责), and the source line on the page says so.
+- English: the traditional wording that this site publishes in its prayer library. The [worship aid of Saint Elizabeth Ann Seton Parish](https://stelizabethseton.org/wp-content/uploads/2024/06/SES-Worship-AID-B12OT.pdf), page 12, prints the same words with other punctuation. No single official English edition was found.
 - Hindi, Thai: no published wording of the Church was found. These are the site's own translations of the English text, and the source lines say so.
 
 The prayer was added in 1886 to the prayers after Low Mass that Leo XIII had ordered in 1884.

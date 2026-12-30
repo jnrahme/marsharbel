@@ -654,3 +654,11 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - Rule: after every change to `styles.css` run `python3 -m unittest test_design_parity` in `scripts/qa`. It takes a second.
 - Rule: a new scene gets its own marked part (`room:start` to `room:end`, `paper:start` to `paper:end`) with its own colors, functions and pictures in `check_design_parity.py`, and a test that breaks each rule on purpose. Do not widen the rules of the block that happens to be nearby.
 - `!important` counted as another value and slipped through the rule about hidden links. The guard now reads values without it.
+
+## What the independent check of the angel page found (2026-12-30)
+
+- The builders add only translations to `sitemap.xml`. The line of a new English page is written by hand, and without it the page is missing from both sitemaps and from the search of the site as well. `python3 scripts/qa/check_seo.py` says so in a second. Run it before a version is frozen, not only before the merge.
+- Safari gives the old answer to `matchMedia('(min-aspect-ratio: ...)')` while the `resize` event runs. Work that depends on the new shape belongs into the next `requestAnimationFrame`.
+- "The words never stand on him" was checked in the usual windows only. On a small phone on its side the panel covered 44 percent of the foot, on a square window 56. Lay the panel over the mask of the picture and count, in every shape of window.
+- On a slow line all files share the capacity, whatever their priority says. What the first words do not need is asked for after the stylesheet, and the first picture stays below 16 KB.
+- A prayer that names its source agrees with it letter by letter, also in a comma, in "satana" and in "Ámen". A correction is named on the page.

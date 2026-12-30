@@ -16,7 +16,7 @@ A personal memory of the creator of this site, in the owner's own words: drawn a
 
 | File | What it is |
 | --- | --- |
-| `angel-earth-720`, `angel-earth-1200` (avif, webp) | Photograph of the Earth: NASA EPIC camera on DSCOVR, 20 June 2016. The first picture of the page. |
+| `angel-earth-720`, `angel-earth-1200` (avif, webp) | Photograph of the Earth: NASA EPIC camera on DSCOVR, 20 June 2016. The first picture of the page. Windows up to 820 px get the small one (14 KB), so that it comes together with the first words; the journey itself uses the large one. |
 | `angel-moon` (avif, webp) | Photograph of the Moon: NASA/GSFC/Arizona State University, LROC WAC mosaic of the near side, PIA14011. |
 | `angel-tall-*`, `angel-wide-*` | The foot, for upright and for wide windows, made with an image model from the owner's description. `below`: everything but the robe. `robe`: the robe with its edges. `kinds`: skin, leather and ground as red, green and blue. `glow`: the light that leaves the foot, worked out from the picture itself (beams, soft light, light on the ground). |
 | `angel-whole-tall`, `angel-whole-wide` | One calm moment of the scene, for visitors for whom nothing moves. |
@@ -26,11 +26,11 @@ Rights and changes: [photo rights registry](seo/photo-rights-registry.md).
 
 ## The way
 
-1. The Earth stands in the page as an ordinary picture. Words can be read from the first moment. The scene asks for a graphics card only when this picture is there.
+1. The Earth stands in the page as an ordinary picture. Words can be read from the first moment. `angel-start.js` asks for the scene only when the styles are here: on a slow phone the scene would otherwise hold back the first words by a tenth of a second. The scene asks for a graphics card only when this picture is there.
 2. When everything is loaded, the journey runs once: the Earth falls away (to second 2.4), the Moon comes (1.8 to 3.4), we fly into the light on it (3.4 to 4.4) and land (4.4 to 7). Its first picture equals the picture in the page; `flight()` in the script and the rules for `.angel-view img` in the stylesheet use the same numbers.
 3. Whoever reloads or comes back into the middle of the prayers is already there.
 4. `data-eye` on each text (0 to 1) says how far the reader has come. `WAY` holds how far the eye goes to the side, up or down, and how near. It never goes above the upper edge of the picture.
-5. On upright windows the foot takes the whole width and stands above the first words (`measure()`, `fit()`). On wide ones it stands beside them, at the right, or at the left where people read from right to left.
+5. Windows count as wide from 5 : 4 on. On upright ones the foot takes the whole width and stands above the first words (`measure()`, `fit()`); in nearly square ones it is a little smaller, so that the hem stays in sight. On wide ones it stands beside them. The words get exactly the room that he leaves free (`--room` in the stylesheet: the silk begins at 38.5 % of the wide picture, the small toe at 35 %). They stand at the right, or at the left where people read from right to left.
 6. Below its lower edge another piece of the ground goes on (the lowest rows once more, turned round) and grows dark. It holds no sandal: nobody sees a second foot. `fit()` never shows more than the picture holds, also not while we land: its right edge would be drawn out into stripes.
 
 ## Movement and light

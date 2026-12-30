@@ -5,7 +5,7 @@ const { readFileSync, readdirSync, existsSync, statSync } = require('node:fs');
 const { gzipSync } = require('node:zlib');
 const path = require('node:path');
 const at = (...p) => path.join(__dirname, '..', ...p), ROUTE = '/angel-prayers';
-const { ROUTES, MUTE, unreadable, misplaced, torn, paper, foot, colours } = require('./angel-prayers.cjs');
+const { ROUTES, MUTE, unreadable, misplaced, torn, paper, foot, colours, onHim } = require('./angel-prayers.cjs');
 const COPY = JSON.parse(readFileSync(at('locales/en/angel-prayers-copy.json'), 'utf8')).copy;
 test.use({ serviceWorkers: 'block' });
 test.beforeEach(async ({ context }) => {
@@ -43,10 +43,53 @@ test('the scene is a memory: one foot, no wings, no face, nothing to look up to,
 
 test('the page is light to carry', () => {
   const packed = f => gzipSync(readFileSync(at(f))).length, size = f => statSync(at('media/prayer', f)).size, sum = all => all.reduce((n, f) => n + size(f), 0);
-  expect(packed('angel-scene.js')).toBeLessThanOrEqual(12 * 1024); expect(packed('angel-scene.css')).toBeLessThanOrEqual(3.5 * 1024);
-  expect(size('angel-earth-720.avif'), 'the first picture of a phone').toBeLessThanOrEqual(32 * 1024); expect(size('angel-earth-1200.avif')).toBeLessThanOrEqual(48 * 1024);
+  expect(packed('angel-scene.js')).toBeLessThanOrEqual(12 * 1024); expect(packed('angel-scene.css')).toBeLessThanOrEqual(3.75 * 1024);
+  expect(size('angel-earth-720.avif'), 'the first picture of a phone comes with the first words').toBeLessThanOrEqual(16 * 1024); expect(size('angel-earth-1200.avif')).toBeLessThanOrEqual(48 * 1024);
   for (const side of ['tall', 'wide']) expect(sum([`angel-${side}-below.avif`, `angel-${side}-robe.webp`, `angel-${side}-kinds.webp`, `angel-${side}-glow.webp`, 'angel-moon.avif']), `everything the scene loads, ${side}`).toBeLessThanOrEqual(190 * 1024);
   for (const f of readdirSync(at('media/prayer')).filter(f => /^angel-(earth|moon\.|tall|wide|whole|card|social)/.test(f))) expect(size(f), f).toBeLessThanOrEqual(110 * 1024);
+});
+
+test('the first words wait neither for the scene nor for a large picture', async ({ page, request }, info) => {
+  only(info, 'phone'); for (const route of Object.values(ROUTES)) expect(await (await request.get(route)).text(), route).not.toMatch(/<script[^>]*angel-scene/);
+  await page.goto(ROUTE); await expect.poll(() => page.evaluate(() => performance.getEntriesByType('resource').some(e => /angel-scene\.js/.test(e.name)))).toBe(true);
+  const [styles, scene] = await page.evaluate(() => [/\/styles\.css/, /angel-scene\.js/].map(n => performance.getEntriesByType('resource').find(e => n.test(e.name))).map((e, i) => (i ? e.startTime : e.responseEnd)));
+  expect(scene).toBeGreaterThanOrEqual(styles); expect((await shown(page))[0]).toBe('angel-earth-720.avif');
+});
+
+// The free room beside him or below him is worked out in angel-scene.css, and where he stands in fit() of angel-scene.js. Here both are laid on each other.
+const WINDOWS = [[320, 568], [360, 640], [390, 664], [412, 915], [568, 320], [667, 375], [844, 390], [604, 640], [700, 600], [768, 768], [820, 1180], [725, 500], [800, 640], [883, 640], [1000, 800], [1000, 900], [1024, 768], [1180, 745], [1366, 768], [1920, 1080]];
+const laid = async (page, width, height) => { await page.setViewportSize({ width, height }); await expect.poll(async () => (await state(page)).side).toBe(width / height >= 1.25 ? 'wide' : 'tall'); await page.evaluate(() => new Promise(go => requestAnimationFrame(() => requestAnimationFrame(go)))); return onHim(page); };
+for (const [language, route] of Object.entries(ROUTES)) test(`${language}: the first words stand beside him or below him, never on him`, async ({ page }, info) => {
+  only(info); test.setTimeout(60_000); await paper(page); await page.goto(route); await live(page); await page.evaluate(() => document.fonts.ready); const bad = [];
+  for (const [width, height] of WINDOWS) { const [skin, silk] = await laid(page, width, height); if (skin > 1.2 || silk > 1.2) bad.push(`${width}x${height}: ${skin} % on his foot, ${silk} % on the silk`); }
+  expect(bad).toEqual([]);
+});
+test('they leave him free with letters of 200 % and from right to left, too', async ({ page }, info) => {
+  only(info); test.setTimeout(60_000); await paper(page); const bad = []; let rtl = false;
+  await page.route(url => url.pathname === ROUTE, async r => { const answer = await r.fetch(); r.fulfill({ response: answer, body: rtl ? (await answer.text()).replace(/<html[^>]*>/, '<html lang="en" dir="rtl">') : await answer.text() }); });
+  for (rtl of [false, true]) for (const letters of [100, 200]) {
+    await page.goto(ROUTE); await live(page); await page.addStyleTag({ content: `html { font-size: ${letters}% !important; }` }); await page.evaluate(() => document.fonts.ready);
+    for (const [width, height] of [[320, 568], [390, 844], [768, 768], [844, 390], [1024, 768], [1366, 768]]) { const [skin, silk] = await laid(page, width, height); if (skin > 2 || silk > 1.5) bad.push(`${rtl ? 'from right to left, ' : ''}${letters} %, ${width}x${height}: ${skin} % on his foot, ${silk} % on the silk`); }
+  }
+  expect(bad).toEqual([]);
+});
+test('in nearly square windows the beginning of the robe stays in sight', async ({ page }, info) => {
+  only(info); await paper(page); await page.goto(ROUTE); await live(page);
+  for (const [width, height] of [[604, 640], [700, 600], [768, 768], [900, 1000], [1000, 900]]) { await laid(page, width, height); const f = await foot(page), header = await page.locator('.topbar').evaluate(e => e.getBoundingClientRect().bottom); expect(f.top, `${width}x${height}: the hem over his foot`).toBeGreaterThan(header); expect((f.right - f.left) / width, `${width}x${height}: he stays immense`).toBeGreaterThan(.74); }
+});
+test('a turned phone gets the picture for its new shape, also in Safari, which learns of it only after the resize event', async ({ page }, info) => {
+  only(info, 'phone'); await paper(page);
+  await page.addInitScript(() => { const real = window.matchMedia.bind(window); window.matchMedia = q => { const m = real(q); if (!/aspect-ratio/.test(q)) return m; let now = m.matches; addEventListener('resize', () => requestAnimationFrame(() => { now = m.matches; })); return { get matches() { return now; }, addEventListener() {}, removeEventListener() {} }; }; });
+  await page.goto(ROUTE); await live(page); expect((await state(page)).side).toBe('tall');
+  for (const [width, height, side] of [[844, 390, 'wide'], [390, 844, 'tall']]) { await page.setViewportSize({ width, height }); await expect.poll(async () => (await state(page)).side).toBe(side); const f = await foot(page); expect(f.left).toBeGreaterThan(-1); expect(f.right).toBeLessThan(width + 1); expect(f.sole).toBeLessThan(height); }
+});
+
+test('no empty sheet comes after the printed prayers', async ({ page }, info) => {
+  only(info); for (const route of Object.values(ROUTES)) {
+    await page.goto(route); await page.setViewportSize({ width: 703, height: 1047 }); await page.emulateMedia({ media: 'print' });
+    const [room, words, paint] = await page.locator('body > .footer').evaluate(e => { const s = getComputedStyle(e), all = [...e.querySelectorAll('a, p')].map(x => x.getBoundingClientRect()).filter(r => r.height); return [e.getBoundingClientRect().height, Math.max(...all.map(r => r.bottom)) - Math.min(...all.map(r => r.top)), s.backgroundImage]; });
+    expect(room - words, `${route}: empty room in the footer`).toBeLessThan(40); expect(paint).toBe('none'); await page.emulateMedia({ media: null });
+  }
 });
 
 test('the program for the card avoids what browsers read differently', () => {

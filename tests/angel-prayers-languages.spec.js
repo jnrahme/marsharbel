@@ -1,10 +1,13 @@
 // Praying with the Angels in every language of its registry (Arabic and German wait for a native reader): the words of each catalog, the same place in every language, room for the longest words.
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
 const { ROUTES, misplaced, torn } = require('./angel-prayers.cjs');
 const { site, locales } = require('../locales/registry.json');
 const { bindings } = require('../locales/en/angel-prayers-master-bindings.json');
 const catalog = l => require(`../locales/${l}/angel-prayers-master-copy.json`), ENGLISH = catalog('en');
+const social = page => page.locator('meta[property="og:locale:alternate"]').evaluateAll(all => all.map(e => e.content).sort()), others = l => Object.keys(ROUTES).filter(k => k !== l).map(k => locales[k].ogLocale).sort();
 const plain = s => s.replace(/[\u2066-\u2069]/g, '').replace(/\s+/g, ' ').trim();
 const inMain = bindings.filter(b => b.kind === 'text' && b.selector.startsWith('#main-content'));
 const languages = Object.entries(ROUTES).slice(1);
@@ -34,6 +37,7 @@ for (const [language, route] of languages) {
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', site + route);
     const named = Object.fromEntries(await page.locator('link[rel=alternate][hreflang]').evaluateAll(all => all.map(e => [e.hreflang, e.href])));
     expect(named).toEqual({ ...Object.fromEntries(Object.entries(ROUTES).map(([l, r]) => [l, site + r])), 'x-default': site + ROUTES.en });
+    expect(await social(page), 'social networks are told of the languages that exist, and of no other').toEqual(others(language));
     await expect(page.locator('#sc-language-select')).toHaveCount(1); await expect(page.locator('#sc-language-select')).toHaveValue(language);
     expect((await page.locator('#sc-language-select option:enabled').evaluateAll(all => all.map(o => o.value))).sort()).toEqual(Object.keys(ROUTES).sort());
     // No barrier for keyboard or screen reader.
@@ -56,6 +60,17 @@ for (const [language, route] of languages) {
     }
   });
 }
+
+test('search engines and the search of this site know the page in every language', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'runs once'); await page.goto(ROUTES.en); expect(await social(page)).toEqual(others('en'));
+  const file = f => readFileSync(join(__dirname, '..', f), 'utf8'), pages = file('sitemap.xml'), pictures = file('sitemap-images.xml');
+  for (const [l, route] of Object.entries(ROUTES)) {
+    const place = `<loc>${site + route}</loc>`; expect(pages.split(place), `sitemap.xml: ${route}`).toHaveLength(2);
+    expect(pictures.split(place), `sitemap-images.xml: ${route}`).toHaveLength(2); expect(pictures.split(place)[1].split('</url>')[0]).toContain('/media/prayer/angel-');
+    expect(JSON.parse(file(`search-index/${l}.json`)).filter(e => e[0] === route), `search of ${l}`).toHaveLength(1);
+  }
+  await page.locator('.scs-trigger').first().click(); await page.locator('.scs-root input').first().fill('Praying with the Angels'); await expect(page.locator('.scs-root a[href$="/angel-prayers"]').first()).toBeVisible();
+});
 
 test('the language selector leads through all languages and back', async ({ page, request }, info) => {
   test.skip(info.project.name !== 'laptop', 'runs once'); test.setTimeout(90_000);

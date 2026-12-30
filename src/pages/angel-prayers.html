@@ -13,12 +13,10 @@
   {{> ld-webpage-article "{{copy angel-prayers opening.title}}" "https://marsharbel.com/media/prayer/angel-social.jpg" "2026-12-29" "{{copy angel-prayers title}}" "{{copy angel-prayers description}}" "https://marsharbel.com/angel-prayers" "{{copy angel-prayers crumb.home}}" "https://marsharbel.com/" "{{copy angel-prayers crumb.prayer}}" "https://marsharbel.com/prayer-library" "{{copy angel-prayers crumb}}" "https://marsharbel.com/angel-prayers"}}
   <meta name="theme-color" content="#05070c" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:locale:alternate" content="ar_AR" />
   <meta property="og:locale:alternate" content="es_ES" />
   <meta property="og:locale:alternate" content="fr_FR" />
   <meta property="og:locale:alternate" content="pt_BR" />
   <meta property="og:locale:alternate" content="it_IT" />
-  <meta property="og:locale:alternate" content="de_DE" />
   <meta property="og:locale:alternate" content="pl_PL" />
   <meta property="og:locale:alternate" content="hi_IN" />
   <meta property="og:locale:alternate" content="th_TH" />
@@ -57,10 +55,11 @@
     <figure class="angel-memory">
       <div class="angel-sky"><div class="angel-view">
         <picture>
-          <source media="(prefers-reduced-motion: reduce) and (min-aspect-ratio: 1/1), (scripting: none) and (min-aspect-ratio: 1/1)" data-whole="(min-aspect-ratio: 1/1)" srcset="./media/prayer/angel-whole-wide.webp" width="1672" height="988" />
+          <source media="(prefers-reduced-motion: reduce) and (min-aspect-ratio: 5/4), (scripting: none) and (min-aspect-ratio: 5/4)" data-whole="(min-aspect-ratio: 5/4)" srcset="./media/prayer/angel-whole-wide.webp" width="1672" height="988" />
           <source media="(prefers-reduced-motion: reduce), (scripting: none)" data-whole="all" srcset="./media/prayer/angel-whole-tall.webp" width="780" height="1746" />
-          <source type="image/avif" srcset="./media/prayer/angel-earth-720.avif 720w, ./media/prayer/angel-earth-1200.avif 1200w" sizes="(min-aspect-ratio: 1/1) min(89vw, 144vh), 144vw" width="1200" height="1200" />
-          <img src="./media/prayer/angel-earth-1200.webp" srcset="./media/prayer/angel-earth-720.webp 720w, ./media/prayer/angel-earth-1200.webp 1200w" sizes="(min-aspect-ratio: 1/1) min(89vw, 144vh), 144vw" width="1200" height="1200" alt="{{copy angel-prayers picture.alt}}" fetchpriority="high" decoding="async" />
+          <source media="(max-width: 820px)" type="image/avif" srcset="./media/prayer/angel-earth-720.avif" width="1200" height="1200" />
+          <source type="image/avif" srcset="./media/prayer/angel-earth-720.avif 720w, ./media/prayer/angel-earth-1200.avif 1200w" sizes="(min-aspect-ratio: 5/4) min(89vw, 144vh), min(144vw, 144vh)" width="1200" height="1200" />
+          <img src="./media/prayer/angel-earth-1200.webp" srcset="./media/prayer/angel-earth-720.webp 720w, ./media/prayer/angel-earth-1200.webp 1200w" sizes="(min-aspect-ratio: 5/4) min(89vw, 144vh), min(144vw, 144vh)" width="1200" height="1200" alt="{{copy angel-prayers picture.alt}}" fetchpriority="high" decoding="async" />
         </picture>
         <canvas aria-hidden="true"></canvas>
       </div></div>
@@ -129,6 +128,6 @@
   <script defer src="translate.js?v=20260922-1"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
   <script defer src="share.js?v=20261002-share-2" data-share-mode="page"></script>
-  <script defer src="/angel-scene.js"></script>
+  <script defer src="/angel-start.js"></script>
 </body>
 </html>

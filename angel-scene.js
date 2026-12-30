@@ -108,7 +108,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   // Pictures are laid on the card one by one, with a breath between them.
   const picture = src => fetch(src).then(r => (r.ok ? r.blob() : Promise.reject(Error(src)))).then(b => createImageBitmap(b, { premultiplyAlpha: 'premultiply' }));
   const load = name => picture(`/media/prayer/angel-${name}.avif`).catch(() => picture(`/media/prayer/angel-${name}.webp`)), breath = () => new Promise(go => requestAnimationFrame(() => setTimeout(go, 0)));
-  const shape = matchMedia('(min-aspect-ratio:1/1)'), sideOf = () => (shape.matches ? 'wide' : 'tall'), rest = ms => new Promise(go => setTimeout(go, ms));
+  const shape = matchMedia('(min-aspect-ratio:5/4)'), sideOf = () => (shape.matches ? 'wide' : 'tall'), rest = ms => new Promise(go => setTimeout(go, ms));
   const NAMES = FRAG.match(/\bu[A-Z]\w*(?=[,;[])/g).filter((k, i, all) => all.indexOf(k) === i);
   async function build() {
     const fast = gl.getExtension('KHR_parallel_shader_compile'), p = gl.createProgram();
@@ -136,7 +136,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     tex.forEach(t => gl.deleteTexture(t)); tex = fresh; side = want;
   }
   async function heaven() { // Earth and Moon for the way here. The Earth is already on the page. Without them we begin at his foot.
-    if (time >= WAY_IN) return; const all = await Promise.all([picture(first.currentSrc), load('moon')]).catch(() => null); if (over) return;
+    if (time >= WAY_IN) return; const all = await Promise.all([load('earth-1200'), load('moon')]).catch(() => null); if (over) return;
     if (all && /angel-earth/.test(first.currentSrc)) { await built; const wide = all.map(i => i.width), fresh = []; for (const [i, img] of all.entries()) { fresh.push(paint(img, 4 + i)); await breath(); if (over) return; } sky.forEach(t => gl.deleteTexture(t)); sky = fresh; size = wide; } else time = WAY_IN;
   }
   let leaf = null;
@@ -167,7 +167,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   function measure() { const r = title?.getBoundingClientRect(), h = view.clientHeight; stand = r && h ? clamp((r.top + scrollY - 20) / h, .5, .74) : .7; }
   function fit(p, land = 1) {
     const f = PLATES[side], a = W / H, A = f.w / f.h, [dx, dy, near] = eye(p), z = near * (1 + .01 * sin(max(0, time - WAY_IN) * .16)), tall = side === 'tall', wide = f.foot[1] - f.foot[0], first = smooth(1 - p / .09);
-    const most = tall ? 1.26 * a / A : min(.985, 1.12 * a / A), there = min(most, (tall ? wide / .955 : min(.934, 1.05 * a / A)) / z), w = there + (min(most, there / .84) - there) * (1 - land), h = w * A / a, x = tall ? (f.foot[0] + f.foot[1] - w) / 2 : min(.985, f.foot[1] + .03 * w) - w, y = tall ? f.sole - (stand * first + .7 * (1 - first)) * h : max((1 - h) * .62, f.sole + .02 - h);
+    const most = tall ? 1.26 * a / A : min(.985, 1.12 * a / A), there = min(most, (tall ? max(wide / .955, min(.985, .96 * a)) : min(.934, 1.05 * a / A)) / z), w = there + (min(most, there / .84) - there) * (1 - land), h = w * A / a, x = tall ? (f.foot[0] + f.foot[1] - w) / 2 : min(.985, f.foot[1] + .03 * w) - w, y = tall ? f.sole - (stand * first + .7 * (1 - first)) * h : max((1 - h) * .62, f.sole + .02 - h);
     return [clamp(x + dx, 0, .985 - w), clamp(y + dy - .09 * (1 - land), 0, max(0, (tall ? 1.26 : 1.05) - h)), w, h];
   }
   function draw() {
@@ -224,7 +224,8 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   hear(calm, 'change', () => { still = calm.matches; if (still) halt(); else wake(); });
   hear(document, 'visibilitychange', wake); hear(window, 'pageshow', wake); hear(window, 'pagehide', e => { if (!e.persisted) end(); });
   hear(window, 'beforeprint', () => { printing = true; }); hear(window, 'afterprint', () => { printing = false; wake(); });
-  hear(window, 'resize', () => { if (!gl || over) return; if (view.clientHeight) measure(); if (sideOf() !== asked) dress().then(() => { if (still && ready) halt(); wake(); }, end); else if (still && ready) halt(); });
+  hear(window, 'resize', () => requestAnimationFrame(() => {
+    if (!gl || over) return; if (view.clientHeight) measure(); if (sideOf() !== asked) dress().then(() => { if (still && ready) halt(); wake(); }, end); else if (still && ready) halt(); }));
   eyes.observe(view); ears.observe(root, { attributeFilter: ['class'] }); if (still) whole();
   const foot = () => { // Where his foot stands in the window.
     const f = PLATES[side], [x, y, w, h] = fit(shown), l = (f.foot[0] - x) / w, r = (f.foot[1] - x) / w, back = rtl && side === 'wide';
@@ -232,7 +233,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   };
   canvas.scene = { hold(p, t) { held = true; shown = p; time = t; draw(); }, step(dt) { held = true; step(dt); }, free() { held = false; wake(); }, end, where, get state() { return { ready, drawing: !!raf, shown, time, fine, W, H, side, over, way: WAY_IN, fit: lie, foot: side && W ? foot() : null }; } };
   const begin = () => first.decode().catch(() => {}).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { shownFirst = true; wake(); })));
-  if (document.readyState === 'complete') begin(); else hear(window, 'load', begin);
+  const loaded = go => { if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); }; loaded(begin);
 
   // The same prayer stays before the reader when the phone is turned and when a page left behind is opened again.
   let place = null, wide = innerWidth, quiet = 0, own = false;
@@ -243,5 +244,5 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   for (const t of ['wheel', 'touchmove', 'keydown']) addEventListener(t, () => { own = true; quiet = 0; }, { passive: true }); // Whoever moves on is not taken back.
   let paper = 0; addEventListener('beforeprint', () => { paper = scrollY; }); addEventListener('afterprint', () => { setTimeout(() => scrollTo({ top: paper, behavior: 'instant' }), 120); }); // The sheet is shorter than the page.
   addEventListener('pagehide', () => { try { history.replaceState({ ...history.state, angel: [...spot(), innerWidth] }, ''); } catch { /* the browser's own memory is enough */ } });
-  if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward' && history.state?.angel) addEventListener('load', () => document.fonts.ready.then(() => setTimeout(() => { if (scrollY < 40 || history.state.angel[2] !== innerWidth) { place = history.state.angel; back(); } }, 120)), { once: true });
+  if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward' && history.state?.angel) loaded(() => document.fonts.ready.then(() => setTimeout(() => { if (scrollY < 40 || history.state.angel[2] !== innerWidth) { place = history.state.angel; back(); } }, 120)));
 })();

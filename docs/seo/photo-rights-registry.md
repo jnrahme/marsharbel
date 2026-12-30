@@ -517,7 +517,7 @@ The files `media/prayer/angel-tall-*`, `angel-wide-*`, `angel-whole-*`, `angel-c
 - Subject: the Earth, sunlit side, Africa and the Near East in the middle.
 - Photograph: NASA EPIC camera on the DSCOVR spacecraft, 20 June 2016, 10:02 UTC, image `epic_RGB_20160620100701` (enhanced colour).
 - Source: https://epic.gsfc.nasa.gov/archive/enhanced/2016/06/20/png/epic_RGB_20160620100701.png
-- Rights: NASA image, not subject to copyright in the United States ([NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)). Named on the page as "NASA EPIC". No endorsement is implied.
+- Rights: NASA image, not subject to copyright in the United States ([NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)). Named on the page as "NASA EPIC Team", as the team asks for ([about EPIC](https://epic.gsfc.nasa.gov/about)). No endorsement is implied.
 - Changes: cut to the disc, evening side and a thin rim of air added.
 
 ### media/prayer/angel-moon (avif, webp; added 2026-12-29)

@@ -49,6 +49,17 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
     expect(errors).toEqual([]); await end();
   });
 
+  test('a turned phone and a turned tablet get the picture for their new shape', async ({}, info) => {
+    for (const [size, other] of [[PHONE, [844, 390]], [WIDE, [768, 1024]]]) {
+      const { page, errors, end } = await open(info, size), first = [size.viewport.width, size.viewport.height];
+      for (const [width, height] of [other, first]) {
+        await page.setViewportSize({ width, height }); await expect.poll(() => page.evaluate(() => document.querySelector('.angel-view canvas').scene.state.side), { timeout: 8000 }).toBe(width / height >= 1.25 ? 'wide' : 'tall');
+        await expect.poll(() => page.evaluate(() => { const { foot, W, H } = document.querySelector('.angel-view canvas').scene.state; return !!foot && foot.left > -2 && foot.right < innerWidth + 2 && foot.sole > 0 && foot.sole < innerHeight && Math.abs(W / H - innerWidth / innerHeight) < .02; }), { timeout: 8000, message: `${width}x${height}: his foot is whole` }).toBe(true);
+      }
+      expect(errors).toEqual([]); await end();
+    }
+  });
+
   test('the skin shines and keeps its form', async ({}, info) => {
     const { page, end } = await open(info, PHONE);
     const flat = await page.evaluate(async () => {
