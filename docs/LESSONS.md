@@ -638,6 +638,12 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - Rule: a new scene gets its own marked part (`room:start` to `room:end`, `paper:start` to `paper:end`) with its own colors, functions and pictures in `check_design_parity.py`, and a test that breaks each rule on purpose. Do not widen the rules of the block that happens to be nearby.
 - `!important` counted as another value and slipped through the rule about hidden links. The guard now reads values without it.
 
+## Focus that nobody asked for (2026-12-30)
+
+- A dialog that closes gives the focus back by itself to whatever had it when it opened. The store then focused the button of an earlier sheet, although the present one had come by its address. Nobody saw it until the page began to follow the focus: in Safari it jumped several screens back. Rule: remember who opened something together with its address, use it only at that address, forget it after closing. Whoever adds a scroll to a focus tries every way in and out, also a direct link after an earlier sheet.
+- On the way back in the history Chrome shows the place of the address for some pictures before a script restores the old one. Restore it in the first frame, not when the closing movement is over; with less motion the browser moves the page once more after `popstate`, so the later correction stays, too.
+- Weigh files the way the test does: `gzipSync(file)` without a level is 20 to 60 bytes more than level 9.
+
 ## Arabic letters that nobody sees at home (2026-12-30)
 
 - The Arabic letter files of the live site (`-v3`) are not in this repository. On every local server Arabic titles therefore stand in the letters of the computer, on the old page and on the new one alike. The prayer rooms named only Latin fonts for their titles, and 20 Arabic titles would have gone live in Times New Roman. No picture and no test showed it.
