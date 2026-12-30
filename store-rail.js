@@ -219,15 +219,8 @@
     send = new IntersectionObserver(l => {
       if (!l.some(e => e.isIntersecting)) return;
       send?.disconnect();
-      const script = document.createElement('script'); script.src = '/store-rack.js?v=1'; script.onload = draw; script.onerror = () => { if (!settled) plain(); }; document.head.append(script); setTimeout(script.onerror, 6000);
+      const script = document.createElement('script'); script.src = '/store-rack.js?v=3'; script.onload = draw; script.onerror = () => { if (!settled) plain(); }; document.head.append(script); setTimeout(script.onerror, 6000);
     }, { rootMargin: '900px 0px' });
     send.observe(section);
   };
 })();
-
-window.storeColors = (piece, color) => {
-  if (!color) return [];
-  const tone = color.toLowerCase().replaceAll(' ', '_');
-  const tag = tone.includes('_') ? tone : 'tone_' + tone;
-  return piece.pictures.filter(url => url.includes('-' + tag + '-'));
-};
