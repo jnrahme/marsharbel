@@ -581,7 +581,9 @@ void main(){
       } else {
         g.hx = spacing * d;
         g.hz = -.165 * edge;
-        g.scale = 1 - .307 * edge;
+        // As the eye closes in on the cap, keep the two longer pieces
+        // inside the rail. Neither waist nor sleeve should meet the heading.
+        g.scale = 1 - (.307 + .205 * ease(.52, .365, spacing)) * edge;
         g.yaw = g.spin + change - sign(d) * .59 * edge;
       }
     }
@@ -668,7 +670,7 @@ void main(){
         wave = garden ? .015 * pulse(t - (pull ? .04 : .47)) + .002 * clamp(turnV, -2, 2) : 0;
       }
       const piece = items[ahead()].kind;
-      const gap = garden ? (piece === 'toddler' ? .615 : .528) : piece === 'caps' ? .418 : piece === 'pants' ? .525 : .594;
+      const gap = garden ? (piece === 'toddler' ? .615 : .528) : piece === 'caps' ? .365 : piece === 'pants' ? .525 : .594;
       spacing = quiet ? gap : mix(spacing, gap, 1 - exp(-6 * dt));
       const middle = frame_.x + frame_.w / 2;
       span = max(.38, (min(middle, box.width - middle, words.right - middle) - (phone ? 17 : 28)) * cam.z / F);

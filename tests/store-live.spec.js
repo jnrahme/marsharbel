@@ -872,6 +872,12 @@ for (const [label, size] of [['phone',PHONE], ['laptop',WIDE]]) for (const hash 
         for (const n of neighbours) {
           expect.soft(n.angle,piece).toBeLessThanOrEqual(40);
           expect.soft(n.free,piece).toBeGreaterThanOrEqual(1/3);
+          // The camera travels closest for the cap. The joggers must
+          // clear its visor and retain both legs alongside the panel.
+          if (piece === 'caps' && n.side < 0 || piece === 'pants' && n.side > 0) {
+            expect.soft(n.overlap,piece).toBe(0);
+            expect.soft(n.free,piece).toBeGreaterThan(.75);
+          }
         }
       }
     } finally { await at.end(); }
@@ -920,13 +926,16 @@ function visibleNeighbours(e) {
     const middle = mask(0);
     return Array.from(slots).filter(([x])=>x).sort((a,b)=>a[0]-b[0]).map(([x,angle])=>{
       const side = Math.sign(x), total = mask(side,true).reduce((a,b)=>a+b,0);
-      const free = mask(side).reduce((sum,v,i)=>{
+      const pixels = mask(side);
+      const overlap = pixels.reduce((sum,v,i)=>sum + v*middle[i],0);
+      const free = pixels.reduce((sum,v,i)=>{
         if (!v || middle[i]) return sum;
         const x = (i%width+.5)*r.width/width + r.left, y = (Math.floor(i/width)+.5)*r.height/height+r.top;
         if (y<0 || y>innerHeight || boxes.some(b=>b.left<x && x<b.right && b.top<y && y<b.bottom)) return sum;
         return sum+1;
       },0);
-      return {side,angle:+angle.toFixed(2),free:+(free/total).toFixed(3)};
+      // A subpixel shift between the two masks can add a few edge samples.
+      return {side,angle:+angle.toFixed(2),overlap,free:+Math.min(1,free/total).toFixed(3)};
     });
   } finally { gl.drawElements=draw; gl.clearColor(...clear); e.wardrobe.paint(); }
 }
