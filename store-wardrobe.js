@@ -112,7 +112,7 @@
   }
 
   const MAX = min(innerWidth, innerHeight) < 600 ? 720 : 1080;
-  async function picture(src) { // Decoded away from the page, never larger than it is shown. Whoever asks for it closes it again.
+  async function picture(src) {
     // Direct visits compile immediately. Slow scenery must not hold the page's load event.
     if (document.readyState !== 'complete') await new Promise(go => addEventListener('load', go, { once: true }));
     const img = new Image(); img.src = src; await img.decode(); return img;
@@ -137,7 +137,7 @@
     const PEG = .136, N = count, RING = garden ? .80 : .66, STEP = 2 * PI / N, FLOOR = garden ? -1.12 : -1.024, WALL = -1.62, EYE = 3.6;
     const L = unit(garden ? [.42, .56, .34] : [-.62, .60, .60]), SUN = garden ? [1.16, 1.06, .88] : [1.06, .84, .60], SKY = garden ? [.70, .74, .80] : [.46, .49, .56], GROUND = garden ? [.50, .50, .38] : [.42, .34, .27];
 
-    // The room may be golden; on the clothes the light is neutral and adds up to one, so every colour at rest is the colour of its photograph.
+    // Keep neutral lighting on the prints.
     const PURE = garden ? { uSun: [1.10, 1.07, 1.02], uSky: [.56, .58, .62], uGround: [.42, .435, .45] } : { uSun: [.88, .855, .82], uSky: [.51, .53, .57], uGround: [.41, .42, .425] };
 
     // ---- Shaders
@@ -343,7 +343,7 @@ void main(){
   room*=1.-.34*hid*(low?1.:.55);
   vec3 lightOn=vec3(1.10,.80,.50)*.86*sun*(1.-hid)*nl;
   vec3 col=alb*(lightOn+vec3(.87,.83,.81)*room*(low?1.:.95+.05*n.y));
-  if(low){ // Polished by a hundred years of feet: it mirrors what stands on it, more at a flat angle, less in the joints.
+  if(low){ // Grazing reflection on polished stone.
     vec3 e=normalize(c-p);float fr=.05+.95*pow(1.-max(0.,e.y),4.),rub=rise(.45,.72,a.a),away=clamp(length(p.xz-vec2(0.,-.66))*.5,0.,1.);vec2 g0=gl_FragCoord.xy*uBox.yw+r*vec2(.05,.10);vec4 z=vec4(0.);
     for(int i=0;i<10;i++){float t=float(i)*2.3999632+spin(gl_FragCoord.xy);z+=texture(uGlass,g0+vec2(cos(t)*.35,sin(t))*sqrt((float(i)+.5)/10.)*(.006+.020*away));}z/=10.;
     col=mix(col,z.rgb/max(z.a,.01),z.a*clamp(fr*1.9,0.,.62)*rub*(1.-.5*sun));
@@ -383,7 +383,7 @@ void main(){
   c=mix(c,vec3(dot(c,vec3(.38,.46,.16))),.10+.09*sin(at.x*17.));
   o=vec4(pow(max(c,0.),vec3(1./2.2))*k.a,k.a)*stay;}
 }`];
-    // Three small butterflies: two wings that fold, on a wandering way from flower to flower.
+    // Butterflies
     const FLY = [COMMON + `
 in vec2 q;in vec4 seed;uniform vec4 uSpan;out vec2 w;out float tone,near_;
 void main(){float n=floor(seed.w*7.),T=uTime*(.55+.12*n)+n*17.,rest=rise(.55,.95,sin(T*.31+n*2.));vec3 c=vec3(mix(uSpan.x,uSpan.y,.16+.30*n+.10*sin(T*.37+n))*3.2+.16*sin(T*.9)+.07*sin(T*2.3),-.74+.13*n+.17*sin(T*.63)+.05*sin(T*1.9)-.10*rest,.42-.22*n+.26*sin(T*.29));
@@ -589,7 +589,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       n.hit = d;
       return n;
     }
-    function wear(g, kind, photos, { key, twirl, single, source }) { // photos: [seen from the front of the stand, seen from behind] as bitmaps; either may be missing.
+    function wear(g, kind, photos, { key, twirl, single, source }) { // Front and back arrive separately.
       const old = g.kind && !g.gone && (g.kind === kind || kind !== 'caps' && g.kind !== 'caps') && g.art.some(Boolean), main = photos.find(Boolean);
       const bare = tone(main, kind === 'caps');
       if (!bare) return false;
@@ -636,7 +636,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       const bend = sin(PI * g.swap) ** 2;
       g.yaw = g.spin + (g.single ? .96 * sin(a) + .58 * bend * cos(a) : a + .58 * bend);
     }
-    function settle(g) { // At once where it belongs.
+    function settle(g) {
       const n = g.net; if (!n) return; const c = cos(g.yaw), s = sin(g.yaw), la = cos(g.lean), lb = sin(g.lean);
       for (let i = 0; i < n.n; i++) { const X = n.rest[i * 2], Y = n.rest[i * 2 + 1], x = X * la - Y * lb, y = X * lb + Y * la; g.p[i * 4] = g.o[i * 3] = g.hx + x * c + n.depth[i] * s; g.p[i * 4 + 1] = g.o[i * 3 + 1] = g.hy + y; g.p[i * 4 + 2] = g.o[i * 3 + 2] = g.hz - x * s + n.depth[i] * c; }
       g.fresh = true;
@@ -762,7 +762,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       }
       gl.viewport(0, 0, W, H); gl.clear(gl.DEPTH_BUFFER_BIT); e = eye(false);
       gl.disable(gl.DEPTH_TEST); put(P.room, { ...e, uFeet: -turnAt * STEP + sway(), uBox: [(frame_.x + frame_.w / 2) / box.width, garden ? 1 - (frame_.y + frame_.h * 1.026) / box.height : 1 / W, box.width / box.height, garden ? T.wide || 1 : 1 / H] }); draw(M.page); gl.enable(gl.DEPTH_TEST);
-      if (T.flora) { // First the shadows of the flowers on the meadow; the flowers themselves stand in front of and behind the clothes.
+      if (T.flora) { // Petal shadows first.
         bind(12, T.flora); fresh = still() ? 1 : min(1, fresh + 1 / 50); const f = { uSpan: [-(frame_.x + frame_.w / 2) / F, (box.width - frame_.x - frame_.w / 2) / F, far_, H], uGust: time - gust, uFresh: fresh, uCard: min(1.1, words.right / box.width) };
         put(P.flora, { ...e, ...f, uDark: 1 }); put(P.fly, { ...e, ...f }); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST); draw(M.flora, M.flora.times); if (!still()) { put(P.fly, {}); draw(M.fly, M.fly.times); } gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); // Butterflies pass behind the clothes, never over a print.
       }
@@ -774,27 +774,47 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       if (!still() && apart < .6) { put(P.mote, { ...e, uSun: SUN, uBox: [0, 0, 0, 0] }); draw(M.page, M.motes); }
       gl.disable(gl.BLEND); gl.depthMask(true); onPaint?.();
     }
+    // Positive trial = time before a cut. Negative = testing a recovery.
+    let level = 0, limit = 0, trial = 0, fast = 0, skip = false, gain = false, threshold = .024;
+    function quality(next, before = 0) {
+      level = next; fine = [1, .71, .5][level];
+      busy = level > 0;
+      trial = before; fast = 0; skip = true;
+    }
+    function pace(avg) {
+      if (skip) {
+        // Remember an immediate gain at half the pixels, then measure a clean
+        // interval without the allocation before making another change.
+        skip = false; gain = level === 1 && trial > 0 && avg < trial * .88;
+        return;
+      }
+      const before = trial; trial = 0;
+      if (before < 0 && avg < .042 && avg < -before * 1.12) threshold = .042;
+      if (before > 0 && avg > before * .88 && avg < .042) {
+        // A 30 Hz display cap persists even with half the pixels.
+        threshold = .042; limit = 0; quality(level - 1);
+      } else if (avg > (level ? .042 : threshold) && level < 2) {
+        if (before < 0) limit = level + 1;
+        quality(level + 1, avg);
+      } else if (avg < .036 && level > limit && (!gain || avg < .021)) {
+        if (++fast >= (avg < .021 ? 4 : 8)) quality(level - 1, -avg);
+      } else fast = 0;
+    }
     function frame(t) {
       raf = 0; if (dead || !seen_ || document.hidden || !ready) { last = 0; return; }
       const gap = last ? (t - last) / 1000 : 1 / 60; last = t;
-      if (gap < 1) {
-        was += min(gap, .1); tick++;
-        if (tick >= 22 || was > .55) {
-          const avg = was / tick;
-          if (avg > .022) { busy = true; fine = max(.64, fine * .85); }
-          else if (avg < .018) { fine = min(1, fine + .04); if (fine === 1) busy = false; }
-          tick = was = 0;
-        }
+      if (gap > 0) {
+        was += min(gap, .2);
+        if (++tick >= 32 || was > 1.1) { pace(was / tick); tick = was = 0; }
       }
-      // Two callbacks can share a timestamp. Advecting with zero dt poisons the
-      // velocity estimate and all neighbours of the first free point.
+      // A repeated timestamp would divide the velocity estimate by zero.
       const elapsed = min(gap, .046), steps = gap <= 0 ? 0 : busy && gap < .023 ? 1 : 2;
       for (let i = 0; i < steps; i++) step(min(.023, elapsed / steps));
       if (steps) for (const g of items) g.hand = null;
       paint(); if (!still() && (awake > 0 || canvas.closest('.is-live'))) wake(); else last = 0; // Not while the photograph of the page is shown instead.
     }
     const wake = (t = 0) => { awake = max(awake, t); if (!raf && ready && seen_ && !dead) raf = requestAnimationFrame(frame); };
-    function aim() { // Where the eye stands: the whole piece in its frame, or near its print.
+    function aim() {
       const g = items[ahead()], k = KINDS[g.kind || 'denim'], high = (k.low - k.top) * k.size, wide = g.kind === 'pants' ? .62 : g.kind === 'baby' ? .80 : garden ? .84 : .96;
       let mid = -(k.drop + high / 2) + (garden ? .20 : .045), span = max((high + (garden ? .62 : .235)) / frame_.h, wide / frame_.w);
       if (g.kind === 'caps') { mid = -.216 - PEG; span = max(.91 / frame_.h, 1 / frame_.w); }
@@ -862,7 +882,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     return api;
   };
 
-  // ---- The page and its live clothes. The photograph in the page says what is chosen; the canvas follows it.
+  // ---- Follow the page selection
   function live(section) {
     const stage = section.querySelector('.collection-stage'), garden = section.id === 'kids', select = section.querySelector('select'), flip = section.querySelector('.collection-flip'), buttons = [...section.querySelectorAll('.collection-pieces button')];
     const all = section.collectionViews.map(i => ({ ...i.dataset, src: i.getAttribute('src') })); // The page keeps the whole list; the picture in the stage changes.
@@ -874,7 +894,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     section.prepend(canvas); if (getComputedStyle(canvas).position !== 'absolute') { canvas.remove(); return; } // Without its styles it would push the page apart.
     const api = window.scWardrobe(canvas, { garden, count: garden ? designs.length : kinds.length, still: () => calm.matches, covered: () => section.classList.contains('is-photo'), onLost: plain, onPaint: check, onReady() { shown = true; follow(); } });
     if (!api) { canvas.remove(); return; }
-    function plain() { // Back to the page as it was, whatever ended the scene. Once.
+    function plain() {
       if (end.signal.aborted) return;
       end.abort(); cancelAnimationFrame(resize); shown = false; asked++; clearTimeout(late); clearTimeout(gaps); watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo'); canvas.remove(); delete section.wardrobe; api?.destroy();
     }
@@ -887,7 +907,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       section.classList.remove('is-live');
     }
     function right() { const { piece, pattern, view } = now(), g = api.front; return view === 'model' || g.key === `${piece}/${pattern}` && g.stands && g.sides[side(piece, pattern, view)] && (g.aligned || !returning && !stage.classList.contains('is-enlarged')); }
-    function check() { // The photograph of the page gives way only to a garment that shows what is chosen. A slow or missing picture brings the photograph back.
+    function check() {
       if (!shown) return;
       // A frame can observe the new preference before the media change is delivered.
       if (paper.matches || calm.matches || navigator.connection?.saveData) return watch();

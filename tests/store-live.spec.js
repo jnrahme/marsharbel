@@ -1700,3 +1700,60 @@ test('a cotton tee stays below its hook on the way from Found to Always', async 
     expect(motion.low).toBeGreaterThan(.40);
   } finally { await at.end(); }
 });
+
+// Advance the real renderer with a phone clock. For the load-sensitive case
+// only a reduction to about half the pixels unlocks the next display beat.
+for (const [mode, seconds] of [['capped',9], ['slow',18], ['loading',14], ['fast',4]]) {
+  test('the cloth resolution follows a ' + mode + ' phone clock', async ({}, info) => {
+    test.setTimeout(60000);
+    const at = await open(info, PHONE, 'kids', { before: () => {
+      const frame = requestAnimationFrame;
+      let last = -1, clock = 0;
+      window.requestAnimationFrame = fn => frame(t => {
+        if (last !== t) {
+          last = t;
+          const m = window.phoneClock;
+          let gap = 1000 / 60;
+          if (m) {
+            if (m.mode === 'capped') gap = 1000 / 30;
+            if (m.mode === 'loading' && m.time < 3000) gap = 60;
+            if (m.mode === 'slow') gap = (m.canvas.width / m.width) ** 2 < .56 ? 30 : 60;
+            m.time += gap;
+          }
+          clock += gap;
+        }
+        fn(clock);
+      });
+    } });
+    try {
+      await expect.poll(async () => (await seen(at)).length, { timeout:10000 }).toBe(7);
+      const changes = await at.section.evaluate(async (e, [mode,seconds]) => {
+        const canvas = e.querySelector('canvas');
+        const m = window.phoneClock = { mode, canvas, time:0, width:canvas.width };
+        const changes = [];
+        do {
+          const {fine, busy} = e.wardrobe.state;
+          if (changes.at(-1)?.fine !== fine || changes.at(-1)?.busy !== busy)
+            changes.push({ ms:Math.round(m.time), fine, busy, pixels:+((canvas.width / m.width) ** 2).toFixed(2) });
+          await new Promise(requestAnimationFrame);
+        } while (m.time < seconds * 1000);
+        return changes;
+      },[mode,seconds]);
+      console.log('clock',mode,JSON.stringify(changes));
+      const full = { fine:1, busy:false, pixels:1 };
+      expect(changes[0]).toMatchObject(full);
+      if (mode === 'fast') return expect(changes).toHaveLength(1);
+      expect(changes[1].pixels).toBeGreaterThan(.45);
+      expect(changes[1].pixels).toBeLessThan(.56);
+      expect(changes[1].busy).toBe(true);
+      if (mode === 'slow') {
+        expect(changes.at(-1).busy).toBe(true);
+        expect(changes.at(-1).pixels).toBeLessThan(.56);
+        expect(changes.at(-1).ms).toBeLessThan(6500);
+      } else {
+        expect(changes.at(-1)).toMatchObject(full);
+        if (mode === 'capped') expect(changes).toHaveLength(3);
+      }
+    } finally { await at.end(); }
+  });
+}
