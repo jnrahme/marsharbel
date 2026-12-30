@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "daily-prayer-admin.html",
-  "masterSha256": "06ad9a3916bb773b681f7ef1d2610c937e524efd3ef2ecb3b6a8f6beed62cd0e",
+  "masterSha256": "9c8756496a35f3b7a9d803daef7935bcf577c8a0a351bdcab5cf06a2938a2cd1",
   "sourceRevision": "95efd9e7",
   "bindings": [
     {
