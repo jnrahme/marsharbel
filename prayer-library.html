@@ -111,8 +111,9 @@
       .pv-stage:not([data-frame]) .pv-still-saint { clip-path: ellipse(60% 48% at 50% 7.5%); }
     }
     @media screen and (prefers-reduced-motion: reduce) {
-      /* Even a .01ms transition delays inherited type and size queries in Firefox. */
-      html, body, main, .prayer-valley, .prayer-valley * { transition: none !important; }
+      /* Even .01ms can delay inherited type in Firefox and keep a section
+         background at the previous window width for one frame in Chromium. */
+      html, body, main, .prayer-valley, .prayer-valley *, .prayer-valley ~ .section::before { transition: none !important; }
     }
   </style>
   <link rel="stylesheet" href="/prayer-valley.css?v=20261230-12" />

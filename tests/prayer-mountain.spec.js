@@ -188,6 +188,15 @@ for (const lang of languages) for (const percent of [100, 200]) {
     await expect(page.locator('.pv-head .share-trigger')).toBeVisible();
     await expect(page.locator('.pv-bless-btn')).toBeHidden();
     await expect(page.locator('.pv-invitation')).toBeVisible();
+    // A full-width section background can still have the old inset for
+    // one frame. Waiting for the photograph to decode misses that overflow.
+    await page.evaluate(() => {
+      window.resizeOverflows = [];
+      addEventListener('resize', () => {
+        const width = document.documentElement.scrollWidth;
+        if (width > innerWidth + 1) window.resizeOverflows.push([innerWidth, width]);
+      });
+    });
     for (const [width, height] of sizes) {
       if (info.project.name === 'phone' && width > 480) continue;
       await page.setViewportSize({ width, height });
@@ -211,6 +220,7 @@ for (const lang of languages) for (const percent of [100, 200]) {
         expect.soft(await page.evaluate(archFaults), [lang, width, percent, open].join(' / ')).toEqual([]);
       }
     }
+    expect(await page.evaluate(() => window.resizeOverflows), 'viewport and page widths at resize').toEqual([]);
   });
 }
 
