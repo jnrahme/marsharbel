@@ -25,6 +25,9 @@ test('the initial picture, script and stylesheet stay within budget', () => {
     expect(preload).toContain('rel="preload"');
     expect(preload).toContain('media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)"');
   }
+  const initial = ['prayer-scene.js', 'prayer-scene.css', 'prayer-well.js'];
+  const bytes = initial.reduce((sum, path) => sum + gzipSync(readFileSync(file(path))).length, 0);
+  expect(bytes).toBeLessThan(12955 + 4091 + 60000);
   expect(gzipSync(readFileSync(file('prayer-scene.js'))).length).toBeLessThan(13000);
   expect(gzipSync(readFileSync(file('prayer-scene.css'))).length).toBeLessThan(4096);
 });
@@ -61,12 +64,21 @@ function coveredTrails({ ar, caves }) {
   return [...hits];
 }
 
+// Begin a new visit or return from Amen without changing any scene classes.
+function prayerCompleted(done) {
+  if (done) sessionStorage.setItem('scPrayerWell', JSON.stringify({
+    date: new Date().toDateString(), page: '/saint-charbel-prayer-for-anxiety', seen: done === 'seen'
+  }));
+  else sessionStorage.removeItem('scPrayerWell');
+  document.dispatchEvent(new Event('visibilitychange'));
+}
+
 function measure(open) {
   const $ = s => document.querySelector(s);
   const box = e => e.getBoundingClientRect();
   const art = box($('.pv-art')), stage = box($('.pv-stage')), photo = $('.pv-plate');
   const details = $('.pv-blessing');
-  details.open = open;
+
   const problems = [];
   const heading = $('.pv-head'), links = [...document.querySelectorAll('.pv-cave')].filter(e => e.offsetWidth);
   const overlay = getComputedStyle(heading).position === 'absolute';
@@ -88,16 +100,16 @@ function measure(open) {
   if (art.height < 220 || art.width < innerWidth - 1 || stage.height < art.height || box($('.pv-caption')).top < box($('.pv-stage')).bottom - 1) problems.push('collapsed stage');
   if (document.documentElement.scrollWidth > innerWidth + 1) problems.push('page overflow');
   if ($('.pv-verse').checkVisibility() !== open) problems.push('verse');
-  const items = [$('.topbar'), $('.pv-head .kicker'), $('.pv-head h1'), ...links, $('.pv-bless-btn')];
+  const items = [$('.topbar'), $('.pv-head .kicker'), $('.pv-head h1'), ...links, $(open ? '.pv-verse' : '.pv-invitation')];
   const share = $('.pv-head .share-trigger');
   if (share) items.push(share);
-  if (open) items.push($('.pv-verse'));
-  const saint = box($('.pv-still-saint'));
-  if (!saint.width || !$('.pv-still-saint').naturalWidth || !$('.pv-still-rim img').naturalWidth) problems.push('missing saint or stones');
+  if ($('.pv-bless-btn').offsetWidth) items.push($('.pv-bless-btn'));
+  const saint = box($(open ? '.pv-still-saint' : '.pv-pool'));
+  if (!saint.width || (open ? !$('.pv-still-saint').naturalWidth : !!$('.pv-still-saint')) || !$('.pv-still-rim img').naturalWidth) problems.push('missing saint or stones');
   if (!photo.checkVisibility({ visibilityProperty: true, opacityProperty: true })) problems.push('hidden landscape');
   // The bottom of the transparent cutout is intentionally buried behind the rim.
   const body = { left: saint.left, right: saint.right, top: saint.top, bottom: Math.min(art.bottom, saint.top + saint.height * .56) };
-  const boxes = [['saint', body]];
+  const boxes = open ? [['saint', body]] : [];
   if (body.top < art.top || body.left < 0 || body.right > innerWidth || body.bottom <= body.top) problems.push('cropped saint');
   for (const e of items) {
     const b = box(e), name = e.dataset.wide || e.className || e.tagName;
@@ -151,7 +163,8 @@ for (const lang of ['en', 'ar']) for (const percent of [100, 200]) {
     await page.evaluate(() => document.fonts.ready);
     if (lang === 'ar') await expect(page.locator('.pv-verse cite')).toContainText('\u20666:24-26\u2069');
     await expect(page.locator('.pv-head .share-trigger')).toBeVisible();
-    await expect(page.locator('.pv-bless-btn')).toHaveAccessibleName(lang === 'en' ? 'Receive a blessing' : 'نَلْ بركة');
+    await expect(page.locator('.pv-bless-btn')).toBeHidden();
+    await expect(page.locator('.pv-invitation')).toBeVisible();
     for (const [width, height] of sizes) {
       if (info.project.name === 'phone' && width > 480) continue;
       await page.setViewportSize({ width, height });
@@ -168,6 +181,8 @@ for (const lang of ['en', 'ar']) for (const percent of [100, 200]) {
         expect.soft(await page.evaluate(coveredTrails, { ar, caves }), lang + ' ' + width).toEqual([]);
       }
       for (const open of [false, true]) {
+        await page.evaluate(prayerCompleted, open && 'seen');
+        if (open) await page.locator('.pv-still-saint').evaluate(i => i.decode());
         const result = await page.evaluate(measure, open);
         expect.soft(result, [lang, width, percent, open].join(' / ')).toEqual({ width, scale: percent * .16, problems: [] });
         expect.soft(await page.evaluate(archFaults), [lang, width, percent, open].join(' / ')).toEqual([]);
@@ -176,21 +191,18 @@ for (const lang of ['en', 'ar']) for (const percent of [100, 200]) {
   });
 }
 
-test('the native blessing opens and closes without JavaScript', async ({ browser, baseURL }) => {
+test('without JavaScript the empty well and the ordinary verse are both available', async ({ browser, baseURL }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false, serviceWorkers: 'block', baseURL, viewport: { width: 390, height: 844 } });
   try {
     await local(ctx);
     const page = await ctx.newPage();
     for (const path of [route, '/ar' + route]) {
       await page.goto(path);
-      await visibleSaint(page);
-      const summary = page.locator('.pv-blessing summary');
-      await expect(summary).toHaveAccessibleName(path === route ? 'Receive a blessing' : 'نَلْ بركة');
-      await expect(page.locator('.pv-verse')).toBeHidden();
-      await summary.click();
-      await expect(page.locator('.pv-verse')).toBeInViewport({ ratio: 1 });
-      await summary.press('Enter');
-      await expect(page.locator('.pv-verse')).toBeHidden();
+      await expect(page.locator('.pv-still-saint,.pv-canvas')).toHaveCount(0);
+      await expect(page.locator('.pv-pool')).toBeVisible();
+      await expect(page.locator('.pv-invitation')).toBeVisible();
+      await expect(page.locator('.pv-verse')).toBeVisible();
+      await expect(page.locator('.pv-bless-btn')).toBeHidden();
     }
   } finally { await ctx.close(); }
 });
@@ -232,16 +244,17 @@ function instrument({ parallel = false, save = false, held = false, replay = fal
         if (name === 'getShaderParameter') glState.events.push('blocking shader query');
         if (name === 'getProgramParameter') {
           if (args[1] === 'complete') return glState.ready;
-          if (args[1] === 'ACTIVE_UNIFORMS') return replay ? 3 : 1;
+          if (args[1] === 'ACTIVE_UNIFORMS') return replay ? 4 : 1;
           glState.queries.push(glState.links);
           if (busy || !glState.ready) glState.events.push('blocking link query');
           busy = true; setTimeout(() => { busy = false; }, 0);
           return true;
         }
-        if (name === 'getActiveUniform') return { name: ['uCam', 'uLamps', 'uFocus'][args[1]] };
+        if (name === 'getActiveUniform') return { name: ['uCam', 'uLamps', 'uFocus', 'uSteps'][args[1]] };
         if (replay) {
           if (name === 'getUniformLocation') return args[1];
           if (name === 'uniform4fv' && args[0]) glState[args[0]] = args[1];
+          if (name === 'uniform2fv' && args[0] === 'uSteps') glState.stream = [...args[1]];
           if (name === 'bufferSubData') glState.pending = args[2];
           if (name === 'drawElementsInstanced') glState.people = glState.pending.slice(0, args[4] * 12);
         }
@@ -319,11 +332,9 @@ test('leaving the page cancels a flight, and a restored page starts clean', asyn
   await moving(page);
 });
 
-test('only a visible mountain draws, and a blessing raises the hand', async ({ page }) => {
+test('only a visible mountain draws and a first visit has no blessing control', async ({ page }) => {
   await running(page);
-  await page.locator('.pv-bless-btn').click();
-  await expect.poll(() => page.evaluate(() => window.__VALLEY_STATE__.blessing)).toBe(1);
-  await page.locator('.pv-bless-btn').click();
+  await expect(page.locator('.pv-bless-btn')).toBeHidden();
   await expect(page.locator('.pv-verse')).toBeHidden();
   await page.evaluate(() => document.documentElement.classList.add('sc-menu-open'));
   await still(page);
@@ -356,9 +367,10 @@ for (const reason of ['lost', 'forced', 'reduced', 'save']) {
     await expect(page.locator('.pv-canvas')).toHaveCount(0);
     await page.setViewportSize({ width: 481, height: 800 });
     await still(page);
-    await expect(page.locator('.pv-still-saint')).toBeVisible();
+    await expect(page.locator('.pv-still-saint')).toHaveCount(0);
     expect(await page.evaluate(() => [window.__VALLEY_STATE__.live, card.lost, ...Object.values(card.alive).filter(Boolean)])).toEqual([false, 1]);
-    await page.locator('.pv-bless-btn').click();
+    await page.evaluate(prayerCompleted, true);
+    await expect(page.locator('.pv-still-saint')).toBeVisible();
     await expect(page.locator('.pv-verse')).toBeVisible();
   });
 }
@@ -369,6 +381,10 @@ for (const reason of ['forced', 'reduced', 'save']) {
     if (reason === 'forced') await page.emulateMedia({ forcedColors: 'active' });
     if (reason === 'reduced') await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(route);
+    await expect(page.locator('.pv-still-saint')).toHaveCount(0);
+    await expect(page.locator('.pv-pool')).toBeVisible();
+    await expect(page.locator('.pv-verse')).toBeHidden();
+    await page.evaluate(prayerCompleted, true);
     await expect(page.locator('.pv-still-saint')).toBeVisible();
     if (reason === 'reduced') await visibleSaint(page);
     await still(page);
@@ -405,6 +421,7 @@ test('changing shape replaces everything together, including after an obsolete f
 for (const asset of ['mask', 'depth']) {
   test('a failed current ' + asset + ' on resize cannot leave the wrong picture', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript(prayerCompleted, 'seen');
     await running(page);
     const src = '**/valley-wide-' + asset + '.webp';
     await page.route(src, r => r.abort());
@@ -431,7 +448,10 @@ for (const parallel of [false, true]) {
     expect(result.queries).toEqual([5, 5, 5, 5, 5]);
     expect(result.events).toEqual([]);
     expect(result.front).toBe('CW');
-    expect(result.images.filter(x => x === 'premultiply')).toHaveLength(3);
+    expect(result.images.filter(x => x === 'premultiply')).toHaveLength(1);
+    await page.evaluate(prayerCompleted, true);
+    await expect.poll(() => page.evaluate(() => card.queries.length)).toBe(9);
+    expect(await page.evaluate(() => [card.events, card.textures.filter(x => x === 'premultiply').length])).toEqual([[], 3]);
     for (const shader of result.src) {
       expect(shader).not.toMatch(/pow\(\(q\.y-|discard;[\s\S]*?\btexture\(|\btexture\(uDepth/);
     }
@@ -532,7 +552,7 @@ test('a decoded photograph still waits for the page load', async ({ page }) => {
   await page.addInitScript(instrument);
   let release;
   const held = new Promise(resolve => { release = resolve; });
-  await page.route('**/charbel-resting.webp', async r => { await held; await r.continue(); });
+  await page.route('**/valley-*-rim.webp', async r => { await held; await r.continue(); });
   try {
     await page.goto(route, { waitUntil: 'domcontentloaded' });
     await page.locator('.pv-plate').evaluate(i => i.decode());
@@ -639,12 +659,14 @@ async function live(page, width, height, path = route) {
 
 // Use every background pixel in every line box, including the spaces between glyphs.
 // Hide only the ink. Removing the heading itself would also remove its shade.
-async function contrast(page) {
-  const head = page.locator('.pv-head');
+async function contrast(page, well = false) {
+  const block = well ? '.pv-blessing' : '.pv-head';
+  const selector = well ? '.pv-invitation,.pv-verse-text,cite,.pv-bless-btn' : 'h1,.kicker';
+  const head = page.locator(block);
   await head.scrollIntoViewIfNeeded();
-  const lines = await head.evaluate(h => {
+  const lines = await head.evaluate((h, selector) => {
     const origin = h.getBoundingClientRect();
-    return [...h.querySelectorAll('h1,.kicker')].flatMap(e => {
+    return [...h.querySelectorAll(selector)].filter(e => e.offsetWidth).flatMap(e => {
       const s = getComputedStyle(e), range = document.createRange();
       range.selectNodeContents(e);
       const large = parseFloat(s.fontSize) >= (parseFloat(s.fontWeight) >= 700 ? 18.67 : 24);
@@ -653,12 +675,13 @@ async function contrast(page) {
         x: Math.round(b.x - origin.x), y: Math.round(b.y - origin.y), w: Math.floor(b.width), h: Math.floor(b.height)
       }));
     });
-  });
-  const style = await page.addStyleTag({ content: '.pv-head :is(h1,.kicker){color:transparent!important;text-shadow:none!important}' });
+  }, selector);
+  expect(lines.length).toBeGreaterThan(0);
+  const style = await page.addStyleTag({ content: block + ' :is(' + selector + '){color:transparent!important;text-shadow:none!important}' });
   try {
     const results = [];
-    for (let i = 0; i < 3; i++) {
-      const png = (await head.screenshot()).toString('base64');
+    for (let i = 0; i < (well ? 1 : 3); i++) {
+      const png = (await head.screenshot({ scale: 'css' })).toString('base64');
       const samples = await page.evaluate(async ({ png, lines }) => {
         const image = new Image();
         image.src = 'data:image/png;base64,' + png;
@@ -681,9 +704,9 @@ async function contrast(page) {
       }, { png, lines });
       for (const sample of samples) expect(sample.ratio, sample.tag).toBeGreaterThanOrEqual(sample.min);
       results.push(...samples);
-      await page.waitForTimeout(300);
+      if (!well) await page.waitForTimeout(300);
     }
-    expect(new Set(results.map(r => r.tag))).toEqual(new Set(['H1', 'SPAN']));
+    if (!well) expect(new Set(results.map(r => r.tag))).toEqual(new Set(['H1', 'SPAN']));
     return Math.min(...results.map(r => r.ratio));
   } finally { await style.evaluate(s => s.remove()); }
 }
@@ -726,7 +749,7 @@ async function slope(page) {
   return sample(page, await page.screenshot({ clip, scale: 'css' }));
 }
 
-for (const resource of ['plate', 'saint', 'script']) {
+for (const resource of ['plate', 'rim', 'script']) {
   test('warm opening with a late ' + resource + ' keeps the links usable and still', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     if (resource === 'script') await page.route('**/prayer-scene.js*', r => r.abort());
@@ -736,7 +759,7 @@ for (const resource of ['plate', 'saint', 'script']) {
       HTMLImageElement.prototype.decode = function () {
         return this.matches(selector) ? ready.then(() => decode.call(this)) : decode.call(this);
       };
-    }, resource === 'saint' ? '.pv-still-saint' : '.pv-plate');
+    }, resource === 'rim' ? '.pv-still-rim img' : '.pv-plate');
     for (const [width, height, path] of [[390, 844, route], [1366, 768, '/ar' + route]]) {
       await page.setViewportSize({ width, height });
       await page.goto(path);
@@ -766,12 +789,13 @@ for (const resource of ['plate', 'saint', 'script']) {
 }
 
 for (const motion of ['reduce', 'no-preference']) {
-  test('only a manual blessing announces the localized verse once per opening ' + motion, async ({ page }) => {
+  test('only a completed prayer announces the localized verse ' + motion, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: motion });
     await page.addInitScript(instrument, { replay: true });
     for (const path of [route, '/ar' + route]) {
       await page.goto(path);
-      const status = page.locator('.pv-stage > .pv-announcement').and(page.getByRole('status'));
+      await page.evaluate(prayerCompleted, false);
+      const status = page.locator('.pv-announcement').and(page.getByRole('status'));
       await expect(status).toHaveAttribute('aria-live', 'polite');
       await expect(status).toBeEmpty();
       await status.evaluate(el => {
@@ -779,23 +803,25 @@ for (const motion of ['reduce', 'no-preference']) {
         new MutationObserver(() => { if (el.textContent) spoken.push(el.textContent); })
           .observe(el, { childList: true, subtree: true, characterData: true });
       });
+      await page.evaluate(prayerCompleted, true);
+      const verse = await page.locator('.pv-verse').textContent();
       if (motion !== 'reduce') {
-        await page.waitForFunction(() => !!card.step);
-        await page.evaluate(() => { for (let i = 1; i <= 168; i++) card.step(i * 40); });
+        await page.waitForFunction(() => card.step && card.queries.length === 9);
+        await page.evaluate(() => { card.step(500); card.step(8000); });
         expect(await page.evaluate(() => window.__VALLEY_STATE__.blessing)).toBe(1);
         await expect(status).toBeEmpty();
-      }
-      const summary = page.locator('.pv-bless-btn');
-      const verse = await page.locator('.pv-verse').textContent();
-      await summary.focus();
-      for (const key of ['Space', 'Enter']) {
-        await page.keyboard.press(key);
-        await expect(status).toHaveText(verse);
-        await expect(summary).toBeFocused();
-        await page.keyboard.press(key);
+        await page.evaluate(() => card.step(11000));
+        const again = page.locator('.pv-bless-btn');
+        await expect(again).toHaveAccessibleName(path === route ? 'Receive the blessing again' : 'نَلِ البركة من جديد');
+        await again.focus();
+        await page.keyboard.press('Space');
+        await expect(again).toBeFocused();
         await expect(status).toBeEmpty();
+        await page.evaluate(() => { card.step(12000); card.step(22001); });
+        await expect(again).toBeFocused();
       }
-      expect(await page.evaluate(() => spoken)).toEqual([verse, verse]);
+      await expect(status).toHaveText(verse);
+      expect(await page.evaluate(() => spoken)).toEqual(motion === 'reduce' ? [verse] : [verse, verse]);
     }
   });
 }
@@ -812,7 +838,7 @@ test('the moving scene in Firefox and WebKit agrees with Chromium on a phone and
         const first = Date.now();
         const frames = [];
         for (let i = 0; i < 6; i++) {
-          if (i === 1) await page.locator('.pv-bless-btn').click();
+          if (i === 1) await expect(page.locator('.pv-bless-btn')).toBeHidden();
           await page.waitForTimeout(Math.max(0, first + 810 * i - Date.now()));
           const bytes = await page.screenshot({ path: review ? join(review, prefix + '-frame-' + i + '.png') : undefined });
           frames.push(await sample(page, bytes));
@@ -837,9 +863,7 @@ test('the moving scene in Firefox and WebKit agrees with Chromium on a phone and
       await live(page, 320, 568, '/ar' + route);
       await page.addStyleTag({ content: 'html{font-size:200%!important}*{transition:none!important}' });
       await page.evaluate(() => document.fonts.ready);
-      for (const open of [false, true]) {
-        expect(await page.evaluate(measure, open), type.name()).toEqual({ width: 320, scale: 32, problems: [] });
-      }
+      expect(await page.evaluate(measure, false), type.name()).toEqual({ width: 320, scale: 32, problems: [] });
     });
     if (!ran) info.annotations.push({ type: 'unavailable', description: type.name() });
     test.skip(!ran && type === chromium, 'hardware Chromium unavailable');
@@ -1041,18 +1065,12 @@ test('the GPU paints a walking monk, contact shadow, rising hand and lamplight',
     await page.waitForFunction(() => !!window.advancePainting, null, { timeout: 12000 });
     const inspect = ms => page.evaluate(delta => window.advancePainting(delta, true), ms);
     const start = await inspect(0);
-    await page.locator('.pv-bless-btn').click();
-    await page.waitForFunction(() => document.querySelector('.pv-blessing').open);
-    await page.waitForTimeout(60);
-    const hand = [start.hand];
-    for (let i = 0; i < 14; i++) {
-      hand.push(...await page.evaluate(() => Array.from({ length: 4 }, () => window.advancePainting(50).hand)));
-    }
+    await page.evaluate(() => window.advancePainting(2800));
     const approach = await inspect(100), bow = await inspect(2200), hood = await inspect(1375);
     const inside = await inspect(900);
     await page.evaluate(() => window.advancePainting(1600));
     const lit = await inspect(1625);
-    if (process.env.MOUNTAIN_REVIEW) console.log({ start, hand: hand.map(Math.round), approach, bow, hood, inside, lit });
+    if (process.env.MOUNTAIN_REVIEW) console.log({ start, approach, bow, hood, inside, lit });
     expect.soft(start.shadow, 'pixels darkened by the contact shadow').toBeGreaterThan(200);
     expect.soft(start.robe, 'pixels of solid robe against the path').toBeGreaterThan(900);
     expect.soft(approach.x - start.x, 'walks toward his cave').toBeGreaterThan(60);
@@ -1061,11 +1079,6 @@ test('the GPU paints a walking monk, contact shadow, rising hand and lamplight',
     expect.soft(hood.robe, 'hood still visible').toBeGreaterThan(100);
     expect.soft(inside.robe, 'the monk has entered').toBeLessThan(50);
     expect.soft(lit.lamp, 'first doorway warms after the monk enters').toBeGreaterThan(32);
-    expect.soft(hand[22] - hand[0], 'raised hand in pixels').toBeGreaterThan(42);
-    expect.soft(Math.abs(hand.at(-1) - hand[0]), 'hand returns to lap').toBeLessThan(8);
-    const jumps = hand.slice(1).map((y, i) => Math.abs(y - hand[i]));
-    expect.soft(Math.max(...jumps), 'largest step in 50 ms').toBeLessThan(12);
-
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(route);
     await page.waitForFunction(() => !!window.advancePainting, null, { timeout: 12000 });
@@ -1073,6 +1086,22 @@ test('the GPU paints a walking monk, contact shadow, rising hand and lamplight',
     if (process.env.MOUNTAIN_REVIEW) console.log({ phone, later });
     expect(phone.robe, 'solid robe on the phone path').toBeGreaterThan(65);
     expect(phone.x - later.x, 'phone walker moves left towards the door').toBeGreaterThan(5);
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(route);
+    await page.evaluate(prayerCompleted, 'seen');
+    await page.waitForFunction(() => !!window.advancePainting && !document.querySelector('.pv-bless-btn').hidden);
+    await inspect(0);
+    await page.locator('.pv-bless-btn').click();
+    await inspect(0);
+    const hand = [(await inspect(7000)).hand];
+    for (let i = 0; i < 14; i++) {
+      hand.push(...await page.evaluate(() => Array.from({ length: 4 }, () => window.advancePainting(50).hand)));
+    }
+    if (process.env.MOUNTAIN_REVIEW) console.log({ hand: hand.map(Math.round) });
+    expect.soft(hand[22] - hand[0], 'raised hand in pixels').toBeGreaterThan(42);
+    expect.soft(Math.abs(hand.at(-1) - hand[0]), 'hand returns to lap').toBeLessThan(8);
+    const jumps = hand.slice(1).map((y, i) => Math.abs(y - hand[i]));
+    expect.soft(Math.max(...jumps), 'largest step in 50 ms').toBeLessThan(12);
   });
   test.skip(!ran, 'hardware Chromium unavailable');
 });
@@ -1104,7 +1133,8 @@ test('each cave points to its own prayer in the selected language', async ({ pag
       expect(new URL(await link.evaluate(a => a.href)).pathname).toBe(prefix + '/' + slug);
     }
     await page.keyboard.press('Tab');
-    await expect(page.locator('.pv-bless-btn')).toBeFocused();
+    await expect(page.locator('.pv-bless-btn')).toBeHidden();
+    await expect(page.locator('.pv-caves')).not.toContainText('Amen');
   }
 });
 
@@ -1146,7 +1176,7 @@ for (const outcome of ['stop', '204', 'aborted', 'slow']) {
         const stage = el.closest('.pv-stage');
         const observer = new MutationObserver(() => {
           if (window.__VALLEY_STATE__.entering) return;
-          if (['.pv-head h1', '.pv-head .share-trigger', '.pv-bless-btn', '.pv-caves'].every(name =>
+          if (['.pv-head h1', '.pv-head .share-trigger', '.pv-invitation', '.pv-caves'].every(name =>
             stage.querySelector(name).checkVisibility({ opacityProperty: true, visibilityProperty: true }))) {
             observer.disconnect();
             window.reportReturn();
@@ -1276,7 +1306,7 @@ test.describe('a held touch keeps its prayer', () => {
         await expect(link).toHaveText(name);
         expect(new URL(await link.evaluate(a => a.href)).pathname).toBe(href);
         // The deferred Share script follows the scene and may still be waiting.
-        const boxes = () => page.locator('.pv-cave:visible,.pv-bless-btn' + (script ? '' : ',.pv-head .share-trigger')).evaluateAll(list =>
+        const boxes = () => page.locator('.pv-cave:visible,.pv-invitation' + (script ? '' : ',.pv-head .share-trigger')).evaluateAll(list =>
           list.map(e => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(Math.round); }));
         const before = await boxes(), r = await link.boundingBox();
         const x = r.x + r.width / 2, y = r.y + r.height / 2;
@@ -1305,7 +1335,7 @@ test.describe('a held touch keeps its prayer', () => {
   }
 });
 
-for (const failure of ['missing', 'wrong shape', 'wrong rim', 'missing saint']) {
+for (const failure of ['missing', 'wrong shape', 'wrong rim', 'missing rim']) {
   test('initial ' + failure + ' leaves a compact library and never uploads a mixed pair', async ({ page }) => {
     await page.addInitScript(instrument);
     for (const [path, width, height, mode, wrong] of [
@@ -1313,8 +1343,8 @@ for (const failure of ['missing', 'wrong shape', 'wrong rim', 'missing saint']) 
     ]) {
       await page.goto('about:blank');
       await page.setViewportSize({ width, height });
-      const ext = failure === 'wrong rim' ? '-rim.webp' : '.webp';
-      const asset = failure === 'missing saint' ? 'charbel-resting.webp' : 'valley-' + mode + ext;
+      const ext = failure.endsWith('rim') ? '-rim.webp' : '.webp';
+      const asset = 'valley-' + mode + ext;
       await page.route('**/' + asset, r => failure.startsWith('missing') ? r.abort()
         : r.fulfill({ path: file('media/prayer/valley-' + wrong + ext), contentType: 'image/webp' }));
       await page.goto(path);
@@ -1327,8 +1357,8 @@ for (const failure of ['missing', 'wrong shape', 'wrong rim', 'missing saint']) 
       await expect(page.locator('.pv-head .share-trigger')).toBeInViewport();
       expect((await page.locator('.pv-head').boundingBox()).y).toBeLessThan(165);
       await expect(page.locator('.pv-cave:visible')).toHaveCount(width < 480 ? 6 : 12);
-      await page.locator('.pv-bless-btn').click();
-      await expect(page.locator('.pv-verse')).toBeVisible();
+      await expect(page.locator('.pv-invitation')).toBeVisible();
+      await expect(page.locator('.pv-bless-btn')).toBeHidden();
       expect(await page.evaluate(() => [card.links, card.photo || '', card.draws])).toEqual([0, '', 0]);
       const link = page.locator('.pv-cave').first();
       const url = await link.evaluate(a => a.href);
@@ -1474,40 +1504,23 @@ for (const prefix of ['', '/ar']) for (const failure of ['script', 'photograph']
   });
 }
 
-test('the glass blessing stays legible on white and clear of every target', async ({ page }) => {
+test('the invitation and the finished verse are legible over the brightest possible photograph', async ({ page }) => {
+  test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const prefix of ['', '/ar']) {
     await page.goto(prefix + route);
-    await page.locator('.pv-bless-btn').click();
+    await page.addStyleTag({ content: '*{transition:none!important}.pv-art{background:white!important}.pv-art > *{visibility:hidden!important}' });
     for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [900, 600], [1024, 768], [1366, 768]]) {
       await page.setViewportSize({ width, height });
       await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', width > height ? 'wide' : 'tall');
-      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-      const result = await page.locator('.pv-blessing').evaluate(el => {
-        const card = el.getBoundingClientRect(), css = getComputedStyle(el);
-        const art = document.querySelector('.pv-art'), bottom = art.getBoundingClientRect().bottom;
-        const rgb = value => value.match(/[\d.]+/g).map(Number);
-        const lum = values => values.slice(0, 3).reduce((s, c, i) => {
-          const v = c / 255;
-          return s + [0.2126, 0.7152, 0.0722][i] * (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
-        }, 0);
-        const bg = rgb(css.backgroundColor), opacity = bg[3] ?? 1;
-        const white = lum(bg.map(c => opacity * c + (1 - opacity) * 255));
-        const ratios = [...el.querySelectorAll('.pv-verse-text,cite')].map(e => (lum(rgb(getComputedStyle(e).color)) + .05) / (white + .05));
-        const hit = [...document.querySelectorAll('.pv-head,.pv-cave')].filter(e => {
-          const b = e.getBoundingClientRect();
-          return b.width && b.left < card.right && card.left < b.right && b.top < card.bottom && card.top < b.bottom;
-        }).map(e => e.textContent);
-        return { hit, ratios, glass: css.backdropFilter, opacity, inset: bottom - card.top, fade: getComputedStyle(art).maskImage };
-      });
-      expect(result.hit, prefix + width).toEqual([]);
-      expect(Math.min(...result.ratios)).toBeGreaterThanOrEqual(4.5);
-      expect(result.glass).toContain('blur(16px) saturate(1.25)');
-      expect(result.opacity).toBeLessThanOrEqual(.72);
-      if (width < height) {
-        expect(result.fade).toContain('linear-gradient');
-        expect(result.inset, prefix + width).toBeGreaterThan(12);
-        expect(result.inset).toBeLessThan(40);
+      for (const finished of [false, 'seen']) {
+        await page.evaluate(prayerCompleted, finished);
+        await page.evaluate(() => document.fonts.ready);
+        await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+        expect(await page.evaluate(archFaults), prefix + width).toEqual([]);
+        const ratio = await contrast(page, true);
+        if (process.env.MOUNTAIN_REVIEW) console.log('well ink', prefix || 'en', width, finished, ratio);
+        expect(ratio, prefix + width).toBeGreaterThanOrEqual(4.5);
       }
     }
   }
@@ -1605,6 +1618,7 @@ test('sunset changes sides on the unmirrored robe and the elbow uses one painted
   const ran = await withCard(chromium, baseURL, async page => {
     await page.addInitScript(watchPainting);
     await page.setViewportSize({ width: 1366, height: 768 });
+    await page.addInitScript(prayerCompleted, 'seen');
     for (const reducedMotion of ['reduce', 'no-preference']) for (const prefix of ['', '/ar']) {
       await page.emulateMedia({ reducedMotion });
       await page.goto(prefix + route);
@@ -1665,7 +1679,8 @@ test('sunset changes sides on the unmirrored robe and the elbow uses one painted
     await page.waitForFunction(() => !!window.advancePainting);
     await page.evaluate(() => window.advancePainting(0));
     await page.locator('.pv-bless-btn').click();
-    await expect(page.locator('.pv-announcement')).not.toBeEmpty();
+    await expect(page.locator('.pv-announcement')).toBeEmpty();
+    await page.evaluate(() => { window.advancePainting(0); window.advancePainting(7000); });
     const wrist = await page.evaluate(() => {
       window.advancePainting(385);
       return Array.from({ length: 22 }, () => window.advancePainting(10).wrist);
@@ -1747,9 +1762,9 @@ for (const engine of [chromium, webkit]) for (const js of [true, false]) {
         const names = (await page.evaluate(doorways, projection(width, height))).filter(d => d.href);
         expect(names).toHaveLength(height === 600 ? 12 : width <= 768 ? 6 : 7);
         expect(await page.evaluate(archFaults), prefix + ' ' + width).toEqual([]);
-        await page.evaluate(() => document.querySelector('.pv-blessing').open = true);
+        if (js) await page.evaluate(prayerCompleted, 'seen');
         expect(await page.evaluate(archFaults), prefix + ' ' + width + ' open').toEqual([]);
-        await page.evaluate(() => document.querySelector('.pv-blessing').open = false);
+        if (js) await page.evaluate(prayerCompleted, false);
         for (const { id, points, href } of names) {
           for (let i = 0; i < points.length; i++) {
             const [x, y] = points[i];
@@ -1863,5 +1878,213 @@ for (const js of [true, false]) {
         await page.waitForURL(url => url.pathname === href);
       }
     } finally { await ctx.close(); }
+  });
+}
+
+// Stop only the scene clock. Program linking, image decoding, the actual GPU,
+// the photograph and the page compositing remain in the browser.
+function stageClock() {
+  const frame = requestAnimationFrame;
+  window.requestAnimationFrame = fn => fn.name === 'loop' ? (window.paintWell = fn, 999999) : frame(fn);
+}
+const chapter = (page, t) => page.evaluate(t => { paintWell(1000 + t); return window.__VALLEY_STATE__; }, t);
+
+for (const type of [chromium, firefox, webkit]) {
+  test(type.name() + ' paints the journey from one lamp to the blessing on both pictures', async ({ baseURL }, info) => {
+    test.skip(info.project.name !== 'laptop', 'both sizes and directions are covered here');
+    test.setTimeout(160000);
+    const ran = await withCard(type, baseURL, async (page, gpu) => {
+      const files = [];
+      page.on('request', r => {
+        const name = new URL(r.url()).pathname.split('/').pop();
+        if (/^(charbel-(arms|torso|resting)\.webp|prayer-blessing\.js)$/.test(name)) files.push(name);
+      });
+      await page.addInitScript(stageClock);
+      for (const prefix of ['', '/ar']) for (const [width, height] of [[390, 844], [1366, 768]]) {
+        files.length = 0;
+        await page.setViewportSize({ width, height });
+        await page.goto(prefix + route);
+        await page.waitForFunction(() => !!window.paintWell);
+        await page.evaluate(() => { paintWell(30); return document.fonts.ready; });
+        await expect(page.locator('.pv-stage')).toHaveClass(/is-live/);
+        await page.waitForTimeout(550);
+        expect(await page.evaluate(() => [innerWidth, innerHeight])).toEqual([width, height]);
+        expect(files).toEqual([]);
+        await expect(page.locator('.pv-invitation')).toBeVisible();
+        await expect(page.locator('.pv-still-saint')).toHaveCount(0);
+        await expect(page.locator('.pv-bless-btn')).toBeHidden();
+        const review = process.env.MOUNTAIN_REVIEW;
+        const path = [type.name(), prefix ? 'ar' : 'en', width].join('-');
+        async function photograph(mark) {
+          const bytes = await page.screenshot({ scale: 'css',
+            path: review ? join(review, 'images', path + '-well-' + mark + '.png') : undefined });
+          return sample(page, bytes);
+        }
+        const dusk = await photograph('empty');
+        await page.evaluate(prayerCompleted, true);
+        await page.waitForFunction(() => {
+          if (window.times.length !== 9) return false;
+          paintWell(1000); paintWell(1001);
+          return window.__VALLEY_STATE__.well > 0;
+        });
+        expect(files.sort()).toEqual(['charbel-arms.webp', 'charbel-torso.webp', 'prayer-blessing.js']);
+        const timing = await page.evaluate(() => window.times);
+        expect(Math.max(...timing), path + ' synchronous program setup in ms ' + timing.join(', ')).toBeLessThan(50);
+        let previous = dusk;
+        const changes = [];
+        for (const t of [440, 1400, 2420, 3650, 4950, 5930, 7210, 7960, 8760, 10400]) {
+          const state = await chapter(page, t);
+          if (t === 440) expect(state.litCaves).toBe(1);
+          if (t === 3650) {
+            expect(state.turn).toBe(1);
+            expect(state.litCaves).toBeGreaterThan(1);
+            expect(state.litCaves).toBeLessThan(14);
+          }
+          if (t === 4950) {
+            const lit = page.locator(width === 390 ? '[data-tall=T11] span' : '[data-wide=W05] span');
+            await expect(lit).toHaveCSS('color', 'rgb(36, 22, 8)');
+            expect(await lit.evaluate(el => getComputedStyle(el, '::before').opacity)).toBe('0');
+            await lit.click({ trial: true });
+          }
+          if (t === 5930) expect(state.litCaves).toBe(width === 390 ? 14 : 18);
+          if (t === 7960) expect(state.blessing).toBe(1);
+          if (t < 8150) await expect(page.locator('.pv-verse')).toBeHidden();
+          if (t === 8760) {
+            await expect(page.locator('.pv-verse')).toBeVisible();
+            await expect(page.locator('.pv-bless-btn')).toBeHidden();
+          }
+          if (t === 10400) {
+            expect(state.well).toBe(11);
+            await expect(page.locator('.pv-bless-btn')).toBeVisible();
+            await expect(page.locator('.pv-verse')).toBeVisible();
+            await page.waitForTimeout(1200);
+          }
+          const frame = await photograph(t);
+          changes.push(difference(previous, frame));
+          previous = frame;
+        }
+        expect(Math.min(...changes), path + ' visible change at every stage').toBeGreaterThan(.1);
+        expect(difference(dusk, previous), 'night replaces the empty well').toBeGreaterThan(10);
+        expect(await page.evaluate(() => JSON.parse(sessionStorage.scPrayerWell).seen)).toBe(true);
+        if (review) console.log('well frames', gpu, path, 'link ms', Math.max(...timing).toFixed(2), 'changes', changes.map(n => n.toFixed(1)).join('/'));
+        await page.evaluate(prayerCompleted, false);
+      }
+    });
+    test.skip(!ran, 'hardware WebGL2 unavailable');
+  });
+}
+
+async function waitingWell(page, path = route) {
+  await page.addInitScript(instrument, { replay: true });
+  await page.goto(path);
+  await page.waitForFunction(() => !!window.card.step);
+  await page.evaluate(() => card.step(1));
+  await page.evaluate(prayerCompleted, true);
+  await page.waitForFunction(() => {
+    if (card.queries.length !== 9) return false;
+    card.step(100); card.step(101);
+    return window.__VALLEY_STATE__.well > 0;
+  });
+}
+
+test('the remembered prayer lights its own entrance and follows the path to the ring', async ({ page }) => {
+  const data = require('../media/prayer/valley-data.json');
+  await waitingWell(page);
+  const rows = await page.evaluate(() => {
+    const rows = [], mode = document.querySelector('.pv-stage').dataset.frame;
+    let now = 500;
+    for (const a of document.querySelectorAll('.pv-cave')) {
+      const day = a.pathname.endsWith('novena') ? '#day-4' : '';
+      sessionStorage.setItem('scPrayerWell', JSON.stringify({ date: new Date().toDateString(), page: a.pathname + day }));
+      document.dispatchEvent(new Event('visibilitychange'));
+      card.step(now); card.step(now + 440);
+      const lit = [...card.uLamps].filter((v, i) => i % 4 === 3);
+      rows.push({ id: a.dataset[mode], mode, path: a.pathname, lit, start: card.stream.slice(0, 2), end: card.stream.slice(-2),
+        finite: card.stream.every(Number.isFinite) });
+      now += 900;
+    }
+    return rows;
+  });
+  expect(rows).toHaveLength(12);
+  for (const r of rows) {
+    const { caves, ring } = data[r.mode];
+    const index = caves.findIndex(c => c.id === r.id);
+    expect(index, r.path).toBeGreaterThanOrEqual(0);
+    expect(r.lit.filter(x => x > 0)).toHaveLength(1);
+    expect(r.lit[index], r.path).toBeGreaterThan(1);
+    expect(r.finite, r.path).toBe(true);
+    expect(r.start[0]).toBeCloseTo(caves[index].x, 5);
+    expect(r.start[1]).toBeCloseTo(caves[index].y, 5);
+    expect(r.end[0]).toBeCloseTo(ring.cx, 5);
+    expect(r.end[1]).toBeCloseTo(ring.cy - ring.h * .82, 5);
+  }
+});
+
+test('the shared motion switch releases the blessing and Play returns to peace', async ({ page }) => {
+  await page.addInitScript(() => {
+    const calm = new EventTarget();
+    window.scMotion = () => calm;
+    window.calm = value => { calm.matches = value; calm.dispatchEvent(new Event('change')); };
+  });
+  await waitingWell(page);
+  await page.evaluate(() => card.step(4900));
+  await expect(page.locator('.pv-verse')).toBeHidden();
+  await page.evaluate(() => calm(true));
+  await expect(page.locator('.pv-canvas')).toHaveCount(0);
+  await expect(page.locator('.pv-still-saint')).toBeVisible();
+  await expect(page.locator('.pv-verse')).toBeVisible();
+  await expect(page.locator('.pv-bless-btn')).toBeHidden();
+  expect(await page.evaluate(() => [card.lost, ...Object.values(card.alive).filter(Boolean)])).toEqual([1]);
+  await page.evaluate(() => { card.step = null; calm(false); });
+  await page.waitForFunction(() => !!card.step && card.queries.length === 18);
+  expect(await page.evaluate(() => { card.step(5300); return window.__VALLEY_STATE__.well; })).toBe(11);
+  await expect(page.locator('.pv-bless-btn')).toBeVisible();
+  await page.evaluate(() => calm(true));
+  expect(await page.evaluate(() => [card.lost, ...Object.values(card.alive).filter(Boolean)])).toEqual([2]);
+});
+
+test('scrolling away completes the moment without displacing the prayer being read', async ({ page }) => {
+  await waitingWell(page);
+  await page.evaluate(() => card.step(4250));
+  const top = await page.evaluate(() => {
+    const text = document.querySelector('.prayer-finder-card h3');
+    text.scrollIntoView({ behavior: 'instant', block: 'center' });
+    return text.getBoundingClientRect().top;
+  });
+  await expect(page.locator('.pv-verse')).toBeVisible();
+  const after = await page.locator('.prayer-finder-card h3').first().evaluate(el => el.getBoundingClientRect().top);
+  expect(Math.abs(after - top)).toBeLessThan(1.1);
+  await page.evaluate(() => { card.step = null; scrollTo({ top: 0, behavior: 'instant' }); });
+  await page.waitForFunction(() => !!card.step);
+  expect(await page.evaluate(() => { card.step(4800); return window.__VALLEY_STATE__.well; })).toBe(11);
+  await expect(page.locator('.pv-bless-btn')).toBeVisible();
+});
+
+test('a cave chosen during the light still opens when the card is lost', async ({ page }) => {
+  await waitingWell(page, '/ar' + route);
+  await page.evaluate(() => card.step(5050));
+  const link = page.locator(innerCave(page.viewportSize().width));
+  const href = await link.evaluate(a => a.href);
+  await link.click({ noWaitAfter: true });
+  await expect(page.locator('.pv-stage')).toHaveClass(/is-entering/);
+  await page.locator('.pv-canvas').dispatchEvent('webglcontextlost');
+  await expect(page).toHaveURL(href);
+});
+
+function innerCave(width) {
+  return width <= 480 ? '[data-tall=T11]' : '[data-wide=W05]';
+}
+
+for (const failed of ['valley-', 'prayer-blessing.js', 'charbel-arms.webp']) {
+  test('the verse remains available after a failed ' + failed, async ({ page }) => {
+    await page.addInitScript(instrument);
+    await page.addInitScript(prayerCompleted, true);
+    await page.route(url => url.pathname.includes(failed), r => r.abort());
+    await page.goto(route);
+    await expect(page.locator('.pv-verse')).toBeVisible();
+    await expect(page.locator('.pv-bless-btn')).toBeHidden();
+    await expect(page.locator('.pv-canvas')).toHaveCount(0);
+    await expect(page.locator('.pv-cave').first()).toBeVisible();
+    if (failed !== 'valley-') await expect(page.locator('.pv-still-saint')).toBeVisible();
   });
 }

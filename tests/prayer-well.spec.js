@@ -1,0 +1,230 @@
+// Follow the prayer itself rather than forcing a result into the DOM.
+const { test, expect, chromium, webkit, firefox } = require('@playwright/test');
+const key = 'scPrayerWell';
+const languages = ['', '/ar'];
+const prayers = ['the-sick', 'healing', 'anxiety', 'depression', 'family', 'a-miracle', 'students', 'pregnancy', 'addiction']
+  .map(s => '/saint-charbel-prayer-for-' + s).concat(['/saint-charbel-novena', '/saint-charbel-chaplet', '/litany-of-saint-charbel']);
+test.use({ serviceWorkers: 'block' });
+async function local(ctx) {
+  await ctx.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'look' }; });
+  await ctx.route(url => url.hostname !== '127.0.0.1', r => r.abort());
+}
+test.beforeEach(async ({ context }) => local(context));
+function terms(prefix) {
+  return require('../locales/' + (prefix ? 'ar' : 'en') + '/prayer-well.json');
+}
+const entry = prefix => prefix + '/prayer-library#blessing';
+const record = page => page.evaluate(k => JSON.parse(sessionStorage.getItem(k)), key);
+const labels = page => page.locator('.prayer-amen button');
+async function amen(page, prefix = '', index = 0) {
+  const words = terms(prefix);
+  const button = labels(page).nth(index);
+  await expect(button).toHaveAccessibleName(words['well.amen']);
+  await button.focus();
+  await page.keyboard.press(index % 2 ? 'Space' : 'Enter');
+  await expect(button).toBeFocused();
+  const status = page.locator('.prayer-amen [role="status"]').nth(index);
+  await expect(status).toHaveText(words['well.return']);
+  const link = status.getByRole('link', { name: words['well.return'] });
+  await expect(link).toHaveAttribute('href', entry(prefix));
+  await page.keyboard.press(page.context().browser().browserType() === webkit ? 'Alt+Tab' : 'Tab');
+  await expect(link).toBeFocused();
+  return link;
+}
+async function checkEndings(page, prefix, slug) {
+  const path = prefix + (prefix && slug === '/saint-charbel-novena' ? '/novena' : slug);
+  await page.goto(path);
+  const count = path.endsWith('novena') ? 9 : 1;
+  await expect(labels(page)).toHaveCount(count);
+  const ends = await labels(page).evaluateAll(els => els.map(button => {
+    const wrap = button.parentNode, p = wrap.previousElementSibling;
+    const rect = button.getBoundingClientRect();
+    return {
+      last: p?.textContent.trim().slice(-12), element: p?.tagName,
+      day: wrap.closest('[id^=day-]')?.id || '',
+      button: rect.toJSON(), preceding: p.getBoundingClientRect().toJSON(),
+      fits: rect.width >= 44 && rect.height >= 44 && rect.x >= 0 && rect.right <= innerWidth && p.getBoundingClientRect().bottom <= rect.top + 1
+    };
+  }));
+  expect(await record(page)).toBeNull();
+  for (let i = 0; i < count; i++) {
+    const end = ends[i];
+    expect(end.element).toBe('P');
+    expect(end.last).toMatch(prefix ? /آمين[."]*$/ : /Amen[."]*$/);
+    expect(end.day).toBe(count === 9 ? 'day-' + (i + 1) : '');
+    expect(end.fits, path + ' ' + JSON.stringify(end)).toBe(true);
+    await amen(page, prefix, i);
+    expect((await record(page)).page).toBe(path + (end.day ? '#' + end.day : ''));
+  }
+  await page.evaluate(k => sessionStorage.removeItem(k), key);
+}
+for (const prefix of languages) for (const slug of prayers) {
+  test('prayer ends at one keyboard-accessible Amen ' + prefix + slug, async ({ page }) => {
+    await checkEndings(page, prefix, slug);
+  });
+}
+
+for (const prefix of languages) {
+  test('a finished prayer lasts through a visit, expires next day and never crosses a fresh tab ' + (prefix || 'en'), async ({ context, page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(prefix + prayers[1]);
+    await amen(page, prefix);
+    const receipt = await record(page);
+    expect(receipt.seen).toBeFalsy();
+    await page.keyboard.press('Enter');
+    await page.waitForURL('**' + entry(prefix));
+    await expect(page.locator('.pv-still-saint')).toBeVisible();
+    await expect(page.locator('.pv-verse')).toBeVisible();
+    await expect(page.locator('.pv-bless-btn')).toBeHidden();
+    expect((await record(page)).seen).toBe(true);
+    await page.reload();
+    await expect(page.locator('.pv-still-saint')).toBeVisible();
+    await expect(page.locator('.pv-verse')).toBeVisible();
+    const fresh = await context.newPage();
+    try {
+      await fresh.emulateMedia({ reducedMotion: 'reduce' });
+      await fresh.goto(entry(prefix));
+      await expect(fresh.locator('.pv-invitation')).toBeVisible();
+      await expect(fresh.locator('.pv-still-saint')).toHaveCount(0);
+    } finally { await fresh.close(); }
+    await page.clock.setFixedTime(new Date(Date.now() + 86400000));
+    await page.reload();
+    await expect(page.locator('.pv-invitation')).toBeVisible();
+    await expect(page.locator('.pv-still-saint')).toHaveCount(0);
+    await expect(page.locator('.pv-verse')).toBeHidden();
+    expect(await record(page)).toBeNull();
+  });
+}
+
+test('the already-open mountain hears Amen locally, including from a novena day', async ({ page, context }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/prayer-library');
+  const tab = await context.newPage();
+  try {
+    await tab.goto('/ar/novena');
+    await amen(tab, '/ar', 5);
+    await page.bringToFront();
+    await expect(page.locator('.pv-still-saint')).toBeVisible();
+    await expect(page.locator('.pv-verse')).toBeVisible();
+    expect((await record(page)).page).toBe('/ar/novena#day-6');
+  } finally { await tab.close(); }
+});
+
+test('blocked storage or a bare fragment cannot make a figure appear', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'sessionStorage', { get() { throw Error('private'); } });
+  });
+  await page.goto(entry(''));
+  await expect(page.locator('.pv-invitation')).toBeVisible();
+  await expect(page.locator('.pv-still-saint')).toHaveCount(0);
+  await expect(page.locator('.pv-bless-btn')).toBeHidden();
+  await expect(page.locator('.pv-verse')).toBeHidden();
+  await page.locator('.pv-cave').first().click();
+  await expect(labels(page)).toBeVisible();
+});
+
+for (const type of [chromium, firefox, webkit]) {
+  test(type.name() + ' follows the ending, return and still blessing in both directions', async ({ baseURL }, info) => {
+    test.skip(info.project.name !== 'laptop', 'each engine varies the screen itself');
+    test.setTimeout(160000);
+    const browser = await type.launch();
+    try {
+      const ctx = await browser.newContext({ baseURL, serviceWorkers: 'block', reducedMotion: 'reduce' });
+      await local(ctx);
+      const page = await ctx.newPage();
+      const errors = [];
+      page.on('pageerror', e => errors.push(e.message));
+      for (const prefix of languages) {
+        await page.setViewportSize(prefix ? { width: 390, height: 664 } : { width: 1366, height: 768 });
+        await page.goto(entry(prefix));
+        await expect(page.locator('.pv-invitation')).toBeVisible();
+        const paths = await page.locator('.pv-cave').evaluateAll(els => els.map(a => a.pathname));
+        expect(paths).toEqual(prayers.map(slug => prefix + (prefix && slug.endsWith('novena') ? '/novena' : slug)));
+        for (const slug of prayers) await checkEndings(page, prefix, slug);
+        await page.goto(prefix + prayers[2]);
+        const link = await amen(page, prefix);
+        await link.click();
+        await page.waitForURL('**' + entry(prefix));
+        await expect(page.locator('.pv-still-saint')).toBeVisible();
+        await expect(page.locator('.pv-verse')).toBeVisible();
+        await expect(page.locator('.pv-canvas')).toHaveCount(0);
+        await page.evaluate(k => sessionStorage.removeItem(k), key);
+      }
+      expect(errors).toEqual([]);
+    } finally { await browser.close(); }
+  });
+}
+
+for (const prefix of languages) {
+  test('the last spoken line leaves the reader focused and Amen voluntary ' + (prefix || 'en'), async ({ page }) => {
+    await page.addInitScript(() => {
+      window.spoken = [];
+      Object.defineProperty(window, 'speechSynthesis', { value: {
+        cancel() {}, getVoices: () => [],
+        speak(utterance) { window.spoken.push(utterance); }
+      } });
+      window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+    });
+    await page.goto(prefix + prayers[1]);
+    const reader = page.locator('.read-aloud-btn');
+    await expect(labels(page)).toBeVisible();
+    await reader.press('Enter');
+    await expect(reader).toHaveAttribute('aria-pressed', 'true');
+    const parts = await page.evaluate(() => {
+      for (let i = 0; i < spoken.length && i < 500; i++) spoken[i].onend();
+      return spoken.map(u => u.text);
+    });
+    expect(parts.length).toBeGreaterThan(2);
+    expect(parts.length).toBeLessThan(500);
+    expect(parts.join(' ')).not.toContain(terms(prefix)['well.return']);
+    await expect(reader).toHaveAttribute('aria-pressed', 'false');
+    await expect(reader).toBeFocused();
+    expect(await record(page)).toBeNull();
+    await amen(page, prefix);
+  });
+}
+
+test('local midnight empties an open well without a reload', async ({ page }) => {
+  await page.clock.install({ time: new Date(2026, 9, 1, 23, 58) });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(prayers[0]);
+  await amen(page);
+  await page.keyboard.press('Enter');
+  await page.waitForURL('**' + entry(''));
+  await expect(page.locator('.pv-still-saint')).toBeVisible();
+  await page.clock.fastForward(125000);
+  await expect(page.locator('.pv-still-saint')).toHaveCount(0);
+  await expect(page.locator('.pv-invitation')).toBeVisible();
+  await expect(page.locator('.pv-verse')).toBeHidden();
+  expect(await record(page)).toBeNull();
+});
+
+test('without WebGL the painted figure loads only after a real Amen', async ({ page }) => {
+  const files = [];
+  page.on('request', r => {
+    const path = new URL(r.url()).pathname;
+    if (/\/charbel-(arms|torso|resting)\.webp|\/prayer-blessing\.js/.test(path)) files.push(path);
+  });
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return type === 'webgl2' ? null : get.call(this, type, ...args);
+    };
+  });
+  await page.goto(entry(''));
+  await expect(page.locator('.pv-pool')).toBeVisible();
+  await expect(page.locator('.pv-still-saint')).toHaveCount(0);
+  expect(files).toEqual([]);
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.pv-art')).toBeHidden();
+  await page.emulateMedia({ media: 'screen' });
+  await page.locator('.pv-cave').first().click();
+  const link = await amen(page);
+  await link.click();
+  await page.waitForURL('**' + entry(''));
+  await expect(page.locator('.pv-verse')).toBeVisible();
+  await expect(page.locator('.pv-still-saint')).toBeVisible();
+  await page.locator('.pv-still-saint').evaluate(el => el.decode());
+  await expect(page.locator('.pv-bless-btn')).toBeHidden();
+  expect(files).toEqual(['/media/prayer/charbel-resting.webp']);
+});
