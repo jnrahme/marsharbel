@@ -18,6 +18,7 @@ const PRECACHE_URLS = [
 const sharedCode = new Map([
   ['/app.js', ['']],
   ['/menu-words.js', ['']],
+  ['/angel-start.js', ['']],
   ['/angel-scene.js', ['']],
   ['/translate.js', ['20260922-1', '20261002-share-2']],
   ['/nav.js', ['20260922-1', '20261002-share-2']],

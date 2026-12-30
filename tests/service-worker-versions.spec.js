@@ -120,7 +120,8 @@ test.describe('scripts and styles in the service worker', () => {
 
   test('returning readers use the new motion scripts and styles even with obsolete offline copies', async ({ page }) => {
     await open(page, '/history');
-    const old = ['/translate.js?v=20260922-1', '/app.js', '/styles.css?v=20260922-1', '/home.css?v=20261003-1',
+    const scenes = ['/angel-start.js', '/angel-scene.js', '/letters-globe.js?v=2'];
+    const old = [...scenes, '/translate.js?v=20260922-1', '/app.js', '/styles.css?v=20260922-1', '/home.css?v=20261003-1',
       '/menu-words.js', '/vigil.js?v=1', '/nav.js?v=20260922-1'];
     await page.evaluate(async urls => {
       const cache = await caches.open((await caches.keys()).find(k => k.startsWith('st-charbel-pwa-')));
@@ -128,6 +129,7 @@ test.describe('scripts and styles in the service worker', () => {
         headers: { 'Content-Type': 'application/javascript', ETag: '"obsolete"' }
       }));
     }, old);
+    await page.evaluate(paths => Promise.all(paths.map(async url => (await fetch(url)).text())), scenes);
     await open(page, '/');
     await expect(page.locator('.sc-motion')).toBeVisible();
     await page.locator('.sc-motion').click();
