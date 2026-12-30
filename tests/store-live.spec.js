@@ -1240,12 +1240,14 @@ test('the background reaches the end of both cards at 320 with double type', asy
   } finally { await at.end(); }
 });
 
-test('returning phone strip hides real lettering behind the bar and gap in Firefox, day and night', async ({}, info) => {
-  test.skip(!fs.existsSync(firefox.executablePath()), 'browser unavailable');
+for (const engine of [firefox, chromium]) test('returning phone strip hides real lettering behind the bar and gap in ' + engine.name(), async ({}, info) => {
+  test.skip(!fs.existsSync(engine.executablePath()), 'browser unavailable');
   test.setTimeout(90000);
-  await withBrowser(firefox, async by => {
-    for (const [width,height] of [[320,480],[390,844]]) {
-      const at = await open(info, {viewport:{width,height}, deviceScaleFactor:2, hasTouch:true}, 'kids', { by, before: atRest });
+  await withBrowser(engine, async by => {
+    const sizes = [[568,320],[844,390]];
+    if (engine === firefox) sizes.push([320,480],[390,844]);
+    for (const [width,height] of sizes) {
+      const at = await open(info, {viewport:{width,height}, deviceScaleFactor:2, hasTouch:true, isMobile:engine === chromium}, 'kids', { by, before: atRest });
       try {
         const { page, section } = at;
         await page.keyboard.press('Shift');
@@ -1262,7 +1264,10 @@ test('returning phone strip hides real lettering behind the bar and gap in Firef
         await expect(strip).toBeVisible();
         const rect = await strip.boundingBox();
         expect(rect.y).toBeGreaterThan(55);
-        const clip = { x:20, y:Math.round(rect.y)-8, width:width-40, height:Math.round(rect.height)+4 };
+        const bar = await page.locator('#sc-bar .nav').boundingBox();
+        const y = Math.ceil(bar.y + bar.height);
+        const clip = { x:Math.ceil(rect.x)+20, y, width:Math.floor(rect.width)-40, height:Math.round(rect.y+rect.height)-4-y };
+        expect(await page.evaluate(() => [innerWidth,innerHeight])).toEqual([width,height]);
         const image = async hidden => {
           await text.evaluate((el, hide) => { el.style.visibility = hide ? 'hidden' : 'visible'; }, hidden);
           return (await page.screenshot({clip})).toString('base64');
