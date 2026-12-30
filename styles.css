@@ -3703,7 +3703,8 @@ html[dir="rtl"] > body:not(.layout-open, .travel-page, .eucharistic-world, .is-s
 /* Each family has its own sky. Prayer: one still shaft from above that falls on the words. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(.prayer-page, :has(> .section > .prayer-grid)) > .hero { --light: linear-gradient(90deg, rgba(255, 247, 227, 0) 22%, rgba(255, 247, 227, .5) 40%, rgba(255, 247, 227, .85) 50%, rgba(255, 247, 227, .5) 60%, rgba(255, 247, 227, 0) 78%), radial-gradient(calc(var(--sun) * 44) calc(var(--sun) * 26) at 50% -6%, #fff7e3 20%, rgba(255, 247, 227, .7) 44%, rgba(255, 247, 227, 0) 80%); }
 /* Until the letters of the title have come, others of the same width keep its lines. */
-@font-face { font-family: 'Room Title'; font-weight: 100 900; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('LiberationSerif-Bold'), local('Tinos Bold'), local('Times New Roman'), local('Liberation Serif'); size-adjust: 92.6%; } /* The bold cut by its name: browsers do not agree on what to make of the plain one. */
+@font-face { font-family: 'Room Title'; font-weight: 100 900; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('LiberationSerif-Bold'), local('Tinos Bold'), local('Times New Roman'), local('Liberation Serif'); size-adjust: 91.5%; } /* The bold cut by its name: browsers do not agree on what to make of the plain one. 91.5% is the middle of all 65 titles in Latin letters. */
+@font-face { font-family: 'Room Label'; font-weight: 100 900; src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Helvetica-Bold'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'); size-adjust: 93.3%; }
 @font-face { font-family: 'Room Title Android'; src: local('Noto Serif'), local('NotoSerif'), local('Droid Serif'); size-adjust: 80%; }
 /* Prayer pages open inside a cave of prayer: dark, quiet rock for the title, and a lamp before the cross. This is the finished still picture;
    prayer-room.js strikes the lamp. Narrow windows: title, picture, then the words on the ivory page. Wide windows: the words stand in the room, on glass.
@@ -3744,10 +3745,12 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
     > .prayer-room canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
     [dir="rtl"] &::after { transform: scaleX(-1); }
     > :where(:not(.prayer-room)) { grid-column: 1; margin-block: 0 1rem; }
-    > .kicker { position: relative; z-index: 1; grid-row: 1; justify-self: start; margin-block: 0; font-size: .8125rem; line-height: 1.4; color: #e6c98d; --theme-line: rgba(211, 178, 110, .5); text-shadow: 0 1px 1rem rgba(10, 8, 6, .8); }
-    > h1 { position: relative; font-family: 'Cormorant Garamond', 'Room Title', 'Room Title Android', serif; grid-row: 2; max-width: none; padding-inline-end: max(0px, 100% - 16ch); margin-block: 1rem calc(1.25rem + var(--see) + 4.5rem - var(--room-overlap)); font-size: clamp(min(2.5rem, 15.5vw), 4.6vw, 4rem); line-height: 1.04; color: #fff7e3; text-shadow: 0 1px 1rem rgba(10, 8, 6, .8); }
+    > .kicker { position: relative; z-index: 1; grid-row: 1; justify-self: start; margin-block: 0; font-family: Manrope, 'Room Label', "Segoe UI", sans-serif; font-size: .8125rem; line-height: 1.4; color: #e6c98d; --theme-line: rgba(211, 178, 110, .5); text-shadow: 0 1px 1rem rgba(10, 8, 6, .8); }
+    > h1 { position: relative; font-family: 'Cormorant Garamond', 'Room Title', 'Room Title Android', serif; grid-row: 2; max-width: none; --column: 7.58em; padding-inline-end: max(0px, 100% - var(--column)); margin-block: 1rem calc(1.25rem + var(--see) + 4.5rem - var(--room-overlap)); font-size: clamp(min(2.5rem, 15.5vw), 4.6vw, 4rem); line-height: 1.04; color: #fff7e3; text-shadow: 0 1px 1rem rgba(10, 8, 6, .8); }
+    :root:is(:lang(ar), :lang(hi), :lang(th), :lang(zh)) & > h1 { --column: 16ch; }
     /* While the letters of the title are on their way, others of the same width hold their place. Firefox asks for no second font while the first is coming; this unseen letter asks for it. */
     > h1::after { content: "a"; position: absolute; visibility: hidden; font: 700 1px 'Room Title'; }
+    > .kicker::after { content: "a"; position: absolute; visibility: hidden; font: 700 1px 'Room Label'; }
     @media (width < 37.5em) and (aspect-ratio < 1/1) { > .kicker { letter-spacing: .045em; } }
     > h1::before { content: ""; position: absolute; z-index: -1; inset: -14rem calc(50% - 50vw) -3.5rem; background: linear-gradient(rgba(13, 10, 8, .76) calc(100% - 3.5rem), rgba(13, 10, 8, 0)); pointer-events: none; } /* The dark above the lamp. It ends with the title, however long that is: every letter can be read whatever the light does. */
     > .hero-figure { position: static; max-inline-size: 44rem; margin-block: 0 1rem; }
@@ -3760,7 +3763,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
     .read-aloud-btn[aria-pressed="true"] { background: #473325; border-color: #473325; color: #fff7e3; }
     > .cta-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, 47%)), 1fr)); }
     @media (width < 61.25em) { /* The words of a prayer come first. The page's own picture stands small beside its caption. */
-      > h1 { padding-inline-end: max(36%, 100% - 16ch); }
+      > h1 { padding-inline-end: max(36%, 100% - var(--column)); }
       @media (max-height: 25em) and (min-aspect-ratio: 1/1) { :root:lang(ar) & > h1 { padding-inline-end: max(48%, 100% - 16ch); } } /* On a phone on its side the Arabic title stays beside the monk. */
       > .cta-row.reveal-pending:not(.on):has(+ .hero-figure) { transform: translateY(min(14px, .875rem)); }
       > .hero-figure:has(> figcaption) { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
@@ -3773,7 +3776,14 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
       --room-overlap: min(4.5rem, 22vw);
       --see: min(87.5vw - 4rem, 52svh);
       &::after, > .prayer-room > i { --ph: 178vw; }
-      > h1 { padding-inline-end: 0; margin-block-start: .5rem; font-size: min(2.3125rem, 15.5vw); }
+      /* The titles stand in columns at which none of them has another number of lines while its letters are still on their way (tests/prayer-room.spec.js looks at all of them).
+         A line more or less would move the prayer under the reader's eyes. With very large letters the title gives way a little instead. */
+      > h1 { --column: 7.58em; padding-inline-end: max(0px, 100% - var(--column)); margin-block-start: .5rem; font-size: 2.3125rem;
+        @media (width >= 22.14em) { --column: 8.53em; } @media (width >= 24.07em) { --column: 9.375em; } @media (width >= 25.07em) { --column: 9.8em; } @media (width >= 25.53em) { --column: 10em; } @media (width >= 26.69em) { --column: 10.5em; }
+        @media (width >= 28.3em) { --column: 11.2em; } @media (width >= 31.31em) { --column: 12.5em; } @media (width >= 33.5em) { --column: 13.45em; } @media (width >= 34.55em) { --column: 13.9em; } @media (width >= 35.82em) { --column: 14.46em; }
+        @media (width < 14.92em) { --column: 5.58em; font-size: calc((100vw - 2.4rem) / 5.58); }
+      }
+      > .kicker { max-inline-size: 24.6em; @media (width >= 22.8em) { max-inline-size: none; } @media (width < 14.92em) { max-inline-size: 10.45em; } @media (width < 10.9em) { max-inline-size: 8.1em; } }
       > .hero-figure:has(+ .cta-row) { margin-block-end: .5rem; }
     }
     @media (min-aspect-ratio: 1 / 1), (min-width: 37.5em) {

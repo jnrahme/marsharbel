@@ -613,3 +613,11 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - The header that floats back while scrolling was printed over the first words of a prayer, on the whole site. Print from the middle of a page, not only from its top.
 - `width: auto; aspect-ratio: auto` on a photograph takes away the place that its size in the page would have reserved. On a phone the page of Padre Pio moved by 0.30 when the picture came (0.1 is the limit of a good page). Chromium reads the size out of the page with `attr(width type(<number>))`; compare the finished sizes of all pages with the old site after such a rule, portraits are cropped.
 - Doubling the root letter size in a test is not what a reader does who chooses large letters in the browser: there the limits of the media queries grow too. Check both before calling a layout broken or sound.
+
+## Titles whose letters come late (2026-12-30)
+
+- Mistake: I tried to stop a jumping title by making the stand-in letters as wide as the real ones, measured one phrase, and declared it closed. Two checks in a row found other pages. Rule: widths of two fonts differ by up to 2 % from word to word, so some title on some screen always sits on the edge. Measure all pages at once before calling it done.
+- Rule: a title stands in a column in which it has the same number of lines in both fonts (`--column` in `styles.css`). The columns were searched over all 88 prayer pages in Latin and Cyrillic letters; `tests/prayer-room.spec.js` compares both fonts on every page at eleven widths in eleven seconds. A new page of prayer with a new title runs through it by itself.
+- Rule: name the bold cut of a stand-in face (`local('Times New Roman Bold')`). Chromium takes the regular cut and thickens it, WebKit takes the bold one, and the widths differ by 6 %.
+- Rule: Firefox asks for no second font while the first is on its way. An unseen letter in the stand-in face (`h1::after`) makes it ask early.
+- On the site as it was, the words of 11 of these 88 pages moved by a line at every width when the fonts came late.

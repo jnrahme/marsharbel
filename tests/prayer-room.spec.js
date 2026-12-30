@@ -702,15 +702,25 @@ test('the room is light to carry', () => {
   expect(size('monk.webp') + size('green.webp')).toBeLessThanOrEqual(115 * 1024);
 });
 
-test('no title loses a line when its letters come late', async ({ browser }, info) => {
-  test.skip(info.project.name !== 'laptop', 'opens its own phones'); test.setTimeout(90_000);
-  for (const width of [320, 360, 390, 412]) for (const route of ['/saint-charbel-novena-day-1', '/saint-charbel-novena', '/saint-charbel-novena-day-5']) {
-    const context = await browser.newContext({ viewport: { width, height: 844 }, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block', reducedMotion: 'reduce' }), page = await context.newPage(); let go; const held = new Promise(r => { go = r; });
-    await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort()); await context.route(/\/media\/fonts\/.*woff2/, async r => { await held; await r.continue().catch(() => {}); });
-    await page.goto(route, { waitUntil: 'commit' }); const title = page.locator('main .hero h1'), height = () => title.evaluate(e => Math.round(e.getBoundingClientRect().height)); await title.waitFor(); await page.waitForTimeout(350);
-    const before = await height(), same = await page.evaluate(() => { const w = f => { const e = document.createElement('span'); e.textContent = 'Saint Charbel Novena,'; e.style.cssText = `position:absolute;white-space:nowrap;font:700 40px ${f}`; document.body.append(e); const n = e.getBoundingClientRect().width; e.remove(); return n; }; return w("'Room Title', monospace") !== w('monospace'); });
-    go(); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(150);
-    if (same) expect(await height(), `${route}, ${width} px wide`).toBe(before); // without a Times of any kind on this computer there is nothing to hold the place
-    await context.close();
+// While the letters of a title or of the small line above it are still on their way, others stand in for them. They must take the same number of lines,
+// or the prayer would move under the reader's eyes. The titles stand in columns that were chosen for this (`--column` in styles.css); a new title may need another look.
+const LATE = ROUTES.filter(route => !/^\/(ar|hi|th|zh-Hans)\//.test(route)), PARTS = 4;
+for (let part = 0; part < PARTS; part++) test(`no title and no small line has another number of lines while its letters are on their way: part ${part + 1}`, async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sets its own windows'); test.setTimeout(120_000); const bad = []; let seen = 0;
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname) || /\.(mp4|webm|mp3)$/.test(url.pathname), r => r.abort()); await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const route of LATE.filter((_, i) => i % PARTS === part)) {
+    await page.setViewportSize({ width: 390, height: 844 }); await page.goto(route, { waitUntil: 'domcontentloaded' }); await page.evaluate(() => document.fonts.ready);
+    const stands = await page.evaluate(async () => { // Is there a face on this computer that can stand in?
+      const w = f => { const e = document.createElement('span'); e.textContent = 'Saint Charbel Novena'; e.style.cssText = `position:absolute;white-space:nowrap;font:700 40px ${f}`; document.body.append(e); const n = e.getBoundingClientRect().width; e.remove(); return n; };
+      await Promise.all([document.fonts.load("700 40px 'Room Title'"), document.fonts.load("700 13px 'Room Label'")]); const s = document.createElement('style'); s.media = 'not all'; s.id = 'late'; s.textContent = "main > .hero > h1 { font-family: 'Room Title', monospace !important; } main > .hero > .kicker { font-family: 'Room Label', monospace !important; }"; document.head.append(s);
+      return w("'Room Title', monospace") !== w('monospace') && w("'Room Label', monospace") !== w('monospace');
+    });
+    test.skip(!stands, 'no Times or Arial of any kind on this computer');
+    for (const width of [320, 344, 360, 375, 390, 412, 430, 600, 768, 1024, 1366]) {
+      await page.setViewportSize({ width, height: 844 });
+      const [real, late] = await page.evaluate(() => { const s = document.getElementById('late'), get = () => ['.kicker', 'h1'].map(q => { const e = document.querySelector('main > .hero > ' + q); return e ? Math.round(e.getBoundingClientRect().height) : 0; }); s.media = 'not all'; const a = get(); s.media = 'all'; const b = get(); s.media = 'not all'; return [a, b]; }); seen++;
+      if (real.some((h, i) => Math.abs(h - late[i]) > 3)) bad.push(`${route}, ${width} px: ${late} instead of ${real}`);
+    }
   }
+  expect(seen).toBeGreaterThan(150); expect(bad).toEqual([]);
 });
