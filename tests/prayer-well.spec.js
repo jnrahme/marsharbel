@@ -4,8 +4,7 @@ const key = 'scPrayerWell';
 const { prefixes: languages } = require('./helpers/prayer-valley');
 const prayers = ['the-sick', 'healing', 'anxiety', 'depression', 'family', 'a-miracle', 'students', 'pregnancy', 'addiction']
   .map(s => '/saint-charbel-prayer-for-' + s).concat(['/saint-charbel-novena', '/saint-charbel-chaplet', '/litany-of-saint-charbel']);
-test.use({ serviceWorkers: 'block', channel: 'chromium',
-  launchOptions: { ignoreDefaultArgs: ['--disable-back-forward-cache'] } });
+test.use({ serviceWorkers: 'block' });
 async function local(ctx) {
   await ctx.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'look' }; });
   await ctx.route(url => url.hostname !== '127.0.0.1', r => r.abort());
@@ -180,6 +179,23 @@ for (const type of [chromium, firefox, webkit]) {
         await expect(page.locator('.pv-verse')).toBeVisible();
         await expect(page.locator('.pv-canvas')).toHaveCount(0);
         await page.evaluate(k => sessionStorage.removeItem(k), key);
+        // WebKit can process the fragment after the first layout. Test a real
+        // arrival there too, where a missed scroll leaves the entire well below.
+        for (const [width, height] of [[750, 340], [375, 548], [1366, 641]]) {
+          await page.setViewportSize({ width, height });
+          await page.goto(prefix + prayers[1]);
+          await (await amen(page, prefix)).click();
+          await page.waitForURL('**' + entry(prefix));
+          await expect(page.locator('.pv-still-saint')).toBeVisible();
+          await page.evaluate(() => document.fonts.ready);
+          await page.waitForTimeout(300);
+          expect.soft(await page.evaluate(() => {
+            const { top, bottom } = document.querySelector('.pv-still-rim').getBoundingClientRect();
+            return top > document.querySelector('.topbar').offsetHeight && bottom <= innerHeight - 14 &&
+              document.querySelector('.pv-art').scrollTop === 0;
+          }), type.name() + ' ' + width).toBe(true);
+          await page.evaluate(k => sessionStorage.removeItem(k), key);
+        }
       }
       expect(errors).toEqual([]);
     } finally { await browser.close(); }
@@ -307,12 +323,16 @@ test('an earlier loader cannot activate a new prayer ending in Arabic or German'
 
 // Playwright normally disables the page cache. Exercise a real restored document,
 // including a renderer history traversal (the same entry as a back gesture).
-test.describe('returning to a scrolled well', () => {
-  test.use({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+const cached = test.extend({
+  channel: 'chromium', launchOptions: { ignoreDefaultArgs: ['--disable-back-forward-cache'] }
+});
+cached.describe('returning to a scrolled well', () => {
+  cached.use({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   for (const way of ['Back', 'history', 'another tab']) {
-    test(way + ' honours a finished prayer wherever the water is in view', async ({ page, context }, info) => {
+    cached(way + ' honours a finished prayer wherever the water is in view', async ({ page, context }, info) => {
       test.skip(info.project.name !== 'laptop', 'one phone window for each route back');
       test.setTimeout(90000);
+      expect(page.viewportSize()).toEqual({ width: 390, height: 844 });
       await context.addInitScript(() => addEventListener('pageshow', e => { window.restored = e.persisted; }));
       const second = way === 'another tab' ? await context.newPage() : page;
       const positions = [0, 2, 60, 160, 400];

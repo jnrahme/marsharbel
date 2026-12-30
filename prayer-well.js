@@ -208,8 +208,21 @@ window.scPrayerWell = (stage, wake) => {
   // resize. Reading offsetHeight during startup forces the whole library to lay out.
   let observer;
   const header = document.querySelector('.topbar');
+  // WebKit can scroll to #blessing again just after pageshow. Let it paint
+  // first, but don't strand the ring below the fold if load is held up.
+  let settled = false;
+  if (arrival) {
+    const settle = () => { settled = true; land(); };
+    const wait = setTimeout(settle, 700);
+    const drawn = () => {
+      clearTimeout(wait);
+      requestAnimationFrame(() => requestAnimationFrame(settle));
+    };
+    if (document.readyState === 'complete') drawn();
+    else addEventListener('pageshow', drawn, { once: true });
+  }
   function land() {
-    if (!arrival || !prayer || !pool.offsetHeight) return;
+    if (!arrival || !settled || !prayer || !pool.offsetHeight) return;
     arrival = false;
     if (scrollY < 2) reveal();
   }
