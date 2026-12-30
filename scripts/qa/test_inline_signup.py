@@ -6,11 +6,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
+from unittest import mock
 from i18n.inline_signup import PATHS, SCRIPTS, strip
+from i18n.keyed_master import apply_keyed_master
 
 PAGES = ['saint-charbel-oil.html', 'saint-charbel-prayer-for-healing.html', '22nd-of-the-month.html',
          *[f'saint-charbel-novena-day-{n}.html' for n in range(1, 10)],
          'saint-charbel-christmas-week.html', 'saint-of-the-day.html']
+FAMILIES = {'22nd-of-the-month.html': 'twenty-second-master',
+            'saint-charbel-christmas-week.html': 'saint-charbel-christmas-week-master',
+            'saint-charbel-prayer-for-healing.html': 'saint-charbel-prayer-for-healing-master',
+            'saint-of-the-day.html': 'saint-of-the-day-master'}
 IDS = ('subscribe-form', 'submit-status', 'subscribe-btn', 'subscribe-availability', 'turnstile-slot',
        'submit-readiness', 'email-error', 'email-help')
 
@@ -54,6 +60,20 @@ class InlineSignup(unittest.TestCase):
                                 text.replace(SCRIPTS, SCRIPTS * 2, 1),
                                 text.replace(SCRIPTS, '', 1)):
                     self.assertEqual(strip(name, changed), changed)
+
+    def test_pins_still_hold_and_an_unrelated_change_still_fails(self):
+        read = Path.read_bytes
+        for name, family in FAMILIES.items():
+            with self.subTest(page=name):
+                apply_keyed_master(ROOT, family, 'en')
+                target = ROOT / name
+
+                def changed(path):
+                    data = read(path)
+                    return data.replace(b'</main>', b'<p>unrelated</p></main>', 1) if path == target else data
+
+                with mock.patch.object(Path, 'read_bytes', changed), self.assertRaises(ValueError):
+                    apply_keyed_master(ROOT, family, 'en')
 
     def test_other_pages_pass_through(self):
         text = (ROOT / 'saint-charbel-oil.html').read_text()
