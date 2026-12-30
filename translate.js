@@ -117,17 +117,18 @@ window.scMotion = (function () {
   if (!document.querySelector('body.travel-page,body.is-story-shelf')) return;
   function ready() {
     var name = getComputedStyle(document.body).getPropertyValue('--sc-scene').trim();
-    if (!/^(way|shelf)$/.test(name) || !window.IntersectionObserver || !window.ResizeObserver) return;
-    var main = document.querySelector('main');
-    var photo = main && main.querySelector('img'), observer, limit, started;
+    var main = document.querySelector('main'), photo = main && main.querySelector('img'), observer, limit, started;
+    // Without its scene a travel page ends with the still picture.
+    function still() { if (main && name === 'way') main.classList.add('way-still'); }
+    if (!/^(way|shelf)$/.test(name) || !window.IntersectionObserver || !window.ResizeObserver) return still();
     function start() {
       if (started) return;
       started = true;
       if (observer) observer.disconnect();
       clearTimeout(limit);
       var script = document.createElement('script');
-      if (name === 'way') document.body.classList.add('way-ready');
       script.src = name === 'way' ? '/way.js' : '/shelf.js';
+      script.onerror = still;
       document.head.appendChild(script);
     }
     function afterPaint() { requestAnimationFrame(function () { requestAnimationFrame(start); }); }

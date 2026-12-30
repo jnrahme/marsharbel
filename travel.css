@@ -122,15 +122,18 @@
 .travel-place h3{overflow-wrap:anywhere}
 
 /* The still pilgrimage owns its space before the first paint. */
-.travel-page main{position:relative;--ridge:clamp(320px,36vw,580px);overflow-wrap:anywhere}
-.travel-page main::after{content:"";display:block;height:var(--ridge);background:url(/way-still.svg) center/100% 100% no-repeat,radial-gradient(circle at 32% 37%,#fff8d6 0 18px,#ffbd78 19px,transparent 120px),linear-gradient(#34456c,#e79c80 31%,#ffe3a8 48%);forced-color-adjust:none;print-color-adjust:exact}
+.travel-page main{position:relative;--ridge:min(118vw,100vh,860px);--ridge:min(118vw,100svh,860px);overflow-wrap:anywhere}
+@media(orientation:landscape){.travel-page main{--ridge:min(45vw,100vh,860px);--ridge:min(45vw,100svh,860px)}}
+.travel-page main::after{content:"";display:block;height:var(--ridge);background:url(/way-still.webp) 68% 50%/cover no-repeat;forced-color-adjust:none;print-color-adjust:exact}
 .travel-page :is(.travel-directory,.section,.travel-chapters,.travel-intro){position:relative}
 .travel-page main :is(.travel-directory,.section,.travel-chapters,.travel-intro)::before{content:"";position:absolute;inset-block:0;inset-inline-start:calc((100% - 100vw)/2 + max(4px,1.11vw - 6px));width:12px;background:radial-gradient(circle at 50% 52px,#fff9bb 2px,#efaa33 3px,#985612 5px,transparent 6px),linear-gradient(#c38829,#c38829) center/2px 100% no-repeat;forced-color-adjust:none;print-color-adjust:exact;pointer-events:none}
-[dir=rtl] .travel-page main::after,[dir=rtl] .travel-page .way-art{transform:scaleX(-1)}
+[dir=rtl] .travel-page .way-path{transform:scaleX(-1)}
 .travel-page .way-art{position:absolute;inset-inline:0;width:100%;pointer-events:none;forced-color-adjust:none}
 .travel-page .way-view{bottom:0;height:var(--ridge)}
+/* The last line above and the first one below would cut the cloud. */
+.travel-page main :is(.travel-section,.travel-directory):last-of-type,.travel-page .footer.footer{border-color:transparent}
 @media screen{
- .travel-page .way-live:has(.way-view[data-drawn])::after{background:none}
+ .travel-page main.way-drawn::after{background:none}
  .travel-page main.way-live :is(.travel-directory,.section,.travel-chapters,.travel-intro)::before{content:none}
 }
 .travel-page .travel-breadcrumb{padding-block:min(1rem,max(6px,1.75rem - 22px))}
@@ -140,7 +143,7 @@
 .travel-page .travel-summary,.travel-page .travel-split-hero>*{min-width:0}
 .travel-page main .btn{max-width:100%;white-space:normal}
 @media screen and (scripting:enabled){
- .travel-page:not(.way-ready) main::after{background:none}
+ .travel-page main:not(.way-still)::after{background:none}
  .travel-page{--sc-scene:way}
  .travel-page .way-moving .travel-place{transition:transform .2s,box-shadow .2s}
  .travel-page .way-moving .travel-directory .travel-place:is(:hover,:focus-visible,:active){transform:translateY(-3px);box-shadow:0 0 0 2px #e6b151,0 8px 24px #a5631936}

@@ -1,0 +1,507 @@
+/* The way of light on the travel pages and its arrival in the valley of Qadisha.
+   Source of /way.js: node scripts/build-way.mjs. That script also brings in the path (media/travel/way-points.json) and draws
+   way-still.webp. Edit this file, never the result.
+
+   The pictures in media/travel come out of one 3D scene, built from the measured heights of the valley:
+     qadisha-<wide|tall>-<dawn|day|evening|night>.webp   the picture, all lanterns and the chapel dark
+     qadisha-<wide|tall>-data.webp                       three grey fields under each other, half as large:
+         distance (0 = 80 m, 1 = sky, log(d/80)/log(500)), light of the lanterns and of the chapel (square root), and when it is lit
+   They are a true landscape and are never mirrored. */
+(() => {
+  // A pilgrim's lamp. Only the margin and the spaces reserved above the cards
+  // belong to the way. All the distances are in the reader's direction.
+  const main = document.querySelector('.travel-page>main');
+  if (!main || !window.scMotion) return;
+  const root = document.documentElement, rtl = root.dir === 'rtl';
+  const rail = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  const view = document.createElement('canvas');
+  const motion = window.scMotion(), print = matchMedia('print'), colors = matchMedia('(forced-colors:active)');
+  const blocked = () => document.hidden || print.matches || root.classList.contains('sc-menu-open');
+  for (const el of [rail, view]) {
+    el.setAttribute('aria-hidden', 'true');
+    el.setAttribute('class', 'way-art ' + (el === rail ? 'way-path' : 'way-view'));
+    main.append(el);
+  }
+  function svg(parent, tag, attrs) {
+    const node = document.createElementNS(rail.namespaceURI, tag);
+    for (const key in attrs) node.setAttribute(key, attrs[key]);
+    parent.append(node);
+    return node;
+  }
+  const { min, max, round, sin, exp, abs, PI } = Math;
+  const clamp = n => max(0, min(1, n));
+  const ease = n => n * n * (3 - 2 * n);
+  const rect = node => node.getBoundingClientRect();
+  const elements = q => Array.from(main.querySelectorAll(q));
+  const hero = main.querySelector('.travel-hero-image,.hero-figure');
+  const stations = elements('.travel-directory h2,main > .section > h2,.travel-chapters,.travel-intro');
+  const cards = elements('.travel-place');
+  let width, height, start, length, gutter, line, walker, lamps, forks, glare;
+  let head = 0, furthest = 0, lit = 0;
+  function side(y) {
+    return gutter * .5 + max(2, gutter - 14) * (.19 * sin(y / 79) + .12 * sin(y / 37));
+  }
+  function measure() {
+    const frame = rect(main), end = rect(view);
+    // Print hides the drawing surfaces and uses the complete CSS still.
+    if (!end.width || !end.height) return false;
+    width = end.width;
+    height = end.height;
+    const opening = rect(hero);
+    // Split heroes can pin the photograph. Use its unscrolled position.
+    const base = hero.closest('section');
+    const top = getComputedStyle(hero).position === 'sticky'
+      ? rect(base).top + parseFloat(getComputedStyle(base).paddingTop) + opening.height
+      : opening.bottom;
+    start = top + scrollY;
+    length = end.top - top;
+    const edge = r => rtl ? frame.right - r.right : r.left - frame.left;
+    gutter = min(120, ...stations.map(e => edge(rect(e))), ...cards.map(e => edge(rect(e.parentNode))));
+    gutter = max(14, gutter - 3);
+    rail.style.top = (top - frame.top) + 'px';
+    rail.setAttribute('height', length);
+    rail.replaceChildren();
+    lamps = [];
+    forks = [];
+    const defs = svg(rail, 'defs', {});
+    const glow = svg(defs, 'radialGradient', { id: 'lamp-glow' });
+    for (const [offset, color, a] of [[0,'#fffcca',1],[.23,'#ffbf26',.9],[1,'#f39a0e',0]]) {
+      svg(glow, 'stop', { offset, 'stop-color': color, 'stop-opacity': a });
+    }
+    const cut = svg(defs, 'clipPath', { id:'way-cut' });
+    line = svg(cut, 'rect', { width:gutter, height:0 });
+    let d = 'M' + side(0) + ' 0';
+    for (let y = 6; y < length; y += 6) d += 'L' + side(y).toFixed(1) + ' ' + y;
+    d += 'L' + side(length) + ' ' + length;
+    // The line ends in the cloud at the foot of the page.
+    function trace(parent, id, color, thick, a = 1) {
+      const paint = svg(defs, 'linearGradient', { id, gradientUnits:'userSpaceOnUse', x2:0, y1:length - 110, y2:length - 8 });
+      svg(paint, 'stop', { 'stop-color':color, 'stop-opacity':a });
+      svg(paint, 'stop', { offset:1, 'stop-color':color, 'stop-opacity':0 });
+      svg(parent, 'path', { d, fill:'none', stroke:`url(#${id})`, 'stroke-width':thick });
+    }
+    trace(rail, 'way-dim', '#a98a55', 1, .32);
+    const gold = svg(rail, 'g', { 'clip-path':'url(#way-cut)' });
+    trace(gold, 'way-dark', '#aa6317', 2.4);
+    trace(gold, 'way-gold', '#ffda63', 1.1);
+    function lamp(x, y, size) {
+      const node = svg(rail, 'g', { transform:`translate(${x} ${y}) scale(${size})`, class:'way-lamp' });
+      svg(node, 'path', { d:'M0,-12Q1,-8,6,-5L4,5L0,9L-4,5L-6,-5Q-1,-8,0,-12Z', fill:'#f6efdf', stroke:'#a47535' });
+      const light = svg(node, 'g', { opacity:0 });
+      svg(light, 'circle', { r:14, fill:'url(#lamp-glow)' });
+      svg(light, 'path', { d:'M-6,-5L0,-10L6,-5ZM-5,5H5L0,9Z', fill:'#995310' });
+      svg(light, 'path', { d:'M0,-5Q6,4,0,5Q-5,4,0,-5', fill:'#fffde0' });
+      lamps.push({ y, light });
+    }
+    for (const station of stations) {
+      const box = rect(station), y = box.top - top + min(50, box.height / 2);
+      const x = side(y);
+      if (y > 8) lamp(x, y, min(1.25, x / 14, (gutter - x) / 14));
+    }
+    // A row has a dedicated 26px strip, including on a one-column shelf.
+    const rows = new Map();
+    for (const card of cards) {
+      const r = rect(card.parentNode), y = round(r.top - top - 14);
+      if (!rows.has(y)) rows.set(y, []);
+      rows.get(y).push(edge(r) + min(38, r.width * .22));
+    }
+    for (const [y, points] of rows) {
+      const x = side(y);
+      const track = 'M' + x + ' ' + y + points.map((v, i) => {
+        const prev = points[i-1] || x;
+        return ` Q${(v+prev)/2} ${y + (i % 2 ? 8 : -7)} ${v} ${y}`;
+      }).join('');
+      svg(rail, 'path', { d:track, fill:'none', stroke:'#d7c3a0' });
+      const branch = svg(rail, 'path', { d:track, fill:'none', stroke:'#be791d', 'stroke-width':1.6, pathLength:1, 'stroke-dasharray':1 });
+      forks.push({ y, branch });
+      for (const point of points) lamp(point, y, .8);
+    }
+    walker = svg(rail, 'g', { class:'way-walker' });
+    glare = min(16, gutter * .5 - .31 * max(2, gutter - 14));
+    svg(walker, 'circle', { r:glare, fill:'url(#lamp-glow)' });
+    svg(walker, 'circle', { r:4.6, fill:'#fffde9', stroke:'#c2760a', 'stroke-width':1.8 });
+    lamps.sort((a,b) => a.y-b.y);
+    lit = 0;
+    main.classList.add('way-live');
+    return true;
+  }
+
+  // THE ARRIVAL. Size of the pictures, their lens (half a width over the tangent), and where the horizon lies.
+  const LENS = { wide:[1920, 860, 1.3737, .585], tall:[1000, 1180, 2.1657, .5] };
+  // Mist in the gorge, the cloud beside the valley, the cloud beside the page; how much mist, lantern light and stars.
+  const HOURS = {
+    dawn:['#f0c79a', '#dda983', '#f3d9b6', .8, 1.1, 0],
+    day:['#dfe6ea', '#c6d1d9', '#f1ebe0', .62, .8, 0],
+    evening:['#a99bb4', '#a68fa6', '#ecc8b2', .7, 1.5, 0],
+    night:['#5f7396', '#5d6788', '#c3a7a4', .6, 1.7, 1]
+  };
+  for (const name in HOURS) HOURS[name] = HOURS[name].flatMap(v => v.length ? [1,3,5].map(i => (parseInt(v.slice(i, i + 2), 16) / 255) ** 2.2) : v);
+  // Seconds: down through the cloud, up the path, and until the chapel is bright.
+  const FLY = 2.1, CLIMB = 4.4, GLOW = 1.2, END = FLY + CLIMB + GLOW;
+  const clock = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Beirut', hourCycle:'h23', hour:'2-digit' });
+  function hour() {
+    const h = Number(clock.format(new Date()));
+    return h < 5 || h >= 20 ? 'night' : h < 8 ? 'dawn' : h < 17 ? 'day' : 'evening';
+  }
+
+  const SCENE = `#version 300 es
+precision highp float;precision highp int;precision highp sampler2D;
+in vec2 s;out vec4 o;
+uniform sampler2D uA,uB,uD,uN;
+uniform vec4 uFit,uLens,uLamp;
+uniform vec3 uTint[3],uMuch,uGlow;
+uniform vec2 uBox;
+uniform float uT,uGo,uMix,uFar,uLod,uOpen,uPack;
+float rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}
+vec4 grain(vec2 p){vec2 i=floor(p),f=p-i;return textureLod(uN,(i+f*f*(3.-2.*f)+.5)/64.,0.);}
+float cloud(vec2 p){float a=.5,v=0.;for(int i=0;i<6;i++){v+=a*grain(p).r;p=mat2(1.6,1.2,-1.2,1.6)*p+7.;a*=.53;}return v/1.04;}
+float strip(float k){return textureLod(uD,vec2(s.x,(clamp(s.y,.003,.997)+k)/3.),0.).r;}
+vec3 photo(vec2 u,float lod){return pow(mix(textureLod(uA,u,lod).rgb,textureLod(uB,u,lod).rgb,uMix),vec3(2.2));}
+vec3 fire(float l){return 1.-exp(-l*vec3(1.,.41,.11));}
+void main(){
+  vec2 v=vec2(s.x,1.-s.y),p=v*uBox,u=uFit.xy+v*uFit.zw;
+  // uD: distance, light, light by order, order. Far things follow the page more slowly than the hill in front.
+  vec4 D=textureLod(uD,u,0.);
+  float near=rise(.33,.27,D.r);
+  vec2 q=u-vec2(0.,uFar*rise(.3,.9,D.r));
+  float e=textureLod(uD,q,0.).r;
+  if(e<.3){q=u;e=D.r;}
+  vec3 c=mix(photo(q,uLod),photo(u,uLod),near),blur=photo(u,6.5);
+  float far=80.*pow(500.,mix(e,D.r,near));
+  // Stars, each in its own cell of the sky.
+  vec2 g=p/13.,i=floor(g);
+  vec4 r=grain(i*1.37+3.);
+  vec2 z=g-i-.5-(r.xy-.5)*.7;
+  c+=uMuch.z*step(.985,e)*pow(r.z,8.)*5.*exp(-dot(z,z)*220.)*(.6+.6*sin(uT*(2.+5.*r.w)+r.x*40.))*vec3(.8,.9,1.);
+  // Mist on three planes in the gorge, each in front of whatever is farther. In metres, so it lies as deep as it is far.
+  vec2 ray=vec2(u.x-.5,(uLens.w-u.y)*uLens.y/uLens.x)/uLens.z;
+  vec3 air=mix(blur,uTint[0],.62);
+  for(int n=0;n<3;n++){
+    float d=n==0?5200.:n==1?2600.:1150.,k=n==0?640.:n==1?330.:150.,top=n==0?210.:n==1?60.:-8.;
+    vec2 m=ray*d,w=vec2(m.x+uT*d*(.009+.002*float(n)),m.y*2.3)/k+float(n)*9.3;
+    w+=(grain(w*.8+uT*.07).xy-.5)*.7;
+    float f=cloud(w+vec2(0.,uT*.05));
+    c=mix(c,air*(.86+.5*(f-.4)),uMuch.x*rise(.36,.78,f+.32*rise(top,top-k*.55,m.y))*rise(top+k*.35,top-k*.35,m.y)*rise(d*.8,d*1.3,far));
+  }
+  // The light of a lantern lies on stones and grass when its turn has come, and glows in the air around it.
+  float wide=mix(.16,.03,rise(0.,.45,D.g)),l=D.g*D.g*rise(D.a-wide*.3,D.a+wide,uGo)*(.93+.14*grain(vec2(D.a*60.,uT*2.2)).g);
+  vec4 b=textureLod(uD,u,1.6),h=vec4(0.);
+  for(int n=0;n<4;n++)h+=.25*textureLod(uD,u+(vec2(n&1,n>>1)-.5)*16./uLens.xy,3.);
+  l+=b.g*b.g*.5*rise(-.01,.03,uGo-b.b/max(b.g,.004))+h.g*h.g*.8*rise(-.01,.03,uGo-h.b/max(h.g,.004));
+  c+=fire(l*uMuch.y)*(1.-c);
+  // The walking lamp and the ground under it. uGlow: strength, ring of the margin, ground.
+  vec2 d=p-uLamp.xy,t=d*vec2(1.,2.7)/uLamp.z;
+  float a=length(d),x=a/uLamp.z,y=a/uLamp.w;
+  c+=fire(uGlow.x*(1.-uGlow.y)*(1.1*exp(-x*x/9.)+.2*exp(-y*y/1.6)+.8*near*uGlow.z*exp(-dot(t,t)/60.)))*(1.-c);
+  // The page above ends as a bank of cloud, the page below begins as low mist. k: 0 = open air, 1 and more = paper.
+  float R=min(uBox.x*.62,uBox.y*.55),low=rise(.4,.6,v.y);
+  t=mix(vec2(p.x+uT*10.,p.y*1.3),vec2(p.x*.6-uT*6.,p.y*1.7),low)/R*1.7;
+  t+=(grain(t*.6+uT*.02).xy-.5)*.4;
+  float f=cloud(t),shade=1.+(f-cloud(t+vec2(.02,-.09)))*1.2;
+  float k=mix((.235-v.y)/.13+(f-.5)*2.1*rise(0.,.08,v.y),(v.y-.88)/.073+(f-.5)*1.6*rise(1.,.94,v.y)-min(l,1.)*rise(.97,.91,v.y),low)+uOpen*(8.+(f-.5)*9.);
+  c=mix(c,mix(mix(blur,uTint[1],.65),uTint[2],rise(.2,.9,k))*shade,rise(-.25,.6,k));
+  float A=1.-rise(.5,1.6,k);
+  o=vec4((pow(clamp(c,0.,1.),vec3(1./2.2))+(grain(gl_FragCoord.xy*1.7).b-.5)/255.)*A,A);
+  // The lamp over everything. Over cloud and paper its halo is amber, as in the margin.
+  vec4 L=vec4(mix(vec3(1.,.988,.79),mix(vec3(1.,.75,.15),vec3(.95,.6,.06),rise(.23,1.,y)),rise(0.,.23,y)),clamp(y<.23?1.-.43*y:.9-1.17*(y-.23),0.,1.)*max(uGlow.y,rise(.3,.8,k)));
+  L=mix(L,vec4(.76,.46,.04,1.),rise(1.25,1.12,x)*uGlow.y);
+  L=mix(L,vec4(1.,.985,.88,1.),rise(1.06,.72,x));
+  L.a*=uGlow.x;
+  o=vec4(L.rgb*L.a+o.rgb*(1.-L.a),L.a+o.a*(1.-L.a));
+  // Once, before the first picture: the three grey fields become uD.
+  float light=strip(1.),turn=strip(2.);
+  o=uPack>.5?vec4(strip(0.),light,light*turn,turn):o;
+}`;
+
+  let card, shape, phase, before, wanted, turn = 0, way = [], first = 0, fit;
+  // The finished still picture of the style sheet: without a graphics card, with Save-Data, in the colors of the system.
+  function plain() {
+    const gl = card?.gl;
+    card = shape = phase = wanted = null;
+    view.removeAttribute('data-drawn');
+    view.style.visibility = 'hidden';
+    main.classList.remove('way-drawn');
+    main.classList.add('way-still');
+    if (gl && !gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+  function texture(slot, wrap, ...image) {
+    const { gl } = card, made = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0 + slot);
+    gl.bindTexture(gl.TEXTURE_2D, made);
+    gl.texImage2D(gl.TEXTURE_2D, 0, ...image);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    return made;
+  }
+  const pause = ms => new Promise(go => setTimeout(go, ms));
+  async function begin() {
+    if (card) return;
+    if (navigator.connection?.saveData || colors.matches) return plain();
+    let gl;
+    try {
+      gl = view.getContext('webgl2', { antialias:false, depth:false, failIfMajorPerformanceCaveat:true, powerPreference:'low-power' });
+      const info = gl.getExtension('WEBGL_debug_renderer_info');
+      if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return plain();
+    } catch { return plain(); }
+    // Ask for the extension before the first program, and never for an answer that is not ready.
+    const mine = card = { gl, at:{} }, ext = gl.getExtension('KHR_parallel_shader_compile'), program = mine.program = gl.createProgram();
+    for (const [type, text] of [[gl.VERTEX_SHADER, `#version 300 es
+out vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Position=vec4(s*2.-1.,0,1);}`], [gl.FRAGMENT_SHADER, SCENE]]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, text);
+      gl.compileShader(shader);
+      gl.attachShader(program, shader);
+    }
+    gl.linkProgram(program);
+    const fence = ext ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    dress();
+    for (let i = 0; i < 500; i++) {
+      await pause(i || ext ? 20 : 120);
+      if (mine !== card || gl.isContextLost()) return;
+      if (ext ? gl.getProgramParameter(program, ext.COMPLETION_STATUS_KHR) : gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.SIGNALED) break;
+    }
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      console.warn('way', (gl.getAttachedShaders(program) || []).map(shader => gl.getShaderInfoLog(shader)).join(''));
+      return plain();
+    }
+    gl.useProgram(program);
+    ['uA','uB','uD','uN'].forEach((name, i) => gl.uniform1i(gl.getUniformLocation(program, name), i));
+    let seed = 1830;
+    texture(3, gl.REPEAT, gl.RGBA, 64, 64, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(16384).map(() => (seed = seed * 16807 % 2147483647) >> 9));
+    mine.ready = true;
+    update();
+  }
+  const load = async name => {
+    const image = new Image();
+    image.src = `/media/travel/qadisha-${name}.webp`;
+    await image.decode();
+    return image;
+  };
+  // One picture and one file of fields, for this hour and this window. A new hour fades in, a turned window changes at once.
+  async function dress() {
+    if (!card || !width) return;
+    const mine = card, k = width / height < 1.3 ? 'tall' : 'wide', h = hour(), want = k + '-' + h;
+    if (want === wanted) return;
+    wanted = want;
+    const me = ++turn;
+    try {
+      const [picture, fields] = await Promise.all([load(want), k === shape ? null : load(k + '-data')]);
+      if (me !== turn || mine !== card) return;
+      const { gl } = mine, soft = !fields && !motion.matches, slot = soft ? 'b' : 'a';
+      gl.deleteTexture(mine[slot] || null);
+      mine[slot] = texture(soft ? 1 : 0, gl.CLAMP_TO_EDGE, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture);
+      if (fields) mine.strips = fields;
+      if (!phase) open = seen ? 0 : 1;
+      fade = soft ? .001 : 0;
+      before = phase; phase = view.dataset.hour = h; shape = view.dataset.shape = k;
+      update();
+    } catch {
+      // Without a network the picture of the last hour stays.
+      if (me === turn && mine === card) phase ? wanted = shape + '-' + phase : plain();
+    }
+  }
+  // The picture covers its place. The chapel, the path and the ridge stay inside.
+  function place() {
+    const [w, h] = LENS[shape], scale = max(width / w, height / h), a = width / scale / w, b = height / scale / h, points = WAY_POINTS[shape];
+    fit = [max(0, min(1 - a, (shape === 'wide' ? .64 : .5) - a / 2)), (1 - b) * .4, a, b];
+    way = [];
+    // Each point: how far on the way, place, size of the lamp, in sight.
+    for (let i = 0, far = 0; i < points.length; i += 3) {
+      const [x, y, size] = points.slice(i, i + 3), last = way.at(-1);
+      if (i) far += Math.hypot((x - points[i-3]) * w, (y - points[i-2]) * h);
+      way.push([far, (x / 1000 - fit[0]) / a * width, (y / 1000 - fit[1]) / b * height, max(1.7, abs(size) * scale * .16), +(size > 0)]);
+    }
+    const all = way.at(-1)[0];
+    for (const point of way) point[0] /= all;
+    // The lamp comes to the path where it leaves the low mist.
+    for (first = 0; first < .8; first += .005) {
+      const [, x, y] = walk(first);
+      if (y < height * .93 && x > 0 && x < width) break;
+    }
+  }
+  function walk(q) {
+    const i = max(1, way.findIndex(point => point[0] >= q)), [a, b] = [way[i-1], way[i]], k = (q - a[0]) / (b[0] - a[0]);
+    return a.map((v, n) => v + (b[n] - v) * k);
+  }
+  // The lamp at a moment: place, core, halo; strength, ring, ground; how far the lanterns are lit.
+  function spot(t) {
+    if (t < FLY) {
+      const from = rtl ? width - side(length) : side(length), [, x, y, core] = walk(first), a = ease(clamp(t / FLY)), b = 1 - a;
+      const arc = (p, q, r, s) => b*b*b*p + 3*b*b*a*q + 3*b*a*a*r + a*a*a*s;
+      return [arc(from, from, x + width * (x > from ? -.32 : .19), x), arc(0, height * .6, height * .93, y), 4.6 + (core - 4.6) * a, glare + (core * 5 - glare) * a + 8 * sin(a * PI), 1, clamp(1 - a * 4), a ** 6, (first + .04) * a ** 8 - .04];
+    }
+    const u = clamp((t - FLY) / CLIMB), glow = clamp((t - FLY - CLIMB) / GLOW), q = first + (1 - first) * (u - .038 * sin(2 * PI * u)), [, x, y, core, sight] = walk(q);
+    return [x, y, core, core * 5, sight * (1 - glow), 0, 1, q + glow * .09];
+  }
+
+  let frame = 0, last = 0, age = 0, time = 0, pace = 0, idle = 0, fade = 0, open = 1, far = 0, timer = 0;
+  let changed = true, close = false, seen = false, fine = 1, spare, gaps = [], old = 0;
+  function draw(sharp) {
+    const { gl, at, strips } = card, lens = LENS[shape];
+    const u = (name, ...v) => gl[`uniform${v.length}f`](at[name] ??= gl.getUniformLocation(card.program, name), ...v);
+    // No more points than the picture has, and never more than two for a point of the page.
+    const points = min(devicePixelRatio, 2, max(1, 1.1 * lens[0] * fit[2] / width)) * (sharp ? 1 : fine), w = round(width * points), h = round(height * points);
+    if (view.width !== w || view.height !== h) { view.width = w; view.height = h; }
+    const mix = ease(fade), was = HOURS[fade ? before : phase], tint = HOURS[phase].map((v, i) => was[i] + (v - was[i]) * mix), lamp = spot(age);
+    gl.uniform3fv(at.uTint ??= gl.getUniformLocation(card.program, 'uTint'), tint.slice(0, 9));
+    u('uMuch', ...tint.slice(9));
+    u('uFit', ...fit); u('uLens', ...lens); u('uBox', width, height);
+    u('uLamp', ...lamp.slice(0, 4)); u('uGlow', head < length ? 0 : lamp[4], lamp[5], lamp[6]); u('uGo', lamp[7]);
+    u('uT', time); u('uMix', mix); u('uFar', far * .03); u('uOpen', 1 - ease(open));
+    u('uLod', max(0, Math.log2(lens[0] * fit[2] / w) - .2));
+    if (strips) {
+      const W = strips.width, H = strips.height / 3, raw = texture(2, gl.CLAMP_TO_EDGE, gl.R8, gl.RED, gl.UNSIGNED_BYTE, strips), room = gl.createFramebuffer();
+      gl.deleteTexture(card.fields || null);
+      card.fields = texture(4, gl.CLAMP_TO_EDGE, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, room);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, card.fields, 0);
+      gl.viewport(0, 0, W, H);
+      u('uPack', 1);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      u('uPack', 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.activeTexture(gl.TEXTURE2);
+      gl.bindTexture(gl.TEXTURE_2D, card.fields);
+      gl.deleteFramebuffer(room);
+      gl.deleteTexture(raw);
+      card.strips = null;
+    }
+    gl.viewport(0, 0, w, h);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    view.toggleAttribute('data-arrived', age === END);
+    if (!view.hasAttribute('data-drawn')) {
+      view.setAttribute('data-drawn', '');
+      view.style.visibility = '';
+      main.classList.remove('way-still');
+      main.classList.add('way-drawn');
+    }
+  }
+  // One moment of the scene. Says whether another one follows.
+  function scene(dt, calm, top) {
+    const was = age;
+    if (calm) { age = END; time ||= 6; fade = 0; open = 1; idle = 9e9; }
+    else if (seen && head >= length) {
+      const next = min(END, age + dt / 1000);
+      // The lamp waits at the edge of the window until the reader comes along.
+      if (next >= FLY || spot(next)[1] < innerHeight - top - 36) age = next;
+    }
+    // What only drifts rests five seconds after the last thing that happened.
+    idle = age === was ? idle + dt : 0;
+    const speed = clamp((5000 - idle) / 1400);
+    pace += (speed - pace) * (1 - exp(-dt / 300));
+    if (!speed && pace < .02) pace = 0;
+    time += dt / 1000 * pace;
+    const goal = calm ? .5 : clamp(1 - (top + height * .5) / (innerHeight + height * .5));
+    far = calm || !view.hasAttribute('data-drawn') ? goal : far + (goal - far) * (1 - exp(-dt / 90));
+    if (abs(goal - far) < .002) far = goal;
+    if (fade && (fade += dt / 2600) >= 1) {
+      const { gl } = card;
+      gl.deleteTexture(card.a);
+      card.a = card.b; card.b = null; fade = 0;
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, card.a);
+    }
+    open = min(1, open + dt / 1500);
+    const more = !calm && (speed > 0 || pace > 0 || far !== goal || fade > 0 || open < 1);
+    draw(!more);
+    return more;
+  }
+  // A slow card gets fewer points. When that wins nothing, the browser keeps the pace and the points come back.
+  function judge(gap) {
+    if (old < 0 || gaps.push(gap) < 12) return;
+    const mean = gaps.reduce((a, b) => a + b) / 12;
+    gaps = [];
+    if (old && mean > old * .88) { fine = spare; old = -1; }
+    else if (mean > 45 && fine > .5) { old = mean; spare = fine; fine *= .7; }
+    else old = 0;
+  }
+  function cancel() {
+    cancelAnimationFrame(frame);
+    clearTimeout(timer);
+    frame = last = timer = 0;
+  }
+  function wake() {
+    if (!frame && !blocked()) frame = requestAnimationFrame(step);
+  }
+  function update() { changed = true; wake(); }
+  function step(now) {
+    frame = 0;
+    if (blocked()) return;
+    if (last && now - last < 31) return wake();
+    const gap = last ? now - last : 0, dt = min(85, gap || 34), calm = motion.matches;
+    if (changed) {
+      if (!measure()) return;
+      changed = false;
+      if (shape) place();
+      if (close) dress();
+    }
+    main.classList.toggle('way-moving', !calm);
+    const distance = scrollY - start, top = length - distance;
+    const target = clamp(max(distance + innerHeight * .76, (distance + innerHeight) * .78) / length) * length;
+    const visible = distance < length && distance + innerHeight > 0;
+    if (calm || (seen && top <= innerHeight * .76)) head = length;
+    else if (visible) {
+      head += (target - head) * (1 - exp(-dt / 155));
+      if (abs(head - target) < .55) head = target;
+    }
+    let more = !calm && visible && head !== target && head !== length;
+    if (card?.ready && shape && (seen || !view.hasAttribute('data-drawn'))) {
+      if (gap) judge(gap);
+      if (scene(dt, calm, top) && seen) more = true;
+    }
+    if (calm || visible || seen) {
+      // Where the page ends, one half of the lamp still belongs to the margin.
+      const [x, y] = head < length || !card?.ready || !shape ? [side(head), 0] : spot(age);
+      line.setAttribute('height', head);
+      walker.setAttribute('transform', `translate(${rtl && y ? width - x : x} ${head + y})`);
+      walker.setAttribute('opacity', head < 1 || y > 24 || (calm && head === length) ? 0 : 1);
+      furthest = max(furthest, head);
+      while (lit < lamps.length && lamps[lit].y <= furthest) lamps[lit++].light.setAttribute('opacity', 1);
+      for (const { y, branch } of forks) branch.setAttribute('stroke-dashoffset', 1 - clamp((furthest - y + 32) / 32));
+    }
+    if (seen && !timer) {
+      const date = new Date();
+      timer = setTimeout(() => { timer = 0; dress(); wake(); }, 3600500 - date.getMinutes() * 60000 - date.getSeconds() * 1000);
+    }
+    last = more ? now : 0;
+    if (more) wake();
+  }
+  function sync() {
+    cancel();
+    if (card && colors.matches) plain();
+    if (print.matches) return;
+    if (!motion.matches) { furthest = head = lit = age = idle = 0; changed = true; }
+    wake();
+  }
+  // Nothing of the arrival is asked for before the reader is one and a half windows away from it.
+  new IntersectionObserver((entries, me) => {
+    if (!entries.at(-1).isIntersecting) return;
+    me.disconnect();
+    close = true;
+    begin();
+  }, { rootMargin:'150% 0px' }).observe(view);
+  new IntersectionObserver(entries => {
+    seen = entries.at(-1).isIntersecting;
+    idle = 0;
+    if (seen) dress();
+    else { clearTimeout(timer); timer = 0; }
+    wake();
+  }).observe(view);
+  const sizes = new ResizeObserver(update);
+  for (const el of [main, view, hero, ...stations, ...cards]) sizes.observe(el);
+  addEventListener('scroll', () => { if (!motion.matches) { idle = min(idle, 3400); wake(); } }, { passive:true });
+  addEventListener('resize', update);
+  addEventListener('pagehide', cancel);
+  addEventListener('pageshow', update);
+  document.addEventListener('visibilitychange', () => blocked() ? cancel() : wake());
+  new MutationObserver(() => blocked() ? cancel() : wake()).observe(root, { attributes:true, attributeFilter:['class'] });
+  motion.addEventListener('change', sync);
+  print.addEventListener('change', sync);
+  view.addEventListener('webglcontextlost', event => { event.preventDefault(); plain(); });
+  view.addEventListener('webglcontextrestored', begin);
+  update();
+})();
