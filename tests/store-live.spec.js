@@ -1593,15 +1593,19 @@ for (const engine of [chromium, webkit]) test('a blank outline cannot leave the 
         const positions = await section.evaluate(async e => {
           const stage = e.querySelector('.collection-stage').getBoundingClientRect();
           const centre = stage.left + stage.width / 2 - e.querySelector('canvas').getBoundingClientRect().left;
-          const xs = [];
-          for (let i=0; i<32; i++) {
+          // The first breeze reaches the centre 670 ms after it starts on
+          // the left. At 60 or 120 Hz, 32 frames can all precede its arrival.
+          const xs = [], start = performance.now();
+          do {
             await new Promise(requestAnimationFrame);
             xs.push(e.wardrobe.where(.5,.37)[0] - centre);
-          }
+          } while (xs.length < 32 || performance.now() - start < 1500);
           return xs;
         });
+        const travel = xs => Math.max(...xs) - Math.min(...xs);
+        console.log('outline travel',engine.name(),design,{ frames:positions.length, first32:travel(positions.slice(0,32)), all:travel(positions) });
         expect(Math.max(...positions.map(Math.abs)), design).toBeLessThan(28);
-        expect(Math.max(...positions) - Math.min(...positions), design).toBeGreaterThan(.1);
+        expect(travel(positions), design).toBeGreaterThan(.1);
       }
       expect(await at.page.evaluate(() => window.recovered.some(src => src.includes('/baby-')))).toBe(true);
     } finally { await at.end(); }
