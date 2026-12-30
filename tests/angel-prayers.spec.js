@@ -53,7 +53,7 @@ test('the first words wait neither for the scene nor for a large picture', async
   only(info, 'phone'); for (const route of Object.values(ROUTES)) expect(await (await request.get(route)).text(), route).not.toMatch(/<script[^>]*angel-scene/);
   await page.goto(ROUTE); await expect.poll(() => page.evaluate(() => performance.getEntriesByType('resource').some(e => /angel-scene\.js/.test(e.name)))).toBe(true);
   const [styles, scene] = await page.evaluate(() => [/\/styles\.css/, /angel-scene\.js/].map(n => performance.getEntriesByType('resource').find(e => n.test(e.name))).map((e, i) => (i ? e.startTime : e.responseEnd)));
-  expect(scene).toBeGreaterThanOrEqual(styles); expect((await shown(page))[0]).toBe('angel-earth-720.avif');
+  expect(scene).toBeGreaterThanOrEqual(styles); expect(await page.evaluate(() => performance.getEntriesByType('resource').map(e => e.name.split('/').pop()).find(n => /^angel-(earth|whole)/.test(n))), 'the first picture').toBe('angel-earth-720.avif');
 });
 
 // The free room beside him or below him is worked out in angel-scene.css, and where he stands in fit() of angel-scene.js. Here both are laid on each other.

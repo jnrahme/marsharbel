@@ -117,7 +117,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     if (fast) while (!over && !gl.getProgramParameter(p, fast.COMPLETION_STATUS_KHR)) await rest(24);
     else { const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); while (!over && gl.getSyncParameter(f, gl.SYNC_STATUS) !== gl.SIGNALED) await rest(24); gl.deleteSync(f); await rest(120); }
     if (over || !gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error('program');
-    // Every question to the card waits for its earlier work. So all are asked now, before the pictures.
+    // Every question waits for the card's earlier work: ask before the pictures.
     for (const k of NAMES) at[k] = gl.getUniformLocation(p, k);
     // A card finishes a program only with its first picture, and Safari's page waits for that at the canvas. So all are drawn aside and laid on it whole, and the first is a single point.
     const points = [0, 1, 2, 3, 4, 5].map(i => paint(none(), i)); gl.useProgram(p); ['uBelow', 'uRobe', 'uKinds', 'uBeams', 'uEarth', 'uMoon'].forEach((k, i) => gl.uniform1i(at[k], i));
@@ -205,8 +205,8 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   async function start() {
     if (building || over || still || printing || !seen || !shownFirst || document.hidden) return; building = true;
     try {
-      if (getComputedStyle(view).position !== 'sticky' || !card()) return end(); if (scrollY > innerHeight * .4) time = WAY_IN; // Who comes back into the middle of the prayers is already there.
-      built = build(); await Promise.all([built.then(() => { sky = [0, 1].map(i => paint(none(), 4 + i)); }), dress(), heaven()]); gl.flush(); await rest(160); if (over) return; measure(); // The card has time to put the pictures away before it draws.
+      if (getComputedStyle(view).position !== 'sticky' || !card()) return end(); if (scrollY > innerHeight * .4) time = WAY_IN; // Back among the prayers: already there.
+      built = build(); await Promise.all([built.then(() => { sky = [0, 1].map(i => paint(none(), 4 + i)); }), dress(), heaven()]); gl.flush(); await rest(160); if (over) return; measure(); // Time to put the pictures away.
        shown = where(); ready = true; wake();
     } catch (e) { if (!over) console.warn('angel', e.message); end(); }
   }
