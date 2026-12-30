@@ -59,6 +59,24 @@ Existing pages are not retroactively blocked. The gate
 checks key completeness, not native-language quality or approval to publish.
 Existing structural, editorial, browser and independent review gates still apply.
 
+When comparing releases, the gate uses the same pinned source as the page
+renderer. It verifies shared navigation, generated language controls, page
+pictures and separately cataloged links before crediting them. For feedback,
+check the held catalogs and the Arabic renderer separately. The existing
+English-only store uses the exact template keys, shared fragments and rendered
+page check. No other page inherits that store contract. A Russian page must
+match its published route, declared language and canonical address.
+The Russian sponsor page uses `sponsorRoutes` and the shared sponsor renderer.
+Reject conflicting mirror ownership and verify every sponsor catalog and home link.
+
+For promotion from `main` at `93de999b`, reproduce the 16 approved root URLs
+from the additions through the parent of #648. Require the reviewed release
+`3334e907` in the incoming history. Compare the committed and working pages,
+templates, story data and encyclopedia files with that release. The existing
+Arabic encyclopedia remains subject to its binding and copy checks. A changed
+page or a deleted and reused URL needs normal catalog coverage. Any other
+base uses the ordinary gate. Remove this one-time comparison after promotion.
+
 ### Four saint books: English-first native-review hold (November 28, 2026)
 
 The user approved a narrow exception for `/lucy-story`, `/george-story`,

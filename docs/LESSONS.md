@@ -571,3 +571,17 @@ Append new rows at the bottom. Dates are ET.
 - Adding disclosure tests to the existing analytics check changed the command that CI runs. The shard inventory still contained the old command and failed its consistency check. Update the matching row and verify that every step still runs exactly once.
 - The privacy draft treated the account check as active on every visit. The account page stops before loading Turnstile when sign-in is paused. Verify both states and keep the provider list consistent with the disclosure.
 - The approved Terms moved the domain into the introduction. I checked the pages visually and missed a browser test that still looked for the domain in the heading. It failed on all five devices. Check the current headings and the domain in each introduction before measuring their line breaks and distance from the photograph.
+
+## 2026-12-29 — Catalog checks across releases
+
+The new-page check treated published Russian pages as English when the base predated Russian. Match the page language, canonical address and published route while retaining the base’s requirements for English pages.
+
+After #1438 the promotion check rejected the Russian sponsor page because it looked only in the ordinary mirror registry. Check that exact route through `sponsorRoutes`, reject duplicate ownership and run the existing full sponsor check once whether one or both source paths are added.
+
+Checking only the pinned master hid additions inside a marked figure. Checking only the set of store keys missed a hardcoded image description when another copy of its key survived. Check the source slots and their rendered output, then try altering both together.
+
+The first correction still missed labels that the clothing rail reads from data attributes and a duplicate social title. Check every runtime label in both the template and the page. Count every metadata occurrence before comparing values.
+
+The first promotion compared against an October 2 base, so 16 pages already live before the October 7 rule appeared new. The owner approved those exact paths on December 29. Reproduce their scope from Git, compare both committed and working files to the reviewed publication, and test a new page, an edit and a reused URL. A matching filename alone proves nothing about the current words.
+
+Git quoted an accented filename, so its reported name ended with a quote and the new-page check missed the HTML suffix. Use NUL-delimited names and test real additions and renames with Git quoting enabled.
