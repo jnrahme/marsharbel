@@ -15,9 +15,8 @@
 .angel-view img { left: 50%; top: 43%; width: min(144%, 1.44 * var(--h)); height: auto; aspect-ratio: 1; transform: translate(-50%, -50%); }
 @media (min-aspect-ratio: 5/4) { .angel-view img { left: 62%; top: 50%; width: min(89.28%, 1.44 * var(--h)); } [dir="rtl"] .angel-view img { left: 38%; } }
 /* Where nothing moves: his foot, above the first words or beside them (fit() in angel-scene.js). */
-.angel { --more: 0px; --head: 328px; --least: 0px; --sole: calc(max(var(--least), 100svh - var(--head)) - var(--more)); } /* Below the plain header (docs/angel-scene.md). */
+.angel { --more: 0px; --head: 328px; --tall: 100svh; --sole: max(min(69vw, 47vh, 1.6 * var(--tall) - 620px), var(--tall) - var(--head) - var(--more)); } /* Below the plain header (docs/angel-scene.md). */
 .angel-view { --w: clamp(101.5vw, 104.2vh, 125.8vw); --l: 0px; --t: min(0px, var(--sole) - 1.2893 * var(--w)); --s: none; }
-@media (min-width: 370px) { .angel { --least: min(47vh, 160svh - 620px); } }
 @media (min-width: 600px) { .angel { --head: 408px; } }
 @media (min-aspect-ratio: 5/4) { .angel-sky { top: -12rem; } }
 @media (max-height: 520px) { .angel-page > .topbar { position: relative; } }
@@ -73,7 +72,16 @@
 @media (scripting: enabled) { .angel-open { min-height: calc(100svh + 80px); } } /* The row of buttons lies just below the first screen. */
 @media (min-width: 600px) and (min-aspect-ratio: 4/5) { .angel h1 { font-size: min(3.25rem, 19cqi); } }
 @media (scripting: enabled) and (min-width: 600px) and (min-aspect-ratio: 4/5) { .angel-open { min-height: calc(100svh + 7rem); } } /* Nearly square: a little lower, so that the robe stays in sight. */
-@supports not (height: 1svh) { .angel { --sole: calc(100vh - var(--head) - var(--more)); } .angel-open { min-height: calc(100vh - 7.5rem); } .angel-glass { margin-block-start: 72vh; } }
+@supports not (height: 1svh) { .angel { --tall: 100vh; } .angel-open { min-height: calc(100vh - 7.5rem); } .angel-glass { margin-block-start: 72vh; } }
+@supports not ((text-wrap: balance) and (mask-image: none)) { /* About the browsers with the plain header. */
+  .angel-open:is(:lang(hi), :lang(th)) .angel-glass { row-gap: 8px; }
+  @media (max-width: 390px) and (max-height: 580px) {
+    .angel-page:is(:lang(hi), :lang(th)) > .topbar :is(.nav, .links) { padding-block: 0 !important; row-gap: 0 !important; }
+    .angel-open:is(:lang(hi), :lang(th)) { min-height: 0; }
+    .angel-open:is(:lang(hi), :lang(th)) .angel-glass { padding-block-start: 8px; }
+    .angel-open:is(:lang(hi), :lang(th)) h1 { font-size: 7vw; }
+  }
+}
 @supports (margin: round(1svh, 8px)) { .angel-glass { margin-block-start: round(72svh, 8px); } }
 .angel-open .angel-glass { margin-block-start: 0; }
 .angel .angel-memory > figcaption { margin-block-start: 24px; }
@@ -81,7 +89,7 @@
 @media (max-width: 359px), (max-width: 900px) and (min-aspect-ratio: 5/4) { .angel-open :is(.btn, .share-bar button) { padding-inline: 16px; } }
 @media (max-width: 900px) and (min-aspect-ratio: 5/4) { .angel:lang(zh) h1 { font-size: min(2.25rem, 24cqi); } } /* Beside him the seven signs take two lines. */
 @media (max-width: 479px) { .angel-open:is(:lang(es), :lang(fr), :lang(it), :lang(pl), :lang(pt)) :is(.btn, .share-bar button) { padding-inline: 16px; } } /* Longer words, still side by side. */
-/* Wide windows: the words stand beside him. --room: where the silk or, in low windows, the small toe begins. --side: what is left for words. Too little for the words on the buttons: --low sets them below his sole. With large letters the panel reaches down to the toe in every window. */
+/* Wide windows: the words stand beside him (docs/angel-scene.md). */
 @media (min-aspect-ratio: 5/4) {
   .angel { --room: min(39.2vw, 97vw - 91vh - clamp(0px, (1rem - 20px) * 99, 6vh)); --pad: clamp(16px, min(6vw, var(--room) - 19rem), 96px); --side: min(30rem, 32vw, var(--room) - var(--pad) - 8px); --low: clamp(0px, (6.2rem + clamp(64px, (100vw - 900px) * 99, 52px + 2 * clamp(16px, 2.2vw, 32px)) - var(--side)) * 9999, 9999px); }
   .angel-open { justify-content: center; min-height: 100svh; padding-block: max(var(--sc-top, 0px) + 16px, min(var(--low), clamp(87vh, 52vw + 5vh, 97.5vh) + 12px)) 28svh; }
