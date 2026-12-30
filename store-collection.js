@@ -124,7 +124,7 @@ window.storeGlide = (from, place, bag, still) => {
       action.onclick = null;
       price.textContent = soon ? copy.soon : product ? copy.out : '';
       if (!product) {
-        status.textContent = image.alt + ' ' + price.textContent;
+        status.textContent = soon ? image.alt + ' ' + copy.soon : image.alt;
         return;
       }
       if (product.open) {
