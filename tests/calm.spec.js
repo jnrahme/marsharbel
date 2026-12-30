@@ -387,3 +387,316 @@ for (const path of ['/art', '/art/lebanese-saints']) {
     await expect.poll(draws).toBeGreaterThan(second + 100);
   });
 }
+
+test.describe('reading after a stop', () => {
+  const clickMotion = page => page.locator(button).evaluate(el => el.click());
+  const at = (page, top) => page.evaluate(top => scrollTo({ top, behavior: 'instant' }), top);
+  const y = page => page.evaluate(() => scrollY);
+  for (const lost of [false, true]) test('resizing and reading on after a ' + (lost ? 'lost sky' : 'stop') + ' updates the saved place', async ({ page }) => {
+    await open(page, '/');
+    const sky = page.locator('.vg-sky');
+    await expect(sky).toBeAttached({timeout:15000});
+    await at(page, 700);
+    if (lost) await sky.evaluate(el => el.dispatchEvent(new Event('webglcontextlost')));
+    else await clickMotion(page);
+    await expect(sky).toHaveCount(0);
+    const { width, height } = page.viewportSize();
+    await page.setViewportSize({ width, height: height + 80 });
+    await page.waitForTimeout(450);
+    await at(page, 2500);
+    await expect.poll(() => page.evaluate(() => {
+      const key = Object.keys(sessionStorage).find(k => k.startsWith('vg-place'));
+      const spot = key && JSON.parse(sessionStorage[key]);
+      return spot && [spot.high, spot.y];
+    })).toEqual([height + 80, 2500]);
+    await page.reload();
+    await expect(page.locator('html')).toHaveClass(/sc-vigil/);
+    await page.waitForTimeout(800);
+    expect(Math.abs(await y(page) - 2500)).toBeLessThan(60);
+  });
+  test('play after turning the phone preserves the new reading position', async ({ page }) => {
+    await open(page, '/');
+    await expect(page.locator('.vg-sky')).toBeAttached({ timeout: 15000 });
+    await clickMotion(page);
+    const { width, height } = page.viewportSize();
+    await page.setViewportSize({ width: height, height: width });
+    await page.waitForTimeout(450);
+    await at(page, 2500);
+    await page.waitForTimeout(650);
+    // The distance above the reader can change when the cave opens again.
+    expect(await y(page)).toBeGreaterThan(2000);
+    const line = await page.evaluateHandle(() => {
+      const el = document.elementFromPoint(innerWidth/2, innerHeight/2);
+      return el.closest('main > *') || Array.from(document.querySelector('main').children)
+        .find(section => section.getBoundingClientRect().bottom > innerHeight/2);
+    });
+    const offset = () => line.evaluate(el => el.getBoundingClientRect().top);
+    const before = await offset();
+    await clickMotion(page);
+    await expect(page.locator('.vg-sky')).toBeAttached({timeout:15000});
+    await page.waitForTimeout(850);
+    expect(Math.abs(await offset() - before)).toBeLessThan(60);
+  });
+  test('a previous candle download cannot start a second set after play', async ({page}) => {
+    let unlock;
+    const gate = new Promise(resolve => { unlock = resolve; });
+    let requests = 0;
+    await page.route('**/vigil-candles.js*', async r => {
+      requests++;
+      await gate;
+      await r.fulfill({ contentType:'text/javascript', body:'window.scVigilCandles = { start() { window.starts = (window.starts || 0) + 1; } };' });
+    });
+    try {
+      await open(page, '/');
+      await expect.poll(() => requests, {timeout:15000}).toBe(1);
+      await clickMotion(page);
+      await clickMotion(page);
+      await expect(page.locator('.vg-sky')).toBeAttached({timeout:10000});
+      await page.waitForTimeout(3200);
+      unlock();
+      await expect.poll(() => page.evaluate(() => window.starts || 0)).toBeGreaterThan(0);
+      await page.waitForTimeout(400);
+      expect(await page.evaluate(() => window.starts)).toBe(1);
+    } finally { unlock(); }
+  });
+  test('play never repeats the rosary entrance', async ({page}) => {
+    await open(page, '/');
+    const beads = page.locator('.vg-deep').first();
+    await expect(beads).toBeVisible({timeout:15000});
+    await expect(beads).toHaveCSS('opacity','1');
+    await clickMotion(page);
+    await page.waitForTimeout(250);
+    await clickMotion(page);
+    const low = await beads.evaluate(async el => {
+      let low = 1;
+      for (let i=0;i<10;i++) {
+        await new Promise(requestAnimationFrame);
+        low = Math.min(low, +getComputedStyle(el).opacity);
+      }
+      return low;
+    });
+    expect(low).toBeGreaterThan(.99);
+  });
+});
+
+test.describe('header safeguards', () => {
+  test('a browser without scripting media queries keeps the plain header even with an ink color', async ({page}) => {
+    await page.addInitScript(() => {
+      const query = window.matchMedia.bind(window);
+      window.matchMedia = key => query(/scripting/.test(key) ? '(unknown-feature)' : key);
+    });
+    await page.route(/\.css(\?|$)/, async r => {
+      const response = await r.fetch();
+      const css = (await response.text()).replace(/\(scripting:\s*enabled\)/g,'(unknown-feature)');
+      await r.fulfill({response,body:css+'\n.topbar { --sc-ink: white !important; }'});
+    });
+    await page.goto('/saint-charbel-novena-day-9');
+    await expect(page.locator('html')).toHaveClass(/sc-vigil/);
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('.sc-menu-btn, .sc-motion')).toHaveCount(0);
+    await expect(page.locator('.topbar .links')).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-sc-still','');
+  });
+
+  for (const missing of ['nav','menu-words']) test('plain links return with a lost ' + missing + ' script while still', async ({page}) => {
+    let free;
+    const hold = new Promise(resolve => { free = resolve; });
+    await page.route('**/'+missing+'.js*', async r => {
+      if (missing === 'menu-words') await hold;
+      await r.abort();
+    });
+    if (missing === 'nav') await page.addInitScript(() => localStorage.setItem('scStill','1'));
+    else await page.emulateMedia({reducedMotion:'reduce'});
+    try {
+      await page.goto('/store',{waitUntil:'domcontentloaded'});
+      await expect(page.locator('html')).toHaveAttribute('data-sc-still','');
+      await expect(page.locator('.topbar .links')).toBeVisible({timeout:7000});
+      await expect(page.locator('.topbar .links a').first()).toBeVisible();
+    } finally { free(); }
+  });
+
+  test('a lost menu file gives a still scene and the original links', async ({page}) => {
+    await page.route('**/menu-words.js*', r => r.abort());
+    await page.goto('/history');
+    await expect(page.locator('body')).toHaveClass(/sc-plain/);
+    await expect(page.locator('.topbar .links')).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-sc-still','');
+    await expect(page.locator(button)).toHaveCount(0);
+  });
+
+  test('a late sky keeps keyboard focus on Menu', async ({page}) => {
+    let free;
+    const hold = new Promise(resolve => { free = resolve; });
+    await page.route('**/living-sky.js*', async r => { await hold; await r.continue(); });
+    try {
+      await page.goto('/history',{waitUntil:'domcontentloaded'});
+      const menu = page.locator('.sc-menu-btn');
+      await menu.focus();
+      await expect(menu).toBeFocused();
+      free();
+      await expect(page.locator(button)).toBeVisible();
+      await expect(menu).toBeFocused();
+    } finally { free(); }
+  });
+
+  for (const path of ['/history','/saint-charbel-novena-day-9','/angel-prayers']) {
+    test('no motion control for a refused card on ' + path, async ({page}) => {
+      await page.addInitScript(() => {
+        const get = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (kind,...args) {
+          if (kind === 'webgl2') { window.refused = true; return null; }
+          return get.call(this,kind,...args);
+        };
+      });
+      await page.goto(path);
+      await page.waitForFunction(() => window.refused,null,{timeout:10000});
+      await expect(page.locator('.sc-menu-btn')).toBeVisible();
+      await expect(page.locator(button)).toBeHidden();
+    });
+  }
+
+  test('very large letters leave the name clear of the seal at 1920', async ({page}) => {
+    await page.setViewportSize({width:1920,height:1080});
+    await open(page,'/');
+    await page.evaluate(() => scrollTo({top:2500,behavior:'instant'}));
+    await page.waitForTimeout(400);
+    await page.evaluate(() => scrollBy({top:-350,behavior:'instant'}));
+    await expect(page.locator('html')).toHaveClass(/sc-menu-afloat/);
+    for (const px of [28,32]) {
+      await page.evaluate(n => document.documentElement.style.fontSize = n+'px',px);
+      await page.waitForTimeout(400);
+      const gap = await page.locator('#sc-bar .brand').evaluate(el => {
+        const range = document.createRange(); range.selectNodeContents(el);
+        const name = range.getBoundingClientRect();
+        return Math.min(document.querySelector('.sc-menu-tools').getBoundingClientRect().left-name.right,
+          name.left-document.querySelector('.sc-menu-start').getBoundingClientRect().right);
+      });
+      expect(gap).toBeGreaterThanOrEqual(-.5);
+    }
+  });
+
+  test('Menu and the stop button return to the top together', async ({page}) => {
+    await page.setViewportSize({width:1366,height:768});
+    await open(page,'/history');
+    const gap = await page.evaluate(async () => {
+      const tick = () => new Promise(requestAnimationFrame);
+      scrollTo({top:1100,behavior:'instant'});
+      for(let i=0;i<6;i++) await tick();
+      scrollBy({top:-220,behavior:'instant'});
+      for(let i=0;i<20;i++) await tick();
+      if (!document.documentElement.classList.contains('sc-menu-afloat')) return -1000;
+      scrollTo({top:0,behavior:'instant'});
+      let smallest = Infinity;
+      for(let i=0;i<25;i++) {
+        await tick();
+        const a = document.querySelector('.sc-menu-btn').getBoundingClientRect();
+        const b = document.querySelector('.sc-motion').getBoundingClientRect();
+        smallest = Math.min(smallest,b.left-a.right);
+      }
+      return smallest;
+    });
+    expect(gap).toBeGreaterThanOrEqual(-.5);
+  });
+});
+
+test('the Earth keeps its place until the resting angel has arrived', async ({page}) => {
+  let free;
+  const hold = new Promise(resolve => { free = resolve; });
+  await page.addInitScript(() => localStorage.setItem('scStill','1'));
+  await page.route('**/angel-whole-*', async r => { await hold; await r.continue(); });
+  try {
+    const asked = page.waitForRequest('**/angel-whole-*');
+    await page.goto('/angel-prayers',{waitUntil:'domcontentloaded'});
+    await asked;
+    const view = page.locator('.angel-view');
+    await expect(view).not.toHaveClass(/is-whole/);
+    free();
+    await expect(view).toHaveClass(/is-whole/);
+    await expect.poll(() => view.locator('img').evaluate(el => el.complete && el.naturalWidth && el.currentSrc)).toMatch(/angel-whole-/);
+  } finally { free(); }
+});
+
+for (const path of ['/videos','/gallery']) test('cards stay level when stopped on '+path, async ({page}) => {
+  await page.addInitScript(() => {
+    const query = window.matchMedia.bind(window);
+    window.matchMedia = key => query(key.includes('hover: hover') ? 'all' : key);
+  });
+  await page.goto(path);
+  const card = page.locator('.media-hub .song-lead, .media-hub .song-list > .card, .media-hub .grid-2 > .card, .gallery-page figure').first();
+  const move = () => card.evaluate(el => el.dispatchEvent(new PointerEvent('pointermove',{clientX:12,clientY:17})));
+  const tilt = () => card.evaluate(el => ['--rx','--ry','--sx','--sy'].map(k => el.style.getPropertyValue(k)).join(''));
+  await move();
+  await expect.poll(tilt).not.toBe('');
+  await move();
+  await page.locator(button).evaluate(el => el.click());
+  await move();
+  await page.waitForTimeout(150);
+  expect(await tilt()).toBe('');
+  await page.locator(button).evaluate(el => el.click());
+  await move();
+  await expect.poll(tilt).not.toBe('');
+});
+
+for (const file of ['translate.js','letters-globe.js','service-worker.js']) {
+  test(file+' parses without ES2020 syntax', async ({request}) => {
+    const script = await request.get('/'+file);
+    expect(script.ok()).toBe(true);
+    require('acorn').parse(await script.text(), { ecmaVersion: file === 'service-worker.js' ? 2019 : 5 });
+  });
+}
+
+test('a busy sky still paints a fine last frame and a fine stop', async ({page}) => {
+  await page.goto('/menu-words.js');
+  const samples = await page.evaluate(async () => {
+    const { sceneClock } = await import('/scene-clock.js');
+    const calm = Object.assign(new EventTarget(), {matches:false});
+    const control = new AbortController();
+    let frame, now = 10;
+    window.requestAnimationFrame = call => { frame = call; return 1; };
+    Object.defineProperty(performance,'now',{value:()=>now});
+    window.IntersectionObserver = class { constructor(on) {this.observe = () => on([{isIntersecting:true}]);} };
+    const scales = [];
+    sceneClock({box:document.body,calm,signal:control.signal,ready:()=>true,draw:(_dt,_speed,_age,fine)=>scales.push(fine)});
+    for(let i=0; frame && i<120; i++) {
+      const draw = frame;
+      frame = null;
+      draw(now += 50);
+    }
+    const last = scales.at(-1);
+    calm.matches = true;
+    calm.dispatchEvent(new Event('change'));
+    frame(now+50);
+    return [Math.min(...scales),last,scales.at(-1)];
+  });
+  expect(samples[0]).toBeLessThan(1);
+  expect(samples.slice(1)).toEqual([1,1]);
+});
+
+test('a resting sky stays in place on stop and play after scrolling', async ({page}) => {
+  await page.addInitScript(() => {
+    const gl = WebGL2RenderingContext.prototype;
+    const lookup = gl.getUniformLocation, send = gl.uniform4f;
+    const positions = new Set();
+    window.skyY = [];
+    gl.getUniformLocation = function(p,k) {
+      const loc = lookup.call(this,p,k);
+      if (k === 'uRa') positions.add(loc);
+      return loc;
+    };
+    gl.uniform4f = function(loc,...coords) {
+      if (positions.has(loc)) window.skyY.push(coords[1]);
+      return send.call(this,loc,...coords);
+    };
+  });
+  await open(page,'/history');
+  await expect.poll(() => page.evaluate(() => window.skyY.length)).toBeGreaterThan(0);
+  await page.waitForTimeout(5400);
+  const last = await page.evaluate(() => { scrollTo({top:100,behavior:'instant'}); return window.skyY.at(-1); });
+  await page.waitForTimeout(200);
+  for (let i=0;i<2;i++) {
+    const n = await page.evaluate(() => window.skyY.length);
+    await page.locator(button).evaluate(el => el.click());
+    await expect.poll(() => page.evaluate(() => window.skyY.length)).toBeGreaterThan(n);
+    expect(Math.abs(await page.evaluate(n => window.skyY[n],n) - last)).toBeLessThan(1);
+  }
+});

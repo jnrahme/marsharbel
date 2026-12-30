@@ -1,6 +1,6 @@
 /* Living skies. See vigil-visual-revamp.md, Part 7. */
 (() => {
-  const hero = document.querySelector('main > .hero'), calm = window.scMotion?.() || matchMedia('(prefers-reduced-motion:reduce)'), root = document.documentElement, kind = hero ? getComputedStyle(hero).getPropertyValue('--sky').trim() : '';
+  const hero = document.querySelector('main > .hero'), root = document.documentElement, kind = hero ? getComputedStyle(hero).getPropertyValue('--sky').trim() : '';
   if (!kind || navigator.connection?.saveData || matchMedia('(forced-colors:active)').matches) return;
   const { min, max, round, sqrt } = Math, clamp = (v, a, b) => max(a, min(b, v)), chapel = kind === 'chapel', rtl = root.dir === 'rtl';
   const dawn = kind === 'sunrise', photo = dawn && hero.querySelector('figure:has(img),img');
@@ -14,6 +14,7 @@
     const d = gl.getExtension('WEBGL_debug_renderer_info');
     if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return;
   } catch { return; }
+  const calm = window.scMotion?.() || matchMedia('(prefers-reduced-motion:reduce)');
 
   const HEAD = `#version 300 es
 precision highp float;precision highp int;precision highp sampler2D;
@@ -78,7 +79,7 @@ void main(){
 }`;
 
   const end = new AbortController(), on = (el, type, then) => el.addEventListener(type, then, { passive: true, signal: end.signal }), over = () => end.signal.aborted || gl.isContextLost();
-  let wake = () => {}, time = 0, begun = 0, sun = [], fine = 1, W = 0, H = 0, shape = '', asked = '', turn = 0, tex = {}, prog = null, scroll = 0, lean = 0;
+  let wake = () => {}, time = 0, begun = 0, sun = [], fine = 1, W = 0, H = 0, shape = '', asked = '', turn = 0, tex = {}, prog = null, scroll = 0, held = 0, lean = 0;
   function stop() {
     if (end.signal.aborted) return;
     end.abort(); size.disconnect(); if (time) root.classList.add('sc-sky-still'); box.remove(); delete window.scLivingSky;
@@ -102,7 +103,7 @@ void main(){
   function draw() {
     const bw = box.clientWidth, bh = box.clientHeight, px = min(clamp(devicePixelRatio || 1, 1, 1.5), sqrt(2.2e6 / max(1, bw * bh))) * fine, w = max(2, round(bw * px)), h = max(2, round(bh * px)); if (w !== W || h !== H) { canvas.width = W = w; canvas.height = H = h; } gl.viewport(0, 0, W, H);
     const wide = shape === 'wide', u = (k, ...v) => { const l = prog.at[k] ??= gl.getUniformLocation(prog, k); if (l) gl[`uniform${v.length}f`](l, ...v); }, bar = max(0, parseFloat(getComputedStyle(hero).paddingTop) - (wide ? 57 : 17));
-    const aw = wide ? max(bw, 1240) : bw, ah = aw / tex.ratio, drift = scroll * .10;
+    const aw = wide ? max(bw, 1240) : bw, ah = aw / tex.ratio, drift = held * .10;
     gl.useProgram(prog); gl.uniform1i(prog.at.uA ??= gl.getUniformLocation(prog, 'uA'), 0); gl.uniform1i(prog.at.uB ??= gl.getUniformLocation(prog, 'uB'), 1);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex.a); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex.b);
     u('uRa', bw - aw + lean * 6, chapel ? (wide ? bar * .3 : bar - 16) + drift : wide ? bh - ah + drift : drift, aw, ah); u('uRb', 0, 0, max(bw, 720), max(bw, 720) / (tex.low || 2)); u('uBox', bw, bh); u('uTime', time); u('uFlip', rtl ? 1 : 0); u('uWide', wide ? 1 : 0);
@@ -128,6 +129,8 @@ void main(){
     u('uSun', ...sun); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function frame(dt, motion, age, scale) {
+    if (!time) held = scroll;
+    else held += (scroll - held) * (1 - Math.exp(-6 * motion));
     fine = scale; begun = age; time += motion;
     if (calm.matches) time ||= 7;
     draw();
@@ -146,7 +149,7 @@ void main(){
   size.observe(box); if (photo) size.observe(photo); if (intro) size.observe(intro);
   const fence = ext ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), done = () => ext ? gl.getProgramParameter(prog, ext.COMPLETION_STATUS_KHR) : gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.SIGNALED; gl.flush();
   (async () => {
-    const { sceneClock } = await import('/scene-clock.js');
+    const { sceneClock } = await import('/scene-clock.js?v=20261230-4');
     const pause = ms => new Promise(go => setTimeout(go, ms)); if (!ext) await pause(120); for (let i = 0; i < 600 && !over() && !done(); i++) await pause(16);
     if (over()) return;
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog) + (gl.getAttachedShaders(prog) ?? []).map(s => gl.getShaderInfoLog(s)).join(''));

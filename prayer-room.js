@@ -1,6 +1,6 @@
 /* Prayer rooms. CSS chooses the still. See vigil-visual-revamp.md, Part 6. */
 (() => {
-  const hero = document.querySelector('main > .hero'), calm = window.scMotion?.() || matchMedia('(prefers-reduced-motion:reduce)');
+  const hero = document.querySelector('main > .hero');
   if (!hero || !getComputedStyle(hero).getPropertyValue('--room') || navigator.connection?.saveData || matchMedia('(forced-colors:active)').matches) return;
   const KEEP_FLAME = true;
   // Monk: knees and height. Candles: foot and height, back to front on either side of the lamp. Plants: anchor, height, kind (1 ivy, 2 thyme, negative mirrors).
@@ -17,6 +17,7 @@
     const d = gl.getExtension('WEBGL_debug_renderer_info');
     if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return;
   } catch { return; }
+  const calm = window.scMotion?.() || matchMedia('(prefers-reduced-motion:reduce)');
   const hour = new Date().getHours(), sky = hour < 5 || hour > 20 ? [.30, .42, .66] : hour < 9 ? [.86, .62, .42] : hour < 17 ? [.66, .64, .58] : [.84, .50, .32];
   const day = +(/novena-day-(\d)/.exec(location.pathname)?.[1] || 0), flip = document.documentElement.dir === 'rtl';
 
@@ -173,7 +174,7 @@ void main(){
   shape.observe(box); shape.observe(plate);
   const fence = ext ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), done = () => ext ? gl.getProgramParameter(prog, ext.COMPLETION_STATUS_KHR) : gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.SIGNALED; gl.flush();
   (async () => {
-    const { sceneClock } = await import('/scene-clock.js');
+    const { sceneClock } = await import('/scene-clock.js?v=20261230-4');
     const pause = ms => new Promise(go => setTimeout(go, ms)); if (!ext) await pause(120); for (let i = 0; i < 600 && !over() && !done(); i++) await pause(16);
     if (over()) return;
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog) + (gl.getAttachedShaders(prog) ?? []).map(s => gl.getShaderInfoLog(s)).join(''));

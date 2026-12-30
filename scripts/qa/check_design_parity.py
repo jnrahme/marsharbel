@@ -46,7 +46,7 @@ ROOM = re.compile(r'[ \t]*/\* room:start \*/\n.*?/\* room:end \*/\n?', re.S)
 CALM = re.compile(r'/\* calm:start \*/\s*(?:/\*[^*]*\*/\s*)?'
                   r'html\[data-sc-still\], html\[data-sc-still\] body, html\[data-sc-still\] body \*, '
                   r'html\[data-sc-still\] body \*::before, html\[data-sc-still\] body \*::after \{\s*'
-                  r'scroll-behavior: auto !important;\s*animation: none !important;\s*transition: none !important;\s*\}\s*'
+                  r'scroll-behavior: auto !important;\s*animation-duration: \.01ms !important;\s*animation-iteration-count: 1 !important;\s*animation-timeline: auto !important;\s*transition: none !important;\s*\}\s*'
                   r'html\[data-sc-still\] body \.reveal-pending \{ opacity: 1 !important; transform: none !important; \}\s*'
                   r'/\* calm:end \*/')
 PAPER = re.compile(r'[ \t]*/\* paper:start \*/\n.*?/\* paper:end \*/\n?', re.S)
@@ -60,11 +60,11 @@ BLOCK = '''
   window.scVigilRequested = true;
   try {
     var script = document.createElement('script');
-    script.src = '/vigil.js?v=2';
+    script.src = '/vigil.js?v=3';
     script.async = true;
     document.head.appendChild(script);
     var look = document.createElement('link'); /* Asked for together, so the look arrives early. */
-    look.rel = 'preload'; look.as = 'style'; look.href = '/vigil.css?v=1';
+    look.rel = 'preload'; look.as = 'style'; look.href = '/vigil.css?v=2';
     document.head.appendChild(look);
   } catch (e) { /* The page is complete without it. */ }
 })();
@@ -102,7 +102,7 @@ def changes(root):
 
 def plain_nav(root):
     """nav.js of the live version without the loader: what a rollback writes."""
-    return MENU.sub('', git(root, 'show', f'{BASELINE}:nav.js').decode().replace(BLOCK.replace('vigil.js?v=2', 'vigil.js?v=1'), '').replace(BLOCK, '')) # The menu is live since #1378 and does not count on either side.
+    return MENU.sub('', git(root, 'show', f'{BASELINE}:nav.js').decode().replace(BLOCK.replace('vigil.js?v=3', 'vigil.js?v=1').replace('vigil.css?v=2', 'vigil.css?v=1'), '').replace(BLOCK, '')) # The menu is live since #1378 and does not count on either side.
 
 
 def loader_state(root, reference):

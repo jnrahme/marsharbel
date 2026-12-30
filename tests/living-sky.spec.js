@@ -322,7 +322,7 @@ test('the brake: made-up phones, and both scripts brake alike', async ({}, info)
   test.skip(info.project.name !== 'laptop', 'no page is needed');
   // Exercise the actual shared resolution governor independently of the five-second arrival.
   const { resolution: make } = require('../scene-clock.js');
-  for (const file of ['prayer-room.js', 'living-sky.js']) expect(readFileSync(at(file), 'utf8')).toContain("import('/scene-clock.js')");
+  for (const file of ['prayer-room.js', 'living-sky.js']) expect(readFileSync(at(file), 'utf8')).toContain("import('/scene-clock.js?v=20261230-4')");
   const run = (gap, seconds = 60) => { const b = make(), log = [1]; let t = 0, sum = 0, n = 0; while (t < seconds) { const g = gap(b.fine ** 2, t); t += g; sum += Math.min(g, .2); if (++n === 45 || sum > 1.6) { b.judge(sum / n); n = sum = 0; if (b.fine !== log.at(-1)) log.push(b.fine); } } return { end: b.fine, log }; };
   const beat = ms => Math.ceil(ms / 16.7 - 1e-6) * .0167;
   expect(run(() => .0167).log, 'a fast phone is left alone').toEqual([1]);

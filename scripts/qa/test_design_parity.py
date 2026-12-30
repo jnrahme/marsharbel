@@ -67,6 +67,7 @@ class LastingRulesTest(unittest.TestCase):
         """Each break stands in a copy of the real stylesheet; everything else is the real folder."""
         css, sky = (ROOT / 'styles.css').read_text(), 'media/sky/heaven-wide.webp'
         breaks = {
+            'a disabled header fallback': ('animation-duration: .01ms !important;', 'animation: none !important;'),
             'a lost stop mark': ('/* calm:start */', ''),
             'motion while stopped': ('/* calm:end */', 'html[data-sc-still] body { animation: spin 1s; }\n/* calm:end */'),
             'a global stop': ('html[data-sc-still] body *::after {', 'body *::after {'),

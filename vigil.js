@@ -17,7 +17,7 @@
   }
   var tier = listed(FULL) ? 'full' : listed(AMBIENT) ? 'ambient' : listed(QUIET) ? 'quiet' : 'off';
   var root = document.documentElement, rtl = root.dir === 'rtl';
-  if (navigator.wakeLock && document.querySelector('.angel-verse,.read-aloud-btn,.prayer-first,[data-prayer-text],.monthly-prayer-text,.prayer-sample-text,#section-commonPrayer,#the-litany,.prayer-grid:not(#selection .prayer-grid),link[hreflang="en"][href$="/saint-charbel-chaplet"]')) load('awake', function () {});
+  if (navigator.wakeLock && document.querySelector('#stage-text,.angel-verse,.read-aloud-btn,.prayer-first,[data-prayer-text],.monthly-prayer-text,.prayer-sample-text,#section-commonPrayer,#the-litany,.prayer-grid:not(#selection .prayer-grid),link[hreflang="en"][href$="/saint-charbel-chaplet"]')) load('awake', function () {});
   if (tier === 'off' || root.classList.contains('sc-vigil')) return;
 
   var calm = window.matchMedia('(prefers-reduced-motion:reduce)');
@@ -36,7 +36,7 @@
   /* A script of ours. Each one is asked for once. */
   function load(name, done) {
     var script = document.createElement('script');
-    script.src = '/' + name + '.js?v=2';
+    script.src = '/' + name + '.js?v=3';
     script.onload = function () { done(true); };
     script.onerror = function () { done(false); };
     document.head.appendChild(script);
@@ -54,7 +54,7 @@
 
   var sheet = document.createElement('link');
   sheet.rel = 'stylesheet';
-  sheet.href = '/vigil.css?v=1';
+  sheet.href = '/vigil.css?v=2';
   var styled = window.scStyled || free; /* Safari holds the styles of the page back while this one is on the way, and this one back for others. */
   sheet.onload = function () { styled(function () { try { keep(start); } catch (e) { undo(); } }, '--vg-look'); };
   sheet.onerror = function () { sheet.remove(); };
@@ -430,7 +430,9 @@
     }).observe(root, { attributes: true, attributeFilter: ['class'] });
     if (calm.addEventListener) calm.addEventListener('change', function () {
       if (gone) return;
+      lifeId++;
       if (calm.matches) return tell('calm');
+      note();
       var hero = document.querySelector('.home-hero-v2');
       waxed = false;
       births = beadsReady ? 1 : 2;
@@ -575,16 +577,21 @@
   }
 
   /* After the sky and the rosary the cave is prepared in free moments, then the candles, before anyone scrolls: he may jump to the end. */
-  var births = 2, waxed = false, beadsReady = false;
+  var births = 2, waxed = false, beadsReady = false, lifeId = 0;
+  /* A deferred start belongs to the sky that asked for it. */
+  function current(start) {
+    var id = lifeId;
+    return function (ok) { if (id === lifeId) start(ok); };
+  }
   function born() {
     if (--births) return;
-    free(cave);
+    free(current(cave));
     enter(ROOMS, { wake: function () { if (rooms.length) next(ROOMS, settle); }, leave: function () { rooms = []; } });
-    setTimeout(follow, 2600);
+    setTimeout(current(follow), 2600);
   }
   /* The cave is there, or cannot come. */
   function follow() {
-    if (!waxed) free(candles);
+    if (!waxed) free(current(candles));
     waxed = true;
   }
 
@@ -598,6 +605,7 @@
       if (left) return;
       left = true;
       events.abort();
+      delete scenes[SKY];
       pause();
       var old = sky;
       sky = null;
@@ -866,12 +874,12 @@
   function candles() {
     function none() { if (!scenes[CANDLES]) vacate(); }
     if (gone || life.tired || calm.matches || !document.querySelector('.vg-sky')) return none();
-    load('vigil-candles', function (ok) {
+    load('vigil-candles', current(function (ok) {
       try {
         if (ok && !gone && !calm.matches) window.scVigilCandles.start({ who: CANDLES, life: life, land: land, add: add, enter: enter, next: next, rest: rest, breath: breath, spare: spare, room: room, strain: strain });
       } catch (e) { /* The page is complete without them. */ }
       none();
-    });
+    }));
   }
 
   /* One decade at the page edge: a bead is lit for each tenth of the page. */

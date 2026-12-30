@@ -211,10 +211,10 @@
     var root = document.documentElement, bar = document.querySelector('.topbar');
     var box = bar && bar.querySelector('.nav'), links = box && box.querySelector('.links');
     /* styles.css alone decides which pages have the menu. An older browser does not read those rules and keeps the plain header. */
-    if (!links || !getComputedStyle(bar).getPropertyValue('--sc-ink')) return;
+    if (!links || !window.matchMedia('(scripting: enabled)').matches || !getComputedStyle(bar).getPropertyValue('--sc-ink')) return;
     if (window.SC_MENU_WORDS) return build();
     var script = document.createElement('script');
-    script.src = '/menu-words.js?v=20261230-1';
+    script.src = '/menu-words.js?v=20261230-4';
     script.fetchPriority = 'high';
     script.onload = build;
     script.onerror = plain;
@@ -412,7 +412,7 @@
       function glide(change) {
         /* The name stands in the middle of its box, and the box is wider in the line than in the open menu: only the middles tell how far it has to go. */
         var place = function (el) { var r = el.getClientRects()[0]; return r && { left: el === brand ? (r.left + r.right) / 2 : r.left, top: r.top }; };
-        var all = [toggle, brand].concat(Array.prototype.slice.call(tools.children)), was = all.map(place);
+        var all = [toggle.closest('.sc-menu-start') || toggle, brand].concat(Array.prototype.slice.call(tools.children)), was = all.map(place);
         change();
         all.forEach(function (el, n) {
           var now = place(el);
@@ -586,7 +586,7 @@
         if (document.querySelector('link[rel="stylesheet"][href^="/vigil.css"]')) return;
         var css = document.createElement('link');
         css.rel = 'stylesheet';
-        css.href = '/vigil.css?v=1';
+        css.href = '/vigil.css?v=2';
         document.head.appendChild(css);
       }
       if (document.readyState === 'complete') move(); else window.addEventListener('load', move);
@@ -615,11 +615,11 @@
   window.scVigilRequested = true;
   try {
     var script = document.createElement('script');
-    script.src = '/vigil.js?v=2';
+    script.src = '/vigil.js?v=3';
     script.async = true;
     document.head.appendChild(script);
     var look = document.createElement('link'); /* Asked for together, so the look arrives early. */
-    look.rel = 'preload'; look.as = 'style'; look.href = '/vigil.css?v=1';
+    look.rel = 'preload'; look.as = 'style'; look.href = '/vigil.css?v=2';
     document.head.appendChild(look);
   } catch (e) { /* The page is complete without it. */ }
 })();

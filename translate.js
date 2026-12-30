@@ -1,66 +1,88 @@
-// Scenes ask the same question as a reduced-motion media query. The first scene
-// joins the two controls at the start of the bar, once the translated menu exists.
-window.scMotion = (() => {
-  let motion;
-  return () => {
-    if (motion) return motion;
-    motion = new EventTarget();
-    const root = document.documentElement, key = 'scStill';
-    const system = matchMedia('(prefers-reduced-motion:reduce)'), colors = matchMedia('(forced-colors:active)');
-    const required = () => system.matches || colors.matches || navigator.connection?.saveData === true;
-    let stopped = false, button;
-    Object.defineProperty(motion, 'matches', { get: () => required() || stopped });
-    function label() {
-      if (!button) return;
-      const words = window.SC_MENU_WORDS?.[root.lang];
-      const name = words?.[stopped ? 'motion.play' : 'motion.stop'];
-      button.hidden = required() || !name;
-      if (name) {
-        button.title = name;
-        button.setAttribute('aria-label', name);
-      }
+// Scenes share one media-query-like signal. The angel can read the saved
+// choice before it knows whether a graphics card is available.
+window.scMotion = (function () {
+  var motion, button, ready, stopped = false, late = false;
+  var root = document.documentElement, key = 'scStill', system, colors, supportsMenu;
+  function required() {
+    return !supportsMenu || late || document.body.classList.contains('sc-plain') ||
+      system.matches || colors.matches || !!(navigator.connection && navigator.connection.saveData);
+  }
+  function label() {
+    if (!button) return;
+    var words = window.SC_MENU_WORDS && window.SC_MENU_WORDS[root.lang];
+    var name = words && words[stopped ? 'motion.play' : 'motion.stop'];
+    button.hidden = required() || !name;
+    if (name) {
+      button.title = name;
+      button.setAttribute('aria-label', name);
     }
-    function update() {
-      const changed = root.hasAttribute('data-sc-still') !== motion.matches;
-      root.toggleAttribute('data-sc-still', motion.matches);
-      label();
-      if (changed) motion.dispatchEvent(new Event('change'));
-    }
-    function read() {
-      try { stopped = localStorage.getItem(key) === '1'; } catch { /* Keep the choice in memory. */ }
+  }
+  function update() {
+    var changed = root.hasAttribute('data-sc-still') !== motion.matches;
+    if (motion.matches) root.setAttribute('data-sc-still', '');
+    else root.removeAttribute('data-sc-still');
+    label();
+    if (changed) motion.dispatchEvent(new Event('change'));
+  }
+  function read() {
+    try { stopped = localStorage.getItem(key) === '1'; } catch (_) { /* Storage is optional. */ }
+    update();
+  }
+  function join() {
+    var toggle = document.querySelector('#sc-bar .sc-menu-btn');
+    if (!toggle) return;
+    ready.disconnect();
+    var start = document.createElement('div'), focused = document.activeElement === toggle;
+    start.className = 'sc-menu-start';
+    button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'sc-motion';
+    button.addEventListener('click', function () {
+      if (required()) return;
+      stopped = !stopped;
+      try {
+        if (stopped) localStorage.setItem(key, '1');
+        else localStorage.removeItem(key);
+      } catch (_) { /* Keep the choice in memory. */ }
       update();
-    }
-    function join() {
-      const toggle = document.querySelector('#sc-bar .sc-menu-btn');
-      if (!toggle) return;
-      ready.disconnect();
-      const start = document.createElement('div');
-      start.className = 'sc-menu-start';
-      button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'sc-motion';
-      label();
-      button.addEventListener('click', () => {
-        if (required()) return;
-        stopped = !stopped;
-        try {
-          if (stopped) localStorage.setItem(key, '1');
-          else localStorage.removeItem(key);
-        } catch { /* Storage is optional. */ }
-        update();
-      });
-      toggle.before(start);
-      start.append(toggle, button);
-      new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['lang'] });
-    }
+    });
+    late = false;
+    update();
+    toggle.before(start);
+    start.append(toggle, button);
+    if (focused) toggle.focus({ preventScroll: true });
+    new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  }
+  function listen(media) {
+    if (media && media.addEventListener) media.addEventListener('change', update);
+    else if (media && media.addListener) media.addListener(update);
+  }
+  function init() {
+    motion = document.createTextNode('');
+    system = matchMedia('(prefers-reduced-motion:reduce)');
+    colors = matchMedia('(forced-colors:active)');
+    supportsMenu = matchMedia('(scripting: enabled)').matches;
+    Object.defineProperty(motion, 'matches', { get: function () { return required() || stopped; } });
     read();
-    for (const media of [system, colors, navigator.connection]) media?.addEventListener?.('change', update);
-    addEventListener('storage', e => { if (e.key === key || e.key === null) read(); });
-    addEventListener('pageshow', e => { if (e.persisted) read(); });
-    const ready = new MutationObserver(join);
-    const bar = document.querySelector('.topbar');
-    if (bar) ready.observe(bar, { childList: true, subtree: true });
-    join();
+    listen(system);
+    listen(colors);
+    listen(navigator.connection);
+    addEventListener('storage', function (e) { if (e.key === key || e.key === null) read(); });
+    addEventListener('pageshow', function (e) { if (e.persisted) read(); });
+    new MutationObserver(update).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    // When the plain links return without the menu, let the scene rest too.
+    setTimeout(function () {
+      if (!document.querySelector('#sc-bar .sc-menu-btn')) { late = true; update(); }
+    }, 4000);
+  }
+  return function (readOnly) {
+    if (!motion) init();
+    if (!readOnly && supportsMenu && !ready) {
+      ready = new MutationObserver(join);
+      var bar = document.querySelector('.topbar');
+      if (bar) ready.observe(bar, { childList: true, subtree: true });
+      join();
+    }
     return motion;
   };
 })();

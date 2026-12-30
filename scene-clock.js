@@ -40,7 +40,7 @@ export function sceneClock({ box, calm, signal, ready, draw, flame = false }) {
       pause();
       running = true;
       age = 9;
-      draw(0, 0, age, quality.fine);
+      draw(0, 0, age, 1);
     } else {
       const moving = elapsed < duration;
       if (!moving && flame && now - painted < 50) return next();
@@ -55,7 +55,7 @@ export function sceneClock({ box, calm, signal, ready, draw, flame = false }) {
       age = moving ? age + (painted ? (now - painted) / 1000 : dt) : 9;
       painted = now;
       last = t;
-      draw(dt, dt * speed * speed * (3 - 2 * speed), age, quality.fine);
+      draw(dt, dt * speed * speed * (3 - 2 * speed), age, moving || flame ? quality.fine : 1);
       if (moving) next();
       else if (flame) timer = setTimeout(next, 36);
     }

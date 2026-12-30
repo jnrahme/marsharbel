@@ -4588,7 +4588,7 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   .sc-menu-flame { display: block; overflow: visible; }
   .sc-menu-fire { transform-box: fill-box; transform-origin: 50% 90%; }
   /* Computers: the word "Menu" and the search stand in the line too. */
-  .sc-menu-wide #sc-bar#sc-bar#sc-bar { --sc-side: max(1.25rem, 50% - 430px); --sc-gap: max(16px, env(safe-area-inset-top)); --sc-tall: max(60px, 2.6rem); }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar { --sc-side: max(1.25rem, 50% - 26.875rem); --sc-gap: max(16px, env(safe-area-inset-top)); --sc-tall: max(60px, 2.6rem); }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar > .nav { display: grid; padding-inline: calc(clamp(1.25rem, 3.4vw, 3rem) - 14px) calc(clamp(1.25rem, 3.4vw, 3rem) - 10px); }
   .sc-menu-wide.sc-menu-afloat #sc-bar#sc-bar#sc-bar > .nav { gap: 1rem; padding-inline: 13px 8px; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-btn { margin: 0; gap: 12px; padding-inline: 10px 14px; font-size: 1.4375rem; }
@@ -4753,7 +4753,9 @@ html > body.is-story-page .footer a { color: #d4b58e; }
 /* The same choice applies below the fold, even to sections that have not arrived yet. */
 html[data-sc-still], html[data-sc-still] body, html[data-sc-still] body *, html[data-sc-still] body *::before, html[data-sc-still] body *::after {
   scroll-behavior: auto !important;
-  animation: none !important;
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  animation-timeline: auto !important;
   transition: none !important;
 }
 html[data-sc-still] body .reveal-pending { opacity: 1 !important; transform: none !important; }
