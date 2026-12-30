@@ -4,8 +4,8 @@
   if (!stage) return;
   const root = document.documentElement, rtl = () => root.dir === 'rtl';
   const reducedMQ = matchMedia('(prefers-reduced-motion:reduce)'), forcedMQ = matchMedia('(forced-colors:active)');
-  const shared = window.scMotion?.();
-  const isCalm = () => reducedMQ.matches || forcedMQ.matches || shared?.matches;
+  const shared = window.scMotion?.('read');
+  const isCalm = () => shared?.matches || reducedMQ.matches || forcedMQ.matches;
   const saveData = () => navigator.connection?.saveData;
   const SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
   const { sin, cos, abs, min, max, exp } = Math;
@@ -218,6 +218,7 @@ void main(){
     const still = isCalm() || saveData();
     stage.classList.toggle('can-fade', !still);
     if (still) {
+      if (shared?.matches && !reducedMQ.matches && !forcedMQ.matches && !saveData()) window.scMotion();
       scene?.stop();
       scene = null;
       well.stop();
@@ -573,7 +574,7 @@ void main(){
     function pause() { cancelAnimationFrame(raf); raf = lastT = steady = frames = total = 0; }
     function wake() {
       if (signal.aborted) return;
-      if (isCalm() || saveData()) return stop();
+      if (isCalm() || saveData()) return sync();
       if (!shown || !showing() || document.readyState !== 'complete') { well.leave(); return pause(); }
       if (!started) { started = true; boot().catch(() => stop()); }
       if (!ready) return;
@@ -607,6 +608,7 @@ void main(){
       if (!gl || gl.isContextLost()) return stop();
       const dbg = gl.getExtension('WEBGL_debug_renderer_info');
       if (SOFT.test(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return stop();
+      window.scMotion?.();
       on(canvas, 'webglcontextlost', () => stop(true));
       await import('/prayer-walk.js?v=20261230-8');
       if (signal.aborted) return;

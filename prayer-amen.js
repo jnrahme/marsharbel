@@ -43,7 +43,7 @@
       link.href = '/prayer-library#blessing';
       link.textContent = words[saved ? 'well.return' : 'well.back'];
       result.replaceChildren(link);
-      if (navigator.connection?.saveData || window.scMotion?.().matches ||
+      if (navigator.connection?.saveData || window.scMotion?.('read').matches ||
           matchMedia('(prefers-reduced-motion:reduce),(forced-colors:active)').matches) return;
       for (const el of [button, document.querySelector('.prayer-room')]) {
         el?.animate?.([{ filter: 'none' }, { filter: 'brightness(1.22) sepia(.26) drop-shadow(0 0 14px #efad4299)', offset: .33 }, { filter: 'none' }], 1600);

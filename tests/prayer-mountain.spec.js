@@ -2593,28 +2593,54 @@ test('the remembered prayer lights its own entrance and follows the path to the 
 });
 
 test('the shared motion switch releases the blessing and Play returns to peace', async ({ page }) => {
-  await page.addInitScript(() => {
-    const calm = new EventTarget();
-    window.scMotion = () => calm;
-    window.calm = value => { calm.matches = value; calm.dispatchEvent(new Event('change')); };
-  });
+  const control = page.locator('.sc-motion');
   await waitingWell(page);
   await page.evaluate(() => card.step(4900));
   await expect(page.locator('.pv-verse')).toBeHidden();
   await expect(page.locator('.pv-plate')).toHaveCSS('transition-property', 'opacity');
-  await page.evaluate(() => calm(true));
+  await control.click({ timeout: 5000 });
+  await expect(control).toHaveAccessibleName(require('../locales/en/common.json')['motion.play']);
   await expect(page.locator('.pv-plate')).not.toHaveCSS('transition-property', 'opacity');
   await expect(page.locator('.pv-canvas')).toHaveCount(0);
   await expect(page.locator('.pv-still-saint')).toBeVisible();
   await expect(page.locator('.pv-verse')).toBeVisible();
   await expect(page.locator('.pv-bless-btn')).toBeHidden();
   expect(await page.evaluate(() => [card.lost, ...Object.values(card.alive).filter(Boolean)])).toEqual([1]);
-  await page.evaluate(() => { card.step = null; calm(false); });
+  await page.evaluate(() => { card.step = null; });
+  await control.click();
   await page.waitForFunction(() => !!card.step && card.queries.length === 18);
   expect(await page.evaluate(() => { card.step(5300); return window.__VALLEY_STATE__.well; })).toBe(11);
   await expect(page.locator('.pv-bless-btn')).toBeVisible();
-  await page.evaluate(() => calm(true));
+  await control.click();
   expect(await page.evaluate(() => [card.lost, ...Object.values(card.alive).filter(Boolean)])).toEqual([2]);
+  await page.reload();
+  await expect(page.locator('.pv-still-saint')).toBeVisible();
+  await expect(page.locator('.pv-canvas')).toHaveCount(0);
+  await control.click();
+  await page.waitForFunction(() => !!card.step);
+  await page.evaluate(() => card.step(100));
+  await expect(page.locator('.pv-stage')).toHaveClass(/is-live/);
+  await expect(page.locator('.pv-verse')).toBeVisible();
+});
+
+test('reading the preference alone never adds a motion control to a refused scene or Amen', async ({ page }) => {
+  // Isolate the two consumers from any running prayer room, including an older cached page.
+  await page.route('**/prayer-room.js*', r => r.abort());
+  await page.route('**/translate.js*', r => r.fulfill({ path: file('translate.js') }));
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (name, ...args) {
+      if (name === 'webgl2') { window.refused = true; return null; }
+      return get.call(this, name, ...args);
+    };
+  });
+  await page.goto(route);
+  await page.waitForFunction(() => window.refused);
+  await expect(page.locator('.sc-menu-btn')).toBeVisible();
+  await expect(page.locator('.sc-motion')).toHaveCount(0);
+  await page.goto('/saint-charbel-prayer-for-healing');
+  await page.locator('.prayer-amen button').first().click();
+  await expect(page.locator('.sc-motion')).toHaveCount(0);
 });
 
 test('scrolling away completes the moment without displacing the prayer being read', async ({ page }) => {
