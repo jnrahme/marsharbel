@@ -157,3 +157,97 @@ test('the angel prayers keep the phone awake only while a verse or prayer is in 
   await top(page);
   await check(page, ['screen', 'off', 'screen', 'off']);
 });
+
+test('a guided Rosary step keeps the screen on without a printed prayer in view', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  for (const path of ['/mystery-meditation', '/mysteries/joyful-1']) {
+    await page.goto(path);
+    await page.locator('#start-prayer').evaluate(el => el.click());
+    const step = page.locator('#stage-text');
+    await expect(step).not.toBeEmpty();
+    await see(page, '#stage-text');
+    await expect(step).toBeInViewport();
+    await expect(page.locator('main .prayer-grid .prayer-card').first()).not.toBeInViewport();
+    await check(page, ['screen']);
+    await top(page);
+    await check(page, ['screen','off']);
+  }
+});
+
+test('a first click can authorize a later scroll to prayer and releases the trial lock', async ({ page }) => {
+  await page.goto(route);
+  await page.waitForFunction(() => performance.getEntriesByType('resource').some(r => r.name.includes('/awake.js')));
+  await page.evaluate(() => {
+    let allowed = false;
+    const ask = navigator.wakeLock.request;
+    navigator.wakeLock.request = kind => {
+      allowed ||= window.inClick;
+      return allowed ? ask(kind) : Promise.reject(new DOMException('', 'NotAllowedError'));
+    };
+    addEventListener('click', () => {
+      window.inClick = true;
+      setTimeout(() => { window.inClick = false; }, 0);
+    }, true);
+  });
+  const heading = page.locator('h1').first();
+  await heading.click();
+  await check(page, ['screen', 'off']);
+  await heading.click();
+  await page.waitForFunction(() => window.inClick === false);
+  await see(page, '#day-2');
+  await check(page, ['screen', 'off', 'screen']);
+  await top(page);
+  await check(page, ['screen', 'off', 'screen', 'off']);
+});
+
+test('a keyboard click retries a refused wake request without a pointer event', async ({ page }) => {
+  await page.goto(route);
+  await page.evaluate(() => window.mode = 'refuse');
+  await see(page, '#day-2');
+  await check(page, ['screen']);
+  await page.evaluate(() => {
+    window.mode = '';
+    const key = document.createElement('button');
+    document.querySelector('#day-2').prepend(key);
+    key.focus({preventScroll:true});
+  });
+  await page.keyboard.press('Enter');
+  await check(page, ['screen','screen']);
+});
+
+test('the five printed candles finish their flicker within five seconds and respect a saved stop', async ({page}) => {
+  for (const name of ['charbel','heart','joseph','mary','michael']) {
+    await page.goto('/light/'+name);
+    const flame = page.locator('.flame');
+    const span = await flame.evaluate(el => {
+      const style = getComputedStyle(el);
+      return parseFloat(style.animationDuration)*Number(style.animationIterationCount);
+    });
+    expect(span).toBeGreaterThan(0);
+    expect(span).toBeLessThanOrEqual(5);
+    await page.evaluate(() => localStorage.setItem('scStill','1'));
+    await page.reload();
+    await expect(flame).toHaveCSS('animation-name','none');
+    await page.evaluate(() => localStorage.removeItem('scStill'));
+  }
+});
+
+test('a candle stays awake only during visible silence, even on late grants', async ({page}) => {
+  await page.goto('/light/charbel');
+  await check(page,[]);
+  await page.locator('[data-min="5"]').click();
+  await check(page,['screen']);
+  await page.evaluate(() => window.visible(false));
+  await check(page,['screen','off']);
+  await page.evaluate(() => window.visible(true));
+  await check(page,['screen','off','screen']);
+  await page.evaluate(() => { const t = Date.now(); Date.now = () => t+301000; });
+  await expect(page.locator('#running')).toBeHidden();
+  await check(page,['screen','off','screen','off']);
+  await page.evaluate(() => { window.events = []; window.mode = 'wait'; });
+  await page.locator('[data-min="1"]').click();
+  await check(page,['screen']);
+  await page.locator('#running button').click();
+  await page.evaluate(() => window.pending.pop()());
+  await check(page,['screen','off']);
+});
