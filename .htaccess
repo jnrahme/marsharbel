@@ -162,6 +162,14 @@ RewriteRule ^(.+?)/?$ $1.html [L]
 # Keep the dependency-heavy CSP in report-only until browser review is complete.
 # Report-only violations are visible in DevTools; no telemetry endpoint is set.
 <IfModule mod_headers.c>
+  # The prayer pages open in a cave of prayer (styles.css, --room). The browser would find its picture only after the style sheet; this names it at once.
+  # tests/prayer-room.spec.js compares the list with the pages.
+  <IfModule mod_setenvif.c>
+    SetEnvIf Request_URI "^/(?:(?:ar|de|en|es|fr|it|pl|pt|ru)/)?(?:22-chislo-mesyaca|22-dnia-miesiaca|22-du-mois|22nd-of-the-month|der-22-des-monats|el-22-de-cada-mes|il-22-del-mese|o-dia-22-do-mes|gebete|lebanese-mountain-prayers|litany-of-saint-charbel|modlitwy|molitvy|neuvaine|novena|novene|nowenna|oraciones|oracoes|powerful-secret-prayers|prayer-library|prayers|preghiere|prieres|rosary|rosary-(?:intro|minibook|prayer-coach|visual-guide)|saint-charbel-(?:chaplet|novena(?:-day-[1-9])?|prayers|prayer-request|prayer-for-[a-z-]+)|terco-da-batalha|(?!daily-)[a-z-]+-prayer)(?:\.html)?$" prayer_room
+    SetEnvIf Request_URI "^/en/(?:novena|rosary)(?:\.html)?$" !prayer_room
+    Header add Link "</media/prayer/first-wide.avif>; rel=preload; as=image; type=image/avif; media=\"(min-width: 37.5em), (min-aspect-ratio: 1/1)\"" env=prayer_room
+    Header add Link "</media/prayer/first-tall.avif>; rel=preload; as=image; type=image/avif; media=\"(max-width: 37.49em) and (max-aspect-ratio: 999/1000)\"" env=prayer_room
+  </IfModule>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"

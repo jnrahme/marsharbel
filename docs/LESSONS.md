@@ -589,6 +589,77 @@ The first promotion compared against an October 2 base, so 16 pages already live
 
 Git quoted an accented filename, so its reported name ended with a quote and the new-page check missed the HTML suffix. Use NUL-delimited names and test real additions and renames with Git quoting enabled.
 
+## Living scenes (2026-12-29)
+
+- Firefox drew no stand under the clothes and thin lines around the plants, while Chromium and WebKit were right. Its card leaves a shader early for good: a picture that is asked for after a `discard` or an early `return` has no size, and a program whose shadow pass left early drew nothing. Ask for every picture first, and give a shader one way through.
+- `KHR_parallel_shader_compile` helps only when it is asked for before the first program. Asked for afterwards, WebKit held the page for 60 to 180 ms at the first question. Firefox does not have it: put a fence behind the program and ask a little later.
+- `smoothstep` with its edges the wrong way round and `pow` of a negative number are undefined. They look right on one card and wrong on the next. Use an own function that may also fall.
+- A dark gradient in the picture cannot promise that a title can be read: with letters of 200 percent the title stands where the lamp burns. The dark has to belong to the title.
+- A contrast test that leaves out the lightest and darkest two percent of the pixels passed while a small gold line stood at 3.4:1. Find the letters by the difference between two pictures and take the lowest value.
+- A fallback layout with `container-type: size` and automatic height was 0 px high. Give an element with that containment its height, or do not use it.
+- Styles that a script fetches later must not carry sizes. The candles above the nine days of the novena moved the page by 780 px on a slow line.
+- A first picture that fails after the window was turned ended a healthy scene. Count the requests, and decide with the shape that is wanted now.
+- The still sky was the largest paint of its pages and came 320 to 420 ms later than the text of the old version; in a browser without a graphics card it came 2.7 s later, because the script showed it only when it gave up. Colors first, the picture on the canvas: a canvas does not count, and nobody waits.
+- The stand-in card of the tests took numbers for textures. On every real card the end of a sky threw an error and kept the context. A stand-in has to refuse what the real thing refuses.
+- A layer that is added at the end becomes the last child. Rules like `:nth-child(5):last-child` then counted one row too many, and 52 of 114 openings grew by 22 px. Count with `:nth-child(5 of :not([data-sc-vigil]))`.
+- Noise over an angle has a seam where the angle jumps from minus to plus. Take the direction as a point on a circle instead.
+- A later `padding` took away the room above the days that the candle needed. A rule that is there says nothing; measure where the first line of text stands.
+- The rule of 26 December about a phone that saves its battery was written down and then forgotten in four new scenes: each took 30 pictures a second for a slow phone, shrank its picture to a quarter of the points and never gave them back. Every scene that measures its pace now tries fewer points once, compares, and gives the fine picture back when nothing was won. A new scene is tried on made-up phones before anybody looks at it (`the brake: made-up phones` in `tests/living-sky.spec.js`).
+- 390 x 844 is the whole glass of an iPhone, not the window of its browser. Safari shows 390 x 664 on arrival. What has to be seen first is checked in that window.
+- Nature draws no perfect circle beside a title. The ring around the sun was repaired four times (color, seam, width, the still behind it) and was still the first thing that looked made by a computer. When the same ornament comes back in every review, take it out.
+- A person who fades in is a ghost: for two seconds the stone shone through the back of the one who prays, on 86 pages. Let the light arrive, never a person. He belongs in the first picture, drawn by the scene itself.
+- A color that is right in the original turned beige in the scene, because the shader mixed gray into the stone and left the daylight at full strength beside the lamp. Hold the scene next to the picture that everybody liked before calling it finished.
+- `background-image` with a variable that carries more than a picture (place, size) is invalid as a whole, and the first picture was gone on every wide window. Change one variable for the picture, not the property.
+- The header that floats back while scrolling was printed over the first words of a prayer, on the whole site. Print from the middle of a page, not only from its top.
+- `width: auto; aspect-ratio: auto` on a photograph takes away the place that its size in the page would have reserved. On a phone the page of Padre Pio moved by 0.30 when the picture came (0.1 is the limit of a good page). Chromium reads the size out of the page with `attr(width type(<number>))`; compare the finished sizes of all pages with the old site after such a rule, portraits are cropped.
+- Doubling the root letter size in a test is not what a reader does who chooses large letters in the browser: there the limits of the media queries grow too. Check both before calling a layout broken or sound.
+
+## Titles whose letters come late (2026-12-30)
+
+- Mistake: I tried to stop a jumping title by making the stand-in letters as wide as the real ones, measured some pages at some widths, and declared it closed. Three independent checks each found another page, another window or another size of letters. Widths of two faces differ by up to 2 % from word to word, so with a free edge some title always sits on it.
+- Rule: a title and its small line stand only in columns of fixed widths, measured in their own letters (`--fit` and `max-inline-size` in the prayer rooms of `styles.css`). In each of these columns every title has the same number of lines in both faces. The window only decides which column fits and is never itself the edge. Then a finite check covers every window and every size of letters: all titles in all columns (`tests/prayer-room.spec.js`).
+- Rule: measure in `em`, never in `ch` (the 0 of the arriving face has another width) and never in per cent of the window.
+- A new title that fails there needs another column: `node scripts/title-columns.mjs <port>` prints the safe ranges for all pages. Take the middle of a wide one.
+- Name the bold cut of a stand-in face (`local('Times New Roman Bold')`). Chromium takes the plain cut and thickens it, WebKit takes the bold one, and the widths differ by 6 %. Android has neither Times nor Arial: Noto Serif and Roboto stand in there. At 8.51 em three titles (German and Italian prayers, Mary Who Goes Ahead in French) still gain a line in Noto Serif.
+- Firefox asks for no second face while the first is on its way. An unseen letter in the stand-in face (`h1::after`) makes it ask early. Known and left: on the very first page after its start Firefox looks through the names of all faces of the computer; about 1.1 seconds later it lays the title out once more, in plain Times, until the real letters are there. Compare a freshly started browser with a warm one before you blame a rule of the page.
+- The page grows no wider than 1180 px, however large the letters are. A column in per cent of it becomes the edge again on wide screens with letters of 20 px. There, too, the title gives way (`--wall`).
+- After a resize in one page wait for two animation frames before measuring: Chromium counts the rules of the new width only from the next picture on.
+- Chromium on GitHub's Linux rounds every letter to whole pixels. The titles passed on the Mac and failed there, although no phone rounds. A test of line breaks starts its browser with `--font-render-hinting=none`.
+
+## Browsers that know half of what we use (2026-12-30)
+
+- Mistake: the dark opening of the prayer rooms set `--sc-ink` on the header inside `@supports selector(&)`, but not inside `@media (scripting: enabled)`. `nav.js` takes this color as the sign that the browser has the styles of the menu. iOS 16.5 to 16.7 (the last system of iPhone 8 and X) and Chrome 112 to 119 know nested styles and do not know `scripting`: there it built a menu without any style, 2000 px high, over all 88 prayers. Thirteen independent rounds and every test had passed, all in current browsers. A reader of the code found it an hour before the release.
+- Rule: a sign that a script asks for is set only where everything it stands for is there. Every `--sc-ink` belongs inside `@media (scripting: enabled)`.
+- Rule: a new look is also opened in a browser that lacks one of its parts. `tests/floating-menu.spec.js` ("a browser that cannot tell whether scripting is on…") takes the media feature away; new kinds of pages join its list. The same trick works for `@supports`, `:has()` and WebGL2.
+- Nested rules never begin with a letter (`h1 { … }` inside a rule): these browsers drop them.
+- Mistake: `@supports selector(&)` was the whole gate for nested styles. Chrome 109 (the last one for Windows 7 and 8.1) to 111 say yes and nest nothing: half of the prayer room arrived, and its title stood in a narrow column. The gate also asks for `(animation-composition: add)`, which came with nesting in Chrome 112. `tests/living-sky.spec.js` checks every gate.
+- `:nth-child(n of …)` is unknown before Chrome 111, and one unknown selector drops the whole rule. The plain count stays for these browsers in `@supports not selector(:nth-child(1 of a))`.
+- `@supports` or `@media` inside `&::after { … }` is lost before Chrome 130 and Safari 18.2. And `@supports` inside any style rule makes Safari 16.5 forget that rule's own declarations: clouds stood where the cave should be. So `@supports` always stands outside, with the whole selector inside it.
+- `round()` with `lh` is accepted by Safari 16.4 and worked out as nothing: the captions of the gallery had no height. `@supports` cannot tell; ask for something younger (`text-wrap: balance`).
+- One look behind (`(?<=…)`) in a script and Safari before 16.4 refuses the whole file. `querySelector(':has(…)')` stops a script in Firefox before 121.
+- Whoever moves rules from `vigil.css` to `styles.css` for the first paint keeps them in `vigil.css` for browsers that cannot read the new place (`forced-colors` before Safari 16, `:has()` before Firefox 121).
+- Reading the code found all of these; pretended old browsers had shown none. Look at a real one: the Intel builds of Chromium 106, 109 and 115 from the Playwright download run under Rosetta (`executablePath`, with the Playwright version of their time); macOS 27 refuses their Apple builds. WebKit 1837 (nests) and 1792 (does not) from the same place run as they are (`pw_run.sh`).
+
+- A scene with less motion is drawn once, so it must be drawn when everything stands. Just after a window has turned, `offsetTop` of an element placed in container units (`cqh`) still tells the old place for a frame or two, and the picture stayed 173 px beside the still one. `prayer-room.js` draws again a tenth of a second later.
+
+## New looks need their own marked part in styles.css (2026-12-30)
+
+- Mistake: the styles of the prayer rooms and of the living sky stood in the design block, and their paper rules in the menu block. Both blocks have strict rules of their own. `scripts/qa/test_design_parity.py` refused it, but GitHub does not run that test, so it came up only in the last check by hand.
+- Rule: after every change to `styles.css` run `python3 -m unittest test_design_parity` in `scripts/qa`. It takes a second.
+- Rule: a new scene gets its own marked part (`room:start` to `room:end`, `paper:start` to `paper:end`) with its own colors, functions and pictures in `check_design_parity.py`, and a test that breaks each rule on purpose. Do not widen the rules of the block that happens to be nearby.
+- `!important` counted as another value and slipped through the rule about hidden links. The guard now reads values without it.
+
+## Arabic letters that nobody sees at home (2026-12-30)
+
+- The Arabic letter files of the live site (`-v3`) are not in this repository. On every local server Arabic titles therefore stand in the letters of the computer, on the old page and on the new one alike. The prayer rooms named only Latin fonts for their titles, and 20 Arabic titles would have gone live in Times New Roman. No picture and no test showed it.
+- Rule: before you look at an Arabic page or measure it, answer `-v3` with the file `-v2`; they are the same, byte for byte (`arabicLetters` in `tests/prayer-room.spec.js`). Then ask the browser which letters it really draws (`CSS.getPlatformFontsForNode`), not which ones the stylesheet names.
+- Rule: a new `font-family` for a heading names the letters of every script that can stand there. Arabic also needs its own columns and lines (1.2 and more), and no letter spacing.
+- Rule: a column in per cent of the page is an edge that some title always hits. Where a title has only a part of the page (beside the cross, beside the one who prays), its letters give way to that part, so that the column fits whole (`--part`). Test every title in every shape of window with usual letters, with 32 points by the setting of the browser (`Page.setFontSizes`) and with a style that doubles them; the three behave differently.
+- Mistake: I took the free part of the page from single pictures (45 %, 47 %) and guarded that number in the test. With large letters on a phone on its side the monk is wider than that, and the check itself had slipped behind a `//` on its line and never ran. Rule: what a title must not touch is measured itself. The test lays the letters of every title over the outline of the one who prays and over the cross. After writing a check, run it once against the state it should refuse.
+- `document.fonts.load()` rejects when a face has only `local()` sources and the computer has none of them. GitHub's Linux has neither Times, Arial nor Geeza Pro, so five parts of the browser check failed within seconds, although the pages were right. Catch it, and try such a test at home once with a name in `local()` that nobody has.
+- A script can be lost in a low window as well: below 520 points the plain header is `static`, and the dark of the title lay over its links.
+- When `nav.js` is lost, the plain links return in the ink of a bright page. A dark opening has to give them light ink, but only where the header has no ground of its own.
+
 ## 2026-12-28 — Gallery files and navigation
 
 - Replacing the gallery's second portrait left its removed filename in the English and Arabic source lists. Check all nine filenames against the full-size links. Scope the historical reversal to the displayed code element so it cannot rewrite the working image address.
