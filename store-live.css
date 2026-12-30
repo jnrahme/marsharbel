@@ -2,8 +2,8 @@
 .collection-live { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; opacity: 0; --melt: linear-gradient(#000 calc(100% - 32px), transparent); -webkit-mask: var(--melt); mask: var(--melt); }
 #kids .collection-live { --melt: linear-gradient(transparent, #000 40px calc(100% - 16px), transparent); }
 .is-live .collection-live { opacity: 1; transition: opacity .8s; }
-#clothing.is-live { --soft: #2b3743; background: linear-gradient(var(--paper) 70%, #c7d7ef); }
-#kids.is-live { --soft: #4b3022; background: linear-gradient(var(--sky, #c7d7ef), var(--paper) 96px calc(100% - 24px), var(--join, #3b3526)); }
+#clothing.is-live { --soft: #2b3743; background: linear-gradient(var(--paper) 70%, #ead3b6); }
+#kids.is-live { --soft: #4b3022; background: linear-gradient(var(--sky, #ead3b6), var(--paper) 96px calc(100% - 24px), var(--join, #3b3526)); }
 #clothing:not(.is-live) + #kids { --sky: #eeede6; }
 .room-morning.is-vigil ~ #kids { --join: #201913; }
 #kids.is-live + .room-candle::before { background: linear-gradient(#3b3526, #231a12b8 52%, #17120d00); }
@@ -22,9 +22,8 @@
 .is-live .collection-pieces { border-block-start-color: transparent; }
 @container collection (max-width: 53.75em) {
   .is-live .collection-inner::before { margin: 0 -8px -16px; }
-  .is-live .collection-heading { position: relative; }
-  .is-live .collection-heading::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--entry)) -50vw -64px; background: linear-gradient(transparent, color-mix(in srgb, var(--paper) 80%, transparent) 64px calc(100% - 62px), transparent calc(100% - 48px)); }
 }
+#clothing.is-live .collection-heading { color: #fff9eb; --soft: #fff2d7; --gold: #ffdc9e; text-shadow: 0 1px 4px #241206; }
 .is-live figcaption > span { background: color-mix(in srgb, var(--paper) 80%, transparent); }
 .is-photo .collection-stage img[data-lit] { inset: 4% auto auto 50%; width: auto; height: 88%; aspect-ratio: .8; box-sizing: border-box; padding: 14px 14px 34px; object-fit: cover; object-position: 48% 0; opacity: 1; background: radial-gradient(ellipse at 50% 40%, #fdfaf2, #dedacd) content-box, #fffdf7; box-shadow: 0 2px 3px #3020121f, 0 22px 44px #30201240; transform: translateX(-50%) rotate(-1.2deg); transform-origin: 50% -12%; filter: none !important; }
 .is-photo .collection-stage.is-enlarged { overflow: clip; } /* It grows within its frame, not over the words. */

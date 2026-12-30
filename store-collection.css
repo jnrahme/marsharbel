@@ -30,7 +30,6 @@
     margin-block-end: calc(var(--entry) - 40px);
     background: linear-gradient(var(--veil, var(--paper)) 12px, transparent);
   }
-  #kids.is-live::before { --veil: #c7d7ef; }
 }
 @media (max-aspect-ratio: 99/100) {
   .store-page .collection + .room .room-words { padding-block-start: 3.6rem; }
