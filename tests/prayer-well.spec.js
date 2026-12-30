@@ -31,6 +31,21 @@ async function amen(page, prefix = '', index = 0) {
   await expect(link).toBeFocused();
   return link;
 }
+test('all twelve endings work in engines without relational selectors', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'one full tour of the twelve pages');
+  test.setTimeout(90000);
+  await page.addInitScript(() => {
+    for (const owner of [Document.prototype, Element.prototype]) for (const key of ['querySelector', 'querySelectorAll']) {
+      const query = owner[key];
+      owner[key] = function (selector) {
+        if (selector.includes(':has(')) throw new DOMException(selector, 'SyntaxError');
+        return query.call(this, selector);
+      };
+    }
+  });
+  for (const path of prayers) await checkEndings(page, '', path);
+});
+
 async function checkEndings(page, prefix, slug) {
   const path = prefix + (prefix && slug === '/saint-charbel-novena' ? '/novena' : slug);
   await page.goto(path);

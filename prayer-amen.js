@@ -15,7 +15,7 @@
   const days = document.querySelectorAll('main .prayer-card[id^="day-"]');
   const last = selector => [...document.querySelectorAll(selector)].at(-1);
   const endings = days.length ? [...days].map(day => day.querySelector('p:last-of-type')) :
-    [last('#the-litany .card p') || last('main .prayer-grid .prayer-card > p') || last('main .card.story p:has(> em:only-child)')];
+    [last('#the-litany .card p') || last('main .prayer-grid .prayer-card > p') || last('main .card.story p > em:only-child')?.parentElement];
   for (const end of endings) {
     if (!end || end.nextElementSibling?.classList.contains('prayer-amen')) continue;
     const wrap = document.createElement('div'), button = document.createElement('button');
