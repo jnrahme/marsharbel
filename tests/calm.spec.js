@@ -10,12 +10,12 @@ test.use({ serviceWorkers: 'block', launchOptions: async ({ browserName }, use) 
   await use({ args: process.platform === 'darwin'
     ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 } });
-test.beforeEach(async ({ page, baseURL }, info) => {
+test.beforeEach(async ({ context, baseURL }, info) => {
   test.skip(!['phone', 'laptop'].includes(info.project.name), 'The tests also check four widths and two text sizes.');
   test.setTimeout(60000);
-  await page.context().route(u => /^https?:/.test(u.protocol) && u.origin !== new URL(baseURL).origin, route => route.abort());
-  await arabicLetters(page);
-  await page.addInitScript(() => {
+  await context.route(u => /^https?:/.test(u.protocol) && u.origin !== new URL(baseURL).origin, route => route.abort());
+  await arabicLetters(context);
+  await context.addInitScript(() => {
     window.__MARSHARBEL_QA__ = { runner: 'look' };
     window.draws = {};
     // On the build server run the real shaders on its software card too.
@@ -313,10 +313,10 @@ for (const [route, room, flame] of [['/news', false, false], ['/saint-charbel-no
   });
 }
 
-test('the floating bar keeps every 44 pixel target separate in all twelve languages', async ({ page }) => {
+test('the floating bar keeps every 44 pixel target separate in all twelve languages', async ({ context }) => {
   test.setTimeout(150000);
-  await page.setViewportSize({ width: 320, height: 568 });
-  for (const code of Object.keys(require('../locales/registry.json').locales)) {
+  async function check(page, code) {
+    await page.setViewportSize({ width: 320, height: 568 });
     const words = require('../locales/' + code + '/common.json');
     await open(page, code === 'en' ? '/' : '/' + code + '/');
     const control = page.locator(button);
@@ -324,7 +324,7 @@ test('the floating bar keeps every 44 pixel target separate in all twelve langua
       await expect(control).toBeHidden();
       await expect(control).not.toHaveAttribute('aria-label', /.+/);
       await expect(page.locator('#sc-bar .sc-menu-btn')).toBeVisible();
-      continue;
+      return;
     }
     await expect(control).toHaveAccessibleName(words['motion.stop']);
     await control.click();
@@ -352,6 +352,13 @@ test('the floating bar keeps every 44 pixel target separate in all twelve langua
       expect(collisions, code + ' at ' + size).toEqual([]);
     }
     await control.evaluate(el => el.click());
+    await expect(control).toHaveAccessibleName(words['motion.stop']);
+  }
+  // Close each homepage before loading the next. Keeping twelve graphics
+  // scenes in the tab's history can exhaust WebKit's graphics contexts.
+  for (const code of Object.keys(require('../locales/registry.json').locales)) {
+    const page = await context.newPage();
+    try { await check(page, code); } finally { await page.close(); }
   }
 });
 
@@ -590,18 +597,29 @@ test.describe('header safeguards', () => {
     await open(page,'/history');
     const gap = await page.evaluate(async () => {
       const tick = () => new Promise(requestAnimationFrame);
+      const down = new Promise(resolve => addEventListener('scroll', resolve, {once:true}));
       scrollTo({top:1100,behavior:'instant'});
+      await down;
       for(let i=0;i<6;i++) await tick();
       scrollBy({top:-220,behavior:'instant'});
       for(let i=0;i<20;i++) await tick();
       if (!document.documentElement.classList.contains('sc-menu-afloat')) return -1000;
       scrollTo({top:0,behavior:'instant'});
+      const menu = document.querySelector('.sc-menu-btn'), stop = document.querySelector('.sc-motion');
+      function separation() {
+        // WebKit can advance the shared transform between two DOM reads.
+        // Bracket the stop measurement with the same Menu edge in every frame.
+        for (let attempt = 0; attempt < 8; attempt++) {
+          const right = menu.getBoundingClientRect().right;
+          const left = stop.getBoundingClientRect().left;
+          if (menu.getBoundingClientRect().right === right) return left - right;
+        }
+        throw new Error('Could not read both controls at the same point in the transition');
+      }
       let smallest = Infinity;
       for(let i=0;i<25;i++) {
         await tick();
-        const a = document.querySelector('.sc-menu-btn').getBoundingClientRect();
-        const b = document.querySelector('.sc-motion').getBoundingClientRect();
-        smallest = Math.min(smallest,b.left-a.right);
+        smallest = Math.min(smallest, separation());
       }
       return smallest;
     });
