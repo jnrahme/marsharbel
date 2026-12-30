@@ -2222,8 +2222,10 @@ for (const engine of [chromium, firefox, webkit]) for (const js of [true, false]
         if (js) await page.evaluate(prayerCompleted, 'seen');
         expect(await page.evaluate(archFaults), prefix + ' ' + width + ' open').toEqual([]);
         if (js) await page.evaluate(prayerCompleted, false);
-        for (const { id, points, href } of names) {
-          for (let i = 0; i < points.length; i++) {
+        // Visit all the arches before moving on to the next point. Chromium
+        // can drop a repeated navigation to the same URL a frame after a 204.
+        for (const i of names[0].points.keys()) {
+          for (const { id, points, href } of names) {
             const [x, y] = points[i];
             const scrolled = await page.evaluate(y => {
               const header = Math.max(0, document.querySelector('.topbar').getBoundingClientRect().bottom);
