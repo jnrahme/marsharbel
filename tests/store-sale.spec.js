@@ -315,6 +315,26 @@ test('the next view replaces a failed assigned photo, and a missing assignment n
   expect(s.errors).toEqual([]);
 });
 
+test('the page follows the keyboard to a control below the screen, and stays where it is for one in view', async ({ page }) => {
+  const kid = sample('toddler', 'michael');
+  await replay(page, [kid]);
+  await page.goto('/store#kids');
+  await ready(page);
+  const action = await panel(await choose(page, kid), kid), select = page.locator('#kids select'), top = () => page.evaluate(() => scrollY);
+  const outside = () => action.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight - 40, behavior: 'instant' }));
+  // On an enlarged page Safari moves the focus and leaves the page where it was.
+  const focus = el => el.evaluate(e => { e.focus({ preventScroll: true }); return new Promise(go => requestAnimationFrame(() => requestAnimationFrame(go))); });
+  await page.keyboard.press('Tab');
+  await outside();
+  await expect(action).not.toBeInViewport();
+  await focus(action);
+  await expect(action).toBeInViewport({ ratio: 1 });
+  await select.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const before = await top();
+  await focus(select);
+  expect(await top()).toBe(before);
+});
+
 test('a keyboard opens one named sheet and returns to the trigger, with an announced price and size list', async ({ page, browserName }) => {
   const adult = sample('denim', 'charbel'), child = sample('baby', 'always');
   const s = await replay(page, [adult, child]);
