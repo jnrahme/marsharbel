@@ -113,6 +113,10 @@ class LocaleMirrorPolicy(unittest.TestCase):
             template = (ROOT / source).read_text()
             token = '{{copy prayer-valley prayer-library.valley.plate-alt}}'
             self.assertIn(token, template)
+            for wrong in ('', 'cave-healing', 'cave-unknown'):
+                (root / source).write_text(template.replace('cave-sick', wrong, 1))
+                with self.assertRaises(ValueError):
+                    prayer_valley_wording(root, library)
             for replacement in ('', token * 2, token.replace('plate-alt', 'unknown')):
                 (root / source).write_text(template.replace(token, replacement))
                 with self.subTest(replacement=replacement), self.assertRaises(ValueError):

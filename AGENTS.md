@@ -275,4 +275,4 @@ When extending a command in `scripts/qa/run_full_qa.sh`, update the correspondin
 
 ## Prayer library mountain
 
-Keep the still mountain and native blessing usable without WebGL or script. Test a cave press interrupted by a lost context, a preference change and an offscreen pause. Check both sides of the picture breakpoint with a late response and with a failed one.
+Keep all twelve cave links, their painted doorways and the text of the verse usable without WebGL or script. The painted figure waits for a completed prayer. Count keyboard stops at each layout and tap the projected doorways on both sides of a rotation, including Firefox. Test a cave press interrupted by a lost context, a preference change and an offscreen pause. Check both sides of the picture breakpoint with a late response and with a failed one.

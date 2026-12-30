@@ -37,10 +37,15 @@ test('the initial picture, script and stylesheet stay within budget', () => {
     const html = readFileSync(file(path.slice(1) + '.html'), 'utf8');
     const preload = html.match(/<link [^>]*valley-first-tall\.avif[^>]*>/)?.[0];
     expect(preload).toContain('rel="preload"');
+    const css = html.indexOf('href="/prayer-valley.css?');
+    expect(css).toBeGreaterThan(html.indexOf('href="./styles.css?'));
+    expect(css).toBeLessThan(html.indexOf(preload));
+    expect(html).not.toMatch(/<link rel="preload" [^>]*as="font"/);
     expect(html.match(/<img [^>]*loading="lazy"[^>]*valley-wide(?:-rim)?\.webp/g)).toHaveLength(2);
     expect(preload).toContain('media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)"');
   }
-  const valley = readFileSync(file('styles.css'), 'utf8').split('/* valley:start */')[1].split('/* valley:end */')[0];
+  expect(readFileSync(file('styles.css'), 'utf8')).not.toContain('/* valley:start */');
+  const valley = readFileSync(file('prayer-valley.css'), 'utf8');
   const initial = ['prayer-scene.js', 'prayer-well.js', 'prayer-walk.js'];
   const bytes = initial.reduce((sum, path) => sum + gzipSync(readFileSync(file(path))).length, gzipSync(valley).length);
   expect(bytes).toBeLessThan(12955 + 4091 + 60000);
@@ -103,7 +108,7 @@ function measure(open) {
   const scale = parseFloat(getComputedStyle($('.prayer-valley')).fontSize);
   const intended = innerHeight >= 560 && (tall || innerWidth >= 896) && innerWidth / scale >= (tall ? 18.5 : 31);
   if (overlay !== intended) problems.push('wrong layout');
-  if (links.length !== (tall ? 6 : overlay ? 7 : 12)) problems.push('missing caves');
+  if (links.length !== 12 || new Set(links.map(a => a.pathname)).size !== 12) problems.push('missing caves');
   const typography = new Set([...document.querySelectorAll('.pv-head h1,.kicker,.pv-head button,.pv-cave,summary,.pv-verse,.pv-verse cite,.pv-caption')]
     .filter(e => e.closest('.prayer-valley') && e.offsetWidth).map(e => parseFloat(getComputedStyle(e).fontSize)));
   if (typography.size > 4 || Math.min(...typography) < 13) problems.push(['type scale', ...typography]);
@@ -136,7 +141,7 @@ function measure(open) {
     boxes.push([name, b]);
     if (!e.matches('a,button,summary')) continue;
     if (b.width < 44 || b.height < 44) problems.push([name, 'small']);
-    if (e.matches('.pv-cave') && overlay && (b.bottom > art.bottom || e.querySelector('span').getClientRects().length > 1 || box(e.querySelector('span')).height > 1.8 * parseFloat(getComputedStyle(e).fontSize))) problems.push([e.textContent, 'wrapped or clipped']);
+    if (e.matches('.pv-cave') && getComputedStyle(e).position === 'absolute' && (b.bottom > art.bottom || e.querySelector('span').getClientRects().length > 1 || box(e.querySelector('span')).height > 1.8 * parseFloat(getComputedStyle(e).fontSize))) problems.push([e.textContent, 'wrapped or clipped']);
     for (const k of [.25, .5, .75]) {
       const y = Math.round(b.y + b.height / 2);
       if (y < innerHeight && !e.contains(document.elementFromPoint(b.x + b.width * k, y))) problems.push([name, 'covered']);
@@ -1043,6 +1048,9 @@ function watchPainting() {
   window.requestAnimationFrame = fn => fn.name === 'loop' ? (tick = fn, 999999) : frame(fn);
   const read = (gl, x, y, w, h) => {
     const data = new Uint8Array(w * h * 4);
+    // The plate is bottom-aligned on the computer and 86% on the phone.
+    // Keep the same source-pixel crops as the artwork gains headroom.
+    y += Math.round((gl.drawingBufferHeight - (phone ? 590 : 707)) * (phone ? .86 : 1));
     gl.readPixels(x, gl.drawingBufferHeight - y - h, w, h, gl.RGBA, gl.UNSIGNED_BYTE, data);
     return data;
   };
@@ -1096,8 +1104,15 @@ function watchPainting() {
         y += Math.floor(i / (4 * 52));
       }
     }
-    const center = 4 * (52 * 58 + 12);
-    return { ...data, hand: y / n, wrist: [...hand.slice(center, center + 3)] };
+    const dots = [];
+    for (let i = 0; i < hand.length; i += 4) {
+      const [r, g, b] = hand.subarray(i, i + 3);
+      if (Math.max(g, b) - r > 70) dots.push([i / 4 % 52, Math.floor(i / 208), g, b]);
+    }
+    const mean = axis => dots.reduce((sum, p) => sum + p[axis], 0) / dots.length;
+    const wrist = { x: mean(0), y: mean(1), green: mean(2), blue: mean(3), size: dots.length };
+    wrist.radius = Math.max(...dots.map(([x, y]) => Math.hypot(x - wrist.x, y - wrist.y)));
+    return { ...data, hand: y / n, wrist };
   }
   Object.defineProperty(window, 'advancePainting', { get: () => tick && step });
 }
@@ -1154,6 +1169,31 @@ test('the GPU paints a walking monk, contact shadow, rising hand and lamplight',
   test.skip(!ran, 'hardware Chromium unavailable');
 });
 
+test('each extra lamp names its doorway on focus, hover and press', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [width, height] of [[390, 844], [1366, 768]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(route);
+    const group = page.locator(width === 390 ? '.pv-wide-only' : '.pv-flow-only');
+    await expect(group).toHaveCount(width === 390 ? 6 : 5);
+    for (const a of await group.all()) {
+      const name = (await a.locator('span').textContent()).trim(), door = a.locator('i');
+      const label = () => door.evaluate(e => getComputedStyle(e, '::after').content);
+      await a.focus();
+      expect(await label(), 'focus ' + name).toBe(JSON.stringify(name));
+      await a.evaluate(e => e.blur());
+      await door.hover();
+      expect(await label(), 'hover ' + name).toBe(JSON.stringify(name));
+      await page.mouse.down();
+      expect(await label(), 'press ' + name).toBe(JSON.stringify(name));
+      await page.mouse.move(0, 0);
+      await page.mouse.up();
+      await a.evaluate(e => e.blur());
+      await expect(page).toHaveURL(route);
+    }
+  }
+});
+
 test('each cave points to its own prayer in the selected language', async ({ page }) => {
   const intentions = [
     ['For the sick', 'المرضى', 'the-sick'], ['Healing', 'الشفاء', 'healing'], ['Anxiety', 'القلق', 'anxiety'],
@@ -1161,8 +1201,8 @@ test('each cave points to its own prayer in the selected language', async ({ pag
     ['Students', 'الطلاب', 'students'], ['Pregnancy', 'الحمل', 'pregnancy'], ['Addiction', 'الإدمان', 'addiction']
   ];
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.setViewportSize({ width: 844, height: 390 });
-  for (const prefix of prefixes) {
+  for (const prefix of prefixes) for (const [width, height] of archSizes) {
+    await page.setViewportSize({ width, height });
     await page.goto(prefix + route);
     const names = [...intentions.map(([en, ar, slug]) => [en, ar, 'saint-charbel-prayer-for-' + slug]),
       ['Novena', 'النوفينا', prefix ? 'novena' : 'saint-charbel-novena'],
@@ -1399,7 +1439,7 @@ for (const failure of ['missing', 'wrong shape', 'wrong rim', 'missing rim']) {
       await expect(page.locator('.pv-head h1')).toBeInViewport({ ratio: 1 });
       await expect(page.locator('.pv-head .share-trigger')).toBeInViewport();
       expect((await page.locator('.pv-head').boundingBox()).y).toBeLessThan(165);
-      await expect(page.locator('.pv-cave:visible')).toHaveCount(width < 480 ? 6 : 12);
+      await expect(page.locator('.pv-cave:visible')).toHaveCount(12);
       await expect(page.locator('.pv-invitation')).toBeVisible();
       await expect(page.locator('.pv-bless-btn')).toBeHidden();
       expect(await page.evaluate(() => [card.links, card.photo || '', card.draws])).toEqual([0, '', 0]);
@@ -1731,14 +1771,16 @@ test('sunset changes sides on the unmirrored robe and the elbow uses one painted
       expect(prefix ? right - left : left - right).toBeGreaterThan(4);
       expect(Math.max(left, right)).toBeGreaterThan(48);
     }
-    // Substitute red and green for the two halves of the actual atlas. The
-    // shader must never show both sleeves, even halfway through the lift.
+    // Place a different ink dot on the wrist in each painted study. A
+    // dissolve between separate arms makes two dots. A cut jumps between
+    // them. The aligned wrist must trace one small, continuous arc.
     const atlas = await page.evaluate(() => {
       const c = document.createElement('canvas');
       c.width = 640; c.height = 320;
       const g = c.getContext('2d');
-      g.fillStyle = '#f00'; g.fillRect(0, 0, 320, 320);
-      g.fillStyle = '#0f0'; g.fillRect(320, 0, 320, 320);
+      for (const [x, y, ink] of [[215, 178, '#0f0'], [503, 91, '#00f']]) {
+        g.fillStyle = ink; g.beginPath(); g.arc(x, y, 11, 0, Math.PI * 2); g.fill();
+      }
       return c.toDataURL().split(',')[1];
     });
     await page.route('**/charbel-arms.webp', r => r.fulfill({ contentType: 'image/png', body: Buffer.from(atlas, 'base64') }));
@@ -1749,19 +1791,23 @@ test('sunset changes sides on the unmirrored robe and the elbow uses one painted
     await expect(page.locator('.pv-announcement')).toBeEmpty();
     await page.evaluate(() => { window.advancePainting(0); window.advancePainting(7000); });
     const wrist = await page.evaluate(() => {
-      window.advancePainting(385);
-      return Array.from({ length: 22 }, () => window.advancePainting(10).wrist);
+      return Array.from({ length: 110 }, () => window.advancePainting(10).wrist);
     });
-    expect(wrist[0][0]).toBeGreaterThan(180);
-    expect(wrist.at(-1)[1]).toBeGreaterThan(180);
-    for (const [r, g] of wrist) expect(Math.min(r, g), 'mixed sleeves').toBeLessThan(32);
+    if (process.env.MOUNTAIN_REVIEW) console.log(wrist.filter((_, i) => i % 10 === 0));
+    expect(wrist[0].green).toBeGreaterThan(180);
+    expect(wrist.at(-1).blue).toBeGreaterThan(180);
+    for (const [i, dot] of wrist.entries()) {
+      expect(dot.size, 'missing wrist at ' + i).toBeGreaterThan(16);
+      expect(dot.radius, 'two wrists at ' + i).toBeLessThan(10);
+      if (i) expect(Math.hypot(dot.x - wrist[i - 1].x, dot.y - wrist[i - 1].y), 'jump at ' + i).toBeLessThan(2);
+    }
   });
   test.skip(!ran, 'hardware Chromium unavailable');
 });
 
 // Project the edges from the photographed apertures, independently of the link
 // boxes. The data's y is the bottom of the doorway, not the middle.
-const archSizes = [[320, 568], [390, 664], [390, 844], [768, 1024], [1024, 768], [1366, 768], [1920, 1080]];
+const archSizes = [[320, 568], [390, 664], [390, 844], [768, 1024], [844, 390], [1024, 768], [1366, 768], [1920, 1080]];
 function doorways({ mode, ar, caves }) {
   const art = document.querySelector('.pv-art').getBoundingClientRect();
   const w = Math.max(art.width, art.height * ar), h = w / ar;
@@ -1776,7 +1822,7 @@ function doorways({ mode, ar, caves }) {
       top + h * (.5 + zoom * (c.y + c.h * y - .5 + panY * (c.d - .36)))
     ];
     const side = c.id === 'W01' ? 1.45 : 1.12;
-    return { id: c.id, href: a?.pathname, centre: project(0, -.8), points: [project(0, -.5), project(-side, -.35),
+    return { id: c.id, href: a?.pathname, centre: project(0, -.8), points: [project(0, -.8), project(0, -.5), project(-side, -.35),
       project(side, -.35), project(0, -1.58), project(0, .04)] };
   });
 }
@@ -1806,7 +1852,7 @@ function archFaults() {
   return faults;
 }
 
-for (const engine of [chromium, webkit]) for (const js of [true, false]) {
+for (const engine of [chromium, firefox, webkit]) for (const js of [true, false]) {
   test(engine.name() + ' touches the centre and stones of each named arch ' + (js ? 'still' : 'without script'), async ({ baseURL }, info) => {
     test.skip(info.project.name !== 'laptop', 'each run exercises both overlays and the flowing layout');
     test.setTimeout(240000);
@@ -1819,15 +1865,18 @@ for (const engine of [chromium, webkit]) for (const js of [true, false]) {
       // place so every edge can be tapped without reloading the whole library.
       await page.route(url => url.hostname === '127.0.0.1' && !url.pathname.endsWith(route),
         r => r.request().isNavigationRequest() ? r.fulfill({ status: 204 }) : r.fallback());
-      for (const prefix of prefixes) for (const [width, height] of [...archSizes, [768, 600]]) {
+      for (const prefix of prefixes) for (const [width, height] of [[844, 390], ...archSizes.filter(([w]) => w !== 844), [768, 600]]) {
         await page.setViewportSize({ width, height });
         await page.goto(prefix + route);
-        await page.evaluate(() => document.fonts.ready);
+        // Firefox cannot settle a page promise with scripting disabled.
+        // Poll the synchronous font status from the test host instead.
+        await expect.poll(() => page.evaluate(() => document.fonts.status)).toBe('loaded');
         if (js) await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', projection(width, height).mode);
         await page.waitForTimeout(180);
         expect(await page.evaluate(() => [innerWidth, innerHeight])).toEqual([width, height]);
+        await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
         const names = (await page.evaluate(doorways, projection(width, height))).filter(d => d.href);
-        expect(names).toHaveLength(height === 600 ? 12 : width <= 768 ? 6 : 7);
+        expect(names).toHaveLength(12);
         expect(await page.evaluate(archFaults), prefix + ' ' + width).toEqual([]);
         if (js) await page.evaluate(prayerCompleted, 'seen');
         expect(await page.evaluate(archFaults), prefix + ' ' + width + ' open').toEqual([]);
@@ -1835,18 +1884,19 @@ for (const engine of [chromium, webkit]) for (const js of [true, false]) {
         for (const { id, points, href } of names) {
           for (let i = 0; i < points.length; i++) {
             const [x, y] = points[i];
-            const [screenY, scrolled] = await page.evaluate(y => {
-              const before = scrollY;
-              const header = document.querySelector('.topbar').getBoundingClientRect().bottom;
+            const scrolled = await page.evaluate(y => {
+              const header = Math.max(0, document.querySelector('.topbar').getBoundingClientRect().bottom);
               if (y - scrollY >= innerHeight - 4 || y - scrollY < header + 4) {
                 scrollTo({ top: y - (innerHeight + header) / 2, behavior: 'instant' });
+                return true;
               }
-              return [y - scrollY, before !== scrollY];
+              return false;
             }, y);
             // Allow the browser to update touch targets after the test moves
             // the page. WebKit's temporary left scrollbar also covers x=15 in
             // Arabic. Page animation callbacks are disabled in the no-JS run.
-            if (scrolled) await page.waitForTimeout(engine === webkit ? 1850 : 180);
+            if (scrolled) await page.waitForTimeout(engine === webkit && prefix ? 1850 : 180);
+            const screenY = y - await page.evaluate(() => scrollY);
             const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('a')?.pathname, [x, screenY]);
             expect(hit, [prefix, width, id, i, x, screenY].join(' ')).toBe(href);
             const [request] = await Promise.all([
@@ -1872,6 +1922,8 @@ for (const prefix of prefixes) {
       await page.setViewportSize({ width, height });
       await page.waitForFunction(mode => window.card?.step && window.__VALLEY_STATE__.mode === mode, m.mode);
       await page.evaluate(() => document.fonts.ready);
+      await page.locator('.pv-art').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
       for (let sample = 0; sample < 5; sample++) {
         t = await page.evaluate(t => {
           for (let i = 0; i < 80; i++) card.step(t += 50);
@@ -1921,7 +1973,7 @@ for (const js of [true, false]) {
       const cdp = await ctx.newCDPSession(page);
       const send = (type, dy = 0) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: y - dy }] });
       const feedback = () => page.locator('.pv-cave:visible').evaluateAll(list => list.map(a =>
-        [getComputedStyle(a).textShadow, getComputedStyle(a.querySelector('i')).backgroundImage]));
+        [getComputedStyle(a).textShadow, getComputedStyle(a.querySelector('i')).outlineStyle]));
       const rest = await feedback();
       const visits = [];
       page.on('request', r => { if (r.isNavigationRequest()) visits.push(r.url()); });
@@ -2017,6 +2069,7 @@ for (const type of [chromium, firefox, webkit]) {
             expect(opacity).toBeCloseTo(expected, 2);
             await expect(link).toHaveAccessibleName((await label.textContent()).trim());
             await label.click({ trial: true });
+            await page.mouse.move(0, 0);
           }
           if (t === 5930) expect(state.litCaves).toBe(width === 390 ? 14 : 18);
           if (t === 7960) expect(state.blessing).toBe(1);
@@ -2467,4 +2520,99 @@ test('the beam preserves stone detail and curls around an opaque umber figure be
     }
   });
   test.skip(!ran, 'hardware WebGL unavailable');
+});
+
+// Capture the actual composited drawing buffer in the same frame as the draw.
+// The camera is at rest after 5 s. Only the stream and its reflection should
+// keep moving in the middle of an unoccupied basin.
+function wellFrames({ empty }) {
+  const art = document.querySelector('.pv-canvas'), box = art.getBoundingClientRect();
+  const pool = document.querySelector('.pv-pool').getBoundingClientRect();
+  const phone = innerWidth === 390;
+  const w = empty ? Math.floor(pool.width * .62) : phone ? 103 : 167;
+  const h = empty ? Math.floor(pool.height * .36) : phone ? 113 : 183;
+  const x = Math.round(pool.x + (pool.width - w) / 2 - box.x);
+  const y = Math.round(pool.y + pool.height * (empty ? .43 : 1.4) - h - box.y);
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  function capture(t) {
+    paintWell(t);
+    ctx.drawImage(art, -x, -y, box.width, box.height);
+    return ctx.getImageData(0, 0, w, h).data;
+  }
+  function difference(a, b) {
+    let total = 0, hard = 0;
+    for (let i = 0; i < a.length; i += 4) {
+      const d = .299 * Math.abs(a[i] - b[i]) + .587 * Math.abs(a[i + 1] - b[i + 1]) + .114 * Math.abs(a[i + 2] - b[i + 2]);
+      total += d;
+      if (d >= 64) hard++;
+    }
+    return { mean: total / w / h, hard };
+  }
+  if (empty) {
+    for (let i = 1; i < 430; i++) paintWell(i * 17);
+    const a = capture(7310);
+    for (let i = 431; i < 820; i++) paintWell(i * 17);
+    return difference(a, capture(13940));
+  }
+  const motion = [];
+  for (const start of [5300, 7350, 9100]) {
+    let a = capture(16000 + start);
+    for (let t = start; t < start + (start === 5300 ? 605 : 330); t += 17) {
+      const b = capture(16000 + t + 17);
+      motion.push({ t, ...difference(a, b) });
+      a = b;
+    }
+  }
+  return motion;
+}
+
+test('the well stays alive, lit names remain readable and the painted gesture has no cuts', async ({ baseURL }, info) => {
+  test.skip(info.project.name !== 'laptop', 'both projections use a real drawing buffer');
+  test.setTimeout(120000);
+  const ran = await withCard(chromium, baseURL, async page => {
+    await page.addInitScript(stageClock);
+    for (const [width, height] of [[390, 844], [1366, 768]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(route);
+      await page.waitForFunction(() => !!window.paintWell);
+      await page.evaluate(() => { paintWell(10); return document.fonts.ready; });
+      const ripples = await page.evaluate(wellFrames, { empty: true });
+      expect.soft(ripples.mean, 'water after seven seconds').toBeGreaterThan(2);
+      const label = page.locator(innerCave(width));
+      expect.soft(await label.locator('i').evaluate(e => getComputedStyle(e).backgroundImage), 'lamp on the monk').toBe('none');
+      await page.evaluate(prayerCompleted, true);
+      await page.waitForFunction(() => {
+        if (window.times.length !== 9) return false;
+        paintWell(16000); paintWell(16001);
+        return window.__VALLEY_STATE__.well > 0;
+      });
+      await page.evaluate(() => paintWell(20600));
+      const text = label.locator('span');
+      await expect(text).toHaveCSS('opacity', '0');
+      await label.focus();
+      const opacity = () => text.evaluate(e => +getComputedStyle(e).opacity);
+      expect.soft(await opacity(), 'focused').toBe(1);
+      await label.evaluate(a => a.blur());
+      await text.hover();
+      expect.soft(await opacity(), 'pointed at').toBe(1);
+      await page.mouse.down();
+      expect.soft(await opacity(), 'pressed').toBe(1);
+      await page.mouse.move(0, 0);
+      await page.mouse.up();
+      const motion = await page.evaluate(wellFrames, { empty: false });
+      const hood = motion.filter(f => f.t < 7000);
+      expect.soft(hood.filter(f => f.mean > 1).length, 'a gradual outline').toBeGreaterThan(15);
+      expect.soft(Math.max(...hood.map(f => f.mean)), 'no flash').toBeLessThan(10);
+      expect.soft(Math.max(...hood.map(f => f.hard)), 'no sudden silhouette').toBeLessThan(50);
+      for (const start of [7350, 9100]) {
+        const arm = motion.filter(f => f.t >= start && f.t < start + 330);
+        const average = arm.reduce((sum, f) => sum + f.mean, 0) / arm.length;
+        expect.soft(average, 'hand is moving').toBeGreaterThan(.15);
+        expect.soft(Math.max(...arm.map(f => f.mean)) / average, 'single gesture at ' + start).toBeLessThan(1.85);
+      }
+    }
+  });
+  test.skip(!ran, 'hardware Chromium unavailable');
 });

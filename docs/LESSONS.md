@@ -687,3 +687,10 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - `document.fonts.load()` rejects when a face has only `local()` sources and the computer has none of them. GitHub's Linux has neither Times, Arial nor Geeza Pro, so five parts of the browser check failed within seconds, although the pages were right. Catch it, and try such a test at home once with a name in `local()` that nobody has.
 - A script can be lost in a low window as well: below 520 points the plain header is `static`, and the dark of the title lay over its links.
 - When `nav.js` is lost, the plain links return in the ink of a bright page. A dark opening has to give them light ink, but only where the header has no ground of its own.
+
+## The twelve caves and the well (2026-12-30)
+
+- Each painted opening belongs to the same link as its name. Hiding a link can remove both. Count all twelve names and tab stops, then tap the openings using coordinates from the photograph. Check Firefox with the phone on its side and the picture scrolled into view.
+- A frame can be correct on its own and still interrupt a gesture. Step across the entire movement, compare neighbouring frames and track the same point on the moving wrist. Start the silhouette with the hood and paint the sleeve once the underlying robe is opaque.
+- A camera can come to rest while the water still moves. Check changes in the basin after the first few seconds and again near a minute. Count draws after scrolling away.
+- Measure the first words separately from the largest image. A smaller first image can improve the latter while competition for the stylesheet delays the title.

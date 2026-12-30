@@ -1,0 +1,323 @@
+/* valley:start */
+@media print {
+  .pv-stage > :not(.pv-head), .pv-caption { display: none !important; }
+  .pv-figure { margin: 0; }
+}
+@media screen {
+  body:has(> main > .prayer-valley) { overflow-x: clip; }
+  :root:has(> body > main > .prayer-valley):not(.sc-menu-afloat, .sc-menu-open) > body:not(#_#_) > .topbar {
+    --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: #d3b26e33 !important;
+  }
+  main:has(> .prayer-valley) > .hero { padding-block: 32px 48px !important; }
+  main:has(> .prayer-valley) > .hero::before, main:has(> .prayer-valley) > .hero::after { display: none; }
+
+  .prayer-valley {
+    container: valley / inline-size;
+    position: relative;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    margin-block: calc(-1 * var(--sc-top, 0px)) 24px;
+    padding: 0;
+  }
+  .pv-figure { margin: 0; }
+  .pv-stage {
+    --ar: 1.77683; --ay: 1;
+    --rx: .39593; --rfy: .91605; --ch: .39;
+    --rimx: .24761; --rimy: .87779; --rimw: .29725; --rimh: .11583;
+    --art-height: 56.28vw;
+    --H: max(var(--art-height), 100vw / var(--ar));
+    --W: calc(var(--H) * var(--ar));
+    --crop: calc((var(--art-height) - var(--H)) * var(--ay));
+    position: relative;
+    background: #17161c;
+    contain: layout;
+    overflow: clip;
+    overflow-wrap: anywhere;
+  }
+  @container not style(--placed: yes) { .pv-stage { padding-top: var(--sc-top, 60px); } }
+  @media (max-height: 559px) {
+    .pv-stage { display: flex; flex-direction: column; }
+    .pv-art { order: 1; margin-top: 16px; }
+    .pv-blessing { order: 2; }
+  }
+  .pv-art {
+    anchor-name: --plate;
+    --w: max(100cqw, 100cqh * var(--ar));
+    --h: max(100cqh, 100cqw / var(--ar));
+    container-type: size;
+    position: relative;
+    height: var(--art-height);
+    overflow: hidden;
+  }
+  .pv-picture, .pv-plate, .pv-canvas, .pv-scrim, .pv-still-rim img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .pv-plate { object-fit: cover; object-position: 50% calc(var(--ay) * 100%); }
+  .pv-canvas { z-index: 2; pointer-events: none; opacity: 0; }
+  .pv-stage.is-live .pv-canvas { opacity: 1; transition: opacity .45s ease-out; }
+  .pv-stage.is-held .pv-canvas { opacity: 1; object-fit: contain; background: #312318; }
+  @media (scripting: enabled) {
+    .pv-picture { background: var(--first, url(/media/prayer/valley-first-wide.avif)) 50% calc(var(--ay) * 100%) / cover; }
+    .pv-stage:not([data-frame]) :is(.pv-plate,.pv-still-rim,.pv-still-saint) { opacity: 0; }
+    .pv-stage.can-fade .pv-plate { transition: opacity .38s; }
+    .pv-stage.is-waiting { padding-top: var(--sc-top, 60px); }
+    .pv-stage.is-waiting:not([data-frame]) :is(.pv-art, i) { display: none; }
+  }
+  .pv-stage.is-waiting {
+    --art-height: min(100vw / var(--ratio, var(--ar)), max(320px, 70svh));
+    --W: calc(var(--art-height) * var(--ratio, var(--ar)));
+    --H: calc(var(--W) / var(--ar));
+    .pv-cave:not([data-wide=W03], [data-wide=W09]) { --min: min(44px, .14 * var(--H)); }
+    .pv-art { width: var(--W); margin: auto; }
+  }
+  .pv-scrim {
+    z-index: 3; pointer-events: none;
+    background: linear-gradient(rgba(13,10,8,.74), transparent calc(var(--sc-top, 60px) + 5rem));
+  }
+  .pv-pool, .pv-still-saint, .pv-still-rim { position: absolute; pointer-events: none; user-select: none; }
+  .pv-pool, .pv-still-saint {
+    inset-inline-start: calc(50cqw + (var(--rx) - .5) * var(--w));
+    top: calc(100cqh * var(--ay) + (var(--rfy) - var(--ay)) * var(--h));
+  }
+  .pv-still-saint {
+    z-index: 1; width: auto; height: calc(var(--ch) * var(--h));
+    transform: translate(-47.5%, -55.5%);
+  }
+  [dir="rtl"] .pv-still-saint { filter: url(#pv-evening); transform: translate(52.5%, -55.5%); }
+  .pv-still-rim {
+    z-index: 1;
+    inset-inline-start: calc(50cqw + (var(--rimx) - .5) * var(--w));
+    top: calc(100cqh * var(--ay) + (var(--rimy) - var(--ay)) * var(--h));
+    width: calc(var(--rimw) * var(--w));
+    height: calc(var(--rimh) * var(--h));
+  }
+  [dir="rtl"] :is(.pv-picture, .pv-still-rim img) { transform: scaleX(-1); }
+
+  .pv-head {
+    position: relative; z-index: 4;
+    margin: 16px 4vw;
+    color: #fff7e3;
+  }
+  .pv-head .kicker {
+    display: inline-block; margin: 0 0 8px; padding: 0 0 4px;
+    border: 0; border-bottom: 1px solid #d3b26e8c; border-radius: 0; background: none;
+    font-size: .8125rem; font-weight: 700; line-height: 1.3; letter-spacing: .1em; text-transform: uppercase;
+    color: #e6c98d;
+  }
+  .pv-head h1 {
+    margin: 0; font-size: clamp(1.4rem, 5vw, 2.6rem); line-height: 1.1; text-wrap: balance;
+    color: #fff7e3;
+  }
+
+  .pv-head .share-bar { margin: 8px 0 0; padding: 0; }
+  .pv-head .share-bar > button { font-size: .875rem; min-height: 44px; border: 1px solid #ffe2aa47; border-radius: 24px; background: #18120da8; color: #fff7e3; }
+
+  .pv-stage > .share-status:not(:empty) {
+    display: block;
+    font-size: .875rem; position: relative; z-index: 5;
+    margin: 8px auto;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #fff7e3;
+    background: #130e09;
+  }
+
+  .pv-caves {
+    display: flex; flex-wrap: wrap;
+    max-width: 35rem; margin: 0 auto; width: 100%;
+    z-index: 5; pointer-events: none;
+  }
+  .pv-cave {
+    position: relative; z-index: 5; pointer-events: auto; flex: 1 0 31%;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 44px; min-height: 44px; padding: 4px;
+    text-decoration: none; max-width: 100%; text-align: center;
+    font-size: 1rem; font-weight: 600; line-height: 1.25;
+    color: #fff8e6; text-shadow: 0 1px 4px #140d08;
+  }
+  :lang(ar):is(.pv-cave,.pv-invitation) { font-family: system-ui; }
+  .pv-cave span { position: relative; }
+  .pv-cave::before {
+    content: ""; flex: none; width: .9em; height: .9em; margin-inline-end: .25em;
+    --lamp: radial-gradient(#fff6c2 10%, #ffab47 21%, #fc853452 43%, transparent 70%); background: var(--lamp);
+  }
+  .pv-cave i {
+    --x: var(--wx); --y: var(--wy); --width: var(--ww); --height: var(--wh);
+    position: fixed;
+    inset-inline-start: calc(50% + (var(--x) - .5) * var(--W));
+    top: calc(anchor(--plate top, 0px) + max(var(--min, 44px) / 2, var(--crop) + var(--y) * var(--H)));
+    width: max(44px, var(--width) * var(--W));
+    height: max(var(--min, 44px), var(--height) * var(--H));
+    translate: -50% -50%;
+    background: radial-gradient(circle 7px at 50% calc(50% + var(--height) * var(--H) * .22), #fff6c2 4%, #ffab47 15%, #fc853452 50%, transparent);
+    opacity: .88;
+  }
+  .pv-wide-only:is(:focus,:hover,:active,.lit) i::after {
+    content: attr(data-name); position: absolute; pointer-events: none;
+    top: 90%; inset-inline-start: calc(50% - 7em * var(--x));
+    width: 7em; padding: 4px; background: #130e09; border-radius: 8px;
+    font-style: normal;
+  }
+  .pv-cave:dir(rtl) i { translate: 50% -50%; }
+  .is-live .pv-cave i { transform: var(--drift); background: none; }
+  .pv-cave:is(:focus,:hover,:active,.lit) {
+    z-index: 6; text-shadow: none;
+    & span { background: #130e09; box-shadow: 0 0 .5em .25em #130e09; }
+    & i { opacity: 1; outline: 1px solid #f9dd9a; border-radius: 50%; }
+  }
+  .pv-cave:is(:focus,:hover,:active,.lit) span { opacity: 1 !important; }
+  .pv-cave:focus-visible { outline: 2px solid #f9dd9a; outline-offset: 1px; }
+  .pv-pool {
+    width: calc(var(--rimw) * var(--w) * .80);
+    height: calc(var(--rimh) * var(--h) * .55);
+    translate: -50% -96%;
+    background: radial-gradient(ellipse, #fff4be 3%, #ffcf76dd 32%, #ffae41a6 55%, transparent 72%);
+    mix-blend-mode: screen;
+  }
+  .pv-pool:dir(rtl) { translate: 50% -96%; }
+  .pv-stage[data-well=peace] :is(.pv-picture,.pv-still-rim) { filter: brightness(.62) saturate(.67); }
+  .pv-blessing {
+    position: relative; z-index: 4;
+    max-width: 38rem; margin: 12px auto; padding: 8px 16px;
+    color: #fff3d2; text-align: center; line-height: 1.45;
+  }
+  .pv-invitation, .pv-verse { margin: 0; font-size: 1rem; color: inherit; text-wrap: balance; }
+  .pv-verse { font: 600 1rem/1.4 "Cormorant Garamond", serif; }
+  .pv-verse cite { display: block; margin-top: 6px; font: .8125rem/1.4 system-ui; }
+  @media (scripting: enabled) {
+    .pv-stage:not([data-well]) .pv-verse, [data-well] .pv-invitation { display: none; }
+  }
+  .pv-bless-btn {
+    min-height: 44px; padding: 4px;
+    font: 600 .875rem/1.4 system-ui; border: none; background: none;
+    color: inherit; text-decoration: underline; text-underline-offset: .3em; cursor: pointer;
+  }
+  .pv-bless-btn:focus-visible { outline: 2px solid currentColor; }
+
+  .pv-caption {
+    width: min(1180px, 100% - 32px); margin: 16px auto 0; padding: 16px 24px;
+    border-radius: 24px; font-size: .875rem; line-height: 1.55;
+    background: #f4ede1; color: #231d16;
+    border: 1px solid #8f725452;
+  }
+
+  @media (min-height: 560px) {
+    @container style(--placed: yes) {
+      .pv-stage:not(.is-waiting) {
+        display: grid; grid-template-columns: 100%;
+        .pv-head {
+          position: absolute; top: calc(var(--sc-top, 60px) + 8px);
+          inset-inline-start: 2.25vw; width: min(26vw, 26rem); margin: 0;
+        }
+        .pv-head::before {
+          content: ""; position: absolute; z-index: -1; pointer-events: none;
+          inset: -10rem -80% -6rem;
+          background: linear-gradient(rgba(12,9,7,.73) calc(100% - 6rem), transparent);
+          mask-image: linear-gradient(to right, transparent, #000 30% 70%, transparent);
+        }
+        .pv-head h1 { font-size: min(3vw, 3.5rem); }
+        .pv-art { grid-area: 1/1; margin-top: var(--lift, 0px); }
+        .pv-caves { grid-area: 3/1; }
+        .pv-blessing { grid-area: 2/1; }
+        .pv-cave:not(.pv-flow-only) {
+          --v: var(--wv);
+          position: absolute; width: max-content; margin-inline: auto;
+          inset-inline: var(--wi);
+          top: calc(var(--lift, 0px) + min(var(--crop) + var(--v) + 4px, var(--art-height) - var(--safe, 48px)));
+          &::before { position: absolute; background: none; }
+        }
+        .pv-cave:not(.pv-flow-only) span::before {
+          content: ""; position: absolute; pointer-events: none; z-index: -1;
+          inset: -1.25em -2em;
+          background: #130e09;
+          mask-image: radial-gradient(ellipse, #000b 12%, #0009 37%, transparent 72%);
+        }
+      }
+    }
+    @media (min-width: 1088px), (min-width: 896px) and (orientation: landscape) {
+      @container valley (min-width: 31em) {
+        .pv-figure { --placed: yes; }
+        .pv-stage {
+          --slack: calc(7.65vw - var(--sc-top, 60px) - 2px);
+          --art-height: max(50vw, 56.28vw - max(0px, var(--slack)));
+          --lift: max(0px, 0px - var(--slack));
+        }
+      }
+      @container valley (31em <= width < 54em) {
+        .pv-cave { font-size: .8125rem; }
+      }
+      @container valley (min-width: 54em) {
+        .pv-stage:not(.is-waiting) > .share-status:not(:empty) {
+          position: absolute;
+          top: calc(var(--sc-top, 60px) + 8px);
+          inset-inline-start: 33vw;
+          max-width: 40vw;
+        }
+        .pv-stage:not(.is-waiting) .pv-blessing {
+          grid-area: 1/1; align-self: end; margin-inline-start: 2.25vw;
+          max-width: min(24rem, 23vw); padding-inline: 0; text-align: start;
+          text-shadow: 0 1px 4px #130d08;
+          &::before {
+            content: ""; position: absolute; inset: -90% -70%; z-index: -1; pointer-events: none;
+            background: radial-gradient(ellipse, #090709ed 26%, #090709b8 44%, transparent 69%);
+          }
+        }
+      }
+    }
+  }
+
+  .pv-stage[data-frame="tall"] {
+    --ar: .56280; --ay: .86;
+    --rx: .44633; --rfy: .87919; --ch: .28;
+    --rimx: .19447; --rimy: .85467; --rimw: .50478; --rimh: .07416;
+    .pv-cave i { --x: var(--tx); --y: var(--ty); --width: var(--tw); --height: var(--th); }
+  }
+  @media (max-width: 480px), (max-width: 1087px) and (orientation: portrait) {
+    .pv-stage { --art-height: 165vw; --first: url(/media/prayer/valley-first-tall.avif); }
+    .pv-stage:not([data-frame]) {
+      --ar: .56280; --ay: .86;
+      --rx: .44633; --rfy: .87919; --ch: .28;
+      --rimx: .19447; --rimy: .85467; --rimw: .50478; --rimh: .07416;
+      .pv-cave i { --x: var(--tx); --y: var(--ty); --width: var(--tw); --height: var(--th); }
+    }
+    .pv-cave { font-size: .875rem; }
+    @container valley (min-width: 31em) { .pv-cave { font-size: 1rem; } }
+    @media (min-height: 560px) {
+      @container valley (min-width: 18.5em) {
+        .pv-figure { --placed: yes; }
+        .pv-stage { --art-height: min(177.68vw, max(154vw, 136.6vw + 1.17 * var(--sc-top, 60px) + 40px)); }
+        .pv-stage:not(.is-waiting) {
+          .pv-art { mask-image: linear-gradient(#000 calc(100% - 45px), transparent calc(100% - 18px)); }
+          .pv-blessing { margin-block: -26px 0; padding: 0 8px; }
+          .pv-head {
+            top: var(--sc-top, 60px); width: 44vw;
+          }
+          .pv-head h1 { font-size: min(6.25vw, 2.6rem); }
+          .pv-head .kicker { margin: 0; }
+          .pv-head .share-bar { margin: 2px 0 0; }
+          .pv-cave:not(.pv-wide-only) { --v: var(--tv); inset-inline: var(--ti); --safe: 56px; }
+          .pv-cave.pv-wide-only { position: relative; inset: auto; margin: 0; }
+          .pv-cave.pv-wide-only::before { position: static; background: var(--lamp); }
+        }
+      }
+    }
+  }
+  @media (max-width: 390px) {
+    .prayer-valley { margin-bottom: 4px; }
+    .pv-caption { width: 100%; padding: 6px; margin-top: 4px; font-size: .8125rem; line-height: 1.35; }
+    #main-content:has(> .prayer-valley) {
+      .prayer-grid > .prayer-card { min-inline-size: 0; }
+      #find-a-prayer { margin-inline: -8px; padding-top: 4px; }
+      #find-a-prayer h2 { font-size: 1.45rem; line-height: 1.08; }
+      #find-a-prayer .coach-grid { margin-bottom: 6px; gap: 4px; }
+      #find-a-prayer .section-sub { margin-block: 4px 6px; line-height: 1.2; font-size: .8125rem; }
+      #prayer-finder-grid { margin-top: 4px; }
+      .prayer-finder-card { padding-block: 10px; }
+      .prayer-finder-card h3 { font-size: 1rem; }
+      .prayer-finder-card > .tag { padding-block: 0; margin-bottom: 3px; }
+      #prayer-finder-q { min-height: 46px; padding-block: 8px; }
+    }
+  }
+  @media (max-width: 350px) {
+    .pv-verse { line-height: 1.2; font-size: .875rem; }
+  }
+}
+/* valley:end */

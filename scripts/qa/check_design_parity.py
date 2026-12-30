@@ -308,6 +308,7 @@ VALLEY_LAYERS = {
     ('[dir="rtl"] .pv-still-saint', 'transform', 'translate(52.5%, -55.5%)'),
     ('[dir="rtl"] :is(.pv-picture, .pv-still-rim img)', 'transform', 'scalex(-1)'),
     ('.pv-cave i', 'opacity', '.88'),
+    ('.pv-cave:is(:focus,:hover,:active,.lit) span', 'opacity', '1 !important'),
     ('.pv-cave i', 'translate', '-50% -50%'),
     ('.pv-cave:dir(rtl) i', 'translate', '50% -50%'),
     ('.is-live .pv-cave i', 'transform', 'var(--drift)'),
@@ -328,11 +329,6 @@ def valley_hidden(selector, parents):
     """Only the alternate forms, their own layout, and the print copy."""
     if selector == '.pv-stage > :not(.pv-head), .pv-caption':
         return parents == ('@media print',)
-    if selector == '.pv-wide-only':
-        return parents[-1:] == ('.pv-stage[data-frame="tall"]',) or parents[-2:] == (
-            '@media (max-width: 480px), (max-width: 1087px) and (orientation: portrait)', '.pv-stage:not([data-frame])')
-    if selector == '.pv-flow-only':
-        return parents[-2:] == ('@container style(--placed: yes)', '.pv-stage:not(.is-waiting)')
     if selector in ('.pv-stage.is-waiting:not([data-frame]) :is(.pv-art, i)',
                     '.pv-stage:not([data-well]) .pv-verse, [data-well] .pv-invitation'):
         return '@media (scripting: enabled)' in parents
@@ -340,6 +336,9 @@ def valley_hidden(selector, parents):
 
 
 def valley_look_problems(part):
+    # The only generated text is the accessible link's own catalog name on its decorative doorway.
+    part = part.replace('.pv-wide-only:is(:focus,:hover,:active,.lit) i::after {\n    content: attr(data-name);',
+                        '.pv-wide-only:is(:focus,:hover,:active,.lit) i::after {')
     found = [f'color #{v} is not one of the mountain' for v in sorted(colors(part) - VALLEY_PALETTE)]
     found += [why for why in css_problems(part) if not any(f'uses {name}()' in why for name in VALLEY_FUNCTIONS)]
     bare = re.sub(r'/\*.*?\*/', '', part, flags=re.S).lower()
@@ -371,7 +370,7 @@ def valley_look_problems(part):
         if prop == 'order' and not ('@media (max-height: 559px)' in parents and
                                     (selector, value) in {('.pv-art', '1'), ('.pv-blessing', '2')}):
             found.append(f'reorders words: {where}')
-        if prop.startswith('mask') and not (prop == 'mask-image' and selector in ('.pv-art', '.pv-head::before', '.pv-cave span::before')):
+        if prop.startswith('mask') and not (prop == 'mask-image' and selector in ('.pv-art', '.pv-head::before', '.pv-cave:not(.pv-flow-only) span::before')):
             found.append(f'masks more than the background: {where}')
         moving = prop.startswith(('animation', 'transition', 'transform')) or prop in (
             'filter', 'backdrop-filter', 'mix-blend-mode', 'translate', 'scale', 'rotate') or prop == 'opacity' and value != '1'
@@ -629,19 +628,22 @@ def lasting(root):
     room, paper = ROOM.findall(look), PAPER.findall(look)
     if len(room) != 1 or look.count('room:start') != 1 or len(paper) != 1 or look.count('paper:start') != 1:
         problems.append('styles.css: the room block or the paper block is missing or not alone')
-    valley = VALLEY.findall(look)
+    path = root / 'prayer-valley.css'
+    valley = path.read_text() if path.is_file() else ''
+    if ('valley:start' in look or 'valley:end' in look or not VALLEY.fullmatch(valley)
+            or valley.count('valley:start') != 1 or valley.count('valley:end') != 1 or not rules(valley)):
+        problems.append('prayer-valley.css: the valley block is missing, empty, repeated or unconfined')
+    if (root / 'prayer-library.html').read_text().count('<link rel="stylesheet" href="/prayer-valley.css?') != 1:
+        problems.append('prayer-library.html: the mountain needs its own stylesheet once')
     rest = PAPER.sub('', ROOM.sub('', MENU.sub('', look)))
-    if (len(valley) != 1 or look.count('valley:start') != 1 or look.count('valley:end') != 1
-            or valley != VALLEY.findall(rest) or not rules(valley[0])):
-        problems.append('styles.css: the valley block is missing, empty, repeated or nested')
-    problems += [f'styles.css design block: {why}' for why in look_problems(VALLEY.sub('', rest))]
-    problems += [f'styles.css valley block: {why}' for part in valley for why in valley_look_problems(part)]
+    problems += [f'styles.css design block: {why}' for why in look_problems(rest)]
+    problems += [f'prayer-valley.css: {why}' for why in valley_look_problems(valley)]
     for picture in VALLEY_PICTURES.values():
         if picture.startswith('/'):
             path = root / picture[1:]
             header = path.read_bytes()[:64] if path.is_file() else b''
             if header[4:12] != b'ftypavif' or b'avis' in header:
-                problems.append(f'styles.css valley block: {picture} is not a still AVIF')
+                problems.append(f'prayer-valley.css: {picture} is not a still AVIF')
     well = root / 'prayer-well.js'
     problems += [f'prayer-well.js: {why}' for why in valley_fade_problems(well.read_text() if well.is_file() else '')]
     problems += [f'styles.css room block: {why}' for part in room for why in room_look_problems(part)]

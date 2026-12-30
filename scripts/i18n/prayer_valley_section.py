@@ -16,11 +16,15 @@ KEYWORDS = re.compile(rb'          <span hidden>[^<]+</span>\n')
 MICHAEL = re.compile(rb'<a href="https://archivum\.pecsiegyhazmegye\.hu/[^>]+>[^<]+</a>')
 SOURCE = 'prayer-library.main-p-st-michael-composed-by-pope-leo-xiii-in'
 EDITS = (
-    (b'  <link rel="preload" as="image" href="/media/prayer/valley-first-tall.avif" type="image/avif" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" fetchpriority="high" />\n', b''),
-    (b'href="./styles.css?v=20261230-9', b'href="./styles.css?v=20261002-share-2'),
+    (b'  <link rel="preload" as="image" href="/media/prayer/valley-first-tall.avif" type="image/avif" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" fetchpriority="low" />\n', b''),
+    (b'  <link rel="stylesheet" href="./styles.css?v=20261230-10" />\n', b''),
+    (b'  <link rel="stylesheet" href="/prayer-valley.css?v=20261230-10" />\n',
+     b'  <link rel="preload" href="./media/fonts/cormorant-garamond-latin-v1.woff2" as="font" type="font/woff2" crossorigin />\n'
+     b'  <link rel="preload" href="./media/fonts/manrope-latin-v1.woff2" as="font" type="font/woff2" crossorigin />\n'
+     b'  <link rel="stylesheet" href="./styles.css?v=20261002-share-2" />\n'),
     (b'src="prayer-finder.js?v=20261229-4', b'src="prayer-finder.js?v=20260925-1'),
-    (b'  <script defer src="/prayer-well.js?v=20261230-8"></script>\n', b''),
-    (b'  <script defer src="/prayer-scene.js?v=20261230-8"></script>\n', b''),
+    (b'  <script defer src="/prayer-well.js?v=20261230-10"></script>\n', b''),
+    (b'  <script defer src="/prayer-scene.js?v=20261230-10"></script>\n', b''),
     (b'src="share.js?v=20261229-5', b'src="share.js?v=20261002-share-2'),
 )
 
@@ -34,7 +38,7 @@ def strip(root, path, raw):
     if list(map(len, pieces)) != [1, 1, 5, 1]:
         raise ValueError('Prayer library: incomplete or duplicated English sections')
     (valley,), (intro,), keywords, (link,) = pieces
-    if sha256(valley + b''.join(keywords) + link).hexdigest() != 'f151268572169e8a8d76b98c37aa55ca9125092fb13412950e9238d9f3d99fba':
+    if sha256(valley + b''.join(keywords) + link).hexdigest() != 'f9ae714a2a45427d380f839d303389f29e05198225ab57462eb8f638f8c4cdc5':
         raise ValueError('Prayer library: unreviewed change inside the English-only sections')
     kicker = re.search(rb'<span class="kicker">[^<]+</span>', valley)[0]
     title = re.search(rb'<h1 id="prayer-valley-title">([^<]+)</h1>', valley)[1]

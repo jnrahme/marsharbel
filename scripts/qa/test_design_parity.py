@@ -120,11 +120,17 @@ class LastingRulesTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             copy = Path(folder)
             for one in ROOT.iterdir():
-                if one.name not in ('styles.css', 'media'):
+                if one.name not in ('styles.css', 'media', 'prayer-valley.css'):
                     os.symlink(one, copy / one.name)
             for name in {'prayer', 'sky', 'menu'}:
                 shutil.copytree(ROOT / 'media' / name, copy / 'media' / name)
             (copy / 'styles.css').write_text(css)
+            valley = (ROOT / 'prayer-valley.css').read_text()
+            for wrong in ('', valley + valley, valley + 'main { color: red; }',
+                          valley.replace('/* valley:end */', '.pv-cave { display: none; }\n/* valley:end */')):
+                (copy / 'prayer-valley.css').write_text(wrong)
+                self.assertTrue(guard.lasting(copy), 'the mountain stylesheet must stay complete and confined')
+            (copy / 'prayer-valley.css').write_text(valley)
             self.assertEqual(guard.lasting(copy), [])
             for name, (old, new) in breaks.items():
                 self.assertEqual(css.count(old), 1, name)
@@ -145,7 +151,9 @@ class LastingRulesTest(unittest.TestCase):
         look = (ROOT / 'styles.css').read_text()
         for name in ('room', 'paper', 'valley'):
             for mark in ('start', 'end'):
-                self.assertEqual(look.count(f'/* {name}:{mark} */\n'), 1, f'{name}:{mark}')
+                block = f'/* {name}:{mark} */\n'
+                self.assertEqual(look.count(block), int(name != 'valley'), block)
+                self.assertEqual((ROOT / 'prayer-valley.css').read_text().count(block), int(name == 'valley'), block)
 
     def test_paper_is_only_made_plain(self):
         for rule in ('main p { color: #000; }', '@media screen { main p { color: #000; } }', '@media print { main p { display: none; } }', '@media print { main p { display: none !important; } }', '@media print { main p { color: #fff7e3; } }', '@media print { main p { font-size: 1px; } }', '@media print { main p { color: #000; } } main p { color: #000; }'):

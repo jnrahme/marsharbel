@@ -198,6 +198,13 @@ def prayer_valley_wording(root, file):
         return Counter()
     copy = read_json(catalog)['copy']
     source = (root / 'src/pages' / file).read_text()
+    # An arch echoes its one adjacent name visually, even without script.
+    # Only the identical binding on the decorative <i> may repeat.
+    source, echoes = re.subn(
+        r'(<span>(\{\{copy prayer-valley prayer-library\.valley\.cave-[\w-]+\}\})</span>)'
+        r'<i aria-hidden="true" data-name="\2"></i>', r'\1', source)
+    if echoes != 12:
+        raise ValueError('Each doorway must echo its own prayer name')
     keys = re.findall(r'\{\{copy prayer-valley ([\w.-]+)\}\}', source)
     if Counter(keys) != Counter(copy.keys()):
         raise ValueError('Each English mountain message must be bound exactly once in the library')
