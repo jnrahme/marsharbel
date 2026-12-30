@@ -125,12 +125,12 @@ class SecurityHeaderTests(unittest.TestCase):
         local = '/assets/vendor/supabase-js-2.57.4.umd.js'
         served = hashlib.sha384((ROOT / local.lstrip('/')).read_bytes()).digest()
         self.assertEqual('sha384-' + base64.b64encode(served).decode(), digest)
-        # Served from the site. The other pages are pinned masters and keep the CDN copy of the same bytes.
-        cdn = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4'
-        for filename, source in (('account.html', local), ('testimony-review.html', local),
-                                 ('submit-testimony.html', cdn), ('testimonies.html', cdn)):
+        # Served from the site on every page that signs in or submits.
+        for filename in ('account.html', 'testimony-review.html', 'submit-testimony.html', 'testimonies.html',
+                         'feedback.html', 'feedback-review.html', 'daily-prayer.html', 'daily-prayer-admin.html'):
             text = (ROOT / filename).read_text()
-            self.assertIn(f'src="{source}" integrity="{digest}" crossorigin="anonymous"', text, filename)
+            self.assertIn(f'src="{local}" integrity="{digest}" crossorigin="anonymous"', text, filename)
+            self.assertNotIn('cdn.jsdelivr.net/npm/@supabase', text, filename)
 
     def test_no_inline_objects_or_external_base_in_pages(self):
         # These must stay absent while the lightweight policy is enforced.
