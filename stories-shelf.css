@@ -114,6 +114,8 @@ body.is-story-shelf main .shelf-section .promo-kicker {
   position: static; width: fit-content; max-width: 100%; background: none; box-shadow: none; padding: 0;
 }
 body.is-story-shelf .shelf-section :is(.promo-body,.promo-link) { min-width: 0; overflow-wrap: anywhere; }
+/* An automatic column grows with a long Thai word in Safari and Firefox, and the card cuts it on both sides. */
+body.is-story-shelf .shelf-section .promo-body { grid-template-columns: minmax(0, 1fr); }
 body.is-story-shelf main .shelf-section .promo-link span[aria-hidden] { transform: none; transition: none; }
 body.is-story-shelf .shelf-section .promo-link::after { z-index: 2; }
 body.is-story-shelf .shelf-section .promo-card:focus-within { outline: 3px solid #74451a; outline-offset: 2px; }
