@@ -157,7 +157,7 @@
     halt();
     draw();
   }
-  async function settle() { // What is paid leaves the tote, in every window.
+  async function settle() { // What is paid leaves the tote.
     const ids = kept.open();
     if (!ids.length) return;
     const all = await ask(`query StoreCart(${ids.map((_, n) => `$c${n}: ID!`)}) { ${ids.map((_, n) => `c${n}: cart(id: $c${n}) { id }`)} }`, Object.fromEntries(ids.map((id, n) => ['c' + n, id])));
@@ -248,14 +248,14 @@
     $('.quiet', el).addEventListener('click', () => takeOut(l.key, el));
     return el;
   }
-  function lookFirst() { // Until the visitor has seen what changed and said so, nothing goes to the checkout.
+  function lookFirst() { // Nothing goes to the checkout before the visitor has agreed.
     const text = priced && news(), some = seen().length, box = $('.bag-trouble', bag), old = $('.is-review', box), shown = text + !some;
     checkout.setAttribute('aria-disabled', String(!priced || !!text && !!some));
     if (old?.dataset.shown === shown) return; // Not said twice; the focus stays.
     const held = old?.contains(document.activeElement);
     old?.remove();
     if (!text) return held && checkout.focus();
-    const born = Date.now(), el = saying(text, () => { // A second tap of the same finger has read nothing.
+    const born = Date.now(), el = saying(text, () => { // A second tap has read nothing.
       load();
       if (there === mark() && Date.now() - born > 500) agree();
       draw();
@@ -266,7 +266,7 @@
     $('button', el).textContent = say('tote.reviewed');
     box.replaceChildren(el);
     if (held) (look() || $('h2', bag)).focus();
-    if (!bag.open && some) note(text); // An empty tote tells it when it is opened.
+    if (!bag.open && some) note(text); // An empty tote tells it later.
     return true;
   }
   const look = () => $('.is-review button', bag), next = () => look() || (seen().length ? checkout : $('.bag-browse', bag));
