@@ -235,13 +235,13 @@ test('without a network the picture stays when the phone is turned, and a stop b
   let s = await state(page); expect(s.over).toBe(false); expect(s.side).toBe('tall'); await expect(view(page)).toHaveClass(/is-live/);
   await page.unroute('**/angel-wide-*'); await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(200); await page.setViewportSize({ width: 844, height: 390 }); await expect.poll(async () => (await state(page)).side).toBe('wide');
   // The robe is still on its way when somebody asks for calm; later they let it move again, in the middle of the prayers.
-  let go; const wait = new Promise(r => { go = r; }); await page.setViewportSize({ width: 390, height: 844 }); await page.route('**/angel-tall-robe.webp', async r => { await wait; await r.continue(); }); await page.goto(ROUTE); await page.waitForTimeout(500);
+  let go, came; const wait = new Promise(r => { go = r; }), asked = new Promise(r => { came = r; }); await page.setViewportSize({ width: 390, height: 844 }); await page.route('**/angel-tall-robe.webp', async r => { came(); await wait; await r.continue(); }); await page.goto(ROUTE); await asked; await page.waitForTimeout(200);
   await page.emulateMedia({ reducedMotion: 'reduce' }); await expect(view(page)).toHaveClass(/is-whole/); go(); await page.waitForTimeout(300); await page.emulateMedia({ reducedMotion: 'no-preference' }); await live(page);
   s = await state(page); expect(s.time, 'the journey does not run behind the prayers').toBeGreaterThanOrEqual(s.way); expect(faults).toEqual([]);
 });
 
 test('with less motion his foot stands still, also when that is asked for midway', async ({ page }) => {
-  await paper(page); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto(ROUTE); await page.waitForTimeout(500);
+  await paper(page); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto(ROUTE); await expect.poll(() => page.evaluate(() => !!document.querySelector('.angel-view canvas').scene), { timeout: 8000 }).toBe(true); await page.waitForTimeout(500);
   expect(await page.evaluate(() => card.asked)).toBe(0); expect(await shown(page)).toEqual([expect.stringMatching(/^angel-whole-(tall|wide)\.webp$/), true]);
   await page.emulateMedia({ reducedMotion: 'no-preference' }); await live(page); await expect.poll(() => pictures(page)).toBeGreaterThan(3);
   await page.emulateMedia({ reducedMotion: 'reduce' }); await expect.poll(() => pictures(page)).toBe(0); const s = await state(page); expect(s.time, 'the journey is over, his foot is there').toBeGreaterThanOrEqual(s.way); expect(s.drawing).toBe(false); expect(await page.evaluate(() => card.lost)).toBe(0);
@@ -263,7 +263,7 @@ test('without a card, with Save-Data, with forced colours and after a lost card 
       await expect(view(page)).not.toHaveClass(/is-live/); expect((await shown(page))).toEqual([expect.stringMatching(/^angel-whole-/), true]);
       if (over && kind !== 'none') { await expect.poll(async () => (await state(page)).over).toBe(true); expect(await pictures(page)).toBe(0); }
     };
-    if (['card', 'lost', 'save later', 'forced later'].includes(kind)) await live(page); else { await page.waitForTimeout(700); await stays(); }
+    if (['card', 'lost', 'save later', 'forced later'].includes(kind)) await live(page); else { await expect.poll(async () => (await shown(page))[0], { timeout: 8000 }).toMatch(/^angel-whole-/); await page.waitForTimeout(400); await stays(); }
     if (kind === 'lost') await page.evaluate(() => document.querySelector('.angel-view canvas').dispatchEvent(new Event('webglcontextlost')));
     if (kind === 'save later') await page.evaluate(() => { navigator.connection.saveData = true; navigator.connection.dispatchEvent(new Event('change')); });
     if (kind === 'forced later') await page.emulateMedia({ forcedColors: 'active' });
@@ -290,9 +290,9 @@ test('a window turned while the other picture is loading, and a picture nobody n
 });
 
 test('turned while everything is still loading, it begins with the right picture', async ({ page }, info) => {
-  only(info); await paper(page); await page.setViewportSize({ width: 700, height: 1000 }); let go; const held = new Promise(r => { go = r; });
-  await page.route('**/angel-tall-glow.webp', async r => { await held; await r.abort(); });
-  await page.goto(ROUTE); await page.waitForTimeout(900); await page.setViewportSize({ width: 1000, height: 700 }); await page.waitForTimeout(200); go();
+  only(info); await paper(page); await page.setViewportSize({ width: 700, height: 1000 }); let go, came; const held = new Promise(r => { go = r; }), asked = new Promise(r => { came = r; });
+  await page.route('**/angel-tall-glow.webp', async r => { came(); await held; await r.abort(); });
+  await page.goto(ROUTE); await asked; await page.waitForTimeout(200); await page.setViewportSize({ width: 1000, height: 700 }); await page.waitForTimeout(200); go();
   await live(page); expect(await state(page)).toMatchObject({ side: 'wide', over: false });
 });
 
