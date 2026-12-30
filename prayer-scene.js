@@ -37,6 +37,15 @@
     frozen?.forEach(([el, style]) => el.style.cssText = style);
     frozen = null;
   }
+  // Firefox can leave the label below the fold when just the edge of a
+  // target is visible. Only move for keyboard focus, never under a finger.
+  stage.addEventListener('focusin', ({ target }) => {
+    if (frozen || !target.matches('.pv-cave:focus-visible')) return;
+    const box = target.getBoundingClientRect();
+    const header = document.querySelector('.topbar')?.getBoundingClientRect().bottom || 0;
+    if (box.top < max(0, header) || box.bottom > innerHeight)
+      target.scrollIntoView({ block: 'center', behavior: 'instant' });
+  });
   stage.addEventListener('pointerdown', e => {
     if (!e.isPrimary) return;
     releaseLayout();

@@ -1910,6 +1910,26 @@ for (const engine of [chromium, firefox, webkit]) for (const js of [true, false]
           }
         }
       }
+      // A focus ring can just graze the bottom of a short screen while the
+      // text is still out of sight. Follow actual Tab stops at double size.
+      if (js) for (const [width, height] of [[320, 568], [390, 844], [844, 390]]) {
+        await page.setViewportSize({ width, height });
+        await page.goto(route);
+        await page.addStyleTag({ content: 'html{font-size:200%!important}' });
+        await page.evaluate(() => document.fonts.ready);
+        await page.locator('.pv-head .share-trigger').focus();
+        const links = page.locator('.pv-cave');
+        await expect(links).toHaveCount(12);
+        for (const a of await links.all()) {
+          await page.keyboard.press(engine === webkit ? 'Alt+Tab' : 'Tab');
+          await expect(a).toBeFocused();
+          await expect.poll(() => a.evaluate(el => {
+            const label = el.querySelector('span').getBoundingClientRect();
+            const hit = document.elementFromPoint(label.x + label.width / 2, label.y + label.height / 2);
+            return el.matches(':focus-visible') && el.contains(hit);
+          }), { message: engine.name() + ' ' + width + ' ' + await a.textContent() }).toBe(true);
+        }
+      }
     } finally { await browser.close(); }
   });
 }

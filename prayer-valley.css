@@ -57,7 +57,7 @@
   .pv-plate { object-fit: cover; object-position: 50% calc(var(--ay) * 100%); }
   .pv-canvas { z-index: 2; pointer-events: none; opacity: 0; }
   .pv-stage.is-live .pv-canvas { opacity: 1; transition: opacity .45s ease-out; }
-  .pv-stage.is-held .pv-canvas { opacity: 1; object-fit: contain; background: #312318; }
+  .pv-stage.is-held .pv-canvas { opacity: 1; object-fit: contain; background: #17161c; }
   @media (scripting: enabled) {
     .pv-picture { background: var(--first, url(/media/prayer/valley-first-wide.avif)) 50% calc(var(--ay) * 100%) / cover; }
     .pv-stage:not([data-frame]) :is(.pv-plate,.pv-still-rim,.pv-still-saint) { opacity: 0; }
@@ -112,7 +112,7 @@
   }
 
   .pv-head .share-bar { margin: 8px 0 0; padding: 0; }
-  .pv-head .share-bar > button { font-size: .875rem; min-height: 44px; border: 1px solid #ffe2aa47; border-radius: 24px; background: #18120da8; color: #fff7e3; }
+  .pv-head .share-bar > button { font-size: .875rem; min-height: 44px; border: 1px solid #d3b26e8c; border-radius: 24px; background: #18120da8; color: #fff7e3; }
 
   .pv-stage > .share-status:not(:empty) {
     display: block;
@@ -130,14 +130,15 @@
     z-index: 5; pointer-events: none;
   }
   .pv-cave {
-    position: relative; z-index: 5; pointer-events: auto; flex: 1 0 31%;
+    position: relative; z-index: 5; pointer-events: auto; flex: 1 0 clamp(31%, 7.5em, 50%);
     display: inline-flex; align-items: center; justify-content: center;
     min-width: 44px; min-height: 44px; padding: 4px;
-    text-decoration: none; max-width: 100%; text-align: center;
+    text-decoration: none; text-align: center;
     font-size: 1rem; font-weight: 600; line-height: 1.25;
     color: #fff8e6; text-shadow: 0 1px 4px #130d08;
   }
   :lang(ar):is(.pv-cave,.pv-invitation) { font-family: system-ui; }
+  @container valley (width < 12em) { .pv-cave { flex-direction: column; } }
   .pv-cave span { position: relative; }
   .pv-cave::before {
     content: ""; flex: none; width: .9em; height: .9em; margin-inline-end: .25em;
@@ -168,7 +169,7 @@
     & i { opacity: 1; outline: 1px solid #f9dd9a; border-radius: 50%; }
   }
   .pv-cave:is(:focus,:hover,:active,.lit) span { opacity: 1 !important; }
-  .pv-bless-btn:focus-visible, .pv-cave:focus-visible { outline: 2px solid #f9dd9a; outline-offset: 1px; }
+  .pv-bless-btn:focus-visible, .pv-cave:focus-visible { outline: 2px solid #f9dd9a; }
   .pv-pool {
     width: calc(var(--rimw) * var(--w) * .80);
     height: calc(var(--rimh) * var(--h) * .55);
