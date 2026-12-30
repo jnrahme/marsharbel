@@ -98,6 +98,9 @@ window.scPrayerWell = (stage, wake) => {
     if (!cave) {
       fade?.cancel();
       save(null);
+      // A suspended tab or an unfinished rotation can keep the last painted
+      // frame indefinitely. Only a fresh draw may reveal the canvas again.
+      if (prayer) stage.classList.remove('is-live', 'is-held');
       prayer = null;
       letters(0);
       time = -1;

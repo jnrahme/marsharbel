@@ -122,11 +122,11 @@
     const request = pair = Promise.all(images.map(i => i.decode())).then(() =>
       images.every((img, i) => fits(img, next, i)) ? images : null, () => null);
     request.then(photos => {
-      if (pair !== request) return;
-      if (!photos && !shown) {
+      if (pair !== request || next !== shape()) return;
+      if (!photos) {
         scene?.stop();
-        // Leave the small plate and the painted blessing in the same crop.
-        for (const img of [plate, rim]) img.style.visibility = 'hidden';
+        // Keep the last complete pair, or the small opening photograph.
+        if (!shown) for (const img of [plate, rim]) img.style.visibility = 'hidden';
       } else if (!scene?.ready) display(next, photos);
       scene?.wake();
     });
@@ -382,8 +382,8 @@ void main(){
           if (stale()) release(b); else images.push(b);
           return b;
         })]);
-        if (stale() || !photos) return;
-        if (!fits(depth, next) || !fits(mask, next)) return stop();
+        if (stale()) return;
+        if (!photos || !fits(depth, next) || !fits(mask, next)) return stop();
         display(next, photos);
         for (const k of ['plate', 'depth', 'mask']) if (T[k]) gl.deleteTexture(T[k]);
         if (T.rim) { gl.deleteTexture(T.rim); T.rim = null; }

@@ -983,7 +983,7 @@ for (const path of paths) {
 }
 
 for (const asset of ['plate', 'rim']) {
-  test('keep the complete frame on a late or failed ' + asset, async ({ page }) => {
+  test('hold the frame only until the replacement ' + asset + ' fails, then keep the last complete pair', async ({ page }) => {
     await page.addInitScript(instrument);
     for (const [from, to, old, next] of [[390, 844, 'tall', 'wide'], [844, 390, 'wide', 'tall']]) {
       await page.setViewportSize({ width: from, height: to });
@@ -1002,12 +1002,15 @@ for (const asset of ['plate', 'rim']) {
         await ready;
         await still(page);
         expect(await read()).toEqual(pair);
+        await expect(page.locator('.pv-stage')).toHaveClass(/is-held/);
+        await expect(page.locator('.pv-canvas')).toHaveCSS('opacity', '1');
         const failed = page.waitForEvent('requestfailed', r => r.url().endsWith(source.slice(3)));
         resume(); await failed;
         await still(page);
         expect(await read()).toEqual(pair);
-        await expect(page.locator('.pv-stage')).toHaveClass(/is-held/);
-        await expect(page.locator('.pv-canvas')).toHaveCSS('opacity', '1');
+        await expect(page.locator('.pv-stage')).not.toHaveClass(/is-held|is-live/);
+        await expect(page.locator('.pv-canvas')).toHaveCount(0);
+        expect(await page.evaluate(() => [card.lost, ...Object.values(card.alive).filter(Boolean)])).toEqual([1]);
         await expect(page.locator('.pv-caves')).toHaveCSS('position', 'static');
         const doors = await page.evaluate(doorways, projection(from, to));
         const missed = await page.evaluate(({ doors, old }) => {
@@ -1020,10 +1023,11 @@ for (const asset of ['plate', 'rim']) {
         }, { doors, old });
         expect(missed).toEqual([]);
         await page.setViewportSize({ width: from, height: to });
-        await moving(page);
+        await expect(page.locator('.pv-stage')).not.toHaveClass(/is-waiting/);
+        expect(await read()).toEqual(pair);
         await page.setViewportSize({ width: to, height: from });
         await expect.poll(read).toEqual(['valley-' + next + '.webp', 'valley-' + next + '-rim.webp']);
-        await moving(page);
+        await still(page);
       } finally { resume(); }
     }
   });
@@ -2355,6 +2359,93 @@ async function waitingWell(page, path = route) {
     return window.__VALLEY_STATE__.well > 0;
   });
 }
+
+test('a turn during the blessing with a missing image reveals the painted figure and verse', async ({ page }, info) => {
+  const phone = info.project.name === 'phone';
+  const [width, height] = phone ? [390, 844] : [768, 1024];
+  await page.setViewportSize({ width, height });
+  await waitingWell(page);
+  await page.evaluate(() => card.step(1250));
+  await expect(page.locator('.pv-stage')).toHaveAttribute('data-well', 'waiting');
+  const file = phone ? 'valley-wide-rim.webp' : 'valley-wide.webp';
+  await page.route('**/' + file, r => r.abort());
+  const failure = page.waitForEvent('requestfailed', r => r.url().endsWith(file));
+  await page.setViewportSize({ width: height, height: width });
+  await failure;
+  await expect(page.locator('.pv-canvas')).toHaveCount(0);
+  await expect(page.locator('.pv-verse')).toBeVisible();
+  await page.locator('.pv-still-saint').evaluate(img => img.decode());
+  await page.locator('.pv-pool').scrollIntoViewIfNeeded();
+  await visibleSaint(page);
+});
+
+test('midnight clears the painted frame even before the next draw or the next photograph', async ({ context }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sets its own portrait and landscape windows');
+  test.setTimeout(90000);
+  const cases = ['live', 'hidden', 'back-forward cache', 'lost card', 'less motion', 'Save-Data', 'missing rim', 'slow plate', 'slow depth'];
+  await context.clock.install();
+  for (const [day, reason] of cases.entries()) await test.step(reason, async () => {
+    const page = await context.newPage();
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    try {
+      await context.clock.setSystemTime(await page.evaluate(day => new Date(2026, 9, day + 1, 23, 58).getTime(), day));
+      await page.setViewportSize({ width: 390, height: 844 });
+      await waitingWell(page);
+      await page.evaluate(during => card.step(during ? 7300 : 10600), reason === 'less motion');
+      const stage = page.locator('.pv-stage');
+      await expect(stage).toHaveClass(/is-live/);
+      expect(await page.evaluate(() => window.__VALLEY_STATE__.well)).toBeGreaterThan(7);
+      if (reason === 'lost card') await page.locator('.pv-canvas').dispatchEvent('webglcontextlost');
+      if (reason === 'less motion') await page.emulateMedia({ reducedMotion: 'reduce' });
+      if (reason === 'Save-Data') await page.evaluate(() => {
+        navigator.connection.saveData = true;
+        navigator.connection.dispatchEvent(new Event('change'));
+      });
+      if (reason === 'hidden') await page.evaluate(() => {
+        Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+      if (reason === 'back-forward cache')
+        await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+      if (reason.startsWith('slow') || reason === 'missing rim') {
+        const suffix = reason === 'slow plate' ? '' : reason === 'slow depth' ? '-depth' : '-rim';
+        const url = '**/valley-wide' + suffix + '.webp';
+        await page.route(url, async r => {
+          if (reason === 'missing rim') return r.abort();
+          await gate;
+          await r.continue();
+        });
+        const request = page.waitForRequest(url);
+        await page.setViewportSize({ width: 844, height: 390 });
+        await request;
+        if (reason.startsWith('slow')) await expect(stage).toHaveClass(/is-held/);
+      }
+      await expect(page.locator('.pv-still-saint')).toBeAttached();
+      await context.clock.fastForward(125000);
+      if (reason === 'back-forward cache')
+        await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+      // The drawing callback is still parked. The previous pixels must be
+      // invisible on this very task, before any new frame or decode.
+      expect.soft(await stage.evaluate(el => {
+        const canvas = el.querySelector('canvas');
+        return [sessionStorage.getItem('scPrayerWell'), el.dataset.well || null, !!el.querySelector('.pv-still-saint'),
+          el.querySelector('.pv-invitation').hidden, el.querySelector('.pv-verse').hidden,
+          el.querySelector('.pv-announcement').textContent, canvas ? +getComputedStyle(canvas).opacity : 0];
+      }), reason).toEqual([null, null, false, false, true, '', 0]);
+      if (reason === 'hidden') await page.evaluate(() => {
+        delete document.hidden;
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+      if (reason.startsWith('slow')) {
+        release();
+        await expect(stage).toHaveAttribute('data-frame', 'wide');
+        expect(await page.evaluate(() => { card.step(14000); return window.__VALLEY_STATE__.well; })).toBe(-1);
+        await expect(page.locator('.pv-still-saint')).toHaveCount(0);
+      }
+    } finally { release(); await page.close(); }
+  });
+});
 
 test('the remembered prayer lights its own entrance and follows the path to the ring', async ({ page }) => {
   const data = require('../media/prayer/valley-data.json');
