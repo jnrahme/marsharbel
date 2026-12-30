@@ -214,6 +214,11 @@ class AffectedSpecs(unittest.TestCase):
             chosen, core = self.select(path)
             self.assertEqual(chosen, core | {'store', 'store-light'}, path)
 
+    def test_a_shared_change_also_runs_the_store_specs(self):
+        # 30 December 2026: two pull requests that touched no store file went red on a store spec.
+        for path in ('styles.css', 'service-worker.js', 'partials/primary-navigation.html'):
+            self.assertLessEqual({'store', 'store-light'}, self.select(path)[0], path)
+
     def test_non_ui_change_selects_nothing(self):
         self.assertEqual(self.select('docs/a.md', 'scripts/qa/x.py')[0], set())
 
