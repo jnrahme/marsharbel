@@ -309,8 +309,7 @@ void main(){
     return obj;
   }
   let data = null, modeName = '', mode = null, P = {}, T = {}, VAO = {}, monkMesh = null;
-  const scales = [.55, .67, .82, 1], frameRing = [];
-  let quality = 3, limit = 3, slowCount = 0, steady = 0, raised = -10;
+  let quality = 0, frames = 0, total = 0, before = 0, steady = 0, quiet = 0, delay = 15000, raised = -5000;
   let elapsed = 0, ptrX = 0, ptrY = 0, ptrTX = 0, ptrTY = 0;
   let blessTimer = 6.2, blessProg = -1, enterCave = null, enterHref = '', enterStart = 0, caveStates = [];
 
@@ -558,23 +557,23 @@ void main(){
     if (gl.isContextLost()) return stop(true);
     if (shape() !== asked) return wake();
     const ms = lastT ? now - lastT : 16.67; lastT = now;
-    if (ms > 1) {
-      frameRing.push(min(ms, 200)); if (frameRing.length > 12) frameRing.shift();
-      const avg = frameRing.reduce((a, b) => a + b, 0) / frameRing.length;
-      state.frameMs = Math.round(avg * 10) / 10; state.fps = Math.round(1000 / max(1, avg));
-      slowCount = frameRing.length === 12 && avg > 28 ? slowCount + 1 : 0;
-      steady = avg < 22 ? steady + ms : 0;
-      if (slowCount >= 2 && quality > 0) {
-        quality--;
-        if (elapsed - raised < 4) limit = quality;
-      } else if (steady >= 5000 && elapsed - raised >= 10 && quality < limit) {
-        quality++;
-        raised = elapsed;
+    total += min(ms, 200);
+    if (++frames === 12) {
+      const avg = total / frames;
+      state.frameMs = Math.round(avg * 10) / 10; state.fps = Math.round(1000 / avg);
+      steady = avg < 22 ? steady + total : 0;
+      frames = total = 0;
+      // A system frame cap is unchanged by a smaller canvas.
+      if (before) {
+        if (avg >= before * .9) { quality--; quiet = now + (delay *= 2); }
+        before = 0;
+      } else if (now >= quiet && quality < 2 && avg > (quality ? 35 : 28)) {
+        if (now - raised < 3000) raised = now + 30000;
+        quality++; before = avg;
+      } else if (quality && steady >= 5000 && now >= raised) {
+        quality--; steady = 0; raised = now;
       }
-      if (scales[quality] !== state.resScale) {
-        state.resScale = scales[quality];
-        slowCount = steady = frameRing.length = 0;
-      }
+      state.resScale = [1, .7, .5][quality];
     }
     stepSim(min(ms / 1000, .05)); render();
     if (!stage.classList.contains('is-live')) {
@@ -585,7 +584,7 @@ void main(){
 
   const print = matchMedia('print');
   const showing = () => !signal.aborted && visible && !away && !document.hidden && !print.matches && !root.classList.contains('sc-menu-open');
-  function pause() { cancelAnimationFrame(raf); raf = lastT = steady = 0; }
+  function pause() { cancelAnimationFrame(raf); raf = lastT = steady = frames = total = 0; }
   function wake() {
     if (signal.aborted) return;
     if (isCalm() || saveData()) return stop();

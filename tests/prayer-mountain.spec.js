@@ -439,23 +439,58 @@ test('frames longer than a second count towards a lower resolution', async ({ pa
   await expect.poll(() => page.evaluate(() => window.__VALLEY_STATE__.resScale)).toBeLessThan(1);
 });
 
-test('steady frames restore one resolution step at a time and a failed step stays retired', async ({ page }) => {
-  await page.addInitScript(instrument, { replay: true });
-  await page.goto(route);
-  await page.waitForFunction(() => !!card.step);
-  const trace = await page.evaluate(() => {
-    let now = 100;
-    const canvas = document.querySelector('.pv-canvas');
-    function play(count, ms) {
-      for (let i = 0; i < count; i++) card.step(now += ms);
-      return [window.__VALLEY_STATE__.resScale, canvas.width];
+for (const pace of ['power saving', 'half the pixels helps', 'slow startup', 'smooth', 'two useful steps', 'failed recovery']) {
+  test('resolution follows measured improvement during ' + pace, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.addInitScript(instrument, { replay: true });
+    await page.goto(route);
+    await page.waitForFunction(() => !!card.step);
+    const history = await page.evaluate(pace => {
+      const canvas = document.querySelector('.pv-canvas'), trace = [];
+      let ms = 0;
+      while (ms < (pace === 'power saving' ? 115000 : 23000)) {
+        const scale = window.__VALLEY_STATE__.resScale;
+        ms += pace === 'power saving' ? 1000 / 30
+          : pace === 'half the pixels helps' ? (scale === 1 ? 60 : 30)
+          : pace === 'failed recovery' && scale === 1 ? 60
+          : pace === 'slow startup' && ms < 3000 ? 40
+          : pace === 'two useful steps' && ms < 6000 ? (scale === 1 ? 90 : scale > .6 ? 50 : 25)
+          : 1000 / 60;
+        const draws = card.draws;
+        card.step(ms);
+        if (card.draws === draws) throw Error('blank frame');
+        if (trace.at(-1)?.width !== canvas.width) {
+          trace.push({ ms, width: canvas.width, height: canvas.height, scale: window.__VALLEY_STATE__.resScale });
+        }
+      }
+      return trace;
+    }, pace);
+    if (process.env.MOUNTAIN_REVIEW) console.log(pace, history);
+    const full = history[0], changes = history.map(t => t.scale);
+    for (const t of history) {
+      expect(Math.abs(t.width - full.width * t.scale)).toBeLessThan(2);
+      expect(Math.abs(t.height - full.height * t.scale)).toBeLessThan(2);
     }
-    return [play(1, 17), play(46, 40), play(240, 17), play(90, 17), play(400, 17),
-      play(200, 17), play(14, 36), play(1500, 17)];
+    if (pace === 'smooth') return expect(changes).toEqual([1]);
+    if (pace === 'half the pixels helps') {
+      expect(changes).toHaveLength(2);
+      expect(changes[1] ** 2).toBeCloseTo(.5, 1);
+      return;
+    }
+    if (pace === 'failed recovery') return expect(changes).toEqual([1, .7, 1, .7]);
+    expect(changes.at(-1)).toBe(1);
+    if (pace === 'power saving') {
+      expect(changes).toEqual([1, .7, 1, .7, 1, .7, 1]);
+      expect(history[2].ms).toBeLessThan(2200);
+      const wait = history[3].ms - history[2].ms;
+      expect(wait).toBeGreaterThanOrEqual(30000);
+      expect(history[5].ms - history[4].ms).toBeGreaterThanOrEqual(wait * 1.95);
+    } else if (pace === 'two useful steps') {
+      expect(changes).toEqual([1, .7, .5, .7, 1]);
+      expect(history[4].ms - history[3].ms).toBeGreaterThan(4500);
+    } else expect(changes).toEqual([1, .7, 1]);
   });
-  expect(trace.map(([scale]) => scale)).toEqual([1, .55, .55, .67, .67, .82, .67, .67]);
-  for (const [scale, width] of trace) expect(Math.abs(width - trace[0][1] * scale)).toBeLessThan(2);
-});
+}
 
 test('print preview during a picture change resumes with the current mountain', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
