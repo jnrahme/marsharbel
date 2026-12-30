@@ -1979,6 +1979,34 @@ test('Firefox doubling text after load moves every name into the list before a t
   } finally { await browser.close(); }
 });
 
+test('Firefox settles Share and the invitation before the first tap with enlarged letters', async ({ baseURL }, info) => {
+  test.skip(info.project.name !== 'laptop', 'one window at each wide breakpoint');
+  const browser = await firefox.launch();
+  try {
+    for (const [width, height] of [[844, 390], [1366, 768]]) {
+      const ctx = await browser.newContext({ baseURL, viewport: { width, height },
+        serviceWorkers: 'block', reducedMotion: 'reduce' });
+      await local(ctx);
+      const page = await ctx.newPage();
+      await page.goto(route);
+      await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', 'wide');
+      await page.evaluate(() => document.fonts.ready);
+      await page.addStyleTag({ content: 'html{font-size:200%!important}' });
+      await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+      const rows = () => page.locator('.pv-cave,.pv-blessing,.pv-head .share-trigger').evaluateAll(els => els.map(el => {
+        const r = el.getBoundingClientRect();
+        return [Math.round(r.x), Math.round(r.y + scrollY)];
+      }));
+      const before = await rows(), link = page.locator('.pv-cave span').first();
+      // Stay in this document to check the other eleven names after release.
+      await link.evaluate(el => el.addEventListener('click', e => e.preventDefault(), { once: true }));
+      await link.click();
+      expect.soft(await rows(), 'unchanged positions at ' + width).toEqual(before);
+      await ctx.close();
+    }
+  } finally { await browser.close(); }
+});
+
 test('portrait doors follow the photograph when the browser ignores nested CSS rules', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 390, height: 844 });

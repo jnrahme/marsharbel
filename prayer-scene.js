@@ -25,10 +25,17 @@
   const shape = () => media.matches ? 'tall' : 'wide';
   const figure = stage.parentElement;
   const anchored = CSS.supports('top: anchor(--plate top)');
-  // Firefox can retain an em query after a text-only zoom. Observe a
-  // line of type too, including when the mountain itself is at rest.
+  // A zoom can leave Firefox's em breakpoints stale until the next click.
+  let lastEm;
   function place() {
     const width = figure.clientWidth, em = parseFloat(getComputedStyle(figure).fontSize);
+    if (lastEm && lastEm !== em) {
+      const valley = figure.parentElement;
+      valley.style.containerType = 'normal';
+      void getComputedStyle(valley).containerType;
+      valley.style.containerType = '';
+    }
+    lastEm = em;
     const room = innerHeight >= 560 && width >= (media.matches ? 18.5 * em : max(896, 31 * em));
     figure.style.containerType = room && !stage.classList.contains('is-waiting') ? 'inline-size' : 'normal';
     if (!anchored) stage.style.setProperty('--art-top', art.offsetTop + 'px');
