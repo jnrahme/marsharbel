@@ -83,7 +83,7 @@ html:not(.sc-menu) .strip { padding-inline-end: 46px; }
 }
 
 /* When the first room keeps vigil, the words of the site's line turn to ivory. */
-html:not(.sc-menu-afloat, .sc-menu-open):has(.room-morning.is-late) .store-page > .topbar { --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important; }
+@media (scripting: enabled) { html:not(.sc-menu-afloat, .sc-menu-open):has(.room-morning.is-late) .store-page > .topbar { --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important; } }
 .room-morning .room-stage::after { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 10rem; background-color: rgba(250, 242, 226, .86); -webkit-mask: linear-gradient(#000 20%, transparent); mask: linear-gradient(#000 20%, transparent); transition: background-color var(--fall); pointer-events: none; }
 .room-morning.is-vigil .room-stage::after { background-color: rgba(23, 18, 13, .7); }
 .note { box-sizing: border-box; color: var(--ink); font-size: .9375rem; font-weight: 600; line-height: 1.35; }
