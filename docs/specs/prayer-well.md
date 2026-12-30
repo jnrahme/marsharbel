@@ -4,11 +4,11 @@ The mountain illustrates the owner's dream. A visitor first sees water, low ligh
 
 ## Release while translation review is pending
 
-Only the English library and its prayers currently use the mountain and the well. The Arabic library keeps the earlier page and opens in the prayer room. German has no mountain. The bilingual behavior below describes the candidate restored by reverting the translation hold. The prayer ending checks both the page language and the path, including a visit from a tab with an earlier loader.
+Only the English library and its prayers currently use the mountain and the well. The Arabic library keeps the earlier page and opens in the prayer room. German has no mountain. The page loader checks the published language and route. The ending itself also excludes localized paths, including a visit from a tab with an earlier loader.
 
 ## The first view
 
-Only the English and Arabic libraries ask for the mountain through their response headers. The tall and wide AVIFs show the same empty mountainside and crop as the fine WebP. The still picture is independent of WebGL. The camera and the weather come to rest by the fifth second. Flames and walkers keep their own clocks.
+Only the English library asks for the mountain through its response headers. The tall and wide AVIFs show the same empty mountainside and crop as the fine WebP. The still picture is independent of WebGL. The camera and the weather come to rest by the fifth second. Flames and walkers keep their own clocks.
 
 ## Visiting a cave
 
@@ -18,9 +18,9 @@ Each of the twelve links on the English mountain has an Arabic counterpart. The 
 
 A normal visit from the moving scene expands the selected opening over the window in 220 ms. The clipping path starts at the projected doorway, including the crop, depth and reading direction. The navigation timer is independent of animation frames. Losing the renderer hands off the visit immediately. Reduced motion and unenhanced pages use the link directly.
 
-- `app.js` loads `prayer-amen.js` on those prayer routes. Its controls use `prayer-amen.css` and `locales/{en,ar}/prayer-well.json`.
+- `app.js` loads `prayer-amen.js` on those English prayer routes. Its controls use `prayer-amen.css` and `locales/en/prayer-well.json`.
 - The existing prayer keeps its final Amen for anyone reading or listening. A native button follows the last paragraph of each complete prayer card. There are three on each of the healing and sick pages, two on each of the other seven pages of intentions, nine on the novena, one on the chaplet and one on the litany. These 31 endings all use the same words and appearance.
-- A press warms the lamp and the button, subject to motion preferences. It adds a link to the localized library at `#blessing` inside a status region. Focus stays on the button. Tab reaches the link. Finishing Read Aloud leaves the reader focused and does not count as pressing Amen.
+- A press warms the lamp and the button, subject to motion preferences. It adds a link to the English library at `#blessing` inside a status region. Focus stays on the button. Tab reaches the link. Finishing Read Aloud leaves the reader focused and does not count as pressing Amen.
 
 ## What the browser remembers
 
@@ -60,7 +60,7 @@ Numbers 6, verses 24–26, appears in the upper left column of printed page 61, 
 
 ## Verification
 
-The mountain styles live between `valley:start` and `valley:end` in the design block of `styles.css`. The guard in `scripts/qa/check_design_parity.py` checks the two still AVIFs, filters, layout exceptions and the brief retreat of the overlaid name above the well. Run `python3 -B scripts/qa/test_design_parity.py` after any stylesheet change.
+The mountain styles live between `valley:start` and `valley:end` in `prayer-valley.css`. The guard in `scripts/qa/check_design_parity.py` checks the two still AVIFs, filters, layout exceptions and the brief retreat of the overlaid name above the well. Run `python3 -B scripts/qa/test_design_parity.py` after any stylesheet change.
 
 Run `tests/prayer-well.spec.js` and `tests/prayer-mountain.spec.js` with the phone and laptop projects. The laptop project also runs the separate browser engines at phone and desktop sizes. The real-card tests step only the scene clock. The browser still compiles the shaders, decodes the images and composites the actual frames. Supply `MOUNTAIN_REVIEW` to retain the frames outside the checkout. Other tests use an instrumented context to check the exact lamp, path, release of resources, interrupted navigation and replay when a real GPU is absent.
 
