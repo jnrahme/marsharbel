@@ -37,7 +37,11 @@
   @container not style(--placed: yes) { .pv-stage { padding-top: var(--sc-top, 60px); } }
   @media (max-height: 559px) {
     .pv-stage { display: flex; flex-direction: column; }
-    .pv-art { order: 1; margin-top: 16px; }
+    .pv-art { order: 1; }
+    @container valley (width >= 47em) {
+      .pv-head { display: grid; justify-items: start; }
+      .pv-head .share-bar { grid-area: 1/2/3; }
+    }
     .pv-blessing { order: 2; }
   }
   .pv-art {
@@ -72,7 +76,7 @@
     z-index: 3; pointer-events: none;
     background: linear-gradient(rgba(13,10,8,.74), transparent calc(var(--sc-top, 60px) + 5rem));
   }
-  .pv-pool, .pv-still-saint, .pv-still-rim { position: absolute; pointer-events: none; user-select: none; }
+  .pv-pool, .pv-still-saint, .pv-still-rim { position: absolute; pointer-events: none; }
   .pv-pool, .pv-still-saint {
     inset-inline-start: calc(50cqw + (var(--rx) - .5) * var(--w));
     top: calc(100cqh * var(--ay) + (var(--rfy) - var(--ay)) * var(--h));
@@ -122,7 +126,7 @@
 
   .pv-caves {
     display: flex; flex-wrap: wrap;
-    max-width: 35rem; margin: 0 auto; width: 100%;
+    width: min(100%, 35rem); margin: 0 auto;
     z-index: 5; pointer-events: none;
   }
   .pv-cave {
@@ -131,7 +135,7 @@
     min-width: 44px; min-height: 44px; padding: 4px;
     text-decoration: none; max-width: 100%; text-align: center;
     font-size: 1rem; font-weight: 600; line-height: 1.25;
-    color: #fff8e6; text-shadow: 0 1px 4px #140d08;
+    color: #fff8e6; text-shadow: 0 1px 4px #130d08;
   }
   :lang(ar):is(.pv-cave,.pv-invitation) { font-family: system-ui; }
   .pv-cave span { position: relative; }
@@ -164,7 +168,7 @@
     & i { opacity: 1; outline: 1px solid #f9dd9a; border-radius: 50%; }
   }
   .pv-cave:is(:focus,:hover,:active,.lit) span { opacity: 1 !important; }
-  .pv-cave:focus-visible { outline: 2px solid #f9dd9a; outline-offset: 1px; }
+  .pv-bless-btn:focus-visible, .pv-cave:focus-visible { outline: 2px solid #f9dd9a; outline-offset: 1px; }
   .pv-pool {
     width: calc(var(--rimw) * var(--w) * .80);
     height: calc(var(--rimh) * var(--h) * .55);
@@ -190,7 +194,6 @@
     font: 600 .875rem/1.4 system-ui; border: none; background: none;
     color: inherit; text-decoration: underline; text-underline-offset: .3em; cursor: pointer;
   }
-  .pv-bless-btn:focus-visible { outline: 2px solid currentColor; }
 
   .pv-caption {
     width: min(1180px, 100% - 32px); margin: 16px auto 0; padding: 16px 24px;

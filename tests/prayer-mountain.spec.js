@@ -1597,6 +1597,7 @@ for (const prefix of prefixes) for (const failure of ['script', 'photograph']) {
       const heading = page.locator('.pv-head h1'), link = page.locator('.pv-cave').first();
       await expect(heading).toBeInViewport({ ratio: 1 });
       await expect(link).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('.pv-cave').last()).toBeInViewport({ ratio: 1 });
       const b = await link.boundingBox();
       const picture = await page.locator('.pv-art').boundingBox();
       expect(picture.y).toBeGreaterThan(b.y + b.height);
@@ -1822,8 +1823,9 @@ function doorways({ mode, ar, caves }) {
       top + h * (.5 + zoom * (c.y + c.h * y - .5 + panY * (c.d - .36)))
     ];
     const side = c.id === 'W01' ? 1.45 : 1.12;
-    return { id: c.id, href: a?.pathname, centre: project(0, -.8), points: [project(0, -.8), project(0, -.5), project(-side, -.35),
-      project(side, -.35), project(0, -1.58), project(0, .04)] };
+    const centre = project(0, -.8), middle = project(0, -.5);
+    const stones = [project(-side, -.35), project(side, -.35), project(0, -1.58)];
+    return { id: c.id, href: a?.pathname, centre, middle, stones, points: [centre, middle, ...stones, project(0, .04)] };
   });
 }
 function projection(width, height) {
@@ -1892,10 +1894,11 @@ for (const engine of [chromium, firefox, webkit]) for (const js of [true, false]
               }
               return false;
             }, y);
-            // Allow the browser to update touch targets after the test moves
-            // the page. WebKit's temporary left scrollbar also covers x=15 in
-            // Arabic. Page animation callbacks are disabled in the no-JS run.
-            if (scrolled) await page.waitForTimeout(engine === webkit && prefix ? 1850 : 180);
+            // Let the browser update its touch targets. WebKit's temporary
+            // scrollbar can intercept a tap 15px from either edge even when
+            // elementFromPoint sees the stone under it. Keep the exact tap.
+            if (engine === webkit && Math.min(x, width - x) < 17) await page.waitForTimeout(1850);
+            else if (scrolled) await page.waitForTimeout(180);
             const screenY = y - await page.evaluate(() => scrollY);
             const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('a')?.pathname, [x, screenY]);
             expect(hit, [prefix, width, id, i, x, screenY].join(' ')).toBe(href);
@@ -2243,7 +2246,7 @@ test('the selected arch grows to cover the window without moving the camera', as
     await page.waitForFunction(() => !!card.step);
     await page.evaluate(() => { for (let i = 0; i < 110; i++) card.step(100 + i * 50); });
     const door = (await page.evaluate(doorways, projection(width, height))).find(d => d.href?.endsWith('anxiety'));
-    const sizes = await page.evaluate(({ points }) => {
+    const sizes = await page.evaluate(({ centre, middle: opening, stones }) => {
       // Hold only the navigation deadline. Seek the browser's own clip animation.
       const schedule = window.setTimeout;
       let deadline;
@@ -2261,7 +2264,7 @@ test('the selected arch grows to cover the window without moving the camera', as
       function sample(t) {
         transition.currentTime = t;
         const corners = [[1, 1], [innerWidth - 2, 1], [1, innerHeight - 2], [innerWidth - 2, innerHeight - 2]];
-        return { centre: inside(points[0]), sides: points.slice(1, 4).filter(inside).length,
+        return { centre: inside(centre) && inside(opening), sides: stones.filter(inside).length,
           corners: corners.filter(inside).length };
       }
       const start = sample(0), middle = sample(110), end = sample(220);
