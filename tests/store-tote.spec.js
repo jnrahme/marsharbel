@@ -494,6 +494,33 @@ for (const returns of [false, true]) test(`what was paid here is not sold once m
   if (returns) { await page.goto('/store#colour-tee'); await ready(page); await add(page, 'XL'); await expect(names(old)).toHaveText(['XL, Black']); await pay(old).click(); await expect(old).toHaveURL(/\/cart\/c\//); expect(s.bought(), 'and what he chooses afterwards is there').toEqual({ [XL]: 1 }); }
 });
 
+test('the older page can remove the last unpaid item just after it finishes checkout', async ({ page }) => {
+  const [s, old] = await both(page);
+  await old.evaluate(() => { location.hash = 'bag'; });
+  await expect(names(old)).toHaveText(['M, Black']);
+  await pay(old).click();
+  await expect(old).toHaveURL(/\/cart\/c\//);
+  expect(s.bought()).toEqual({ [M]: 1 });
+
+  await page.evaluate(() => { location.hash = 'colour-tee'; });
+  await add(page, 'XL');
+  paidAt(s, s.last);
+  await old.goto('/store#bag');
+  await ready(old);
+  await expect(names(old)).toHaveText(['XL, Black']);
+  await lines(old).locator('.quiet').click();
+  await expect(lines(old)).toHaveCount(0);
+
+  await page.evaluate(() => { location.hash = 'bag'; });
+  await expect(names(page)).toHaveText(['XL, Black']);
+  await locked(page);
+  await rests(page, old);
+  await expect(lines(old)).toHaveCount(0);
+  await locked(page);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('storeTote') || '[]'))).toEqual([]);
+  expect(s.checkouts).toBe(1);
+});
+
 test('what was paid in the version before leaves this window too as soon as it is noticed there, without a question', async ({ page }) => {
   const [s, old] = await both(page); await page.goto('/store#colour-tee'); await ready(page); await add(page, 'S'); await expect(old.locator('[data-tote] .tote-count').first()).toHaveText('2'); await page.evaluate(() => { location.hash = 'bag'; }); await expect(names(page)).toHaveText(['M, Black', 'S, Black']);
   await old.evaluate(() => { location.hash = 'bag'; }); await lines(old).last().locator('.quiet').click(); await old.waitForTimeout(400); await confirm(page); await old.goto('/store#bag'); await ready(old); await expect(names(old)).toHaveText(['M, Black', 'S, Black']); // He keeps both.
