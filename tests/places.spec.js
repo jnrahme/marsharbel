@@ -269,8 +269,9 @@ for (const [name, delay, kept] of [
     await expect(page.locator(scene)).toHaveAttribute('data-arrived', '', { timeout: 25_000 });
     const points = await page.evaluate(() => window.shown.map(f => f.points)), full = Math.max(...points);
     expect(Math.min(...points)).toBeLessThan(full * .55); // It tries fewer points once in any case.
-    if (kept) expect(points.at(-1)).toBeLessThan(full * .55);
-    else expect(points.at(-1)).toBe(full);
+    // The slow card tries all of them again now and then. The other one has them back for good.
+    if (kept) expect(points.filter(n => n < full * .55).length / points.length).toBeGreaterThan(.5);
+    else expect(new Set(points.slice(-40))).toEqual(new Set([full]));
     await expect.poll(() => still(page, 700), { timeout: 15_000 }).toBe(true);
     expect((await latest(page)).points).toBe(full);
   });
@@ -395,7 +396,7 @@ test('the scene sleeps outside the view, under the menu and in print', async ({ 
   await expect.poll(() => shown(page)).toBeGreaterThan(printed);
 });
 
-for (const mode of ['forced','saveData','no WebGL2','software','lost script','no scripts']) {
+for (const mode of ['forced','saveData','no WebGL2','software','refused program','lost script','no scripts']) {
   test.describe(mode, () => {
     test.use({ javaScriptEnabled: mode !== 'no scripts' });
     test('the finished still picture keeps the page complete', async ({ page }, info) => {
@@ -403,6 +404,7 @@ for (const mode of ['forced','saveData','no WebGL2','software','lost script','no
       const list = asks(page), look = () => page.evaluate(() => { const s = getComputedStyle(document.querySelector('main'), '::after'); return [parseFloat(s.height), s.backgroundImage]; });
       if (mode === 'no WebGL2') await page.addInitScript(() => { window.WebGL2RenderingContext = undefined; const real = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return kind === 'webgl2' ? null : real.call(this, kind, ...rest); }; });
       if (mode === 'software') await page.addInitScript(() => { WebGL2RenderingContext.prototype.getParameter = () => 'Google SwiftShader'; });
+      if (mode === 'refused program') await page.addInitScript(() => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, o) { return get.call(this, kind, kind === 'webgl2' && o ? { ...o, failIfMajorPerformanceCaveat:false } : o); }; WebGL2RenderingContext.prototype.getParameter = () => 'card'; WebGL2RenderingContext.prototype.getProgramParameter = (_, k) => k !== 0x8B82; });
       if (mode === 'saveData') await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value:{ saveData:true } }));
       if (mode === 'forced') await page.emulateMedia({ forcedColors:'active' });
       if (mode === 'lost script') await page.route('**/way.js', r => r.abort());
@@ -419,12 +421,14 @@ for (const mode of ['forced','saveData','no WebGL2','software','lost script','no
         await expect(page.locator('main')).toHaveClass(/way-still/);
         await expect(page.locator(scene)).not.toHaveAttribute('data-drawn', '');
         // The line in the margin goes on without the valley.
+        await expect(page.locator('.way-walker')).toHaveAttribute('opacity', '0');
         await expect(page.locator('.way-lamp > g[opacity="1"]')).toHaveCount(await page.locator('.way-lamp').count());
       }
       const [height, picture] = await look();
       expect(height).toBeGreaterThan(400);
       expect(picture).toContain('way-still.webp');
-      await expect.poll(() => [...new Set(list)]).toEqual(['way-still']);
+      // A program is refused only after the pictures were asked for.
+      await expect.poll(() => [...new Set(list)].filter(name => mode !== 'refused program' || name === 'way-still')).toEqual(['way-still']);
     });
   });
 }

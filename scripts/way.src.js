@@ -158,6 +158,8 @@ vec2 white(vec2 p){return texelFetch(uN,ivec2(p)&255,0).ba;}
 float cloud(vec2 p){return soft(p*.2).r+.42*soft(p*.67).g+.2*soft(p*1.9).r;}
 vec3 photo(vec2 u,float lod){return pow(mix(textureLod(uA,u,lod).rgb,textureLod(uB,u,lod).rgb,uMix),vec3(2.2));}
 vec3 fire(float l){return 1.-exp(-l*vec3(1.,.41,.11));}
+// Light in the air. Its turn is the turn of the lanterns that shine there, by their strength.
+float glow(vec4 h){float l=max(0.,h.g-.07);return l*l*rise(-.01,.03,uGo-h.b/max(h.g,.004));}
 void main(){
   vec2 v=vec2(s.x,1.-s.y),p=v*uBox,u=uFit.xy+v*uFit.zw;
   // uD: distance, light, light by turn, turn (upper half; 0 = not the hill). Far things follow the page more slowly than the hill,
@@ -178,7 +180,7 @@ void main(){
   vec2 ray=vec2(u.x-.5,(uLens.w-u.y)*uLens.y/uLens.x)/uLens.z;
   vec3 air=mix(blur,uAir,.62);
   for(int n=0;n<3;n++){
-    float d=n==0?5200.:n==1?2600.:1150.,k=n==0?640.:n==1?330.:150.,top=n==0?210.:n==1?60.:-8.;
+    float b=pow(.47,float(n)),d=5200.*b,k=640.*b,top=245.*b-60.; // Farthest first: distance, size of a cloud, height of the bank.
     vec2 m=ray*d,w=vec2(m.x+uT*d*(.009+.002*float(n)),m.y*2.3)/k+float(n)*9.3;
     w+=soft(w*.16+uT*.012)*.8;
     w.y+=uT*.05;
@@ -191,10 +193,8 @@ void main(){
   l*=l*(.65+1.8*pow(D.g,6.))*rise(turn-wide*.3,turn+wide,uGo)*(1.+.3*soft(vec2(turn*9.,uT*.3)).r)*clamp(fine,.55,1.8);
   vec4 b=textureLod(uD,u,1.6),h=vec4(0.);
   for(int n=0;n<4;n++)h+=.25*textureLod(uD,u+(vec2(n&1,n>>1)-.5)*16./uLens.xy,3.);
-  // In the air the turn is the turn of the lanterns that shine there, by their strength.
-  float halo=max(0.,h.g-.07);
-  halo*=halo*rise(-.01,.03,uGo-h.b/max(h.g,.004));
-  l+=pow(max(0.,b.g-.07),2.)*.35*rise(-.01,.03,uGo-b.b/max(b.g,.004))+halo*.45;
+  float halo=glow(h);
+  l+=glow(b)*.35+halo*.45;
   c+=fire(l*uLight)*(1.-c);
   // The walking lamp and the ground under it. uGlow: strength, ring of the margin, ground.
   vec2 d=p-uLamp.xy,t=d*vec2(1.,2.7)/uLamp.z;
@@ -219,16 +219,17 @@ void main(){
   L.a*=uGlow.x;
   o=vec4(L.rgb*L.a+o.rgb*(1.-L.a),L.a+o.a*(1.-L.a));
 }`;
-  // Before the first picture this makes the two lasting textures. 0: the three grey fields become uD. 1: four hundred waves become clouds.
+  // Before the first picture this makes the two lasting textures: the three grey fields become uD, and out of a small square of
+  // grain come four hundred waves that add up to clouds.
   const KIT = `#version 300 es
 precision highp float;precision highp int;precision highp sampler2D;
 in vec2 s;out vec4 o;
-uniform sampler2D uD;uniform float uK;
+uniform sampler2D uD;
 float strip(float k){return textureLod(uD,vec2(s.x,(clamp(s.y,.003,.997)+k)/3.),0.).r;}
 void main(){
   float deep=strip(0.),hill=step(deep,.31),light=strip(1.)*hill,turn=strip(2.); // Lanterns do not reach the valley.
   o=vec4(deep,light,light*turn,hill*(.5+turn*.5));
-  if(uK>.5){
+  if(textureSize(uD,0).x<65){
     vec2 m=vec2(0.);
     for(int n=0;n<400;n++){
       vec4 r=texelFetch(uD,ivec2(n&63,n>>6),0);
@@ -251,6 +252,7 @@ void main(){
     main.classList.remove('way-drawn');
     main.classList.add('way-still');
     if (gl && !gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
+    wake();
   }
   function texture(slot, wrap, ...image) {
     const { gl } = card, made = gl.createTexture();
@@ -264,14 +266,13 @@ void main(){
     return made;
   }
   // Draws one of the two lasting textures in place of the raw one.
-  function into(kind, slot, wrap, w, h, raw) {
+  function into(slot, wrap, w, h, raw) {
     const { gl } = card, room = gl.createFramebuffer(), made = texture(4, wrap, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     gl.bindFramebuffer(gl.FRAMEBUFFER, room);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, made, 0);
     gl.viewport(0, 0, w, h);
     gl.useProgram(card.kit);
     gl.uniform1i(gl.getUniformLocation(card.kit, 'uD'), slot);
-    gl.uniform1f(gl.getUniformLocation(card.kit, 'uK'), kind);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.useProgram(card.program);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -314,16 +315,13 @@ out vec2 s;void main(){s=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;gl_Position=vec4(
       if (mine !== card || gl.isContextLost()) return;
       if (done(program) && done(kit)) break;
     }
-    for (const one of [program, kit]) if (!gl.getProgramParameter(one, gl.LINK_STATUS)) {
-      console.warn('way', gl.getProgramInfoLog(one));
-      return plain();
-    }
+    if (![program, kit].every(one => gl.getProgramParameter(one, gl.LINK_STATUS))) return plain();
     gl.useProgram(program);
     ['uA','uB','uD','uN'].forEach((name, i) => gl.uniform1i(gl.getUniformLocation(program, name), i));
     mine.all = gl.getUniformLocation(program, 'uAll');
     let seed = 1830;
     const grain = texture(3, gl.REPEAT, gl.RGBA, 64, 64, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(16384).map(() => (seed = seed * 16807 % 2147483647) >> 9));
-    into(1, 3, gl.REPEAT, 256, 256, grain);
+    into(3, gl.REPEAT, 256, 256, grain);
     mine.ready = true;
     wake();
   }
@@ -360,14 +358,14 @@ out vec2 s;void main(){s=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;gl_Position=vec4(
   }
   // The picture covers its place. The chapel, the path and the ridge stay inside.
   function place() {
-    const [w, h] = LENS[shape], scale = max(width / w, height / h), a = width / scale / w, b = height / scale / h, points = WAY_POINTS[shape];
+    const [w, h] = LENS[shape], scale = max(width / w, height / h), a = width / scale / w, b = height / scale / h, [metre, grows, ...points] = WAY_POINTS[shape];
     fit = [max(0, min(1 - a, (shape === 'wide' ? .64 : .5) - a / 2)), (1 - b) * .4, a, b];
     way = [];
     // Each point: how far on the way, place, size of the lamp, in sight.
-    for (let i = 0, far = 0; i < points.length; i += 3) {
-      const [x, y, size] = points.slice(i, i + 3), last = way.at(-1);
-      if (i) far += Math.hypot((x - points[i-3]) * w, (y - points[i-2]) * h);
-      way.push([far, (x / 1000 - fit[0]) / a * width, (y / 1000 - fit[1]) / b * height, max(1.7, abs(size) * scale * .16), +(size > 0)]);
+    for (let i = 0, far = 0; i < points.length; i += 2) {
+      const x = abs(points[i]), y = points[i+1];
+      if (i) far += Math.hypot((x - abs(points[i-2])) * w, (y - points[i-1]) * h);
+      way.push([far, (x / 1000 - fit[0]) / a * width, (y / 1000 - fit[1]) / b * height, max(1.7, (metre + y * grows) * scale * .16), +(points[i] > 0)]);
     }
     const all = way.at(-1)[0];
     for (const point of way) point[0] /= all;
@@ -393,7 +391,7 @@ out vec2 s;void main(){s=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;gl_Position=vec4(
   }
 
   let frame = 0, last = 0, age = 0, time = 0, pace = 0, idle = 0, fade = 0, open = 1, far = 0, timer = 0;
-  let changed = true, close = false, seen = false, fine = 1, spare, gaps = [], old = 0;
+  let changed = true, close = false, seen = false, fine = 1, gaps = [], old = 0, good = 0, nap = 3;
   function draw(sharp) {
     const { gl, strips } = card, lens = LENS[shape];
     // No more points than the picture has, and never more than two for a point of the page.
@@ -405,7 +403,7 @@ out vec2 s;void main(){s=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;gl_Position=vec4(
     if (head < length) all[12] = 0;
     if (strips) {
       gl.deleteTexture(card.fields || null);
-      card.fields = into(0, 2, gl.CLAMP_TO_EDGE, strips.width, strips.height / 3, texture(2, gl.CLAMP_TO_EDGE, gl.R8, gl.RED, gl.UNSIGNED_BYTE, strips));
+      card.fields = into(2, gl.CLAMP_TO_EDGE, strips.width, strips.height / 3, texture(2, gl.CLAMP_TO_EDGE, gl.R8, gl.RED, gl.UNSIGNED_BYTE, strips));
       card.strips = null;
     }
     gl.viewport(0, 0, w, h);
@@ -449,14 +447,18 @@ out vec2 s;void main(){s=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;gl_Position=vec4(
     draw(!more);
     return more;
   }
-  // A slow card gets fewer points. When that wins nothing, the browser keeps the pace and the points come back.
+  // A slow card gets fewer points. When that wins nothing, the browser keeps the pace and the points come back for good.
+  // They are also tried again after a while: at the beginning everything is slow.
   function judge(gap) {
     if (old < 0 || gaps.push(gap) < 12) return;
     const mean = gaps.reduce((a, b) => a + b) / 12;
     gaps = [];
-    if (old && mean > old * .88) { fine = spare; old = -1; }
-    else if (mean > 45 && fine > .5) { old = mean; spare = fine; fine *= .7; }
-    else old = 0;
+    if (old && mean > old * .88) { fine /= .7; old = -1; }
+    else if (mean > 45 && fine > .5) { fine *= .7; old = mean; good = 0; }
+    else {
+      old = 0;
+      if (fine < 1 && ++good > nap) { fine /= .7; good = 0; nap *= 4; }
+    }
   }
   function cancel() {
     cancelAnimationFrame(frame);

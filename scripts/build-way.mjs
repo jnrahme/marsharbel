@@ -11,10 +11,12 @@ import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
-const from = 'scripts/way.src.js', to = 'way.js', still = 'way-still.webp', most = 8192;
+const from = 'scripts/way.src.js', to = 'way.js', still = 'way-still.webp';
+const most = 8192 - (/^v20\./.test(process.version) ? 0 : 125); // GitHub's Node 20 presses this file up to 120 bytes larger than newer versions.
 
-// The path as the scene knows it has 56 points. Those that lie on the line between their neighbours are left out.
-// A lamp that is hidden behind the hill has a negative size.
+// The path as the scene knows it has 56 points. Those that lie on the line between their neighbours are left out. What remains:
+// the size of a metre at the upper edge of the picture and how it grows with every thousandth further down, then the places.
+// Where the hill hides the lamp, the first number of a place is negative.
 function simple(points, tolerance = 1.6) {
   const [a, b] = [points[0], points.at(-1)], long = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
   let far = 0, at = 0;
@@ -27,18 +29,28 @@ function simple(points, tolerance = 1.6) {
 // One blade of grass hides no lamp: three points in a row have to be out of sight.
 const hidden = path => path.map((_, i) => [0, 1, 2].some(back => [0, 1, 2].every(n => path[i - back + n]?.[3] === 0)));
 const known = JSON.parse(await readFile('media/travel/way-points.json', 'utf8')), way = {};
-for (const shape of ['wide', 'tall']) way[shape] = simple(known[shape].path.map((p, i, path) => [...p.slice(0, 3), hidden(path)[i] ? 0 : 1])).flatMap(([x, y, size, seen]) => [x, y, Math.round(size) * (seen ? 1 : -1)]);
+for (const shape of ['wide', 'tall']) {
+  const path = known[shape].path, [, , big] = path[0], [, low] = path[0], [, high, small] = path.at(-1), grows = (big - small) / (low - high);
+  way[shape] = [Math.round((small - high * grows) * 10) / 10, Math.round(grows * 1e4) / 1e4,
+    ...simple(path.map((p, i) => [...p.slice(0, 3), hidden(path)[i] ? 0 : 1])).flatMap(([x, y, , seen]) => [seen ? x : -x, y])];
+}
 
 // The names of the graphics library are numbers in the end.
 const numbers = { TEXTURE_2D:3553, TEXTURE0:33984, TEXTURE2:33986, RGBA:6408, RED:6403, R8:33321, UNSIGNED_BYTE:5121, REPEAT:10497, CLAMP_TO_EDGE:33071, LINEAR_MIPMAP_LINEAR:9987,
   TEXTURE_MIN_FILTER:10241, TEXTURE_WRAP_S:10242, TEXTURE_WRAP_T:10243, FRAMEBUFFER:36160, COLOR_ATTACHMENT0:36064, TRIANGLES:4, VERTEX_SHADER:35633, FRAGMENT_SHADER:35632, LINK_STATUS:35714,
   RENDERER:7937, UNMASKED_RENDERER_WEBGL:37446, COMPLETION_STATUS_KHR:37297, SYNC_GPU_COMMANDS_COMPLETE:37143, SYNC_STATUS:37140, SIGNALED:37145 };
 // Shaders: comments and needless spaces go, long names become letters that are free there. The first line keeps its end.
-const letters = { rise:'S', soft:'N', white:'W', cloud:'C', strip:'K', photo:'P', fire:'F', near:'B', turn:'O', blur:'U', wide:'Q', shade:'E', page:'G', light:'J', deep:'I', hill:'H', air:'M', ray:'V', top:'X', far:'Y', low:'Z', fine:'j0', halo:'j1',
-  uAll:'j', uFit:'j[0]', uLens:'j[1]', uLamp:'j[2]', uGlow:'j[3]', uGo:'j[3].w', uT:'j[4].x', uMix:'j[4].y', uFar:'j[4].z', uLod:'j[4].w', uOpen:'j[5].x', uBox:'j[5].zw',
-  uAir:'j[6].rgb', uMist:'j[6].w', uBank:'j[7].rgb', uLight:'j[7].w', uPage:'j[8].rgb', uStars:'j[8].w' };
-const source = (await readFile(from, 'utf8')).replace(/\b(?:gl|info|ext)\.([A-Z][A-Z0-9_]+)\b/g, (name, key) => { if (!numbers[key]) throw new Error(`Unknown: ${name}`); return numbers[key]; }).replace("'uAll'", "'j'").replace(/`#version 300 es\n([^`]*)`/g, (_, text) => '`#version 300 es\n' +
-  text.replace(/\/\/.*$/gm, '').replace(/\s+/g, ' ').replace(/ ?([-+*/=<>(){}[\],;:?&|!]) ?/g, '$1').replace(/[A-Za-z_]\w*/g, name => letters[name] || name).trim() + '`');
+const letters = { rise:'P', soft:'M', white:'s2', cloud:'b2', strip:'p2', photo:'c2', fire:'V', near:'ee', turn:'T', blur:'C', wide:'W', shade:'j', page:'Z', light:'e1', deep:'p1', hill:'e2',
+  air:'cc', ray:'X', top:'S', far:'f1', low:'r2', fine:'B', halo:'Y', glow:'ll',
+  uAll:'K', uFit:'K[0]', uLens:'K[1]', uLamp:'K[2]', uGlow:'K[3]', uGo:'K[3].w', uT:'K[4].x', uMix:'K[4].y', uFar:'K[4].z', uLod:'K[4].w', uOpen:'K[5].x', uBox:'K[5].zw',
+  uAir:'K[6].rgb', uMist:'K[6].w', uBank:'K[7].rgb', uLight:'K[7].w', uPage:'K[8].rgb', uStars:'K[8].w' };
+function free(text) {
+  const own = new Set(text.replace(/\/\/.*$/gm, '').match(/\b[A-Za-z_]\w*/g));
+  for (const [name, short] of Object.entries(letters)) if (own.has(name) && own.has(short.replace(/\[.*/, ''))) throw new Error(`${short} is taken, choose another letter for ${name}`);
+  return text;
+}
+const source = (await readFile(from, 'utf8')).replace(/\b(?:gl|info|ext)\.([A-Z][A-Z0-9_]+)\b/g, (name, key) => { if (!numbers[key]) throw new Error(`Unknown: ${name}`); return numbers[key]; }).replace("'uAll'", "'K'").replace(/`#version 300 es\n([^`]*)`/g, (_, text) => '`#version 300 es\n' +
+  free(text).replace(/\/\/.*$/gm, '').replace(/\s+/g, ' ').replace(/ ?([-+*/=<>(){}[\],;:?&|!]) ?/g, '$1').replace(/[A-Za-z_]\w*/g, name => letters[name] || name).trim() + '`');
 const plain = process.argv.indexOf('--plain'), pack = minify => transform(source, { minify, mangleProps:/^(program|kit|ready|strips|fields)$/, target:'es2021', define:{ WAY_POINTS:JSON.stringify(way) } });
 if (plain > 0) await writeFile(process.argv[plain + 1], (await pack(false)).code);
 const { code } = await pack(true);
