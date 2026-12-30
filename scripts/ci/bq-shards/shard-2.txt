@@ -54,29 +54,31 @@
 [laptop] › accessibility-sitemap.spec.js › axe /zh-Hans/our-lady-of-lebanon-harissa
 [laptop] › accessibility-sitemap.spec.js › axe /zh-Hans/veronica-giuliani-story
 [laptop] › angel-live.spec.js › chromium › es: every text is easy to read on the living picture, and his foot stands beside the words
-[laptop] › angel-live.spec.js › chromium › the live picture begins where the still picture ends, in windows of every shape
-[laptop] › angel-live.spec.js › firefox › every word is easy to read on the living picture
-[laptop] › angel-live.spec.js › firefox › the silk never stands still
-[laptop] › angel-live.spec.js › webkit › fr: every text is easy to read on the living picture, and his foot stands beside the words
-[laptop] › angel-live.spec.js › webkit › the skin shines and keeps its form
-[laptop] › angel-prayers-languages.spec.js › it: the page opens in its own words, and nothing of it is English
-[laptop] › angel-prayers-languages.spec.js › th: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
-[laptop] › angel-prayers.spec.js › a slow card gets fewer points, a quick one gets them back, and a vain attempt is taken back
-[laptop] › angel-prayers.spec.js › every word stands as it is written in the catalog, and every Psalm names its source
-[laptop] › angel-prayers.spec.js › in nearly square windows the beginning of the robe stays in sight
+[laptop] › angel-live.spec.js › chromium › th: every text is easy to read on the living picture, and his foot stands beside the words
+[laptop] › angel-live.spec.js › firefox › es: every text is easy to read on the living picture, and his foot stands beside the words
+[laptop] › angel-live.spec.js › firefox › th: every text is easy to read on the living picture, and his foot stands beside the words
+[laptop] › angel-live.spec.js › webkit › es: every text is easy to read on the living picture, and his foot stands beside the words
+[laptop] › angel-live.spec.js › webkit › th: every text is easy to read on the living picture, and his foot stands beside the words
+[laptop] › angel-prayers-languages.spec.js › fr: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
+[laptop] › angel-prayers-languages.spec.js › pt: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
+[laptop] › angel-prayers-languages.spec.js › zh-Hans: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
+[laptop] › angel-prayers.spec.js › en: the title and the first line stand in the first window, under his foot
+[laptop] › angel-prayers.spec.js › fr: the first words stand beside him or below him, never on him
+[laptop] › angel-prayers.spec.js › in wide windows no word of the title lies on his foot, also where people read from right to left
 [laptop] › angel-prayers.spec.js › no empty sheet comes after the printed prayers
-[laptop] › angel-prayers.spec.js › pl: the first words stand beside him or below him, never on him
-[laptop] › angel-prayers.spec.js › the first words wait neither for the scene nor for a large picture
-[laptop] › angel-prayers.spec.js › the scene is a memory: one foot, no wings, no face, nothing to look up to, no miracle is promised
-[laptop] › angel-prayers.spec.js › without a card, with Save-Data, with forced colours and after a lost card the still picture stays, and no word moves
+[laptop] › angel-prayers.spec.js › pl: letters doubled after the landing leave him free, and every word stays whole and in its panel
+[laptop] › angel-prayers.spec.js › th: the title and the first line stand in the first window, under his foot
+[laptop] › angel-prayers.spec.js › the page is light to carry
+[laptop] › angel-prayers.spec.js › whoever moves on after turning the phone is not taken back, and paper does not lose the place
+[laptop] › angel-prayers.spec.js › zh-Hans: the title and the first line stand in the first window, under his foot
 [laptop] › art.spec.js › keyboard filtering, URL history and the room interface stay in sync
 [laptop] › art.spec.js › preview choices update the same sheet by keyboard without enabling a sale
 [laptop] › art.spec.js › search combines spelling, style and subject and links to matching originals
-[laptop] › awake.spec.js › a refusal is silent and a first touch can retry
-[laptop] › calm.spec.js › a scene first seen after stopping stays still at #monthly-prayer
-[laptop] › calm.spec.js › one clear, named target on /ar/news
-[laptop] › calm.spec.js › one clear, named target on /testimonies
-[laptop] › calm.spec.js › the picture settles and can move again on /news
+[laptop] › awake.spec.js › the lock is never requested on information pages, cards of quotes or links to prayers
+[laptop] › calm.spec.js › drift rests in five seconds and returns briefly on /news
+[laptop] › calm.spec.js › one clear, named target on /news
+[laptop] › calm.spec.js › the angel lands at once when stopped and skips the journey on a return visit
+[laptop] › calm.spec.js › the picture settles and can move again on /testimonies
 [laptop] › contrast-gradient-gate.spec.js › gradient contrast /prayer-library
 [laptop] › element-collision.spec.js › language controls ar 1100 200% german-expanded
 [laptop] › element-collision.spec.js › language controls ar 1280 100% short
@@ -253,8 +255,23 @@
 [laptop] › source-safeguards.spec.js › th source-first safeguards stay readable
 [laptop] › store-light.spec.js › a piece at rest is its own finished picture, and without its empty place the picture stays: group 1
 [laptop] › store-light.spec.js › every piece of the shop stands in its own light, in every size and from behind: group 1
-[laptop] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · denim
-[laptop] › store-sale.spec.js › the longest clothing controls fit at actual width and at 200 percent text
+[laptop] › store-live.spec.js › a blank outline cannot leave the baby garment behind its hook in webkit
+[laptop] › store-live.spec.js › a picture that does not come brings the photograph back, and nobody else waits for it
+[laptop] › store-live.spec.js › after the cap a larger piece fits into the picture from the first moment on laptop
+[laptop] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 320
+[laptop] › store-live.spec.js › ended twice before the stone arrives: the late background makes no further uploads
+[laptop] › store-live.spec.js › first view and a short scroll keep both live stands asleep on phone, catalog false
+[laptop] › store-live.spec.js › hanging sleeves, flat print and two clear neighbours in clothing on phone
+[laptop] › store-live.spec.js › one cap at a time and only photographed faces throughout a design change and a turn
+[laptop] › store-live.spec.js › the background reaches the end of both cards at 320 with double type
+[laptop] › store-live.spec.js › the first phone window clears the returning menu and shows the garment, tabs and name
+[laptop] › store-live.spec.js › the room stays while the photograph of a model gives way to another piece
+[laptop] › store-live.spec.js › the wooden pegs touch both shoulders and the sun casts a shadow on phone
+[laptop] › store-live.spec.js › when its styles come empty there is no scene, and the page keeps its height: wide
+[laptop] › store-live.spec.js › zoom during a delayed front never magnifies the last design by keyboard
+[laptop] › store-sale.spec.js › a shop failure clears both offers, including after a good read, and retry uses the current choices
+[laptop] › store-sale.spec.js › at the address of one piece the sheet of another one opens again after it was closed
+[laptop] › store-sale.spec.js › the page follows the keyboard to a control below the screen, and stays where it is for one in view
 [laptop] › store-tote.spec.js › a choice made on an old sheet is not counted as the one that has taken its place
 [laptop] › store-tote.spec.js › a key that is held and a finger that taps twice confirm nothing
 [laptop] › store-tote.spec.js › a lock that comes with the press is seen at once and stays in sight: price, letters of 200 percent
@@ -272,15 +289,16 @@
 [laptop] › store-tote.spec.js › who paid and comes back after eight days is asked before the same piece is sold again
 [laptop] › store.spec.js › a cart that ran out is filled again; one that was paid is empty
 [laptop] › store.spec.js › a device that saves data gets the finished stills and a complete shop
-[laptop] › store.spec.js › a photo that fails gives way to the next of its color, and none at all is said
+[laptop] › store.spec.js › a missing garment picture keeps its name and can recover on the next choice
 [laptop] › store.spec.js › a shop that never answers does not keep anybody waiting
 [laptop] › store.spec.js › a small light glides into the tote, and the tote swings once
+[laptop] › store.spec.js › garment details stay here and only verified Shopify pages get a size link
 [laptop] › store.spec.js › one hundred and forty pieces arrive in order
-[laptop] › store.spec.js › preview handles stay off the sales floor even in a mixed Shopify result
 [laptop] › store.spec.js › the care of the tumbler is said before it is bought
 [laptop] › store.spec.js › the clothes rack keeps its controls in the page with letters twice as large, and shows the keyboard where it is
 [laptop] › store.spec.js › the first screen on a phone is a shop at once
 [laptop] › store.spec.js › the heading of a sheet shows a frame to the keyboard only
+[laptop] › store.spec.js › the room, detail sheet and tote keep the chosen mug size
 [laptop] › store.spec.js › the rooms stand on their own ground in the first picture, also when their styles come late
 [laptop] › store.spec.js › the shop does not answer: every piece still has a way, and trying again works
 [laptop] › store.spec.js › the shop goes away while someone is choosing: nothing is lost
@@ -422,28 +440,30 @@
 [phone] › accessibility-sitemap.spec.js › axe /zh-Hans/
 [phone] › accessibility-sitemap.spec.js › axe /zh-Hans/saint-charbel-places-lebanon
 [phone] › angel-live.spec.js › chromium › es: every text is easy to read on the living picture, and his foot stands beside the words
-[phone] › angel-live.spec.js › chromium › the live picture begins where the still picture ends, in windows of every shape
-[phone] › angel-live.spec.js › firefox › every word is easy to read on the living picture
-[phone] › angel-live.spec.js › firefox › the silk never stands still
-[phone] › angel-live.spec.js › webkit › fr: every text is easy to read on the living picture, and his foot stands beside the words
-[phone] › angel-live.spec.js › webkit › the skin shines and keeps its form
-[phone] › angel-prayers-languages.spec.js › it: the page opens in its own words, and nothing of it is English
-[phone] › angel-prayers-languages.spec.js › th: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
-[phone] › angel-prayers.spec.js › a slow card gets fewer points, a quick one gets them back, and a vain attempt is taken back
-[phone] › angel-prayers.spec.js › every word stands as it is written in the catalog, and every Psalm names its source
-[phone] › angel-prayers.spec.js › in nearly square windows the beginning of the robe stays in sight
+[phone] › angel-live.spec.js › chromium › th: every text is easy to read on the living picture, and his foot stands beside the words
+[phone] › angel-live.spec.js › firefox › es: every text is easy to read on the living picture, and his foot stands beside the words
+[phone] › angel-live.spec.js › firefox › th: every text is easy to read on the living picture, and his foot stands beside the words
+[phone] › angel-live.spec.js › webkit › es: every text is easy to read on the living picture, and his foot stands beside the words
+[phone] › angel-live.spec.js › webkit › th: every text is easy to read on the living picture, and his foot stands beside the words
+[phone] › angel-prayers-languages.spec.js › fr: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
+[phone] › angel-prayers-languages.spec.js › pt: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
+[phone] › angel-prayers-languages.spec.js › zh-Hans: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
+[phone] › angel-prayers.spec.js › en: the title and the first line stand in the first window, under his foot
+[phone] › angel-prayers.spec.js › fr: the first words stand beside him or below him, never on him
+[phone] › angel-prayers.spec.js › in wide windows no word of the title lies on his foot, also where people read from right to left
 [phone] › angel-prayers.spec.js › no empty sheet comes after the printed prayers
-[phone] › angel-prayers.spec.js › pl: the first words stand beside him or below him, never on him
-[phone] › angel-prayers.spec.js › the first words wait neither for the scene nor for a large picture
-[phone] › angel-prayers.spec.js › the scene is a memory: one foot, no wings, no face, nothing to look up to, no miracle is promised
-[phone] › angel-prayers.spec.js › without a card, with Save-Data, with forced colours and after a lost card the still picture stays, and no word moves
+[phone] › angel-prayers.spec.js › pl: letters doubled after the landing leave him free, and every word stays whole and in its panel
+[phone] › angel-prayers.spec.js › th: the title and the first line stand in the first window, under his foot
+[phone] › angel-prayers.spec.js › the page is light to carry
+[phone] › angel-prayers.spec.js › whoever moves on after turning the phone is not taken back, and paper does not lose the place
+[phone] › angel-prayers.spec.js › zh-Hans: the title and the first line stand in the first window, under his foot
 [phone] › art.spec.js › missing gallery or store code leaves working picture links
 [phone] › art.spec.js › preview choices update the same sheet by keyboard without enabling a sale
-[phone] › awake.spec.js › a refusal is silent and a first touch can retry
-[phone] › calm.spec.js › a scene first seen after stopping stays still at #monthly-prayer
-[phone] › calm.spec.js › one clear, named target on /ar/news
-[phone] › calm.spec.js › one clear, named target on /testimonies
-[phone] › calm.spec.js › the picture settles and can move again on /news
+[phone] › awake.spec.js › the lock is never requested on information pages, cards of quotes or links to prayers
+[phone] › calm.spec.js › drift rests in five seconds and returns briefly on /news
+[phone] › calm.spec.js › one clear, named target on /news
+[phone] › calm.spec.js › the angel lands at once when stopped and skips the journey on a return visit
+[phone] › calm.spec.js › the picture settles and can move again on /testimonies
 [phone] › contrast-gradient-gate.spec.js › gradient contrast /pio-story
 [phone] › contrast-gradient-gate.spec.js › gradient contrast /story
 [phone] › element-collision.spec.js › language controls ar 1100 100% german-expanded
@@ -594,8 +614,23 @@
 [phone] › site-quality.spec.js › /miracles/eucharistic/siena › renders without overflow, broken images, console errors, or serious accessibility issues
 [phone] › sponsors.spec.js › all sponsor translations fit and offer the same language choices
 [phone] › store-light.spec.js › the clothes rack hangs without a photograph that fails, rests when nothing moves and says when it is lost
-[phone] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · denim
-[phone] › store-sale.spec.js › the longest clothing controls fit at actual width and at 200 percent text
+[phone] › store-live.spec.js › a blank outline cannot leave the baby garment behind its hook in webkit
+[phone] › store-live.spec.js › a picture that does not come brings the photograph back, and nobody else waits for it
+[phone] › store-live.spec.js › after the cap a larger piece fits into the picture from the first moment on laptop
+[phone] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 320
+[phone] › store-live.spec.js › ended twice before the stone arrives: the late background makes no further uploads
+[phone] › store-live.spec.js › first view and a short scroll keep both live stands asleep on phone, catalog false
+[phone] › store-live.spec.js › hanging sleeves, flat print and two clear neighbours in clothing on phone
+[phone] › store-live.spec.js › one cap at a time and only photographed faces throughout a design change and a turn
+[phone] › store-live.spec.js › the background reaches the end of both cards at 320 with double type
+[phone] › store-live.spec.js › the first phone window clears the returning menu and shows the garment, tabs and name
+[phone] › store-live.spec.js › the room stays while the photograph of a model gives way to another piece
+[phone] › store-live.spec.js › the wooden pegs touch both shoulders and the sun casts a shadow on phone
+[phone] › store-live.spec.js › when its styles come empty there is no scene, and the page keeps its height: wide
+[phone] › store-live.spec.js › zoom during a delayed front never magnifies the last design by keyboard
+[phone] › store-sale.spec.js › a shop failure clears both offers, including after a good read, and retry uses the current choices
+[phone] › store-sale.spec.js › at the address of one piece the sheet of another one opens again after it was closed
+[phone] › store-sale.spec.js › the page follows the keyboard to a control below the screen, and stays where it is for one in view
 [phone] › store-tote.spec.js › a choice made on an old sheet is not counted as the one that has taken its place
 [phone] › store-tote.spec.js › a key that is held and a finger that taps twice confirm nothing
 [phone] › store-tote.spec.js › a lock that comes with the press is seen at once and stays in sight: price, letters of 200 percent
@@ -613,13 +648,14 @@
 [phone] › store-tote.spec.js › who paid and comes back after eight days is asked before the same piece is sold again
 [phone] › store.spec.js › Vespers browses both faces and sold-out colors without enabling checkout
 [phone] › store.spec.js › a currency nobody knows is written as it came
-[phone] › store.spec.js › a photo that fails gives way to the next of its color, and none at all is said
+[phone] › store.spec.js › a missing garment picture keeps its name and can recover on the next choice
 [phone] › store.spec.js › fast presses on a slow line end in one right cart
+[phone] › store.spec.js › garment details stay here and only verified Shopify pages get a size link
 [phone] › store.spec.js › nothing leaves the screen, nothing is too small to press, no piece is cut from its picture
 [phone] › store.spec.js › on a small screen the printed preview address clears the no-script header
 [phone] › store.spec.js › prayer candles show each printed design without selling or linking its prayer
-[phone] › store.spec.js › preview handles stay off the sales floor even in a mixed Shopify result
 [phone] › store.spec.js › tests and other addresses are never counted
+[phone] › store.spec.js › the room, detail sheet and tote keep the chosen mug size
 [phone] › store.spec.js › without JavaScript the page says how to reach the shop, and every piece is a link
 [phone] › store.spec.js › without the drawing, or when it is lost, the photographs hang on the rail at the same garment
 [phone] › storybook-art-frame.spec.js › charbel-story-v2 art stays centered at 360
@@ -758,30 +794,32 @@
 [small-phone] › accessibility-sitemap.spec.js › axe /travel
 [small-phone] › accessibility-sitemap.spec.js › axe /zh-Hans/saint-charbel-places-lebanon
 [small-phone] › angel-live.spec.js › chromium › es: every text is easy to read on the living picture, and his foot stands beside the words
-[small-phone] › angel-live.spec.js › chromium › the live picture begins where the still picture ends, in windows of every shape
-[small-phone] › angel-live.spec.js › firefox › every word is easy to read on the living picture
-[small-phone] › angel-live.spec.js › firefox › the silk never stands still
-[small-phone] › angel-live.spec.js › webkit › fr: every text is easy to read on the living picture, and his foot stands beside the words
-[small-phone] › angel-live.spec.js › webkit › the skin shines and keeps its form
-[small-phone] › angel-prayers-languages.spec.js › it: the page opens in its own words, and nothing of it is English
-[small-phone] › angel-prayers-languages.spec.js › th: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
-[small-phone] › angel-prayers.spec.js › a slow card gets fewer points, a quick one gets them back, and a vain attempt is taken back
-[small-phone] › angel-prayers.spec.js › every word stands as it is written in the catalog, and every Psalm names its source
-[small-phone] › angel-prayers.spec.js › in nearly square windows the beginning of the robe stays in sight
+[small-phone] › angel-live.spec.js › chromium › th: every text is easy to read on the living picture, and his foot stands beside the words
+[small-phone] › angel-live.spec.js › firefox › es: every text is easy to read on the living picture, and his foot stands beside the words
+[small-phone] › angel-live.spec.js › firefox › th: every text is easy to read on the living picture, and his foot stands beside the words
+[small-phone] › angel-live.spec.js › webkit › es: every text is easy to read on the living picture, and his foot stands beside the words
+[small-phone] › angel-live.spec.js › webkit › th: every text is easy to read on the living picture, and his foot stands beside the words
+[small-phone] › angel-prayers-languages.spec.js › fr: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
+[small-phone] › angel-prayers-languages.spec.js › pt: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
+[small-phone] › angel-prayers-languages.spec.js › zh-Hans: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
+[small-phone] › angel-prayers.spec.js › en: the title and the first line stand in the first window, under his foot
+[small-phone] › angel-prayers.spec.js › fr: the first words stand beside him or below him, never on him
+[small-phone] › angel-prayers.spec.js › in wide windows no word of the title lies on his foot, also where people read from right to left
 [small-phone] › angel-prayers.spec.js › no empty sheet comes after the printed prayers
-[small-phone] › angel-prayers.spec.js › pl: the first words stand beside him or below him, never on him
-[small-phone] › angel-prayers.spec.js › the first words wait neither for the scene nor for a large picture
-[small-phone] › angel-prayers.spec.js › the scene is a memory: one foot, no wings, no face, nothing to look up to, no miracle is promised
-[small-phone] › angel-prayers.spec.js › without a card, with Save-Data, with forced colours and after a lost card the still picture stays, and no word moves
+[small-phone] › angel-prayers.spec.js › pl: letters doubled after the landing leave him free, and every word stays whole and in its panel
+[small-phone] › angel-prayers.spec.js › th: the title and the first line stand in the first window, under his foot
+[small-phone] › angel-prayers.spec.js › the page is light to carry
+[small-phone] › angel-prayers.spec.js › whoever moves on after turning the phone is not taken back, and paper does not lose the place
+[small-phone] › angel-prayers.spec.js › zh-Hans: the title and the first line stand in the first window, under his foot
 [small-phone] › art.spec.js › Printful choices match the checked catalogue
 [small-phone] › art.spec.js › both galleries describe only their own public images and keep their original addresses
 [small-phone] › art.spec.js › keyboard filtering, URL history and the room interface stay in sync
 [small-phone] › art.spec.js › plain links › all live pictures remain available without scripts
-[small-phone] › awake.spec.js › a refusal is silent and a first touch can retry
-[small-phone] › calm.spec.js › a scene first seen after stopping stays still at #monthly-prayer
-[small-phone] › calm.spec.js › one clear, named target on /ar/news
-[small-phone] › calm.spec.js › one clear, named target on /testimonies
-[small-phone] › calm.spec.js › the picture settles and can move again on /news
+[small-phone] › awake.spec.js › the lock is never requested on information pages, cards of quotes or links to prayers
+[small-phone] › calm.spec.js › drift rests in five seconds and returns briefly on /news
+[small-phone] › calm.spec.js › one clear, named target on /news
+[small-phone] › calm.spec.js › the angel lands at once when stopped and skips the journey on a return visit
+[small-phone] › calm.spec.js › the picture settles and can move again on /testimonies
 [small-phone] › contrast-gradient-gate.spec.js › gradient contrast /prayer-library
 [small-phone] › element-collision.spec.js › language controls ar 1100 100% normal
 [small-phone] › element-collision.spec.js › language controls ar 1100 100% short
@@ -942,8 +980,23 @@
 [small-phone] › source-safeguards.spec.js › ru source-first safeguards stay readable
 [small-phone] › source-safeguards.spec.js › th source-first safeguards stay readable
 [small-phone] › store-light.spec.js › a lost context tells the page, and one canvas serves many pieces
-[small-phone] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · denim
-[small-phone] › store-sale.spec.js › the longest clothing controls fit at actual width and at 200 percent text
+[small-phone] › store-live.spec.js › a blank outline cannot leave the baby garment behind its hook in webkit
+[small-phone] › store-live.spec.js › a picture that does not come brings the photograph back, and nobody else waits for it
+[small-phone] › store-live.spec.js › after the cap a larger piece fits into the picture from the first moment on laptop
+[small-phone] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 320
+[small-phone] › store-live.spec.js › ended twice before the stone arrives: the late background makes no further uploads
+[small-phone] › store-live.spec.js › first view and a short scroll keep both live stands asleep on phone, catalog false
+[small-phone] › store-live.spec.js › hanging sleeves, flat print and two clear neighbours in clothing on phone
+[small-phone] › store-live.spec.js › one cap at a time and only photographed faces throughout a design change and a turn
+[small-phone] › store-live.spec.js › the background reaches the end of both cards at 320 with double type
+[small-phone] › store-live.spec.js › the first phone window clears the returning menu and shows the garment, tabs and name
+[small-phone] › store-live.spec.js › the room stays while the photograph of a model gives way to another piece
+[small-phone] › store-live.spec.js › the wooden pegs touch both shoulders and the sun casts a shadow on phone
+[small-phone] › store-live.spec.js › when its styles come empty there is no scene, and the page keeps its height: wide
+[small-phone] › store-live.spec.js › zoom during a delayed front never magnifies the last design by keyboard
+[small-phone] › store-sale.spec.js › a shop failure clears both offers, including after a good read, and retry uses the current choices
+[small-phone] › store-sale.spec.js › at the address of one piece the sheet of another one opens again after it was closed
+[small-phone] › store-sale.spec.js › the page follows the keyboard to a control below the screen, and stays where it is for one in view
 [small-phone] › store-tote.spec.js › a choice made on an old sheet is not counted as the one that has taken its place
 [small-phone] › store-tote.spec.js › a key that is held and a finger that taps twice confirm nothing
 [small-phone] › store-tote.spec.js › a lock that comes with the press is seen at once and stays in sight: price, letters of 200 percent
@@ -960,10 +1013,11 @@
 [small-phone] › store-tote.spec.js › what the version before writes after the tote was emptied here comes in, and asks
 [small-phone] › store-tote.spec.js › who paid and comes back after eight days is asked before the same piece is sold again
 [small-phone] › store.spec.js › a device that saves data gets the finished stills and a complete shop
-[small-phone] › store.spec.js › a photo that fails gives way to the next of its color, and none at all is said
-[small-phone] › store.spec.js › preview handles stay off the sales floor even in a mixed Shopify result
+[small-phone] › store.spec.js › a missing garment picture keeps its name and can recover on the next choice
+[small-phone] › store.spec.js › garment details stay here and only verified Shopify pages get a size link
 [small-phone] › store.spec.js › the clothes rack never holds the page, and less movement still reaches every garment
 [small-phone] › store.spec.js › the page stands still while it loads
+[small-phone] › store.spec.js › the room, detail sheet and tote keep the chosen mug size
 [small-phone] › store.spec.js › the rooms stand on their own ground in the first picture, also when their styles come late
 [small-phone] › store.spec.js › the standard shop events carry names and prices only
 [small-phone] › stories-locale-shelf.spec.js › /ar/stories keeps its books in short rows and leads on to the English shelf
@@ -1083,28 +1137,30 @@
 [tablet] › accessibility-sitemap.spec.js › axe /sorrowful-crowning-thorns
 [tablet] › accessibility-sitemap.spec.js › axe /th/saint-of-the-day
 [tablet] › angel-live.spec.js › chromium › es: every text is easy to read on the living picture, and his foot stands beside the words
-[tablet] › angel-live.spec.js › chromium › the live picture begins where the still picture ends, in windows of every shape
-[tablet] › angel-live.spec.js › firefox › every word is easy to read on the living picture
-[tablet] › angel-live.spec.js › firefox › the silk never stands still
-[tablet] › angel-live.spec.js › webkit › fr: every text is easy to read on the living picture, and his foot stands beside the words
-[tablet] › angel-live.spec.js › webkit › the skin shines and keeps its form
-[tablet] › angel-prayers-languages.spec.js › it: the page opens in its own words, and nothing of it is English
-[tablet] › angel-prayers-languages.spec.js › th: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
-[tablet] › angel-prayers.spec.js › a slow card gets fewer points, a quick one gets them back, and a vain attempt is taken back
-[tablet] › angel-prayers.spec.js › every word stands as it is written in the catalog, and every Psalm names its source
-[tablet] › angel-prayers.spec.js › in nearly square windows the beginning of the robe stays in sight
+[tablet] › angel-live.spec.js › chromium › th: every text is easy to read on the living picture, and his foot stands beside the words
+[tablet] › angel-live.spec.js › firefox › es: every text is easy to read on the living picture, and his foot stands beside the words
+[tablet] › angel-live.spec.js › firefox › th: every text is easy to read on the living picture, and his foot stands beside the words
+[tablet] › angel-live.spec.js › webkit › es: every text is easy to read on the living picture, and his foot stands beside the words
+[tablet] › angel-live.spec.js › webkit › th: every text is easy to read on the living picture, and his foot stands beside the words
+[tablet] › angel-prayers-languages.spec.js › fr: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
+[tablet] › angel-prayers-languages.spec.js › pt: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
+[tablet] › angel-prayers-languages.spec.js › zh-Hans: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
+[tablet] › angel-prayers.spec.js › en: the title and the first line stand in the first window, under his foot
+[tablet] › angel-prayers.spec.js › fr: the first words stand beside him or below him, never on him
+[tablet] › angel-prayers.spec.js › in wide windows no word of the title lies on his foot, also where people read from right to left
 [tablet] › angel-prayers.spec.js › no empty sheet comes after the printed prayers
-[tablet] › angel-prayers.spec.js › pl: the first words stand beside him or below him, never on him
-[tablet] › angel-prayers.spec.js › the first words wait neither for the scene nor for a large picture
-[tablet] › angel-prayers.spec.js › the scene is a memory: one foot, no wings, no face, nothing to look up to, no miracle is promised
-[tablet] › angel-prayers.spec.js › without a card, with Save-Data, with forced colours and after a lost card the still picture stays, and no word moves
+[tablet] › angel-prayers.spec.js › pl: letters doubled after the landing leave him free, and every word stays whole and in its panel
+[tablet] › angel-prayers.spec.js › th: the title and the first line stand in the first window, under his foot
+[tablet] › angel-prayers.spec.js › the page is light to carry
+[tablet] › angel-prayers.spec.js › whoever moves on after turning the phone is not taken back, and paper does not lose the place
+[tablet] › angel-prayers.spec.js › zh-Hans: the title and the first line stand in the first window, under his foot
 [tablet] › art.spec.js › Back from the other gallery restores the wall, including after a cold load of a detail
 [tablet] › art.spec.js › Lebanese Saints is an archive with source links, separate from the print controls
-[tablet] › awake.spec.js › a refusal is silent and a first touch can retry
-[tablet] › calm.spec.js › a scene first seen after stopping stays still at #monthly-prayer
-[tablet] › calm.spec.js › one clear, named target on /ar/news
-[tablet] › calm.spec.js › one clear, named target on /testimonies
-[tablet] › calm.spec.js › the picture settles and can move again on /news
+[tablet] › awake.spec.js › the lock is never requested on information pages, cards of quotes or links to prayers
+[tablet] › calm.spec.js › drift rests in five seconds and returns briefly on /news
+[tablet] › calm.spec.js › one clear, named target on /news
+[tablet] › calm.spec.js › the angel lands at once when stopped and skips the journey on a return visit
+[tablet] › calm.spec.js › the picture settles and can move again on /testimonies
 [tablet] › contrast-gradient-gate.spec.js › gradient contrast /accessibility
 [tablet] › contrast-gradient-gate.spec.js › gradient contrast /peter-story
 [tablet] › contrast-gradient-gate.spec.js › gradient contrast /stories
@@ -1267,8 +1323,23 @@
 [tablet] › sponsors.spec.js › the shared footer credits the sponsor outside readers and the novena
 [tablet] › store-light.spec.js › every piece of the shop stands in its own light, in every size and from behind: group 2
 [tablet] › store-light.spec.js › the hand turns a piece, it runs on, and with reduced motion only the hand moves it
-[tablet] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · denim
-[tablet] › store-sale.spec.js › the longest clothing controls fit at actual width and at 200 percent text
+[tablet] › store-live.spec.js › a blank outline cannot leave the baby garment behind its hook in webkit
+[tablet] › store-live.spec.js › a picture that does not come brings the photograph back, and nobody else waits for it
+[tablet] › store-live.spec.js › after the cap a larger piece fits into the picture from the first moment on laptop
+[tablet] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 320
+[tablet] › store-live.spec.js › ended twice before the stone arrives: the late background makes no further uploads
+[tablet] › store-live.spec.js › first view and a short scroll keep both live stands asleep on phone, catalog false
+[tablet] › store-live.spec.js › hanging sleeves, flat print and two clear neighbours in clothing on phone
+[tablet] › store-live.spec.js › one cap at a time and only photographed faces throughout a design change and a turn
+[tablet] › store-live.spec.js › the background reaches the end of both cards at 320 with double type
+[tablet] › store-live.spec.js › the first phone window clears the returning menu and shows the garment, tabs and name
+[tablet] › store-live.spec.js › the room stays while the photograph of a model gives way to another piece
+[tablet] › store-live.spec.js › the wooden pegs touch both shoulders and the sun casts a shadow on phone
+[tablet] › store-live.spec.js › when its styles come empty there is no scene, and the page keeps its height: wide
+[tablet] › store-live.spec.js › zoom during a delayed front never magnifies the last design by keyboard
+[tablet] › store-sale.spec.js › a shop failure clears both offers, including after a good read, and retry uses the current choices
+[tablet] › store-sale.spec.js › at the address of one piece the sheet of another one opens again after it was closed
+[tablet] › store-sale.spec.js › the page follows the keyboard to a control below the screen, and stays where it is for one in view
 [tablet] › store-tote.spec.js › a choice made on an old sheet is not counted as the one that has taken its place
 [tablet] › store-tote.spec.js › a key that is held and a finger that taps twice confirm nothing
 [tablet] › store-tote.spec.js › a lock that comes with the press is seen at once and stays in sight: price, letters of 200 percent
@@ -1288,13 +1359,14 @@
 [tablet] › store.spec.js › a device that saves data gets the finished stills and a complete shop
 [tablet] › store.spec.js › a device without a graphics card gets the finished stills and a complete shop
 [tablet] › store.spec.js › a link to a friend carries the public address
-[tablet] › store.spec.js › a photo that fails gives way to the next of its color, and none at all is said
+[tablet] › store.spec.js › a missing garment picture keeps its name and can recover on the next choice
 [tablet] › store.spec.js › every picture the page names is there
 [tablet] › store.spec.js › fast presses on a slow line end in one right cart
+[tablet] › store.spec.js › garment details stay here and only verified Shopify pages get a size link
 [tablet] › store.spec.js › one bar on the way down; on the way up the strip stands below the bar of the site
-[tablet] › store.spec.js › preview handles stay off the sales floor even in a mixed Shopify result
 [tablet] › store.spec.js › the clothes rack keeps its controls in the page with letters twice as large, and shows the keyboard where it is
 [tablet] › store.spec.js › the clothes rack never holds the page, and less movement still reaches every garment
+[tablet] › store.spec.js › the room, detail sheet and tote keep the chosen mug size
 [tablet] › store.spec.js › the rooms stand on their own ground in the first picture, also when their styles come late
 [tablet] › store.spec.js › whatever a visitor does, one cart is in sight and nothing lies on it
 [tablet] › store.spec.js › with less movement the evening is simply there, words and ground together
@@ -1427,31 +1499,33 @@
 [wide-desktop] › accessibility-sitemap.spec.js › axe /travel
 [wide-desktop] › accessibility-sitemap.spec.js › axe /zh-Hans/qannoubine-monastery
 [wide-desktop] › angel-live.spec.js › chromium › es: every text is easy to read on the living picture, and his foot stands beside the words
-[wide-desktop] › angel-live.spec.js › chromium › the live picture begins where the still picture ends, in windows of every shape
-[wide-desktop] › angel-live.spec.js › firefox › every word is easy to read on the living picture
-[wide-desktop] › angel-live.spec.js › firefox › the silk never stands still
-[wide-desktop] › angel-live.spec.js › webkit › fr: every text is easy to read on the living picture, and his foot stands beside the words
-[wide-desktop] › angel-live.spec.js › webkit › the skin shines and keeps its form
-[wide-desktop] › angel-prayers-languages.spec.js › it: the page opens in its own words, and nothing of it is English
-[wide-desktop] › angel-prayers-languages.spec.js › th: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
-[wide-desktop] › angel-prayers.spec.js › a slow card gets fewer points, a quick one gets them back, and a vain attempt is taken back
-[wide-desktop] › angel-prayers.spec.js › every word stands as it is written in the catalog, and every Psalm names its source
-[wide-desktop] › angel-prayers.spec.js › in nearly square windows the beginning of the robe stays in sight
+[wide-desktop] › angel-live.spec.js › chromium › th: every text is easy to read on the living picture, and his foot stands beside the words
+[wide-desktop] › angel-live.spec.js › firefox › es: every text is easy to read on the living picture, and his foot stands beside the words
+[wide-desktop] › angel-live.spec.js › firefox › th: every text is easy to read on the living picture, and his foot stands beside the words
+[wide-desktop] › angel-live.spec.js › webkit › es: every text is easy to read on the living picture, and his foot stands beside the words
+[wide-desktop] › angel-live.spec.js › webkit › th: every text is easy to read on the living picture, and his foot stands beside the words
+[wide-desktop] › angel-prayers-languages.spec.js › fr: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
+[wide-desktop] › angel-prayers-languages.spec.js › pt: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
+[wide-desktop] › angel-prayers-languages.spec.js › zh-Hans: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel
+[wide-desktop] › angel-prayers.spec.js › en: the title and the first line stand in the first window, under his foot
+[wide-desktop] › angel-prayers.spec.js › fr: the first words stand beside him or below him, never on him
+[wide-desktop] › angel-prayers.spec.js › in wide windows no word of the title lies on his foot, also where people read from right to left
 [wide-desktop] › angel-prayers.spec.js › no empty sheet comes after the printed prayers
-[wide-desktop] › angel-prayers.spec.js › pl: the first words stand beside him or below him, never on him
-[wide-desktop] › angel-prayers.spec.js › the first words wait neither for the scene nor for a large picture
-[wide-desktop] › angel-prayers.spec.js › the scene is a memory: one foot, no wings, no face, nothing to look up to, no miracle is promised
-[wide-desktop] › angel-prayers.spec.js › without a card, with Save-Data, with forced colours and after a lost card the still picture stays, and no word moves
+[wide-desktop] › angel-prayers.spec.js › pl: letters doubled after the landing leave him free, and every word stays whole and in its panel
+[wide-desktop] › angel-prayers.spec.js › th: the title and the first line stand in the first window, under his foot
+[wide-desktop] › angel-prayers.spec.js › the page is light to carry
+[wide-desktop] › angel-prayers.spec.js › whoever moves on after turning the phone is not taken back, and paper does not lose the place
+[wide-desktop] › angel-prayers.spec.js › zh-Hans: the title and the first line stand in the first window, under his foot
 [wide-desktop] › art.spec.js › a Shopify handle cannot enable a sale or open a bag on art
 [wide-desktop] › art.spec.js › the store strip links to art with one language selector
 [wide-desktop] › art.spec.js › touch browsing and tapping the focused picture opens one stable sheet
 [wide-desktop] › art.spec.js › turning a phone keeps the gallery visible in the same room and picture
 [wide-desktop] › art.spec.js › unavailable works open a preview without purchasing controls
-[wide-desktop] › awake.spec.js › a refusal is silent and a first touch can retry
-[wide-desktop] › calm.spec.js › a scene first seen after stopping stays still at #monthly-prayer
-[wide-desktop] › calm.spec.js › one clear, named target on /ar/news
-[wide-desktop] › calm.spec.js › one clear, named target on /testimonies
-[wide-desktop] › calm.spec.js › the picture settles and can move again on /news
+[wide-desktop] › awake.spec.js › the lock is never requested on information pages, cards of quotes or links to prayers
+[wide-desktop] › calm.spec.js › drift rests in five seconds and returns briefly on /news
+[wide-desktop] › calm.spec.js › one clear, named target on /news
+[wide-desktop] › calm.spec.js › the angel lands at once when stopped and skips the journey on a return visit
+[wide-desktop] › calm.spec.js › the picture settles and can move again on /testimonies
 [wide-desktop] › element-collision.spec.js › language controls ar 1100 100% short
 [wide-desktop] › element-collision.spec.js › language controls ar 1100 200% german-expanded
 [wide-desktop] › element-collision.spec.js › language controls ar 1280 100% long
@@ -1614,8 +1688,23 @@
 [wide-desktop] › source-safeguards.spec.js › fr source-first safeguards stay readable
 [wide-desktop] › sponsors.spec.js › sponsor links stay inside the card and wrap at twice the text size
 [wide-desktop] › store-light.spec.js › a piece at rest is its own finished picture, and without its empty place the picture stays: group 1
-[wide-desktop] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · denim
-[wide-desktop] › store-sale.spec.js › the longest clothing controls fit at actual width and at 200 percent text
+[wide-desktop] › store-live.spec.js › a blank outline cannot leave the baby garment behind its hook in webkit
+[wide-desktop] › store-live.spec.js › a picture that does not come brings the photograph back, and nobody else waits for it
+[wide-desktop] › store-live.spec.js › after the cap a larger piece fits into the picture from the first moment on laptop
+[wide-desktop] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 320
+[wide-desktop] › store-live.spec.js › ended twice before the stone arrives: the late background makes no further uploads
+[wide-desktop] › store-live.spec.js › first view and a short scroll keep both live stands asleep on phone, catalog false
+[wide-desktop] › store-live.spec.js › hanging sleeves, flat print and two clear neighbours in clothing on phone
+[wide-desktop] › store-live.spec.js › one cap at a time and only photographed faces throughout a design change and a turn
+[wide-desktop] › store-live.spec.js › the background reaches the end of both cards at 320 with double type
+[wide-desktop] › store-live.spec.js › the first phone window clears the returning menu and shows the garment, tabs and name
+[wide-desktop] › store-live.spec.js › the room stays while the photograph of a model gives way to another piece
+[wide-desktop] › store-live.spec.js › the wooden pegs touch both shoulders and the sun casts a shadow on phone
+[wide-desktop] › store-live.spec.js › when its styles come empty there is no scene, and the page keeps its height: wide
+[wide-desktop] › store-live.spec.js › zoom during a delayed front never magnifies the last design by keyboard
+[wide-desktop] › store-sale.spec.js › a shop failure clears both offers, including after a good read, and retry uses the current choices
+[wide-desktop] › store-sale.spec.js › at the address of one piece the sheet of another one opens again after it was closed
+[wide-desktop] › store-sale.spec.js › the page follows the keyboard to a control below the screen, and stays where it is for one in view
 [wide-desktop] › store-tote.spec.js › a choice made on an old sheet is not counted as the one that has taken its place
 [wide-desktop] › store-tote.spec.js › a key that is held and a finger that taps twice confirm nothing
 [wide-desktop] › store-tote.spec.js › a lock that comes with the press is seen at once and stays in sight: price, letters of 200 percent
@@ -1632,18 +1721,19 @@
 [wide-desktop] › store-tote.spec.js › what the version before writes after the tote was emptied here comes in, and asks
 [wide-desktop] › store-tote.spec.js › who paid and comes back after eight days is asked before the same piece is sold again
 [wide-desktop] › store.spec.js › Vespers browses both faces and sold-out colors without enabling checkout
+[wide-desktop] › store.spec.js › a missing garment picture keeps its name and can recover on the next choice
 [wide-desktop] › store.spec.js › a page from before the colours still opens the shop with the new script
-[wide-desktop] › store.spec.js › a photo that fails gives way to the next of its color, and none at all is said
 [wide-desktop] › store.spec.js › a photograph that never comes is said, and bare cloth never stands for a print
 [wide-desktop] › store.spec.js › a second view lies over the first and never moves the card
 [wide-desktop] › store.spec.js › a slow drawing leaves no blank shirts, the plain rail counts quick steps, and the search keeps its sentence
-[wide-desktop] › store.spec.js › preview handles stay off the sales floor even in a mixed Shopify result
+[wide-desktop] › store.spec.js › garment details stay here and only verified Shopify pages get a size link
 [wide-desktop] › store.spec.js › sold out, in preparation, and another currency are said truly
 [wide-desktop] › store.spec.js › the clothes rack keeps its controls in the page with letters twice as large, and shows the keyboard where it is
 [wide-desktop] › store.spec.js › the clothes rack: a mouse pulls it, quick steps add up and every garment is one touch away
 [wide-desktop] › store.spec.js › the first screen on a phone is a shop at once
 [wide-desktop] › store.spec.js › the heading of a sheet shows a frame to the keyboard only
 [wide-desktop] › store.spec.js › the page stands still while it loads
+[wide-desktop] › store.spec.js › the room, detail sheet and tote keep the chosen mug size
 [wide-desktop] › store.spec.js › the shop does not answer: every piece still has a way, and trying again works
 [wide-desktop] › store.spec.js › the tote is always within reach
 [wide-desktop] › store.spec.js › the whole purchase with the keyboard alone

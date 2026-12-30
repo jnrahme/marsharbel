@@ -1,0 +1,55 @@
+/* Only with the live clothes: store-wardrobe.js brings this file with it. */
+.collection-live { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; opacity: 0; --melt: linear-gradient(#000 calc(100% - 32px), transparent); -webkit-mask: var(--melt); mask: var(--melt); }
+#kids .collection-live { --melt: linear-gradient(transparent, #000 40px calc(100% - 16px), transparent); }
+.is-live .collection-live { opacity: 1; transition: opacity .8s; }
+#clothing.is-live { --soft: #2b3743; background: linear-gradient(#291c13 70%, #ead3b6); }
+#kids.is-live { --soft: #4b3022; background: linear-gradient(var(--sky, #ead3b6), var(--paper) 96px calc(100% - 24px), var(--join, #3b3526)); }
+#clothing:not(.is-live) + #kids { --sky: #eeede6; }
+.room-morning.is-vigil ~ #kids { --join: #201913; }
+#kids.is-live + .room-candle::before { background: linear-gradient(#3b3526, #231a12b8 52%, #17120d00); }
+.is-live .collection-stage { background: none; overflow: visible; touch-action: pan-y; cursor: grab; }
+.is-live .collection-stage img { opacity: 0; pointer-events: none; }
+.is-changing .collection-stage img[data-lit] { opacity: 1; }
+.is-live .collection-zoom { inset: auto 0 0 auto; width: 48px; height: 48px; }
+.is-live .collection-inner::before {
+  content: ""; z-index: -1; grid-row: select-start / caption-end; grid-column: select;
+  margin: 16px -24px -24px; border: 1px solid #ffffffbd; border-radius: 24px; outline: 1px solid #77552a45;
+  background: color-mix(in srgb, var(--tab) 68%, transparent);
+  box-shadow: inset 0 1px 0 #ffffffe6, inset -16px 0 40px -24px #ffcf8a, 0 24px 56px -16px #4a321846;
+  -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
+}
+#kids.is-live .collection-inner::before { outline-color: #75452070; box-shadow: inset 0 1px 0 white, inset 16px 0 40px -24px #ffe7a8, 0 24px 56px -16px #38452956; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .is-live .collection-inner::before { background: var(--tab); } }
+.is-live .collection-pieces { border-block-start-color: transparent; }
+@container collection (max-width: 53.75em) {
+  .is-live .collection-inner::before { margin: 0 -8px -16px; }
+}
+#clothing.is-live .collection-heading { color: #fff9eb; --soft: #fff2d7; --gold: #ffdc9e; text-shadow: 0 1px 4px #241206; }
+.is-live figcaption > span { background: color-mix(in srgb, var(--paper) 80%, transparent); }
+.is-photo .collection-stage img[data-lit] { inset: 4% auto auto 50%; width: auto; height: 88%; aspect-ratio: .8; box-sizing: border-box; padding: 14px 14px 34px; object-fit: cover; object-position: 48% 0; opacity: 1; background: radial-gradient(ellipse at 50% 40%, #fdfaf2, #dedacd) content-box, #fffdf7; box-shadow: 0 2px 3px #3020121f, 0 22px 44px #30201240; transform: translateX(-50%) rotate(-1.2deg); transform-origin: 50% -12%; filter: none !important; }
+.is-photo .collection-stage.is-enlarged { overflow: clip; } /* It grows within its frame, not over the words. */
+.is-photo .collection-zoom { z-index: 2; }
+.is-photo .collection-stage.is-enlarged img { z-index: 1; transform: translateX(-50%) rotate(-.8deg) scale(1.3); transform-origin: 50% 46%; }
+.collection-live ~ * .collection-stage img[data-lit] { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-photo .collection-stage img[data-lit] { animation: store-hang 1.5s cubic-bezier(.3, .6, .3, 1); }
+  /* A chosen candle turns to the visitor, its light is struck and lives on. */
+  .candle-niche::before { background: repeating-conic-gradient(from var(--ray) at 50% 62%, #ffe0a224 0 1deg, transparent 1.6deg 5deg); animation: candle-rays 100s linear infinite; }
+  .candle-niche { animation: candle-struck 1.7s ease-out; }
+  .candle-jar { animation: candle-turn 1.25s cubic-bezier(.2, .75, .25, 1), candle-breath 5.3s ease-in-out 1.25s infinite; }
+  .candle-shelf figcaption { animation: candle-words .9s ease-out .15s backwards; }
+  /* The pieces arrive with the page. Far from them the shirt rack keeps its very pixels. */
+  @supports (animation-timeline: view()) {
+    .is-near > .card { animation: card-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .is-near .frame img:not(.other) { animation: card-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+  }
+}
+@property --ray { syntax: '<angle>'; inherits: false; initial-value: -1deg; }
+@keyframes store-hang { 0% { opacity: 0; transform: translateX(-50%) translateY(-30px) rotate(9deg); } 22% { opacity: 1; } 38% { transform: translateX(-50%) rotate(-5.4deg); } 60% { transform: translateX(-50%) rotate(1.6deg); } 80% { transform: translateX(-50%) rotate(-2.2deg); } }
+@keyframes candle-rays { to { --ray: 359deg; } }
+@keyframes candle-struck { from { filter: brightness(.3) saturate(.6); } 34% { filter: brightness(1.22); } }
+@keyframes candle-turn { from { opacity: 0; transform: perspective(900px) translateX(12%) rotateY(-68deg); } 30% { opacity: 1; } 68% { transform: perspective(900px) translateX(-1%) rotateY(8deg); } }
+@keyframes candle-breath { 14% { filter: drop-shadow(0 14px 11px #22150ec9) brightness(1.07); } 31% { filter: drop-shadow(0 14px 11px #22150ec9) brightness(.985); } 47% { filter: drop-shadow(0 14px 11px #22150ec9) brightness(1.05); } 62% { filter: drop-shadow(0 14px 11px #22150ec9) brightness(1); } 80% { filter: drop-shadow(0 14px 11px #22150ec9) brightness(1.085); } }
+@keyframes candle-words { from { opacity: 0; transform: translateY(10px); } }
+@keyframes card-rise { from { opacity: .25; translate: 0 38px; } }
+@keyframes card-settle { from { scale: 1.13; } }

@@ -15,7 +15,7 @@
 .store-page #sc-bar#sc-bar#sc-bar::after { background-color: var(--night); }
 .store-page main:focus { outline: none; }
 .store-page :is(main, .strip, .sheet) :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-.store-page:not(.by-keys *) .sheet h2:focus-visible { outline: none; } /* The heading of a sheet shows its frame only to whoever uses the keyboard. */
+.store-page:not(.by-keys *) :is(.sheet h2, #all-title):focus-visible { outline: none; } /* The heading of a sheet shows its frame only to whoever uses the keyboard. */
 .store-page [hidden] { display: none !important; }
 .store-page .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .store { margin-block-start: calc(-1 * var(--sc-top, 0px) - var(--strip)); } /* Header contrast follows the first room. */
@@ -83,7 +83,7 @@ html:not(.sc-menu) .strip { padding-inline-end: 46px; }
 }
 
 /* When the first room keeps vigil, the words of the site's line turn to ivory. */
-html:not(.sc-menu-afloat, .sc-menu-open):has(.room-morning.is-late) .store-page > .topbar { --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important; }
+@media (scripting: enabled) { html:not(.sc-menu-afloat, .sc-menu-open):has(.room-morning.is-late) .store-page > .topbar { --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important; } }
 .room-morning .room-stage::after { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 10rem; background-color: rgba(250, 242, 226, .86); -webkit-mask: linear-gradient(#000 20%, transparent); mask: linear-gradient(#000 20%, transparent); transition: background-color var(--fall); pointer-events: none; }
 .room-morning.is-vigil .room-stage::after { background-color: rgba(23, 18, 13, .7); }
 .note { box-sizing: border-box; color: var(--ink); font-size: .9375rem; font-weight: 600; line-height: 1.35; }
@@ -472,7 +472,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .bag-secure { margin-block-start: .7rem; text-align: center; }
 .bag-trouble:not(:empty) { flex: none; padding: .8rem var(--edge); line-height: 1.5; background: var(--ivory); }
 .bag-trouble > .note-line { border-radius: 14px; background: #f4e9d8; }
-.bag-ships .note-line > span { flex-basis: 8rem; } /* At 320 px the button keeps its place beside the words, also where letters run a little wider. */
+.bag-ships .note-line > span { flex-basis: 8rem; } /* Room for the button at 320 px. */
 .bag-trouble .note-line button { flex: 0 1 auto; max-width: 100%; }
 .bag-checkout[aria-disabled="true"] { background: var(--wash); color: var(--ink); box-shadow: none; }
 

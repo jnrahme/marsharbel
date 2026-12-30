@@ -315,6 +315,202 @@ test('the next view replaces a failed assigned photo, and a missing assignment n
   expect(s.errors).toEqual([]);
 });
 
+test('the page follows the keyboard to a control below the screen, and stays where it is for one in view', async ({ page }) => {
+  const kid = sample('toddler', 'michael');
+  await replay(page, [kid]);
+  await page.goto('/store#kids');
+  await ready(page);
+  const action = await panel(await choose(page, kid), kid), select = page.locator('#kids select'), top = () => page.evaluate(() => scrollY);
+  const outside = () => action.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight - 40, behavior: 'instant' }));
+  // On an enlarged page Safari moves the focus and leaves the page where it was.
+  const focus = el => el.evaluate(e => { e.focus({ preventScroll: true }); return new Promise(go => requestAnimationFrame(() => requestAnimationFrame(go))); });
+  await page.keyboard.press('Tab');
+  await outside();
+  await expect(action).not.toBeInViewport();
+  await focus(action);
+  await expect(action).toBeInViewport({ ratio: 1 });
+  await select.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const before = await top();
+  await focus(select);
+  expect(await top()).toBe(before);
+});
+
+test('a sheet that came by its address gives the page back where it was, not at the button of an earlier sheet', async ({ page }) => {
+  const adult = sample('high-neck', 'still'), kid = sample('toddler', 'michael');
+  await replay(page, [adult, kid]);
+  await page.goto('/store#clothing');
+  await ready(page);
+  const action = await panel(await choose(page, adult), adult), top = () => page.evaluate(() => scrollY);
+  await action.focus();
+  await page.keyboard.press('Enter');
+  await expect(sheet(page)).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(sheet(page)).toBeHidden();
+  await expect(action).toBeFocused();
+  // The same page, now by the address of another piece. The way back takes two more pictures; on a busy computer they come late.
+  const settled = () => page.evaluate(() => new Promise(go => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(go, 60)))));
+  await settled();
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await page.evaluate(handle => { location.hash = '#' + handle; }, kid.product.handle);
+  await expect(sheet(page)).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(sheet(page)).toBeHidden();
+  await settled();
+  expect(await top()).toBe(0);
+  await expect(action).not.toBeFocused();
+  // An address that comes while a sheet is open leads there, not back to the button.
+  await action.focus();
+  await page.keyboard.press('Enter');
+  await expect(sheet(page)).toBeVisible();
+  await page.evaluate(() => { location.hash = '#candles'; });
+  await expect(sheet(page)).toBeHidden();
+  await settled();
+  await expect(action).not.toBeFocused();
+  expect(await page.locator('#candles').evaluate(el => Math.abs(el.getBoundingClientRect().top))).toBeLessThan(160);
+});
+
+test('a card of the grid gets the page and the focus back, also when the page was opened at another address', async ({ page }) => {
+  await replay(page, null);
+  for (const address of ['/store#vespers', '/store']) {
+    await page.goto('about:blank');
+    await page.goto(address);
+    await ready(page);
+    const card = page.locator('#store-grid .card-look[href="#found-boxy-tee"]').first();
+    // A wheel, not a script: Chrome remembers the place of an address only when a person has scrolled.
+    await page.mouse.move(180, 300);
+    for (let i = 0; i < 40; i++) {
+      const by = await card.evaluate(el => el.getBoundingClientRect().top - innerHeight * .4);
+      if (Math.abs(by) < 40) break;
+      await page.mouse.wheel(0, by);
+      await page.evaluate(() => new Promise(go => setTimeout(go, 60)));
+    }
+    await card.focus();
+    await page.evaluate(() => new Promise(go => setTimeout(go, 150)));
+    const y = await page.evaluate(() => scrollY);
+    expect(y).toBeGreaterThan(3000);
+    await page.keyboard.press('Enter');
+    await expect(sheet(page)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(sheet(page)).toBeHidden();
+    await page.evaluate(() => new Promise(go => setTimeout(go, 200)));
+    expect(Math.abs(await page.evaluate(() => scrollY) - y), address).toBeLessThan(3);
+    await expect(card).toBeFocused();
+  }
+});
+
+test('Forward opens the sheet again and closing it still finds the card, also after a change of mind while it closes', async ({ page }) => {
+  await replay(page, null);
+  for (const [motion, pause] of [['no-preference', 700], ['no-preference', 90], ['reduce', 300]]) {
+    await page.emulateMedia({ reducedMotion: motion });
+    await page.goto('about:blank');
+    await page.goto('/store');
+    await ready(page);
+    const card = page.locator('#store-grid .card-look[href="#found-boxy-tee"]').first(), name = `${motion}, ${pause} ms`;
+    await card.evaluate(el => { document.documentElement.style.scrollBehavior = 'auto'; el.scrollIntoView({ block: 'center', behavior: 'instant' }); el.focus({ preventScroll: true }); });
+    // Where the card stands in the window: the page above it still finds its height, and the browser makes up for that.
+    const place = () => card.evaluate(el => el.getBoundingClientRect().top), before = await place();
+    await page.keyboard.press('Enter');
+    await expect(sheet(page), name).toBeVisible();
+    await page.evaluate(pause => new Promise(go => { history.back(); setTimeout(() => { history.forward(); setTimeout(go, 700); }, pause); }), pause);
+    await expect(sheet(page), name).toBeVisible();
+    await expect(sheet(page), name).toHaveAttribute('data-handle', 'found-boxy-tee');
+    await page.keyboard.press('Escape');
+    await expect(sheet(page), name).toBeHidden();
+    await expect(card, name).toBeFocused();
+    expect(Math.abs(await place() - before), name).toBeLessThan(3);
+    await page.keyboard.press('Enter');
+    await expect(sheet(page), name).toHaveAttribute('data-handle', 'found-boxy-tee');
+    await expect(sheet(page), name).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(sheet(page), name).toBeHidden();
+  }
+});
+
+test('whoever has moved on after closing a sheet keeps the focus, however late the browser reports the address', async ({ page }) => {
+  const pair = sample('high-neck', 'still');
+  await replay(page, [pair]);
+  // A busy computer: the page hears of its new address half a second after the way back.
+  await page.addInitScript(() => {
+    const listen = window.addEventListener;
+    window.addEventListener = function (type, then, ...rest) {
+      return listen.call(this, type, type === 'hashchange' && typeof then === 'function' ? e => setTimeout(() => then.call(this, e), 500) : then, ...rest);
+    };
+  });
+  await page.goto('/store#clothing');
+  await ready(page);
+  const action = await panel(await choose(page, pair), pair);
+  await action.focus();
+  await page.keyboard.press('Enter');
+  await expect(sheet(page)).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(sheet(page)).toBeHidden();
+  await page.locator('.sc-menu-tote').focus();
+  await page.evaluate(() => new Promise(go => setTimeout(go, 800)));
+  await expect(page.locator('.sc-menu-tote')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(bag(page)).toBeVisible();
+});
+
+test('at the address of one piece the sheet of another one opens again after it was closed', async ({ page }) => {
+  const jacket = sample('denim', 'michael');
+  await replay(page, [sample('crew', 'charbel'), sample('crew', 'michael'), jacket]);
+  await page.goto('/store#crewneck');
+  await ready(page);
+  const section = await choose(page, jacket), action = await panel(section, jacket);
+  for (let i = 0; i < 3; i++) {
+    await action.focus();
+    await page.keyboard.press('Enter');
+    await expect(sheet(page)).toHaveAttribute('data-handle', jacket.product.handle);
+    await page.keyboard.press('Escape');
+    await expect(sheet(page)).toBeHidden();
+    await page.evaluate(() => new Promise(go => setTimeout(go, 80)));
+    await panel(section, jacket);
+    await expect(action).toBeFocused();
+  }
+});
+
+test('"See everything" in the tote leads the keyboard into the grid', async ({ page }) => {
+  await replay(page, null);
+  await page.goto('/store');
+  await ready(page);
+  await page.keyboard.press('Tab');
+  await page.locator('.sc-menu-tote').focus();
+  await page.keyboard.press('Enter');
+  await expect(bag(page)).toBeVisible();
+  await bag(page).locator('.bag-browse').focus();
+  await page.keyboard.press('Enter');
+  await expect(bag(page)).toBeHidden();
+  await expect(page.locator('#all-title')).toBeFocused();
+  await expect(page.locator('#all-title')).toBeInViewport();
+  await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => !!document.activeElement.closest('#everything'))).toBe(true);
+});
+
+test('the page behind a closing sheet stands still from the first picture on, also at the address of a piece', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const pair = sample('crew', 'charbel');
+  await replay(page, [pair]);
+  await page.goto('/store#crewneck');
+  await ready(page);
+  const action = await panel(page.locator('#clothing'), pair);
+  await action.evaluate(el => { document.documentElement.style.scrollBehavior = 'auto'; scrollBy({ top: el.getBoundingClientRect().top - innerHeight * .55, behavior: 'instant' }); });
+  await page.evaluate(() => new Promise(go => setTimeout(go, 300)));
+  const start = await page.evaluate(() => Math.round(scrollY));
+  await action.click();
+  await expect(sheet(page)).toBeVisible();
+  await page.evaluate(() => {
+    const from = performance.now(); window.places = [];
+    // What a picture shows is settled only after all callbacks of its frame.
+    (function look() { setTimeout(() => places.push(Math.round(scrollY)), 0); if (performance.now() - from < 700) requestAnimationFrame(look); })();
+  });
+  await sheet(page).locator('.sheet-close').click();
+  await expect(sheet(page)).toBeHidden();
+  await page.evaluate(() => new Promise(go => setTimeout(go, 800)));
+  const places = await page.evaluate(() => window.places);
+  expect(places.length).toBeGreaterThan(10);
+  expect(places.filter(y => Math.abs(y - start) > 2)).toEqual([]);
+});
+
 test('a keyboard opens one named sheet and returns to the trigger, with an announced price and size list', async ({ page, browserName }) => {
   const adult = sample('denim', 'charbel'), child = sample('baby', 'always');
   const s = await replay(page, [adult, child]);

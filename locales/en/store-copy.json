@@ -751,6 +751,11 @@
       "Escape": 1,
       "Product": 1
     },
+    "store-wardrobe.js": {
+      "(prefers-reduced-motion: reduce)": 1,
+      ".collection-pieces button": 1,
+      ".store-page .collection": 1
+    },
     "store-tote.js": {}
   }
 }

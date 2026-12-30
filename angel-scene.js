@@ -15,10 +15,10 @@ uniform sampler2D uBelow,uRobe,uKinds,uBeams,uEarth,uMoon;uniform vec4 uFit,uFor
 float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float soft(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}
-// uForm: last row of the cloth, its lowest point, the horizon, the contact of the front sole.
+// uForm: last row of the cloth, its lowest point, horizon, sole.
 // Where a point lies between the two edges of the robe: a fold keeps its number from the top to the hem.
 float fold(vec2 p){float r=clamp(p.y/uForm.y,0.,1.)*23.;int i=int(min(r,22.));vec2 e=mix(uSide[i],uSide[i+1],r-float(i));return(p.x-e.x)/max(e.y-e.x,.05);}
-// The robe lives: it swings as one, and every fold opens and closes in its own place. The movement begins above and runs down to the hem, which follows late and widest. Nothing rolls across the cloth, and in neither picture it turns over itself.
+// The robe swings as one, and every fold opens and closes in its own place, from above down to the hem, which follows late and widest. Nothing rolls across the cloth.
 vec2 sway(vec2 p){
   float f=fold(p)*6.2832,y=clamp(p.y/uForm.y,0.,1.1),w=y*sqrt(y)*(.30+.70*y),wind=.74+.26*sin(uT*.27+.6)+.14*sin(uT*.71+2.);
   bool tall=uShape.x<1.;vec4 k=tall?vec4(.050,.011,.0045,.0016):vec4(.054,.010,.0036,.001);vec3 j=tall?vec3(.030,.008,.003):vec3(.0396,.0096,.0024);
@@ -118,7 +118,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     if (over || !gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error('program');
     // Every question waits for the card's earlier work: ask before the pictures.
     for (const k of NAMES) at[k] = gl.getUniformLocation(p, k);
-    // A card finishes a program only with its first picture, and Safari's page waits for that at the canvas. So all are drawn aside and laid on it whole, and the first is a single point.
+    // A card finishes a program only with its first picture, and Safari's page waits for that. So all are drawn aside, and the first is a single point.
     const points = [0, 1, 2, 3, 4, 5].map(i => paint(none(), i)); gl.useProgram(p); ['uBelow', 'uRobe', 'uKinds', 'uBeams', 'uEarth', 'uMoon'].forEach((k, i) => gl.uniform1i(at[k], i));
     sheet(1, 1); gl.viewport(0, 0, 1, 1); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.flush(); await rest(240); if (over) return; points.forEach(t => gl.deleteTexture(t));
   }
@@ -134,7 +134,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     await built; const fresh = []; for (const [i, img] of all.entries()) { fresh.push(paint(img, i)); await breath(); if (over) return; if (mine !== turn) return fresh.forEach(t => gl.deleteTexture(t)); }
     tex.forEach(t => gl.deleteTexture(t)); tex = fresh; side = want;
   }
-  async function heaven() { // Earth and Moon for the way here. The Earth is already on the page. Without them we begin at his foot.
+  async function heaven() { // Earth and Moon for the way here. Without them we begin at his foot.
     if (time >= WAY_IN) return; const all = await Promise.all([load('earth-1200'), load('moon')]).catch(() => null); if (over) return;
     if (all && /angel-earth/.test(first.currentSrc)) { await built; const wide = all.map(i => i.width), fresh = []; for (const [i, img] of all.entries()) { fresh.push(paint(img, 4 + i)); await breath(); if (over) return; } sky.forEach(t => gl.deleteTexture(t)); sky = fresh; size = wide; } else time = WAY_IN;
   }
@@ -235,7 +235,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   const begin = () => first.decode().catch(() => {}).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { shownFirst = true; wake(); })));
   const loaded = go => { if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); }; loaded(begin);
 
-  // The same prayer stays before the reader when the phone is turned and when a page left behind is opened again.
+  // The same prayer stays before the reader, on a turned phone and on a page opened again.
   let place = null, wide = innerWidth, quiet = 0, own = false;
   const spot = () => { const mid = innerHeight / 2, i = words.findIndex(el => el.getBoundingClientRect().bottom > mid); if (i < 0 || scrollY < 40) return [0, 0]; const r = words[i].getBoundingClientRect(); return [i, clamp((mid - r.top) / r.height, -.5, 1)]; };
   const back = () => { if (own || !place || !(place[0] || place[1])) return; const now = spot(); if (now[0] === place[0] && abs(now[1] - place[1]) < .1) return; const r = words[place[0]].getBoundingClientRect(); scrollTo({ top: scrollY + r.top + r.height * place[1] - innerHeight / 2, behavior: 'instant' }); };
