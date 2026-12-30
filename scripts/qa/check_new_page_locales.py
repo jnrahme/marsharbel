@@ -13,6 +13,11 @@ import sys
 from pathlib import Path
 from bs4 import BeautifulSoup, Comment, NavigableString, Doctype, Declaration
 from english_first_saint_books import load as load_english_first, isolation_errors as english_first_errors
+import new_page_promotion as promotion
+from new_page_components import (
+    christmas_prayer_link, encyclopedia_mark, shared_form_labels, store_errors,
+    verify_english_picture, verify_film_body, verify_shared_controls,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 REQUIRED = {'ar', 'fr', 'es', 'pt', 'it', 'de', 'pl'}
@@ -27,6 +32,27 @@ def public_page(path):
 def required_locales(base_registry):
     # Newly landing language expansions activate the requirement on later PRs.
     return REQUIRED | ({'hi', 'th', 'zh-Hans'} & set(base_registry.get('locales', {})))
+
+
+def russian_route(page, soup, registry):
+    """The first Russian slice may land before the base knows the language."""
+    locale = registry.get('locales', {}).get('ru')
+    if not locale or not soup.html or soup.html.get('lang', '').lower() != 'ru':
+        return False
+    route = '/ru/' if page == 'ru/index.html' else '/' + page.removesuffix('.html')
+    links = soup.select('link[rel~=canonical]')
+    if len(links) != 1 or links[0].get('href') != 'https://marsharbel.com' + route:
+        return False
+    if page == 'ru/index.html':
+        return locale.get('home') == route and 'ru' in registry.get('homePublicationLocales', [])
+    mirrors = sum(cfg.get('routes', {}).get('ru') == route and 'ru' in cfg.get('renderLocales', [])
+                  for cfg in registry.get('pageMirrors', {}).values())
+    if page == 'ru/sponsors.html':
+        routes = registry.get('sponsorRoutes')
+        return (mirrors == 0 and locale.get('home') == '/ru/'
+                and 'ru' in registry.get('homePublicationLocales', [])
+                and isinstance(routes, dict) and routes.get('ru') == route)
+    return mirrors == 1
 
 
 def film_shell_coverage(root,page,family,contract,soup,uncovered):
@@ -61,14 +87,27 @@ def film_shell_coverage(root,page,family,contract,soup,uncovered):
 
 
 def check_page(root, page, registry, required, family_override=None):
-    errors = []
     families = [(name, cfg) for name, cfg in registry.get('pageMirrors', {}).items()
                 if cfg.get('master') == page]
     if family_override is not None:
         families=[(family_override,{'master':page})]
+    if page == 'feedback.html':
+        owners = dict(families)
+        if (set(owners) != {'feedback', 'feedback-master'}
+                or owners['feedback'].get('renderLocales') != []
+                or owners['feedback-master'].get('renderLocales') != ['ar']
+                or owners['feedback-master'].get('routes') != {'ar': '/ar/feedback'}
+                or any(cfg.get('english') != '/feedback' for cfg in owners.values())):
+            return [f'{page}: expected held feedback catalogs and the rendered Arabic family']
+        return (check_family(root, page, 'feedback', required)
+                + check_family(root, page, 'feedback-master', {'ar'}))
     if len(families) != 1:
         return [f'{page}: register exactly one keyed pageMirrors family with master={page}']
-    family, cfg = families[0]
+    return check_family(root, page, families[0][0], required)
+
+
+def check_family(root, page, family, required):
+    errors = []
     try:
         contract = json.loads((root / f'locales/en/{family}-bindings.json').read_text())
         english = json.loads((root / f'locales/en/{family}-copy.json').read_text())
@@ -77,11 +116,28 @@ def check_page(root, page, registry, required, family_override=None):
         master = root / contract['master']
         if master.is_absolute() and not master.resolve().is_relative_to(root.resolve()):
             raise ValueError('master outside checkout')
-        soup = BeautifulSoup(master.read_text(), 'html.parser')
         bindings = contract['bindings']
-        if not english or set(english) != {b['key'] for b in bindings}:
+        keys = {b['key'] for b in bindings}
+        film = page == 'charbel-film-premiere.html' and family == 'film-premiere-master'
+        if film:
+            keys.add('premiere.body')
+            verify_film_body(english)
+        if not english or set(english) != keys:
             raise ValueError('English catalog keys must match nonempty full binding set')
-        covered = set()
+        # Resolve the binding selectors against the same digest-checked source
+        # as the builder. Later approved additions can move nth-of-type targets.
+        sys.path.insert(0, str(root / 'scripts'))
+        from i18n.keyed_master import apply_keyed_master
+        served = master.read_bytes()
+        verify_english_picture(root, page, served)
+        verify_shared_controls(root, served)
+        raw, _, _ = apply_keyed_master(root, family, 'en')
+        soup = BeautifulSoup(raw.decode('utf-8'), 'html.parser')
+        covered = shared_form_labels(root, page, family, soup, required)
+        if page == 'saint-charbel-christmas-week.html' and family == 'saint-charbel-christmas-week-master':
+            covered.add(christmas_prayer_link(root, soup))
+        if page == 'saint-charbel-encyclopedia.html' and family == 'saint-charbel-encyclopedia-master':
+            covered.add(encyclopedia_mark(root, soup))
         for binding in bindings:
             nodes = soup.select(binding['selector'])
             if len(nodes) != 1:
@@ -114,12 +170,11 @@ def check_page(root, page, registry, required, family_override=None):
             del errors[coverage_start:]
         # Reuse production validation for SHA pin, source bindings, placeholders,
         # exact key parity, unsafe/empty values and real keyed application.
-        sys.path.insert(0, str(root / 'scripts'))
-        from i18n.keyed_master import apply_keyed_master
-        apply_keyed_master(root, family, 'en')
         for code in sorted(required):
             try:
-                apply_keyed_master(root, family, code)
+                _, _, copy = apply_keyed_master(root, family, code)
+                if film:
+                    verify_film_body(copy)
             except (ValueError, KeyError, IndexError, OSError) as exc:
                 errors.append(f'{page}: {code}: {exc}')
     except (ValueError, KeyError, IndexError, OSError) as exc:
@@ -268,8 +323,9 @@ def sponsor_errors(root, registry, base_registry):
     return errors
 
 
-def check(root, added, base_registry):
+def check(root, added, base_registry, *, base=None):
     registry = json.loads((root / 'locales/registry.json').read_text())
+    existing = promotion.unchanged(root, base, added, registry)
     errors = []
     from secret_prayers_en_policy import load as load_secret_policy, errors as secret_policy_errors
     secret=load_secret_policy(root)
@@ -286,18 +342,34 @@ def check(root, added, base_registry):
     candles = candle_pages(root)
     for page, candle in candles.items():
         errors.extend(candle_errors(root, page, candle, registry, base_registry))
+    check_sponsors = False
     for page in added:
         if not public_page(page):
             continue
         soup = BeautifulSoup((root/page).read_text(), 'html.parser')
         first = page.split('/')[0]
+        if first == 'ru':
+            if not russian_route(page, soup, registry):
+                errors.append(f'{page}: expected a published Russian route, language and canonical')
+            elif page == 'ru/sponsors.html':
+                check_sponsors = True
+            continue
         known = set(base_registry.get('locales', {})) | REQUIRED | {'hi','th','zh-Hans'}
         if first in known - {'en'} and soup.html and soup.html.get('lang', '').lower() == first.lower():
             continue
         # Public utility/error pages are also pages. No implicit exemptions.
         checked.append(page)
+        if base == promotion.MAIN and page in promotion.PAGES:
+            if page not in existing:
+                errors.extend(check_page(root, page, registry, required_locales(base_registry)))
+            elif page == promotion.ENCYCLOPEDIA:
+                errors.extend(check_page(root, page, registry, {'ar'}))
+            continue
+        if page == 'store.html':
+            errors.extend(store_errors(root, registry, soup))
+            continue
         if page == 'sponsors.html' and 'sponsorRoutes' in registry:
-            errors.extend(sponsor_errors(root, registry, base_registry))
+            check_sponsors = True
             continue
         if page in candles:
             continue  # Every embedded locale and isolation checked above, including on later PRs.
@@ -320,7 +392,17 @@ def check(root, added, base_registry):
             errors.extend(check_page(root,page,registry,set(secret['releaseLocales'])-{'en'},family_override=secret['pages'][page]))
         else:
             errors.extend(check_page(root, page, registry, required_locales(base_registry)))
+    if check_sponsors:
+        errors.extend(sponsor_errors(root, registry, base_registry))
     return checked, errors
+
+
+def added_paths(root, base):
+    # Keep literal names even when Git would quote them, including UTF-8 slugs.
+    # A renamed public URL is a new page too.
+    raw = subprocess.check_output(['git', 'diff', '--no-renames', '--diff-filter=A',
+                                   '--name-only', '-z', base, 'HEAD'], cwd=root)
+    return [name.decode('utf-8') for name in raw.split(b'\0') if name]
 
 
 def main():
@@ -332,10 +414,8 @@ def main():
     try:
         base_registry = json.loads(subprocess.check_output(
             ['git', 'show', args.base+':locales/registry.json'], cwd=ROOT, text=True))
-        # No rename detection: a renamed public URL is a newly added page too.
-        added = subprocess.check_output(['git', 'diff', '--no-renames', '--diff-filter=A',
-            '--name-only', args.base, 'HEAD'], cwd=ROOT, text=True).splitlines()
-        checked, errors = check(ROOT, added, base_registry)
+        added = added_paths(ROOT, args.base)
+        checked, errors = check(ROOT, added, base_registry, base=args.base)
     except (subprocess.CalledProcessError, ValueError, OSError) as exc:
         print('New-page locale gate could not verify base: '+str(exc), file=sys.stderr)
         return 1

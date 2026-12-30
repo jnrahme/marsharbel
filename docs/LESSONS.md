@@ -574,3 +574,17 @@ Append new rows at the bottom. Dates are ET.
 - The approved Terms moved the domain into the introduction. I checked the pages visually and missed a browser test that still looked for the domain in the heading. It failed on all five devices. Check the current headings and the domain in each introduction before measuring their line breaks and distance from the photograph.
 - The old store clears every trace away after a purchase. I took "no list, no cart, no checkout" for "nothing to ask" and so offered a paid piece again when the new store had been closed meanwhile. No trace is no proof. Who does not know asks, and only the window that saw it happen may skip the question. The stories by chance had never closed all new windows at once; the most ordinary case was missing.
 - A line of words that fits to the pixel on one machine does not fit on another: Linux and fallback fonts set letters wider. Test narrow lines once with a wide font.
+
+## 2026-12-29 — Catalog checks across releases
+
+The new-page check treated published Russian pages as English when the base predated Russian. Match the page language, canonical address and published route while retaining the base’s requirements for English pages.
+
+After #1438 the promotion check rejected the Russian sponsor page because it looked only in the ordinary mirror registry. Check that exact route through `sponsorRoutes`, reject duplicate ownership and run the existing full sponsor check once whether one or both source paths are added.
+
+Checking only the pinned master hid additions inside a marked figure. Checking only the set of store keys missed a hardcoded image description when another copy of its key survived. Check the source slots and their rendered output, then try altering both together.
+
+The first correction still missed labels that the clothing rail reads from data attributes and a duplicate social title. Check every runtime label in both the template and the page. Count every metadata occurrence before comparing values.
+
+The first promotion compared against an October 2 base, so 16 pages already live before the October 7 rule appeared new. The owner approved those exact paths on December 29. Reproduce their scope from Git, compare both committed and working files to the reviewed publication, and test a new page, an edit and a reused URL. A matching filename alone proves nothing about the current words.
+
+Git quoted an accented filename, so its reported name ended with a quote and the new-page check missed the HTML suffix. Use NUL-delimited names and test real additions and renames with Git quoting enabled.
