@@ -3709,13 +3709,20 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 @font-face { font-family: 'Room Title Android'; font-weight: 100 900; src: local('NotoSerif-Bold'), local('Noto Serif Bold'), local('Noto Serif'), local('NotoSerif'), local('Droid Serif Bold'), local('DroidSerif-Bold'); size-adjust: 79%; }
 @font-face { font-family: 'Room Label'; font-weight: 100 900; src: local('Arial-BoldMT'), local('Arial Bold'), local('Helvetica-Bold'), local('Helvetica Bold'), local('LiberationSans-Bold'), local('Liberation Sans Bold'), local('Arimo Bold'); size-adjust: 93.3%; }
 @font-face { font-family: 'Room Label Android'; font-weight: 100 900; src: local('Roboto-Bold'), local('Roboto Bold'), local('Roboto'); }
+/* The Arabic titles and small lines have letters of their own. Times, Arial and Geeza Pro stand in for them; Android has Noto Naskh itself. */
+@font-face { font-family: 'Room Naskh'; font-weight: 100 900; src: local('TimesNewRomanPS-BoldMT'), local('Times New Roman Bold'); size-adjust: 114.3%; }
+@font-face { font-family: 'Room Naskh Apple'; font-weight: 100 900; src: local('GeezaPro-Bold'), local('Geeza Pro Bold'); size-adjust: 90.9%; }
+@font-face { font-family: 'Room Arabic'; font-weight: 100 900; src: local('Arial-BoldMT'), local('Arial Bold'); size-adjust: 136.2%; }
+@font-face { font-family: 'Room Arabic Apple'; font-weight: 100 900; src: local('GeezaPro-Bold'), local('Geeza Pro Bold'); size-adjust: 105.7%; }
 /* Prayer pages open inside a cave of prayer: dark, quiet rock for the title, and a lamp before the cross. This is the finished still picture;
    prayer-room.js strikes the lamp. Narrow windows: title, picture, then the words on the ivory page. Wide windows: the words stand in the room, on glass.
    A page of prayer without the class is known by its English twin. `#_` belongs to nothing; it only lifts these rules above the sky of the golden family.
    Where styles cannot be nested, the golden sky stays. */
 @supports selector(&) {
 @media (forced-colors: none) {
-  :root:not(:has(> body > main > .prayer-valley)):is(:has(> body > main.prayer-page > .hero), :has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"]))):not(.sc-menu-afloat, .sc-menu-open) > body:not(#_#_) > .topbar { --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important; }
+  :root:not(:has(> body > main > .prayer-valley)):is(:has(> body > main.prayer-page > .hero), :has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"]))):not(.sc-menu-afloat, .sc-menu-open) > body:not(#_#_) > .topbar { --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important;
+    @media (scripting: enabled) { :root:not(.sc-menu) body:not(.sc-plain) > & :is(.links > a, .nav-parent) { color: #fff7e3; } } /* If nav.js never comes, the plain links return: on this dark rock they are light. */
+  }
   :is(main.prayer-page, :root:has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"])) main.site-shell):not(#_#_, :has(> .prayer-valley)) > .hero {
     --theme-button: #7d5c2f; --theme-button-end: #5c411d; --theme-button-ink: #fff7e3; /* The first button is bronze on the page and gold on the glass: grey looked switched off. */
     /* Give any space the glass releases back to the title row. The still and lit plates stay put. */
@@ -3750,10 +3757,14 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
     > :where(:not(.prayer-room)) { grid-column: 1; margin-block: 0 1rem; }
     > .kicker { position: relative; z-index: 1; grid-row: 1; justify-self: start; margin-block: 0; font-family: Manrope, 'Room Label', 'Room Label Android', "Segoe UI", sans-serif; font-size: .8125rem; line-height: 1.4; color: #e6c98d; --theme-line: rgba(211, 178, 110, .5); text-shadow: 0 1px 1rem rgba(10, 8, 6, .8); }
     > h1 { position: relative; font-family: 'Cormorant Garamond', 'Room Title', 'Room Title Android', serif; grid-row: 2; max-width: none; --fit: 7.525; padding-inline-end: max(0px, 100% - var(--fit) * 1em); margin-block: 1rem calc(1.25rem + var(--see) + 4.5rem - var(--room-overlap)); font-size: min(clamp(2.5rem, 4.6vw, 4rem), min(1180px, 100vw - 2.4rem) / var(--fit)); line-height: 1.04; color: #fff7e3; text-shadow: 0 1px 1rem rgba(10, 8, 6, .8); }
-    :root:is(:lang(ar), :lang(hi), :lang(th), :lang(zh)) & > h1 { --fit: 7.63; } /* These letters are on every phone; only a column in ch would still change with the 0 of the Latin ones. */
+    :root:is(:lang(hi), :lang(th), :lang(zh)) & > h1 { --fit: 7.63; } /* These letters are on every phone; only a column in ch would still change with the 0 of the Latin ones. */
+    :root:lang(ar) & > h1 { font-family: 'Noto Naskh Arabic', 'Room Naskh', 'Room Naskh Apple', serif; --fit: 9.1; line-height: 1.2; }
+    :root:lang(ar) & > .kicker { font-family: 'Noto Sans Arabic', Manrope, 'Room Arabic', 'Room Arabic Apple', sans-serif; letter-spacing: normal; } /* Joined letters are not pulled apart. */
     /* While the letters of the title are on their way, others of the same width hold their place. Firefox asks for no second font while the first is coming; this unseen letter asks for it. */
     > h1::after { content: "a"; position: absolute; visibility: hidden; font: 700 1px 'Room Title'; }
     > .kicker::after { content: "a"; position: absolute; visibility: hidden; font: 700 1px 'Room Label'; }
+    :root:lang(ar) & > h1::after { font-family: 'Room Naskh'; }
+    :root:lang(ar) & > .kicker::after { font-family: 'Room Arabic'; }
     /* A line more or less in the title or in the small line would move the prayer under the reader's eyes, just when the real letters come. So both stand in columns of fixed widths (`--fit`, `max-inline-size`), measured in their own
        letters: in none of these widths does any title of the 88 pages of prayer take another number of lines in the letters that stand in for it. The window only decides which of these columns fits; it is
        never itself the edge. That holds for every window and every size of letters. tests/prayer-room.spec.js reads the widths from here and tries every title in each of them; scripts/title-columns.mjs finds others. */
@@ -3761,6 +3772,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
       > .kicker { letter-spacing: .045em; text-wrap: balance;
         @media (width < 22.75em) { max-inline-size: 24.56em; } @media (width < 22.4em) { max-inline-size: 23.33em; } @media (width < 21.4em) { max-inline-size: 21.85em; } @media (width < 20.2em) { max-inline-size: 20.5em; } @media (width < 19.1em) { max-inline-size: 18.8em; } @media (width < 17.7em) { max-inline-size: 16.7em; }
         @media (width < 16em) { max-inline-size: 14.7em; } @media (width < 14.4em) { max-inline-size: 10.345em; } @media (width < 10.85em) { max-inline-size: 8em; }
+        @media (width < 10.85em) { :root:lang(ar) & { max-inline-size: 7.32em; } }
       }
     }
     > h1::before { content: ""; position: absolute; z-index: -1; inset: -14rem calc(50% - 50vw) -3.5rem; background: linear-gradient(rgba(13, 10, 8, .76) calc(100% - 3.5rem), rgba(13, 10, 8, 0)); pointer-events: none; } /* The dark above the lamp. It ends with the title, however long that is: every letter can be read whatever the light does. */
@@ -3775,7 +3787,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
     > .cta-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, 47%)), 1fr)); }
     @media (width < 61.25em) { /* The words of a prayer come first. The page's own picture stands small beside its caption. */
       @media (width >= 37.5em), (width >= 31.85em) and (min-aspect-ratio: 1/1) { > h1 { padding-inline-end: max(36%, 100% - var(--fit) * 1em); } } /* The column is narrower than that. Only where somebody makes the letters larger by a style of their own the cross needs its room. */
-      @media (max-height: 25em) and (min-aspect-ratio: 1/1) { :root:lang(ar) & > h1 { padding-inline-end: max(48%, 100% - var(--fit) * 1em); } } /* On a phone on its side the Arabic title stays beside the monk. */
+      @media (max-height: 25em) and (min-aspect-ratio: 1/1) { :root:lang(ar) & > h1 { padding-inline-end: max(48%, 100% - var(--fit) * 1em); font-size: min(clamp(2.5rem, 4.6vw, 4rem), .52 * min(1180px, 100vw - 2.4rem) / var(--fit)); } } /* On a phone on its side the Arabic title stays beside the monk. */
       > .cta-row.reveal-pending:not(.on):has(+ .hero-figure) { transform: translateY(min(14px, .875rem)); }
       > .hero-figure:has(> figcaption) { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
       > .hero-figure:has(> figcaption) > :first-child { flex: 0 0 30%; min-inline-size: 0; }
@@ -3794,7 +3806,9 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
       > .hero-figure:has(+ .cta-row) { margin-block-end: .5rem; }
     }
     @media (width < 31.85em) and (min-aspect-ratio: 1 / 1) { --see: 43vw; @media (width < 25em) { --see: 54vw; } } /* A small window on its side, or large letters: the picture stands below the title, not beside it. */
-    @media (width < 19.83em), (width < 21.25em) and (min-aspect-ratio: 1 / 1) { > h1 { --fit: 6.594; } :root:lang(de) & > h1 { --fit: 7.035; } } /* German words are longer. */
+    @media (width < 19.83em), (width < 21.25em) and (min-aspect-ratio: 1 / 1) { > h1 { --fit: 6.594; } :root:lang(de) & > h1 { --fit: 7.035; } /* German words are longer. */
+      :root:lang(ar) & > h1 { --fit: 6.78; }
+    }
     @media (min-aspect-ratio: 1 / 1), (min-width: 37.5em) {
       --room-shape: wide;
       &::after, > .prayer-room > i { --ph: min(94vw, max(61vw, var(--available, 100%))); --pw: calc(var(--ph) * 1672 / 941); --px: calc(.60 * var(--free-x, 100%)); }

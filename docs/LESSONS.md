@@ -632,3 +632,10 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - Rule: after every change to `styles.css` run `python3 -m unittest test_design_parity` in `scripts/qa`. It takes a second.
 - Rule: a new scene gets its own marked part (`room:start` to `room:end`, `paper:start` to `paper:end`) with its own colors, functions and pictures in `check_design_parity.py`, and a test that breaks each rule on purpose. Do not widen the rules of the block that happens to be nearby.
 - `!important` counted as another value and slipped through the rule about hidden links. The guard now reads values without it.
+
+## Arabic letters that nobody sees at home (2026-12-30)
+
+- The Arabic letter files of the live site (`-v3`) are not in this repository. On every local server Arabic titles therefore stand in the letters of the computer, on the old page and on the new one alike. The prayer rooms named only Latin fonts for their titles, and 20 Arabic titles would have gone live in Times New Roman. No picture and no test showed it.
+- Rule: before you look at an Arabic page or measure it, answer `-v3` with the file `-v2`; they are the same, byte for byte (`arabicLetters` in `tests/prayer-room.spec.js`). Then ask the browser which letters it really draws (`CSS.getPlatformFontsForNode`), not which ones the stylesheet names.
+- Rule: a new `font-family` for a heading names the letters of every script that can stand there. Arabic also needs its own columns and lines (1.2 and more), and no letter spacing.
+- When `nav.js` is lost, the plain links return in the ink of a bright page. A dark opening has to give them light ink, but only where the header has no ground of its own.
