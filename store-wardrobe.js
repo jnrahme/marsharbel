@@ -75,7 +75,7 @@
       // in the flat cut. Keep the tucked edge clear of the printed chest.
       if (under < .5) {
         const tuck = bell((v - under - .035) / .063) * ease(pit - .064, pit, x);
-        w += tuck * (.016 - .039 * loose * (1 - arm));
+        w += tuck * (.026 - .071 * loose * (1 - arm));
       }
       const a = Math.atan(slope) - Math.atan(fall);
       const sleeve = ease(pit - .046, pit + .02, x) * ease(pivot - .04, pivot + .09, v);
@@ -219,11 +219,10 @@ void main(){
   exact+=vec3(sin(uYaw),0.,cos(uYaw))*side*.0002;
   float matchPhoto=uLay.w*mix(field,1.,uCam.w);
   p=uPeg.xyz+mix(p-uPeg.xyz,exact,matchPhoto)*uPeg.w;
-  uv=vec2(side>0.?at.x:1.-at.x,at.y);vp=p;vn=nn;ve=T;vl=1.-rise(.11,.24,abs(at.x-.5));
-  if(uForm.z==.03&&uForm.w<.6)vl=1.;
-  vl*=rise(.09,.22,at.y)*(1.-rise(.53,.73,at.y));gl_Position=seen(p);
+  uv=vec2(side>0.?at.x:1.-at.x,at.y);vp=p;vn=nn;ve=T;vl=field;
+  gl_Position=seen(p);
 }`, LIGHT + `
-in vec2 uv;in vec3 vp,vn;in float ve,vl;uniform sampler2D uPhoto,uGrain;uniform vec4 uForm,uTone,uLay;uniform vec2 uGrip;uniform vec3 uBare;uniform float uFringe;out vec4 o;
+in vec2 uv;in vec3 vp,vn;in float ve,vl;uniform sampler2D uPhoto;uniform vec4 uTone;uniform vec2 uGrip;uniform vec3 uBare;uniform float uFringe;out vec4 o;
 void main(){
   vec4 t=texture(uPhoto,uv,-.7);
   float a=texture(uPhoto,uv).a;
@@ -236,22 +235,16 @@ void main(){
     vec3 n=normalize(vn),e=normalize(uCam.xyz-vp);float inside=step(dot(n,e),-.02);n*=1.-2.*inside;
     n=normalize(n+vec3(sin(w.x),sin(w.y),0.)*.018*near);
     float nl=dot(n,uL),sh=shade(vp+n*.012,.008),turn=clamp(1.-abs(dot(n,e)),0.,1.);
-    vec3 key=uSun*vec3(1.08,1.,.88)*(.25+.75*sh)*max(0.,nl*.78+.2);
-    vec3 amb=mix(uGround,uSky,n.y*.5+.5);
-    float lamp=mix(rise(.62,-.46,vp.x),1.,uDay);
-    vec3 light=amb+(.27+.73*lamp)*key+uSun*sh*max(0.,-nl)*uForm.z;
-    light+=vec3(.015,.065,.23)*(1.-lamp);
-    light=mix(light,vec3(.98,.94,.89),.23+.20*rise(.15,1.3,-vp.z));
-    float hem=1.-rise(.04,.55,ve);
-    vec3 r=c*sqrt(max(light,vec3(.32)))*(1.-.05*hem-.11*inside);
-    r+=vec3(1.,.87,.64)*(.023*hem+.045*turn*turn);
-    r=mix(r,c,vl*.7*(1.-inside)*rise(.54,.94,abs(dot(n,e)))*rise(-.5,-.04,vp.z));
+    // One white balance in every pose. The lamp, folds, self-shadow and cotton
+    // edge change the exposure only. Protect the print and avoid channel clipping.
+    float hem=1.-rise(.035,.48,ve);
+    float relief=.31*(nl-uL.z)-.132*(1.-sh)-.065*turn-.082*inside;
+    float rim=hem*rise(.5,.10,c.r)*mix(.135,.08,uDay)*rise(.84,.34,uv.y);
+    float luma=uTone.x*(.998+relief*(1.-.92*vl)*(1.-uCam.w)+rim);
+    vec3 colour=c*vec3(1.,.992,.978);
+    vec3 cloth=colour*min(max(luma,.55),1./max(.01,max(colour.r,max(colour.g,colour.b))));
     float h=abs(abs(uv.x-.5)-uGrip.y);
     float contact=rise(.029,.008,h)*rise(.068,.032,uv.y-uGrip.x);
-    float rim=(1.-uDay)*rise(.31,.006,ve)*rise(.71,.36,uv.y)*rise(.47,.16,c.r);
-    vec3 cloth=mix(r*uTone.x,c,uLay.w);
-    cloth+=rim*vec3(.185,.112,.052)*(.72+.28*lamp);
-    cloth+=(1.-uDay)*(1.-uLay.w)*rise(.31,.56,abs(vp.x))*vec3(.07,.06,.055);
     o=vec4(cloth*(1.-.34*contact),(uFringe>.5?b/.55:1.)*stay);
   }
 }`];
@@ -328,8 +321,8 @@ void main(){
     vec2 cone=(at+vec2(.026,-.018))*vec2(1.93,1.53);
     pool=1.-rise(.86,1.19,length(cone));
     float stoneLight=dot(c,vec3(.33,.51,.16));
-    vec3 amber=vec3(.68,.526,.358)+vec3(.532,.568,.605)*stoneLight;
-    amber+=vec3(.068,.044,.025)*rise(.53,-.12,at.x);
+    vec3 amber=vec3(.646,.465,.244)+vec3(.534,.523,.413)*stoneLight;
+    amber+=vec3(.077,.051,.019)*rise(.53,-.12,at.x);
     c=mix(c,amber,pool);
   }
   vec2 ray=(s*2.-1.-uLens.zw)/uLens.xy;
@@ -743,7 +736,7 @@ void main(){
     function cloths(cast_, fringe) {
       items.forEach(g => {
         if (!shown(g) || !g.visible) return;
-        const k = KINDS[g.kind], dim = 1 - (garden ? .07 : .107) * g.edge;
+        const k = KINDS[g.kind], dim = 1 - (garden ? .063 : .084) * g.edge;
 
         gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, g.tex); if (g.fresh) { ghosts(g); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, g.net.nx, g.net.ny, gl.RGBA, gl.FLOAT, g.p); g.fresh = false; }
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, g.net.edge);
