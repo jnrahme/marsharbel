@@ -107,11 +107,11 @@ test('the piece that is shown on a model leaves the stand, so nothing looks out 
   await section.locator('.collection-flip').click(); await expect(section).not.toHaveClass(/is-photo/); await wears(at, 'pants/charbel', 1); expect(await hangs()).toBe(true); await at.end();
 });
 
-test('the meadow goes over into the evening without a bright line, and its sky begins without an edge', async ({}, info) => {
+test('the limestone joins the evening without a bright line, including when the rail falls back', async ({}, info) => {
   const at = await open(info, WIDE, 'kids'), { section, page } = at; await expect(section).toHaveClass(/is-live/, { timeout: 15000 });
   const seam = () => section.evaluate(e => Math.round(e.getBoundingClientRect().bottom)); await expect.poll(async () => { await section.evaluate(e => scrollBy({ top: e.getBoundingClientRect().bottom - 400, behavior: 'instant' })); await page.waitForTimeout(500); return seam(); }, { message: 'the page has come to rest', timeout: 10000 }).toBe(400);
   const shot = await page.screenshot({ clip: { x: 10, y: 330, width: 40, height: 150 } }); expect(await seam(), 'and stays there').toBe(400); const rows = await page.evaluate(async url => { const i = new Image(); i.src = url; await i.decode(); const c = document.createElement('canvas'); c.width = 1; c.height = i.height; const pen = c.getContext('2d'); pen.drawImage(i, 0, 0, 1, i.height); const d = pen.getImageData(0, 0, 1, i.height).data; return Array.from({ length: i.height }, (_, y) => .2126 * d[y * 4] + .7152 * d[y * 4 + 1] + .0722 * d[y * 4 + 2]); }, 'data:image/png;base64,' + shot.toString('base64'));
-  const meadow = Math.max(...rows.slice(0, 40)); expect(Math.max(...rows.slice(40)), rows.map(Math.round).join(' ')).toBeLessThan(meadow + 6); expect(Math.max(...rows.slice(-20))).toBeLessThan(60);
+  const wall = Math.max(...rows.slice(0, 40)); expect(Math.max(...rows.slice(40)), rows.map(Math.round).join(' ')).toBeLessThan(wall + 6); expect(Math.max(...rows.slice(-20))).toBeLessThan(60);
   expect(await section.evaluate(e => { const above = e.previousElementSibling; above.classList.remove('is-live'); return [getComputedStyle(e).backgroundImage.includes('gradient(' + getComputedStyle(above).backgroundColor), above.id]; })).toEqual([true, 'clothing']); await at.end();
 });
 
@@ -198,13 +198,50 @@ test('from near the cloth shows its own print, not what hangs behind it', async 
   }
 });
 
-test('Firefox draws the same stand and the same canopy', async ({}, info) => {
-  test.skip(!fs.existsSync(firefox.executablePath()), 'needs the Firefox of Playwright'); test.setTimeout(90_000);
-  for (const [hash, top] of [['clothing', .08], ['kids', .10]]) { // The post and the roof stand here, above every garment.
-      const look = async by => { const at = await open(info, WIDE, hash, { by, before: atRest }); await expect(at.section).toHaveClass(/is-live/, { timeout: 15000 }); await at.page.waitForTimeout(2500); const png = (await at.page.screenshot()).toString('base64');
-        const c = await at.section.evaluate(async (e, { png, top }) => { const img = new Image(); img.src = 'data:image/png;base64,' + png; await img.decode(); const c = document.createElement('canvas'); c.width = 40; c.height = 40; const s = e.querySelector('.collection-stage').getBoundingClientRect(), q = img.naturalWidth / innerWidth, w = s.width * .5; c.getContext('2d').drawImage(img, (s.left + s.width / 2 - w / 2) * q, Math.max(0, s.top + s.height * top) * q, w * q, s.height * .16 * q, 0, 0, 40, 40); return [...c.getContext('2d').getImageData(0, 0, 40, 40).data]; }, { png, top }); await at.end(); return c; };
-      const [a, b] = [await look(browser), await withBrowser(firefox, look)]; let far = 0; for (let i = 0; i < a.length; i += 4) if (Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2])) > 48) far++;
-      expect(far / 1600, hash).toBeLessThan(.06);
+for (const engine of [firefox, webkit]) test(engine.name() + ' draws the same rail and linen line as Chromium', async ({}, info) => {
+  test.skip(!fs.existsSync(engine.executablePath()), 'browser unavailable');
+  test.setTimeout(90000);
+  for (const [hash, top] of [['clothing',.08],['kids',.03]]) {
+    const look = async by => {
+      const at = await open(info, WIDE, hash, {by, before:atRest});
+      try {
+        await expect(at.section).toHaveClass(/is-live/, {timeout:15000});
+        await expect(at.section.locator('canvas')).toHaveCSS('opacity','1');
+        await expect.poll(async () => (await seen(at)).length).toBe(hash === 'kids' ? 7 : 5);
+        await at.page.keyboard.press('Shift');
+        await at.section.evaluate(e => scrollBy({top:e.getBoundingClientRect().top,behavior:'instant'}));
+        // WebKit can reposition a deep link during capture. Use the stage itself
+        // as the origin, so a returning strip cannot change the sampled rows.
+        const png = (await at.section.locator('.collection-stage').screenshot()).toString('base64');
+        return await at.section.evaluate(async (e, {png,top}) => {
+          const img = new Image(); img.src='data:image/png;base64,'+png; await img.decode();
+          const c=document.createElement('canvas'), s=e.querySelector('.collection-stage').getBoundingClientRect();
+          const q=img.naturalWidth/s.width, w=s.width*.5;
+          // Compare area averages, independent of each browser's drawImage downsampler.
+          c.width=img.naturalWidth; c.height=img.naturalHeight;
+          const ctx=c.getContext('2d');
+          ctx.drawImage(img,0,0);
+          const data = ctx.getImageData(0,0,c.width,c.height).data, result = [];
+          const x0 = img.naturalWidth/4, y0 = img.naturalHeight*top;
+          for (let row=0; row<40; row++) for (let col=0; col<40; col++) {
+            const sum = [0,0,0,0];
+            for (let j=0; j<4; j++) for (let i=0; i<8; i++) {
+              const x=Math.floor(x0+(col+(i+.5)/8)*w*q/40);
+              const y=Math.floor(y0+(row+(j+.5)/4)*s.height*.16*q/40);
+              for (let k=0; k<3; k++) sum[k]+=data[(y*c.width+x)*4+k]/32;
+            }
+            result.push(...sum);
+          }
+          return result;
+        },{png,top});
+      } finally { await at.end(); }
+    };
+    const a = await look(browser), b = await withBrowser(engine,look);
+    let far=0;
+    for(let i=0;i<a.length;i+=4)
+      if(Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]))>48) far++;
+    console.log(engine.name(),hash,'material differences',far,'of 1600');
+    expect(far/1600,hash).toBeLessThan(.06);
   }
 });
 
@@ -252,11 +289,14 @@ test('nothing is drawn while the photograph of the page is shown instead', async
   free(); await wears(at, 'high-neck/iron'); await expect(section).toHaveClass(/is-live/); const then = await page.evaluate(() => window.drawn); await page.waitForTimeout(500); expect(await page.evaluate(() => window.drawn)).toBeGreaterThan(then); await at.end();
 });
 
-for (const how of ['ended twice', 'the card is lost']) test(`${how} before the meadow has come: no flowers are asked for`, async ({}, info) => {
-  let free, asked = 0, waiting = 0; const held = new Promise(go => { free = go; });
-  const at = await open(info, WIDE, 'kids', { routes: { '**/garden/garden-*.webp': async r => { waiting++; await held; await r.continue(); }, '**/garden/flowers.webp': r => { asked++; return r.continue(); } } }), { section, page } = at;
-  await expect.poll(() => waiting, { timeout: 10000 }).toBe(1); await section.evaluate((e, how) => { const w = e.wardrobe; if (how === 'ended twice') { w.destroy(); w.destroy(); } else e.querySelector('canvas').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext(); }, how);
-  await expect(section.locator('canvas')).toHaveCount(0); free(); await page.waitForTimeout(1200); expect(asked).toBe(0); expect(at.errors).toEqual([]); await at.end();
+for (const how of ['ended twice', 'the card is lost']) test(`${how} before the stone arrives: the late background makes no further uploads`, async ({}, info) => {
+  let free, waiting = 0; const held = new Promise(go => { free = go; });
+  const at = await open(info, WIDE, 'kids', { routes: { '**/garden/stone.webp': async r => { waiting++; await held; await r.continue(); } } }), { section, page } = at;
+  await expect.poll(() => waiting, { timeout: 10000 }).toBe(1); await section.evaluate((e, how) => { const gl = e.querySelector('canvas').getContext('webgl2'), send = gl.texImage2D;
+    window.late = 0;
+    gl.texImage2D = function(...args) { window.late++; return send.apply(this, args); };
+    const w = e.wardrobe; if (how === 'ended twice') { w.destroy(); w.destroy(); } else e.querySelector('canvas').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext(); }, how);
+  await expect(section.locator('canvas')).toHaveCount(0); free(); await page.waitForTimeout(1200); expect(await page.evaluate(() => window.late)).toBe(0); expect(at.errors).toEqual([]); await at.end();
 });
 
 test('less motion in the middle of a new design leaves no picture behind on the card', async ({}, info) => {
@@ -276,10 +316,6 @@ test('at rest nothing stands there before its picture has come', async ({}, info
   await expect(photo).toHaveCSS('opacity','0');
   expect(await photo.evaluate(e => e.offsetWidth)).toBeGreaterThan(0);
   await at.end();
-});
-
-test('butterflies pass behind the clothes', async () => { // Drawn before every garment, without a mark in the depth: they never lie over a print.
-  const code = fs.readFileSync(path.join(__dirname, '../store-wardrobe.js'), 'utf8'); expect(code.match(/draw\(M\.fly/g)).toHaveLength(1); expect(code.indexOf('draw(M.fly')).toBeLessThan(code.indexOf('put(P.solid, e); solids(); Object.assign(e, PURE)')); expect(code.indexOf('draw(M.fly')).toBeGreaterThan(code.indexOf('gl.disable(gl.DEPTH_TEST); draw(M.flora'));
 });
 
 // Each visit owns one coherent selection, even when the browser restores native controls late.
@@ -347,7 +383,7 @@ test('only a decoded model gets a frame and its messages have an opaque ground',
   await at.end();
 });
 
-test('the pale background covers the last line with 200% type at 320 pixels', async ({}, info) => {
+test('the wall behind the last line keeps contrast with 200% type at 320 pixels', async ({}, info) => {
   const at = await open(info, { ...PHONE, viewport: { width: 320, height: 480 } }, 'clothing');
   await at.page.mouse.wheel(0, 1); // The first user scroll releases the initial link before visiting Kids.
   await at.page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
@@ -355,12 +391,28 @@ test('the pale background covers the last line with 200% type at 320 pixels', as
     const head = at.page.locator('#' + id + ' .collection-heading');
     await head.evaluate(e => e.scrollIntoView({ block: 'end', behavior: 'instant' }));
     await expect(at.page.locator('#' + id)).toHaveClass(/is-live/, { timeout: 10000 });
-    const paper = await head.evaluate(e => {
-      const ground = getComputedStyle(e, '::before');
-      return [ground.backgroundImage, e.getBoundingClientRect().bottom - parseFloat(ground.bottom) - e.lastElementChild.getBoundingClientRect().bottom];
+    await expect(at.page.locator('#' + id + ' canvas')).toHaveCSS('opacity','1');
+    const contrast = await head.evaluate(e => {
+      const sec = e.closest('.collection'), canvas = sec.querySelector('canvas'), box = canvas.getBoundingClientRect();
+      const text = e.lastElementChild, r = text.getBoundingClientRect(), q = canvas.width / box.width;
+      const copy = document.createElement('canvas'); copy.width = 48; copy.height = 5;
+      const ctx = copy.getContext('2d');
+      sec.wardrobe.paint();
+      ctx.drawImage(canvas, (r.left - box.left)*q, (r.bottom - box.top - 26)*q, r.width*q, 26*q, 0,0,48,5);
+      function light([r,g,b]) {
+        const linear = n => n <= 10 ? n/3294.6 : ((n/255+.055)/1.055)**2.4;
+        return .2126*linear(r) + .7152*linear(g) + .0722*linear(b) + .05;
+      }
+      const data = ctx.getImageData(0,0,48,5).data;
+      const type = light(getComputedStyle(text).color.match(/[0-9]+/g).map(Number));
+      const values = [];
+      for (let i=0; i<data.length; i+=4) {
+        const bg = light(data.slice(i,i+3));
+        values.push(Math.max(type/bg, bg/type));
+      }
+      return Math.min(...values);
     });
-    expect(paper[0]).toContain('gradient');
-    expect(paper[1]).toBeGreaterThanOrEqual(56);
+    expect(contrast, id).toBeGreaterThan(4.5);
   }
   await at.end();
 });
@@ -507,7 +559,9 @@ test('both stands reduce cloth work on long frames and recover', async ({}, info
   await at.page.mouse.wheel(0, 1);
   await at.page.evaluate(() => scrollBy({ top: document.querySelector('#kids').getBoundingClientRect().top - innerHeight / 2, behavior: 'instant' }));
   await expect(at.page.locator('#kids')).toHaveClass(/is-live/, { timeout: 10000 });
-  const work = () => at.page.locator('.collection').evaluateAll(els => els.map(e => e.wardrobe.state.busy));
+  const work = () => at.page.locator('.collection').evaluateAll(els => els.map(e => {
+    e.wardrobe.push(1); return e.wardrobe.state.busy;
+  }));
   await at.page.evaluate(() => { window.slowStand = true; });
   await expect.poll(work).toEqual([true, true]);
   await at.page.evaluate(() => { window.slowStand = false; });
@@ -518,18 +572,18 @@ test('both stands reduce cloth work on long frames and recover', async ({}, info
 // Measure the pixels drawn by the real programs. Source windows are in the reviewed
 // photographs, not renderer UVs, shader uniforms or the selected image in the DOM.
 const studies = {
-  denim: [1, .202, .797, .085, .96],
-  crew: [1, .166, .834, .085, .96],
-  'high-neck': [.94, .17, .832, .085, .96],
-  pants: [.93, .036, .965, .1, .62],
-  caps: [.4, .16, .851, 0, 1],
-  baby: [.8, .067, .932, .07, .80],
-  toddler: [.8, .129, .869, .075, .84]
+  denim: [1, .202, .797, .085, 1.19],
+  crew: [1, .166, .834, .085, 1.19],
+  'high-neck': [.94, .17, .832, .085, 1.24],
+  pants: [.93, .036, .965, .1, .87],
+  caps: [.43, .16, .851, .127, .74],
+  baby: [.8, .067, .932, 0, .78],
+  toddler: [.8, .129, .869, 0, .88]
 };
-async function measurePrint(at, piece, design, view, crop, rear = 0, composed = false) {
+async function measurePrint(at, piece, design, view, crop, composed = false) {
   const shot = composed && (await at.page.screenshot({ animations: 'disabled' })).toString('base64');
   const src = fs.readFileSync(path.join(__dirname, '../media/store/collection', [piece, design, view].join('-') + '.webp')).toString('base64');
-  return at.section.evaluate(async (el, { piece, crop, rear, spec, src, shot, view }) => {
+  return at.section.evaluate(async (el, { piece, crop, spec, src, shot, view }) => {
     const ref = new Image();
     ref.src = 'data:image/webp;base64,' + src;
     await ref.decode();
@@ -555,9 +609,12 @@ async function measurePrint(at, piece, design, view, crop, rear = 0, composed = 
     };
     const canvas = el.querySelector('canvas'), box = canvas.getBoundingClientRect(), stage = el.querySelector('.collection-stage').getBoundingClientRect();
     const q = canvas.width / box.width, garden = el.id === 'kids', phone = innerWidth < 600;
-    const [size, top, bottom, drop, wide] = spec, hat = piece === 'caps', high = (bottom - top) * size;
-    const span = Math.max((hat ? .91 : high + (garden ? .62 : .235)) / stage.height, wide / stage.width);
-    const mid = hat ? -.216 : -(drop + high / 2) + (garden ? .20 : .045);
+    const [size, top, bottom, drop, wide] = spec, high = (bottom - top) * size;
+    const reserve = phone && ['pants','toddler','crew','high-neck'].includes(piece) ? 56 : 0;
+    const margin = garden ? .118 : .082;
+    const length = reserve ? high + drop + margin : high + (garden ? .145 : .258);
+    const span = Math.max(length / (stage.height - reserve), wide / stage.width);
+    const mid = reserve ? (margin - drop - high - span * reserve) / 2 : -(drop + high / 2) + (garden ? .028 : .034);
     const centreX = stage.left - box.left + stage.width / 2 + (!garden && innerWidth > 860 ? box.width * .028 : 0);
     const centreY = stage.top - box.top + stage.height / 2;
     const lens = 1.02 * Math.min(stage.height / 1.23, stage.width) * 3.6 * (phone ? 1.02 : 1);
@@ -568,11 +625,10 @@ async function measurePrint(at, piece, design, view, crop, rear = 0, composed = 
     if (shot) { page.src = 'data:image/png;base64,' + shot; await page.decode(); }
     const screen = shot ? read(page, page.width, page.height) : read(canvas, canvas.width, canvas.height);
     const dpi = page.width / innerWidth, cam = el.wardrobe.state.cam;
-    const reverse = Math.cos(el.wardrobe.state.items.find(g => g[1] === piece + '/' + el.querySelector('.collection-stage img').dataset.pattern)?.[2]) < 0;
     // Project the independent source windows onto the composited page, including
     // the DOM controls, caption and heading. The model is an 0.8 aspect print
     // within a paper frame. Deliberately never read its CSS transform.
-    function onPage(u, v, depth) {
+    function onPage(u, v) {
       if (view === 'model') {
         const h = stage.height * .88, w = h * .8, length = Math.max(h - 48, w - 28);
         const zoom = el.querySelector('.is-enlarged'), a = (zoom ? -.8 : -1.2) * Math.PI / 180;
@@ -581,33 +637,23 @@ async function measurePrint(at, piece, design, view, crop, rear = 0, composed = 
         return [stage.left + stage.width / 2 + scale * (x * Math.cos(a) - y * Math.sin(a)),
           stage.top + stage.height * .04 + pivot + scale * (x * Math.sin(a) + y * Math.cos(a)), length * scale];
       }
-      if (hat) {
-        const scale = lens / (cam.z - depth);
-        return [box.left + centreX + (u - .5) * size * scale,
-          box.top + centreY + (cam.y + .311 + (v - .5) * size + depth * .035) * scale, size * scale];
-      }
-      const [x, y] = el.wardrobe.where(reverse ? 1-u : u, v);
-      const seam = ({ denim: .024, crew: .022, 'high-neck': .016, pants: .021, baby: .012, toddler: .014 })[piece] * size;
-      const k = cam.z / (cam.z - seam);
-      return [box.left + centreX + (x - centreX) * k, box.top + centreY + (y - centreY) * k, size * lens / (cam.z - seam)];
+      const scale = lens / (cam.z - .0002);
+      return [box.left + centreX + (u - .5) * size * scale,
+        box.top + centreY + (cam.y + drop + (v - top) * size) * scale, size * scale];
     }
     const [left, up, right, down] = crop;
-    const angle = rear * 2 * Math.PI / 7, facing = rear ? -1 : 1;
     const points = [];
     for (let j = 0; j < 20; j++) for (let i = 0; i < 26; i++) {
       const u = left + (right - left) * (i + .5) / 26, v = up + (down - up) * (j + .5) / 20;
-      const x = (u - .5) * size * facing;
-      const depth = hat ? .156 * Math.sqrt(Math.max(0, 1 - ((.65 - v) / .472) ** 2.78 - (u - .5) ** 2 / .198)) - .08 : (garden ? .011 : .021) * facing;
       if (shot) {
-        const [x, y, scale] = onPage(u, v, depth), r = Math.max(1, scale * dpi * (right-left) / 52);
+        const [x, y, scale] = onPage(u, v), r = Math.max(1, scale * dpi * (right-left) / 52);
         const sample = x => photo(x * 1080, v * 1080, r * 1080 / (scale * dpi));
         points.push([x * dpi, y * dpi, r, sample(u), sample(1-u)]);
         continue;
       }
-      const z = .8 * (Math.cos(angle) - 1) + depth * Math.cos(angle) - x * Math.sin(angle);
-      const scale = q * lens / (span * lens - z);
-      const X = q * centreX + scale * ((.80 + depth) * Math.sin(angle) + x * Math.cos(angle));
-      const Y = q * centreY + scale * (hat ? mid + .175 + (v - .5) * size + depth * .035 : mid + drop + (v - top) * size);
+      const scale = q * lens / (span * lens - .0002);
+      const X = q * centreX + scale * (u - .5) * size;
+      const Y = q * centreY + scale * (mid + drop + (v - top) * size);
       const r = Math.max(1, scale * size * (right - left) / 52), sample = x => photo(x * 1080, v * 1080, r * 1080 / (scale * size));
       points.push([X, Y, r, sample(u), sample(1 - u)]);
     }
@@ -620,12 +666,9 @@ async function measurePrint(at, piece, design, view, crop, rear = 0, composed = 
         for (let k = 0; k < 3; k++) {
           const mean = side => pairs.reduce((sum, p) => sum + p[side][k], 0) / pairs.length;
           const actual = mean(0), expected = mean(1);
-          // Rear garments can be shaded by the front row. Check their fabric
-          // colour within that range and measure the actual print against plain cloth.
-          const light = rear ? Math.max(.78, Math.min(1.05, actual / expected)) : 1;
           for (const [screen, src] of pairs) {
             const a = screen[k] - actual, b = src[k] - expected;
-            total += Math.abs(screen[k] - src[k] * light);
+            total += Math.abs(screen[k] - src[k]);
             aa += a * a; bb += b * b; ab += a * b;
           }
         }
@@ -636,7 +679,7 @@ async function measurePrint(at, piece, design, view, crop, rear = 0, composed = 
       return { error: +best.error.toFixed(2), correlation: +best.correlation.toFixed(2) };
     }
     return { ...compare(3), flipped: compare(4).error };
-  }, { piece, rear, crop, spec: studies[piece], src, shot, view });
+  }, { piece, crop, spec: studies[piece], src, shot, view });
 }
 
 for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
@@ -652,8 +695,8 @@ for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
     ]],
     ['kids', [
       ['baby', 'found', 'front', [.40, .22, .60, .50]],
-      ['baby', 'love', 'back', [.44, .222, .56, .348], 0, -3],
-      ['baby', 'always', 'back', [.445, .223, .555, .345], 0, 3],
+      ['baby', 'love', 'back', [.44, .222, .56, .348], 1],
+      ['baby', 'always', 'front', [.4, .22, .6, .50]],
       ['baby', 'always', 'back', [.437, .22, .563, .35], 1],
       ['toddler', 'love', 'front', [.39, .28, .61, .595]],
       ['toddler', 'love', 'back', [.425, .29, .575, .438], 1],
@@ -664,20 +707,18 @@ for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
     const at = await open(info, size, hash, { before: atRest }), { section } = at;
     await expect(section).toHaveClass(/is-live/, { timeout: 12000 });
     await expect(section.locator('canvas')).toHaveCSS('opacity', '1');
-    for (const [piece, design, view, crop, turns = 0, rear = 0] of list) {
-      if (!rear) {
-        await section.locator('button[data-piece="' + piece + '"]').evaluate(b => b.click());
-        await section.locator('select').selectOption(design);
-        for (let i = 0; i < turns; i++) await section.locator('.collection-flip').evaluate(b => b.click());
-        await wears(at, piece + '/' + design, turns ? 1 : 0);
-        await expect(section.locator('.collection-stage img')).toHaveAttribute('data-view', view);
-      } else await expect.poll(() => seen(at)).toContain(piece + '/' + design);
+    for (const [piece, design, view, crop, turns = 0] of list) {
+      await section.locator('button[data-piece="' + piece + '"]').evaluate(b => b.click());
+      await section.locator('select').selectOption(design);
+      for (let i = 0; i < turns; i++) await section.locator('.collection-flip').evaluate(b => b.click());
+      await wears(at, piece + '/' + design, turns ? 1 : 0);
+      await expect(section.locator('.collection-stage img')).toHaveAttribute('data-view', view);
       await section.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
-      const value = await measurePrint(at, piece, design, view, crop, rear);
-      const title = [piece, design, view, rear, JSON.stringify(value)].join(' ');
+      const value = await measurePrint(at, piece, design, view, crop);
+      const title = [piece, design, view, JSON.stringify(value)].join(' ');
       console.log(title);
-      expect.soft(value.error, title).toBeLessThan(rear ? 22 : 16);
-      expect.soft(value.correlation, title).toBeGreaterThan(rear ? .65 : .80);
+      expect.soft(value.error, title).toBeLessThan(12);
+      expect.soft(value.correlation, title).toBeGreaterThan(.85);
       if (piece === 'high-neck' && view === 'front' || piece === 'caps' || piece === 'toddler' && design === 'found') expect.soft(value.error + 2, title).toBeLessThan(value.flipped);
     }
     expect(at.errors).toEqual([]);
@@ -685,92 +726,77 @@ for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
   });
 }
 
-// Capture the actual GL output before the browser composites the header and controls.
-async function swatch(section, [x, y, w, h]) {
-  return section.evaluate((e, [x, y, w, h]) => {
-    const canvas = e.querySelector('canvas'), r = canvas.getBoundingClientRect(), stage = e.querySelector('.collection-stage').getBoundingClientRect();
-    const copy = document.createElement('canvas'), scale = canvas.width / r.width;
-    copy.width = 128; copy.height = 48;
-    const ctx = copy.getContext('2d');
-    const cx = stage.left - r.left + stage.width * .5 + (e.id === 'clothing' && innerWidth > 860 ? r.width * .028 : 0);
-    e.wardrobe.paint();
-    ctx.drawImage(canvas, (cx + stage.height * x) * scale, (stage.top - r.top + stage.height * y) * scale, stage.height * w * scale, stage.height * h * scale, 0, 0, 128, 48);
-    return [...ctx.getImageData(0, 0, 128, 48).data];
-  }, [x, y, w, h]);
-}
-const countPixels = (data, matches) => {
-  let count = 0;
-  for (let i = 0; i < data.length; i += 4) if (matches(data[i], data[i + 1], data[i + 2], i)) count++;
-  return count;
-};
-
 for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
-  test(`the sewn canopy and soft flowers are visible on ${label}`, async ({}, info) => {
-    let release;
-    const held = new Promise(go => { release = go; });
-    const at = await open(info, size, 'kids', { before: atRest, routes: { '**/garden/flowers.webp': async r => { await held; await r.continue(); } } });
-    const { section } = at;
-    await expect.poll(async () => (await seen(at)).length, { timeout: 10000 }).toBe(7);
-    const roof = await swatch(section, [-.30, .09, .60, .19]);
-    const canvas = countPixels(roof, (r, g, b) => r > 148 && r - g > 37 && r - b > 48);
-    expect.soft(canvas).toBeGreaterThan(800);
-    const meadow = [-.47, .84, .94, .18], before = await swatch(section, meadow);
-    release();
-    await expect.poll(async () => {
-      const after = await swatch(section, meadow);
-      return countPixels(after, (r, g, b, i) => Math.abs(r - before[i]) + Math.abs(g - before[i + 1]) + Math.abs(b - before[i + 2]) > 68);
-    }).toBeGreaterThan(250);
-    // Replace solitary blooms with the full spray in the instance buffer.
-    // The extra silhouette must be visible in this viewport.
-    const different = await section.evaluate(e => {
-      const c = e.querySelector('canvas'), gl = c.getContext('webgl2');
-      const draw = gl.drawElementsInstanced, photo = document.createElement('canvas');
-      photo.width = 600; photo.height = 300;
-      const ctx = photo.getContext('2d', { willReadFrequently:true });
-      function sample() {
-        e.wardrobe.paint();
-        ctx.drawImage(c,0,c.height/2,c.width,c.height/2,0,0,600,300);
-        return ctx.getImageData(0,0,600,300).data;
+  test('the wooden pegs touch both shoulders and the sun casts a shadow on ' + label, async ({}, info) => {
+    const at = await open(info, size, 'kids', { before: atRest });
+    try {
+      await expect.poll(async () => (await seen(at)).length).toBe(7);
+      for (const [piece, distance, top] of [['baby', .16, .067], ['toddler', .18, .129]]) {
+        await at.section.locator('button[data-piece="' + piece + '"]').click();
+        await wears(at, piece + '/always');
+        const samples = await at.section.evaluate(async (e, [distance, top]) => {
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+          const api = e.wardrobe, canvas = e.querySelector('canvas'), q = canvas.width / canvas.getBoundingClientRect().width;
+          const c = document.createElement('canvas');
+          c.width = canvas.width; c.height = canvas.height;
+          const ctx = c.getContext('2d', {willReadFrequently:true});
+          api.paint();
+          ctx.drawImage(canvas, 0, 0);
+          const anchors = [-1, 1].map(dir => {
+            const [x, y] = api.where(.5 + distance * dir, top);
+            const col = ctx.getImageData(Math.round(x*q)-1, Math.round(y*q)-8, 3, 17).data;
+            let wood = 0;
+            for (let i=0; i<col.length; i+=4) if (col[i] - col[i+2] > 55 && col[i]>100) wood++;
+            return wood;
+          });
+          // Compare the same wall pixels with and without the cast silhouettes.
+          // Keep depth and lighting intact so the measured change comes from the wall.
+          const gl = canvas.getContext('webgl2'), draw = gl.drawElements;
+          const [x,y] = api.where(.5,.65), [left,up] = api.where(.34,.52);
+          const w = Math.round((x-left)*2*q), h = Math.round((y-up)*q);
+          const patch = () => ctx.getImageData(Math.round(x*q),Math.round(y*q),w,h).data;
+          const shadowed = patch();
+          gl.drawElements = function(...args) {
+            if (!gl.getParameter(gl.FRAMEBUFFER_BINDING)) return draw.apply(this,args);
+            gl.colorMask(false,false,false,false);
+            try { return draw.apply(this,args); }
+            finally { gl.colorMask(true,true,true,true); }
+          };
+          try {
+            api.paint(); ctx.drawImage(canvas,0,0);
+            const lit = patch();
+            let count = 0;
+            for (let i=1; i<lit.length; i+=4) if (lit[i] - shadowed[i] > 20) count++;
+            return { anchors, shadow:count/(w*h) };
+          } finally { gl.drawElements=draw; api.paint(); }
+        }, [distance,top]);
+        console.log('fastenings', label, piece, samples);
+        expect.soft(Math.min(...samples.anchors)).toBeGreaterThan(22);
+        expect.soft(samples.shadow).toBeGreaterThan(.035);
       }
-      const original = sample();
-      gl.drawElementsInstanced = function (mode,count,type,offset,n) {
-        if (n >= 30) {
-          const seeds = new Float32Array(n*4);
-          gl.bindBuffer(gl.ARRAY_BUFFER, gl.getVertexAttrib(4,gl.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING));
-          gl.getBufferSubData(gl.ARRAY_BUFFER,0,seeds);
-          for (let i=3; i<seeds.length; i+=4) if (seeds[i] >= 4) seeds[i] -= 4;
-          gl.bufferSubData(gl.ARRAY_BUFFER,0,seeds);
-          gl.drawElementsInstanced = draw;
-        }
-        return draw.apply(this,arguments);
-      };
-      return sample().reduce((n,x,i) => n + (i%4 === 0 && Math.abs(x-original[i]) > 12),0);
-    });
-    console.log(label,'poppy pixels', different);
-    expect(different).toBeGreaterThan(40);
-    await at.end();
+    } finally { await at.end(); }
   });
 
-  test(`the cap has a closed mesh back and a clear crown on ${label}`, async ({}, info) => {
-    const at = await open(info, size, 'clothing', { before: atRest }), { section } = at;
-    await expect.poll(async () => (await seen(at)).length, { timeout: 10000 }).toBe(5);
-    // With denim selected, the rear of the black cap extends towards the trousers.
-    if (label === 'laptop') {
-      const rear = await swatch(section, [-.536, .385, .055, .067]);
-      expect.soft(countPixels(rear, (r,g,b) => Math.max(r,g,b) < 54)).toBeGreaterThan(5200);
-    }
-    await section.locator('button[data-piece="caps"]').click();
-    await wears(at, 'caps/charbel');
-    await section.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
-    const crown = await swatch(section, [-.021, .35, .042, .029]);
-    expect(countPixels(crown, (r,g,b) => Math.max(r,g,b) > 84)).toBeLessThan(65);
-    await at.end();
+  test('the cap retains the photographed crown, badge and visor on ' + label, async ({}, info) => {
+    const at = await open(info, size, 'trucker-cap', { before: atRest });
+    try {
+      for (const design of ['charbel','crown']) {
+        await at.section.locator('select').selectOption(design);
+        await wears(at, 'caps/' + design);
+        await at.section.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+        for (const crop of [[.36,.217,.64,.299], [.265,.306,.735,.52], [.18,.65,.82,.792]]) {
+          const value = await measurePrint(at, 'caps', design, 'front', crop);
+          expect.soft(value.error, design + ' ' + crop).toBeLessThan(10);
+          if (crop[1] === .306) expect.soft(value.correlation).toBeGreaterThan(.95);
+        }
+      }
+    } finally { await at.end(); }
   });
 }
 
-test('cuffs drop by the body and the light hem stays close to the photographed cloth', async ({}, info) => {
+test('at rest the cuffs and trouser legs have their exact photographed proportions', async ({}, info) => {
   const at = await open(info, WIDE, 'clothing', { before: atRest }), { section } = at;
-  for (const [piece, u, v, ratio] of [['denim', .897, .752, .77], ['crew', .884, .783, .79], ['pants', .699, .91, .69]]) {
+  for (const [piece, u, v] of [['denim', .897, .752], ['crew', .884, .783], ['pants', .699, .91]]) {
     await section.locator('button[data-piece="' + piece + '"]').click();
     await wears(at, piece + '/charbel');
     const width = await section.evaluate(async (e, [u, v]) => {
@@ -778,8 +804,7 @@ test('cuffs drop by the body and the light hem stays close to the photographed c
       const x = (u, v) => e.wardrobe.where(u, v)[0];
       return (x(u, v) - x(1 - u, v)) / (x(.58, .31) - x(.42, .31)) * .08 / (u - .5);
     }, [u, v]);
-    expect(width, piece).toBeLessThan(ratio);
-    expect(width, piece).toBeGreaterThan(.35);
+    expect(width, piece).toBeCloseTo(1, 4);
     if (piece === 'crew') {
       const hem = await measurePrint(at, 'crew', 'charbel', 'front', [.434, .758, .566, .786]);
       expect(hem.error).toBeLessThan(18);
@@ -808,26 +833,37 @@ test('a repeated frame timestamp never empties the jacket hook', async ({}, info
   await at.end();
 });
 
-test('the visor continues out of the sweatband, with a peg under the crown and room beside it', async ({}, info) => {
-  const at = await open(info, WIDE, 'joggers', { before: atRest }), { section } = at;
-  await wears(at, 'pants/charbel');
-  await expect.poll(async () => (await seen(at)).length, { timeout: 10000 }).toBe(5);
-  const settled = () => section.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
-  await settled();
-  // From the joggers, black material must cross every vertical slice from crown to tip,
-  // within the lower edge of the cap. A disconnected or drooping bill leaves daylight.
-  const side = await swatch(section, [.478, .375, .174, .063]), black = (r,g,b) => Math.max(r,g,b) < 71;
-  const columns = Array(128).fill(0);
-  countPixels(side, (r,g,b,i) => { if (black(r,g,b)) columns[i / 4 % 128]++; });
-  expect.soft(Math.min(...columns), 'unbroken visor').toBeGreaterThan(3);
-  const peg = await swatch(section, [.347, .400, .087, .074]);
-  expect.soft(countPixels(peg, (r,g,b) => r > 75 && r < 175 && r > g * 1.45 && b < 73), 'curved cedar support').toBeGreaterThan(410);
-  await section.locator('button[data-piece="caps"]').click(); await wears(at, 'caps/charbel'); await settled();
-  const front = await swatch(section, [0, .475, .28, .016]);
-  const width = countPixels(front, black) / front.length * 4 * .56;
-  expect(width).toBeGreaterThan(.27);
-  expect(width).toBeLessThan(.43);
-  await at.end();
+test('the trouser clips meet the waistband and the cap has its own hook', async ({}, info) => {
+  const at = await open(info, WIDE, 'joggers', { before: atRest });
+  try {
+    const { section } = at;
+    await wears(at,'pants/charbel');
+    await expect.poll(async () => (await seen(at)).length).toBe(5);
+    for (const [piece, positions, top] of [['pants',[.385,.615],.036],['caps',[.5],.16]]) {
+      await section.locator('button[data-piece="' + piece + '"]').click();
+      await wears(at,piece+'/charbel');
+      const spans = await section.evaluate(async (e, [positions, top]) => {
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const canvas = e.querySelector('canvas'), stage = e.querySelector('.collection-stage').getBoundingClientRect();
+        const card = document.createElement('canvas'), ctx = card.getContext('2d', {willReadFrequently:true});
+        card.width=canvas.width; card.height=canvas.height;
+        e.wardrobe.paint(); ctx.drawImage(canvas,0,0);
+        const q=canvas.width/canvas.getBoundingClientRect().width;
+        return positions.map(u => {
+          const [x,y]=e.wardrobe.where(u,top);
+          const w=Math.round(.02*stage.width*q), h=Math.round(.042*stage.height*q);
+          const data=ctx.getImageData(Math.round(q*x-w/2),Math.round(q*y-h),w,h).data;
+          let metal=0;
+          for (let i=0;i<data.length;i+=4) {
+            if (data[i]>130 && data[i+1]>78 && data[i+2]<156 && data[i]>data[i+2]*1.5) metal++;
+          }
+          return metal/(w*h);
+        });
+      },[positions,top]);
+      console.log('hook',piece,spans);
+      expect(Math.min(...spans)).toBeGreaterThan(.07);
+    }
+  } finally { await at.end(); }
 });
 
 // Advance the ordinary solver by 32ms per display frame, independent of host contention.
@@ -839,27 +875,48 @@ function steadyClock() {
     fn(clock);
   });
 }
-test('the settled adult stand breathes in every two seconds, even between gusts', async ({}, info) => {
-  const at = await open(info, WIDE, 'clothing', { before: steadyClock });
-  await wears(at, 'denim/charbel');
-  await expect.poll(async () => (await seen(at)).length, { timeout: 10000 }).toBe(5);
-  const ranges = await at.section.evaluate(async e => {
-    const frame = () => new Promise(requestAnimationFrame);
-    for (let i = 0; i < 100; i++) await frame();
-    const positions = [];
-    for (let i = 0; i < 190; i++) {
-      await frame();
-      positions.push(e.wardrobe.where(.5, .245)[0]);
-    }
-    return positions.slice(62).map((_, i) => {
-      const set = positions.slice(i, i + 63);
-      return Math.max(...set) - Math.min(...set);
-    });
+for (const [hash, count] of [['kids', 7], ['clothing', 5]]) {
+  test('arrival, choice and flip settle within five seconds and stop drawing in ' + hash, async ({}, info) => {
+    const at = await open(info, PHONE, hash, { before:steadyClock });
+    try {
+      await expect.poll(async () => (await seen(at)).length, { timeout:10000 }).toBe(count);
+      const traces = await at.section.evaluate(async e => {
+        const gl = e.querySelector('canvas').getContext('webgl2'), draw = gl.drawElements;
+        let paints = 0;
+        gl.drawElements = function(...args) { paints++; return draw.apply(this,args); };
+        async function trace() {
+          const frame = () => new Promise(requestAnimationFrame);
+          const samples = [];
+          for (let i = 0; i < 166; i++) {
+            await frame();
+            const api = e.wardrobe, state = api.state;
+            samples.push({ paints, x:api.where(.5,.66)[0], y:api.where(.5,.66)[1],
+              turn:state.turnAt, angle:state.items[(state.want%state.items.length+state.items.length)%state.items.length][2], flat:state.flat });
+          }
+          const range = k => Math.max(...samples.map(s=>s[k])) - Math.min(...samples.map(s=>s[k]));
+          return { arrival:samples[0].paints, end:samples.at(-1).paints, limit:samples[150].paints, x:range('x'), y:range('y'), turn:range('turn'), angle:range('angle'), flat:samples.at(-1).flat };
+        }
+        const first = await trace();
+        if (e.id === 'kids') {
+          const select = e.querySelector('select');
+          select.value = 'love'; select.dispatchEvent(new Event('change'));
+        } else e.querySelector('button[data-piece=high-neck]').click();
+        const choice = await trace();
+        e.querySelector('.collection-flip').click();
+        return [first, choice, await trace()];
+      });
+      console.log('motion',hash,JSON.stringify(traces));
+      for (const phase of traces) {
+        expect(phase.end).toBeGreaterThan(phase.arrival);
+        expect(phase.limit).toBe(phase.end);
+        expect(phase.flat).toBe(1);
+      }
+      expect(traces[1].turn).toBeGreaterThan(.75);
+      expect(traces[1].x).toBeGreaterThan(80);
+      expect(traces[2].angle).toBeGreaterThan(3);
+    } finally { await at.end(); }
   });
-  expect(Math.min(...ranges)).toBeGreaterThan(3);
-  expect(Math.max(...ranges)).toBeLessThan(40);
-  await at.end();
-});
+}
 
 test('repeated mouse brushes cannot fold the hem up the chest', async ({}, info) => {
   const at = await open(info, WIDE, 'high-neck-tee', { before: steadyClock });
@@ -953,29 +1010,31 @@ for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
   });
 }
 
-test('the brim crosses behind the laptop glass while the heading stays clear', async ({}, info) => {
-  const at = await open(info, WIDE, 'clothing', { before: atRest }), { section } = at;
-  await expect.poll(async () => (await seen(at)).length, { timeout: 10000 }).toBe(5);
-  const pixels = await section.evaluate(e => {
-    const canvas = e.querySelector('canvas'), bounds = canvas.getBoundingClientRect(), q = canvas.width / bounds.width;
-    const glass = getComputedStyle(e.querySelector('.collection-inner'), '::before');
-    const row = e.querySelector('.collection-choices').getBoundingClientRect(), head = e.querySelector('.collection-heading').getBoundingClientRect();
-    const copy = document.createElement('canvas'); copy.width = 56; copy.height = 114;
-    const ctx = copy.getContext('2d', { willReadFrequently: true });
-    const black = (x, y) => {
-      ctx.drawImage(canvas, (x - bounds.left) * q, (y - bounds.top) * q, 56*q, 114*q, 0, 0, 56, 114);
-      const data = ctx.getImageData(0, 0, 56, 114).data, counts = Array(56).fill(0);
-      for (let i = 0; i < data.length; i += 4) if (Math.max(data[i],data[i+1],data[i+2]) < 64) counts[i/4%56]++;
-      return counts;
-    };
-    e.wardrobe.paint();
-    const right = row.right - parseFloat(glass.marginRight);
-    return [glass.backdropFilter, Math.min(...black(right - 16, row.top)), Math.max(...black(head.right - 56, head.bottom - 114))];
-  });
-  expect(pixels[0]).toContain('blur(16px)');
-  expect(pixels[1], 'brim behind and beyond the glass edge').toBeGreaterThan(5);
-  expect(pixels[2], 'nothing through the words').toBeLessThan(3);
-  await at.end();
+test('the rail and its hangers stop at the heading while the glass remains translucent', async ({}, info) => {
+  const at = await open(info, WIDE, 'clothing', { before: atRest });
+  try {
+    await expect.poll(async () => (await seen(at)).length).toBe(5);
+    const result = await at.section.evaluate(e => {
+      const canvas=e.querySelector('canvas'), bounds=canvas.getBoundingClientRect(), q=canvas.width/bounds.width;
+      const glass=getComputedStyle(e.querySelector('.collection-inner'),'::before');
+      const copy=document.createElement('canvas'), ctx=copy.getContext('2d', {willReadFrequently:true});
+      copy.width=canvas.width; copy.height=canvas.height;
+      const text=e.querySelector('.collection-heading').getBoundingClientRect();
+      const snapshot = () => {
+        e.wardrobe.paint(); ctx.drawImage(canvas,0,0);
+        return ctx.getImageData((text.left-bounds.left)*q, (text.top-bounds.top)*q, (text.width-12)*q, text.height*q).data;
+      };
+      const first=snapshot(), gl=canvas.getContext('webgl2'), draw=gl.drawElements;
+      // Draw the wall alone, preserving the shadow pass. No foreground may cover a word.
+      gl.drawElements=function(...args) {
+        if (args[1] === 6 || gl.getParameter(gl.FRAMEBUFFER_BINDING)) return draw.apply(this,args);
+      };
+      const last=snapshot();gl.drawElements=draw;
+      return [glass.backdropFilter, first.filter((v,i)=>v!==last[i]).length];
+    });
+    expect(result[0]).toContain('blur(16px)');
+    expect(result[1]).toBe(0);
+  } finally { await at.end(); }
 });
 
 test('a laptop with double type stacks both stands between the heading and choices', async ({}, info) => {
@@ -1125,9 +1184,11 @@ for (const [device, size] of [['phone', PHONE], ['laptop', WIDE]]) for (const ca
       await section.evaluate(e => scrollBy({ top: e.getBoundingClientRect().top - innerHeight * 1.25, behavior: 'instant' }));
       await expect.poll(() => requests.has('crew-charbel-front.webp')).toBe(true);
       expect(requests.has('store-wardrobe.js')).toBe(true);
-      expect([...requests].filter(f => /^(toddler-|garden-|flowers)/.test(f))).toEqual([]);
+      expect(requests.has('alcove.webp')).toBe(true);
+      expect([...requests].filter(f => /^(toddler-|stone)/.test(f))).toEqual([]);
       await page.locator('#kids').evaluate(e => scrollBy({ top: e.getBoundingClientRect().top - innerHeight * 1.25, behavior: 'instant' }));
       await expect.poll(() => requests.has('baby-still-back.webp')).toBe(true);
+      expect(requests.has('stone.webp')).toBe(true);
       // A lazy page photo needs its layout box, even when the canvas is ready first.
       for (const id of ['clothing','kids']) {
         const stage = page.locator('#' + id + ' .collection-stage');
@@ -1189,7 +1250,7 @@ for (const width of [320,390,1366]) for (const hash of width === 1366 ? ['clothi
         if (view !== 'model') await wears(at, piece + '/' + design, flips ? 1 : 0);
         await expect(section).toHaveClass(/is-live/);
         const check = async zoom => {
-          const result = await measurePrint(at, piece, design, view, crop, 0, true);
+          const result = await measurePrint(at, piece, design, view, crop, true);
           console.log(name, zoom, result);
           expect.soft(result.error, name).toBeLessThan(22);
           if (piece !== 'pants' || view !== 'back') expect.soft(result.correlation, name).toBeGreaterThan(.70);
@@ -1336,57 +1397,34 @@ for (const engine of [firefox, chromium]) test('returning phone strip hides real
   });
 });
 
-test('each hook turns independently and the hanger shades only the shoulder', async ({}, info) => {
-  const at = await open(info, WIDE, 'kids', { before: atRest });
+test('the two pegs shade the shoulder and leave the print untouched', async ({}, info) => {
+  const at=await open(info,WIDE,'kids',{before:atRest});
   try {
-    await expect.poll(async () => (await seen(at)).length, { timeout:12000 }).toBe(7);
-    const pixels = await at.section.evaluate(e => {
-      const api = e.wardrobe, canvas = e.querySelector('canvas'), gl = canvas.getContext('webgl2');
-      const copy = document.createElement('canvas'), ctx = copy.getContext('2d', { willReadFrequently:true });
-      copy.width = canvas.width; copy.height = canvas.height;
-      const two = gl.uniform2fv, three = gl.uniform3fv, four = gl.uniform4fv, hooks = new Map(), sizes = new Set();
-      const shapes = new Set(), bind = gl.bindVertexArray;
-      let nextHook = false;
-      gl.bindVertexArray = function (vao) {
-        if (nextHook && vao) shapes.add(vao);
-        nextHook = false;
-        return bind.apply(this, arguments);
-      };
-      gl.uniform4fv = function(loc,v) {
-        if (v[1] === 0 && Math.abs(Math.hypot(v[0],v[2]+.8)-.8) < .001) {
-          const key = v.slice(0,3).join(',');
-          if (!hooks.has(key)) hooks.set(key, new Set());
-          hooks.get(key).add(v[3]);
-        }
-        return four.apply(this, arguments);
-      };
-      gl.uniform3fv = function(loc,v) {
-        if (v[0] === 0 && v[2] === .012) sizes.add(v[1]);
-        nextHook = v[0] === 0 && v[2] === 0 && v[1] !== 1 && Math.abs(v[1]-1) < .04;
-        return three.apply(this, arguments);
-      };
+    await wears(at,'baby/always');
+    const [shoulder, print] = await at.section.evaluate(e => {
+      const api=e.wardrobe, canvas=e.querySelector('canvas'), gl=canvas.getContext('webgl2');
+      const copy=document.createElement('canvas'),ctx=copy.getContext('2d',{willReadFrequently:true});
+      copy.width=canvas.width;copy.height=canvas.height;
+      const two = gl.uniform2fv;
       function sample() {
-        api.paint();
-        ctx.drawImage(canvas,0,0);
-        const read = (u,v) => {
-          const q = canvas.width / canvas.getBoundingClientRect().width;
-          const [x,y] = api.where(u,v);
-          const area = ctx.getImageData(q*x-5,q*y-5,10,10).data;
-          return area.reduce((sum,v,i) => i%4 === 1 ? sum+v : sum, 0)/100;
+        api.paint(); ctx.drawImage(canvas,0,0);
+        const read=(u,v)=>{
+          const q=canvas.width/canvas.getBoundingClientRect().width;
+          const [x,y]=api.where(u,v);
+          const area=ctx.getImageData(q*x-3,q*y-3,6,6).data;
+          return area.reduce((sum,v,i)=>i%4===1?sum+v:sum,0)/36;
         };
-        return [read(.63,.101),read(.5,.32)];
+        return [read(.638,.099),read(.5,.32)];
       }
-      const regular = sample();
-      gl.uniform2fv = function(loc,v) { return two.call(this,loc,v[0] === .067 ? [2,0] : v); };
-      const unshaded = sample();
-      return [Array.from(hooks.values()).filter(a => a.size === 2).length, sizes.size, unshaded[0]-regular[0], unshaded[1]-regular[1], shapes.size];
+      const a=sample();
+      gl.uniform2fv=function(loc,v){return two.call(this,loc,v[0]===.067?[2,2]:v);};
+      const b=sample();gl.uniform2fv=two;
+      return b.map((v,i)=>v-a[i]);
     });
-    expect(pixels.slice(0,2)).toEqual([7,7]);
-    expect(pixels[2]).toBeGreaterThan(8);
-    expect(pixels[2]).toBeLessThan(44);
-    expect(pixels[3]).toBe(0);
-    expect(pixels[4]).toBe(3);
-  } finally { await at.end(); }
+    expect(shoulder).toBeGreaterThan(5);
+    expect(shoulder).toBeLessThan(50);
+    expect(print).toBe(0);
+  } finally {await at.end();}
 });
 
 // In WebKit a decoded bitmap can produce an empty first readback. The other
@@ -1494,7 +1532,7 @@ for (const late of ['front','back']) test('WebKit renders the enlarged Iron prin
       await expect(section.locator('canvas')).toHaveCSS('opacity','1');
       await expect.poll(async () => Math.abs((await at.state()).cam.vz)).toBeLessThan(.01);
       if (late === 'front') expect((await at.front()).sides).toEqual([true,false]);
-      const result = await measurePrint(at, 'high-neck', 'iron', 'back', [.394,.259,.606,.538], 0, true);
+      const result = await measurePrint(at, 'high-neck', 'iron', 'back', [.394,.259,.606,.538], true);
       console.log(late, result);
       expect.soft(result.error).toBeLessThan(22);
       expect.soft(result.correlation).toBeGreaterThan(.7);
@@ -1534,6 +1572,20 @@ for (const engine of [chromium, firefox, webkit]) test('a ready photo stays visi
             await expect(section.locator('img[data-view=model][data-lit]')).toBeVisible();
             await page.waitForTimeout(600);
           }
+          // Observe from the press itself. On a busy mobile GPU a second tap can wait
+          // long enough for the swap to finish before Playwright receives its response.
+          await section.evaluate(e => {
+            e.beforeZoom = 0;
+            e.querySelector('.collection-flip').addEventListener('click', () => {
+              const start = performance.now();
+              requestAnimationFrame(function read() {
+                const img = e.querySelector('.collection-stage img');
+                if (img.hasAttribute('data-lit') && !img.hidden && +getComputedStyle(img).opacity > .3)
+                  e.beforeZoom++;
+                if (performance.now() - start < 840) requestAnimationFrame(read);
+              });
+            }, {once:true});
+          });
           await press(flip);
           await page.waitForTimeout(200);
           if (path === 'design') await section.locator('select').selectOption('iron');
@@ -1557,7 +1609,7 @@ for (const engine of [chromium, firefox, webkit]) test('a ready photo stays visi
           const label = size.viewport.width + ' ' + path;
           console.log(label, report);
           expect.soft(report.frames, label).toBeGreaterThan(8);
-          expect.soft(report.photo, label).toBeGreaterThan(0);
+          expect.soft(report.photo + await section.evaluate(e => e.beforeZoom), label).toBeGreaterThan(0);
           expect.soft(report.live, label).toBeGreaterThan(0);
           expect.soft(report.low, label + ' both layers below 30%').toBe(0);
           await expect(section).toHaveClass(/is-live/);
@@ -1700,7 +1752,7 @@ test('a cotton tee stays below its hook on the way from Found to Always', async 
     console.log('hem',motion);
     expect(motion.key).toBe('toddler/always');
     expect(motion.aligned).toBe(true);
-    expect(motion.samples).toBeGreaterThan(800);
+    expect(motion.samples).toBeGreaterThan(370); // Only the hanging pieces reach the GPU.
     expect(motion.max).toBeGreaterThan(2);
     expect(motion.max).toBeLessThan(25);
     expect(motion.low).toBeGreaterThan(.40);
@@ -1738,6 +1790,8 @@ for (const [mode, seconds] of [['capped',9], ['slow',18], ['loading',14], ['fast
         const m = window.phoneClock = { mode, canvas, time:0, width:canvas.width };
         const changes = [];
         do {
+          // Sustain manual movement beyond a single gesture to exercise recovery.
+          if (e.wardrobe.state.awake < .32) e.wardrobe.push(2);
           const {fine, busy} = e.wardrobe.state;
           if (changes.at(-1)?.fine !== fine || changes.at(-1)?.busy !== busy)
             changes.push({ ms:Math.round(m.time), fine, busy, pixels:+((canvas.width / m.width) ** 2).toFixed(2) });
@@ -1801,3 +1855,88 @@ test('the shared stop keeps each chosen photograph and cancels drawing until pla
     }
   } finally { await at.end(); }
 });
+
+async function outlineContrast(el, screenshot) {
+  const sheet = new Image();
+  sheet.src = 'data:image/png;base64,' + screenshot;
+  await sheet.decode();
+  const box = el.querySelector('canvas').getBoundingClientRect(), stage = el.querySelector('.collection-stage').getBoundingClientRect();
+  const h = sheet.height, w = sheet.width, q = w / innerWidth;
+  const raster = document.createElement('canvas'); raster.width = w; raster.height = h;
+  const pen = raster.getContext('2d', { willReadFrequently:true });
+  const read = () => pen.getImageData(0,0,w,h).data;
+  pen.drawImage(sheet,0,0);
+  const pixels = read();
+  const channel = x => x <= 10 ? x / 3294.6 : ((x / 255 + .055) / 1.055) ** 2.4;
+  const lut = Array.from({length:256}, (_, i) => channel(i));
+  const light = (d, i) => .2126*lut[d[i]] + .7152*lut[d[i+1]] + .0722*lut[d[i+2]];
+  const contrast = (a,b) => (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+  const sample = (x,y) => {
+    let l = 0;
+    for (let j=-1; j<=1; j++) for(let k=-1; k<=1; k++) l += light(pixels, 4*((j+Math.round(y))*w+k+Math.round(x)));
+    return l/9;
+  };
+  const source = el.querySelector('.collection-stage img');
+  await source.decode();
+  const high = (.832-.170)*.94;
+  const reserve = innerWidth < 600 ? 56 : 0;
+  const unit = q / Math.max((high+(reserve ? .167 : .258))/(stage.height-reserve), 1.24/stage.width);
+  const cx = q*(stage.left + stage.width/2 + (innerWidth>860 ? box.width*.028 : 0));
+  const inset = reserve ? (.082 + .085)/2 : .034;
+  const cy = q*(stage.top + (stage.height-reserve)/2) + unit*(inset - high/2 - .17*.94);
+  pen.clearRect(0,0,w,h);
+  pen.drawImage(source, cx - .47*unit, cy, unit*.94, unit*.94);
+  const mask = read(), inside = (x,y) => mask[4*(y*w+x)+3] >= 128;
+  const ratios = [];
+  // Follow every pixel on the photographed perimeter, including the neck and underarms.
+  // Compare 3 by 3 patches four CSS pixels inward and outward along the local normal.
+  const r = Math.round(4*q);
+  for(let y=1; y<h-1; y++) for(let x=1; x<w-1; x++) {
+    if (!inside(x,y) || inside(x-1,y) && inside(x+1,y) && inside(x,y-1) && inside(x,y+1)) continue;
+    let dx=0, dy=0;
+    for(let j=-r; j<=r; j++) for(let i=-r; i<=r; i++) if (!inside(x+i,y+j)) {dx+=i;dy+=j;}
+    const f = r / (Math.hypot(dx,dy) || 1); dx*=f; dy*=f;
+    const fabric = sample(x-dx,y-dy), wall = sample(x+dx,y+dy);
+    const ratio=contrast(fabric,wall);
+    ratios.push(ratio);
+  }
+  el.wardrobe.paint();
+  pen.drawImage(el.querySelector('canvas'),box.left*q,box.top*q,box.width*q,box.height*q);
+  const stone = read();
+  const words=[...el.querySelectorAll('.collection-heading > *')].map(text=>{
+    const ink = light(getComputedStyle(text).color.match(/\d+/g).map(Number),0);
+    const rect = text.getBoundingClientRect();
+    let min = 100;
+    for(let y=Math.ceil(rect.top*q); y<Math.floor(rect.bottom*q); y++)
+      for(let x=Math.ceil(rect.left*q); x<Math.floor(rect.right*q); x++)
+        min=Math.min(min,contrast(ink,light(stone,4*(y*w+x))));
+    return +min.toFixed(3);
+  });
+  ratios.sort((a,b)=>a-b);
+  return { width:innerWidth, side:source.dataset.view, n:ratios.length, low:ratios[0], median:ratios[Math.floor(ratios.length/2)], words };
+}
+
+for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
+  test('every point of the black tee clears the stone by 3 to 1 on ' + label, async ({}, info) => {
+    const at = await open(info, size, 'clothing', {before:atRest});
+    try {
+      const {section, page} = at;
+      await page.keyboard.press('Shift');
+      await section.locator('button[data-piece=high-neck]').evaluate(b => b.click());
+      for (const side of ['back','front']) {
+        if (side === 'front') await section.locator('.collection-flip').evaluate(b => b.click());
+        await wears(at,'high-neck/charbel',side === 'back' ? 0 : 1);
+        await expect(section.locator('.collection-stage img')).toHaveAttribute('data-view',side);
+        await expect(section.locator('canvas')).toHaveCSS('opacity','1');
+        await section.evaluate(e => scrollBy({top:e.getBoundingClientRect().top,behavior:'instant'}));
+        await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+        const result = await section.evaluate(outlineContrast,(await page.screenshot()).toString('base64'));
+        console.log('silhouette', JSON.stringify(result));
+        expect(result.width).toBe(size.viewport.width);
+        expect(result.n).toBeGreaterThan(950);
+        expect(result.low).toBeGreaterThanOrEqual(3);
+        expect(Math.min(...result.words)).toBeGreaterThanOrEqual(4.5);
+      }
+    } finally {await at.end();}
+  });
+}
