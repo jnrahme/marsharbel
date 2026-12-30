@@ -123,10 +123,9 @@
   const count = window.storeCount || (() => {});
   const counted = (piece, variant, quantity = 1) => ({ name: piece.name, price: variant.price, currency: variant.currency, quantity });
 
-  /* store-tote.js owns the tote. */
   const ORDER = `mutation($input: CartInput) { change: cartCreate(input: $input) { cart { id checkoutUrl cost { subtotalAmount { amount currencyCode } } lines(first: 250) { pageInfo { hasNextPage } nodes { quantity merchandise { ... on ProductVariant { id sku availableForSale price { amount currencyCode } selectedOptions { name value } product { handle } } } } } } userErrors { message } } }`;
   const kept = window.storeTote, choice = kept.choice, full = l => [l.name, l.size].filter(Boolean).join(', '), cents = n => Math.round(n * 100);
-  const bare = at => at.split('?')[0]; // Without the key.
+  const bare = at => at.split('?')[0];
   let attempt = 0, strange = false;
   const seen = () => kept.lines().filter(l => l.quantity);
   const mark = () => JSON.stringify(seen().map(l => [l.key, l.name, l.size, l.price, l.cost, l.currency, l.quantity, l.asks && kept.named(l)]).sort());
@@ -199,7 +198,7 @@
     const shown = new Map($$('.bag-line', list).map(el => [el.dataset.id, el]));
     all.forEach(l => {
       let el = shown.get(l.key);
-      if (el && el.dataset.choice !== looks(l)) { // Keeps the focus.
+      if (el && el.dataset.choice !== looks(l)) {
         const at = $$('button', el).indexOf(document.activeElement), fresh = row(l);
         el.replaceWith(fresh);
         el = fresh;
@@ -270,7 +269,7 @@
     return true;
   }
   const look = () => $('.is-review button', bag), next = () => look() || (seen().length ? checkout : $('.bag-browse', bag));
-  let pressed = '', there = '', lifted = 0; // What was in sight at the press, and then at the click.
+  let pressed = '', there = '', lifted = 0; // In sight at the press, then at the click.
   function takeOut(key, el) {
     load();
     const l = seen().find(l => l.key === key), out = part('.bag-out');
@@ -279,7 +278,7 @@
     let gone;
     $('span', out).textContent = text;
     $('button', out).addEventListener('click', () => {
-      const same = $$('.bag-line', list).find(x => x.dataset.id === key), again = same || row(l); // From another window.
+      const same = $$('.bag-line', list).find(x => x.dataset.id === key), again = same || row(l);
       if (same) out.remove(); else out.replaceWith(again);
       $('.quiet', again).focus();
       own(() => kept.back(gone));
@@ -878,7 +877,7 @@
           else all.forEach(l => { if (cart || lost(l)) kept.hear(l.key, line(l) && option(line(l).merchandise), line(l)?.quantity < l.quantity ? line(l).quantity : 99, true); });
           if (message !== grid.dataset.code && !news() && nodes.length === all.length && cart.lines.pageInfo?.hasNextPage === false && nodes.every(({ quantity, merchandise: v }) => all.some(l => l.id === v.id && l.quantity === quantity && l.handle === v.product.handle)) &&
             amount(total) >= 0 && cents(amount(total)) <= sum && all.every(l => l.currency === total.currencyCode) && /^gid:\/\/shopify\/Cart\/./.test(cart.id) && bare(cart.checkoutUrl) === bare(cart.id).replace('gid://shopify/Cart', shop + '/cart/c')) { // Its own address, in our shop.
-            await settle(); // Was one of them paid meanwhile?
+            await settle(); // Paid meanwhile?
             if (still()) {
               count('begin_checkout', all);
               kept.begin(cart.id);
