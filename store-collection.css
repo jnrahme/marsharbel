@@ -14,11 +14,10 @@
 }
 @media screen { .store-page #vespers { padding-block-end: 4rem; } }
 @media (max-width: 600px) { .store-page #vespers { padding-block-end: 2.5rem; } }
-/* Match the 4s plain menu fallback in styles.css. */
 @media screen and (scripting: enabled) and (max-width: 820px) {
   html:not(.sc-menu) body:not(.sc-plain) .strip { animation: store-menu 0s 4s backwards; }
-  body:not(.sc-plain) .strip-tote { animation: store-wait 0s 4s backwards; }
-  @keyframes store-wait { from { visibility: hidden; } }
+  body:not(.sc-plain) .strip-tote { animation: store-later 0s 4s backwards; }
+  @keyframes store-later { from { visibility: hidden; } }
   @keyframes store-menu {
     from { width: calc(100% - var(--gutter, 1.25rem)); padding: 0 var(--pad, .3rem); }
   }
@@ -174,5 +173,6 @@
 @container collection (max-width: 37.5em) { .collection-stage { aspect-ratio: 6 / 5; } }
 @media (width > 53.75em) { #clothing { padding-block-end: 7rem; } }
 @container collection (width > 53.75em) {
-  .collection-stage { aspect-ratio: auto; height: min(70svh, 620px); }
+  .collection-stage { aspect-ratio: auto; height: min(70vh, 620px); height: min(70svh, 620px); }
 }
+@supports not (container-type: inline-size) { @media (max-width: 860px) { .collection-inner, #kids .collection-inner { grid-template: "title" auto "picture" auto "select" auto "caption" auto / minmax(0,1fr); } } }

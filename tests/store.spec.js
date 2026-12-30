@@ -472,7 +472,7 @@ test('without JavaScript the page says how to reach the shop, and every piece is
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(WORDS['opening.title']);
   await expect(page.locator('.strip-rooms a[href="#vespers"]')).toHaveText(WORDS['strip.adults']);
   await expect(page.locator('.strip-rooms a[href="#kids"]')).toHaveText(WORDS['strip.kids']);
-  await expect(page.locator('#kids .room-kicker')).toHaveText(WORDS['preview.kids.status']);
+  await expect(page.locator('#kids .room-kicker')).toHaveText(WORDS['clothing.kids']);
   await expect(page.locator('#store-plain')).toContainText(WORDS['all.plain']);
   await expect(page.locator('#store-plain a')).toHaveAttribute('href', `${SHOP}/collections/all`);
   await expect(page.locator('.line-look:visible')).toHaveCount(14);
@@ -1522,7 +1522,7 @@ test('Adults and Kids are distinct, visible destinations and the current categor
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#kids$/);
   await expect(strip.locator('[aria-current]')).toHaveText(WORDS['strip.kids']);
-  await expect(page.locator('#kids .room-kicker')).toHaveText(WORDS['preview.kids.status']);
+  await expect(page.locator('#kids .room-kicker')).toHaveText(WORDS['clothing.kids']);
   await expect(page.locator('#kids .collection-heading')).toBeInViewport();
   await expect(page.locator('#kids [data-handle], #kids .buy-add, #kids [data-tote]')).toHaveCount(0);
   await page.locator('#clothing').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
