@@ -398,6 +398,34 @@ test('a card of the grid gets the page and the focus back, also when the page wa
   }
 });
 
+test('Forward opens the sheet again and closing it still finds the card, also after a change of mind while it closes', async ({ page }) => {
+  await replay(page, null);
+  for (const [motion, pause] of [['no-preference', 700], ['no-preference', 90], ['reduce', 300]]) {
+    await page.emulateMedia({ reducedMotion: motion });
+    await page.goto('about:blank');
+    await page.goto('/store');
+    await ready(page);
+    const card = page.locator('#store-grid .card-look[href="#found-boxy-tee"]').first(), name = `${motion}, ${pause} ms`;
+    await card.evaluate(el => { document.documentElement.style.scrollBehavior = 'auto'; el.scrollIntoView({ block: 'center', behavior: 'instant' }); el.focus({ preventScroll: true }); });
+    // Where the card stands in the window: the page above it still finds its height, and the browser makes up for that.
+    const place = () => card.evaluate(el => el.getBoundingClientRect().top), before = await place();
+    await page.keyboard.press('Enter');
+    await expect(sheet(page), name).toBeVisible();
+    await page.evaluate(pause => new Promise(go => { history.back(); setTimeout(() => { history.forward(); setTimeout(go, 700); }, pause); }), pause);
+    await expect(sheet(page), name).toBeVisible();
+    await expect(sheet(page), name).toHaveAttribute('data-handle', 'found-boxy-tee');
+    await page.keyboard.press('Escape');
+    await expect(sheet(page), name).toBeHidden();
+    await expect(card, name).toBeFocused();
+    expect(Math.abs(await place() - before), name).toBeLessThan(3);
+    await page.keyboard.press('Enter');
+    await expect(sheet(page), name).toHaveAttribute('data-handle', 'found-boxy-tee');
+    await expect(sheet(page), name).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(sheet(page), name).toBeHidden();
+  }
+});
+
 test('at the address of one piece the sheet of another one opens again after it was closed', async ({ page }) => {
   const jacket = sample('denim', 'michael');
   await replay(page, [sample('crew', 'charbel'), sample('crew', 'michael'), jacket]);

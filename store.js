@@ -126,7 +126,7 @@
   /* store-tote.js owns the tote. */
   const ORDER = `mutation($input: CartInput) { change: cartCreate(input: $input) { cart { id checkoutUrl cost { subtotalAmount { amount currencyCode } } lines(first: 250) { pageInfo { hasNextPage } nodes { quantity merchandise { ... on ProductVariant { id sku availableForSale price { amount currencyCode } selectedOptions { name value } product { handle } } } } } } userErrors { message } } }`;
   const kept = window.storeTote, choice = kept.choice, full = l => [l.name, l.size].filter(Boolean).join(', '), cents = n => Math.round(n * 100);
-  const bare = at => at.split('?')[0]; // A cart's name, and its address, without the key.
+  const bare = at => at.split('?')[0]; // Without the key.
   let attempt = 0, strange = false;
   const seen = () => kept.lines().filter(l => l.quantity);
   const mark = () => JSON.stringify(seen().map(l => [l.key, l.name, l.size, l.price, l.cost, l.currency, l.quantity, l.asks && kept.named(l)]).sort());
@@ -164,7 +164,7 @@
     const done = ids.filter((_, n) => all['c' + n] === null);
     if (ids.some((id, n) => !done.includes(id) && bare(all['c' + n].id) !== bare(id))) throw all; // Only a plain no means gone.
     if (!done.length) return;
-    load(); // What other windows did meanwhile is strange to him; what he paid is not.
+    load(); // Other windows are strange to him, what he paid is not.
     kept.paid(done);
     draw();
   }
@@ -178,7 +178,7 @@
     if (!n) return;
     window.storeGlide?.(from, sheet.open ? sheet : document.body, sheet.open ? $('.buy-tote') : tote(), calm.matches);
     count('add_to_cart', [counted(piece, variant, n)]);
-    own(() => { kept.take(key, now); kept.hear(key, variant); kept.add(one, n); }); // What the shop refused does not come back with a new choice.
+    own(() => { kept.take(key, now); kept.hear(key, variant); kept.add(one, n); }); // What was refused does not come back.
   }
 
   const bag = $('#store-bag'), sheet = $('#store-piece'), list = $('.bag-lines', bag), checkout = $('.bag-checkout', bag);
@@ -251,7 +251,7 @@
   function lookFirst() { // Nothing goes to the checkout before the visitor has agreed.
     const text = priced && news(), some = seen().length, box = $('.bag-trouble', bag), old = $('.is-review', box), shown = text + !some;
     checkout.setAttribute('aria-disabled', String(!priced || !!text && !!some));
-    if (old?.dataset.shown === shown) return; // Not said twice; the focus stays.
+    if (old?.dataset.shown === shown) return; // Not said twice.
     const held = old?.contains(document.activeElement);
     old?.remove();
     if (!text) return held && checkout.focus();
@@ -279,7 +279,7 @@
     let gone;
     $('span', out).textContent = text;
     $('button', out).addEventListener('click', () => {
-      const same = $$('.bag-line', list).find(x => x.dataset.id === key), again = same || row(l); // Another window may have brought it back.
+      const same = $$('.bag-line', list).find(x => x.dataset.id === key), again = same || row(l); // From another window.
       if (same) out.remove(); else out.replaceWith(again);
       $('.quiet', again).focus();
       own(() => kept.back(gone));
@@ -745,7 +745,7 @@
   buy.onclick = () => place(hold.piece, hold.variant, hold.quantity, buy);
   counter(sheet, by => { hold.quantity = within(hold.quantity + by, 1, 20); showSize(); });
   function turned(name) {
-    stage.classList.add('is-known'); // The hint has done its work.
+    stage.classList.add('is-known');
     press(sides, b => b.dataset.side === name);
   }
   stage.addEventListener('click', e => {
@@ -763,18 +763,18 @@
     } catch {}
   });
 
-  let from = {};
+  let from = {}, due;
   const here = () => from.hash === location.hash, stay = () => { if (here()) scrollTo({ top: from.y, behavior: 'instant' }); };
   function home() {
     stay();
     (here() && from.el.isConnected && from.el !== document.body ? from.el : tote()).focus({ preventScroll: true });
   }
-  const now = () => (bag.open ? 'bag' : sheet.open ? sheet.dataset.handle : '');
+  const up = d => d.matches('[open]:not(.is-leaving)'), now = () => (up(bag) ? 'bag' : up(sheet) ? sheet.dataset.handle : '');
   function go(name, el = document.activeElement) {
     if (name === now()) return;
     if (!now()) from = { el, y: scrollY, hash: location.hash };
     if (!name) { if (history.state?.store) history.back(); else plain(); return; }
-    if (sheet.open && name !== 'bag') history.replaceState(history.state, '', `#${name}`); else history.pushState({ store: (history.state?.store || 0) + 1 }, '', `#${name}`);
+    if (up(sheet) && name !== 'bag') history.replaceState(history.state, '', `#${name}`); else history.pushState({ store: (history.state?.store || 0) + 1 }, '', `#${name}`);
     route();
   }
   function plain() { history.replaceState(null, '', location.pathname + location.search); route(); }
@@ -808,7 +808,7 @@
       dialog.classList.remove('is-leaving');
       dialog.close();
       if (dialog === sheet) { dropModel(); hold = null; }
-      if (last) home();
+      if (last) { home(); due = calm.matches; }
     };
     dialog.classList.add('is-leaving');
     if (dialog === bag) halt();
@@ -819,8 +819,9 @@
     const was = now();
     route();
     if (was) return;
-    if (!now() && here()) home(); // Chrome has moved the page and the focus once more.
-    from = {};
+    if (now()) from = history.state?.store ? from : {}; // Forward finds the opener again.
+    else if (due && here()) home(); // Chrome has moved the page and the focus once more.
+    due = false;
   }));
   [sheet, bag].forEach(dialog => {
     dialog.addEventListener('cancel', e => { e.preventDefault(); go(''); });
@@ -857,10 +858,10 @@
     load();
     const asked = mark();
     if (there !== asked) strange = true; // The tote changed under the finger.
-    if (news() || !seen().length) { draw(); next().focus(); return; } // Another window may have emptied it.
+    if (news() || !seen().length) { draw(); next().focus(); return; } // Emptied in another window.
     trouble('');
     checkout.classList.add('is-done');
-    const mine = ++attempt, still = () => { load(); return mine === attempt && bag.open && !bag.matches('.is-leaving') && mark() === asked && !news(); };
+    const mine = ++attempt, still = () => { load(); return mine === attempt && up(bag) && mark() === asked && !news(); };
     let message = grid.dataset.review;
     try {
       if (loading) await loading;
@@ -906,7 +907,7 @@
   addEventListener('pagehide', halt);
   addEventListener('pageshow', e => { if (e.persisted) { load(); draw(); settle().catch(() => {}); } });
   let soon = 0;
-  addEventListener('storage', e => { // Another window changed the tote.
+  addEventListener('storage', e => {
     if (e.key && !/^(cartId|store(Piece|Order|Tote|Checkout))/.test(e.key)) return;
     kept.forget(e.key, e.newValue, e.oldValue);
     clearTimeout(soon);
