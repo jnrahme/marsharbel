@@ -100,6 +100,8 @@ def reconstruct(path, current):
     current = _portrait_strip(current)
     from i18n.home_order import restore as _home_order  # every pin hashes the old order of the homepage
     current = _home_order(path, current)
+    from i18n.film_card_recheck import strip as _film_card  # the pins keep the earlier check date
+    current = _film_card(path, current)
     from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
     current = _store_strip(current)
     from i18n.history_dates import strip as _dates_strip  # the day of the ordination; pins stay on the reviewed words
@@ -184,6 +186,8 @@ def preimage(root,path,current):
     if path not in PATHS:return current
     from i18n.home_order import restore as _home_order  # every pin hashes the old order of the homepage
     current=_home_order(path,current)
+    from i18n.film_card_recheck import strip as _film_card  # the pins keep the earlier check date
+    current = _film_card(path, current)
     from i18n.free_books_links import strip as _fbl_strip  # finite approved EN link admission; pins stay on pre-link bytes
     current=_fbl_strip(path,current)
     from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note: pins stay on the pre-note bytes
