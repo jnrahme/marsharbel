@@ -6,15 +6,16 @@
   const unit = v => { const l = hypot(...v) || 1; return v.map(x => x / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
   // Measurements in photograph widths. Ink is the half-span and bottom of the printed
-  // field. Shoulder describes the shoulder point, sleeve slope, pit and hanging half-width.
+  // field. Shoulder records the top point, outer slope, armpit, hanging half-width
+  // and, for long sleeves, the slope of the inside seam of the flat cut.
   const KINDS = {
-    denim: { top: .202, low: .797, wide: .2, drop: .085, size: 1, ink: [.158, .606], shoulder: [.233, .29, .49, .252, .603, .216], thick: .0065, thin: .02, heavy: .8, zoom: [2.3, .42] },
-    crew: { top: .166, low: .834, wide: .2, drop: .085, size: 1, ink: [.151, .612], shoulder: [.269, .226, .34, .260, .527, .226], thick: .006, thin: .03, heavy: .7, zoom: [2.3, .45] },
-    'high-neck': { top: .170, low: .832, wide: .24, drop: .085, size: .94, ink: [.162, .59], shoulder: [.315, .23, .78, .307, .451, .253], thick: .004, thin: .08, heavy: .5, zoom: [2.4, .39], front: [2.9, .33] },
-    pants: { top: .036, low: .965, clips: .115, ink: [.23, .53], drop: .1, size: .93, thick: .007, thin: .03, heavy: .55, zoom: [1.75, .34] },
-    caps: { top: .160, low: .851, hat: true, ink: [.52, 1], drop: .127, wide: .13, size: .43, thick: .012, thin: 0, heavy: 1, zoom: [1.4, .42] },
-    baby: { top: .067, low: .932, peg: .16, drop: 0, size: .80, ink: [.135, .565], shoulder: [.24, .113, .57, .219, .30, .196], thick: .003, thin: .3, heavy: .32, zoom: [2.5, .34], back: [3.35, .218], medal: [2.32, .256] },
-    toddler: { top: .129, low: .869, peg: .18, drop: 0, size: .80, ink: [.157, .64], shoulder: [.30, .184, .744, .288, .404, .24], thick: .004, thin: .3, heavy: .34, zoom: [2.15, .36], front: [2.85, .31], back: [2.15, .35], medal: [2.15, .37] }
+    denim: { top: .202, low: .797, wide: .2, drop: .085, size: 1, ink: [.158, .606], shoulder: [.233, .29, .49, .252, .603, .216, .539], thick: .0065, loft: .023, heavy: .8, zoom: [2.3, .42] },
+    crew: { top: .166, low: .834, wide: .2, drop: .085, size: 1, ink: [.151, .612], shoulder: [.269, .226, .34, .260, .527, .226, .26], thick: .006, loft: .025, heavy: .7, zoom: [2.3, .45] },
+    'high-neck': { top: .170, low: .832, wide: .24, drop: .085, size: .94, ink: [.162, .59], shoulder: [.315, .23, .78, .307, .451, .253], thick: .004, loft: .029, heavy: .5, zoom: [2.4, .39], front: [2.9, .33] },
+    pants: { top: .036, low: .965, clips: .115, ink: [.23, .53], drop: .1, size: .93, thick: .007, loft: .016, heavy: .55, zoom: [1.75, .34] },
+    caps: { top: .160, low: .851, hat: true, ink: [.52, 1], drop: .127, wide: .13, size: .43, thick: .012, loft: 0, heavy: 1, zoom: [1.4, .42] },
+    baby: { top: .067, low: .932, peg: .16, drop: 0, size: .80, ink: [.135, .565], shoulder: [.24, .113, .57, .219, .30, .196], thick: .003, loft: .024, heavy: .32, zoom: [2.5, .34], back: [3.35, .218], medal: [2.32, .256] },
+    toddler: { top: .129, low: .869, peg: .18, drop: 0, size: .80, ink: [.157, .64], shoulder: [.30, .184, .744, .288, .404, .24], thick: .004, loft: .024, heavy: .34, zoom: [2.15, .36], front: [2.85, .31], back: [2.15, .35], medal: [2.15, .37] }
   };
 
   // ---- The net of one kind of garment, cut from the outline of its photograph.
@@ -55,10 +56,10 @@
     } else {
       // Lay out each sleeve from its shoulder seam to the cuff. Gather the surplus
       // on the roll of the arm instead of rotating the inner edge through the chest.
-      const [tip, pivot, slope, pit, under, chest] = k.shoulder;
+      const [tip, pivot, slope, pit, under, chest, inner = .7] = k.shoulder;
       const dy = max(0, v - pivot), fall = (under > .57 ? .165 : .128) + side * .006;
       const reach = ease(pivot, under, v), below = max(0, v - under);
-      const split = pit + below * (under > .57 ? .539 : under > .5 ? .26 : .7);
+      const split = pit + below * inner;
       const seam = mix(tip - .023, split, reach);
       const width = max(.032, tip + slope * dy - seam);
       const arm = clamp((x - seam) / width, 0, 1);
@@ -90,13 +91,15 @@
       if (under > .5) z *= 1 - .76 * loose * ease(k.low - .18, k.low - .06, v);
       z += (.015 * bell((crease + .051) / .036) - .009 * bell((crease + .105) / .025)) * gather;
       if (k.peg) {
-        // Tiny gathers immediately below the jaws. Keep both snaps and leg openings full.
+        // Tiny gathers immediately below the jaws leave the leg openings free.
         const grip = x - k.peg;
         y -= .009 * bell(grip / .031) * ease(.17, 0, y);
         z += .018 * bell((grip + y * .16) / .023) * ease(.23, .02, y);
       }
     }
-    const hem = ease(k.clips ? .58 : .52, .99, t);
+    // The band of snaps is stiffer than the cotton above it.
+    const tab = k.peg && k.low > .9 ? ease(.72, .94, t) : 0;
+    const hem = ease(k.clips ? .58 : .52, .99, t) * (1 - .94 * tab);
     z += hem * (1 - .85 * loose) * (.008 + .014 * (1 - k.heavy)) * (sin(29 * u + 4 * v) + .5 * sin(51 * u - 7 * v));
     y += hem * (.0021 * sin(21 * u + 1.37 + v) + .003 * sin(7 * u) + .004 * cos(6 * u)) * (1 - .7 * loose);
     return [side * w * k.size, -y * k.size - k.drop, z * k.size, loose];
@@ -198,7 +201,7 @@ float kept(){
 } // Nothing of it lies over the words.
 `;
     const CLOTH = [COMMON + `
-in vec2 q;uniform sampler2D uPos,uEdge;uniform vec4 uArea;uniform vec4 uForm,uLay,uPeg;uniform vec2 uPrint;uniform float uYaw;out vec2 uv;out vec3 vp,vn;out float ve,vl;
+in vec2 q;uniform sampler2D uPos,uEdge;uniform vec4 uArea;uniform vec3 uForm;uniform vec4 uLay,uPeg;uniform vec2 uPrint;uniform float uYaw;out vec2 uv;out vec3 vp,vn;out float ve,vl;
 void curve(float t,out vec4 w,out vec4 d){float s=1.-t;w=vec4(s*s*s,3.*t*t*t-6.*t*t+4.,3.*s*s*s-6.*s*s+4.,t*t*t)/6.;d=vec4(-s*s,3.*t*t-4.*t,-3.*s*s+4.*s,t*t)*.5;}
 float deep(vec2 u){float g=clamp((texture(uEdge,u).r-.12)/.88,0.,1.);return g*(2.-g);}
 void main(){
@@ -217,6 +220,10 @@ void main(){
   float x=(at.x-.5)*uLay.x;
   vec3 exact=vec3(x*cos(uYaw),-uLay.z-(at.y-uLay.y)*uLay.x,-x*sin(uYaw));
   exact+=vec3(sin(uYaw),0.,cos(uYaw))*side*.0002;
+  // Two plies with a little air inside. Keep the side seams, the clip line and
+  // the fastened tab thin. They must still meet when the piece is edge on.
+  float air=uForm.z*T*rise(.042,.16,at.y-uLay.y)*rise(.926,.646,at.y);
+  p+=vec3(sin(uYaw),0.,cos(uYaw))*side*air;
   float matchPhoto=uLay.w*mix(field,1.,uCam.w);
   p=uPeg.xyz+mix(p-uPeg.xyz,exact,matchPhoto)*uPeg.w;
   uv=vec2(side>0.?at.x:1.-at.x,at.y);vp=p;vn=nn;ve=T;vl=field;
@@ -250,7 +257,7 @@ void main(){
 }`];
     // The moving cord and its pegs share the same catenary and travelling pulse.
     const SOLID = [COMMON + `
-in vec3 p,n;in float m;uniform vec4 uAt;uniform vec3 uBend;uniform vec2 uCord;
+in vec3 p,n;in float m;uniform vec4 uAt;uniform vec3 uBend;uniform vec2 uCord;uniform float uInset;
 out vec3 vp,vn,local;flat out float kind;
 vec3 turn(vec3 a){
   float c=cos(uBend.x),s=sin(uBend.x);
@@ -258,9 +265,9 @@ vec3 turn(vec3 a){
   c=cos(uAt.w);s=sin(uAt.w);a.xz=mat2(c,-s,s,c)*a.xz;return a;
 }
 void main(){
-  kind=m;local=p;vp=turn(p)*uBend.y+uAt.xyz;vn=turn(n);
+  kind=m;local=p;vp=turn(p+vec3(0.,0.,uInset))*uBend.y+uAt.xyz;vn=turn(n);
   if(m==6.){
-    vec3 end=uAt.xyz+turn(vec3(0.,-.073,-.021))*uBend.y;
+    vec3 end=uAt.xyz+turn(vec3(0.,-.073,-.021+uInset))*uBend.y;
     vp=mix(vec3(uAt.x,-.05,-.087),end,p.y)+vec3(p.x,0.,p.z);
     kind=1.;
   }
@@ -581,9 +588,9 @@ void main(){
       const n = g.net, p = g.p, body = g.body;
       for (let j = 0; j < n.ny; j++) {
         const row = j * n.nx, t = n.low[row + (n.nx >> 1)];
-        const free = ease(.075, .99, t);
+        const free = ease(.22, .923, t);
         const roll = mix(g.lean, g.tail, free), yaw = g.yaw - g.twist * free;
-        const a = garden ? mix(g.tilt, roll, ease(.048, .34, t)) : roll;
+        const a = garden ? mix(g.tilt, roll, ease(.065, .295, t)) : roll;
         const c = cos(yaw), s = sin(yaw), ca = cos(a), sa = sin(a);
         const lift = garden ? g.rise / g.scale * (1 - ease(.052, .22, t)) : 0;
         for (let i = row; i < row + n.nx; i++) {
@@ -668,7 +675,9 @@ void main(){
           hang(g); settle(g); return;
         }
         if (g.goal !== undefined) {
-          const phase = ease(0, 1.08, time - g.start), next = mix(g.from, g.goal, phase);
+          // A brief push into the turn, followed by a longer, soft release.
+          const t = clamp((time - g.start) / 1.08, 0, 1);
+          const phase = 1 - (1 - t) ** 3 * (1 + 3 * t), next = mix(g.from, g.goal, phase);
           g.spinV = (next - g.spin) / dt;
           g.spin = next;
           if (phase === 1) { g.goal = undefined; g.spin = g.face * PI; g.spinV = 0; }
@@ -682,8 +691,8 @@ void main(){
         hang(g);
         const delay = garden && !pull ? .67 + .64 * g.hx : .035;
         const t = time - gust - delay;
-        const drive = (pull || 1) * (1 - apart) * (1 - .38 * g.edge);
-        const angle = drive * (garden ? .109 : .101) * cos(g.spin);
+        const drive = (pull || 1) * (1 - apart) * (1 - (garden ? .2 : .26) * g.edge);
+        const angle = drive * .113 * cos(g.spin);
         spring(g, 'tug', 'leanV', 0, 1.18, 1, dt);
         g.wind = drive * pulse(t) * (garden ? 1.42 : .86);
         g.lean = g.tug + angle * pulse(t);
@@ -709,8 +718,8 @@ void main(){
     const eye = cast_ => ({ ...lightRows, uCam: [cam.x, cam.y, cam.z, apart], uLens: [2 * F / box.width, 2 * F / box.height, 2 * (frame_.x + frame_.w / 2) / box.width - 1, 1 - 2 * (frame_.y + frame_.h / 2) / box.height], uL: L, uCast: cast_ ? 1 : 0, uDay: garden ? 1 : 0, uWave: wave, uSun: SUN, uSky: SKY, uGround: GROUND, uKeep: keep, uTitle: canvas.height * (1 - words.bottom / box.height) });
     const shown = g => g.kind && g.art[g.face] && (g.single || g.i === ahead() || g.art.every(Boolean)) && g.lift > .02 && g.fade < .97;
     function solids() {
-      const place = (mesh, x, y, z, yaw = 0, lean = 0, scale = 1, opacity = 1) => {
-        put(P.solid, { uAt: [x, y, z, yaw], uBend: [lean, scale, opacity] }); draw(mesh);
+      const place = (mesh, x, y, z, yaw = 0, lean = 0, scale = 1, opacity = 1, inset = 0) => {
+        put(P.solid, { uAt: [x, y, z, yaw], uBend: [lean, scale, opacity], uInset: inset }); draw(mesh);
       };
       put(P.solid, { uCord: [span, turnAt * min(spacing, span - .074)] });
       if (garden) {
@@ -724,13 +733,13 @@ void main(){
       for (const g of items) {
         if (!shown(g) || !g.visible) continue;
         const alpha = (1 - g.fade) * g.visible;
-        // A wooden hanger sits inside the shirt on either face.
-        const hanger = !M[g.kind], back = hanger ? .058 * g.scale * min(0, cos(g.yaw)) : 0;
+        // Recess the wood along the hanger normal, including at oblique angles.
+        const hanger = !M[g.kind], inset = hanger ? .026 - .038 * cos(g.yaw) : 0;
         if (!garden) {
           place(M.hook, g.hx, 0, 0, 0, 0, 1, alpha);
-          place(M.stem, g.hx, 0, g.hz + back, g.yaw, g.lean, g.scale, alpha);
+          place(M.stem, g.hx, 0, g.hz, g.yaw, g.lean, g.scale, alpha, inset);
         }
-        place(hanger ? M.hanger : M[g.kind], g.hx, g.hy + (g.rise || 0), g.hz + back, g.yaw, garden ? g.tilt : g.lean, g.scale, alpha);
+        place(hanger ? M.hanger : M[g.kind], g.hx, g.hy + (g.rise || 0), g.hz, g.yaw, garden ? g.tilt : g.lean, g.scale, alpha, inset);
       }
     }
     function cloths(cast_, fringe) {
@@ -743,7 +752,7 @@ void main(){
         for (const side of [1, -1]) {
           if (side < 0 && g.single) continue;
           const j = side > 0 ? 0 : 1, art = detail?.key === g.key && detail.side === j ? detail.tex : g.art[j] || g.art[1 - j]; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, art);
-          put(P.cloth, { uArea: g.net.area, uPrint: k.ink, uGrip: [k.top, k.peg || k.clips || 2], uLay: [k.size, k.top, k.drop, g.flat], uPeg: [g.hx, g.hy, g.hz, g.scale], uYaw: g.yaw, uForm: [side, k.thick * k.size, k.thin, k.heavy], uTone: [dim, 1150, 1 - (1 - g.fade) * g.visible, g.art[j] ? 0 : 1], uBare: g.bare, uFringe: fringe ? 1 : 0 }); draw(cast_ ? M.shade : M.cloth);
+          put(P.cloth, { uArea: g.net.area, uPrint: k.ink, uGrip: [k.top, k.peg || k.clips || 2], uLay: [k.size, k.top, k.drop, g.flat], uPeg: [g.hx, g.hy, g.hz, g.scale], uYaw: g.yaw, uForm: [side, k.thick * k.size, k.loft * k.size], uTone: [dim, 1150, 1 - (1 - g.fade) * g.visible, g.art[j] ? 0 : 1], uBare: g.bare, uFringe: fringe ? 1 : 0 }); draw(cast_ ? M.shade : M.cloth);
         }
       });
     }
