@@ -133,9 +133,9 @@
   // Mist in the gorge and how much of it; cloud beside the valley, and the light of the lanterns; cloud beside the page, and stars.
   // The colors stand here as one sees them. build-way.mjs turns them into light.
   const HOURS = {
-    dawn:['#f0c79a', .75, '#dda983', .6, '#f3d9b6', 0],
+    dawn:['#f0c79a', .6, '#dda983', .6, '#f3d9b6', 0],
     day:['#dfe6ea', .3, '#c6d1d9', .6, '#f1ebe0', 0],
-    evening:['#a99bb4', .7, '#a68fa6', .9, '#ecc8b2', 0],
+    evening:['#a99bb4', .55, '#a68fa6', .9, '#ecc8b2', 0],
     night:['#5f7396', .6, '#56617f', 1, '#a5a9b4', 1]
   };
   // Seconds: down through the cloud, up the path, and until the chapel is bright.
