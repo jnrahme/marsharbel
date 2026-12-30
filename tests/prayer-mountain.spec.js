@@ -3450,3 +3450,57 @@ test('the full width picture keeps the page clipped without relational selectors
   await page.goto(route);
   expect(await page.locator('body').evaluate(el => getComputedStyle(el).overflowX)).toBe('clip');
 });
+
+for (const calm of [false, true]) {
+  test('the saved German choice reaches the novena with motion ' + !calm, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('sc_last_explicit_language', 'de'));
+    if (calm) {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(route);
+    } else await running(page);
+    await page.locator('.pv-cave[href$="novena"]').click();
+    await expect(page).toHaveURL(/\/de\/novene$/);
+  });
+}
+
+test('a second press handled by the language selector cancels the first departure', async ({ page }) => {
+  await page.addInitScript(holdVisit);
+  await running(page);
+  const visits = [];
+  page.on('request', r => { if (r.isNavigationRequest()) visits.push(new URL(r.url()).pathname); });
+  await page.evaluate(() => {
+    document.querySelector('.pv-cave').click();
+    localStorage.setItem('sc_last_explicit_language', 'de');
+    document.querySelector('.pv-cave[href$="novena"]').click();
+    window.releaseVisit();
+  });
+  await expect(page).toHaveURL(/\/de\/novene$/);
+  expect(visits).toEqual(['/de/novene']);
+});
+
+test('one unusually slow frame leaves a smooth blessing at full resolution', async ({ page }) => {
+  await waitingWell(page);
+  const history = await page.evaluate(() => {
+    const scales = new Set();
+    let t = 105;
+    for (let i = 0; i < 120; i++) {
+      card.step(t += i === 6 ? 310 : 16.7);
+      scales.add(window.__VALLEY_STATE__.resScale);
+    }
+    return [...scales];
+  });
+  expect(history).toEqual([1]);
+});
+
+test('the opening settles without shifting the first screen', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.shifts = [];
+    new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) if (!entry.hadRecentInput) shifts.push(entry.value);
+    }).observe({ type: 'layout-shift', buffered: true });
+  });
+  await running(page);
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(650);
+  expect(await page.evaluate(() => shifts.reduce((a, b) => a + b, 0))).toBeLessThan(.1);
+});

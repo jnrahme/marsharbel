@@ -255,15 +255,15 @@ void main(){
         location.assign(href);
       }
     }
-    on(document, 'click', e => {
+    on(window, 'click', e => {
       const a = e.target.closest('a[href]');
-      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
+      if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
           a.hasAttribute('download') || a.target && a.target !== '_self') return;
       // Keep subsequent visits native.
       const first = !native;
       native = true;
       reset();
-      if (!first || !state.live || !showing() || !a.matches('.pv-cave')) return;
+      if (e.defaultPrevented || !first || !state.live || !showing() || !a.matches('.pv-cave')) return;
       const cave = mode.caves.find(c => c.id === a.dataset[modeName]);
       if (!cave?.arch || !projection || !art.animate) return;
       passage = pilgrims.enter(cave, art.getBoundingClientRect(), projection);
@@ -282,7 +282,7 @@ void main(){
       return obj;
     }
     let data = null, modeName = '', mode = null, P = {}, T = {}, VAO = {}, monkMesh = null;
-    let quality = 0, frames = 0, total = 0, before = 0, steady = 0, quiet = 0, delay = 15000, raised = -5000;
+    let quality = 0, frames = 0, total = 0, worst = 0, before = 0, steady = 0, quiet = 0, delay = 15000, raised = -5000;
     let elapsed = 0, seconds = 0, ptrX = 0, ptrY = 0, ptrTX = 0, ptrTY = 0;
     let pathTime = 0, scr = 0, pilgrims, moment, loading, enterHref = '', projection, caveStates = [];
 
@@ -554,11 +554,12 @@ void main(){
       if (shape() !== asked) return wake();
       const ms = lastT ? now - lastT : 16.67; lastT = now;
       total += min(ms, 200);
+      worst = max(worst, min(ms, 200));
       if (++frames === 12) {
-        const avg = total / frames;
+        const avg = (total - worst) / (frames - 1);
         state.frameMs = Math.round(avg * 10) / 10; state.fps = Math.round(1000 / avg);
         steady = avg < 22 ? steady + total : 0;
-        frames = total = 0;
+        frames = total = worst = 0;
         // A system frame cap is unchanged by a smaller canvas.
         if (before) {
           if (avg >= before * .9) { quality--; quiet = now + (delay *= 2); }
@@ -580,7 +581,7 @@ void main(){
 
     const print = matchMedia('print');
     const showing = () => !signal.aborted && visible && !away && !document.hidden && !print.matches && !root.classList.contains('sc-menu-open');
-    function pause() { cancelAnimationFrame(raf); raf = lastT = steady = frames = total = 0; }
+    function pause() { cancelAnimationFrame(raf); raf = lastT = steady = frames = total = worst = 0; }
     function wake() {
       if (signal.aborted) return;
       if (isCalm() || saveData()) return sync();
