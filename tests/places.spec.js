@@ -179,6 +179,8 @@ test('Beirut dawn, day, evening and night end with a lit window, independent of 
 test('the lamp and mists sleep outside the view, under the menu and in print',async({page})=>{
   await frames(page);
   await open(page);
+  const errors=[];
+  page.on('console',m=>{if(m.type()==='error' && /attribute height/i.test(m.text()))errors.push(m.text());});
   const count=()=>page.evaluate(()=>window.ridges.length);
   await reach(page,scene);
   await expect.poll(count).toBeGreaterThan(2);
@@ -197,6 +199,12 @@ test('the lamp and mists sleep outside the view, under the menu and in print',as
     expect(await count()).toBe(n);
     if(action==='menu')await page.keyboard.press('Escape');
   }
+  expect(errors).toEqual([]);
+  expect(Number(await page.locator('.way-path').getAttribute('height'))).toBeGreaterThan(0);
+  const printed=await count();
+  await page.emulateMedia({media:'screen'});
+  await reach(page,scene);
+  await expect.poll(count).toBeGreaterThan(printed);
 });
 
 for(const mode of ['forced','saveData','no WebGL2','no scripts']) {

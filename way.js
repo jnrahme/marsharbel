@@ -8,8 +8,8 @@
   const view = document.createElement('canvas'), ctx = view.getContext('2d');
   if (!ctx) return;
   const motion = window.scMotion(), print = matchMedia('print');
-  const blocked = () => document.hidden || root.classList.contains('sc-menu-open');
-  const still = () => motion.matches || print.matches || !window.WebGL2RenderingContext;
+  const blocked = () => document.hidden || print.matches || root.classList.contains('sc-menu-open');
+  const still = () => motion.matches || !window.WebGL2RenderingContext;
   for (const el of [rail, view]) {
     el.setAttribute('aria-hidden', 'true');
     el.setAttribute('class', 'way-art ' + (el === rail ? 'way-path' : 'way-view'));
@@ -35,6 +35,8 @@
   }
   function measure() {
     const frame = rect(main), end = rect(view);
+    // Print hides the drawing surfaces and uses the complete CSS still.
+    if (!end.width || !end.height) return false;
     width = end.width;
     height = end.height;
     const opening = rect(hero);
@@ -105,6 +107,7 @@
     lamps.sort((a,b) => a.y-b.y);
     lit = 0;
     main.classList.add('way-live');
+    return true;
   }
 
   // A skyline in six planes. Cache the distant valley and the near slope
@@ -328,7 +331,7 @@
     const dt = last ? Math.min(85,now-last) : 34;
     const calm = still();
     if (changed) {
-      measure();
+      if (!measure()) return;
       changed=false;
       phase=null;
     }
@@ -387,6 +390,7 @@
   function sync() {
     cancel();
     finished=false;
+    if (print.matches) return;
     if (!still()) { furthest=head=lit=0;changed=true; }
     wake();
   }
