@@ -720,6 +720,34 @@ for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
       const after = await swatch(section, meadow);
       return countPixels(after, (r, g, b, i) => Math.abs(r - before[i]) + Math.abs(g - before[i + 1]) + Math.abs(b - before[i + 2]) > 68);
     }).toBeGreaterThan(250);
+    // Replace solitary blooms with the full spray in the instance buffer.
+    // The extra silhouette must be visible in this viewport.
+    const different = await section.evaluate(e => {
+      const c = e.querySelector('canvas'), gl = c.getContext('webgl2');
+      const draw = gl.drawElementsInstanced, photo = document.createElement('canvas');
+      photo.width = 600; photo.height = 300;
+      const ctx = photo.getContext('2d', { willReadFrequently:true });
+      function sample() {
+        e.wardrobe.paint();
+        ctx.drawImage(c,0,c.height/2,c.width,c.height/2,0,0,600,300);
+        return ctx.getImageData(0,0,600,300).data;
+      }
+      const original = sample();
+      gl.drawElementsInstanced = function (mode,count,type,offset,n) {
+        if (n >= 30) {
+          const seeds = new Float32Array(n*4);
+          gl.bindBuffer(gl.ARRAY_BUFFER, gl.getVertexAttrib(4,gl.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING));
+          gl.getBufferSubData(gl.ARRAY_BUFFER,0,seeds);
+          for (let i=3; i<seeds.length; i+=4) if (seeds[i] >= 4) seeds[i] -= 4;
+          gl.bufferSubData(gl.ARRAY_BUFFER,0,seeds);
+          gl.drawElementsInstanced = draw;
+        }
+        return draw.apply(this,arguments);
+      };
+      return sample().reduce((n,x,i) => n + (i%4 === 0 && Math.abs(x-original[i]) > 12),0);
+    });
+    console.log(label,'poppy pixels', different);
+    expect(different).toBeGreaterThan(40);
     await at.end();
   });
 
@@ -1311,6 +1339,13 @@ test('each hook turns independently and the hanger shades only the shoulder', as
       const copy = document.createElement('canvas'), ctx = copy.getContext('2d', { willReadFrequently:true });
       copy.width = canvas.width; copy.height = canvas.height;
       const two = gl.uniform2fv, three = gl.uniform3fv, four = gl.uniform4fv, hooks = new Map(), sizes = new Set();
+      const shapes = new Set(), bind = gl.bindVertexArray;
+      let nextHook = false;
+      gl.bindVertexArray = function (vao) {
+        if (nextHook && vao) shapes.add(vao);
+        nextHook = false;
+        return bind.apply(this, arguments);
+      };
       gl.uniform4fv = function(loc,v) {
         if (v[1] === 0 && Math.abs(Math.hypot(v[0],v[2]+.8)-.8) < .001) {
           const key = v.slice(0,3).join(',');
@@ -1321,6 +1356,7 @@ test('each hook turns independently and the hanger shades only the shoulder', as
       };
       gl.uniform3fv = function(loc,v) {
         if (v[0] === 0 && v[2] === .012) sizes.add(v[1]);
+        nextHook = v[0] === 0 && v[2] === 0 && v[1] !== 1 && Math.abs(v[1]-1) < .04;
         return three.apply(this, arguments);
       };
       function sample() {
@@ -1337,12 +1373,13 @@ test('each hook turns independently and the hanger shades only the shoulder', as
       const regular = sample();
       gl.uniform2fv = function(loc,v) { return two.call(this,loc,v[0] === .067 ? [2,0] : v); };
       const unshaded = sample();
-      return [Array.from(hooks.values()).filter(a => a.size === 2).length, sizes.size, unshaded[0]-regular[0], unshaded[1]-regular[1]];
+      return [Array.from(hooks.values()).filter(a => a.size === 2).length, sizes.size, unshaded[0]-regular[0], unshaded[1]-regular[1], shapes.size];
     });
     expect(pixels.slice(0,2)).toEqual([7,7]);
     expect(pixels[2]).toBeGreaterThan(8);
     expect(pixels[2]).toBeLessThan(44);
     expect(pixels[3]).toBe(0);
+    expect(pixels[4]).toBe(3);
   } finally { await at.end(); }
 });
 
@@ -1614,5 +1651,52 @@ test('a fresh design retries a blank texture even when its cut is cached', async
     expect(result.missing).toBeGreaterThan(0);
     expect(result.bad).toBe(0);
     expect(result.recovered).toBeGreaterThan(100);
+  } finally { await at.end(); }
+});
+
+// Track the cloth points sent to the GPU, including the unselected shirts.
+// The centre line from neck to hem must keep its drop throughout a long turn.
+test('a cotton tee stays below its hook on the way from Found to Always', async ({}, info) => {
+  const at = await open(info, PHONE, 'toddler-tee', { before: () => {
+    const frame = requestAnimationFrame;
+    let last = -1, time = 0;
+    window.requestAnimationFrame = fn => frame(t => {
+      if (last !== t) { last = t; time += 1000 / 60; }
+      fn(time);
+    });
+  } });
+  try {
+    await expect.poll(async () => (await seen(at)).length, { timeout:12000 }).toBe(7);
+    await at.section.locator('select').selectOption('found');
+    await wears(at,'toddler/found');
+    await expect.poll(async () => (await at.front()).aligned).toBe(true);
+    const motion = await at.section.evaluate(async e => {
+      const gl = e.querySelector('canvas').getContext('webgl2');
+      const send = gl.texSubImage2D;
+      let max = 0, low = 1, samples = 0;
+      gl.texSubImage2D = function (...args) {
+        const w = args[4], h = args[5], p = args.at(-1);
+        if (p instanceof Float32Array && h > 15) {
+          const x = Math.floor(w/2), a = 4 * (4*w+x), b = 4 * ((h-4)*w+x);
+          const drop = p[a+1] - p[b+1], reach = Math.hypot(p[a] - p[b], p[a+2] - p[b+2]);
+          max = Math.max(max, Math.atan2(reach,drop) * 180 / Math.PI);
+          low = Math.min(low, drop);
+          samples++;
+        }
+        return send.apply(this,args);
+      };
+      const select = e.querySelector('select');
+      select.value = 'always';
+      select.dispatchEvent(new Event('change',{ bubbles:true }));
+      for (let i=0; i<150; i++) await new Promise(requestAnimationFrame);
+      return { max, low, samples, key:e.wardrobe.front.key, aligned:e.wardrobe.front.aligned };
+    });
+    console.log('hem',motion);
+    expect(motion.key).toBe('toddler/always');
+    expect(motion.aligned).toBe(true);
+    expect(motion.samples).toBeGreaterThan(800);
+    expect(motion.max).toBeGreaterThan(2);
+    expect(motion.max).toBeLessThan(25);
+    expect(motion.low).toBeGreaterThan(.40);
   } finally { await at.end(); }
 });
