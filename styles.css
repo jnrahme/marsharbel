@@ -3880,7 +3880,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 }
 /* Long words with very large letters: they break instead of pushing the page apart. */
 .footer a { max-inline-size: 100%; overflow-wrap: anywhere; }
-main :is(.mini-section, .mini-item, .mini-item > *) { min-inline-size: 0; overflow-wrap: anywhere; }
+main :is(.mini-section, .mini-item, .mini-item > *, .step-list > li) { min-inline-size: 0; overflow-wrap: anywhere; }
 /* Let calendar columns and policy cards yield to enlarged text. */
 @media screen {
   main :is(.policy-card, .policy-card > *, .policy-list > *, .cw-split > *, .cw-sec, .cw-sec *, .cw-cal > *, .cw-legend > *) { min-inline-size: 0; overflow-wrap: anywhere; }

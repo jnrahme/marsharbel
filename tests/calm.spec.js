@@ -329,8 +329,13 @@ test('the floating bar keeps every 44 pixel target separate in all twelve langua
     await expect(control).toHaveAccessibleName(words['motion.stop']);
     await control.click();
     await expect(control).toHaveAccessibleName(words['motion.play']);
-    await page.evaluate(() => scrollTo({ top: 1750, behavior: 'instant' }));
-    await page.waitForTimeout(150);
+    // WebKit can deliver both moves in a single frame under load. The bar
+    // must see the downward scroll before the reader changes direction.
+    const down = await page.evaluate(() => new Promise(resolve => {
+      addEventListener('scroll', () => requestAnimationFrame(() => requestAnimationFrame(() => resolve(scrollY))), {once:true});
+      scrollTo({ top: 1750, behavior: 'instant' });
+    }));
+    expect(down).toBeGreaterThan(1300);
     await page.evaluate(() => scrollBy({ top: -450, behavior: 'instant' }));
     await expect(page.locator('html')).toHaveClass(/sc-menu-afloat/);
     for (const size of [16, 32]) {
@@ -699,4 +704,37 @@ test('a resting sky stays in place on stop and play after scrolling', async ({pa
     await expect.poll(() => page.evaluate(() => window.skyY.length)).toBeGreaterThan(n);
     expect(Math.abs(await page.evaluate(n => window.skyY[n],n) - last)).toBeLessThan(1);
   }
+});
+
+test('a scene that saw reduced motion before the change event also learns when to resume', async ({page}) => {
+  await page.addInitScript(() => {
+    const media = window.matchMedia.bind(window);
+    window.systemMotion = Object.assign(new EventTarget(), { matches:false });
+    window.matchMedia = query => query === '(prefers-reduced-motion:reduce)' ? window.systemMotion : media(query);
+  });
+  await open(page,'/history');
+  expect(await page.evaluate(() => {
+    const signal = window.scMotion(), changes = [];
+    signal.addEventListener('change', () => changes.push(signal.matches));
+    // A frame sees the new system value even if another listener swallowed the first event.
+    window.systemMotion.matches = true;
+    const stopped = signal.matches;
+    window.systemMotion.matches = false;
+    window.systemMotion.dispatchEvent(new Event('change'));
+    window.systemMotion.dispatchEvent(new Event('change'));
+    return [stopped,...changes];
+  })).toEqual([true,false]);
+});
+
+test('the minibook promises fit under the header with twice-sized wider letters', async ({page}) => {
+  await page.setViewportSize({width:320,height:568});
+  await open(page,'/rosary-minibook');
+  await page.addStyleTag({content:'html { font-size: 32px; } * { letter-spacing: .5px !important; }'});
+  await page.evaluate(() => document.fonts.ready);
+  const list = page.locator('.step-list').first();
+  await expect(list).toBeVisible();
+  expect(await list.evaluate(el => ({
+    viewport:innerWidth, page:document.documentElement.scrollWidth,
+    fits:Array.from(el.children).every(li => li.getBoundingClientRect().right <= el.getBoundingClientRect().right + .5)
+  }))).toEqual({viewport:320,page:320,fits:true});
 });

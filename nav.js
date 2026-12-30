@@ -211,7 +211,7 @@
     var root = document.documentElement, bar = document.querySelector('.topbar');
     var box = bar && bar.querySelector('.nav'), links = box && box.querySelector('.links');
     /* styles.css alone decides which pages have the menu. An older browser does not read those rules and keeps the plain header. */
-    if (!links || !window.matchMedia('(scripting: enabled)').matches || !getComputedStyle(bar).getPropertyValue('--sc-ink')) return;
+    if (!links || !window.matchMedia('(scripting:enabled)').matches || !getComputedStyle(bar).getPropertyValue('--sc-ink')) return;
     if (window.SC_MENU_WORDS) return build();
     var script = document.createElement('script');
     script.src = '/menu-words.js?v=20261230-4';

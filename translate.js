@@ -1,7 +1,7 @@
 // Scenes share one media-query-like signal. The angel can read the saved
 // choice before it knows whether a graphics card is available.
 window.scMotion = (function () {
-  var motion, button, ready, stopped = false, late = false;
+  var motion, button, ready, stopped = false, late = false, sawStop = false;
   var root = document.documentElement, key = 'scStill', system, colors, supportsMenu;
   function required() {
     return !supportsMenu || late || document.body.classList.contains('sc-plain') ||
@@ -18,8 +18,10 @@ window.scMotion = (function () {
     }
   }
   function update() {
-    var changed = root.hasAttribute('data-sc-still') !== motion.matches;
-    if (motion.matches) root.setAttribute('data-sc-still', '');
+    var still = motion.matches;
+    var changed = root.hasAttribute('data-sc-still') !== still || (sawStop && !still);
+    sawStop = still;
+    if (still) root.setAttribute('data-sc-still', '');
     else root.removeAttribute('data-sc-still');
     label();
     if (changed) motion.dispatchEvent(new Event('change'));
@@ -61,8 +63,14 @@ window.scMotion = (function () {
     motion = document.createTextNode('');
     system = matchMedia('(prefers-reduced-motion:reduce)');
     colors = matchMedia('(forced-colors:active)');
-    supportsMenu = matchMedia('(scripting: enabled)').matches;
-    Object.defineProperty(motion, 'matches', { get: function () { return required() || stopped; } });
+    supportsMenu = matchMedia('(scripting:enabled)').matches;
+    Object.defineProperty(motion, 'matches', { get: function () {
+      // A frame can see a stop before the media event arrives. Even if that
+      // event never comes, the scene will need the next signal to resume.
+      var still = required() || stopped;
+      if (still) sawStop = true;
+      return still;
+    } });
     read();
     listen(system);
     listen(colors);
