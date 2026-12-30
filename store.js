@@ -122,9 +122,10 @@
   const count = window.storeCount || (() => {});
   const counted = (piece, variant, quantity = 1) => ({ name: piece.name, price: variant.price, currency: variant.currency, quantity });
 
-  /* The tote itself is store-tote.js: every piece as the visitor saw it, and what the shop says about it now. Here it is shown. Every press on the checkout asks for a new cart of just these lines and compares. */
+  /* The tote itself is store-tote.js. Here it is shown. Every press on the checkout asks for a new cart of just these lines and compares. */
   const ORDER = `mutation($input: CartInput) { change: cartCreate(input: $input) { cart { id checkoutUrl cost { subtotalAmount { amount currencyCode } } lines(first: 250) { pageInfo { hasNextPage } nodes { quantity merchandise { ... on ProductVariant { id sku availableForSale price { amount currencyCode } selectedOptions { name value } product { handle } } } } } } userErrors { message } } }`;
   const kept = window.storeTote, choice = kept.choice, full = l => [l.name, l.size].filter(Boolean).join(', '), cents = n => Math.round(n * 100);
+  const number = at => at.split('?')[0].split('/').pop(); // The last word of a cart's name, and of its address.
   let attempt = 0, strange = false;
   const seen = () => kept.lines().filter(l => l.quantity); // The tote as it stands there now.
   const mark = () => JSON.stringify(seen().map(l => [l.key, l.name, l.size, l.price, l.cost, l.currency, l.quantity, l.asks && kept.named(l)]).sort());
@@ -154,12 +155,12 @@
     halt();
     draw();
   }
-  async function settle() { // An order that was paid takes its pieces out of the tote, in whichever window it was begun.
+  async function settle() { // A paid order takes its pieces out of the tote, whichever window began it.
     const ids = kept.open();
     if (!ids.length) return;
     const all = await ask(`query StoreCart(${ids.map((_, n) => `$c${n}: ID!`)}) { ${ids.map((_, n) => `c${n}: cart(id: $c${n}) { id }`)} }`, Object.fromEntries(ids.map((id, n) => ['c' + n, id])));
-    if (ids.some((_, n) => all['c' + n] === undefined)) throw all; // Only a plain no means that a cart is gone.
-    const done = ids.filter((_, n) => !all['c' + n]);
+    const done = ids.filter((_, n) => all['c' + n] === null);
+    if (ids.some((id, n) => !done.includes(id) && number(all['c' + n].id) !== number(id))) throw all; // Only a plain no means gone, only its own number still there.
     if (!done.length) return;
     load(); // What other windows did meanwhile is strange to him; what he paid is not.
     kept.paid(done);
@@ -175,7 +176,7 @@
     if (!n) return;
     window.storeGlide?.(from, sheet.open ? sheet : document.body, sheet.open ? $('.buy-tote') : tote(), calm.matches);
     count('add_to_cart', [counted(piece, variant, n)]);
-    own(() => { kept.take(key, now); kept.hear(key, variant); kept.add(one, n); }); // What the shop has refused does not come back with a new choice.
+    own(() => { kept.take(key, now); kept.hear(key, variant); kept.add(one, n); }); // What the shop refused does not come back with a new choice.
   }
 
   const bag = $('#store-bag'), sheet = $('#store-piece'), list = $('.bag-lines', bag), checkout = $('.bag-checkout', bag);
@@ -257,11 +258,11 @@
     $('button', el).textContent = say('tote.reviewed');
     box.replaceChildren(el);
     if (held) (look() || $('h2', bag)).focus();
-    if (!bag.open && some) note(text); // A tote that has nothing left tells it when it is opened.
+    if (!bag.open && some) note(text); // An empty tote tells it when it is opened.
     return true;
   }
   const look = () => $('.is-review button', bag), next = () => look() || (seen().length ? checkout : $('.bag-browse', bag));
-  let pressed = '', there = '', lifted = 0; // What was in sight when a finger or a key went down, and then at the click that came of it.
+  let pressed = '', there = '', lifted = 0; // What was in sight when a finger or a key went down, and then at the click.
   function takeOut(key, el) {
     load();
     const l = seen().find(l => l.key === key), out = part('.bag-out');
@@ -718,7 +719,7 @@
   buy.onclick = () => place(hold.piece, hold.variant, hold.quantity, buy);
   counter(sheet, by => { hold.quantity = within(hold.quantity + by, 1, 20); showSize(); });
   function turned(name) {
-    stage.classList.add('is-known'); // Who has turned a piece needs the hint no more on this visit.
+    stage.classList.add('is-known'); // The hint has done its work.
     press(sides, b => b.dataset.side === name);
   }
   stage.addEventListener('click', e => {
@@ -819,7 +820,7 @@
     load();
     const asked = mark();
     if (there !== asked) strange = true; // The tote changed under the finger.
-    if (news() || !seen().length) { draw(); next().focus(); return; } // Another window may have emptied it just now.
+    if (news() || !seen().length) { draw(); next().focus(); return; } // Another window may have emptied it.
     trouble('');
     checkout.classList.add('is-done');
     const mine = ++attempt, still = () => { load(); return mine === attempt && bag.open && !bag.matches('.is-leaving') && mark() === asked && !news(); };
@@ -831,15 +832,15 @@
       if (still()) {
         const all = seen(), { cart, userErrors } = (await ask(ORDER, { input: { lines: all.map(l => ({ merchandiseId: l.id, quantity: l.quantity })) } })).change;
         if (still()) {
-          const nodes = cart?.lines.nodes || [], total = cart?.cost.subtotalAmount, sum = all.reduce((n, l) => n + l.cost, 0);
+          const nodes = cart ? cart.lines.nodes : [], total = cart?.cost.subtotalAmount, sum = all.reduce((n, l) => n + l.cost, 0);
           const line = l => nodes.find(x => x.merchandise.id === l.id), lost = l => !cart && userErrors.some(e => e.message.includes(l.id));
           if (!cart && !all.some(lost)) throw cart;
           if (all.some(l => line(l) && !(identified(line(l).merchandise) && l.codes.every(code => code === line(l).merchandise.sku)))) message = grid.dataset.code;
           else all.forEach(l => { if (cart || lost(l)) kept.hear(l.key, line(l) && option(line(l).merchandise), line(l)?.quantity < l.quantity ? line(l).quantity : 99); });
           if (message !== grid.dataset.code && !news() && nodes.length === all.length && cart.lines.pageInfo?.hasNextPage === false && nodes.every(({ quantity, merchandise: v }) => all.some(l => l.id === v.id && l.quantity === quantity && l.handle === v.product.handle)) &&
             amount(total) >= 0 && cents(amount(total)) <= sum && all.every(l => l.currency === total.currencyCode) && /^gid:\/\/shopify\/Cart\/./.test(cart.id) && cart.checkoutUrl?.startsWith?.(shop + '/cart/c/')) {
-            await settle(); // Last of all: was one of these pieces paid meanwhile, in another window?
-            if (still()) {
+            await settle(); // Last of all: was one of them paid meanwhile, in another window?
+            if (still() && !kept.open().some(id => number(id) === number(cart.checkoutUrl))) { // The address of another order.
               count('begin_checkout', all);
               kept.begin(cart.id);
               window.location.href = cart.checkoutUrl;
@@ -868,7 +869,7 @@
   addEventListener('pagehide', halt);
   addEventListener('pageshow', e => { if (e.persisted) { load(); draw(); settle().catch(() => {}); } });
   let soon = 0;
-  addEventListener('storage', e => { // Another window changed the tote. We look when it is done.
+  addEventListener('storage', e => { // Another window changed the tote.
     if (e.key && !/^(cartId|store(Piece|Order|Tote|Checkout))/.test(e.key)) return;
     kept.forget(e.key, e.newValue, e.oldValue);
     clearTimeout(soon);
