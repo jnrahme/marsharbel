@@ -1,7 +1,7 @@
 /* WebGL2 clothes cut from the page's photographs. The page owns selection and fallback. */
 (() => {
   const { PI, sin, cos, exp, abs, min, max, round, floor, sqrt, sign, hypot, atan2 } = Math;
-  const calm = matchMedia('(prefers-reduced-motion: reduce)'), paper = matchMedia('print,(forced-colors:active)'), SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+  const calm = window.scMotion?.() || matchMedia('(prefers-reduced-motion: reduce)'), paper = matchMedia('print,(forced-colors:active)'), SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
   const clamp = (v, a, b) => max(a, min(b, v)), mix = (a, b, k) => a + (b - a) * k, ease = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
   const unit = v => { const l = hypot(...v) || 1; return v.map(x => x / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
@@ -993,6 +993,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     eye.observe(canvas); watchers.push(seen, wide, eye, menu);
     on(document, 'visibilitychange', watch); on(calm, 'change', watch); on(paper, 'change', watch);
     if (navigator.connection?.addEventListener) on(navigator.connection, 'change', watch);
+    watch();
     // A hand turns the stand or draws the line; a tap turns the garment; a mouse that passes brushes the cloth.
     let held = null, over = null;
     on(stage, 'click', () => {
@@ -1016,14 +1017,16 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
   if (navigator.connection?.saveData) return;
   const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=3' });
   sheet.onload = () => document.querySelectorAll('.store-page .collection').forEach(section => {
+    const pending = new AbortController();
     let close = section.contains(document.querySelector(':target'));
     const start = () => {
       if (!close || calm.matches || paper.matches || navigator.connection?.saveData) return;
-      near.disconnect(); calm.removeEventListener('change', start); paper.removeEventListener('change', start);
+      near.disconnect(); pending.abort();
       live(section);
     };
     const near = new IntersectionObserver(l => { close = l.at(-1).isIntersecting; start(); }, { rootMargin: round(innerHeight / 3) + 'px' });
-    near.observe(section); calm.addEventListener('change', start); paper.addEventListener('change', start); start();
+    for (const q of [calm, paper]) q.addEventListener('change', start, { signal: pending.signal });
+    near.observe(section); start();
   });
   document.head.append(sheet);
 })();
