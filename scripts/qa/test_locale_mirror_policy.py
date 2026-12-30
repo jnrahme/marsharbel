@@ -82,7 +82,8 @@ class LocaleMirrorPolicy(unittest.TestCase):
             from i18n.home_order import PATH as _home, shared as _home_shared  # the homepage without its English-only parts
             from i18n.dec22_christmas_strip import strip as _dec22_strip
             from i18n.en_healing_snippet import strip as _healing_strip
-            master_bytes=_healing_strip(entry['master'],(ROOT/entry['master']).read_bytes())
+            from i18n.inline_signup import strip as _signup_strip  # EN-only signup block is not a locale message
+            master_bytes=_healing_strip(entry['master'],_signup_strip(entry['master'],(ROOT/entry['master']).read_bytes()))
             if entry['master']==_home:master_bytes=_home_shared(master_bytes).encode()
             differences=check_pair(_dec22_strip(entry['master'],_tar_strip(entry['master'],_hws_strip(entry['master'],_am_strip(entry['master'],master_bytes)))).decode(),(ROOT/path).read_text(),entry['masterRoute'],entry['route'],normalizers,context)
             self.assertEqual(differences,[],f'{path}: divergence from {entry["master"]}')
@@ -90,7 +91,8 @@ class LocaleMirrorPolicy(unittest.TestCase):
     def test_healing_english_snippet_preserves_reviewed_arabic_preimage(self):
         import hashlib
         from i18n.en_healing_snippet import EDITS, PATH, strip
-        raw = (ROOT / PATH).read_bytes()
+        from i18n.inline_signup import strip as signup_strip  # the pin is read without the EN signup block
+        raw = signup_strip(PATH, (ROOT / PATH).read_bytes())
         preimage = strip(PATH, raw)
         self.assertNotEqual(preimage, raw)
         self.assertEqual(hashlib.sha256(preimage).hexdigest(),

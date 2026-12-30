@@ -1,6 +1,6 @@
 // WCAG 2.2 AA gate. Any axe violation (any impact) fails. Runs once on a phone
 // and once on a desktop project; the other projects add no new coverage.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/signup-turnstile');
 const AxeBuilder = require('@axe-core/playwright').default;
 
 const pages = ['/', '/story', '/history', '/stories', '/saints', '/prayer-library', '/saint-charbel-prayers',

@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./helpers/signup-turnstile');
 // Saint of the Day archive card grid: dated text cards reuse the .news-row shell without its
 // thumb/text/arrow structure, so their four children must stack in a single column with no
 // in-grid overlap and an unclipped Read button at every breakpoint (regression: 768px/1440px EN

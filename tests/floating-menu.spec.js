@@ -1,6 +1,6 @@
 // The menu: a quiet line at the top of a page, a slim glass bar once it is scrolled, and one page with every place.
 // It rearranges the header that is in the page, so every link of that header must stay within reach.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/signup-turnstile');
 const { default: AxeBuilder } = require('@axe-core/playwright');
 const fs = require('node:fs');
 

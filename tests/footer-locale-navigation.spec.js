@@ -1,4 +1,4 @@
-const{test,expect}=require('@playwright/test');
+const{test,expect}=require('./helpers/signup-turnstile');
 const{default:AxeBuilder}=require('@axe-core/playwright');
 for(const route of ['/','/history','/saint-charbel-novena','/miracles/','/de/biografie','/de/novene','/de/miracles/','/saint-charbel-prayers','/visit-annaya','/22nd-of-the-month','/rosary-intro'])for(const js of [true,false])test(`${route} footer section navigation, JS=${js}`,async({browser,baseURL},info)=>{
  const context=await browser.newContext({javaScriptEnabled:js,viewport:{width:info.project.name==='phone'?390:1440,height:900}});
