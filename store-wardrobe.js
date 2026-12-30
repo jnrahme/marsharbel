@@ -17,7 +17,7 @@
     pants: { top: .036, low: .965, clips: .115, drop: .1, size: .93, thick: 0.021, thin: .03, heavy: .55, zoom: [1.75, .34] },
     caps: { top: .160, low: .851, hat: true, drop: 0, size: .40, thick: 0, thin: 0, zoom: [1.4, .42] },
     baby: { top: .067, low: .932, wide: .17, slope: .30, drop: .07, size: .80, shoulder: [.214, .137, .36], thick: 0.012, thin: .3, heavy: .32, zoom: [2.5, .34], back: [3.35, .218], medal: [2.32, .256] },
-    toddler: { top: .129, low: .869, wide: .21, slope: .27, drop: .075, size: .80, shoulder: [.288, .215, .51], thick: 0.014, thin: .3, heavy: .34, zoom: [2.4, .44], front: [3.1, .33], back: [2.4, .4], medal: [2.4, .43] }
+    toddler: { top: .129, low: .869, wide: .21, slope: .27, drop: .075, size: .80, shoulder: [.288, .215, .51], thick: 0.014, thin: .3, heavy: .34, zoom: [2.15, .36], front: [2.85, .31], back: [2.15, .35], medal: [2.15, .37] }
   };
 
   // ---- The net of one kind of garment, cut from the outline of its photograph.
@@ -119,7 +119,7 @@
     catch { const c = document.createElement('canvas'); c.width = c.height = n; c.getContext('2d').drawImage(img, 0, 0, n, n); return c; }
   }
 
-  window.scWardrobe = (canvas, { garden = false, count, still, onLost, onReady, onPaint }) => {
+  window.scWardrobe = (canvas, { garden = false, count, still, covered, onLost, onReady, onPaint }) => {
     let gl;
     try {
       if (navigator.connection?.saveData) return null;
@@ -635,7 +635,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
           g.wind = ((garden ? .42 : .34) * (.73 + .42 * sin(time * 1.1 + g.seed)) + (garden ? 2.1 : 1.25) * exp(-t * t)) * (1 - .92 * apart);
         }
         if (garden) spring(g, 'dip', 'dipV', -.004 - .012 * abs(g.leanV), 2.1, .16, dt);
-        g.fade += ((g.gone ? 1 : apart > .02 && g.i !== ahead() ? apart : 0) - g.fade) * (1 - exp(-dt * 12));
+        g.fade += ((g.gone || g.i === ahead() && covered?.() ? 1 : apart > .02 && g.i !== ahead() ? apart : 0) - g.fade) * (1 - exp(-dt * 12));
         hang(g);
         spring(g, 'lean', 'leanV', clamp(accel * STEP * RING * .037 * cos(g.around) + (g.wind - .3) * (garden ? .05 : .024), -.2, .2), 1.25, .22, dt);
         spring(g, 'hop', 'hopV', 0, 1.7, .32, dt); spring(g, 'nod', 'nodV', 0, 1.3, .24, dt);
@@ -791,7 +791,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     const end = new AbortController(), on = (el, type, then) => el.addEventListener(type, then, { signal: end.signal, passive: true }), watchers = [], pause = ms => new Promise(go => { setTimeout(go, ms); });
     let was = {}, shown = false, met = false, inside = false, asked = 0, late = 0, gaps = 0;
     section.prepend(canvas); if (getComputedStyle(canvas).position !== 'absolute') { canvas.remove(); return; } // Without its styles it would push the page apart.
-    const api = window.scWardrobe(canvas, { garden, count: garden ? designs.length : kinds.length, still: () => calm.matches, onLost: plain, onPaint: check, onReady() { shown = true; follow(); } });
+    const api = window.scWardrobe(canvas, { garden, count: garden ? designs.length : kinds.length, still: () => calm.matches, covered: () => section.classList.contains('is-photo'), onLost: plain, onPaint: check, onReady() { shown = true; follow(); } });
     if (!api) { canvas.remove(); return; }
     function plain() { // Back to the page as it was, whatever ended the scene. Once.
       if (end.signal.aborted) return;
@@ -841,7 +841,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     function fit() {
       const r = section.getBoundingClientRect(), s = stage.getBoundingClientRect();
       const head = section.querySelector('.collection-heading').getBoundingClientRect(), side = head.right <= s.left || head.left >= s.right;
-      const high = side ? r.height : min(r.height, s.bottom - r.top + 448);
+      const high = side ? r.height : min(r.height, s.bottom - r.top + 28 * parseFloat(getComputedStyle(document.documentElement).fontSize));
       canvas.style.height = high + 'px';
       api.size({ width: r.width, height: high }, { x: s.left - r.left + (side && !garden ? r.width * .028 : 0), y: s.top - r.top, w: s.width, h: s.height }, {
         left: side && !garden ? head.right - r.left - 8 : -200, right: side && garden ? head.left - r.left + 8 : r.width + 200,

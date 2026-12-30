@@ -921,6 +921,19 @@ test('one bar on the way down; on the way up the strip stands below the bar of t
   gaps.forEach((gap, i) => { expect(gap.words, `room ${i + 1}: words, then pieces`).toBeLessThan(info.project.name === 'phone' ? 60 : 110); expect(gap.next, `after room ${i + 1}`).toBeLessThan(info.project.name === 'phone' ? 110 : 180); });
 });
 
+test('no line of text shows between the returning bar and the names of the rooms', async ({ page }, info) => {
+  only(info, 'phone', 'small-phone');
+  await shop(page);
+  await visit(page);
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 1600); });
+  for (let i = 0; i < 6; i++) { await page.waitForTimeout(80); await page.evaluate(() => scrollBy(0, -30)); }
+  await expect(page.locator('html')).toHaveClass(/sc-menu-afloat/);
+  await expect.poll(() => page.evaluate(() => {
+    const strip = document.querySelector('.strip'), veil = getComputedStyle(strip, '::after'), bar = document.querySelector('#sc-bar .nav').getBoundingClientRect(), { top, width } = strip.getBoundingClientRect();
+    return [veil.backdropFilter || veil.webkitBackdropFilter, top + 4 > bar.bottom, top + parseFloat(veil.top) < bar.bottom - 4, Math.round(parseFloat(veil.width)) === Math.round(width)];
+  })).toEqual(['blur(14px) saturate(1.3)', true, true, true]);
+});
+
 test('the keyboard never lands under the bar or the names of the rooms', async ({ page }, info) => {
   only(info, 'phone', 'tablet', 'laptop');
   await page.emulateMedia({ reducedMotion: 'reduce' });

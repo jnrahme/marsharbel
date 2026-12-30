@@ -100,6 +100,27 @@ test('on a model the enlarge button is there and works', async ({}, info) => {
   const wide = () => photo.evaluate(e => e.getBoundingClientRect().width), before = await wide(); await zoom.click(); await expect.poll(wide).toBeGreaterThan(before * 1.2); await at.end();
 });
 
+test('the piece that is shown on a model leaves the stand, so nothing looks out from under the photograph', async ({}, info) => {
+  const at = await open(info, WIDE, 'joggers'), { section } = at; await wears(at, 'pants/charbel'); const hangs = async () => (await at.state()).items.find(([, key]) => key === 'pants/charbel')[7];
+  expect(await hangs()).toBe(true); await section.locator('.collection-flip').click(); await expect(section).toHaveClass(/is-photo/); await expect.poll(hangs).toBe(false);
+  await section.locator('.collection-flip').click(); await expect(section).not.toHaveClass(/is-photo/); await wears(at, 'pants/charbel', 1); expect(await hangs()).toBe(true); await at.end();
+});
+
+test('the meadow goes over into the evening without a bright line, and its sky begins without an edge', async ({}, info) => {
+  const at = await open(info, WIDE, 'kids'), { section, page } = at; await expect(section).toHaveClass(/is-live/, { timeout: 15000 });
+  await section.evaluate(e => scrollBy(0, e.getBoundingClientRect().bottom - 400)); await page.waitForTimeout(900);
+  const shot = await page.screenshot({ clip: { x: 10, y: 330, width: 40, height: 150 } }), rows = await page.evaluate(async url => { const i = new Image(); i.src = url; await i.decode(); const c = document.createElement('canvas'); c.width = 1; c.height = i.height; const pen = c.getContext('2d'); pen.drawImage(i, 0, 0, 1, i.height); const d = pen.getImageData(0, 0, 1, i.height).data; return Array.from({ length: i.height }, (_, y) => .2126 * d[y * 4] + .7152 * d[y * 4 + 1] + .0722 * d[y * 4 + 2]); }, 'data:image/png;base64,' + shot.toString('base64'));
+  const meadow = Math.max(...rows.slice(0, 40)); expect(Math.max(...rows.slice(40)), rows.map(Math.round).join(' ')).toBeLessThan(meadow + 6); expect(Math.max(...rows.slice(-20))).toBeLessThan(60);
+  expect(await section.evaluate(e => { const above = e.previousElementSibling; above.classList.remove('is-live'); return [getComputedStyle(e).backgroundImage.includes('gradient(' + getComputedStyle(above).backgroundColor), above.id]; })).toEqual([true, 'clothing']); await at.end();
+});
+
+test('from near the toddler tee keeps its collar', async ({}, info) => {
+  const at = await open(info, WIDE, 'toddler-tee'), { section, page } = at; await wears(at, 'toddler/always');
+  for (const design of ['always', 'charbel']) { await section.locator('select').selectOption(design); await wears(at, 'toddler/' + design); await section.locator('.collection-zoom').click(); await page.waitForTimeout(1800);
+    const free = await section.evaluate(e => { const top = e.querySelector('.collection-stage').getBoundingClientRect().top - e.querySelector('canvas').getBoundingClientRect().top; return e.wardrobe.where(.5, .14)[1] - top; }); expect(free, design + ': the picture fades above its frame').toBeGreaterThan(40); await section.locator('.collection-zoom').click(); await page.waitForTimeout(500); }
+  await at.end();
+});
+
 test('a model returns to the plain photograph even before the motion change event arrives', async ({}, info) => {
   const at = await open(info, PHONE, 'joggers', { before: () => {
     const media = window.matchMedia.bind(window);
