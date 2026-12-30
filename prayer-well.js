@@ -231,8 +231,8 @@ window.scWellWater = `
   float radius=length(basin),angle=atan(basin.y,basin.x+.0001);
   vec3 gold=vec3(1.,.636,.25);
   if(radius<2.8){
-    float phase=t*.52+uRite.y*1.8;
-    float ripple=vn(basin*vec2(4.,18.)+vec2(t*.24,-t*.45));
+    float phase=uStream*.52+uRite.y*1.8;
+    float ripple=vn(basin*vec2(4.,18.)+vec2(uStream*.24,-uStream*.45));
     float sheen=sin(radius*15.+ripple*4.-phase*1.3+sin(angle*5.+phase));
     float mirror=rise(.5,1.,sheen)*(.35+.65*ripple);
     float water=rise(1.06,.86,radius+.04*(ripple-.5))*(1.-m.r);
@@ -243,7 +243,7 @@ window.scWellWater = `
   }
   vec2 fog=basin*vec2(1.,.34)+vec2(0.,.5);
   if(dot(fog,fog)<4.){
-    float gauze=fbm(fog*vec2(2.,4.)-vec2(t*.12,-t*.16));
+    float gauze=fbm(fog*vec2(2.,4.)-vec2(uStream*.12,-uStream*.16));
     col+=vec3(1.,.79,.46)*rise(.3,.82,gauze)*.28*exp(-dot(fog,fog)*1.5);
   }
 `;
@@ -251,10 +251,10 @@ window.scWellWater = `
 // Tiny quads in the same camera as the well. A handful orbit the water,
 // the rest pulse independently in the low bushes.
 window.scWellMotes = (HEAD, COVER) => [
-  HEAD + COVER + `layout(location=0)in vec2 q;uniform vec4 uBasin,uSun,uRing,uRite;
+  HEAD + COVER + `layout(location=0)in vec2 q;uniform vec4 uBasin,uSun,uRing;uniform float uStream;
 out vec2 vQ; out float vLight;
 void main(){
-  float k=float(gl_InstanceID),a=h21(vec2(37.,k)),b=h21(vec2(k,7.)),t=uFocus.w;
+  float k=float(gl_InstanceID),a=h21(vec2(37.,k)),b=h21(vec2(k,7.)),t=uStream;
   float life=fract(a+t*(.092+.06*b)),theta=k*2.4+t*.54;
   float w=uBasin.z, h=w*uRing.w;
   vec2 p=uBasin.xy+vec2(cos(theta)*(.29+.11*b)*w,sin(theta)*uBasin.w*.4-life*h*(.25+.35*b));

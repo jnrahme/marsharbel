@@ -179,17 +179,32 @@ void main(){
   if(uAnim.y<.5)c=texture(uTex,vT);
   else{
     float k=uAnim.z;
-    vec2 q=(vT-.5)*320.,axis=turn(vec2(1.,0.),.31-1.56*k);
-    float reach=mix(58.,80.,k),along=dot(q,axis);
-    float joint=rise(0.,reach-8.,along),bend=rise(reach-22.,reach,along);
-    q-=axis*reach*joint;
-    float a=1.56*k+uAnim.w*bend;
-    vec2 lo=turn(q,a)+vec2(55.,18.)*joint+vec2(3.,2.)*bend*k;
-    vec2 hi=turn(q,a-1.56-.16*bend)+vec2(26.,-76.)*joint+vec2(17.,-22.)*(1.-k)*bend;
-    hi.x+=19.*rise(39.,51.,hi.x)*rise(.72,.43,k);
-    c=texture(uTex,k<.5?arm(lo,0.):arm(hi,1.));
+    // Work in the moving forearm's frame. Distances are pixels in the
+    // painter's two 320px studies, measured from the same elbow. Map the
+    // knuckle and fingertips separately as the wrist turns out of the cuff.
+    vec2 q=turn((vT-.5)*320.,1.56*k-.31);
+    float wrist=mix(58.,73.,k);
+    vec2 hand=q-vec2(wrist,0.);
+    hand=turn(hand,(uAnim.w-.16*k)*rise(-18.,0.,hand.x));
+    float u=hand.x/mix(56.,75.,k);
+    float palm=rise(-.13,.35,u),tips=rise(.48,1.,u);
+    float curl=11.*palm-22.*tips;
+    float x=min(q.x/wrist,1.);
+    vec2 lo=vec2(x*58.+max(u,0.)*56.,hand.y-k*curl);
+    vec2 hi=vec2(x*73.+max(u,0.)*75.,hand.y+(1.-k)*curl);
+    vec4 rest=texture(uTex,arm(turn(lo,.31),0.));
+    vec4 raised=texture(uTex,arm(turn(hi,-1.25),1.));
+    // The fold rolls from the elbow over the cuff and then the fingers.
+    // Peel the dark lap backing away from the single moving contour first.
+    float roll=rise(.04,.72,k-.16*clamp(x+u,0.,1.6));
+    float backing=rise(.0,.56,k)*rise(-.33,.05,u);
+    rest*=mix(1.,raised.a,backing);
+    c=mix(rest,raised,roll);
   }
   float a=c.a*(1.-stoneInFront(vPl));
+  // Let the hood lead. The resting sleeve lies wholly inside this
+  // silhouette, so add it only once the robe is opaque beneath it.
+  a*=uAnim.y<.5?rise(5.33,5.88,uRite.x-.09*vY):rise(5.99,6.16,uRite.x);
   if(a<.015)discard;
   vec3 rgb=c.rgb/max(c.a,.003);float t=uFocus.w,l=dot(rgb,vec3(.299,.587,.114));
   vec3 col=mix(rgb*vec3(.91,.93,1.02),rgb*vec3(1.03,.98,.91),rise(.12,.55,l))*(.95+.05*sin(t*.42));
@@ -269,7 +284,7 @@ const trails = {
       W09: [1250,205, 1178,214, 1124,235, 1090,298,'W07'],
       W12: [882,230, 1003,235, 1112,226, 1090,292,'W07'],
       W13: [626,208, 716,226,'W12'],
-      W14: [927,76, 886,108, 861,156, 849,195,'W12']
+      W10: [1124,235, 1090,298,'W07']
     }
   }
 };

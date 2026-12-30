@@ -102,7 +102,7 @@ float fbm(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<4;i++)
 `;
   const BG = [
     HEAD + `layout(location=0)in vec2 q;out vec2 vSc;void main(){vSc=q*.5+.5;gl_Position=vec4(q,0.,1.);}`,
-    HEAD + COVER + window.scWellLight + `in vec2 vSc;uniform sampler2D uPlate,uDepth,uMask;uniform vec4 uSun,uRing,uBasin,uRite,uLamps[18];uniform int uLampCount;out vec4 o;
+    HEAD + COVER + window.scWellLight + `in vec2 vSc;uniform sampler2D uPlate,uDepth,uMask;uniform vec4 uSun,uRing,uBasin,uRite,uLamps[18];uniform int uLampCount;uniform float uStream;out vec4 o;
 void main(){
   float t=uFocus.w;vec2 sc=vec2(vSc.x,1.-vSc.y),bUV=s2p(sc);
   float d=textureLod(uDepth,clamp(bUV,.003,.997),0.).r;vec2 uv=bUV;
@@ -381,13 +381,13 @@ void main(){
     }
     function stepSim(dt) {
       seconds += dt;
-      // Ease the camera and ambient effects to rest by the fifth second.
+      // Ease the camera to rest. Water and fireflies keep a slower clock.
       // Paths, lamp fuel and the blessing each keep their own time.
       elapsed = seconds < 4 ? seconds : 4.5 - .5 * max(0, 5 - seconds) ** 2;
       const follow = dt * (1 - smooth(4, 5, seconds));
       ptrX += (ptrTX - ptrX) * (1 - exp(-5 * follow)); ptrY += (ptrTY - ptrY) * (1 - exp(-5 * follow));
       const age = state.well = well.time;
-      const turn = state.turn = smooth(1.28, 2.94, age) - smooth(9, 11, age);
+      const turn = state.turn = smooth(1.28, 2.94, age) - smooth(9, 10, age);
       state.blessing = age >= 7 && age <= 9.75 ? 1 : 0;
       pathTime += dt * (1 - turn);
       state.litCaves = 0;
@@ -410,12 +410,13 @@ void main(){
       gl.useProgram(p);
       gl.uniform4fv(p.u.uCover, cover); gl.uniform4fv(p.u.uCam, cam); gl.uniform4fv(p.u.uFocus, focus);
       if (sun) gl.uniform4fv(p.u.uSun, sun);
-      const r = mode.ring, a = well.time;
+      const r = mode.ring, a = min(10, well.time);
       if (p.u.uRim) {
         if (!T.rim) T.rim = makeTex(6, rim);
         gl.uniform1i(p.u.uRim, 6); gl.uniform4fv(p.u.uRimBox, mode.rimBox);
       }
       if (p.u.uBasin) gl.uniform4f(p.u.uBasin, r.cx, r.cy, r.w, r.h);
+      if (p.u.uStream) gl.uniform1f(p.u.uStream, seconds * .56 + elapsed * .44);
       if (p.u.uRing) gl.uniform4f(p.u.uRing, r.cx, r.frontY - r.h * .14, r.w, mode.ar);
       if (p.u.uRite) gl.uniform4f(p.u.uRite, a, smooth(0, 1.92, a), smooth(2.88, 4.97, a) - smooth(5.61, 7.72, a), a < 7.28 ? -1 : (a - 7.28) * .515);
     };
@@ -587,7 +588,7 @@ void main(){
       ready = true; wake();
     }
     async function prepare() {
-      await import('/prayer-blessing.js?v=20261230-8');
+      await import('/prayer-blessing.js?v=20261230-10');
       moment = window.scPrayerWell.painting;
       if (signal.aborted) return;
       const [torso, arms] = await Promise.all([
