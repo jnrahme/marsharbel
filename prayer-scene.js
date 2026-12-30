@@ -99,7 +99,7 @@ float fbm(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<4;i++)
 `;
   const BG = [
     HEAD + `layout(location=0)in vec2 q;out vec2 vSc;void main(){vSc=q*.5+.5;gl_Position=vec4(q,0.,1.);}`,
-    HEAD + COVER + `in vec2 vSc;uniform sampler2D uPlate,uDepth,uMask;uniform vec4 uSun,uRing,uBasin,uRite,uLamps[18];uniform int uLampCount;out vec4 o;
+    HEAD + COVER + window.scWellLight + `in vec2 vSc;uniform sampler2D uPlate,uDepth,uMask;uniform vec4 uSun,uRing,uBasin,uRite,uLamps[18];uniform int uLampCount;out vec4 o;
 void main(){
   float t=uFocus.w;vec2 sc=vec2(vSc.x,1.-vSc.y),bUV=s2p(sc);
   float d=textureLod(uDepth,clamp(bUV,.003,.997),0.).r;vec2 uv=bUV;
@@ -127,6 +127,7 @@ void main(){
   col*=mix(.62,1.,rise(0.,.14,sc.y))*mix(vec3(1.),vec3(.72,.77,.91),rise(2.,46.,t));
   /* evening */
   ` + window.scWellWater + `
+  /* lip */
   for(int i=0;i<18;i++){
     if(i>=uLampCount)break;vec4 L=uLamps[i];if(L.w<.005)continue;
     vec2 q=(uv-L.xy)*vec2(uRing.w,1.)/L.z;
@@ -194,7 +195,7 @@ void main(){
   vQ=q;vPl=pp;vD=iD.z;vSp=sp;vSd=sd;vFl=iM.w;vG=g;
   vec2 s=p2s(pp+uCam.xy*(iD.z-.36));gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.);
 }`,
-    HEAD + `in vec2 vQ,vPl;in float vD,vSp,vSd,vFl,vG;uniform sampler2D uDepth,uPlants;uniform vec4 uSun,uFocus,uRite,uBasin,uRing;out vec4 o;
+    HEAD + window.scWellLight + `in vec2 vQ,vPl;in float vD,vSp,vSd,vFl,vG;uniform sampler2D uDepth,uPlants;uniform vec4 uSun,uFocus,uRite,uBasin,uRing;out vec4 o;
 void main(){
   float h=clamp(vQ.y,0.,1.),t=uFocus.w,flex=vSp>3.5?.15:(vSp<.5?.10:(vSp<1.5?.08:(vSp<2.5?.045:.065)));
   float bend=vG*pow(h,1.85)*flex+sin(t*2.9+vSd*23.+h*6.)*pow(h,2.2)*flex*.26;
@@ -213,6 +214,8 @@ void main(){
   float glint=exp(-dist*dist*92.);
   c*=mix(vec3(1.),vec3(.4,.45,.61),uRite.y);
   c+=vec3(.72,.39,.112)*(glint+(.4*uRite.y+uRite.z)/(1.+35.*dot(ray,ray)))*se*h;
+  float spill=uRite.z*shaft(ray/(uBasin.z*uRing.w),uRite.x);
+  c=mix(c,vec3(1.,.942,.773),min(.94,spill*(.81+.16*h)));
   o=vec4(clamp(c,0.,1.),a);
 }`
   ];
@@ -379,6 +382,7 @@ void main(){
         if (!fits(depth, next) || !fits(mask, next)) return stop();
         display(next, photos);
         for (const k of ['plate', 'depth', 'mask']) if (T[k]) gl.deleteTexture(T[k]);
+        if (T.rim) { gl.deleteTexture(T.rim); T.rim = null; }
         T.plate = makeTex(0, plate, true); T.depth = makeTex(1, depth); T.mask = makeTex(2, mask);
         caveStates = m.caves.map((c, i) => {
           const seed = i * .618 % 1, height = .87 * c.h;
@@ -441,6 +445,10 @@ void main(){
       gl.uniform4fv(p.u.uCover, cover); gl.uniform4fv(p.u.uCam, cam); gl.uniform4fv(p.u.uFocus, focus);
       if (sun) gl.uniform4fv(p.u.uSun, sun);
       const r = mode.ring, a = well.time;
+      if (p.u.uRim) {
+        if (!T.rim) T.rim = makeTex(6, rim);
+        gl.uniform1i(p.u.uRim, 6); gl.uniform4fv(p.u.uRimBox, mode.rimBox);
+      }
       if (p.u.uBasin) gl.uniform4f(p.u.uBasin, r.cx, r.cy, r.w, r.h);
       if (p.u.uRing) gl.uniform4f(p.u.uRing, r.cx, r.frontY - r.h * .14, r.w, mode.ar);
       if (p.u.uRite) gl.uniform4f(p.u.uRite, a, smooth(0, 1.92, a), smooth(2.88, 4.97, a) - smooth(5.61, 7.72, a), a < 7.28 ? -1 : (a - 7.28) * .515);
@@ -529,9 +537,9 @@ void main(){
         gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 200);
       }
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-      if (T.torso && well.time > 2.72 && well.time < 9.1) {
+      if (T.torso && well.time > 2.72 && well.time < 7.95) {
         setCommon(P.flowers, cover, cam, focus, sun);
-        gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 284);
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 132);
       }
       if (well.time > 5.33 && T.torso) {
         moment.draw({ gl, P, VAO, T, setCommon, cover, cam, focus, sun, mode, data, elapsed, well, smooth, clamp });
@@ -628,13 +636,13 @@ void main(){
       ready = true; wake();
     }
     async function prepare() {
-      await import('/prayer-blessing.js?v=20261229-7');
+      await import('/prayer-blessing.js?v=20261230-8');
       moment = window.scPrayerWell.painting;
       if (signal.aborted) return;
       const [torso, arms] = await Promise.all([
         picture('/media/prayer/charbel-torso.webp', true),
         picture('/media/prayer/charbel-arms.webp', true),
-        programs({ night: [BG[0], BG[1].replace('/* evening */', moment.light)],
+        programs({ night: [BG[0], moment.night(BG[1])],
           charbel: moment.figure(HEAD, COVER), stream: moment.stream(HEAD, COVER), flowers: moment.blossoms(HEAD, COVER) })
       ]);
       if (signal.aborted) return;

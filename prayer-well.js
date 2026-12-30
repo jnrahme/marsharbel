@@ -46,26 +46,19 @@ window.scPrayerWell = (stage, wake) => {
     const delta = caption.getBoundingClientRect().top - y;
     if (delta) scrollBy({ top: delta, behavior: 'instant' });
   }
-  // Only these two labels cross the brightest shaft in the two photographs.
-  // Keep the whole anchor active. Ink takes over as the usual dark shade lifts.
+  // Only the ink and its shade recede. The accessible name, hit area,
+  // focus outline and the actual doorway never leave the document.
   const names = {
     wide: stage.querySelector('[data-wide=W05] span'),
     tall: stage.querySelector('[data-tall=T11] span')
   };
   let bright;
   function letters(age) {
-    const label = age > 3.2 && age < 7.4 && names[stage.dataset.frame];
+    const label = age > 3.5 && age < 8.2 && names[stage.dataset.frame];
     const next = label && getComputedStyle(label.parentElement).position === 'absolute' && label;
-    if (bright && bright !== next) {
-      bright.style.removeProperty('--shade');
-      bright.style.color = bright.style.textShadow = '';
-    }
+    if (bright && bright !== next) bright.style.removeProperty('opacity');
     bright = next;
-    if (!bright) return;
-    const shade = Math.max(0, 1 - Math.min(age - 3.2, 7.4 - age) / .82);
-    bright.style.setProperty('--shade', shade.toFixed(2));
-    bright.style.color = shade < .42 ? '#241608' : '';
-    bright.style.textShadow = shade < .42 ? '0 0 1px #fff9de,0 0 3px #fff9de,0 0 5px #fff9de' : '';
+    if (bright) bright.style.opacity = Math.max(0, 1 - Math.min((age - 3.5) / .3, (8.2 - age) / .6)).toFixed(3);
   }
   // Animate only the two arrivals. Recover a cancelled cave visit immediately.
   let fade;
@@ -214,6 +207,16 @@ window.scPrayerWell = (stage, wake) => {
 
 // The plate and its depth map use photograph coordinates. The pool is an
 // ellipse fitted inside the bottom course of stones, behind the front rim.
+// Shared projection for the rock and the leaf cutouts in front of it.
+window.scWellLight = `
+float shaft(vec2 p,float age){
+  float altitude=-p.y;
+  float head=rise(2.8,4.91,age)*6.3;
+  float reach=rise(head+.46,head*.14,altitude)*rise(-.12,.04,altitude);
+  float h=max(0.,altitude),x=p.x/(.236+.112*h);
+  return reach*exp(-.415*h)*(1.17*exp(-1.13*x*x)+.35*exp(-.29*x*x));
+}
+`;
 window.scWellWater = `
   vec2 basin=(uv-uBasin.xy)*2./uBasin.zw;
   float radius=length(basin),angle=atan(basin.y,basin.x+.0001);

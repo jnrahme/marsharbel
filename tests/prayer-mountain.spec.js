@@ -1938,11 +1938,13 @@ for (const type of [chromium, firefox, webkit]) {
             expect(state.litCaves).toBeGreaterThan(1);
             expect(state.litCaves).toBeLessThan(14);
           }
-          if (t === 4950) {
-            const lit = page.locator(width === 390 ? '[data-tall=T11] span' : '[data-wide=W05] span');
-            await expect(lit).toHaveCSS('color', 'rgb(36, 22, 8)');
-            expect(await lit.evaluate(el => getComputedStyle(el, '::before').opacity)).toBe('0');
-            await lit.click({ trial: true });
+          if ([3650, 4950, 5930, 7960, 8760].includes(t)) {
+            const link = page.locator(innerCave(width)), label = link.locator('span');
+            const opacity = await label.evaluate(el => +getComputedStyle(el).opacity);
+            const expected = t === 3650 ? .5 : t === 7960 ? .6 : t === 8760 ? 1 : 0;
+            expect(opacity).toBeCloseTo(expected, 2);
+            await expect(link).toHaveAccessibleName((await label.textContent()).trim());
+            await label.click({ trial: true });
           }
           if (t === 5930) expect(state.litCaves).toBe(width === 390 ? 14 : 18);
           if (t === 7960) expect(state.blessing).toBe(1);

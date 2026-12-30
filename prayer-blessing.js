@@ -1,6 +1,31 @@
 /* Loaded only after Amen. All distances below are in the coordinate system of
    the original photograph, before camera movement or right-to-left reflection. */
+// The same cut edge used by the still image. The figure and the drawn
+// lip use the depth of the ring even if a depth texel straddles the floor.
+const rim = `
+uniform vec4 uRimBox;
+uniform sampler2D uRim;
+float stoneInFront(vec2 uv){
+  vec2 p=(uv-uRimBox.xy)/uRimBox.zw;
+  if(min(p.x,p.y)<0.||max(p.x,p.y)>1.)return 0.;
+  return smoothstep(.035,.86,textureLod(uRim,p,0.).a);
+}
+`;
+
+const lip = `
+  if(radius<2.2){
+    vec2 p=bUV-uCam.xy*(uSun.w-.36);
+    vec2 k=(p-uRimBox.xy)/uRimBox.zw;
+    float front=stoneInFront(p)*rise(.498,.335,abs(k.x-.5))*rise(2.16,1.10,radius)*rise(2.95,4.08,age);
+    // Keep the grain and joints. Light grazes the upper edges of the
+    // nearer course, never shining through the faces of the stones.
+    vec3 ochre=rock*vec3(.80,.69,.57)+vec3(.027,.025,.027);
+    float graze=rise(2.12,.84,basin.y)*(.23+.49*beam+.12*lit);
+    col=mix(col,mix(rock,ochre+rock*vec3(.80,.57,.26)*graze,night),front);
+  }
+`;
 const light = `
+  vec3 rock=col;
   float age=uRite.x,night=uRite.y,beam=uRite.z;
   vec2 scale=vec2(uRing.w,1.);
   float width=uBasin.z*uRing.w;
@@ -67,18 +92,14 @@ const light = `
   // Pale, nearly vertical shafts separated by cool air. Fine variations
   // turn much more slowly than the dust. The light has no hard top.
   float altitude=-local.y;
-  if(beam>0. && altitude>-.135 && abs(local.x)<1.62){
-    float head=rise(2.8,4.91,age)*6.3;
-    float reach=rise(head+.46,head*.14,altitude)*rise(-.12,.04,altitude);
-    float x=local.x/(.225+.081*max(0.,altitude));
-    float lane=x+.026*sin(t*.47+x*3.)+.016*sin(x*7.-t*.37);
-    float shafts=.66+.20*vn(vec2(8.*lane,t*.10))+.19*vn(vec2(31.*lane,t*.16));
-    float core=exp(-1.13*x*x),spill=exp(-.29*x*x);
-    float sky=exp(-.41*max(0.,altitude));
-    float strength=beam*reach*sky*(core*1.17+spill*.35)*shafts;
-    vec3 pearl=vec3(1.,.962,.85);
-    col=mix(col,pearl,clamp(strength,0.,.97));
-    col+=ivory*beam*reach*sky*(.16*spill+.05*shafts);
+  if(beam>0. && altitude>-.125 && abs(local.x)<2.6){
+    float x=local.x/(.236+.112*max(0.,altitude));
+    float lane=x+.031*sin(t*.47+x*3.)+.012*sin(x*7.-t*.37);
+    float shafts=.77+.142*vn(vec2(5.2*lane,t*.1))+.105*vn(vec2(15.*lane,t*.16));
+    float strength=beam*shaft(local,age)*shafts;
+    vec3 pearl=vec3(1.,.954,.823);
+    col=mix(col,pearl,min(.965,strength));
+    col+=ivory*.165*strength;
     // At the crest, the pool of light settles towards the foot of the stones.
     // It is behind the figure. No white layer passes over his clothes.
     float ebb=rise(5.18,6.58,age);
@@ -87,6 +108,11 @@ const light = `
   }
 `;
 
+function night(fragment) {
+  return fragment.replace('void main(){', rim + 'void main(){')
+    .replace('/* evening */', light).replace('/* lip */', lip);
+}
+
 function blossoms(HEAD, COVER) {
   return [HEAD + COVER + `layout(location=0)in vec2 q;
 uniform vec4 uBasin,uSun,uRing,uRite;
@@ -94,20 +120,22 @@ out vec2 vQ;out vec4 vSpark;
 void main(){
   float k=float(gl_InstanceID),time=uRite.x;
   float a=h21(vec2(k,23.)),b=h21(vec2(38.,k)),c=h21(vec2(k,56.));
-  float life=clamp((time-2.82-b*2.8)/(3.58+c*1.1),0.,1.);
-  float climb=life*(2.20+.63*c);
-  float angle=climb*4.98-time*1.38+step(172.,k)*3.14159+.62*(a-.5);
+  float flower=1.-step(10.,k),needle=step(10.,k)-step(28.,k);
+  float life=clamp((time-3.03-b*mix(2.48,.81,flower))/(3.41+c*.89),0.,1.);
+  float climb=life*(2.14+.78*c);
+  float angle=climb*4.78-time*1.32+mod(k,2.)*3.14159+1.48*(a-.5);
   float nearSide=.5+.5*cos(angle);
-  float radius=.36+.23*a+.24*life;
+  float radius=.28+.19*a+.25*life;
   float w=uBasin.z,h=w*uRing.w;
-  vec2 p=uBasin.xy+vec2(w*radius*sin(angle),h*(.088*cos(angle)-climb));
-  float flower=step(.911,c),needle=step(.812,c)-flower;
-  float size=(.012+.016*a+flower*.022+needle*.011)*(.67+.54*nearSide);
-  float alpha=rise(0.,.10,life)*rise(1.,.63,life)*(.71+.29*b)*rise(8.78,6.98,time);
-  vSpark=vec4(alpha,flower,needle,nearSide);
-  float lean=time*(.67+c)+k;
+  vec2 local=vec2(radius*sin(angle),.065*cos(angle)-climb);
+  vec2 p=uBasin.xy+vec2(w,h)*local;
+  float size=mix(.008+.016*a+needle*.011,.019+.028*a,flower)*(.61+.46*nearSide);
+  float lit=exp(-.92*pow(abs(local.x)/(.236+.112*climb),2.));
+  float alpha=rise(0.,.12,life)*rise(1.,.65,life)*(.70+.30*b)*rise(7.95,6.55,time);
+  vSpark=vec4(alpha*mix(.18,1.,lit),flower,needle,nearSide);
+  float lean=time*(.43+c)+k*1.71;
   vQ=q;
-  vec2 f=mat2(cos(lean),sin(lean),-sin(lean),cos(lean))*(q*vec2(1.,mix(1.,.70+.25*sin(angle*.73+k),flower)));
+  vec2 f=mat2(cos(lean),sin(lean),-sin(lean),cos(lean))*(q*vec2(1.,mix(1.,.72+.24*sin(angle*.73+k),flower)));
   vec2 s=p2s(p+uCam.xy*(uSun.w+.08*cos(angle)-.36)+f*vec2(w,h)*size);
   gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.);
 }`,
@@ -119,8 +147,8 @@ void main(){
   float a=exp(-22.*r)*1.3+.20*exp(-3.1*r);
   if(vSpark.y>.5){
     float angle=atan(q.y,q.x+.0001);
-    float edge=.45+.19*cos(5.*angle);
-    a=rise(edge+soft,edge-soft,length(q));
+    float edge=.48+.135*cos(5.*angle)+.067*sin(3.*angle);
+    a=.81*rise(edge+soft+.094,edge-soft-.047,length(q))+.16*exp(-2.7*r);
     rgb=mix(vec3(.87,.57,.19),vec3(1.,.995,.96),rise(.008,.067,r));
   }else if(vSpark.z>.5){
     float x=abs(q.x-.155*q.y*q.y);
@@ -143,7 +171,7 @@ void main(){
   vec2 sp=vec2(mix(dp.x,1.-dp.x,uCam.w),dp.y);vPl=sp;
   vec2 s=p2s(sp+uCam.xy*(uSun.w-.36));gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.);
 }`,
-    HEAD + `in vec2 vT,vPl;in float vY;uniform sampler2D uTex,uMask;uniform vec4 uFocus,uAnim,uCam,uRite;out vec4 o;
+    HEAD + rim + `in vec2 vT,vPl;in float vY;uniform sampler2D uTex;uniform vec4 uFocus,uAnim,uCam,uRite;out vec4 o;
 vec2 turn(vec2 q,float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c)*q;}
 vec2 arm(vec2 q,float side){return vec2(.25+.5*side,.5)+clamp(q,-156.,156.)/vec2(640.,320.);}
 void main(){
@@ -161,7 +189,8 @@ void main(){
     hi.x+=19.*rise(39.,51.,hi.x)*rise(.72,.43,k);
     c=texture(uTex,k<.5?arm(lo,0.):arm(hi,1.));
   }
-  float a=c.a*(1.-texture(uMask,clamp(vPl,.003,.997)).r);if(a<.02)discard;
+  float a=c.a*(1.-stoneInFront(vPl));
+  if(a<.015)discard;
   vec3 rgb=c.rgb/max(c.a,.003);float t=uFocus.w,l=dot(rgb,vec3(.299,.587,.114));
   vec3 col=mix(rgb*vec3(.91,.93,1.02),rgb*vec3(1.03,.98,.91),rise(.12,.55,l))*(.95+.05*sin(t*.42));
   col+=vec3(.14,.074,.026)*rise(.18,.62,vY)*(.65+.35*sin(t*2.1)*cos(t*3.7+.8))*(.28+.72*l);
@@ -169,8 +198,18 @@ void main(){
     col=mix(col,vec3(.12,.09,.07),.86*(1.-textureLod(uTex,vT-vec2(.035,0.),3.).a));
     col=mix(col,vec3(.88,.61,.32),.7*(1.-textureLod(uTex,vT+vec2(.012,0.),3.).a));
   }else if(uCam.w>.5)col*=1.-.6*rise(.32,.4,vY)*rise(.56,.4,vT.x);
-  float reveal=rise(6.13,7.32,uRite.x);
-  col=mix(vec3(.045,.029,.022),col*vec3(1.23,1.19,1.16)+vec3(.044,.025,.012),reveal);
+  float age=uRite.x,reveal=rise(6.16,7.06,age);
+  vec3 umber=vec3(.113,.076,.046)*(.87+.24*vY+.25*l);
+  vec3 painted=col*vec3(1.23,1.19,1.16)+vec3(.044,.025,.012);
+  col=mix(umber,painted,reveal);
+  if(reveal<1. && uAnim.y<.5){
+    // A filtered copy of the supplied alpha models light curling around
+    // the outline. The interior remains opaque, including the bottom hem.
+    float outside=1.-textureLod(uTex,vT,5.15).a;
+    float edge=rise(.02,.57,outside);
+    float wrap=.48*rise(5.33,5.73,age)*(1.-reveal)*uRite.z;
+    col=mix(col,vec3(1.,.748,.369),wrap*edge);
+  }
   col+=vec3(.18,.105,.036)*uRite.z*l*reveal;
   o=vec4(clamp(col,0.,1.),a);
 }`
@@ -181,7 +220,7 @@ function draw({ gl, P, VAO, T, setCommon, cover, cam, focus, sun, mode, data, el
     setCommon(P.charbel, cover, cam, focus, sun);
     const r = mode.ring, cH = r.charbelH, cW = cH * data.charbelAspect / mode.ar, br = sin(elapsed * 1.35) * .5 + .5;
     gl.uniform4f(P.charbel.u.uRect, r.cx, r.frontY, cW, cH);
-    gl.uniform1i(P.charbel.u.uTex, 3); gl.uniform1i(P.charbel.u.uMask, 2);
+    gl.uniform1i(P.charbel.u.uTex, 3);
     gl.bindVertexArray(VAO.unit);
     gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, T.torso);
     gl.uniform4f(P.charbel.u.uAnim, br, 0, 0, 0);
@@ -292,4 +331,4 @@ void main(){
 
 // The page's script scanner accepts classic syntax. Dynamic import still gives
 // this file private scope and loads it just once, across stops and restarts.
-window.scPrayerWell.painting = { light, blossoms, figure, draw, trail, stream };
+window.scPrayerWell.painting = { night, blossoms, figure, draw, trail, stream };
