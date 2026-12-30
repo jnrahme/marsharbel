@@ -435,12 +435,17 @@ test.describe('reading after a stop', () => {
       return el.closest('main > *') || Array.from(document.querySelector('main').children)
         .find(section => section.getBoundingClientRect().bottom > innerHeight/2);
     });
-    const offset = () => line.evaluate(el => el.getBoundingClientRect().top);
-    const before = await offset();
+    const reading = () => line.evaluate(el => ({
+      top: el.getBoundingClientRect().top, section: el.id || el.className, y: scrollY,
+      window: [innerWidth, innerHeight], wide: document.documentElement.hasAttribute('data-vg-wide'),
+      sections: [...document.querySelectorAll('main > *')].slice(0, 4).map(s => [s.offsetTop, s.offsetHeight])
+    }));
+    const before = await reading();
     await clickMotion(page);
     await expect(page.locator('.vg-sky')).toBeAttached({timeout:15000});
     await page.waitForTimeout(850);
-    expect(Math.abs(await offset() - before)).toBeLessThan(60);
+    const after = await reading();
+    expect(Math.abs(after.top - before.top), JSON.stringify({ before, after })).toBeLessThan(60);
   });
   test('a previous candle download cannot start a second set after play', async ({page}) => {
     let unlock;
