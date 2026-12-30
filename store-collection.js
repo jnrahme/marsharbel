@@ -77,7 +77,7 @@ window.storeGlide = (from, place, bag, still) => {
 
 (() => {
   const copy = document.getElementById('garment-facts')?.dataset;
-  const held = new Set(document.getElementById('store-grid')?.dataset.previews?.split(' ')); // Shown already, sold in a later release.
+  const later = document.getElementById('store-grid')?.dataset.previews?.split(' ');
   const available = product => product.variants.filter(v => v.open);
   let catalog, money, open;
 
@@ -101,7 +101,7 @@ window.storeGlide = (from, place, bag, still) => {
     const links = [...section.querySelectorAll('.collection-targets span')], link = () => links.find(el => '#' + el.id === location.hash);
     const src = el => el.getAttribute('src');
     let piece;
-    const kicker = find('.room-kicker'), offer = find('.collection-offer');
+    const kicker = find('.room-kicker'), live = kicker.textContent, offer = find('.collection-offer');
     const handles = [], descriptions = new Map();
     for (const el of captions) {
       const title = el.querySelector('h3'), sizes = el.querySelector('.collection-sizes');
@@ -109,24 +109,22 @@ window.storeGlide = (from, place, bag, still) => {
       for (const option of pattern.options) handles.push(slug(option));
       descriptions.set(el.dataset.piece, { title, sizes, name: title.textContent, range: sizes.textContent, slug });
     }
-    if (handles.every(h => held.has(h))) kicker.textContent = section.dataset.soon;
-    const live = kicker.textContent;
 
     function panel() {
       if (!offer || !catalog) return;
       const { title, sizes, name, range, slug } = descriptions.get(piece);
-      const handle = slug(pattern.selectedOptions[0]), product = catalog.get(handle), later = !product && held.has(handle);
+      const handle = slug(pattern.selectedOptions[0]), product = catalog.get(handle), soon = !product && later?.includes(handle);
       const price = offer.querySelector('strong'), action = offer.querySelector('button');
       title.textContent = product?.name || name;
       const choices = product?.open ? available(product) : [], values = [...new Set(choices.map(v => v.picks.Size))];
       sizes.hidden = !!product && !product.open;
       sizes.textContent = product?.open ? piece === 'caps' ? values[0] : copy.sizes.replace('{sizes}', values.join(' · ')) : range;
-      offer.hidden = !product && !later;
+      offer.hidden = !product && !soon;
       action.hidden = !product?.open;
       action.onclick = null;
-      price.textContent = product ? copy.out : later ? copy.soon : '';
+      price.textContent = soon ? copy.soon : product ? copy.out : '';
       if (!product) {
-        status.textContent = [image.alt, later && copy.soon].filter(Boolean).join(' ');
+        status.textContent = image.alt + ' ' + price.textContent;
         return;
       }
       if (product.open) {
@@ -231,7 +229,7 @@ window.storeGlide = (from, place, bag, still) => {
     return groups => {
       if (!offer) return;
       const items = handles.filter(h => catalog.has(h));
-      kicker.textContent = catalog.size && !items.length ? section.dataset.soon : live; // Neither a shop that cannot be reached nor clothes that are sold out are "coming soon".
+      kicker.textContent = catalog.size && !items.length ? section.dataset.soon : live;
       for (const h of items) {
         const product = catalog.get(h);
         product.name = product.name.replace(' · ', '\u00a0· ');
