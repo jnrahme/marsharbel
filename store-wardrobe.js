@@ -239,9 +239,14 @@ void main(){
     float stay=kept()*(1.-uTone.z);if(stay<.004)discard;
     if(uFringe>.5){if(b<=0.||b>=.55)discard;}else if(b<.55)discard;
     vec3 c=uTone.w==1.?uBare:t.rgb/max(t.a,.02);
-    vec3 n=normalize(vn),e=normalize(uCam.xyz-vp);float inside=step(dot(n,e),-.02);n*=1.-2.*inside;
+    vec3 n=normalize(vn),e=normalize(uCam.xyz-vp);
+    // At a grazing angle both plies scatter the light. Blend through the
+    // tangent instead of switching normals along a hard line on the fold.
+    float face=dot(n,e),inside=rise(.16,-.16,face),diffuse=rise(.02,.56,abs(face));
     n=normalize(n+vec3(sin(w.x),sin(w.y),0.)*.018*near);
-    float nl=dot(n,uL),sh=shade(vp+n*.012,.008),turn=clamp(1.-abs(dot(n,e)),0.,1.);
+    n*=1.-2.*inside;
+    float nl=mix(.53,dot(n,uL),diffuse),sh=mix(.88,shade(vp+n*.012,.008),diffuse);
+    float turn=clamp(1.-abs(face),0.,1.);
     // One white balance in every pose. The lamp, folds, self-shadow and cotton
     // edge change the exposure only. Protect the print and avoid channel clipping.
     float hem=1.-rise(.035,.48,ve);
