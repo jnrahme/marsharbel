@@ -1,0 +1,57 @@
+{
+  "_note": "English-only inline daily-prayer signup on the four pinned pages (Joey-approved spec 2026-12-30). Exact strings and counts from the reviewed block in scripts/i18n/inline_signup.py.",
+  "values": {
+    "22nd-of-the-month.html": {
+      "Receive the daily prayer": 1,
+      "Saint Charbel's daily prayer is a free email at 6 AM: one short prayer, the day's rosary, and a prayer asking his intercession. You confirm by email, and every message has a one-tap unsubscribe.": 1,
+      "Free, always.": 1,
+      "No account, no password. Your email is used only for the daily prayer, and every email carries a one-tap unsubscribe.": 1,
+      "Your email address": 1,
+      "you@example.com": 1,
+      "We send one confirmation email first. Your subscription begins only after you tap the link inside it.": 1,
+      "Human verification": 1,
+      "Complete the security check, then subscribe.": 1,
+      "Send me the daily prayer": 1,
+      "Today's Saint of the Day": 1
+    },
+    "saint-charbel-christmas-week.html": {
+      "Receive the daily prayer": 1,
+      "Saint Charbel's daily prayer is a free email at 6 AM: one short prayer, the day's rosary, and a prayer asking his intercession. You confirm by email, and every message has a one-tap unsubscribe.": 1,
+      "Free, always.": 1,
+      "No account, no password. Your email is used only for the daily prayer, and every email carries a one-tap unsubscribe.": 1,
+      "Your email address": 1,
+      "you@example.com": 1,
+      "We send one confirmation email first. Your subscription begins only after you tap the link inside it.": 1,
+      "Human verification": 1,
+      "Complete the security check, then subscribe.": 1,
+      "Send me the daily prayer": 1,
+      "Today's Saint of the Day": 1
+    },
+    "saint-charbel-prayer-for-healing.html": {
+      "Receive the daily prayer": 1,
+      "Saint Charbel's daily prayer is a free email at 6 AM: one short prayer, the day's rosary, and a prayer asking his intercession. You confirm by email, and every message has a one-tap unsubscribe.": 1,
+      "Free, always.": 1,
+      "No account, no password. Your email is used only for the daily prayer, and every email carries a one-tap unsubscribe.": 1,
+      "Your email address": 1,
+      "you@example.com": 1,
+      "We send one confirmation email first. Your subscription begins only after you tap the link inside it.": 1,
+      "Human verification": 1,
+      "Complete the security check, then subscribe.": 1,
+      "Send me the daily prayer": 1,
+      "Today's Saint of the Day": 1
+    },
+    "saint-of-the-day.html": {
+      "Receive the daily prayer": 1,
+      "Saint Charbel's daily prayer is a free email at 6 AM: one short prayer, the day's rosary, and a prayer asking his intercession. You confirm by email, and every message has a one-tap unsubscribe.": 1,
+      "Free, always.": 1,
+      "No account, no password. Your email is used only for the daily prayer, and every email carries a one-tap unsubscribe.": 1,
+      "Your email address": 1,
+      "you@example.com": 1,
+      "We send one confirmation email first. Your subscription begins only after you tap the link inside it.": 1,
+      "Human verification": 1,
+      "Complete the security check, then subscribe.": 1,
+      "Send me the daily prayer": 1,
+      "Saint Charbel prayers": 1
+    }
+  }
+}
