@@ -42,10 +42,21 @@ jobs:
     outputs:
       mode: ${{ steps.fast.outputs.mode || steps.slow.outputs.mode }}
       covered_run: ${{ steps.fast.outputs.covered_run || steps.slow.outputs.covered_run }}
+      playwright_image: ${{ steps.image.outputs.playwright_image }}
       # The commit the sitemap dates below are measured against. The shards and
       # the regeneration use the same one. Empty on push: see the step.
       sitemap_base: ${{ steps.freshness.outputs.sitemap_base }}
     steps:
+      - name: Checkout for the Playwright image
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Read the Playwright image from the lockfile
+        id: image
+        run: echo "playwright_image=$(python3 scripts/ci/playwright_image.py)" >> "$GITHUB_OUTPUT"
+
       - name: Run the suite for push, pull_request, and merge_group
         id: fast
         if: github.event_name != 'workflow_dispatch'
@@ -131,7 +142,7 @@ jobs:
     name: qa-shard (${{ matrix.shard }}/8)
     runs-on: ubuntu-24.04
     container:
-      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      image: ${{ needs.dispatch-gate.outputs.playwright_image }}
       options: --ipc=host --init
     defaults:
       run:
@@ -181,7 +192,6 @@ jobs:
           node - <<'JS'
           const fs = require('node:fs');
           const { chromium } = require('@playwright/test');
-          if (require('@playwright/test/package.json').version !== '1.63.0') throw new Error('Playwright image/package version mismatch');
           if (!fs.existsSync(chromium.executablePath())) throw new Error('Preinstalled Chromium missing');
           (async () => {
             const browser = await chromium.launch({ headless: true });
@@ -228,7 +238,7 @@ jobs:
     name: qa-gates
     runs-on: ubuntu-24.04
     container:
-      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      image: ${{ needs.dispatch-gate.outputs.playwright_image }}
       options: --ipc=host --init
     defaults:
       run:
@@ -269,7 +279,6 @@ jobs:
           node - <<'JS'
           const fs = require('node:fs');
           const { chromium } = require('@playwright/test');
-          if (require('@playwright/test/package.json').version !== '1.63.0') throw new Error('Playwright image/package version mismatch');
           if (!fs.existsSync(chromium.executablePath())) throw new Error('Preinstalled Chromium missing');
           (async () => {
             const browser = await chromium.launch({ headless: true });
@@ -457,7 +466,7 @@ jobs:
       contents: read
     runs-on: ubuntu-24.04
     container:
-      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      image: ${{ needs.dispatch-gate.outputs.playwright_image }}
       options: --ipc=host --init
     defaults:
       run:
@@ -553,7 +562,7 @@ jobs:
     if: ${{ needs.dispatch-gate.outputs.mode == 'run' }}
     runs-on: ubuntu-24.04
     container:
-      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      image: ${{ needs.dispatch-gate.outputs.playwright_image }}
       options: --ipc=host --init
     defaults:
       run:
