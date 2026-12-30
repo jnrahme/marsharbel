@@ -56,6 +56,8 @@ def build(master, family, prefix):
     raw = _hws_strip(master, raw)
     from i18n.taratil_section import strip as _tar_strip  # EN-only taratil section is not a locale message
     raw = _tar_strip(master, raw)
+    from i18n.angel_library_section import strip as _angel_strip  # EN-only card and link of the angel prayers
+    raw = _angel_strip(master, raw)
     # Scrum boundary ruling (2026-10-23): the marked generated locale-nav is
     # composition, not authored master. Pin STRIPPED bytes so this producer and
     # catalog.validate_mirror_capabilities share one narrow strip semantics.

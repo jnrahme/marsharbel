@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "prayer-library.html",
-  "masterSha256": "d331107f6b36c98f640da22e9750ad1b65b952f0e1b38585dcf4c59b13cd49f6",
+  "masterSha256": "9f079c379ac7209d5442cb95d79653ed0cf624a38c7fdc252554332797b25b73",
   "sourceRevision": "Reconstructed original three-key discovery card; fresh review required",
   "bindings": [
     {
@@ -2070,20 +2070,6 @@
       "nodeIndex": 0
     },
     {
-      "key": "prayer-library.main-p-st-michael-img-alt-brown-sandals-and-a-green",
-      "selector": "#p-st-michael > div:nth-of-type(1) > a:nth-of-type(1) > img:nth-of-type(1)",
-      "source": "One foot in a thick brown sandal on the grey ground of the moon, with the hem of a green silk robe above it",
-      "kind": "attribute",
-      "attribute": "alt"
-    },
-    {
-      "key": "prayer-library.main-p-st-michael-pray-it-with-the-psalms",
-      "selector": "#p-st-michael > div:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Pray it with the Psalms of the angels",
-      "kind": "text",
-      "nodeIndex": 2
-    },
-    {
       "key": "prayer-library.main-p-st-michael-purpose-12",
       "selector": "#p-st-michael > dl:nth-of-type(1) > dt:nth-of-type(1)",
       "source": "Purpose",
@@ -3615,27 +3601,6 @@
       "source": "A small library of loved devotions - Mary Who Goes Ahead, prayers from the Lebanese mountains, and Brazil's Rosary of Battle - each with its text, its source, and an honest label.",
       "kind": "text",
       "nodeIndex": 0
-    },
-    {
-      "key": "prayer-library.main-prayer-finder-grid-prayer-page-21",
-      "selector": "#prayer-finder-grid > article:nth-of-type(21) > span:nth-of-type(1)",
-      "source": "Prayer page",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "prayer-library.main-prayer-finder-grid-praying-with-the-angels",
-      "selector": "#prayer-finder-grid > article:nth-of-type(21) > h3:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Praying with the Angels",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "prayer-library.main-prayer-finder-grid-six-passages-of-the-psalms",
-      "selector": "#prayer-finder-grid > article:nth-of-type(21) > p:nth-of-type(1)",
-      "source": "Six passages of the Psalms, the Guardian Angel prayer and the Prayer to Saint Michael, before a living picture.",
-      "kind": "text",
-      "nodeIndex": 0
     }
   ],
   "messages": {
@@ -4152,11 +4117,6 @@
     "prayer-library.main-img-alt-inside-the-monastery-church-at-annaya": "Inside the monastery church at Annaya",
     "prayer-library.main-prayer-finder-grid-prayer-page-20": "Prayer page",
     "prayer-library.main-prayer-finder-grid-powerful-secret-prayers": "Powerful Secret Prayers",
-    "prayer-library.main-prayer-finder-grid-a-small-library-of-loved": "A small library of loved devotions - Mary Who Goes Ahead, prayers from the Lebanese mountains, and Brazil's Rosary of Battle - each with its text, its source, and an honest label.",
-    "prayer-library.main-p-st-michael-img-alt-brown-sandals-and-a-green": "One foot in a thick brown sandal on the grey ground of the moon, with the hem of a green silk robe above it",
-    "prayer-library.main-p-st-michael-pray-it-with-the-psalms": "Pray it with the Psalms of the angels",
-    "prayer-library.main-prayer-finder-grid-prayer-page-21": "Prayer page",
-    "prayer-library.main-prayer-finder-grid-praying-with-the-angels": "Praying with the Angels",
-    "prayer-library.main-prayer-finder-grid-six-passages-of-the-psalms": "Six passages of the Psalms, the Guardian Angel prayer and the Prayer to Saint Michael, before a living picture."
+    "prayer-library.main-prayer-finder-grid-a-small-library-of-loved": "A small library of loved devotions - Mary Who Goes Ahead, prayers from the Lebanese mountains, and Brazil's Rosary of Battle - each with its text, its source, and an honest label."
   }
 }

@@ -1,4 +1,4 @@
-// Praying with the Angels in ten languages: the words of each catalog, the same place in every language, room for the longest words.
+// Praying with the Angels in every language of its registry (Arabic and German wait for a native reader): the words of each catalog, the same place in every language, room for the longest words.
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 const { ROUTES, misplaced, torn } = require('./angel-prayers.cjs');
@@ -66,11 +66,12 @@ test('the language selector leads through all languages and back', async ({ page
 
 test('without scripts every language is one step away', async ({ browser }, info) => {
   test.skip(info.project.name !== 'laptop', 'runs once'); const context = await browser.newContext({ javaScriptEnabled: false, baseURL: info.project.use.baseURL }), page = await context.newPage();
-  for (const route of [ROUTES.en, ROUTES.ar, ROUTES.th]) { await page.goto(route); for (const [l, r] of Object.entries(ROUTES)) await expect(page.locator(`nav.locale-nav a[hreflang="${l}"]`)).toHaveAttribute('href', site + r); }
+  for (const route of [ROUTES.en, ROUTES.ar, ROUTES.th].filter(Boolean)) { await page.goto(route); for (const [l, r] of Object.entries(ROUTES)) await expect(page.locator(`nav.locale-nav a[hreflang="${l}"]`)).toHaveAttribute('href', site + r); }
   await context.close();
 });
 
-test('the Arabic prayer library leads to the Arabic page', async ({ page }, info) => {
+test('the Arabic prayer library leads to the Arabic page, or says nothing of it until there is one', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop', 'runs once'); await page.goto('/ar/prayer-library');
+  if (!ROUTES.ar) { await expect(page.locator('#p-st-michael')).toBeVisible(); await expect(page.locator('main [href*="angel-prayers"], main [src*="angel-card"]')).toHaveCount(0); return; }
   const links = page.locator(`main a[href="${ROUTES.ar}"]`); await expect(links).toHaveCount(2); for (const a of await links.all()) { await expect(a).toBeVisible(); expect(await a.getAttribute('hreflang')).toBe(null); }
 });

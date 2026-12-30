@@ -283,7 +283,7 @@ for (const [language, route] of Object.entries(ROUTES)) test(`${language}: the t
 
 test('in wide windows no word of the title lies on his foot, also where people read from right to left', async ({ page }, info) => {
   only(info); test.setTimeout(60_000); await paper(page);
-  for (const route of [ROUTES.en, ROUTES.ar, ROUTES.de]) for (const [width, height] of [[1280, 720], [1366, 768], [1440, 900], [1920, 1080]]) {
+  for (const route of [ROUTES.en, ROUTES.ar, ROUTES.de].filter(Boolean)) for (const [width, height] of [[1280, 720], [1366, 768], [1440, 900], [1920, 1080]]) {
     await page.setViewportSize({ width, height }); await page.goto(route); await live(page); await page.evaluate(() => document.fonts.ready); const f = await foot(page), r = await page.locator('.angel-open .angel-glass').evaluate(e => { const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, bottom: r.bottom }; }), rtl = route === ROUTES.ar;
     const apart = rtl ? r.left - f.right : f.left - r.right; expect(apart > -width * .045 || r.bottom < f.sole - height * .2, `${route} ${width}x${height}: ${JSON.stringify([f, r])}`).toBe(true);
   }
@@ -308,7 +308,7 @@ test('one calm dusk leads to the foot of the page: the same colour over the whol
 
 test('the header is easy to read over the Earth and over the silk, in windows of every width', async ({ page }, info) => {
   only(info); test.setTimeout(90_000);
-  for (const route of [ROUTES.en, ROUTES.ar]) for (const less of ['no-preference', 'reduce']) {
+  for (const route of [ROUTES.en, ROUTES.ar].filter(Boolean)) for (const less of ['no-preference', 'reduce']) {
     await page.emulateMedia({ reducedMotion: less }); await page.goto(route); await shown(page); await page.addStyleTag({ content: MUTE });
     for (const [width, height] of [[390, 844], [700, 640], [821, 800], [900, 800], [1024, 768], [1200, 750], [1280, 720], [1366, 768], [1440, 900], [1920, 1080]]) { await page.setViewportSize({ width, height }); await shown(page); await page.waitForTimeout(150); expect(await unreadable(page), `${route}, ${less}, ${width}x${height}`).toEqual([]); }
   }

@@ -245,7 +245,7 @@ class GeneratedLocaleNav(unittest.TestCase):
         from bs4 import BeautifulSoup
         twins=self.published_twins()
         self.assertEqual({name:set(self.manifest['languages'])-set(pages) for name,pages in twins.items()},
-                         {'stories-master':set(),'angel-prayers-master':{'ru'}})
+                         {'stories-master':set(),'angel-prayers-master':{'ar','de','ru'}})
         registry=json.loads((ROOT/'locales/registry.json').read_text())
         copy=json.loads((ROOT/'locales/same-page-copy.json').read_text())
         for name,pages in twins.items():

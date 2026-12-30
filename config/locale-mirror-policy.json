@@ -5542,17 +5542,6 @@
     "english-nav-disclosure"
    ]
   },
-  "ar/angel-prayers.html": {
-   "locale": "ar",
-   "route": "/ar/angel-prayers",
-   "master": "angel-prayers.html",
-   "masterRoute": "/angel-prayers",
-   "family": "angel-prayers-master",
-   "status": "strict",
-   "normalizers": [
-    "english-nav-disclosure"
-   ]
-  },
   "fr/prier-avec-les-anges.html": {
    "locale": "fr",
    "route": "/fr/prier-avec-les-anges",
@@ -5589,17 +5578,6 @@
   "it/pregare-con-gli-angeli.html": {
    "locale": "it",
    "route": "/it/pregare-con-gli-angeli",
-   "master": "angel-prayers.html",
-   "masterRoute": "/angel-prayers",
-   "family": "angel-prayers-master",
-   "status": "strict",
-   "normalizers": [
-    "english-nav-disclosure"
-   ]
-  },
-  "de/mit-den-engeln-beten.html": {
-   "locale": "de",
-   "route": "/de/mit-den-engeln-beten",
    "master": "angel-prayers.html",
    "masterRoute": "/angel-prayers",
    "family": "angel-prayers-master",
