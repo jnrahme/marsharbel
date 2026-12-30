@@ -27,7 +27,7 @@ window.storeTote = (() => {
   const same = (p, v) => !p.ask && fits(p, v) && p.price === v.price && p.currency === v.currency;
   const order = (at, get = read) => { const o = get(at); return at.startsWith(ORDER + CART) && o?.at > 0 && Array.isArray(o.pieces) && o.pieces.every(p => word(p) && p.startsWith(PIECE)) ? o : null; };
 
-  const rows = text => [].concat(parse(text)).filter(i => right(i) && Number.isInteger(i.quantity) && i.quantity > 0);
+  const rows = text => [].concat(parse(text)).filter(i => right(i) && Number.isInteger(i.quantity) && i.quantity > 0).map(i => ({ ...i, id: i.id.replace('!', '') }));
   const what = all => all.map(i => i.id + ' ' + i.quantity).sort().join();
   const keysOf = key => [...pieces].filter(([, p]) => lineOf(p) === key).map(([at]) => at), bare = id => id?.split('?')[0];
   function save(all) { // Until the old tote is taken over it is all or nothing: it stays where it is until the new one has room.
@@ -38,15 +38,15 @@ window.storeTote = (() => {
     const paid = new Set(names(ORDER).map(at => order(at, get)).flatMap(o => (o?.paid ? o.pieces : [])));
     return new Map(names(PIECE).filter(at => !paid.has(at)).map(at => [at, get(at)]).filter(([, p]) => right(p)));
   }
-  function meet(all, first, more) { // The list of the version before: all of it the first time, later what was added or taken out there. Nothing gets lost, but such a line asks (1), and what was taken out there stays away there (2). Several windows write the same.
+  function meet(all, first, more) { // The list of the version before: all of it the first time, later what was added or taken out there. Nothing gets lost, but such a line asks (1), and what was taken out there stays away there (2). What the shop says otherwise asks too, and is not for sale there (3). Several windows write the same.
     const lain = new Set(names(ORDER).map(at => order(at)).flatMap(o => o?.pieces || [])), start = first ? '0' : (Math.floor(Date.now() / 6e5) * 6e5).toString(36);
     const anew = !stored(GONE) && !all.some(i => i.of); // It has bought, and has begun a new list.
     return [...new Set([...all, ...pieces.values()].map(lineOf))].flatMap((key, line) => {
-      const i = all.find(i => lineOf(i) === key), most = Math.min(i?.quantity || 0, MOST), old = at => lain.has(at) && (anew || pieces.get(at).ask > 1 && !i?.of); // It may be paid, and is not what he chooses there now.
+      const its = all.filter(i => lineOf(i) === key), i = its[0], most = Math.min(its.reduce((sum, i) => sum + i.quantity, 0), MOST), old = at => lain.has(at) && (anew || pieces.get(at).ask === 2 && !i?.of); // It may be paid, and is not what he chooses there now.
       const own = keysOf(key).sort((a, b) => old(a) - old(b)), free = own.filter(at => !old(at)).length;
       let k = 0;
       const next = () => { for (;;) { const at = PIECE + [start, String(line).padStart(3, '0'), i.id, String(k++).padStart(2, '0')].join('.'); if (!pieces.has(at) && !lain.has(at)) return at; } };
-      return [...own.map((at, n) => [at, { ...pieces.get(at), ask: n < Math.min(most, free) ? pieces.get(at).ask && 1 : more && !old(at) ? pieces.get(at).ask : 2 }]), ...Array.from({ length: Math.max(0, most - free) }, () => [next(), { ...plain(i), ask: first ? undefined : 1 }])];
+      return [...own.map((at, n) => [at, { ...pieces.get(at), ask: n < Math.min(most, free) ? pieces.get(at).ask === 2 ? 1 : pieces.get(at).ask : more && !old(at) ? pieces.get(at).ask : 2 }]), ...Array.from({ length: Math.max(0, most - free) }, () => [next(), { ...plain(i), ask: first ? undefined : 1 }])];
     });
   }
   function load() { // As any window may have left it.
@@ -58,20 +58,21 @@ window.storeTote = (() => {
     missed = null;
     if (theirs(list) && (first || text !== '[]')) bring(list, first);
     const gone = stored(GONE), key = stored(KEY), o = order(ORDER + gone), same = bare(key) === bare(gone); // A checkout begun there is noted like ours, and anew when something else lies in its cart.
-    const lie = same || !key ? list.flatMap(i => keysOf(lineOf(i)).slice(0, i.quantity)) : [], whole = lie.length && lie.length === list.reduce((sum, i) => sum + i.quantity, 0);
+    const lie = same || !key ? list.flatMap(i => keysOf(lineOf(i)).filter(at => !spare.has(at)).slice(0, i.quantity)) : [], whole = lie.length && lie.length === list.reduce((sum, i) => sum + i.quantity, 0);
     if (gone?.startsWith(CART) && (!o || !o.paid && same && !stored(WAITS) && whole && o.pieces.join() !== lie.join())) put(ORDER + gone, { at: Date.now(), pieces: lie });
     open();
     copy();
     unsure ||= read(NEW) === 2; // An order could not be noted, see below. Only his word in this window ends it.
   }
-  function copy() { // For the menu and for the version before. Every window writes the same. `of` tells us whether somebody else has changed it, WAITS tells the other that its cart has to follow; a price that we have heard stands there too.
+  function copy() { // For the menu and for the version before. Every window writes the same. `of` tells us whether somebody else has changed it, WAITS tells the other that its cart has to follow. A number with ! is counted and shown there, but the shop refuses it.
     if (!stored(NEW)) return;
-    const all = new Map();
+    const all = new Map(), held = new Set();
     find(there).forEach(p => {
-      const row = all.get(lineOf(p)), now = p.now ?? row?.now;
-      if (!(p.ask > 1)) all.set(lineOf(p), { ...plain(p), now, price: now ?? p.price, quantity: Math.min((row?.quantity || 0) + 1, MOST) });
+      const key = lineOf(p);
+      if (p.ask === 3) held.add(key);
+      if (p.ask !== 2) all.set(key, { ...plain(p), quantity: Math.min((all.get(key)?.quantity || 0) + 1, MOST) });
     });
-    const list = [...all.values()], text = JSON.stringify(list.map((i, n) => ({ ...i, of: n || what(list) })));
+    const list = [...all.values()], text = JSON.stringify(list.map((i, n) => ({ ...i, id: (held.has(lineOf(i)) ? '!' : '') + i.id, of: n || what(list) })));
     if (stored(COPY) === text) return;
     if (list.length && order(ORDER + stored(KEY))?.paid) drop(KEY); // It would take the new pieces for paid.
     use(s => s.setItem(WAITS, '1'));
@@ -95,7 +96,7 @@ window.storeTote = (() => {
     const n = v?.open ? Math.floor(most) : 0;
     told.set(key, n > 0 ? { price: v.price, currency: v.currency, picks: v.picks, sku: v.sku, most: n } : { most: 0 });
     keysOf(key).forEach((at, i) => {
-      const p = pieces.get(at), next = { ...p, ...n > 0 && !p.sku && same(p, v) && { sku: v.sku, picks: v.picks }, now: n > 0 && p.price !== v.price ? v.price : p.now, ask: p.ask || (i < n ? undefined : 1) }; // What it refuses is asked about, also when it is there again.
+      const p = pieces.get(at), fine = i < n && same({ ...p, ask: 0 }, v), next = { ...p, ...!p.sku && n > 0 && same(p, v) && { sku: v.sku, picks: v.picks }, ask: fine || p.ask === 2 ? p.ask : 3 }; // What it says otherwise is asked about in every window, also later.
       if (JSON.stringify(next) !== JSON.stringify(p)) keep(at, next);
     });
     copy();
@@ -109,10 +110,11 @@ window.storeTote = (() => {
     const out = [...pieces].filter(([, p]) => lineOf(p) === key).slice(leave);
     out.forEach(([at]) => { pieces.delete(at); drop(at); });
     copy();
-    return { out, unsure, at: Date.now() };
+    return { out, unsure, orders: names(ORDER) };
   }
   function back(was) {
-    was.out.forEach(([at, p]) => put(at, Date.now() - was.at > 36e5 ? { ...p, ask: p.ask || 1 } : p)); // It may be paid and forgotten by then.
+    const lost = was.orders.some(at => !order(at)); // It may be paid and forgotten by now.
+    was.out.forEach(([at, p]) => put(at, lost ? { ...p, ask: 3 } : p));
     if (was.unsure) put(NEW, 2);
     load();
   }
@@ -145,7 +147,7 @@ window.storeTote = (() => {
     return names(ORDER).filter(at => {
       const o = order(at), old = !o || Date.now() - o.at > WEEK;
       if (old) {
-        o?.pieces.forEach(o.paid ? drop : at => { const p = pieces.get(at); if (p) keep(at, { ...p, ask: p.ask || 1 }); }); // So he is asked.
+        o?.pieces.forEach(o.paid ? drop : at => { const p = pieces.get(at); if (p) keep(at, { ...p, ask: 3 }); }); // So he is asked.
         drop(at);
         if (at === ORDER + stored(GONE)) drop(GONE);
       }

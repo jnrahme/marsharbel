@@ -122,7 +122,7 @@ function story(seed, { late = false, room = Infinity, steps = 60, old = false, b
     return c;
   }
   const listed = w => Object.entries(many(w)).forEach(([id, n]) => { wish[id].low = Math.min(wish[id].low, n); wish[id].high = Math.max(wish[id].high, n); }); // What it lists comes into the tote, and asks. What it does not list any more stays there, and asks.
-  const many = w => Object.fromEntries(['1', '2', '3'].map(id => [id, w.cart.want.get(id)?.quantity || 0]));
+  const real = id => id.replace('!', ''), many = w => Object.fromEntries(['1', '2', '3'].map(id => [id, (w.cart.want.get(id)?.quantity || 0) + (w.cart.want.get('!' + id)?.quantity || 0)])); // With ! what asks in the new tote: it is shown there, and the shop refuses it.
   function sync(w, then) {
     if (then) w.then = then;
     if (w.work) return;
@@ -131,7 +131,7 @@ function story(seed, { late = false, room = Infinity, steps = 60, old = false, b
   }
   function answer(w, begin) { // The next answer of the shop, or none at all.
     let r;
-    try { r = begin ? w.work.next() : w.offline ? w.work.throw(new Error('offline')) : w.work.next(serve(w.asked)); } catch (e) { if (e.message !== 'offline' && e.message !== 'cart') throw e; w.cart.cart = null; }
+    try { r = begin ? w.work.next() : w.offline || JSON.stringify(w.asked.variables || {}).includes('"!') ? w.work.throw(new Error('offline')) : w.work.next(serve(w.asked)); } catch (e) { if (e.message !== 'offline' && e.message !== 'cart') throw e; w.cart.cart = null; }
     if (r && !r.done) { w.asked = r.value; return; }
     w.work = null;
     w.cart.remember();
@@ -179,11 +179,11 @@ function story(seed, { late = false, room = Infinity, steps = 60, old = false, b
       if (!it) return;
       const n = Math.min(99, Math.max(1, it.quantity + by)) - it.quantity;
       it.quantity += n;
-      if (n > 0) { wish[it.id].low++; wish[it.id].high++; }
+      if (n > 0) { const w = wish[real(it.id)]; w.low++; w.high++; }
       changed(w);
     },
     takeOut(w) { const id = one([...w.cart.want.keys(), null]); if (id) { w.gone = w.cart.want.get(id); w.cart.want.delete(id); changed(w); } },
-    putBack(w) { if (w.gone) { const { id, quantity } = w.gone; w.cart.want.set(id, w.gone); wish[id].high += quantity; w.gone = null; changed(w); } },
+    putBack(w) { if (w.gone) { const { id, quantity } = w.gone; w.cart.want.set(id, w.gone); wish[real(id)].high += quantity; w.gone = null; changed(w); } },
     press(w) {
       const still = count([...unknown].filter(at => disk.has(at))), high = Object.fromEntries(Object.entries(wish).map(([id, x]) => [id, x.high + still[id] + alone[id]]));
       sync(w, ok => {
