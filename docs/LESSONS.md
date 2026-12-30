@@ -626,6 +626,13 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - After a resize in one page wait for two animation frames before measuring: Chromium counts the rules of the new width only from the next picture on.
 - Chromium on GitHub's Linux rounds every letter to whole pixels. The titles passed on the Mac and failed there, although no phone rounds. A test of line breaks starts its browser with `--font-render-hinting=none`.
 
+## Browsers that know half of what we use (2026-12-30)
+
+- Mistake: the dark opening of the prayer rooms set `--sc-ink` on the header inside `@supports selector(&)`, but not inside `@media (scripting: enabled)`. `nav.js` takes this color as the sign that the browser has the styles of the menu. iOS 16.5 to 16.7 (the last system of iPhone 8 and X) and Chrome 112 to 119 know nested styles and do not know `scripting`: there it built a menu without any style, 2000 px high, over all 88 prayers. Thirteen independent rounds and every test had passed, all in current browsers. A reader of the code found it an hour before the release.
+- Rule: a sign that a script asks for is set only where everything it stands for is there. Every `--sc-ink` belongs inside `@media (scripting: enabled)`.
+- Rule: a new look is also opened in a browser that lacks one of its parts. `tests/floating-menu.spec.js` ("a browser that cannot tell whether scripting is on…") takes the media feature away; new kinds of pages join its list. The same trick works for `@supports`, `:has()` and WebGL2.
+- Nested rules never begin with a letter (`h1 { … }` inside a rule): these browsers drop them.
+
 ## New looks need their own marked part in styles.css (2026-12-30)
 
 - Mistake: the styles of the prayer rooms and of the living sky stood in the design block, and their paper rules in the menu block. Both blocks have strict rules of their own. `scripts/qa/test_design_parity.py` refused it, but GitHub does not run that test, so it came up only in the last check by hand.
