@@ -1,0 +1,209 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//marsharbel.com//Monthly 22nd 2027//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:monthly-22nd-2027-01-22@marsharbel.com
+DTSTAMP:20261230T113915Z
+DTSTART:20270122T070000
+DTEND:20270122T071500
+SUMMARY:Saint Charbel\, the 22nd of the Month
+DESCRIPTION:Today is the 22nd\, Saint Charbel's monthly day. Open the 22nd 
+ of the Month page: https://marsharbel.com/22nd-of-the-month?utm_source=cal
+ endar&utm_medium=ics&utm_campaign=monthly-22nd-2027&utm_content=2027-01-22
+URL:https://marsharbel.com/22nd-of-the-month?utm_source=calendar&utm_medium
+ =ics&utm_campaign=monthly-22nd-2027&utm_content=2027-01-22
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, the 22nd of the Month
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:monthly-22nd-2027-02-22@marsharbel.com
+DTSTAMP:20261230T113915Z
+DTSTART:20270222T070000
+DTEND:20270222T071500
+SUMMARY:Saint Charbel\, the 22nd of the Month
+DESCRIPTION:Today is the 22nd\, Saint Charbel's monthly day. Open the 22nd 
+ of the Month page: https://marsharbel.com/22nd-of-the-month?utm_source=cal
+ endar&utm_medium=ics&utm_campaign=monthly-22nd-2027&utm_content=2027-02-22
+URL:https://marsharbel.com/22nd-of-the-month?utm_source=calendar&utm_medium
+ =ics&utm_campaign=monthly-22nd-2027&utm_content=2027-02-22
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, the 22nd of the Month
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:monthly-22nd-2027-03-22@marsharbel.com
+DTSTAMP:20261230T113915Z
+DTSTART:20270322T070000
+DTEND:20270322T071500
+SUMMARY:Saint Charbel\, the 22nd of the Month
+DESCRIPTION:Today is the 22nd\, Saint Charbel's monthly day. Open the 22nd 
+ of the Month page: https://marsharbel.com/22nd-of-the-month?utm_source=cal
+ endar&utm_medium=ics&utm_campaign=monthly-22nd-2027&utm_content=2027-03-22
+URL:https://marsharbel.com/22nd-of-the-month?utm_source=calendar&utm_medium
+ =ics&utm_campaign=monthly-22nd-2027&utm_content=2027-03-22
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, the 22nd of the Month
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:monthly-22nd-2027-04-22@marsharbel.com
+DTSTAMP:20261230T113915Z
+DTSTART:20270422T070000
+DTEND:20270422T071500
+SUMMARY:Saint Charbel\, the 22nd of the Month
+DESCRIPTION:Today is the 22nd\, Saint Charbel's monthly day. Open the 22nd 
+ of the Month page: https://marsharbel.com/22nd-of-the-month?utm_source=cal
+ endar&utm_medium=ics&utm_campaign=monthly-22nd-2027&utm_content=2027-04-22
+URL:https://marsharbel.com/22nd-of-the-month?utm_source=calendar&utm_medium
+ =ics&utm_campaign=monthly-22nd-2027&utm_content=2027-04-22
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, the 22nd of the Month
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:monthly-22nd-2027-05-22@marsharbel.com
+DTSTAMP:20261230T113915Z
+DTSTART:20270522T070000
+DTEND:20270522T071500
+SUMMARY:Saint Charbel\, the 22nd of the Month
+DESCRIPTION:Today is the 22nd\, Saint Charbel's monthly day. Open the 22nd 
+ of the Month page: https://marsharbel.com/22nd-of-the-month?utm_source=cal
+ endar&utm_medium=ics&utm_campaign=monthly-22nd-2027&utm_content=2027-05-22
+URL:https://marsharbel.com/22nd-of-the-month?utm_source=calendar&utm_medium
+ =ics&utm_campaign=monthly-22nd-2027&utm_content=2027-05-22
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, the 22nd of the Month
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:monthly-22nd-2027-06-22@marsharbel.com
+DTSTAMP:20261230T113915Z
+DTSTART:20270622T070000
+DTEND:20270622T071500
+SUMMARY:Saint Charbel\, the 22nd of the Month
+DESCRIPTION:Today is the 22nd\, Saint Charbel's monthly day. Open the 22nd 
+ of the Month page: https://marsharbel.com/22nd-of-the-month?utm_source=cal
+ endar&utm_medium=ics&utm_campaign=monthly-22nd-2027&utm_content=2027-06-22
+URL:https://marsharbel.com/22nd-of-the-month?utm_source=calendar&utm_medium
+ =ics&utm_campaign=monthly-22nd-2027&utm_content=2027-06-22
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, the 22nd of the Month
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:monthly-22nd-2027-07-22@marsharbel.com
+DTSTAMP:20261230T113915Z
+DTSTART:20270722T070000
+DTEND:20270722T071500
+SUMMARY:Saint Charbel\, the 22nd of the Month
+DESCRIPTION:Today is the 22nd\, Saint Charbel's monthly day. Open the 22nd 
+ of the Month page: https://marsharbel.com/22nd-of-the-month?utm_source=cal
+ endar&utm_medium=ics&utm_campaign=monthly-22nd-2027&utm_content=2027-07-22
+URL:https://marsharbel.com/22nd-of-the-month?utm_source=calendar&utm_medium
+ =ics&utm_campaign=monthly-22nd-2027&utm_content=2027-07-22
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, the 22nd of the Month
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:monthly-22nd-2027-08-22@marsharbel.com
+DTSTAMP:20261230T113915Z
+DTSTART:20270822T070000
+DTEND:20270822T071500
+SUMMARY:Saint Charbel\, the 22nd of the Month
+DESCRIPTION:Today is the 22nd\, Saint Charbel's monthly day. Open the 22nd 
+ of the Month page: https://marsharbel.com/22nd-of-the-month?utm_source=cal
+ endar&utm_medium=ics&utm_campaign=monthly-22nd-2027&utm_content=2027-08-22
+URL:https://marsharbel.com/22nd-of-the-month?utm_source=calendar&utm_medium
+ =ics&utm_campaign=monthly-22nd-2027&utm_content=2027-08-22
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, the 22nd of the Month
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:monthly-22nd-2027-09-22@marsharbel.com
+DTSTAMP:20261230T113915Z
+DTSTART:20270922T070000
+DTEND:20270922T071500
+SUMMARY:Saint Charbel\, the 22nd of the Month
+DESCRIPTION:Today is the 22nd\, Saint Charbel's monthly day. Open the 22nd 
+ of the Month page: https://marsharbel.com/22nd-of-the-month?utm_source=cal
+ endar&utm_medium=ics&utm_campaign=monthly-22nd-2027&utm_content=2027-09-22
+URL:https://marsharbel.com/22nd-of-the-month?utm_source=calendar&utm_medium
+ =ics&utm_campaign=monthly-22nd-2027&utm_content=2027-09-22
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, the 22nd of the Month
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:monthly-22nd-2027-10-22@marsharbel.com
+DTSTAMP:20261230T113915Z
+DTSTART:20271022T070000
+DTEND:20271022T071500
+SUMMARY:Saint Charbel\, the 22nd of the Month
+DESCRIPTION:Today is the 22nd\, Saint Charbel's monthly day. Open the 22nd 
+ of the Month page: https://marsharbel.com/22nd-of-the-month?utm_source=cal
+ endar&utm_medium=ics&utm_campaign=monthly-22nd-2027&utm_content=2027-10-22
+URL:https://marsharbel.com/22nd-of-the-month?utm_source=calendar&utm_medium
+ =ics&utm_campaign=monthly-22nd-2027&utm_content=2027-10-22
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, the 22nd of the Month
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:monthly-22nd-2027-11-22@marsharbel.com
+DTSTAMP:20261230T113915Z
+DTSTART:20271122T070000
+DTEND:20271122T071500
+SUMMARY:Saint Charbel\, the 22nd of the Month
+DESCRIPTION:Today is the 22nd\, Saint Charbel's monthly day. Open the 22nd 
+ of the Month page: https://marsharbel.com/22nd-of-the-month?utm_source=cal
+ endar&utm_medium=ics&utm_campaign=monthly-22nd-2027&utm_content=2027-11-22
+URL:https://marsharbel.com/22nd-of-the-month?utm_source=calendar&utm_medium
+ =ics&utm_campaign=monthly-22nd-2027&utm_content=2027-11-22
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, the 22nd of the Month
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:monthly-22nd-2027-12-22@marsharbel.com
+DTSTAMP:20261230T113915Z
+DTSTART:20271222T070000
+DTEND:20271222T071500
+SUMMARY:Saint Charbel\, the 22nd of the Month
+DESCRIPTION:Today is the 22nd\, Saint Charbel's monthly day. Open the 22nd 
+ of the Month page: https://marsharbel.com/22nd-of-the-month?utm_source=cal
+ endar&utm_medium=ics&utm_campaign=monthly-22nd-2027&utm_content=2027-12-22
+URL:https://marsharbel.com/22nd-of-the-month?utm_source=calendar&utm_medium
+ =ics&utm_campaign=monthly-22nd-2027&utm_content=2027-12-22
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, the 22nd of the Month
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,5 +1,5 @@
 """Free-books link admission: exact five tuples, exact inverse, strict negatives (144579100)."""
-import json, subprocess, sys, unittest
+import json, subprocess, sys, tempfile, unittest
 from collections import Counter
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'scripts'))
@@ -106,6 +106,88 @@ class KeyedPinsUnchanged(unittest.TestCase):
         apply_keyed_master(ROOT, 'saint-charbel-christmas-week-master', 'en')
         apply_keyed_master(ROOT, 'saint-charbel-novena-master', 'en')
         apply_keyed_master(ROOT, 'saint-charbel-novena-master', 'ar')
+
+
+class MonthlyCalendarSwitch(unittest.TestCase):
+    """Jan 22 spec 3.6 and section 6: one reviewed page goes back to the pinned bytes, nothing else does."""
+
+    PAGE = 'saint-charbel-christmas-week.html'
+
+    def setUp(self):
+        from i18n import christmas_nine_days_calendar as calendar
+        sys.path.insert(0, str(ROOT / 'scripts' / 'qa'))
+        import check_i18n_policy as policy
+        self.calendar, self.policy = calendar, policy
+        self.page = (ROOT / self.PAGE).read_bytes()
+        self.old = calendar.restore(self.PAGE, self.page)
+
+    def pin(self, data):
+        from unittest import mock
+        from i18n.keyed_master import apply_keyed_master
+        real, target = Path.read_bytes, ROOT / self.PAGE
+        def read(path):
+            return data if path == target else real(path)
+        with mock.patch.object(Path, 'read_bytes', read):
+            apply_keyed_master(ROOT, 'saint-charbel-christmas-week-master', 'en')
+
+    def final(self, christmas, day9=None):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / self.PAGE).write_bytes(christmas)
+            (Path(tmp) / 'saint-charbel-novena-day-9.html').write_bytes(
+                day9 if day9 is not None else (ROOT / 'saint-charbel-novena-day-9.html').read_bytes())
+            return self.policy.monthly_calendar_errors(Path(tmp))
+
+    def test_new_and_historical_pages_pass_the_original_pin(self):
+        self.pin(self.page)
+        self.pin(self.old)
+        self.assertEqual(self.final(self.page), [])
+
+    def test_every_single_change_fails(self):
+        c, page = self.calendar, self.page
+        block, note = c.NEW_BLOCK, c.NEW_NOTE
+        link = c.FREE_BOOKS_INSERT
+        def swap(old, new):
+            self.assertIn(old, page)
+            return page.replace(old, new, 1)
+        cases = {
+            'wrong href': swap(b'/saint-charbel-22nd-2027.ics', b'/other.ics'),
+            'no download': swap(b'2027.ics" download>', b'2027.ics">'),
+            'changed caption': swap(b'Twelve morning', b'Twelve early'),
+            'changed note': swap(b'starting January 22', b'starting January 23'),
+            'block removed': swap(block, b''),
+            'note removed': swap(note, b''),
+            'marker removed': swap(b'<div data-nine-days-calendar>', b'<div>'),
+            'block moved': swap(block, b'').replace(b'</main>', block + b'</main>', 1),
+            'note moved': swap(note, b'').replace(b'</main>', note + b'</main>', 1),
+            'block twice': swap(block, block + block),
+            'note twice': swap(note, note + note),
+            'old note': swap(note, c.OLD_NOTE),
+            'old block': swap(block, c.BLOCK),
+            'unrelated edit': swap(b'</main>', b'<p>x</p></main>'),
+            'storybook moved': swap(link, b'').replace(b'</main>', link + b'</main>', 1),
+            'storybook changed': swap(b'storybook with your children', b'storybook'),
+        }
+        for name, data in cases.items():
+            with self.subTest(name), self.assertRaises(ValueError):
+                self.pin(data)
+
+    def test_missing_storybook_link_fails_the_served_page_check(self):
+        data = self.page.replace(self.calendar.FREE_BOOKS_INSERT, b'', 1)
+        self.assertTrue(self.final(data))
+
+    def test_fully_old_pages_fail_the_served_page_check(self):
+        c = self.calendar
+        self.assertTrue(self.final(self.old))
+        day9 = (ROOT / 'saint-charbel-novena-day-9.html').read_bytes().replace(c.NEW_BLOCK, c.BLOCK, 1)
+        self.assertTrue(self.final(self.page, day9))
+
+    def test_restore_is_once_and_only_for_christmas_week(self):
+        self.assertNotEqual(self.old, self.page)
+        self.assertEqual(self.calendar.restore(self.PAGE, self.old), self.old)
+        names = [f'saint-charbel-novena-day-{n}.html' for n in range(1, 10)] + [p for p in EDITS if p != self.PAGE]
+        for name in names:
+            data = (ROOT / name).read_bytes()
+            self.assertEqual(self.calendar.restore(name, data), data, name)
 
 
 if __name__ == '__main__':
