@@ -104,7 +104,8 @@ window.scMotion = (function () {
   function ready() {
     var name = getComputedStyle(document.body).getPropertyValue('--sc-scene').trim();
     if (!/^(way|shelf)$/.test(name) || !window.IntersectionObserver || !window.ResizeObserver) return;
-    var photo = document.querySelector('main img'), observer, limit, started;
+    var main = document.querySelector('main');
+    var photo = main && main.querySelector('img'), observer, limit, started;
     function start() {
       if (started) return;
       started = true;

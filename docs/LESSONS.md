@@ -737,3 +737,4 @@ On a direct link to a clothing section, Chromium focused the original button whe
 
 - Widening the letters moved a heading to a bend where the lamp's glow reached one pixel into its box. Bound the whole glow by the room on both sides of that bend. Check the rendered lamp against text, links and photographs after fonts settle and at twice the text size.
 - The book frame occupies padding on the cover. The previous crop check assumed the painting filled the whole image box. Measure its actual content box and fitted scale, including any space around the painting, when checking that the faces stay visible.
+- The wording scan can read space-separated drawing commands as prose. Use standard SVG coordinate pairs with commas, explicit CSS colours and precise child selectors. Inspect the extracted strings and leave the legacy wording baseline untouched.

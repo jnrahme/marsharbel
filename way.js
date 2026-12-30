@@ -1,7 +1,7 @@
 // A pilgrim's lamp. Only the margin and the spaces reserved above the cards
 // belong to the way. All the distances are in the reader's direction.
 (() => {
-  const main = document.querySelector('.travel-page main');
+  const main = document.querySelector('.travel-page>main');
   if (!main || !window.scMotion) return;
   const root = document.documentElement, rtl = root.dir === 'rtl';
   const rail = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -69,11 +69,11 @@
     svg(gold, 'path', { d, fill:'none', stroke:'#ffda63', 'stroke-width':1.1 });
     function lamp(x, y, size) {
       const node = svg(rail, 'g', { transform:`translate(${x} ${y}) scale(${size})`, class:'way-lamp' });
-      svg(node, 'path', { d:'M0 -12Q1 -8 6 -5L4 5L0 9L-4 5L-6 -5Q-1 -8 0 -12Z', fill:'#f6efdf', stroke:'#a47535' });
+      svg(node, 'path', { d:'M0,-12Q1,-8,6,-5L4,5L0,9L-4,5L-6,-5Q-1,-8,0,-12Z', fill:'#f6efdf', stroke:'#a47535' });
       const light = svg(node, 'g', { opacity:0 });
       svg(light, 'circle', { r:14, fill:'url(#lamp-glow)' });
-      svg(light, 'path', { d:'M-6 -5L0 -10L6 -5ZM-5 5H5L0 9Z', fill:'#995310' });
-      svg(light, 'path', { d:'M0 -5Q6 4 0 5Q-5 4 0 -5', fill:'#fffde0' });
+      svg(light, 'path', { d:'M-6,-5L0,-10L6,-5ZM-5,5H5L0,9Z', fill:'#995310' });
+      svg(light, 'path', { d:'M0,-5Q6,4,0,5Q-5,4,0,-5', fill:'#fffde0' });
       lamps.push({ y, light });
     }
     for (const station of stations) {
@@ -115,10 +115,10 @@
     return h < 5 || h >= 20 ? 'night' : h < 8 ? 'dawn' : h < 17 ? 'day' : 'evening';
   }
   const palettes = {
-    dawn: '6272a1 e5adb0 ffe4a8 d19688 b48087 86667b 514c69 323853 20273f',
-    day: '367ba6 a7d5de ffeac1 a5b5b3 87a1a7 617e8b 3f636f 294653 172f38',
-    evening: '353965 ac647e ffba68 bd7261 96586a 654766 46395c 2b2b4d 171a32',
-    night: '071129 193963 6687af 39537d 243e68 1b3056 122543 0e1c35 070f23'
+    dawn: '#6272a1 #e5adb0 #ffe4a8 #d19688 #b48087 #86667b #514c69 #323853 #20273f',
+    day: '#367ba6 #a7d5de #ffeac1 #a5b5b3 #87a1a7 #617e8b #3f636f #294653 #172f38',
+    evening: '#353965 #ac647e #ffba68 #bd7261 #96586a #654766 #46395c #2b2b4d #171a32',
+    night: '#071129 #193963 #6687af #39537d #243e68 #1b3056 #122543 #0e1c35 #070f23'
   };
   const peaks = [
     [28,36,31,39,35,28,24,29,21,31,34,28,25,30,23,29,27],
@@ -146,7 +146,7 @@
   function landscape(ratio) {
     phase = hour();
     night = phase === 'night';
-    colors = palettes[phase].split(' ').map(c => '#' + c);
+    colors = palettes[phase].split(' ');
     quality = ratio;
     view.width = width*ratio; view.height = height*ratio;
     let seed = 1830;
@@ -235,14 +235,14 @@
     const wall = night ? '#334362' : '#e5b784', shade=night?'#17243c':'#81565a', roof=night?'#111c33':'#873e35';
     g.fillStyle=shade;g.fillRect(-40,-30,91,34);
     g.fillStyle=wall;g.fillRect(-43,-33,43,35);
-    g.fill(new Path2D('M-43 -31L-22 -51L0 -31Z'));
-    g.fillStyle=roof;g.fill(new Path2D('M-49 -30L-22 -54H31L56 -31H0L-22 -48Z'));
+    g.fill(new Path2D('M-43,-31L-22,-51L0,-31Z'));
+    g.fillStyle=roof;g.fill(new Path2D('M-49,-30L-22,-54H31L56,-31H0L-22,-48Z'));
     g.fillStyle=wall;g.fillRect(15,-69,15,70);
     g.fillStyle=shade;g.fillRect(30,-69,12,70);
-    g.fillStyle=roof;g.fill(new Path2D('M11 -67L27 -84L46 -67Z'));
+    g.fillStyle=roof;g.fill(new Path2D('M11,-67L27,-84L46,-67Z'));
     g.fillStyle=colors[8];g.fillRect(26,-96,2,16);g.fillRect(21,-92,12,2);
     g.fillRect(20,-62,6,12);g.fillRect(5,-22,5,11);g.fillRect(38,-22,5,11);
-    g.fill(new Path2D('M-30 1V-14A8 8 0 0 1 -14 -14V1Z'));g.restore();
+    g.fill(new Path2D('M-30,1V-14A8,8,0,0,1,-14,-14V1Z'));g.restore();
     mist=layer(420,80);
     mist.scale(1,.19);
     paint(mist,['#fff9e9bb','#fff6e058','#fffcf000'],210,210,210);
@@ -302,7 +302,7 @@
       g.globalAlpha=lit;
       paint(g,['#fff29b','#ffab235d','#ffad2200'],a-.22*scale,b-.11*scale,.65*scale);
       g.translate(a,b);g.scale(scale/100,scale/100);
-      g.fillStyle='#fffbce'; g.fill(new Path2D('M-30 0V-14A8 8 0 0 1 -14 -14V0Z'));
+      g.fillStyle='#fffbce'; g.fill(new Path2D('M-30,0V-14A8,8,0,0,1,-14,-14V0Z'));
       g.fillRect(5,-22,5,11);g.fillRect(38,-22,5,11);
     }
     g.restore();

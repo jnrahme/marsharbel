@@ -1,7 +1,7 @@
 // Only the shelf decorates its pictures. A book is still the original
 // stretched link. Even the last, wide turn never holds up navigation.
 (() => {
-  const shelf = document.querySelector('body.is-story-shelf main');
+  const shelf = document.querySelector('body.is-story-shelf>main');
   if (!shelf || !window.scMotion) return;
   const root = document.documentElement;
   const motion = window.scMotion(), print = matchMedia('print');
@@ -28,27 +28,27 @@
   svg(dawn,'circle',{r:122, fill:halo(defs,'shelf-dawn','#fff','#ffbb38')});
   svg(dawn,'circle',{r:33, fill:'#fffbd6'});
   for (let i=0; i<15; i++) {
-    piece(dawn,'M-1 40L0 61L1 40Z','#fff8c2').setAttribute('transform',`rotate(${24*i})`);
+    piece(dawn,'M-1,40L0,61L1,40Z','#fff8c2').setAttribute('transform',`rotate(${24*i})`);
   }
   const clouds = [0,1,2,3].map(() => piece(sky,
-    'M0 0Q8 -9 27 -9Q43 -30 70 -21Q93 -50 119 -18Q145 -23 151 -9Q177 -9 187 0Z','#fff9e7ac'));
+    'M0,0Q8,-9,27,-9Q43,-30,70,-21Q93,-50,119,-18Q145,-23,151,-9Q177,-9,187,0Z','#fff9e7ac'));
   const birds = [['#bd5120','#ffac44'],['#227282','#78c4bb'],['#a64133','#f07747']].map(([ink,fold]) => {
     const bird = svg(sky,'g',{class:'paper-bird'});
     const back = svg(bird,'g',{});
-    piece(back,'M-18 -9L16 -59L9 -14Z',fold);
-    piece(back,'M-18 -9L7 -35L9 -14Z',ink);
-    piece(bird,'M-17 -10L-55 -31L-25 -4L-5 0Z',fold);
-    piece(bird,'M-55 -31L-22 -9L-14 -10Z','#fff7d6');
-    piece(bird,'M-27 -16L-10 0L9 0L23 -13Z',ink);
-    piece(bird,'M-25 -15L-7 -4L18 -13Z',fold);
-    piece(bird,'M7 0L27 -35L35 -34L21 -11Z',fold);
-    piece(bird,'M7 0L26 -34L19 -11Z','#fff1b4');
-    piece(bird,'M27 -35L37 -35L46 -26L33 -30Z',ink);
+    piece(back,'M-18,-9L16,-59L9,-14Z',fold);
+    piece(back,'M-18,-9L7,-35L9,-14Z',ink);
+    piece(bird,'M-17,-10L-55,-31L-25,-4L-5,0Z',fold);
+    piece(bird,'M-55,-31L-22,-9L-14,-10Z','#fff7d6');
+    piece(bird,'M-27,-16L-10,0L9,0L23,-13Z',ink);
+    piece(bird,'M-25,-15L-7,-4L18,-13Z',fold);
+    piece(bird,'M7,0L27,-35L35,-34L21,-11Z',fold);
+    piece(bird,'M7,0L26,-34L19,-11Z','#fff1b4');
+    piece(bird,'M27,-35L37,-35L46,-26L33,-30Z',ink);
     const wing = svg(bird,'g',{});
-    piece(wing,'M-8 -3L-37 -61L12 -15Z','#fffef2');
-    piece(wing,'M-8 -3L-37 -61L-6 -21Z','#ffe4a3');
-    piece(wing,'M-8 -3L-6 -21L12 -15Z',fold);
-    piece(wing,'M-6 -21L-37 -61L12 -15Z','#fff8df');
+    piece(wing,'M-8,-3L-37,-61L12,-15Z','#fffef2');
+    piece(wing,'M-8,-3L-37,-61L-6,-21Z','#ffe4a3');
+    piece(wing,'M-8,-3L-6,-21L12,-15Z',fold);
+    piece(wing,'M-6,-21L-37,-61L12,-15Z','#fff8df');
     return {bird,back,wing};
   });
   let w=0,h=0,age=0, skyVisible=false;
@@ -69,8 +69,8 @@
       const bank = Math.sin(v*5*Math.PI)*(1-u);
       bird.setAttribute('transform',`translate(${x} ${y}) rotate(${bank*11}) scale(${s})`);
       const beat = Math.sin(v*Math.PI*9+i)*Math.sin(Math.PI*v);
-      back.setAttribute('transform',`translate(0 -12) scale(1 ${.76-beat*.57}) translate(0 12)`);
-      wing.setAttribute('transform',`translate(-7 -10) skewX(${beat*23}) scale(1 ${.74+beat*.66}) translate(7 10)`);
+      back.setAttribute('transform',`translate(0,-12),scale(1,${.76-beat*.57}) translate(0 12)`);
+      wing.setAttribute('transform',`translate(-7,-10),skewX(${beat*23}) scale(1 ${.74+beat*.66}) translate(7 10)`);
     });
   }
 
@@ -82,8 +82,8 @@
     svg(light,'ellipse',{cx:138,cy:80,rx:70,ry:87,fill});
     book.stars = [0,1,2,3,4].map(i=>{
       const star = svg(light,'g',{});
-      piece(star,'M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10','#c27314');
-      piece(star,'M0 -8Q1 -1 5 0Q1 1 0 8Q-1 1 -5 0Q-1 -1 0 -8','#fffde3');
+      piece(star,'M0,-10Q1,-1,7,0Q1,1,0,10Q-1,1,-7,0Q-1,-1,0,-10','#c27314');
+      piece(star,'M0,-8Q1,-1,5,0Q1,1,0,8Q-1,1,-5,0Q-1,-1,0,-8','#fffde3');
       return star;
     });
   }
@@ -180,7 +180,7 @@
     section.append(board);
     observer.observe(board);
   });
-  shelf.querySelectorAll('.promo-card picture').forEach((picture,id)=>{
+  shelf.querySelectorAll('.promo-card>picture').forEach((picture,id)=>{
     const card=picture.closest('.promo-card'),link=card.querySelector('.promo-link');
     const book={id,picture,link,angle:0};
     books.set(picture,book);
@@ -199,7 +199,7 @@
     card.addEventListener('pointercancel',release);
     link.addEventListener('focus',()=>{book.focus=link.matches(':focus-visible');wake();});
     link.addEventListener('blur',()=>{book.focus=false;release();});
-    link.addEventListener('keydown',e=>{if(e.key==='Enter')press();});
+    link.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='enter')press();});
     link.addEventListener('keyup',release);
   });
   function size() {
