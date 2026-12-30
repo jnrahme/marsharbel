@@ -230,6 +230,20 @@
 [laptop] › sponsors.spec.js › the shared footer credits the sponsor outside readers and the novena
 [laptop] › store-light.spec.js › every piece of the shop stands in its own light, in every size and from behind: group 2
 [laptop] › store-light.spec.js › the engine is small, speaks to no other host and carries no words for visitors
+[laptop] › store-live.spec.js › Back restores both collections before the first drawing in webkit
+[laptop] › store-live.spec.js › a laptop with double type stacks both stands between the heading and choices
+[laptop] › store-live.spec.js › a real touch swipe on the line changes the offer and opens the matching color
+[laptop] › store-live.spec.js › arrival, choice and flip settle within five seconds and stop drawing in kids
+[laptop] › store-live.spec.js › drawn clothing prints match photographs and orientation on laptop
+[laptop] › store-live.spec.js › every point of the black tee clears the stone by 3 to 1 on phone
+[laptop] › store-live.spec.js › from near the eye stays before the cloth: wide
+[laptop] › store-live.spec.js › nothing is drawn while the photograph of the page is shown instead
+[laptop] › store-live.spec.js › repeated mouse brushes cannot fold the hem up the chest
+[laptop] › store-live.spec.js › the cloth resolution follows a capped phone clock
+[laptop] › store-live.spec.js › the margin, menu, printing and accessibility modes stop both drawings
+[laptop] › store-live.spec.js › the trouser clips meet the waistband and the cap has its own hook
+[laptop] › store-live.spec.js › two empty outline readbacks leave the page photograph usable
+[laptop] › store-live.spec.js › zoom during a delayed back never magnifies the last design by click
 [laptop] › store-sale.spec.js › a shop failure clears both offers, including after a good read, and retry uses the current choices
 [laptop] › store-sale.spec.js › missing, sold out, and just one available size change the action and the price together
 [laptop] › store-tote.spec.js › a browser that keeps nothing still buys what lies there
@@ -250,11 +264,12 @@
 [laptop] › store.spec.js › Adults and Kids are distinct, visible destinations and the current category follows the visitor
 [laptop] › store.spec.js › a currency nobody knows is written as it came
 [laptop] › store.spec.js › an empty shop says that it cannot be reached, and every piece keeps its place
-[laptop] › store.spec.js › color photos stay exact without the optional rack and missing photos never show another color
+[laptop] › store.spec.js › choosing an unavailable size or color never substitutes another item
 [laptop] › store.spec.js › every list and card shows the live names, sizes in their natural order and prices
 [laptop] › store.spec.js › every word comes from the catalog, and nothing private or untrue is printed
 [laptop] › store.spec.js › large letters on a small phone cut no word
-[laptop] › store.spec.js › the six joggers cycle through the correct front, model and back without leaking a different design
+[laptop] › store.spec.js › the live clothes match all 76 reviewed photographs by piece, design and side
+[laptop] › store.spec.js › two sizes of one piece have buttons with their own names, and a long color fits with large letters
 [laptop] › store.spec.js › without the drawing, or when it is lost, the photographs hang on the rail at the same garment
 [laptop] › storybook-art-frame.spec.js › joseph-story art stays centered at 1280
 [laptop] › storybook-art-frame.spec.js › story art stays centered at 1280
@@ -546,6 +561,20 @@
 [phone] › service-worker-versions.spec.js › scripts and styles in the service worker › without a network the homepage is there with its styles, and an unknown page keeps its address
 [phone] › source-safeguards.spec.js › ar source-first safeguards stay readable
 [phone] › store-light.spec.js › a lost context tells the page, and one canvas serves many pieces
+[phone] › store-live.spec.js › WebKit renders the enlarged Iron print with a delayed back
+[phone] › store-live.spec.js › a late baby back installs both photographs after a flip
+[phone] › store-live.spec.js › a repeated frame timestamp never empties the jacket hook
+[phone] › store-live.spec.js › at rest nothing stands there before its picture has come
+[phone] › store-live.spec.js › drawn clothing prints match photographs and orientation on phone
+[phone] › store-live.spec.js › firefox draws the same rail and linen line as Chromium
+[phone] › store-live.spec.js › from near the toddler tee keeps its collar
+[phone] › store-live.spec.js › on a model the enlarge button is there and works
+[phone] › store-live.spec.js › returning phone strip hides real lettering behind the bar and gap in chromium
+[phone] › store-live.spec.js › the cloth resolution follows a fast phone clock
+[phone] › store-live.spec.js › the piece that is shown on a model leaves the stand, so nothing looks out from under the photograph
+[phone] › store-live.spec.js › the two pegs shade the shoulder and leave the print untouched
+[phone] › store-live.spec.js › webkit draws the same rail and linen line as Chromium
+[phone] › store-live.spec.js › zoom during a delayed back never magnifies the last design by keyboard
 [phone] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · baby
 [phone] › store-sale.spec.js › returning to a garment link preserves the later piece, design, side and scroll position
 [phone] › store-tote.spec.js › a cart that only grew old empties nothing, and an order of the version before does
@@ -569,14 +598,15 @@
 [phone] › store.spec.js › a shop that never answers does not keep anybody waiting
 [phone] › store.spec.js › a small light glides into the tote, and the tote swings once
 [phone] › store.spec.js › an empty shop says that it cannot be reached, and every piece keeps its place
-[phone] › store.spec.js › deep links stay on their heading after late styles and leave the visitor free to move
+[phone] › store.spec.js › color photos stay exact without the optional rack and missing photos never show another color
 [phone] › store.spec.js › every word comes from the catalog, and nothing private or untrue is printed
 [phone] › store.spec.js › the golden points breathe once, name their piece, and let the light answer
+[phone] › store.spec.js › the live clothes never lie over the words, and the stage keeps its size when they come
 [phone] › store.spec.js › the page stands still while it loads
 [phone] › store.spec.js › the tote is always within reach
-[phone] › store.spec.js › two sizes of one piece have buttons with their own names, and a long color fits with large letters
 [phone] › store.spec.js › what goes well with a piece is never seen in half, and the ivory ground reaches to the end
 [phone] › store.spec.js › what was asked for before the drawing came is what it shows
+[phone] › store.spec.js › when the drawing is lost, saved or impossible, the photographs are simply there
 [phone] › stories-locale-shelf.spec.js › the cards show the face of Christ on the cross, scourged and risen
 [phone] › storybook-art-frame.spec.js › charbel-story-v2 art stays centered at 1280
 [phone] › storybook-art-frame.spec.js › francis-story art stays centered at 360
@@ -873,6 +903,20 @@
 [small-phone] › sponsors.spec.js › sponsor links stay inside the card and wrap at twice the text size
 [small-phone] › sponsors.spec.js › the sponsor banner and footer have separate destinations
 [small-phone] › store-light.spec.js › every piece of the shop stands in its own light, in every size and from behind: group 5
+[small-phone] › store-live.spec.js › WebKit renders the enlarged Iron print with a delayed front
+[small-phone] › store-live.spec.js › a late baby front installs both photographs after a flip
+[small-phone] › store-live.spec.js › a single pull leads the hem without changing the dye in clothing
+[small-phone] › store-live.spec.js › both stands reduce cloth work on long frames and recover
+[small-phone] › store-live.spec.js › drawn kids prints match photographs and orientation on laptop
+[small-phone] › store-live.spec.js › first view and a short scroll keep both live stands asleep on laptop, catalog false
+[small-phone] › store-live.spec.js › from near the word on the back stays in the picture while the air moves
+[small-phone] › store-live.spec.js › on a model the enlarged photograph stays in its frame, and the button that closes it stays free
+[small-phone] › store-live.spec.js › returning phone strip hides real lettering behind the bar and gap in firefox
+[small-phone] › store-live.spec.js › the cloth resolution follows a loading phone clock
+[small-phone] › store-live.spec.js › the pink one-piece keeps both shoulders in the jaws and its full snap tab through the turn
+[small-phone] › store-live.spec.js › the wall behind the last line keeps contrast with 200% type at 320 pixels
+[small-phone] › store-live.spec.js › what was not chosen leaves the stand when its picture is late, and comes with it
+[small-phone] › store-live.spec.js › zoom during a delayed back never magnifies the last design by tap
 [small-phone] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · caps
 [small-phone] › store-sale.spec.js › the exclusions are exactly the unpublished remainder of the 50 previews
 [small-phone] › store-tote.spec.js › a cart without its number is never opened, and the piece is bought once afterwards
@@ -895,11 +939,12 @@
 [small-phone] › store.spec.js › a photograph that never comes is said, and bare cloth never stands for a print
 [small-phone] › store.spec.js › a piece shows how many colours it has before it is opened, and all their photographs are asked for
 [small-phone] › store.spec.js › a second view lies over the first and never moves the card
-[small-phone] › store.spec.js › duplicate and blank SKUs stay unavailable across catalog pages
+[small-phone] › store.spec.js › deep links stay on their heading after late styles and leave the visitor free to move
 [small-phone] › store.spec.js › large letters on a small phone cut no word
 [small-phone] › store.spec.js › nothing leaves the screen, nothing is too small to press, no piece is cut from its picture
 [small-phone] › store.spec.js › the chosen size goes with the piece: from the card to the sheet, to the tote and back
 [small-phone] › store.spec.js › the clothes rack: a mouse pulls it, quick steps add up and every garment is one touch away
+[small-phone] › store.spec.js › the live clothes wear what the page has chosen, side for side
 [small-phone] › stories-locale-shelf.spec.js › /zh-Hans/stories keeps its books in short rows and leads on to the English shelf
 [small-phone] › storybook-art-frame.spec.js › augustine-story art stays centered at 1280
 [small-phone] › storybook-art-frame.spec.js › jpii-story art stays centered at 360
@@ -1181,6 +1226,20 @@
 [tablet] › store-light.spec.js › a photograph that never answers does not keep the rack dark, and a finger touches the garment it sees
 [tablet] › store-light.spec.js › the engine is small, speaks to no other host and carries no words for visitors
 [tablet] › store-light.spec.js › without a card, with Save-Data or without files the stills stay, and nothing breaks
+[tablet] › store-live.spec.js › a blank outline cannot leave the baby garment behind its hook in chromium
+[tablet] › store-live.spec.js › a model returns to the plain photograph even before the motion change event arrives
+[tablet] › store-live.spec.js › a single pull leads the hem without changing the dye in kids
+[tablet] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 1366
+[tablet] › store-live.spec.js › drawn kids prints match photographs and orientation on phone
+[tablet] › store-live.spec.js › first view and a short scroll keep both live stands asleep on laptop, catalog true
+[tablet] › store-live.spec.js › hanging sleeves, flat print and two clear neighbours in clothing on laptop
+[tablet] › store-live.spec.js › on sale a late design and fast keyboard choices keep the correct hanger, price and sheet after Back
+[tablet] › store-live.spec.js › switching on data saving leaves only the chosen photograph to load
+[tablet] › store-live.spec.js › the cloth resolution follows a slow phone clock
+[tablet] › store-live.spec.js › the rail and its hangers stop at the heading while the glass remains translucent
+[tablet] › store-live.spec.js › the wooden pegs touch both shoulders and the sun casts a shadow on laptop
+[tablet] › store-live.spec.js › when its styles come empty there is no scene, and the page keeps its height: phone
+[tablet] › store-live.spec.js › zoom during a delayed front never magnifies the last design by click
 [tablet] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · crew
 [tablet] › store-sale.spec.js › the grid, both clothing filters, original rail and sale list use the whole paginated catalog
 [tablet] › store-tote.spec.js › a catalog that forgets a product loses no piece, however often the tote is closed
@@ -1199,11 +1258,12 @@
 [tablet] › store-tote.spec.js › what only the catalog says at the press counts as well
 [tablet] › store-tote.spec.js › when the cart says that the last piece is gone, the keyboard stands at the question, and then at the way back
 [tablet] › store.spec.js › a failed jogger view can advance without showing the previous image
+[tablet] › store.spec.js › duplicate and blank SKUs stay unavailable across catalog pages
 [tablet] › store.spec.js › every list and card shows the live names, sizes in their natural order and prices
-[tablet] › store.spec.js › every preview tells its sizes, without a price
 [tablet] › store.spec.js › no serious fault for assistive technology, on the page and in both sheets
 [tablet] › store.spec.js › quick keys on the slider add up, a caught rack is not a tap, and one name is read out
 [tablet] › store.spec.js › the keyboard never lands under the bar or the names of the rooms
+[tablet] › store.spec.js › the new clothing shares six designs without changing the tote
 [tablet] › store.spec.js › the page stands still while it loads
 [tablet] › store.spec.js › the shop has fewer than asked for, and says so
 [tablet] › store.spec.js › what goes well with a piece is never seen in half, and the ivory ground reaches to the end
@@ -1510,6 +1570,20 @@
 [wide-desktop] › store-light.spec.js › a lost context tells the page, and one canvas serves many pieces
 [wide-desktop] › store-light.spec.js › the engine is small, speaks to no other host and carries no words for visitors
 [wide-desktop] › store-light.spec.js › the hand turns a piece, it runs on, and with reduced motion only the hand moves it
+[wide-desktop] › store-live.spec.js › a blank outline cannot leave the baby garment behind its hook in webkit
+[wide-desktop] › store-live.spec.js › a picture that does not come brings the photograph back, and nobody else waits for it
+[wide-desktop] › store-live.spec.js › after the cap a larger piece fits into the picture from the first moment on laptop
+[wide-desktop] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 320
+[wide-desktop] › store-live.spec.js › ended twice before the stone arrives: the late background makes no further uploads
+[wide-desktop] › store-live.spec.js › first view and a short scroll keep both live stands asleep on phone, catalog false
+[wide-desktop] › store-live.spec.js › hanging sleeves, flat print and two clear neighbours in clothing on phone
+[wide-desktop] › store-live.spec.js › one cap at a time and only photographed faces throughout a design change and a turn
+[wide-desktop] › store-live.spec.js › the background reaches the end of both cards at 320 with double type
+[wide-desktop] › store-live.spec.js › the first phone window clears the returning menu and shows the garment, tabs and name
+[wide-desktop] › store-live.spec.js › the room stays while the photograph of a model gives way to another piece
+[wide-desktop] › store-live.spec.js › the wooden pegs touch both shoulders and the sun casts a shadow on phone
+[wide-desktop] › store-live.spec.js › when its styles come empty there is no scene, and the page keeps its height: wide
+[wide-desktop] › store-live.spec.js › zoom during a delayed front never magnifies the last design by keyboard
 [wide-desktop] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · denim
 [wide-desktop] › store-sale.spec.js › the longest clothing controls fit at actual width and at 200 percent text
 [wide-desktop] › store-tote.spec.js › a checkout that the version before begins later is known here, and takes out just its pieces
@@ -1528,15 +1602,16 @@
 [wide-desktop] › store-tote.spec.js › what the shop refused is asked about, also after a reload and when it is there again
 [wide-desktop] › store-tote.spec.js › when the catalog says that the last piece is gone, the keyboard stands at the question, and then at the way back
 [wide-desktop] › store.spec.js › a device without a graphics card gets the finished stills and a complete shop
+[wide-desktop] › store.spec.js › a hand on the live clothes: a swipe brings the next piece, a tap turns it, and the page still scrolls
 [wide-desktop] › store.spec.js › a link to a friend carries the public address
-[wide-desktop] › store.spec.js › a missing garment picture keeps its name and can recover on the next choice
 [wide-desktop] › store.spec.js › a piece has its own address: back closes it, a link opens it, the next piece takes its place
 [wide-desktop] › store.spec.js › a piece shows how many colours it has before it is opened, and all their photographs are asked for
 [wide-desktop] › store.spec.js › every picture the page names is there
-[wide-desktop] › store.spec.js › garment details stay here and only verified Shopify pages get a size link
+[wide-desktop] › store.spec.js › every preview tells its sizes, without a price
 [wide-desktop] › store.spec.js › large letters leave room for the pieces in the open tote
 [wide-desktop] › store.spec.js › one bar on the way down; on the way up the strip stands below the bar of the site
 [wide-desktop] › store.spec.js › the golden points breathe once, name their piece, and let the light answer
+[wide-desktop] › store.spec.js › the room links stay put as the header takes the tote
 [wide-desktop] › store.spec.js › the shop has fewer than asked for, and says so
 [wide-desktop] › stories-locale-shelf.spec.js › /de/stories keeps its books in short rows and leads on to the English shelf
 [wide-desktop] › stories-locale-shelf.spec.js › letters of 200 % do not push a shelf wider than a small phone

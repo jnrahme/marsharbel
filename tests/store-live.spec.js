@@ -110,6 +110,71 @@ test('the piece that is shown on a model leaves the stand, so nothing looks out 
   await section.locator('.collection-flip').click(); await expect(section).not.toHaveClass(/is-photo/); await wears(at, 'pants/charbel', 1); expect(await hangs()).toBe(true); await at.end();
 });
 
+for (const [name, choose, key, side] of [['its other side', s => s.locator('.collection-flip').click(), 'pants/charbel', 1], ['another piece', s => s.locator('button[data-piece="crew"]').click(), 'crew/charbel', 0]]) {
+  test(`the room stays while the photograph of a model gives way to ${name}`, async ({}, info) => {
+    const at = await open(info, PHONE, 'joggers', { setup: salePage }), { section } = at;
+    await expect(section.locator('.collection-offer')).toBeVisible();
+    await wears(at, 'pants/charbel', 1);
+    await expect.poll(async () => (await at.state()).items.filter(g => g[6].some(Boolean)).length).toBe(5);
+    await section.locator('.collection-flip').click();
+    await expect(section).toHaveClass(/is-photo/);
+    await at.page.waitForTimeout(1200);
+    await section.evaluate(e => {
+      const from = performance.now(); window.frames = [];
+      (function look() {
+        const { piece, pattern, view } = e.querySelector('.collection-stage img').dataset, item = e.wardrobe.state.items.find(g => g[1] === piece + '/' + pattern);
+        frames.push({ live: e.classList.contains('is-live'), view, turned: Math.cos(item[2] - (view === 'back' ? Math.PI : 0)) });
+        if (performance.now() - from < 1300) requestAnimationFrame(look);
+      })();
+    });
+    await choose(section);
+    await wears(at, key, side);
+    await at.page.waitForTimeout(1300);
+    const frames = await at.page.evaluate(() => window.frames), after = frames.filter(f => f.view !== 'model');
+    expect(after.length).toBeGreaterThan(20);
+    expect(frames.filter(f => !f.live), 'pictures without the room').toEqual([]);
+    expect(Math.min(...after.map(f => f.turned)), 'the wanted side from the first picture on').toBeGreaterThan(.98);
+    expect(at.errors).toEqual([]);
+    await at.end();
+  });
+}
+
+for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
+  test(`after the cap a larger piece fits into the picture from the first moment on ${label}`, async ({}, info) => {
+    const at = await open(info, size, 'trucker-cap', { setup: salePage }), { section, page } = at;
+    await expect(section.locator('.collection-offer')).toBeVisible();
+    await wears(at, 'caps/charbel');
+    await expect.poll(async () => (await at.state()).items.filter(g => g[6].some(Boolean)).length).toBe(5);
+    const calm = () => expect.poll(async () => { const a = (await at.state()).cam.z; await page.waitForTimeout(120); return Math.abs((await at.state()).cam.z - a); }, { timeout: 9000 }).toBeLessThan(.0005);
+    const lowest = async (piece, low) => {
+      await section.evaluate((e, [piece, low]) => e.querySelector(`button[data-piece="${piece}"]`).addEventListener('click', () => {
+        const from = performance.now(); window.hem = [];
+        requestAnimationFrame(function look() {
+          const c = e.querySelector('canvas').getBoundingClientRect(), s = e.querySelector('.collection-stage').getBoundingClientRect();
+          if (e.wardrobe.front.key.startsWith(piece)) hem.push(Math.max(...[.3, .5, .7].map(u => e.wardrobe.where(u, low)[1])) + c.top - s.bottom);
+          if (performance.now() - from < 1500) requestAnimationFrame(look);
+        });
+      }, { once: true }), [piece, low]);
+      await section.locator(`button[data-piece="${piece}"]`).click();
+      await page.waitForTimeout(1600);
+      const hem = await page.evaluate(() => window.hem);
+      expect(hem.length).toBeGreaterThan(20);
+      return Math.max(...hem);
+    };
+    await calm();
+    expect(await lowest('pants', .947), 'cuffs of the trousers against the lower edge').toBeLessThan(0);
+    await section.locator('button[data-piece="caps"]').click();
+    await calm();
+    expect(await lowest('denim', .78), 'hem of the jacket against the lower edge').toBeLessThan(0);
+    // There and back before the eye has come to rest.
+    await section.locator('button[data-piece="caps"]').click();
+    await page.waitForTimeout(450);
+    expect(await lowest('pants', .947), 'after a quick change').toBeLessThan(0);
+    expect(at.errors).toEqual([]);
+    await at.end();
+  });
+}
+
 test('the limestone joins the evening without a bright line, including when the rail falls back', async ({}, info) => {
   const at = await open(info, WIDE, 'kids'), { section, page } = at; await expect(section).toHaveClass(/is-live/, { timeout: 15000 });
   const seam = () => section.evaluate(e => Math.round(e.getBoundingClientRect().bottom)); await expect.poll(async () => { await section.evaluate(e => scrollBy({ top: e.getBoundingClientRect().bottom - 400, behavior: 'instant' })); await page.waitForTimeout(500); return seam(); }, { message: 'the page has come to rest', timeout: 10000 }).toBe(400);
