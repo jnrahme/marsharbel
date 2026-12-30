@@ -70,7 +70,7 @@
 
   const lines = $$('.line'), known = new Map(lines.map(el => [el.dataset.handle, {
     handle: el.dataset.handle, kind: el.dataset.kind, room: el.closest('.room').dataset.room, name: $('.line-name', el).textContent, about: $('.line-about', el).textContent,
-    shows: el.dataset.shows, shot: `/media/store/shots/${el.dataset.handle}.webp`, variants: [], pictures: [], options: []
+    page: $('.line-look', el).getAttribute('href'), shows: el.dataset.shows, shot: `/media/store/shots/${el.dataset.handle}.webp`, variants: [], pictures: [], options: []
   }]));
   let pieces = new Map(), collections = [], chosen = '', failed = false;
   const pieceOf = handle => failed && pieces.get(handle)?.garment ? null : pieces.get(handle) || (art || !pieces.size) && known.get(handle), handlesOf = name => collections.find(c => c.handle === name)?.handles;
@@ -123,10 +123,9 @@
   const count = window.storeCount || (() => {});
   const counted = (piece, variant, quantity = 1) => ({ name: piece.name, price: variant.price, currency: variant.currency, quantity });
 
-  /* store-tote.js owns the tote. */
   const ORDER = `mutation($input: CartInput) { change: cartCreate(input: $input) { cart { id checkoutUrl cost { subtotalAmount { amount currencyCode } } lines(first: 250) { pageInfo { hasNextPage } nodes { quantity merchandise { ... on ProductVariant { id sku availableForSale price { amount currencyCode } selectedOptions { name value } product { handle } } } } } } userErrors { message } } }`;
   const kept = window.storeTote, choice = kept.choice, full = l => [l.name, l.size].filter(Boolean).join(', '), cents = n => Math.round(n * 100);
-  const bare = at => at.split('?')[0]; // Without the key.
+  const bare = at => at.split('?')[0];
   let attempt = 0, strange = false;
   const seen = () => kept.lines().filter(l => l.quantity);
   const mark = () => JSON.stringify(seen().map(l => [l.key, l.name, l.size, l.price, l.cost, l.currency, l.quantity, l.asks && kept.named(l)]).sort());
@@ -199,7 +198,7 @@
     const shown = new Map($$('.bag-line', list).map(el => [el.dataset.id, el]));
     all.forEach(l => {
       let el = shown.get(l.key);
-      if (el && el.dataset.choice !== looks(l)) { // Keeps the focus.
+      if (el && el.dataset.choice !== looks(l)) {
         const at = $$('button', el).indexOf(document.activeElement), fresh = row(l);
         el.replaceWith(fresh);
         el = fresh;
@@ -270,7 +269,7 @@
     return true;
   }
   const look = () => $('.is-review button', bag), next = () => look() || (seen().length ? checkout : $('.bag-browse', bag));
-  let pressed = '', there = '', lifted = 0; // What was in sight at the press, and then at the click.
+  let pressed = '', there = '', lifted = 0; // In sight at the press, then at the click.
   function takeOut(key, el) {
     load();
     const l = seen().find(l => l.key === key), out = part('.bag-out');
@@ -279,7 +278,7 @@
     let gone;
     $('span', out).textContent = text;
     $('button', out).addEventListener('click', () => {
-      const same = $$('.bag-line', list).find(x => x.dataset.id === key), again = same || row(l); // From another window.
+      const same = $$('.bag-line', list).find(x => x.dataset.id === key), again = same || row(l);
       if (same) out.remove(); else out.replaceWith(again);
       $('.quiet', again).focus();
       own(() => kept.back(gone));
@@ -357,6 +356,7 @@
     return sets;
   }
 
+  const way = p => (/^\/store/.test(p.page) ? p.page : `#${p.handle}`);
   function offer(button, piece, variant, quantity) {
     button.disabled = !(piece.open && variant.open);
     button.classList.remove('is-done');
@@ -372,7 +372,7 @@
     const v = piece.last || first(piece), add = $('.line-add', el), look = $('.line-look', el), cost = $('.line-price', el);
     el.dataset.handle = piece.handle;
     $('.line-name', el).textContent = piece.name;
-    look.href = `#${piece.handle}`;
+    look.href = way(piece);
     look.removeAttribute('rel');
     cost.replaceChildren(piece.open ? price(piece, v) : make('small', '', closed(piece)));
     if (piece.open && piece.options.length) cost.append(make('small', '', choice(v)));
@@ -398,7 +398,7 @@
   }
   function tile(piece, width) {
     const a = part('.card-look');
-    a.href = `#${piece.handle}`;
+    a.href = way(piece);
     $('.frame', a).replaceWith(picture(piece, piece.last || first(piece), width));
     $('.card-name', a).textContent = piece.name.replace(/ (?=\w{1,2}\b)/g, '\u00a0');
     if (piece.shot) window.storeHover?.(a, piece.shot);
@@ -756,7 +756,7 @@
     if (!art && el?.matches('.stage-arrow')) photos.scrollBy({ left: (el.matches('.is-next') ? 1 : -1) * photos.clientWidth, behavior: calm.matches ? 'instant' : 'smooth' });
   });
   $('.piece-share button', sheet).addEventListener('click', async () => {
-    const url = art ? art.share() : `https://marsharbel.com/store#${sheet.dataset.handle}`, native = !!navigator.share;
+    const url = art ? art.share() : new URL(way(hold.piece), 'https://marsharbel.com/store').href, native = !!navigator.share;
     try {
       if (native) await navigator.share({ title: hold.piece.name, url }); else await navigator.clipboard.writeText(url);
       if (!native) $('.piece-share span', sheet).textContent = say('sheet.shared');
@@ -829,7 +829,7 @@
     dialog.addEventListener('click', e => { if (e.target === dialog || e.target.closest('.sheet-close')) go(''); });
   });
   document.addEventListener('click', e => {
-    const name = e.target.closest('a[href^="#"]')?.hash.slice(1) || e.target.closest('.thing')?.dataset.handle || e.target.closest('[data-tote]') && 'bag', wish = e.target.closest('.light button');
+    const a = e.target.closest('a[href^="#"], a[href^="/store/"]'), name = a?.hash.slice(1) || a?.pathname.slice(7) || e.target.closest('.thing')?.dataset.handle || e.target.closest('[data-tote]') && 'bag', wish = e.target.closest('.light button');
     if (wish) {
       const { room } = wish.parentElement.dataset;
       vigil[room] = wish.value === 'vigil';
@@ -878,7 +878,7 @@
           else all.forEach(l => { if (cart || lost(l)) kept.hear(l.key, line(l) && option(line(l).merchandise), line(l)?.quantity < l.quantity ? line(l).quantity : 99, true); });
           if (message !== grid.dataset.code && !news() && nodes.length === all.length && cart.lines.pageInfo?.hasNextPage === false && nodes.every(({ quantity, merchandise: v }) => all.some(l => l.id === v.id && l.quantity === quantity && l.handle === v.product.handle)) &&
             amount(total) >= 0 && cents(amount(total)) <= sum && all.every(l => l.currency === total.currencyCode) && /^gid:\/\/shopify\/Cart\/./.test(cart.id) && bare(cart.checkoutUrl) === bare(cart.id).replace('gid://shopify/Cart', shop + '/cart/c')) { // Its own address, in our shop.
-            await settle(); // Was one of them paid meanwhile?
+            await settle(); // Paid meanwhile?
             if (still()) {
               count('begin_checkout', all);
               kept.begin(cart.id);

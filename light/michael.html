@@ -149,7 +149,8 @@ find('header').hidden = false;
 const choices = find('#choices'), running = find('#running'), done = find('[data-message=done]');
 const stop = running.querySelector('button'), clock = find('time'), bar = find('.track span');
 choices.hidden = false;
-// Ask the browser to keep the screen on. A late grant is given back, a refused one may be asked for again.
+// Ask the browser to keep the screen on. A late grant is given back.
+let refused;
 function hold() {
   let request, lock;
   return on => {
@@ -162,17 +163,17 @@ function hold() {
       pending.then(grant => {
         if (request === pending) lock = grant;
         else grant.release().catch(() => {});
-      }, () => { if (request === pending) request = null; });
+      }, () => { if (request === pending) refused = true; });
     } catch {}
   };
 }
 // While the prayer is in view, ten minutes at most. Who leaves and returns begins anew.
 const lit = hold();
-let seen, away, over, limit;
+let seen, away, over, limit, touched;
 function reading() {
   if (!seen || away || document.hidden) {
     clearTimeout(limit);
-    limit = over = false;
+    limit = over = touched = refused = false;
     lit(false);
   } else if (!over) {
     lit(true);
@@ -183,7 +184,13 @@ if (window.IntersectionObserver) {
   new IntersectionObserver(list => { seen = list[list.length - 1].isIntersecting; reading(); }).observe(find('.prayer'));
   for (const news of ['pagehide', 'pageshow']) window.addEventListener(news, () => { away = news === 'pagehide'; reading(); });
   document.addEventListener('visibilitychange', reading);
-  document.addEventListener('click', reading); // Some phones want a touch first.
+  // Some phones want a touch first. It gives one more request, not one for each touch.
+  document.addEventListener('click', () => {
+    if (!refused || touched || over || !limit) return;
+    touched = true;
+    lit(false);
+    lit(true);
+  });
 }
 for (const button of choices.children) button.onclick = () => {
   if (!running.hidden) return;

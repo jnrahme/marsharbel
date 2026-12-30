@@ -768,3 +768,11 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - A press spanning the verse transition restored stale inline visibility. Removing the entire set of layout properties also removed the hidden announcement’s position. Restore only the original values of the properties the press changed.
 - A discarded picture request must release its claim on the requested orientation. Clearing the request lets the renderer reuse a previously loaded picture and draw again after a second turn.
 - A generic renderer name on Linux WebKit cannot establish that a graphics card is available. Run the hardware timing assertions on a machine with a verified card and keep the browser lifecycle and navigation tests independent of hardware.
+
+## 2026-12-29 — One page for each piece of the store
+
+- A first version moved the cart out of `store.js` so product pages could share it, while another branch was replacing that cart. Look at the open branches before splitting a shared file. A link to the piece in the store needed none of it.
+- All tests passed while the menu of the new pages was ivory on ivory. A new page class is not in the list of light pages in `styles.css`. Measure the contrast of the header on every new kind of page, and look at the first screen.
+- A mock set on one page does not cover a second tab. Put shop mocks on the browser context, so that no test can reach the real shop.
+- A new folder of public pages is invisible to the checks until `public_html_files` in `scripts/i18n/catalog.py` names it, and `apply_seo_tags.py` gives its pages the default picture unless it knows them. Run the SEO check and the tagger as soon as the first page exists.
+- Every new public page needs all required languages or an English-only release that Joey has approved and that is on record in `locales/english-first-saint-books.json`. That `/store` is English does not cover new pages below it. Ask before building, and never write the approval yourself.

@@ -105,10 +105,13 @@ if (buildArt) {
     await generatedFragment(name + '-nested', frags[name].trimEnd().replaceAll('href="./', 'href="../'));
   }
 }
-for (const file of files) {
+// Every piece of the store's rooms gets its own page from one template.
+const products = buildStore && (await readdir(SRC)).includes('store-product.tpl')
+  ? await (await import('./lib/store-products.mjs')).storeProducts(await catalog('store'), await catalog('store-products'), escapeText) : new Map();
+for (const file of [...files, ...[...products.keys()].map(name => path.join(SRC, name))]) {
   const rel = path.relative(SRC, file);
-  if (selected && !selected.includes(rel) && !art.has(rel)) continue;
-  const source = await readFile(file, 'utf8');
+  if (selected && !selected.includes(rel) && !art.has(rel) && !products.has(rel)) continue;
+  const source = products.get(rel) ?? await readFile(file, 'utf8');
   if (rel === 'store.html' && source.includes('{{> candle-designs}}')) {
     const { candleDesigns } = await import('./lib/candles.mjs');
     await generatedFragment('candle-designs', await candleDesigns(escapeText));
