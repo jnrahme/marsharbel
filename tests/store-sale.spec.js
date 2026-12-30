@@ -186,7 +186,7 @@ test('missing, sold out, and just one available size change the action and the p
     await expect(section.locator('.collection-offer button:visible, .collection-sizes:visible')).toHaveCount(0);
     await expect(section.getByRole('status')).toContainText('Sold out');
   }
-  await expect(page.locator('#kids .room-kicker')).toHaveText(WORDS['preview.kids.status']);
+  await expect(page.locator('#kids .room-kicker'), 'sold out is not coming soon').toHaveText('Kids · Baby and toddler');
   const missing = await choose(page, sample('crew', 'charbel'));
   await expect(missing.locator('.collection-offer')).toBeHidden();
   await expect(missing.locator('.collection-info')).not.toContainText('$');
@@ -710,11 +710,18 @@ test('browsers of 2022 keep words that can be read, one column on a phone, a who
   expect(pay[1], 'the way to the checkout is in the window').toBeLessThanOrEqual(height + 1);
 });
 
-test('no colour travels where the browser may break on its way', () => {
-  // Chrome 115 lost the whole tab when a named colour was in transition while the living stand set the same name. `scripting` is known from Chrome 120 on.
+test('no named colour travels where the browser may break on its way', () => {
+  // Chrome 115 to 120 lost the whole tab when a named colour of the strip was in transition while a living stand began. The strip animates its real colour.
+  // The rooms change their names only when somebody switches the light, and only where `scripting` is known (Chrome 120 and later, cleared memory, 0 of 4).
   for (const file of fs.readdirSync(ROOT).filter(f => f.endsWith('.css'))) {
     const css = fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-    for (const [, list] of css.matchAll(/transition(?:-property)?\s*:([^;}]*)/g)) for (const [item] of list.matchAll(/(?:^|,)\s*--[\w-]+[^,]*/g)) expect(item, file).toMatch(/var\(--turn\)/);
+    for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      for (const [, list] of body.matchAll(/transition(?:-property)?\s*:([^;]*)/g)) {
+        const names = list.match(/(?:^|,)\s*--[\w-]+[^,]*/g) || [];
+        if (names.length) expect(selector.trim(), file).toBe('.room');
+        for (const item of names) expect(item, file).toMatch(/var\(--turn\)/);
+      }
+    }
     expect(css.replace(/@media \(scripting: enabled\) \{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, ''), file).not.toMatch(/--turn:(?!\s*0s)/);
   }
 });
