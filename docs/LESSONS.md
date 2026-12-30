@@ -738,3 +738,16 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - Widening the letters moved a heading to a bend where the lamp's glow reached one pixel into its box. Bound the whole glow by the room on both sides of that bend. Check the rendered lamp against text, links and photographs after fonts settle and at twice the text size.
 - The book frame occupies padding on the cover. The previous crop check assumed the painting filled the whole image box. Measure its actual content box and fitted scale, including any space around the painting, when checking that the faces stay visible.
 - The wording scan can read space-separated drawing commands as prose. Use standard SVG coordinate pairs with commas, explicit CSS colours and precise child selectors. Inspect the extracted strings and leave the legacy wording baseline untouched.
+
+## The valley at the end of the travel pages (2026-12-30)
+
+- Mistake: clouds made of the usual lattice noise looked combed, all in one direction, however many layers I added. The noise follows its lattice, and every layer turns it a little further. Rule: add up a few hundred waves in random directions once, into a small tile on the card. It has no direction, it needs two looks instead of six, and the clouds were taken for real ones.
+- Mistake: the halo around the chapel shone before the lamp had arrived. Its place in the row was read at the point of the page, where the far slope lies, and not from the lamp that shines there. Rule: blur the light and the light multiplied by its turn, and divide one by the other.
+- Mistake: when the far mountains moved against the near hill, thin copies of the branches appeared beside every tree. Rule: ask in a slightly blurred mask whether anything of the hill lies where the far picture is read, and let the movement be zero where readers usually stop.
+- `now - last < 33` held a scene at 20 pictures a second: some browsers give whole milliseconds, and two frames are then 32. Use 31.
+- A size in a named value (`--ridge: min(118vw, 100svh)`) has no fallback in the line before it. Browsers without `svh` had no height at all. The newer unit stands in `@supports`.
+- A line of one point above a melted edge is the edge that everybody sees. Two such lines (the last section, the footer) were found only in the picture. Look at the page around a scene, not only at the scene.
+- On Apple's cards many equal drawings cost nothing, because covered ones are thrown away. Read one point back after each before believing a measurement.
+- A canvas that must melt into the page gets clear edges, not the color of the page. The same picture then also works on paper and on black.
+- While other programs fill the graphics card, WebKit can take the drawing surface away in the middle of the scene. The still picture stood there at once. Try it: `loseContext()` during the climb.
+- Before you believe a test, break what it protects. Sixteen small breaks in a copy of the site (links instead of files, a server of its own) took three minutes, and every one was noticed.

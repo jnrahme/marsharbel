@@ -738,3 +738,24 @@ Replaces the painted skies of D61 and the ornament behind titles on these pages.
 | R208 | No picture of a sky is asked for before the script; no ring is drawn around the sun | `tests/living-sky.spec.js`, the seam on a real card |
 | R209 | At the end every texture and program is given back, also on a real card, and a picture that does not come after the window has turned gives way to the still one | `tests/living-sky.spec.js`, `tests/prayer-room.spec.js` |
 | R210 | Every day of the novena begins below its candle, and neither the days nor their numbers move when the late styles come | `tests/prayer-room.spec.js` |
+
+## Part 8: the way ends in the valley of Qadisha (the owner, 2026-12-30: "I would make the mountains try to make them look more real, please")
+
+The golden line beside the travel pages stays as it was. What it leads to is no longer drawn: it is the true valley of Qadisha.
+
+- D170: the pictures come out of one 3D scene, built from the measured heights of the valley (SRTM) with scanned stone and plants (Poly Haven, CC0). Only the near hillside, the path and the chapel are invented. No picture generator and nobody else's photograph. The rights are in `docs/seo/photo-rights-registry.md`.
+- D171: `media/travel/qadisha-<wide|tall>-<dawn|day|evening|night>.webp` is the picture with all lanterns and the chapel dark; `qadisha-<wide|tall>-data.webp` holds three grey fields under each other, half as large: distance, light of the lanterns, and when it is lit; `way-points.json` is the path in thousandths of the picture. The hour is the hour in Lebanon, the shape of the place decides between wide and tall. The valley is a real place and is never mirrored.
+- D172: the lamp leaves the line, comes down through the cloud in one arc, waits at the edge of the window for a reader who is slower, and climbs to the door. A lantern lights up when its turn has come, and its light lies on the stones that the 3D scene has lit. Then the chapel. About seven and a half seconds; five seconds later nothing moves and nothing is drawn.
+- D173: the canvas has clear edges, no color of the page: the bank of cloud above and the low mist below run out into whatever lies under them. So does `way-still.webp`, also on white paper.
+- D174: `way.js` is made from `scripts/way.src.js` and from the path by `node scripts/build-way.mjs`; `--check` compares, `--still <address>` draws `way-still.webp` with the scene itself. After a new set of pictures run both.
+- D175: a browser keeps these pictures for good (`service-worker.js` asks for a picture only once). A picture that has been live gets a new name when it changes.
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R240 | Nothing of the valley is asked for before the reader is one and a half windows away, then one picture and one file of fields | `tests/places.spec.js` |
+| R241 | The lamp starts at the end of the line, never leaves the picture, ends at the door; the lanterns light up in their order; at most 30 pictures a second; rest | `tests/places.spec.js` on a card of paper |
+| R242 | The hour of Lebanon chooses the picture; a new hour fades in without a flash and gives the old picture back | `tests/places.spec.js` |
+| R243 | No edge: the first and last three rows of points are the color of the page; the cloud is no straight gradient; every lantern is brighter and warmer than in the dark picture | `tests/places.spec.js`, on the software card of the build server |
+| R244 | The chapel, the upper half of the path and the ridge stay inside at 320, 390, 768, 820, 1024, 1366, 1440, 1920 and 844 x 390 | `tests/places.spec.js` |
+| R245 | Without a card, with a software card, with Save-Data, in forced colors, without scripts, with a lost script or a lost card: the finished still picture and nothing else | `tests/places.spec.js` |
+| R246 | `way.js` below 8 KiB, `travel.css` below 4 KiB, `way-still.webp` below 92,000 bytes | `tests/places.spec.js` |

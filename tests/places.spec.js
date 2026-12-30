@@ -46,11 +46,12 @@ async function paper(page) {
       return canvas.card ??= new Proxy({}, { get: (_, k) => (...a) => {
         if (k === 'uniform4fv') { // One list for everything, in the order of build-way.mjs.
           const n = Array.from(a[1]);
-          Object.assign(say, { uFit: n.slice(0, 4), uLens: n.slice(4, 8), uLamp: n.slice(8, 12), uGlow: n.slice(12, 15), uGo: n[15], uT: n[16], uMix: n[17], uFar: n[18], uOpen: n[20], uPack: n[21], uBox: n.slice(22, 24) });
+          Object.assign(say, { uFit: n.slice(0, 4), uLens: n.slice(4, 8), uLamp: n.slice(8, 12), uGlow: n.slice(12, 15), uGo: n[15], uT: n[16], uMix: n[17], uFar: n[18], uOpen: n[20], uBox: n.slice(22, 24) });
         }
-        if (k === 'drawArrays' && !say.uPack) window.shown.push({ t: performance.now(), age: canvas.hasAttribute('data-arrived'), points: canvas.width * canvas.height, ...structuredClone(say) });
+        if (k === 'useProgram') canvas.now = a[0];
+        if (k === 'drawArrays' && canvas.now === canvas.first) window.shown.push({ t: performance.now(), age: canvas.hasAttribute('data-arrived'), points: canvas.width * canvas.height, ...structuredClone(say) });
         if (/^delete/.test(k)) { if (a[0] !== null && typeof a[0] !== 'object') throw new TypeError(k + ' takes no ' + typeof a[0]); window.alive.delete(a[0]); }
-        if (/^create/.test(k)) { const thing = { k }; if (k === 'createTexture') window.alive.add(thing); return thing; }
+        if (/^create/.test(k)) { const thing = { k }; if (k === 'createTexture') window.alive.add(thing); if (k === 'createProgram') canvas.first ??= thing; return thing; }
         return { getExtension: null, getSyncParameter: 37145, getParameter: 'Paper card', getProgramParameter: true, getUniformLocation: { name: a[1] }, isContextLost: false }[k];
       } });
     };

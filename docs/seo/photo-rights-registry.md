@@ -554,3 +554,11 @@ The pictures in `media/prayer/` (the cave, the one who prays seen from behind, i
 ### Clothing line and alcove study (2026-12-29)
 
 OpenAI ImageGen made the empty limestone wall in `media/store/garden/stone.webp` and the empty evening recess in `media/store/room/alcove.webp` for this store study at the owner's request. Both are imagined settings. Neither depicts a specific house, person or product. The clothing, prints and photographs of models come from the existing collection files.
+
+### The valley at the end of the travel pages (2026-12-30)
+
+`media/travel/qadisha-*.webp` and `way-still.webp` come out of one 3D scene that was built for this site in Blender. They are not photographs, and no picture generator made them.
+
+- True: the form of the valley of Qadisha and of the ridge of Qornet es-Sawda (height measurements of the Shuttle Radar Topography Mission, courtesy of the U.S. Geological Survey, public domain, read from https://registry.opendata.aws/terrain-tiles/), the places of the villages, the directions of sun and moon.
+- Invented: the near hillside with its path and lanterns, the cedars on it and the chapel. It is not the picture of a certain chapel.
+- Stone, ground, plants and wood: scans of Poly Haven (https://polyhaven.com, CC0).

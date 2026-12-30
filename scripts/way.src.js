@@ -154,7 +154,6 @@ float rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.
 vec2 soft(vec2 p){return textureLod(uN,p,0.).rg-.5;}
 vec2 white(vec2 p){return texelFetch(uN,ivec2(p)&255,0).ba;}
 float cloud(vec2 p){return soft(p*.2).r+.3*soft(p*.83).g+.13*soft(p*2.9).r;}
-float strip(float k){return textureLod(uD,vec2(s.x,(clamp(s.y,.003,.997)+k)/3.),0.).r;}
 vec3 photo(vec2 u,float lod){return pow(mix(textureLod(uA,u,lod).rgb,textureLod(uB,u,lod).rgb,uMix),vec3(2.2));}
 vec3 fire(float l){return 1.-exp(-l*vec3(1.,.41,.11));}
 void main(){
@@ -212,25 +211,30 @@ void main(){
   float A=1.-rise(.5,1.6,k)*page;
   o=vec4((pow(clamp(c,0.,1.),vec3(1./2.2))+(white(gl_FragCoord.xy).x-.5)/255.)*A,A);
   // The lamp over everything. Over cloud and paper its halo is amber, as in the margin.
-  vec4 L=vec4(mix(vec3(1.,.988,.79),mix(vec3(1.,.75,.15),vec3(.95,.6,.06),rise(.23,1.,y)),rise(0.,.23,y)),clamp(y<.23?1.-.43*y:.9-1.17*(y-.23),0.,1.)*max(uGlow.y,rise(.3,.8,k)));
+  vec4 L=vec4(mix(vec3(1.,.98,.74),vec3(.98,.69,.1),rise(0.,.4,y)),rise(1.15,0.,y)*max(uGlow.y,rise(.3,.8,k)));
   L=mix(L,vec4(.76,.46,.04,1.),rise(1.25,1.12,x)*uGlow.y);
   L=mix(L,vec4(1.,.985,.88,1.),rise(1.06,.72,x));
   L.a*=uGlow.x;
   o=vec4(L.rgb*L.a+o.rgb*(1.-L.a),L.a+o.a*(1.-L.a));
-  // Once, before the first picture. 1: the three grey fields become uD. 2: four hundred waves become clouds.
-  if(uPack>0.){
-    float deep=strip(0.),hill=step(deep,.31),light=strip(1.)*hill,turn=strip(2.); // Lanterns do not reach the valley.
-    o=vec4(deep,light,light*turn,hill*(.5+turn*.5));
-    if(uPack>1.){
-      vec2 m=vec2(0.);
-      for(int n=0;n<400;n++){
-        vec4 r=texelFetch(uN,ivec2(n&63,n>>6),0);
-        float k=exp2(1.+5.6*r.x),a=6.2832*r.y;
-        a=6.2832*(dot(round(k*vec2(cos(a),sin(a))),s)+r.z);
-        m+=vec2(cos(a),sin(a))/k;
-      }
-      o=vec4(.5+m*.055,texelFetch(uN,ivec2(gl_FragCoord.xy)&63,0).zw);
+}`;
+  // Before the first picture this makes the two lasting textures. 0: the three grey fields become uD. 1: four hundred waves become clouds.
+  const KIT = `#version 300 es
+precision highp float;precision highp int;precision highp sampler2D;
+in vec2 s;out vec4 o;
+uniform sampler2D uD;uniform float uK;
+float strip(float k){return textureLod(uD,vec2(s.x,(clamp(s.y,.003,.997)+k)/3.),0.).r;}
+void main(){
+  float deep=strip(0.),hill=step(deep,.31),light=strip(1.)*hill,turn=strip(2.); // Lanterns do not reach the valley.
+  o=vec4(deep,light,light*turn,hill*(.5+turn*.5));
+  if(uK>.5){
+    vec2 m=vec2(0.);
+    for(int n=0;n<400;n++){
+      vec4 r=texelFetch(uD,ivec2(n&63,n>>6),0);
+      float k=exp2(1.+5.6*r.x),a=6.2832*r.y;
+      a=6.2832*(dot(round(k*vec2(cos(a),sin(a))),s)+r.z);
+      m+=vec2(cos(a),sin(a))/k;
     }
+    o=vec4(.5+m*.055,texelFetch(uD,ivec2(gl_FragCoord.xy)&63,0).zw);
   }
 }`;
 
@@ -254,7 +258,7 @@ void main(){
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-    gl.generateMipmap(gl.TEXTURE_2D);
+    if (image.at(-1)) gl.generateMipmap(gl.TEXTURE_2D);
     return made;
   }
   // Draws one of the two lasting textures in place of the raw one.
@@ -263,10 +267,11 @@ void main(){
     gl.bindFramebuffer(gl.FRAMEBUFFER, room);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, made, 0);
     gl.viewport(0, 0, w, h);
-    all[21] = kind;
-    gl.uniform4fv(card.all, all);
+    gl.useProgram(card.kit);
+    gl.uniform1i(gl.getUniformLocation(card.kit, 'uD'), slot);
+    gl.uniform1f(gl.getUniformLocation(card.kit, 'uK'), kind);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    all[21] = 0;
+    gl.useProgram(card.program);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.deleteFramebuffer(room);
     gl.deleteTexture(raw);
@@ -287,25 +292,28 @@ void main(){
       if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return plain();
     } catch { return plain(); }
     // Ask for the extension before the first program, and never for an answer that is not ready.
-    const mine = card = { gl }, ext = gl.getExtension('KHR_parallel_shader_compile'), program = gl.createProgram();
-    for (const [type, text] of [[gl.VERTEX_SHADER, `#version 300 es
-out vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Position=vec4(s*2.-1.,0,1);}`], [gl.FRAGMENT_SHADER, SCENE]]) {
-      const shader = gl.createShader(type);
-      gl.shaderSource(shader, text);
-      gl.compileShader(shader);
-      gl.attachShader(program, shader);
-    }
-    gl.linkProgram(program);
-    const fence = ext ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    const mine = card = { gl }, ext = gl.getExtension('KHR_parallel_shader_compile'), make = picture => {
+      const program = gl.createProgram();
+      for (const [type, text] of [[gl.VERTEX_SHADER, `#version 300 es
+out vec2 s;void main(){s=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;gl_Position=vec4(s*2.-1.,0,1);}`], [gl.FRAGMENT_SHADER, picture]]) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, text);
+        gl.compileShader(shader);
+        gl.attachShader(program, shader);
+      }
+      gl.linkProgram(program);
+      return program;
+    }, program = mine.program = make(SCENE), kit = mine.kit = make(KIT), fence = ext ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    const done = one => ext ? gl.getProgramParameter(one, ext.COMPLETION_STATUS_KHR) : gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.SIGNALED;
     gl.flush();
     dress();
     for (let i = 0; i < 500; i++) {
       await pause(i || ext ? 20 : 120);
       if (mine !== card || gl.isContextLost()) return;
-      if (ext ? gl.getProgramParameter(program, ext.COMPLETION_STATUS_KHR) : gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.SIGNALED) break;
+      if (done(program) && done(kit)) break;
     }
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      console.warn('way', (gl.getAttachedShaders(program) || []).map(shader => gl.getShaderInfoLog(shader)).join(''));
+    for (const one of [program, kit]) if (!gl.getProgramParameter(one, gl.LINK_STATUS)) {
+      console.warn('way', gl.getProgramInfoLog(one));
       return plain();
     }
     gl.useProgram(program);
@@ -313,7 +321,7 @@ out vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Posi
     mine.all = gl.getUniformLocation(program, 'uAll');
     let seed = 1830;
     const grain = texture(3, gl.REPEAT, gl.RGBA, 64, 64, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(16384).map(() => (seed = seed * 16807 % 2147483647) >> 9));
-    into(2, 3, gl.REPEAT, 256, 256, grain);
+    into(1, 3, gl.REPEAT, 256, 256, grain);
     mine.ready = true;
     wake();
   }
@@ -337,6 +345,7 @@ out vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Posi
       gl.deleteTexture(mine[slot] || null);
       mine[slot] = texture(soft ? 1 : 0, gl.CLAMP_TO_EDGE, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture);
       if (fields) mine.strips = fields;
+      if (!soft && mine.b) { gl.deleteTexture(mine.b); mine.b = null; }
       if (!phase) open = seen ? 0 : 1;
       fade = soft ? .001 : 0;
       before = phase; phase = view.dataset.hour = h; shape = view.dataset.shape = k;
@@ -367,7 +376,7 @@ out vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Posi
     }
   }
   function walk(q) {
-    const i = max(1, way.findIndex(point => point[0] >= q)), [a, b] = [way[i-1], way[i]], k = (q - a[0]) / (b[0] - a[0]);
+    const i = way.findIndex((point, n) => n && (point[0] >= q || n === way.length - 1)), [a, b] = [way[i-1], way[i]], k = (q - a[0]) / (b[0] - a[0]);
     return a.map((v, n) => v + (b[n] - v) * k);
   }
   // The lamp at a moment: place, core, halo; strength, ring, ground; how far the lanterns are lit.
@@ -394,7 +403,7 @@ out vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Posi
     if (head < length) all[12] = 0;
     if (strips) {
       gl.deleteTexture(card.fields || null);
-      card.fields = into(1, 2, gl.CLAMP_TO_EDGE, strips.width, strips.height / 3, texture(2, gl.CLAMP_TO_EDGE, gl.R8, gl.RED, gl.UNSIGNED_BYTE, strips));
+      card.fields = into(0, 2, gl.CLAMP_TO_EDGE, strips.width, strips.height / 3, texture(2, gl.CLAMP_TO_EDGE, gl.R8, gl.RED, gl.UNSIGNED_BYTE, strips));
       card.strips = null;
     }
     gl.viewport(0, 0, w, h);
@@ -482,11 +491,11 @@ out vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Posi
       if (scene(dt, calm, top) && seen) more = true;
     }
     if (calm || visible || seen) {
-      // Where the page ends, one half of the lamp still belongs to the margin.
-      const [x, y] = head < length || !card?.ready || !shape ? [side(head), 0] : spot(age);
+      // Where the page ends, one half of the lamp still belongs to the margin. Before the picture is there, the lamp waits above it.
+      const flies = head >= length && card?.ready && shape, [x, y] = flies ? spot(age) : [side(head), min(0, length - 24 - head)];
       line.setAttribute('height', head);
-      walker.setAttribute('transform', `translate(${rtl && y ? width - x : x} ${head + y})`);
-      walker.setAttribute('opacity', head < 1 || y > 24 || (calm && head === length) ? 0 : 1);
+      walker.setAttribute('transform', `translate(${rtl && flies ? width - x : x} ${head + y})`);
+      walker.setAttribute('opacity', head < 1 || y > 24 || (head >= length && (calm || !card)) ? 0 : 1);
       furthest = max(furthest, head);
       while (lit < lamps.length && lamps[lit].y <= furthest) lamps[lit++].light.setAttribute('opacity', 1);
       for (const { y, branch } of forks) branch.setAttribute('stroke-dashoffset', 1 - clamp((furthest - y + 32) / 32));
@@ -501,9 +510,13 @@ out vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Posi
   function sync() {
     cancel();
     if (card && colors.matches) plain();
-    if (print.matches) return;
     if (!motion.matches) { furthest = head = lit = age = idle = 0; changed = true; }
     wake();
+  }
+  function heed() {
+    if (blocked()) return cancel();
+    dress();
+    update();
   }
   // Nothing of the arrival is asked for before the reader is one and a half windows away from it.
   new IntersectionObserver((entries, me) => {
@@ -525,10 +538,10 @@ out vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Posi
   addEventListener('resize', update);
   addEventListener('pagehide', cancel);
   addEventListener('pageshow', update);
-  document.addEventListener('visibilitychange', () => blocked() ? cancel() : wake());
-  new MutationObserver(() => blocked() ? cancel() : wake()).observe(root, { attributes:true, attributeFilter:['class'] });
+  document.addEventListener('visibilitychange', heed);
+  new MutationObserver(heed).observe(root, { attributes:true, attributeFilter:['class'] });
   motion.addEventListener('change', sync);
-  print.addEventListener('change', sync);
+  print.addEventListener('change', heed);
   view.addEventListener('webglcontextlost', event => { event.preventDefault(); plain(); });
   view.addEventListener('webglcontextrestored', begin);
   update();
