@@ -96,6 +96,45 @@ test('in the evening every motif keeps at least 60 percent of its best contrast'
   }
 });
 
+test('morning light follows a scroll and completely settles when motion is reduced', async ({ page }, info) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const errors = await bench(page, { init: () => {
+    // Observe the values sent to the real shader, leaving the engine and its clock alone.
+    const gl = WebGL2RenderingContext.prototype, set = gl.uniform4fv, locate = gl.getUniformLocation;
+    const names = new WeakMap();
+    gl.getUniformLocation = function (program, name) {
+      const at = locate.call(this, program, name);
+      if (at) names.set(at, name);
+      return at;
+    };
+    gl.uniform4fv = function (at, values, ...rest) {
+      if (names.get(at) === 'uQ') {
+        window.sun = values[3];
+        window.draft = Math.max(window.draft || 0, Math.abs(values[2]));
+      }
+      return set.call(this, at, values, ...rest);
+    };
+  } });
+  const mobile = info.project.name === 'phone';
+  expect(await page.evaluate(async phone => {
+    window.hall = window.scStore3D.rooms(window.canvas(phone ? 180 : 320, phone ? 240 : 180), { room: 'morning', view: phone ? 'p' : 'l' });
+    return window.hall.ready();
+  }, mobile)).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.sun), { timeout: 35000 }).toBeGreaterThan(.65);
+  await page.evaluate(() => window.hall.scroll(.5));
+  await expect.poll(() => page.evaluate(() => window.draft), { timeout: 10000 }).toBeGreaterThan(.01);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(() => page.evaluate(() => window.sun)).toBe(0);
+  await page.evaluate(() => { window.draft = 0; window.hall.pointer(1, -.75); window.hall.scroll(-.5); });
+  await rests(page);
+  expect(await page.evaluate(() => [window.sun, window.draft])).toEqual([0, 0]);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await draws(page);
+  await page.evaluate(() => window.hall.destroy());
+  await rests(page);
+  expect(errors).toEqual([]);
+});
+
 test('a room lives, answers to its light, and rests when nobody looks', async ({ page }) => {
   const wrong = await bench(page);
   expect(await page.evaluate(async () => { const c = window.c = window.canvas(300, 400); window.one = window.scStore3D.rooms(c, { room: 'candle', view: 'p' }); return window.one.ready(); })).toBe(true);
@@ -227,5 +266,20 @@ test('a photograph that never answers does not keep the rack dark, and a finger 
   expect(await touch(.36, .38), 'its sleeve').toBe(2);
   expect(await touch(.36, .75), 'below its sleeve the next one is seen').toBe(3);
   expect(await touch(0, 1.05), 'under the hem hangs nothing').toBe(-1);
+  // The hooks and shadows alone can pass a color-count test. Check the actual print on each side.
+  const print = () => page.evaluate(() => new Promise(done => {
+    window.rack.redraw();
+    requestAnimationFrame(() => {
+      const image = window.copy(document.querySelector('canvas'), 70, 42);
+      const patch = [];
+      for (let y = 15; y < 25; ++y) patch.push(...image.slice((70 * y + 30) * 4, (70 * y + 40) * 4));
+      done(patch);
+    });
+  }));
+  const back = await print();
+  await page.evaluate(() => window.rack.turn(2, true));
+  await expect.poll(() => page.evaluate(() => window.rack.state.items[2][4])).toBe(1);
+  const front = await print();
+  expect(await page.evaluate(([a, b]) => window.apart(a, b), [front, back]), 'the printed surface changes when turned').toBeGreaterThan(12);
   expect(wrong).toEqual([]);
 });
