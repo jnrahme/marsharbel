@@ -267,7 +267,7 @@ function instrument({ parallel = false, save = false, held = false, replay = fal
   }
   window.requestAnimationFrame = fn => raf(t => {
     if (fn.name === 'loop') glState.frames++;
-    fn(t + (glState.delay || 0));
+    fn(t);
   });
 }
 async function running(page, path = route) {
@@ -439,9 +439,21 @@ for (const parallel of [false, true]) {
 }
 
 test('frames longer than a second count towards a lower resolution', async ({ page }) => {
-  await running(page);
-  await page.evaluate(() => { function drag() { card.delay = (card.delay || 0) + 1200; requestAnimationFrame(drag); } drag(); });
-  await expect.poll(() => page.evaluate(() => window.__VALLEY_STATE__.resScale)).toBeLessThan(1);
+  await page.addInitScript(instrument, { replay: true });
+  await page.goto(route);
+  await page.waitForFunction(() => !!card.step);
+  // The smaller canvas is temporary when it cannot help. Observe each draw
+  // so a polling interval cannot skip the entire trial.
+  const changes = await page.evaluate(() => {
+    const history = [];
+    for (let frame = 1; frame <= 30; frame++) {
+      card.step(1200 * frame);
+      const { resScale } = window.__VALLEY_STATE__;
+      if (history.at(-1) !== resScale) history.push(resScale);
+    }
+    return history;
+  });
+  expect(changes).toEqual([1, .7, 1]);
 });
 
 for (const pace of ['power saving', 'half the pixels helps', 'slow startup', 'smooth', 'two useful steps', 'failed recovery']) {
@@ -919,6 +931,16 @@ for (const asset of ['plate', 'rim']) {
         await expect(page.locator('.pv-stage')).toHaveClass(/is-held/);
         await expect(page.locator('.pv-canvas')).toHaveCSS('opacity', '1');
         await expect(page.locator('.pv-caves')).toHaveCSS('position', 'static');
+        const doors = await page.evaluate(doorways, projection(from, to));
+        const missed = await page.evaluate(({ doors, old }) => {
+          const top = document.querySelector('.topbar').getBoundingClientRect().bottom;
+          return doors.filter(d => d.href).filter(d => {
+            const el = document.querySelector('[data-' + old + '="' + d.id + '"] i');
+            const b = el.getBoundingClientRect();
+            return b.top < top - .25 || d.points.some(([x, y]) => x < b.left || x > b.right || y < b.top || y > b.bottom);
+          }).map(d => d.id);
+        }, { doors, old });
+        expect(missed).toEqual([]);
         await page.setViewportSize({ width: from, height: to });
         await moving(page);
         await page.setViewportSize({ width: to, height: from });
@@ -1704,7 +1726,7 @@ function archFaults() {
 
 for (const engine of [chromium, webkit]) for (const js of [true, false]) {
   test(engine.name() + ' touches the centre and stones of each named arch ' + (js ? 'still' : 'without script'), async ({ baseURL }, info) => {
-    test.skip(info.project.name !== 'laptop', 'each run exercises all seven windows');
+    test.skip(info.project.name !== 'laptop', 'each run exercises both overlays and the flowing layout');
     test.setTimeout(240000);
     const browser = await engine.launch();
     try {
@@ -1713,8 +1735,9 @@ for (const engine of [chromium, webkit]) for (const js of [true, false]) {
       const page = await ctx.newPage();
       // Observe native navigation requests. A 204 keeps this exact document in
       // place so every edge can be tapped without reloading the whole library.
-      await page.route('**/saint-charbel-prayer-for-*', r => r.fulfill({ status: 204 }));
-      for (const prefix of ['', '/ar']) for (const [width, height] of archSizes) {
+      await page.route(url => url.hostname === '127.0.0.1' && !url.pathname.endsWith(route),
+        r => r.request().isNavigationRequest() ? r.fulfill({ status: 204 }) : r.fallback());
+      for (const prefix of ['', '/ar']) for (const [width, height] of [...archSizes, [768, 600]]) {
         await page.setViewportSize({ width, height });
         await page.goto(prefix + route);
         await page.evaluate(() => document.fonts.ready);
@@ -1722,7 +1745,7 @@ for (const engine of [chromium, webkit]) for (const js of [true, false]) {
         await page.waitForTimeout(180);
         expect(await page.evaluate(() => [innerWidth, innerHeight])).toEqual([width, height]);
         const names = (await page.evaluate(doorways, projection(width, height))).filter(d => d.href);
-        expect(names).toHaveLength(width <= 768 ? 6 : 7);
+        expect(names).toHaveLength(height === 600 ? 12 : width <= 768 ? 6 : 7);
         expect(await page.evaluate(archFaults), prefix + ' ' + width).toEqual([]);
         await page.evaluate(() => document.querySelector('.pv-blessing').open = true);
         expect(await page.evaluate(archFaults), prefix + ' ' + width + ' open').toEqual([]);
