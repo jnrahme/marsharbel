@@ -4,7 +4,7 @@ window.scPrayerWell = (stage, wake) => {
   const key = 'scPrayerWell', pool = stage.querySelector('.pv-pool');
   const verse = stage.querySelector('.pv-verse'), again = stage.querySelector('.pv-bless-btn');
   let prayer, channel, midnight, still, origin, available = false, stopped = false;
-  let inView = false, time = -1, door;
+  let inView = false, time = -1, door, until;
   const slug = path => path.replace(/^\/(ar\/)?/, '').replace(/(?:\.html)?\/?(?:#day-[1-9])?$/, '')
     .replace(/^novena$/, 'saint-charbel-novena');
   const today = value => value && typeof value.page === 'string' &&
@@ -21,6 +21,9 @@ window.scPrayerWell = (stage, wake) => {
     prayer.seen = true;
     save(prayer);
   }
+  // A device that slept delivers the midnight timer late. Every step that
+  // shows or asks for something looks at the clock first.
+  const over = () => prayer && Date.now() >= until && (refresh(), true);
   // Whole or not at all. A lost or stuck file is asked for three more times,
   // each after its own eight seconds or failure, and the first good one wins.
   function stillFigure() {
@@ -29,13 +32,13 @@ window.scPrayerWell = (stage, wake) => {
     let n = 0, lost = 0, timer;
     (function ask() {
       const turn = n++, image = new Image(512, 768);
-      if (still !== mine) return;
+      if (still !== mine || over()) return;
       timer = turn < 3 && setTimeout(ask, 8000);
       image.className = 'pv-still-saint';
       image.alt = '';
       image.src = '/media/prayer/charbel-resting.webp' + (turn ? '?retry=' + turn : '');
       image.decode().then(() => {
-        if (still !== mine) return;
+        if (still !== mine || over()) return;
         clearTimeout(timer);
         still = image;
         pool.after(image);
@@ -114,7 +117,7 @@ window.scPrayerWell = (stage, wake) => {
   }
   function finish() {
     cancelWait();
-    if (!prayer) return;
+    if (!prayer || over()) return;
     stage.classList.remove('is-held');
     fade?.cancel();
     remember();
@@ -151,9 +154,8 @@ window.scPrayerWell = (stage, wake) => {
       wake();
       return;
     }
-    const next = new Date();
-    next.setHours(24, 0, 0, 0);
-    midnight = setTimeout(refresh, next.getTime() - Date.now() + 10);
+    until = new Date().setHours(24, 0, 0, 0);
+    midnight = setTimeout(refresh, Math.min(until - Date.now() + 10, 30000));
     if (!fromTab && prayer?.date === value.date && prayer.page === value.page && prayer.seen === value.seen) return;
     // A second tab can finish between a scroll and its observer delivery.
     if (observer && scrollY >= 2 && (!inView || !waterInWindow())) {
@@ -222,7 +224,7 @@ window.scPrayerWell = (stage, wake) => {
     } catch {}
   }
   again.addEventListener('click', () => {
-    if (!available || stopped || !prayer || origin != null) return;
+    if (!available || stopped || !prayer || origin != null || over()) return;
     // Leave the verse and keyboard focus in place on replay.
     origin = null; time = 0;
     announce.textContent = '';
@@ -361,7 +363,7 @@ window.scPrayerWell = (stage, wake) => {
     },
     leave() { if (origin != null) finish(); },
     tick(now) {
-      if (!prayer || !available || (!inView && origin == null) || time >= 10) return;
+      if (!prayer || !available || (!inView && origin == null) || time >= 10 || over()) return;
       cancelWait();
       if (origin == null) { origin = now; remember(); }
       // The previous picture is held during a turn. If the water is still

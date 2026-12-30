@@ -2597,7 +2597,7 @@ test('midnight clears the painted frame even before the next draw or the next ph
   test.skip(info.project.name !== 'laptop', 'sets its own portrait and landscape windows');
   test.setTimeout(90000);
   const cases = ['live', 'hidden', 'back-forward cache', 'lost card', 'less motion', 'Save-Data',
-    'missing rim', 'slow plate', 'slow depth', 'delayed timer'];
+    'missing rim', 'slow plate', 'slow depth', 'delayed timer', 'delayed timer, next picture', 'delayed timer, replay'];
   await context.clock.install();
   for (const [day, reason] of cases.entries()) await test.step(reason, async () => {
     const page = await context.newPage();
@@ -2607,7 +2607,8 @@ test('midnight clears the painted frame even before the next draw or the next ph
       await context.clock.setSystemTime(await page.evaluate(day => new Date(2026, 9, day + 1, 23, 58).getTime(), day));
       await page.setViewportSize({ width: 390, height: 844 });
       await waitingWell(page);
-      await page.evaluate(during => card.step(during ? 7300 : 10600), reason === 'less motion');
+      const during = /less motion|next picture/.test(reason);
+      await page.evaluate(during => card.step(during ? 7300 : 10600), during);
       const stage = page.locator('.pv-stage');
       await expect(stage).toHaveClass(/is-live/);
       expect(await page.evaluate(() => window.__VALLEY_STATE__.well)).toBeGreaterThan(7);
@@ -2636,12 +2637,15 @@ test('midnight clears the painted frame even before the next draw or the next ph
         await request;
         if (reason.startsWith('slow')) await expect(stage).toHaveClass(/is-held/);
       }
-      await expect(page.locator('.pv-still-saint')).toBeAttached();
-      if (reason === 'delayed timer') {
+      if (!reason.endsWith('next picture')) await expect(page.locator('.pv-still-saint')).toBeAttached();
+      if (reason.startsWith('delayed timer')) {
         // Let the wall clock pass midnight without delivering the timer.
         // A renderer stopping now must not restore yesterday's portrait.
+        // Neither the next picture of the scene nor the replay may go on with it.
         await context.clock.setSystemTime(await page.evaluate(() => Date.now() + 125000));
-        await page.locator('.pv-canvas').dispatchEvent('webglcontextlost');
+        if (reason.endsWith('next picture')) await page.evaluate(() => card.step(40));
+        else if (reason.endsWith('replay')) await page.locator('.pv-bless-btn').dispatchEvent('click');
+        else await page.locator('.pv-canvas').dispatchEvent('webglcontextlost');
       } else await context.clock.fastForward(125000);
       if (reason === 'back-forward cache')
         await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));

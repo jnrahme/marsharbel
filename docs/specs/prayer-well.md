@@ -32,7 +32,7 @@ The link after Amen brings the stones into view once on a fresh arrival. A retur
 
 What a broken line may lose once comes again. The words of the Amen button and the resting portrait are asked for up to three more times, each time after a failure or after eight seconds without an answer, and the first good answer wins, whichever request it belongs to. The portrait enters the page only when it is complete, so nobody meets a broken picture at the well.
 
-The public privacy page lists language, moderator and cache data. It does not explicitly describe this temporary prayer record or the tab message. The privacy text is unchanged. Review that gap and the new Arabic lines before publication.
+The public privacy page names this temporary record in the words the owner approved on 30 December 2026 (`browser.prayer`). The new Arabic lines wait for a native reader and are not published.
 
 ## Drawing the blessing
 

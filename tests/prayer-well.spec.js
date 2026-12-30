@@ -250,6 +250,39 @@ test('local midnight empties an open well without a reload', async ({ page }) =>
   expect(await record(page)).toBeNull();
 });
 
+// The clock of the device passes midnight while its timers are late, as after a sleep.
+for (const what of ['asked for again', 'delivered', 'still there in the morning']) test('after midnight no portrait of yesterday is ' + what, async ({ page }) => {
+  await page.clock.install({ time: new Date(2026, 9, 1, 23, 50) });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const asked = [], morning = what.endsWith('morning');
+  let release;
+  const gate = new Promise(done => { release = done; });
+  await page.route('**/charbel-resting.webp*', async r => {
+    asked.push(new URL(r.request().url()).search);
+    if (!morning) await gate;
+    await r.continue();
+  });
+  try {
+    await page.goto(prayers[0]);
+    await amen(page);
+    await page.keyboard.press('Enter');
+    // A held picture also holds the load event.
+    await page.waitForURL('**' + entry(''), { waitUntil: 'commit' });
+    await expect(page.locator('.pv-verse')).toBeVisible();
+    await expect.poll(() => asked.length).toBe(1);
+    if (morning) await expect(page.locator('.pv-still-saint')).toBeVisible();
+    await page.clock.setSystemTime(morning ? new Date(2026, 9, 2, 7) : new Date(2026, 9, 2, 0, 0, 0, 5));
+    if (what === 'delivered') release();
+    else await page.clock.fastForward(morning ? 30000 : 8000);
+    await expect(page.locator('.pv-invitation')).toBeVisible();
+    await expect(page.locator('.pv-verse')).toBeHidden();
+    await page.waitForTimeout(150);
+    await expect(page.locator('.pv-still-saint')).toHaveCount(0);
+    expect(asked).toEqual(['']);
+    expect(await record(page)).toBeNull();
+  } finally { release(); }
+});
+
 test('without WebGL the painted figure loads only after a real Amen', async ({ page }) => {
   const files = [];
   page.on('request', r => {
