@@ -4,7 +4,7 @@ window.scPrayerWell = (stage, wake) => {
   const key = 'scPrayerWell', pool = stage.querySelector('.pv-pool');
   const verse = stage.querySelector('.pv-verse'), again = stage.querySelector('.pv-bless-btn');
   let prayer, channel, midnight, still, origin, available = false, stopped = false;
-  let inView = false, time = -1;
+  let inView = false, time = -1, door;
   const today = value => value && typeof value.page === 'string' &&
     new Date(value.date).toDateString() === new Date().toDateString();
   function save(value) {
@@ -34,7 +34,11 @@ window.scPrayerWell = (stage, wake) => {
   verse.after(announce);
   function words() {
     if (stage.dataset.well === 'peace') return;
+    const caption = stage.nextElementSibling;
+    const y = caption.getBoundingClientRect().top;
+    again.hidden = !available || stopped;
     stage.dataset.well = 'peace';
+    if (y < 100) scrollBy({ top: caption.getBoundingClientRect().top - y, behavior: 'instant' });
     announce.textContent = verse.textContent;
   }
   function finish() {
@@ -64,6 +68,8 @@ window.scPrayerWell = (stage, wake) => {
     midnight = setTimeout(refresh, next.getTime() - Date.now() + 10);
     if (prayer?.date === value.date) return;
     prayer = value;
+    const slug = path => path.split('#')[0].replace(/\.html$/, '').split('/').at(-1).replace(/^novena$/, 'saint-charbel-novena');
+    door = [...stage.querySelectorAll('.pv-cave')].find(a => slug(a.pathname) === slug(value.page));
     origin = null;
     time = 0;
     stage.dataset.well = 'waiting';
@@ -113,6 +119,7 @@ window.scPrayerWell = (stage, wake) => {
 
   return {
     get active() { return !!prayer; },
+    get source() { return door?.dataset[stage.dataset.frame]; },
     get time() { return time; },
     get visible() { return inView; },
     ready() {
@@ -143,17 +150,17 @@ window.scPrayerWell = (stage, wake) => {
 window.scWellWater = `
   vec2 basin=(uv-uBasin.xy)*2./uBasin.zw;
   float radius=length(basin),angle=atan(basin.y,basin.x+.0001);
-  vec3 gold=vec3(1.,.53,.16);
+  vec3 gold=vec3(1.,.636,.25);
   if(radius<2.8){
     float phase=t*.52+uRite.y*1.8;
     float ripple=vn(basin*vec2(4.,18.)+vec2(t*.24,-t*.45));
-    float sheen=sin(radius*23.+ripple*3.-phase*2.+sin(angle*5.+phase));
+    float sheen=sin(radius*15.+ripple*4.-phase*1.3+sin(angle*5.+phase));
     float mirror=rise(.5,1.,sheen)*(.35+.65*ripple);
     float water=rise(1.06,.86,radius+.04*(ripple-.5))*(1.-m.r);
-    vec3 surface=mix(vec3(.43,.19,.052),vec3(1.,.77,.35),.76-.52*radius+.15*ripple);
-    col=mix(col,surface+vec3(.55,.48,.32)*mirror,water*.89);
-    float sides=exp(-3.*abs(radius-1.1))*(.23+.09*sin(phase+angle*5.)+.08*mirror);
-    col+=gold*(sides*(.33+col.r)+exp(-radius*radius*.82)*(.23+.16*mirror));
+    vec3 surface=mix(vec3(.33,.185,.078),vec3(1.,.81,.49),.76-.52*radius+.15*ripple);
+    col=mix(col,surface+vec3(.41,.39,.32)*mirror,water*.89);
+    float sides=exp(-3.*abs(radius-1.1))*(.17+.058*sin(phase+angle*5.)+.04*mirror);
+    col+=gold*(sides*(.33+col.r)+exp(-radius*radius*.82)*(.135+.11*mirror));
   }
   vec2 fog=basin*vec2(1.,.34)+vec2(0.,.5);
   if(dot(fog,fog)<4.){

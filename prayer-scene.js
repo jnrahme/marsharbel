@@ -161,9 +161,10 @@ void main(){
   for(int i=0;i<18;i++){
     if(i>=uLampCount)break;vec4 L=uLamps[i];if(L.w<.005)continue;
     vec2 q=(uv-L.xy)*vec2(uRing.w,1.)/L.z;
-    float d2=dot(q,q);if(d2>5.)continue;
+    float d2=dot(q,q);if(d2>11.)continue;
     float stone=rise(.08,.7,m.b);
     float flame=exp(-dot(q*q,vec2(175.,61.)));
+    col+=L.w*uRite.y*vec3(.081,.039,.012)*rg*exp(-.32*d2)*(.38+col.r*3.);
     col+=L.w*(vec3(1.,.43,.12)*rg*exp(-1.55*d2)*(.105+.38*stone)+vec3(1.,.86,.5)*stone*flame);
   }
   col+=(h21(gl_FragCoord.xy+fract(t*13.7))-.5)*.014;
@@ -239,7 +240,8 @@ void main(){
   c=mix(c*vec3(1.06,.99,.84),vec3(.46,.42,.40),rise(.62,.08,vD)*.22);
   if(vD>.88)c*=.76+.24*h;
   vec2 ray=(vPl-uBasin.xy)*vec2(uRing.w,1.);
-  float glint=exp(-36.*abs(length(ray)-uRite.w));
+  float dist=.52*length(ray)+.94*max(0.,uSun.w-vD)+.16*abs(ray.y)-uRite.w;
+  float glint=exp(-dist*dist*92.);
   c*=mix(vec3(1.),vec3(.4,.45,.61),uRite.y);
   c+=vec3(.72,.39,.112)*(glint+(.4*uRite.y+uRite.z)/(1.+35.*dot(ray,ray)))*se*h;
   o=vec4(clamp(c,0.,1.),a);
@@ -357,6 +359,7 @@ void main(){
         const door = stage.querySelector('[data-' + next + '="' + c.id + '"] i');
         return { c, seed, height, door, duration: c.length / (height * (.39 + .1 * seed)) };
       });
+      [...caveStates].sort((a, b) => b.c.y - a.c.y).forEach((s, i) => s.order = i / (caveStates.length - 1));
       const foliage = m.foliage || [], buf = new Float32Array(foliage.length * 8);
       foliage.forEach((f, i) => buf.set([f[0], f[1], f[2], f[4], f[3], f[5], m.ar, f[6] || 1], i * 8));
       gl.bindBuffer(gl.ARRAY_BUFFER, VAO.folInst); gl.bufferData(gl.ARRAY_BUFFER, buf, gl.STATIC_DRAW);
@@ -397,8 +400,12 @@ void main(){
       const at = .9 + s.c.slot * 3.6, age = (pathTime - at + period) % period;
       const end = min(period - s.duration - 5, 29 + 7 * s.seed);
       s.lamp = at - pathTime > 0 && at < period - 13 ? 0 : smooth(0, 2.1, age) * (1 - smooth(end - 3, end, age));
-      const wave = well.time - (3.29 - s.c.y * 2.28);
-      s.lamp = mix(s.lamp, 1.62 + 1.75 * exp(-8 * (wave - .43) ** 2), smooth(0, .55, wave));
+      if (well.active) {
+        const wave = well.time - (2.84 + 2.51 * s.order);
+        const first = s.c.id === well.source && well.time < 2;
+        s.lamp = mix(first ? 3.35 * smooth(0, .33, well.time) * smooth(1.93, .46, well.time) : 0,
+          1.32 + 1.71 * exp(-7 * (wave - .44) ** 2), smooth(0, .46, wave));
+      }
       if (s.lamp > .08) state.litCaves++;
       s.left = period - age - 3.7;
     }
@@ -410,7 +417,7 @@ void main(){
     const r = mode.ring, a = well.time;
     if (p.u.uBasin) gl.uniform4f(p.u.uBasin, r.cx, r.cy, r.w, r.h);
     if (p.u.uRing) gl.uniform4f(p.u.uRing, r.cx, r.frontY - r.h * .14, r.w, mode.ar);
-    if (p.u.uRite) gl.uniform4f(p.u.uRite, a, smooth(0, 1.92, a), smooth(2.72, 5.16, a) - smooth(5.45, 7.59, a), a < 7.28 ? -1 : (a - 7.28) * .6);
+    if (p.u.uRite) gl.uniform4f(p.u.uRite, a, smooth(0, 1.92, a), smooth(2.88, 4.97, a) - smooth(5.61, 7.72, a), a < 7.28 ? -1 : (a - 7.28) * .515);
   };
   function render() {
     const rect = art.getBoundingClientRect();
@@ -484,8 +491,23 @@ void main(){
       gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
     }
 
-    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    if (well.time > 4.88 && T.torso) {
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    gl.bindVertexArray(VAO.quad);
+    setCommon(P.motes, cover, cam, focus, sun);
+    gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 32);
+    if (T.torso && well.time >= 0 && well.time < 3) {
+      setCommon(P.stream, cover, cam, focus, sun);
+      gl.uniform1i(P.stream.u.uDepth, 1);
+      gl.uniform2fv(P.stream.u.uSteps, moment.trail(mode, well.source));
+      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 200);
+    }
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    if (T.torso && well.time > 2.72 && well.time < 9.1) {
+      setCommon(P.flowers, cover, cam, focus, sun);
+      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 284);
+    }
+    if (well.time > 5.03 && T.torso) {
       moment.draw({ gl, P, VAO, T, setCommon, cover, cam, focus, sun, mode, data, elapsed, well, smooth, clamp });
     }
 
@@ -494,14 +516,6 @@ void main(){
       gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, T.plants);
       gl.uniform1i(P.fol.u.uDepth, 1); gl.uniform1i(P.fol.u.uPlants, 5);
       gl.bindVertexArray(VAO.fol); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, state.foliageCount);
-    }
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-    gl.bindVertexArray(VAO.quad);
-    setCommon(P.motes, cover, cam, focus, sun);
-    gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 32);
-    if (T.torso && well.time > 2.72 && well.time < 9.1) {
-      setCommon(P.flowers, cover, cam, focus, sun);
-      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 256);
     }
     gl.bindVertexArray(null);
   }
@@ -592,7 +606,7 @@ void main(){
       picture('/media/prayer/charbel-torso.webp', true),
       picture('/media/prayer/charbel-arms.webp', true),
       programs({ night: [BG[0], BG[1].replace('/* evening */', moment.light)],
-        charbel: moment.figure(HEAD, COVER), flowers: moment.blossoms(HEAD, COVER) })
+        charbel: moment.figure(HEAD, COVER), stream: moment.stream(HEAD, COVER), flowers: moment.blossoms(HEAD, COVER) })
     ]);
     if (signal.aborted) return;
     T.torso = makeTex(3, torso, true); T.arms = makeTex(4, arms, true);

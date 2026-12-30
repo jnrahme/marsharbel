@@ -17,21 +17,28 @@ export const light = `
     float star=exp(-dot(sunspot,sunspot)*95.);
     col+=vec3(.94,.94,1.)*star*rise(.90,.994,seed)*m.g*night*(.7+.2*sin(t*.96+seed*61.));
   }
-  float spin=rise(1.15,3.38,age);
-  float runner=6.283*spin-1.57;
-  vec2 tip=vec2(.55*cos(runner),.128*sin(runner));
-  float ringDist=length((uv-uBasin.xy)*2./uBasin.zw*vec2(.90,.71));
-  float ringAngle=atan(local.x,-local.y*4.+.0001);
-  float around=fract(ringAngle/6.283+1.);
-  vec3 honey=vec3(1.,.515,.135),ivory=vec3(1.,.83,.51);
-  float path=rise(0.,.08,spin-around)*rise(.94,1.1,ringDist)*rise(1.54,1.07,ringDist);
+  // Measure the top of the two courses of stone, in perspective. The light
+  // passes a single stone at a time, beginning at the break at the back.
+  vec2 rim=local/vec2(.558,.82*uBasin.w/width);
+  float ringDist=length(rim);
+  float around=fract(atan(rim.x,-rim.y+.00001)/6.283185+1.);
+  float spin=clamp((age-1.57)/1.62,0.,1.);
+  float runner=6.283185*spin;
+  vec2 tip=vec2(.55*sin(runner),-.82*uBasin.w/width*cos(runner));
+  vec3 honey=vec3(1.,.616,.266),ivory=vec3(1.,.93,.764);
   float stone=(.36+1.38*lume)*(.9+.16*rg);
-  col+=honey*(.7*path*rise(5.,3.2,age)+exp(-35.*dot(local-tip,local-tip))*2.1*sin(spin*3.14159))*stone;
-  // Light on the near slopes. A grazed surface is darker than a face turned
-  // toward the source. Sample the intervening relief in the moving light.
-  vec2 source=uBasin.xy+tip/scale*width*.45+vec2(.025*cos(age*1.81),-.076*beam);
+  float tile=around*30.;
+  float lit=rise(-.007,.009,spin-(floor(tile)+.5)/30.);
+  float close=exp(-290.*dot(local-tip,local-tip));
+  float seated=exp(-3.9*abs(ringDist-1.))*(.7+.3*sin(fract(tile)*3.14159));
+  float strike=rise(1.54,1.73,age)*rise(3.48,3.09,age);
+  float crest=exp(-abs(spin-around)*26.)*strike;
+  col+=honey*stone*seated*lit*(.25+.40*rise(5.5,3.2,age));
+  col+=ivory*(1.32*close*strike+.66*crest*seated)*stone;
+  // A short relief shadow is cast towards the dark side of each rock.
+  vec2 source=uBasin.xy+tip/scale*width*.50+vec2(.047*cos(age*1.31),-.07*beam);
   vec2 ray=source-uv;
-  float falloff=1./(1.+27.*dot(ray*scale,ray*scale));
+  float falloff=1./(1.+32.*dot(ray*scale,ray*scale));
   if(night>.0 && m.g<.97){
     vec2 px=vec2(.0025,.0025*uRing.w);
     float dx=textureLod(uDepth,uv+vec2(px.x,0.),0.).r-textureLod(uDepth,uv-vec2(px.x,0.),0.).r;
@@ -44,61 +51,83 @@ export const light = `
       float obstacle=textureLod(uDepth,uv+ray*f,0.).r;
       eclipse=max(eclipse,rise(.004,.064,obstacle-mix(d,uSun.w+.1,f)));
     }
-    float shade=mix(.40,1.,face)*(1.-.72*eclipse);
+    float shade=mix(.4,1.,face)*(1.-.72*eclipse);
     float stems=vn(vec2(18.*atan(local.y,local.x+.0001)+.9*sin(age*1.19),age*.38));
-    float moving=mix(.38,1.15,stems);
-    float glow=night*(.22+.22*exp(-range*range*4.))+beam*(.35+.48*moving);
-    col+=honey*glow*falloff*stone*shade*(1.-m.g);
-    vec2 ground=vec2(local.x,local.y*(local.y>0.?3.3:1.46));
-    float travelled=length(ground)*width+.16*abs(uSun.w-d);
-    float dist=abs(travelled-uRite.w);
-    float wave=(.13*exp(-dist*14.)+.46*exp(-dist*68.)+.18*exp(-dist*310.))*rise(7.3,7.8,age);
-    col+=ivory*wave*stone*(1.-m.g)*(.88+.12*rg);
+    float glow=night*(.16+.15*exp(-range*range*4.))+beam*(.31+.22*stems);
+    col+=mix(honey,ivory,.5*beam)*glow*falloff*stone*shade*(1.-m.g);
+    // Light pools in each terrace before climbing the next ledge. Distance
+    // into the valley dominates distance across the screen.
+    float front=length(local*width);
+    float travelled=.52*front+.94*max(0.,uSun.w-d)+.16*abs(uBasin.y-uv.y);
+    float band=travelled-uRite.w;
+    float wave=exp(-band*band*(band>0.?248.:76.))*rise(7.16,7.77,age);
+    float flecks=rise(.79,.95,vn(uv*scale*592.))*rise(.54,.95,rg);
+    col+=honey*wave*(.11+.62*lume*lume+flecks*.48)*(.57+.62*face)*(1.-m.g);
   }
-  // A soft shaft of light broken into long strands by the rising mist.
-  float altitude=-local.y,head=rise(2.78,5.58,age)*2.16;
-  if(beam>0. && altitude>-.17 && altitude<head && abs(local.x)<1.22){
-    float climb=rise(head,head*.36,altitude)*rise(-.14,.01,altitude);
-    float x=local.x/(.34+.09*altitude);
-    float veil=vn(vec2(5.*x+.13*sin(t*1.55+altitude*4.),altitude*1.3-t*.63));
-    float strand=vn(vec2(25.*x+t*.27,altitude*.82-t*.75));
-    float smoke=fbm(vec2(local.x*4.+t*.51,altitude*3.-t*.82));
-    float flare=(.30+.46*veil+.30*strand)*exp(-1.28*x*x);
-    float arc=sin(altitude*7.-age*1.88)*(.38+.08*altitude);
-    col+=beam*climb*((.34+.6*smoke)*ivory*flare+honey*(.25*exp(-.29*x*x)+.32*exp(-abs(local.x-arc)*35.)*smoke));
+  // Pale, nearly vertical shafts separated by cool air. Fine variations
+  // turn much more slowly than the dust. The light has no hard top.
+  float altitude=-local.y;
+  if(beam>0. && altitude>-.135 && abs(local.x)<1.62){
+    float head=rise(2.8,4.91,age)*6.3;
+    float reach=rise(head+.46,head*.14,altitude)*rise(-.12,.04,altitude);
+    float x=local.x/(.225+.081*max(0.,altitude));
+    float lane=x+.026*sin(t*.47+x*3.)+.016*sin(x*7.-t*.37);
+    float shafts=.66+.20*vn(vec2(8.*lane,t*.10))+.19*vn(vec2(31.*lane,t*.16));
+    float core=exp(-1.13*x*x),spill=exp(-.29*x*x);
+    float sky=exp(-.41*max(0.,altitude));
+    float strength=beam*reach*sky*(core*1.17+spill*.35)*shafts;
+    vec3 pearl=vec3(1.,.962,.85);
+    col=mix(col,pearl,clamp(strength,0.,.97));
+    col+=ivory*beam*reach*sky*(.16*spill+.05*shafts);
+    // The same opaque light is in front of the seated figure until the hood
+    // resolves. No part of the valley shows through the habit.
+    float veil=rise(4.4,5.03,age)*rise(6.4,5.14,age);
+    float hood=rise(.46,.28,abs(local.x))*rise(.98,.70,altitude)*rise(-.17,-.06,altitude);
+    col=mix(col,pearl,veil*hood);
   }
 `;
 
 export function blossoms(HEAD, COVER) {
   return [HEAD + COVER + `layout(location=0)in vec2 q;
 uniform vec4 uBasin,uSun,uRing,uRite;
-out vec2 vQ;out vec3 vSpark;
+out vec2 vQ;out vec4 vSpark;
 void main(){
   float k=float(gl_InstanceID),time=uRite.x;
   float a=h21(vec2(k,23.)),b=h21(vec2(38.,k)),c=h21(vec2(k,56.));
-  float z=(time-2.72-b*2.65)/mix(2.9,4.1,c),life=clamp(z,0.,1.);
-  float climb=life*(1.29+.59*c),pulse=sin(life*3.14159);
-  float angle=climb*6.7-time*1.87+(k<148.?0.:3.14159)+.72*(a-.5);
-  float radius=.22+.23*a+.18*life;
+  float life=clamp((time-2.82-b*2.8)/(3.58+c*1.1),0.,1.);
+  float climb=life*(2.20+.63*c);
+  float angle=climb*4.98-time*1.38+step(172.,k)*3.14159+.62*(a-.5);
+  float nearSide=.5+.5*cos(angle);
+  float radius=.36+.23*a+.24*life;
   float w=uBasin.z,h=w*uRing.w;
-  vec2 p=uBasin.xy+vec2(w*radius*sin(angle),h*(.092*cos(angle)-climb));
-  float flower=step(.874,c);
-  float size=mix(.008,.026,a)+flower*.009;
-  vSpark=vec3(pulse*(.52+.48*b)*rise(9.1,6.3,time),flower,a);
-  float lean=time*(.62+c)+k;
+  vec2 p=uBasin.xy+vec2(w*radius*sin(angle),h*(.088*cos(angle)-climb));
+  float flower=step(.911,c),needle=step(.812,c)-flower;
+  float size=(.012+.016*a+flower*.022+needle*.011)*(.67+.54*nearSide);
+  float alpha=rise(0.,.10,life)*rise(1.,.63,life)*(.71+.29*b)*rise(8.78,6.98,time);
+  vSpark=vec4(alpha,flower,needle,nearSide);
+  float lean=time*(.67+c)+k;
   vQ=q;
-  vec2 f=mat2(cos(lean),sin(lean),-sin(lean),cos(lean))*q;
-  vec2 s=p2s(p+uCam.xy*(uSun.w+.06*cos(angle)-.36)+f*vec2(w,h)*size);
+  vec2 f=mat2(cos(lean),sin(lean),-sin(lean),cos(lean))*(q*vec2(1.,mix(1.,.70+.25*sin(angle*.73+k),flower)));
+  vec2 s=p2s(p+uCam.xy*(uSun.w+.08*cos(angle)-.36)+f*vec2(w,h)*size);
   gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.);
 }`,
-  HEAD + `in vec2 vQ;in vec3 vSpark;out vec4 o;
+  HEAD + `in vec2 vQ;in vec4 vSpark;out vec4 o;
 void main(){
-  vec2 q=vQ;float r=dot(q,q);
-  float p=atan(q.y,q.x+.0001);
-  float petal=rise(.44,.21,abs(q.x)*1.7+q.y*q.y);
-  float flower=rise(.13,.03,r-.25*cos(5.*p));
-  vec3 glow=vec3(1.,.76,.28)*exp(-29.*r)*1.6+vec3(.27,.14,.044)*exp(-4.*r);
-  o=vec4(mix(glow,vec3(1.,.94,.8)*mix(petal,flower,step(.51,vSpark.z)),vSpark.y),vSpark.x);
+  vec2 q=vQ;float r=dot(q,q),nearSide=vSpark.w;
+  float soft=.036+.118*nearSide;
+  vec3 rgb=vec3(1.,.898,.656);
+  float a=exp(-22.*r)*1.3+.20*exp(-3.1*r);
+  if(vSpark.y>.5){
+    float angle=atan(q.y,q.x+.0001);
+    float edge=.45+.19*cos(5.*angle);
+    a=rise(edge+soft,edge-soft,length(q));
+    rgb=mix(vec3(.87,.57,.19),vec3(1.,.995,.96),rise(.008,.067,r));
+  }else if(vSpark.z>.5){
+    float x=abs(q.x-.155*q.y*q.y);
+    a=rise(.14+soft,.023,x)*rise(.78,.33,abs(q.y));
+    rgb=vec3(.83,.82,.54);
+  }
+  o=vec4(rgb,vSpark.x*a);
 }`];
 }
 
@@ -140,10 +169,12 @@ void main(){
     col=mix(col,vec3(.12,.09,.07),.86*(1.-textureLod(uTex,vT-vec2(.035,0.),3.).a));
     col=mix(col,vec3(.88,.61,.32),.7*(1.-textureLod(uTex,vT+vec2(.012,0.),3.).a));
   }else if(uCam.w>.5)col*=1.-.6*rise(.32,.4,vY)*rise(.56,.4,vT.x);
-  float reveal=rise(5.85,7.2,uRite.x);
-  col=mix(vec3(.056,.026,.015),col*vec3(1.23,1.19,1.16)+vec3(.044,.025,.012),reveal);
+  float reveal=rise(6.13,7.32,uRite.x);
+  col=mix(vec3(.045,.029,.022),col*vec3(1.23,1.19,1.16)+vec3(.044,.025,.012),reveal);
   col+=vec3(.24,.14,.064)*uRite.z*l;
-  o=vec4(clamp(col,0.,1.),a*rise(4.88,6.23,uRite.x));
+  vec3 ivory=vec3(1.,.962,.85);
+  float emerge=rise(4.77,5.65,uRite.x-vY*.9);
+  o=vec4(mix(ivory,clamp(col,0.,1.),emerge),a);
 }`
   ];
 
@@ -165,4 +196,98 @@ export function draw({ gl, P, VAO, T, setCommon, cover, cam, focus, sun, mode, d
     gl.uniform4f(P.charbel.u.uAnim, br, 1, lift, wrist);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
+}
+
+// Connect the individual thresholds to the switchbacks in each plate. The
+// knots are in source pixels, so the paths flip and crop with the photograph.
+const trails = {
+  tall: {
+    size: [624, 1109],
+    roads: {
+      T01: [483,914, 398,906, 319,906],
+      T03: [183,830, 207,855, 252,883, 282,902],
+      T07: [162,681, 208,693,'T04'],
+      T04: [288,697, 332,705, 290,738, 222,766, 184,805,'T03'],
+      T05: [366,703, 334,707, 279,742, 230,762, 187,803,'T03'],
+      T06: [470,663,'T05'],
+      T08: [335,518, 337,554, 307,602,'T04'],
+      T09: [481,497,'T10'],
+      T10: [363,516, 345,545, 322,565, 289,636,'T04'],
+      T11: [213,515,'T08'],
+      T13: [301,323, 282,366, 309,419, 369,463,'T10'],
+      T14: [427,241, 394,263,'T13']
+    }
+  },
+  wide: {
+    size: [1536, 864],
+    roads: {
+      W01: [1190,787, 1095,788, 978,771, 902,747, 803,714, 694,709],
+      W02: [802,714, 760,704, 717,697, 676,704],
+      W03: [1270,458, 1248,419, 1202,396,'W07'],
+      W04: [848,557, 793,586, 755,632, 735,673, 703,704],
+      W05: [665,524, 737,540, 802,548, 776,595, 751,635, 714,698],
+      W06: [871,380, 953,374, 940,419, 890,473,'W04'],
+      W07: [1033,362, 990,373, 937,425, 897,477,'W04'],
+      W08: [635,367, 682,381,'W06'],
+      W09: [1250,205, 1178,214, 1124,235, 1090,298,'W07'],
+      W12: [882,230, 1003,235, 1112,226, 1090,292,'W07'],
+      W13: [626,208, 716,226,'W12'],
+      W14: [927,76, 886,108, 861,156, 849,195,'W12']
+    }
+  }
+};
+let pathFor, photo, cached;
+export function trail(mode, id) {
+  if (pathFor === id && photo === mode) return cached;
+  pathFor = id; photo = mode;
+  const { size: [w,h], roads } = trails[mode.ar < 1 ? 'tall' : 'wide'];
+  const find = name => mode.caves.find(c => c.id === name);
+  const points = [];
+  while (id && roads[id]) {
+    const c = find(id), road = roads[id];
+    points.push([c.x,c.y]);
+    for (let i = 0; i + 1 < road.length; i += 2) points.push([road[i]/w,road[i+1]/h]);
+    id = road.at(-1);
+  }
+  const r = mode.ring;
+  points.push([r.cx,r.cy-r.h*.82]);
+  const length = [0];
+  for (let i = 1; i < points.length; i++) {
+    const [x,y] = points[i-1];
+    length.push(length[i-1] + Math.hypot((points[i][0]-x)*mode.ar,points[i][1]-y));
+  }
+  const knots = new Float32Array(96);
+  for (let i = 0, j = 1; i < 48 && points.length > 1; i++) {
+    const at = i * length.at(-1) / 47;
+    while (j < length.length - 1 && length[j] < at) j++;
+    const f = (at-length[j-1]) / (length[j]-length[j-1]);
+    for (let k = 0; k < 2; k++) knots[i*2+k] = points[j-1][k]*(1-f)+points[j][k]*f;
+  }
+  cached = knots;
+  return knots;
+}
+
+export function stream(HEAD, COVER) {
+  return [HEAD + COVER + `layout(location=0)in vec2 q;
+uniform vec4 uRite,uRing; uniform vec2 uSteps[48]; uniform sampler2D uDepth;
+out vec2 vQ;out float vFlow;
+void main(){
+  float pos=float(gl_InstanceID)/199.;
+  float x=pos*46.999;
+  int i=int(x);
+  vec2 p=mix(uSteps[i],uSteps[i+1],fract(x));
+  float d=textureLod(uDepth,p,0.).r;
+  float tail=(uRite.x-.22)/1.38-pos;
+  float stepLength=length((uSteps[i]-uSteps[i+1])*vec2(uRing.w,1.));
+  float glint=.63+.37*sin(x*2.14);
+  vFlow=rise(-.024,.015,tail)*exp(-max(0.,tail)*4.)*glint*clamp(stepLength*64.,.15,1.);
+  vQ=q;
+  vec2 s=p2s(p+uCam.xy*(d-.36)+q*vec2(1./uRing.w,1.)*(.012+.02*d));
+  gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.);
+}`,
+  HEAD + `in vec2 vQ;in float vFlow;out vec4 o;
+void main(){
+  float r=dot(vQ,vQ);
+  o=vec4(vec3(.13,.07,.025)*exp(-5.*r)+vec3(.88,.71,.42)*exp(-63.*r),vFlow);
+}`];
 }

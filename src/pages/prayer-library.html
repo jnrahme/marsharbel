@@ -15,7 +15,7 @@
   <link rel="preload" as="image" href="/media/prayer/valley-tall.webp" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" fetchpriority="high" />
   {{> head-font-preloads}}
   <link rel="stylesheet" href="./styles.css?v=20261229-4" />
-  <link rel="stylesheet" href="/prayer-scene.css?v=20261229-6" />
+  <link rel="stylesheet" href="/prayer-scene.css?v=20261229-7" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/prayer-library" />
   <link rel="alternate" hreflang="en" href="https://marsharbel.com/prayer-library" />
@@ -29,14 +29,14 @@
 
   <main id="main-content" class="site-shell prayer-page" tabindex="-1">
     <section class="prayer-valley" id="prayer-valley" aria-labelledby="prayer-valley-title">
-      <figure class="pv-figure">
+      <figure class="pv-figure" id="blessing">
         <div class="pv-stage" data-valley-data="/media/prayer/valley-data.json">
           <div class="pv-art">
             <picture class="pv-picture">
               <source media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" srcset="/media/prayer/valley-tall.webp" width="624" height="1109" />
               <img class="pv-plate" src="/media/prayer/valley-wide.webp" alt="A Lebanese mountainside at dusk dotted with small stone-framed prayer caves connected by winding paths, and a low stone ring on the terrace" width="1536" height="864" fetchpriority="high" decoding="async" />
             </picture>
-            <img class="pv-still-saint" src="/media/prayer/charbel-resting.webp" alt="" width="512" height="768" decoding="async" aria-hidden="true" />
+            <div class="pv-pool" aria-hidden="true"></div>
             <picture class="pv-still-rim" aria-hidden="true">
               <source media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" srcset="/media/prayer/valley-tall-rim.webp" width="475" height="124" />
               <img src="/media/prayer/valley-wide-rim.webp" alt="" width="497" height="109" decoding="async" />
@@ -76,10 +76,11 @@
             <a class="pv-cave pv-wide-only pv-flow-only" href="./saint-charbel-chaplet" data-wide="W13" data-tall="T10" style="--wx:.35287;--wy:.223594;--ww:.042112;--wh:.03885;--tx:.64612;--ty:.450958;--tw:.085024;--th:.038571"><span>Chaplet</span><i aria-hidden="true"></i></a>
             <a class="pv-cave pv-wide-only pv-flow-only" href="./litany-of-saint-charbel" data-wide="W12" data-tall="T13" style="--wx:.52691;--wy:.23699;--ww:.04784;--wh:.045687;--tx:.55579;--ty:.248442;--tw:.071424;--th:.028294"><span>Litany</span><i aria-hidden="true"></i></a>
           </nav>
-          <details class="pv-blessing">
-            <summary class="pv-bless-btn">Receive a blessing</summary>
+          <div class="pv-blessing">
+            <p class="pv-invitation">Pray in one of the caves. A blessing waits here for you afterwards.</p>
             <p class="pv-verse"><span class="pv-verse-text">"The Lord bless thee, and keep thee. The Lord shew his face to thee, and have mercy on thee. The Lord turn his countenance to thee, and give thee peace."</span> <cite>Numbers 6:24-26 (Douay-Rheims)</cite></p>
-          </details>
+            <button type="button" class="pv-bless-btn" hidden>Receive the blessing again</button>
+          </div>
         </div>
         <figcaption class="pv-caption">The creator of this website dreamed of this place: a mountainside of small caves, like Wadi Qannoubine, where monks walked alone into the dark to pray, and Saint Charbel sat in a ring of stones, giving blessings. This is an artistic scene of a personal dream, not a historical record.</figcaption>
       </figure>
@@ -617,7 +618,8 @@
   <script defer src="/locale-routes.js"></script>
   <script defer src="./translate.js?v=20260922-1"></script>
   <script defer src="prayer-finder.js?v=20261229-4"></script>
-  <script defer src="/prayer-scene.js?v=20261229-6"></script>
+  <script defer src="/prayer-well.js?v=20261229-7"></script>
+  <script defer src="/prayer-scene.js?v=20261229-7"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
   <script defer src="share.js?v=20261229-5" data-share-mode="page"></script>
 </body>

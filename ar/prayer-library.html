@@ -33,7 +33,7 @@
 <link as="font" crossorigin="" href="/media/fonts/cormorant-garamond-latin-v1.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/media/fonts/manrope-latin-v1.woff2" rel="preload" type="font/woff2"/>
 <link href="/styles.css?v=20261229-4" rel="stylesheet"/>
-<link href="/prayer-scene.css?v=20261229-6" rel="stylesheet"/>
+<link href="/prayer-scene.css?v=20261229-7" rel="stylesheet"/>
 <!-- hreflang:begin -->
 
 
@@ -124,14 +124,14 @@
 <noscript><nav class="sc-static-language" aria-label="اللغة"><a href="https://marsharbel.com/prayer-library" hreflang="en" lang="en" dir="ltr">English</a></nav></noscript>
 <main class="site-shell prayer-page" id="main-content" tabindex="-1">
 <section aria-labelledby="prayer-valley-title" class="prayer-valley" id="prayer-valley">
-<figure class="pv-figure">
+<figure class="pv-figure" id="blessing">
 <div class="pv-stage" data-valley-data="/media/prayer/valley-data.json">
 <div class="pv-art">
 <picture class="pv-picture">
 <source height="1109" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" srcset="/media/prayer/valley-tall.webp" width="624"/>
 <img alt="سفح جبلٍ لبناني عند الغسق تتناثر عليه مغاور صغيرة مؤطَّرة بالحجارة تصل بينها دروب متعرّجة، وحلقة حجرية منخفضة على المصطبة الأمامية" class="pv-plate" decoding="async" fetchpriority="high" height="864" src="/media/prayer/valley-wide.webp" width="1536"/>
 </picture>
-<img alt="" aria-hidden="true" class="pv-still-saint" decoding="async" height="768" src="/media/prayer/charbel-resting.webp" width="512"/>
+<div aria-hidden="true" class="pv-pool"></div>
 <picture aria-hidden="true" class="pv-still-rim">
 <source height="124" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" srcset="/media/prayer/valley-tall-rim.webp" width="475"/>
 <img alt="" decoding="async" height="109" src="/media/prayer/valley-wide-rim.webp" width="497"/>
@@ -171,10 +171,11 @@
 <a class="pv-cave pv-wide-only pv-flow-only" data-tall="T10" data-wide="W13" href="/ar/saint-charbel-chaplet" style="--wx:.35287;--wy:.223594;--ww:.042112;--wh:.03885;--tx:.64612;--ty:.450958;--tw:.085024;--th:.038571"><span>المسبحة</span><i aria-hidden="true"></i></a>
 <a class="pv-cave pv-wide-only pv-flow-only" data-tall="T13" data-wide="W12" href="/ar/litany-of-saint-charbel" style="--wx:.52691;--wy:.23699;--ww:.04784;--wh:.045687;--tx:.55579;--ty:.248442;--tw:.071424;--th:.028294"><span>الليتانية</span><i aria-hidden="true"></i></a>
 </nav>
-<details class="pv-blessing">
-<summary class="pv-bless-btn">نَلْ بركة</summary>
+<div class="pv-blessing">
+<p class="pv-invitation">صلِّ في إحدى المغاور. بعد الصلاة، تنتظرك بركة هنا.</p>
 <p class="pv-verse"><span class="pv-verse-text">"ليباركك الربّ ويحفظك. ليُضِئ الربّ بوجهه عليك ويرحمك. ليرفع الربّ وجهه نحوك ويمنحك السلام."</span> <cite>العدد ⁦6:24-26⁩ (دواي-ريم)</cite></p>
-</details>
+<button class="pv-bless-btn" hidden="" type="button">نَلِ البركة من جديد</button>
+</div>
 </div>
 <figcaption class="pv-caption">رأى مؤسّس هذا الموقع هذا المكان في حلم: سفح جبلٍ تملؤه مغاور صغيرة، كوادي قنوبين، حيث كان الرهبان يدخلون وحدهم إلى العتمة للصلاة، وكان القديس شربل جالسًا في حلقة من الحجارة يمنح البركات. هذا مشهد فنّي لحلمٍ شخصي، وليس سجلًّا تاريخيًا.</figcaption>
 </figure>
@@ -700,7 +701,8 @@
 <script defer="" src="/locale-routes.js"></script>
 <script defer="" src="/translate.js?v=20260922-1"></script>
 <script defer="" src="/prayer-finder.js?v=20261229-4"></script>
-<script defer="" src="/prayer-scene.js?v=20261229-6"></script>
+<script defer="" src="/prayer-well.js?v=20261229-7"></script>
+<script defer="" src="/prayer-scene.js?v=20261229-7"></script>
 <script defer="" src="/nav.js?v=20260922-1"></script>
 <script data-share-mode="page" defer="" src="/share.js?v=20261229-5"></script>
 <script defer src="/same-page-manifest.js"></script>
