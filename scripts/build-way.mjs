@@ -1,6 +1,7 @@
 // Writes /way.js from scripts/way.src.js and from the path in media/travel/way-points.json. Run it after every change of one of them.
 //   node scripts/build-way.mjs                     write way.js
 //   node scripts/build-way.mjs --check             only compare
+//   node scripts/build-way.mjs --plain <file>      also write a copy with long names there, to look for the slow places
 //   node scripts/build-way.mjs --still <address>   draw way-still.webp with the scene itself, from a local server. A real graphics
 //                                                  card and cwebp are needed. Run it after every change of the evening picture.
 import { transform } from 'esbuild';
@@ -38,7 +39,9 @@ const letters = { rise:'S', soft:'N', white:'W', cloud:'C', strip:'K', photo:'P'
   uAir:'j[6].rgb', uMist:'j[6].w', uBank:'j[7].rgb', uLight:'j[7].w', uPage:'j[8].rgb', uStars:'j[8].w' };
 const source = (await readFile(from, 'utf8')).replace(/\b(?:gl|info|ext)\.([A-Z][A-Z0-9_]+)\b/g, (name, key) => { if (!numbers[key]) throw new Error(`Unknown: ${name}`); return numbers[key]; }).replace("'uAll'", "'j'").replace(/`#version 300 es\n([^`]*)`/g, (_, text) => '`#version 300 es\n' +
   text.replace(/\/\/.*$/gm, '').replace(/\s+/g, ' ').replace(/ ?([-+*/=<>(){}[\],;:?&|!]) ?/g, '$1').replace(/[A-Za-z_]\w*/g, name => letters[name] || name).trim() + '`');
-const { code } = await transform(source, { minify:true, target:'es2021', define:{ WAY_POINTS:JSON.stringify(way) } });
+const plain = process.argv.indexOf('--plain'), pack = minify => transform(source, { minify, target:'es2021', define:{ WAY_POINTS:JSON.stringify(way) } });
+if (plain > 0) await writeFile(process.argv[plain + 1], (await pack(false)).code);
+const { code } = await pack(true);
 const output = '/* From scripts/way.src.js */\n' + code, bytes = gzipSync(output).length;
 if (bytes >= most) throw new Error(`Too large: ${bytes} bytes compressed, less than ${most} are allowed.`);
 
@@ -54,7 +57,7 @@ const base = process.argv[process.argv.indexOf('--still') + 1];
 if (process.argv.includes('--still')) {
   const { chromium } = await import('playwright');
   const browser = await chromium.launch({ args:[process.platform === 'darwin' ? '--use-angle=metal' : '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist'] });
-  const page = await browser.newPage({ viewport:{ width:1600, height:1000 }, reducedMotion:'reduce', serviceWorkers:'block' });
+  const page = await browser.newPage({ viewport:{ width:1520, height:1000 }, reducedMotion:'reduce', serviceWorkers:'block' });
   await page.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner:'draw' }; });
   await page.route(url => /^https?:/.test(url.protocol) && url.origin !== new URL(base).origin, route => route.abort());
   await page.clock.setFixedTime(new Date('2026-03-21T16:20:00Z')); // Evening in Lebanon: all lamps are lit, and the ridge still has the sun.
@@ -69,7 +72,12 @@ if (process.argv.includes('--still')) {
   });
   await browser.close();
   await writeFile(still + '.png', Buffer.from(data, 'base64'));
-  execFileSync('cwebp', ['-quiet', '-m', '6', '-size', '80000', '-pass', '8', '-alpha_q', '80', '-sharp_yuv', still + '.png', '-o', still]);
+  // As good as 90,000 bytes allow. The clear edges are a picture of their own in the file.
+  let size = 1e9;
+  for (let q = 90; size > 90000 && q > 20; q -= 4) {
+    execFileSync('cwebp', ['-quiet', '-m', '6', '-q', q, '-alpha_q', '70', '-alpha_filter', 'best', '-sharp_yuv', still + '.png', '-o', still]);
+    size = (await stat(still)).size;
+    console.log(`quality ${q}: ${size} bytes`);
+  }
   await unlink(still + '.png');
-  console.log(`Drew ${still}: ${(await stat(still)).size} bytes`);
 }

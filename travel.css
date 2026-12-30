@@ -122,9 +122,10 @@
 .travel-place h3{overflow-wrap:anywhere}
 
 /* The still pilgrimage owns its space before the first paint. */
-.travel-page main{position:relative;--ridge:min(118vw,100vh,860px);--ridge:min(118vw,100svh,860px);overflow-wrap:anywhere}
-@media(orientation:landscape){.travel-page main{--ridge:min(45vw,100vh,860px);--ridge:min(45vw,100svh,860px)}}
-.travel-page main::after{content:"";display:block;height:var(--ridge);background:url(/way-still.webp) 68% 50%/cover no-repeat;forced-color-adjust:none;print-color-adjust:exact}
+.travel-page main{position:relative;--way-room:100vh;--ridge:min(118vw,var(--way-room),860px);overflow-wrap:anywhere}
+@supports(height:1svh){.travel-page main{--way-room:100svh}}
+@media(orientation:landscape){.travel-page main{--ridge:min(45vw,var(--way-room),860px)}}
+.travel-page main::after{content:"";display:block;height:var(--ridge);background:url(/way-still.webp) 74% 50%/cover no-repeat;forced-color-adjust:none;print-color-adjust:exact}
 .travel-page :is(.travel-directory,.section,.travel-chapters,.travel-intro){position:relative}
 .travel-page main :is(.travel-directory,.section,.travel-chapters,.travel-intro)::before{content:"";position:absolute;inset-block:0;inset-inline-start:calc((100% - 100vw)/2 + max(4px,1.11vw - 6px));width:12px;background:radial-gradient(circle at 50% 52px,#fff9bb 2px,#efaa33 3px,#985612 5px,transparent 6px),linear-gradient(#c38829,#c38829) center/2px 100% no-repeat;forced-color-adjust:none;print-color-adjust:exact;pointer-events:none}
 [dir=rtl] .travel-page .way-path{transform:scaleX(-1)}
@@ -150,6 +151,7 @@
 }
 @media print{
  .travel-page main .way-art{display:none}
+ .travel-page main{--ridge:45vw}
  .travel-page main::after{break-inside:avoid}
  .travel-page .travel-hero{display:block;min-height:0}
  .travel-page .travel-hero-image,.travel-page .travel-hero-image figcaption{position:static;height:auto}

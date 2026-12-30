@@ -310,7 +310,7 @@ out vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Posi
     const grain = texture(3, gl.REPEAT, gl.RGBA, 64, 64, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(16384).map(() => (seed = seed * 16807 % 2147483647) >> 9));
     into(2, 3, gl.REPEAT, 256, 256, grain);
     mine.ready = true;
-    update();
+    wake();
   }
   const load = async name => {
     const image = new Image();
@@ -335,7 +335,8 @@ out vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Posi
       if (!phase) open = seen ? 0 : 1;
       fade = soft ? .001 : 0;
       before = phase; phase = view.dataset.hour = h; shape = view.dataset.shape = k;
-      update();
+      place();
+      wake();
     } catch {
       // Without a network the picture of the last hour stays.
       if (me === turn && mine === card) phase ? wanted = shape + '-' + phase : plain();
