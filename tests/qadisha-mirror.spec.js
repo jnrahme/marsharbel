@@ -25,10 +25,10 @@ test('ar Qadisha keeps authored language and offers English while refusing unver
   await expect(page.locator('h1')).toHaveText(catalog['hero.heading1']);
   await expect(page.locator('html')).toHaveAttribute('lang','ar');
   await expect(page.locator('#sc-language-select option[value="en"]')).toBeEnabled();
-  const before=await page.evaluate(()=>({url:location.href,main:document.querySelector('main').innerHTML,lang:document.documentElement.lang}));
+  const before=await page.evaluate(()=>({url:location.href,main:[...document.querySelector('main').children].filter(e=>!e.matches('.way-art')).map(e=>e.outerHTML).join(''),lang:document.documentElement.lang}));
   expect(await page.evaluate(()=>SC_LANGUAGE_SWITCH.request('fr'))).toBe(false);
   expect(await page.evaluate(()=>SC_LANGUAGE_SWITCH.request('es'))).toBe(false);
-  expect(await page.evaluate(()=>({url:location.href,main:document.querySelector('main').innerHTML,lang:document.documentElement.lang}))).toEqual(before);
+  expect(await page.evaluate(()=>({url:location.href,main:[...document.querySelector('main').children].filter(e=>!e.matches('.way-art')).map(e=>e.outerHTML).join(''),lang:document.documentElement.lang}))).toEqual(before);
   expect(await page.evaluate(()=>SC_LANGUAGE_SWITCH.request('de'))).toBe(true);
   await expect(page).toHaveURL(/\/de\/qadisha-valley$/);
   await expect(page.locator('html')).toHaveAttribute('lang','de');

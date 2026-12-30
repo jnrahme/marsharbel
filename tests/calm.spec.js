@@ -144,7 +144,7 @@ test('a saved stop also holds where no scene asks for it', async ({ page }) => {
   await page.goto('/robots.txt');
   await page.evaluate(() => localStorage.setItem('scStill', '1'));
   // As without a network after an update: the scene and the script of the cards are missing, the style sheet is there.
-  await page.route(/\/(living-sky|media-motion|prayer-room|letters-globe)\.js/, route => route.abort());
+  await page.route(/\/(living-sky|media-motion|prayer-room|letters-globe|shelf)\.js/, route => route.abort());
   for (const [path, card] of [['/gallery', '.gallery-page figure'], ['/videos', '.media-hub .grid-2 > .card'], ['/music', '.media-hub .song-links li'], ['/stories', '.promo-card.reveal']]) {
     await page.goto(path);
     await expect(page.locator('html'), path).toHaveAttribute('data-sc-still', '');

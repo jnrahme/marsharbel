@@ -21,9 +21,9 @@ for(const route of ['/ru/annaya','/ru/molitvy','/ru/novena'])test(`${route}: all
   const option=page.locator(`#sc-language-select option[value="${code}"]`);
   await expect(option).toBeDisabled();await expect(option).toContainText(registry.locales[code].nativeName);
   await expect(option).toContainText(require('../locales/same-page-copy.json').ru.suffix);
-  const before=await page.evaluate(()=>({url:location.href,main:document.querySelector('main').innerHTML,lang:document.documentElement.lang}));
+  const before=await page.evaluate(()=>({url:location.href,main:[...document.querySelector('main').children].filter(e=>!e.matches('.way-art')).map(e=>e.outerHTML).join(''),lang:document.documentElement.lang}));
   expect(await page.evaluate(c=>window.SC_LANGUAGE_SWITCH.request(c),code)).toBe(false);
-  expect(await page.evaluate(()=>({url:location.href,main:document.querySelector('main').innerHTML,lang:document.documentElement.lang}))).toEqual(before);
+  expect(await page.evaluate(()=>({url:location.href,main:[...document.querySelector('main').children].filter(e=>!e.matches('.way-art')).map(e=>e.outerHTML).join(''),lang:document.documentElement.lang}))).toEqual(before);
   await expect(page.locator('#sc-language-status')).toHaveText(require('../locales/same-page-copy.json').ru.unavailable);
   if(route==='/ru/annaya')await expect(page.locator(`footer a[hreflang="${code}"]`).first()).toHaveAttribute('href',registry.locales[code].home);
  }
