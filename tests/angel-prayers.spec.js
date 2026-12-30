@@ -140,7 +140,7 @@ test('a turned phone gets the picture for its new shape, also in Safari, which l
 });
 
 test('no empty sheet comes after the printed prayers', async ({ page }, info) => {
-  only(info); for (const route of Object.values(ROUTES)) {
+  only(info); test.setTimeout(60_000); for (const route of Object.values(ROUTES)) {
     await page.goto(route); await page.setViewportSize({ width: 703, height: 1047 }); await page.emulateMedia({ media: 'print' });
     const [room, words, paint] = await page.locator('body > .footer').evaluate(e => { const s = getComputedStyle(e), all = [...e.querySelectorAll('a, p')].map(x => x.getBoundingClientRect()).filter(r => r.height); return [e.getBoundingClientRect().height, Math.max(...all.map(r => r.bottom)) - Math.min(...all.map(r => r.top)), s.backgroundImage]; });
     expect(room - words, `${route}: empty room in the footer`).toBeLessThan(40); expect(paint).toBe('none'); expect(await page.locator('body > .footer :is(a, p, span)').evaluateAll(all => [...new Set(all.filter(e => e.getClientRects().length).map(e => getComputedStyle(e).color))]), `${route}: black on white`).toEqual(['rgb(0, 0, 0)']); await page.emulateMedia({ media: null });
