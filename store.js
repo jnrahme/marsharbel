@@ -137,7 +137,7 @@
     if (bag.open && before !== mark()) strange = true; // He was looking at another one.
   }
   function check(anew) { // Against the catalog.
-    if (pieces.size && !failed) kept.lines().filter(l => anew || !l.heard).forEach(l => { const p = pieces.get(l.handle); kept.hear(l.key, p?.open && p.variants.find(v => v.id === l.id)); });
+    if (pieces.size && !failed) kept.lines().filter(l => anew || !l.heard).forEach(l => { const p = pieces.get(l.handle); kept.hear(l.key, p?.open && p.variants.find(v => v.id === l.id), undefined, anew); });
   }
   function news() { // What he has not seen yet, in words. Nothing, when he may go on.
     const all = kept.lines().filter(l => l.asks), text = all.filter(l => l.quantity < l.wanted).map(l => say(l.quantity ? 'trouble.fewer' : 'trouble.gone', { name: full(l), n: l.quantity }));
@@ -147,6 +147,7 @@
   function agree() {
     kept.agree();
     strange = false;
+    if (grid) open(); // What he has seen here may be old.
   }
   const halt = () => { attempt++; checkout.classList.remove('is-done'); };
   function own(act) { // What he changes himself, on the tote as it is now.
@@ -836,7 +837,7 @@
           const line = l => nodes.find(x => x.merchandise.id === l.id), lost = l => !cart && userErrors.some(e => e.message.includes(l.id));
           if (!cart && !all.some(lost)) throw cart;
           if (all.some(l => line(l) && !(identified(line(l).merchandise) && l.codes.every(code => code === line(l).merchandise.sku)))) message = grid.dataset.code;
-          else all.forEach(l => { if (cart || lost(l)) kept.hear(l.key, line(l) && option(line(l).merchandise), line(l)?.quantity < l.quantity ? line(l).quantity : 99); });
+          else all.forEach(l => { if (cart || lost(l)) kept.hear(l.key, line(l) && option(line(l).merchandise), line(l)?.quantity < l.quantity ? line(l).quantity : 99, true); });
           if (message !== grid.dataset.code && !news() && nodes.length === all.length && cart.lines.pageInfo?.hasNextPage === false && nodes.every(({ quantity, merchandise: v }) => all.some(l => l.id === v.id && l.quantity === quantity && l.handle === v.product.handle)) &&
             amount(total) >= 0 && cents(amount(total)) <= sum && all.every(l => l.currency === total.currencyCode) && /^gid:\/\/shopify\/Cart\/./.test(cart.id) && bare(cart.checkoutUrl) === bare(cart.id).replace('gid://shopify/Cart', shop + '/cart/c')) { // Its own address, in our shop.
             await settle(); // Last of all: was one of them paid meanwhile, in another window?

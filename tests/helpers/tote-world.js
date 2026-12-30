@@ -73,7 +73,7 @@ function story(seed, { late = false, room = Infinity, steps = 60, old = false, b
     listen(w, true);
     return w;
   }
-  const listen = (w, anew) => w.tote.lines().forEach(l => { if (anew || !l.heard) w.tote.hear(l.key, w.shop[l.id]); });
+  const listen = (w, anew) => w.tote.lines().forEach(l => { if (anew || !l.heard) w.tote.hear(l.key, w.shop[l.id], undefined, anew); });
   const load = w => { w.tote.load(); listen(w); };
   const seen = w => w.tote.lines().filter(l => l.quantity), look = w => JSON.stringify(seen(w).map(l => [l.key, l.size, l.price, l.cost, l.quantity, l.asks && w.tote.named(l)]).sort()), asks = w => w.tote.lines().some(l => l.asks);
   const pieces = w => new Map(w.tote.pieces()), keysOf = (w, key) => [...pieces(w)].filter(([, p]) => w.tote.lineOf(p) === key).map(([at]) => at);
@@ -244,6 +244,7 @@ function story(seed, { late = false, room = Infinity, steps = 60, old = false, b
       all.forEach(l => wants(l.id, open_(w, l), before ? l.quantity : open_(w, l))); // What he confirms may be paid without this window knowing it yet. Then it is his wish once more, until the shop says so.
       noting(w, () => w.tote.agree());
       mine.forEach((l, key) => { keysOf(w, key).forEach(at => { see(at, terms(l)); if (room < Infinity) { paid.delete(at); carts.forEach(c => c.pieces?.delete(at)); } }); }); // Where the memory was too full for the order he is asked again. If he says yes, it is his own wish.
+      if (!late || chance(2)) { w.shop = now(); listen(w, true); } // The store reads its catalog anew.
     },
     shop() {
       const v = truth[one(['1', '2', '3'])], what = chance(9);
@@ -274,7 +275,7 @@ function story(seed, { late = false, room = Infinity, steps = 60, old = false, b
       if (!still()) return;
       const answer = now(), all = seen(w);
       if (all.some(l => answer[l.id].open && l.codes.some(code => code !== answer[l.id].sku))) return;
-      all.forEach(l => { const v = answer[l.id]; w.tote.hear(l.key, v, v.most < l.quantity ? v.most : 99); });
+      all.forEach(l => { const v = answer[l.id]; w.tote.hear(l.key, v, v.most < l.quantity ? v.most : 99, true); });
       if (asks(w)) return;
       meanwhile();
       const known = new Set(paid), done = w.tote.open().filter(id => !carts.has(bare(id))); // The shop's answer: which of the carts are gone.
