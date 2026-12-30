@@ -234,13 +234,19 @@ for (const [when, hours, left] of [['an hour before a week is over', 7 * 24 - 1,
 });
 
 test('a cart that only grew old empties nothing, and an order of the version before does', async ({ page }) => {
-  const s = await withTee(page), [{ at }] = await pieces(page); await page.evaluate(at => localStorage.setItem('storeOrder:gid://shopify/Cart/50', JSON.stringify({ at: Date.now() - 9 * 864e5, pieces: [at] })), at); await s.again(); await expect(lines(page)).toHaveCount(1); await free(page);
+  const s = await withTee(page), [{ at }] = await pieces(page); await page.evaluate(at => localStorage.setItem('storeOrder:gid://shopify/Cart/50', JSON.stringify({ at: Date.now() - 9 * 864e5, pieces: [at] })), at); await s.again(); await expect(lines(page)).toHaveCount(1); await locked(page); await confirm(page); await free(page); // It may have been paid, nobody knows any more.
   expect(await page.evaluate(() => localStorage.getItem('storeOrder:gid://shopify/Cart/50')), 'forgotten after a week').toBeNull(); await older(page, { storeCheckout: 'gid://shopify/Cart/51?key=old' }); await s.again(); await free(page); await expect(lines(page)).toHaveCount(1); // It had given that checkout up and gone on with another cart.
   await older(page, { cartId: 'gid://shopify/Cart/51?key=old', storeCheckout: 'gid://shopify/Cart/51?key=old' }); await s.again(); await expect(bag(page).locator('.bag-empty')).toBeVisible(); expect(await pieces(page)).toEqual([]);
 });
 
 /* ---- Every piece by itself ---- */
 const sum = page => bag(page).locator('.bag-sum strong');
+test('who paid and comes back after eight days is asked before the same piece is sold again', async ({ page }) => {
+  const s = await withTee(page); await openToteFromSheet(page); await pay(page).click(); await bought(page, s, { [M]: 1 }); s.carts.clear(); await page.addInitScript(() => { const now = Date.now; Date.now = () => now() + 8 * 864e5; });
+  await page.goto('/store#colour-tee'); await ready(page); await add(page, 'XL'); await openToteFromSheet(page); await expect(lines(page)).toHaveCount(2); await locked(page); await finger(page); await page.waitForTimeout(300); expect(s.checkouts).toBe(1); await page.reload(); await ready(page); await locked(page);
+  await lines(page).first().locator('.quiet').click(); await expect(lines(page)).toHaveCount(1); await expect.poll(async () => (await told(page).count()) === 0 || (await confirm(page), false)).toBe(true); await pay(page).click(); await expect(page).toHaveURL(/\/cart\/c\/2/); expect(s.bought()).toEqual({ [XL]: 1 });
+});
+
 test('a second piece chosen at another price keeps its own price in mind', async ({ page }) => {
   const s = await withTee(page); s.price('M / Black', 40); const other = await window2(page); await add(other, 'M'); await openToteFromSheet(other); await locked(other); await expect(sum(other)).toHaveText('$80'); await nothing(other, s);
   s.price('M / Black', 48); await s.again(); await locked(page); await expect(sum(page)).toHaveText('$96'); await nothing(page, s); // The first price is back, but the second piece was chosen at another one.
@@ -481,7 +487,7 @@ test('what was bought in the version before while this store was closed is not s
 test('a price that was heard here stands in the version before too, so it sells nothing at a price it has not shown', async ({ page }) => {
   const [s, old] = await both(page), third = await window2(page, '/store#bag'); s.rows = s.rows.map(r => (r[0] === 'colour-tee' ? [r[0], r[1], { ...r[2], 'M / Black': 60 }, ...r.slice(3)] : r)); await page.goto('about:blank'); await page.goto('/store#bag'); await ready(page); await locked(page); await expect(lines(page).locator('.bag-price')).toHaveText('$60');
   await old.evaluate(() => { location.hash = 'bag'; }); await expect(lines(old).locator('.bag-price')).toHaveText('$60'); await rests(page, old, third); await locked(page); await expect(lines(page)).toHaveCount(1);
-  await expect(lines(third).locator('.bag-price'), 'this one has not heard it yet').toHaveText('$48'); await bag(third).locator('[data-step="1"]').click(); await expect(lines(old).locator('.bag-price'), 'and does not bring the old price back').toHaveText('$120'); await rests(page, old, third); await pay(old).click(); await expect(old).toHaveURL(/\/cart\/c\//); expect(s.bought()).toEqual({ [M]: 2 });
+  await expect(lines(third).locator('.bag-price'), 'this one has not heard it yet').toHaveText('$48'); await bag(third).locator('[data-step="1"]').click(); await expect(lines(old).locator('.bag-price'), 'and does not bring the old price back').toHaveText('$120'); await third.evaluate(() => { location.hash = 'colour-tee'; }); await add(third, 'M'); await expect(lines(old).locator('.bag-price'), 'nor does the sheet there').toHaveText('$180'); await rests(page, old, third); await pay(old).click(); await expect(old).toHaveURL(/\/cart\/c\//); expect(s.bought()).toEqual({ [M]: 3 });
 });
 
 test('a checkout that the version before begins later is known here, and takes out just its pieces', async ({ page }) => {
