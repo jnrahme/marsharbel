@@ -50,6 +50,7 @@ CALM = re.compile(r'/\* calm:start \*/\s*(?:/\*[^*]*\*/\s*)?'
                   r'html\[data-sc-still\] body \.reveal-pending \{ opacity: 1 !important; transform: none !important; \}\s*'
                   r'/\* calm:end \*/')
 PAPER = re.compile(r'[ \t]*/\* paper:start \*/\n.*?/\* paper:end \*/\n?', re.S)
+VALLEY = re.compile(r'[ \t]*/\* valley:start \*/\n.*?/\* valley:end \*/\n?', re.S)
 # The approved loader, byte for byte. Only the documented switch may read true or false.
 BLOCK = '''
 /* Vigil: decorative light. Set VIGIL_ON to false to switch it off everywhere.
@@ -149,10 +150,11 @@ NOT_COLORS = {'.86,1.12,.34', '0.,1.6,0.', '0.,.34,0.', '.34,.69,.635', '.6,1.8,
 
 def css_problems(text):
     bare = re.sub(r'/\*.*?\*/|"[^"]*"|\'[^\']*\'', ' ', text, flags=re.S).lower()
+    # Only the shared header and sky feature queries. Inspect every declaration
+    # inside them, including in older engines' fallback rules.
+    bare = re.sub(r'@supports (?:selector\(&\) and \(animation-composition: add\)|not selector\((?:&|:nth-child\(1 of a\))\))\s*(?=\{)',
+                  '@supports ', bare)
     found = ['uses a backslash, which can disguise a name'] if '\\' in bare else []
-    # The two compatibility checks wrap rules for older browsers. Check their full
-    # contents as usual and keep rejecting selector() in any other position.
-    bare = re.sub(r'@supports not selector\((?:&|:nth-child\(1 of a\))\)\s*\{', '@supports {', bare)
     for name in set(re.findall(r'([a-z][a-z0-9-]*)\(', bare)) - CSS_FUNCTIONS:
         found.append(f'uses {name}(), which this guard does not know')
     for value in re.findall(r'rgba?\(([^)]*)\)', bare):
@@ -165,7 +167,7 @@ def css_problems(text):
     return found
 
 
-def rules(text):
+def rules(text, *, parents=False):
     """Every (selector, property, value) in a stylesheet, in lower case, without vendor prefixes and "!important", at any depth.
     In a keyframe the mark stays: browsers ignore a declaration there that carries it."""
     bare = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
@@ -177,7 +179,11 @@ def rules(text):
         elif sign in ';}':
             name, colon, value = bare[start:at].partition(':')
             if colon and stack:
-                found.append((stack[-1].lower(), re.sub(r'^-(webkit|moz|ms|o)-', '', name.strip().lower()), value.strip().lower() if re.fullmatch(r'from|to|[\d.]+%', stack[-1].lower()) else re.sub(r'\s*!important$', '', value.strip().lower())))
+                value = value.strip().lower()
+                if not re.fullmatch(r'from|to|[\d.]+%', stack[-1].lower()):
+                    value = re.sub(r'\s*!important$', '', value)
+                record = (stack[-1].lower(), re.sub(r'^-(webkit|moz|ms|o)-', '', name.strip().lower()), value)
+                found.append((tuple(stack[:-1]), *record) if parents else record)
             start = at + 1
             if sign == '}' and stack:
                 stack.pop()
@@ -289,6 +295,122 @@ def room_look_problems(part):
     return found
 
 
+# First light, warm stone, gold and ivory. No other part of the design inherits this palette.
+VALLEY_PALETTE = set('''
+    000000 090709 0a0806 0c0907 0d0a08 130d08 130e09 140d08 17120d 17161c 18120d 231d16 302316
+    312318 493116 543820 876d46 8f7254 d3b26e e3a653 e6c98d f4ede1 f9dd9a fc8534 fcbb65 ffab47
+    ffae41 ffcf76 ffe2aa fff0d2 fff1ce fff3d2 fff4be fff6c2 fff7e3 fff8e6 fff9d8
+'''.split())
+VALLEY_FUNCTIONS = set('''anchor brightness calc clamp dir has is lang linear-gradient max min not radial-gradient
+    rgba saturate scalex style translate url var where'''.split())
+VALLEY_PICTURES = {
+    ('.pv-picture', 'background'): '/media/prayer/valley-first-wide.avif',
+    ('.pv-stage', '--first'): '/media/prayer/valley-first-tall.avif',
+    ('[dir="rtl"] .pv-still-saint', 'filter'): '#pv-evening',
+}
+# The two plates dissolve. The light belongs to the empty <i>, never to the link or its name.
+VALLEY_LAYERS = {
+    ('.pv-canvas', 'opacity', '0'),
+    ('.pv-stage.is-live .pv-canvas', 'transition', 'opacity .45s ease-out'),
+    ('.pv-stage.can-fade .pv-plate', 'transition', 'opacity .38s'),
+    ('.pv-stage:not([data-frame]) :is(.pv-plate,.pv-still-rim)', 'opacity', '0'),
+    ('.pv-stage[data-well=peace] :is(.pv-picture,.pv-still-rim)', 'filter', 'brightness(.62) saturate(.67)'),
+    ('[dir="rtl"] .pv-still-saint', 'filter', 'url(#pv-evening)'),
+    ('[dir="rtl"] .pv-still-saint', 'transform', 'translate(52.5%, -55.5%)'),
+    ('[dir="rtl"] :is(.pv-picture, .pv-still-rim img)', 'transform', 'scalex(-1)'),
+    ('.pv-cave i', 'opacity', '.88'),
+    ('.pv-cave:is(:focus,:hover,:active,.lit) span', 'opacity', '1 !important'),
+    ('.pv-cave i', 'translate', '-50% -50%'),
+    ('.pv-cave:dir(rtl) i', 'translate', '50% -50%'),
+    ('.is-live .pv-cave i', 'transform', 'var(--drift)'),
+    ('.pv-pool', 'translate', '-50% -96%'),
+    ('.pv-pool:dir(rtl)', 'translate', '50% -96%'),
+    ('.pv-pool', 'mix-blend-mode', 'screen'),
+}
+VALLEY_TYPE = {
+    ('.pv-head .kicker', 'letter-spacing', '.1em'), ('.pv-head .kicker', 'text-transform', 'uppercase'),
+    (':lang(ar):is(.pv-cave,.pv-invitation)', 'font-family', 'system-ui'),
+    ('.pv-verse', 'font', '600 1rem/1.4 "cormorant garamond", serif'),
+    ('.pv-verse cite', 'font', '.8125rem/1.4 system-ui'),
+    ('.pv-bless-btn', 'font', '600 .875rem/1.4 system-ui'),
+}
+
+
+def valley_hidden(selector, parents):
+    """Only the alternate forms, their own layout, and the print copy."""
+    if selector == '.pv-stage > :not(.pv-head), .pv-caption':
+        return parents == ('@media print',)
+    if selector == '.pv-stage:not([data-well]) .pv-verse, [data-well] .pv-invitation':
+        return parents == ('@media screen',)
+    return selector == 'main:has(> .prayer-valley) > .hero::before, main:has(> .prayer-valley) > .hero::after'
+
+
+def valley_look_problems(part):
+    # The only generated text is the accessible link's own catalog name on its decorative doorway.
+    part = part.replace('.pv-wide-only:is(:focus,:hover,:active,.lit) i::after {\n    content: attr(data-name);',
+                        '.pv-wide-only:is(:focus,:hover,:active,.lit) i::after {')
+    found = [f'color #{v} is not one of the mountain' for v in sorted(colors(part) - VALLEY_PALETTE)]
+    found += [why for why in css_problems(part) if not any(f'uses {name}()' in why for name in VALLEY_FUNCTIONS)]
+    bare = re.sub(r'/\*.*?\*/', '', part, flags=re.S).lower()
+    for name in sorted(set(re.findall(r'([a-z][a-z0-9-]*)\(', bare)) - VALLEY_FUNCTIONS):
+        found.append(f'uses {name}() outside the mountain palette')
+    if re.search(r'@(?!media\b|container\b)|background-clip\s*:\s*text|(?:row|column)-reverse', bare):
+        found.append('imports, animates, clips or reorders words')
+    for parents, selector, prop, value in rules(part, parents=True):
+        where = f'{prop}: {value} on {selector[-60:]}'
+        rule = selector, prop, value
+        outer = next((p for p in parents if not p.startswith('@')), selector)
+        if not all(re.search(r'\.(pv-[\w-]+|prayer-valley)\b', part)
+                   for part in re.split(r',(?![^()]*\))', outer)):
+            found.append(f'reaches outside the library: {outer}')
+        urls = re.findall(r'url\(([^)]*)\)', value)
+        if urls and urls != [VALLEY_PICTURES.get((selector, prop))]:
+            found.append(f'loads a picture outside its own layer: {where}')
+        if prop == 'display' and value.startswith('none') and not valley_hidden(selector, parents):
+            found.append(f'hides words: {where}')
+        if prop in ('visibility', 'content-visibility', 'clip', 'clip-path', 'direction', 'unicode-bidi', 'writing-mode',
+                    'word-spacing', 'text-overflow', 'line-clamp', 'text-indent', 'text-fill-color', 'offset-path'):
+            found.append(f'changes the words or how they run: {where}')
+        if prop in ('font', 'font-family', 'text-transform', 'letter-spacing') and rule not in VALLEY_TYPE:
+            found.append(f'changes the letters: {where}')
+        if prop == 'content' and value != '""' or prop == 'color' and not re.fullmatch(r'#[0-9a-f]{6}|inherit', value):
+            found.append(f'adds or erases words: {where}')
+        if re.fullmatch(r'(font-size|(max-)?(height|width|block-size|inline-size)): 0(?![.\d])\D*', f'{prop}: {value}'):
+            found.append(f'makes words vanish: {where}')
+        if prop == 'order' and not ('@media (max-height: 439px), (max-height: 559px) and (orientation: landscape)' in parents and
+                                    (selector, value) in {('.pv-art', '1'), ('.pv-blessing', '2')}):
+            found.append(f'reorders words: {where}')
+        if prop.startswith('mask') and not (prop == 'mask-image' and selector in ('.pv-art', '.pv-head::before', '.pv-cave:not(.pv-flow-only) span::before')):
+            found.append(f'masks more than the background: {where}')
+        moving = prop.startswith(('animation', 'transition', 'transform')) or prop in (
+            'filter', 'backdrop-filter', 'mix-blend-mode', 'translate', 'scale', 'rotate') or prop == 'opacity' and value != '1'
+        if moving and rule not in VALLEY_LAYERS:
+            found.append(f'moves or fades more than the picture: {where}')
+    return found
+
+
+def valley_fade_problems(script):
+    """At the blessing only one overlaid name may recede. The door and the focus ring remain."""
+    code = ' '.join(script.split())
+    names = re.findall(r"(\w+): stage.querySelector\('(\[data-[^']+)'", code)
+    if names != [('wide', '[data-wide=W05] span'), ('tall', '[data-tall=T11] span')]:
+        return ['the blessing reaches another name or the whole link']
+    checks = (
+        "const label = age > 3.5 && age < 8.2 && names[stage.dataset.frame];",
+        "const next = label && getComputedStyle(label.parentElement).position === 'absolute' && label;",
+        "if (bright && bright !== next) bright.style.removeProperty('opacity'); bright = next;",
+        "if (bright) bright.style.opacity = Math.max(0, 1 - Math.min((age - 3.5) / .3, (8.2 - age) / .6)).toFixed(3);",
+    )
+    if ' '.join(checks) not in code or code.count('.style.opacity') != 1 or 'letters(time);' not in code:
+        return ['a name fades outside the passage of the blessing, in the row of links or for too long']
+    # The verse and the replay button may appear once, with no movement.
+    arrivals = re.findall(r'\bshow\(([^)]*)\)', code)
+    if (arrivals != ['element, duration', 'band, 1150', 'again, 850'] or code.count('.animate') != 1
+            or 'element.animate?.([{ opacity: 0 }, { opacity: 1 }], duration)' not in code):
+        return ['the blessing moves words or fades something besides the verse and replay button']
+    return []
+
+
 # On paper the scenes are gone and the words are black on white. Nothing else may be said about paper there.
 ON_PAPER = re.compile(r'background: none|color: #000|(text|box)-shadow: none|display: block|overflow: visible|min-height: 0|margin-block: [.\d]+rem [.\d]+rem|padding: 0')
 
@@ -322,6 +444,9 @@ HIDDEN_IN_LINE = (
     (r'\.sc-menu-(tiles|face|view)', 'the form for the other size of window'),
     (r'\.enc-language|\.launch-english-qualifier', 'said again beside it, and kept for those who listen'),
 )
+# The button that stops the scenes goes the moment the device asks for less motion: there is nothing left to stop.
+# Only this one rule, word for word. Hiding the button for anybody else, or anything else with it, is still found.
+STOP_BUTTON_AWAY = '@media (prefers-reduced-motion: reduce) { #sc-bar#sc-bar#sc-bar .sc-motion.sc-motion { display: none; } }'
 # Nobody can press a menu on paper. There the header shows the name of the site alone.
 NAME_ON_PAPER = '.topbar > .nav > :not(.brand, :has(.brand))'
 # The rules that open what is closed. Without one of them the links would be lost.
@@ -372,6 +497,7 @@ def menu_look_problems(part):
 def hidden_problems(part):
     """Whatever the closed line hides must be named above with the place where it is found, and paper hides only what the menu added."""
     found, paper = [], ''.join(re.findall(r'@media print \{(?:[^{}]|\{[^{}]*\})*\}', part))
+    part = part.replace(STOP_BUTTON_AWAY, '', 1)
     for selector, prop, value in rules(part.replace(paper, '') if paper else part):
         if not re.fullmatch(r'display: none.*|visibility: (hidden|collapse).*|opacity: 0(\.\d+)?|clip-path: (?!none).*|(font-size|max-height): 0\D*', f'{prop}: {value}') or selector in ('from', 'to'):
             continue
@@ -518,8 +644,26 @@ def lasting(root):
         problems.append('styles.css: the room block or the paper block is missing or not alone')
     if len(CALM.findall(look)) != 1 or look.count('calm:start') != 1:
         problems.append('styles.css: the stop rules are missing, changed or repeated')
-    plain = CALM.sub('', PAPER.sub('', ROOM.sub('', MENU.sub('', look))))
-    problems += [f'styles.css design block: {why}' for why in look_problems(plain)]
+    path = root / 'prayer-valley.css'
+    if '<noscript><style media="screen">.pv-stage:not([data-well]) .pv-verse { display: block !important; }</style></noscript>' not in (root / 'prayer-library.html').read_text():
+        problems.append('prayer-library.html: the verse must remain readable without scripts')
+    valley = path.read_text() if path.is_file() else ''
+    if ('valley:start' in look or 'valley:end' in look or not VALLEY.fullmatch(valley)
+            or valley.count('valley:start') != 1 or valley.count('valley:end') != 1 or not rules(valley)):
+        problems.append('prayer-valley.css: the valley block is missing, empty, repeated or unconfined')
+    if (root / 'prayer-library.html').read_text().count('<link rel="stylesheet" href="/prayer-valley.css?') != 1:
+        problems.append('prayer-library.html: the mountain needs its own stylesheet once')
+    rest = CALM.sub('', PAPER.sub('', ROOM.sub('', MENU.sub('', look))))
+    problems += [f'styles.css design block: {why}' for why in look_problems(rest)]
+    problems += [f'prayer-valley.css: {why}' for why in valley_look_problems(valley)]
+    for picture in VALLEY_PICTURES.values():
+        if picture.startswith('/'):
+            path = root / picture[1:]
+            header = path.read_bytes()[:64] if path.is_file() else b''
+            if header[4:12] != b'ftypavif' or b'avis' in header:
+                problems.append(f'prayer-valley.css: {picture} is not a still AVIF')
+    well = root / 'prayer-well.js'
+    problems += [f'prayer-well.js: {why}' for why in valley_fade_problems(well.read_text() if well.is_file() else '')]
     problems += [f'styles.css room block: {why}' for part in room for why in room_look_problems(part)]
     problems += [f'styles.css paper block: {why}' for part in paper for why in paper_look_problems(part)]
     # The rooms name fonts for their titles. The Arabic pages keep their own letters, and the lists for them must be there.

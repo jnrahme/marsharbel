@@ -194,6 +194,32 @@ class NewPageLocales(unittest.TestCase):
         for code in self.registry['locales']:
             if code != 'en': (self.root/f'locales/{code}/fixture-copy.json').unlink()
 
+    def test_store_product_hold_is_exact_and_needs_its_approval(self):
+        from english_first_saint_books import STORE_APPROVAL, STORE_PAGES
+        self.enable_english_first_novena()
+        path = 'locales/english-first-saint-books.json'
+        data = json.loads((self.root / path).read_text())
+        data['pages'] = {k: v for k, v in data['pages'].items() if not k.startswith('store/')}
+        data.pop('storeProductsApproval', None)
+        self.write(path, data)
+        (self.root / 'store').mkdir(exist_ok=True)
+        page = next(iter(STORE_PAGES))
+        for name in (page, 'store/another-piece.html'):
+            (self.root / name).write_text('<html lang="en"></html>')
+        self.assertTrue(self.errors([page]))
+        data['pages'].update(STORE_PAGES)
+        self.write(path, data)
+        with self.assertRaises(ValueError):
+            self.errors([page])
+        data['storeProductsApproval'] = STORE_APPROVAL
+        self.write(path, data)
+        self.assertEqual(self.errors([page]), [])
+        self.assertTrue(self.errors(['store/another-piece.html']))
+        data['pages']['store/another-piece.html'] = None
+        self.write(path, data)
+        with self.assertRaises(ValueError):
+            self.errors([page])
+
     def test_art_hold_requires_approval_and_never_covers_another_page(self):
         from unittest.mock import patch
         from english_first_saint_books import ART_REASON

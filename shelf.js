@@ -5,7 +5,17 @@
   if (!shelf || !window.scMotion) return;
   const root = document.documentElement;
   const motion = window.scMotion(), print = matchMedia('print');
-  const still = () => motion.matches || print.matches || !window.WebGL2RenderingContext;
+  // Where graphics are switched off the shelf stands still. The interface alone proves nothing.
+  const card = (() => {
+    try {
+      const gl = window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2');
+      gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      return !!gl;
+    } catch { return false; }
+  })();
+  // No movement without a button that stops it. Its words may still be missing in a language.
+  const button = () => !!window.SC_MENU_WORDS?.[root.lang]?.['motion.stop'];
+  const still = () => motion.matches || print.matches || !card || !button();
   const hidden = () => document.hidden || root.classList.contains('sc-menu-open');
   const clamp = v => Math.max(0, Math.min(1,v));
   const smooth = v => v*v*(3-2*v);
@@ -76,10 +86,15 @@
 
   // Mount only when the picture is in sight. The paper catches light at
   // the fore edge, where five bits of gold rise as the cover swings clear.
+  // Faint lines of writing and the fold make a page of it.
   function decorate(book) {
     const light = book.light = svg(book.picture,'svg',{class:'book-light','aria-hidden':true,viewBox:'0 0 200 150',preserveAspectRatio:'none'});
     const fill = halo(svg(light,'defs',{}),'book-sun-'+book.id,'#fffef3','#ffbe1d');
-    svg(light,'ellipse',{cx:138,cy:80,rx:70,ry:87,fill});
+    const page = svg(light,'g',{fill:'none',stroke:'#a8702c','stroke-opacity':.3,'stroke-width':1.7,'stroke-linecap':'round'});
+    svg(page,'path',{d:'M50,12Q45,75,50,138','stroke-width':8,'stroke-opacity':.17});
+    svg(page,'path',{d:'M88,34H168M88,48H172M62,62H170M62,76H166M62,90H172M62,104H169M62,118H128'});
+    svg(page,'path',{d:'M62,31H78V51H62ZM70,35V47M66,39H74','stroke-width':2.2,stroke:'#b04a2c','stroke-opacity':.55});
+    svg(light,'ellipse',{cx:138,cy:80,rx:70,ry:87,fill,'fill-opacity':.88});
     book.stars = [0,1,2,3,4].map(i=>{
       const star = svg(light,'g',{});
       piece(star,'M0,-10Q1,-1,7,0Q1,1,0,10Q-1,1,-7,0Q-1,-1,0,-10','#c27314');
@@ -108,6 +123,12 @@
   function wake() {
     if (!frame && !hidden() && !still()) frame=requestAnimationFrame(step);
   }
+  // A painting counts when all of it has come, is decoded and had a frame to appear in.
+  function paint(book) {
+    const image=book.image;
+    if (book.painted || !image.complete || !image.naturalWidth) return;
+    image.decode().then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{ book.painted=true;wake(); })),()=>{});
+  }
   function cancel() { cancelAnimationFrame(frame);frame=last=0; }
   function step(now) {
     frame=0;
@@ -124,14 +145,22 @@
       if (progress===1) boards.delete(board);
       else { boards.set(board,t+dt);more=true; }
     }
-    const held=[...visible].some(b=>b.press||b.hover||b.focus);
+    const held=[...visible].some(b=>b.painted && (b.press||b.hover||b.focus));
     if (!current && !held && ![...visible].some(b=>b.angle)) {
       // DOM order follows the reading direction even on Arabic shelves.
-      current=[...visible].filter(b=>!b.done).sort((a,b)=>a.id-b.id)[0];
+      // A book takes its turn while a child can see it: whole, and painted. The row waits
+      // three seconds for a late painting, then passes it over and never calls the eye back.
+      const row=[...visible].filter(b=>b.whole && !b.done && !b.passed).sort((a,b)=>a.id-b.id);
+      const at=row.findIndex(b=>b.painted || now<b.until);
+      if (row[at]?.painted) {
+        current=row[at];
+        row.slice(0,at).forEach(b=>{ b.passed=true; });
+      } else if (row[at]) more=true;
       next=0;
     }
     for (const book of visible) {
-      let target=book.press ? 78 : book.hover||book.focus ? 54 : 0;
+      // No blank cover opens, not even under a finger. The link never waits.
+      const target=!book.painted ? 0 : book.press ? 78 : book.hover||book.focus ? 54 : 0;
       if (current===book && !held) {
         next+=dt;
         turn(book, next>=1100 ? 0 : 39*Math.sin(Math.PI*next/1100)**1.45);
@@ -156,7 +185,7 @@
     turn(book,0);
   }
   function observe(entries) {
-    for (const {target,intersectionRatio,isIntersecting} of entries) {
+    for (const {target,intersectionRatio,isIntersecting,intersectionRect:seen,boundingClientRect:box} of entries) {
       const book=books.get(target);
       if (target===sky) skyVisible=isIntersecting;
       else if (!book) {
@@ -164,15 +193,19 @@
         else if (!isIntersecting) { boards.delete(target);target.style.removeProperty('--sun'); }
       } else if (isIntersecting && intersectionRatio>=.16) {
         visible.add(book);
+        book.until ??= performance.now()+3000;
+        paint(book);
+        book.whole=seen.width>=box.width*.94 && seen.height>=Math.min(box.height*.7,innerHeight*.45);
         book.focus=book.link.matches(':focus-visible');
       } else {
         visible.delete(book);
+        book.passed=false;
         close(book);
       }
     }
     wake();
   }
-  const observer=new IntersectionObserver(observe,{threshold:[0,.16]});
+  const observer=new IntersectionObserver(observe,{threshold:[0,.16,.3,.45,.6,.7,.8,.9,.95,1]});
   observer.observe(sky);
   shelf.querySelectorAll('.shelf-section').forEach(section=>{
     const board=document.createElement('span');
@@ -183,13 +216,13 @@
   });
   shelf.querySelectorAll('.promo-card>picture').forEach((picture,id)=>{
     const card=picture.closest('.promo-card'),link=card.querySelector('.promo-link');
-    const book={id,picture,link,angle:0};
+    const image=picture.querySelector('img'), book={id,picture,link,image,angle:0};
     books.set(picture,book);
     observer.observe(picture);
     function press() {
       if (hidden() || still() || !visible.has(book)) return;
-      book.press=book.done=true;
-      turn(book,78);
+      book.press=true;
+      if (book.painted) turn(book,78);
       wake();
     }
     function release() { book.press=false;wake(); }
@@ -221,6 +254,7 @@
     size();
     wake();
   }
+  shelf.addEventListener('load',()=>visible.forEach(paint),true); // A late painting still gets its turn.
   new ResizeObserver(size).observe(sky);
   new MutationObserver(()=>hidden()?cancel():wake()).observe(root,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',()=>hidden()?cancel():wake());

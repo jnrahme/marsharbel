@@ -45,6 +45,10 @@ export function extract(html) {
   const desc = squash((description.match(/\bcontent\s*=\s*(["'])([\s\S]*?)\1/i) || [])[2] || '');
   let main = (html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [])[1];
   if (!main) main = (html.match(/<body\b[^>]*>([\s\S]*)<\/body>/i) || [])[1] || '';
+  // The finder has its own keywords. A new reader has yet to see the verse.
+  if (main.includes('class="prayer-valley"')) {
+    main = main.replace(/<p class="pv-verse">[\s\S]*?<\/p>|<span hidden>[^<]*<\/span>/g, ' ');
+  }
   main = main
     .replace(/<(script|style|noscript|svg|template|nav|header|footer|form|select|button)\b[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')

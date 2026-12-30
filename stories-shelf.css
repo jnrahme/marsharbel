@@ -17,6 +17,9 @@ html[lang=ar] body.is-story-shelf .shelf-section .promo-body h4 { font-family: '
 html[lang=th] body.is-story-shelf .shelf-section .promo-body h4 { font-family: 'Noto Serif Thai', serif; }
 html[lang=hi] body.is-story-shelf .shelf-section .promo-body h4 { font-family: 'Noto Serif Devanagari', serif; }
 html:is([lang=th], [lang=hi]) body.is-story-shelf .shelf-section .promo-body p { line-height: 1.75; }
+/* Each Thai word of a title is a small box of its own. Safari and Firefox do not break a line between two neighbours that
+   are kept whole, and a name wider than its card breaks inside. */
+html[lang=th] body.is-story-shelf main :is(h1, h2, h3, h4) thai-word { display: inline-block; max-width: 100%; white-space: normal; }
 
 /* Translated shelves (scripts/i18n/stories_shelf.py): the Rosary books in their four sets of five, and the way to the
    English shelf. */
@@ -73,7 +76,7 @@ body.is-story-shelf .hero::before {
 /* Each picture is the rigid front board. The uncut painting, gilt frame
    and cloth spine turn together, with the page block underneath. */
 body.is-story-shelf .promo-card {
-  --cloth: #245864; --edge: #133538; --hinge: left; --swing: -1; --across: 90deg;
+  --cloth: #245864; --edge: #133538; --hinge: left; --turn: -1; --across: 90deg;
   min-width: 0; overflow-wrap: anywhere;
 }
 body.is-story-shelf main .shelf-section .promo-grid .promo-card {
@@ -82,7 +85,7 @@ body.is-story-shelf main .shelf-section .promo-grid .promo-card {
 body.is-story-shelf .promo-card:nth-child(3n+2) { --cloth: #8c3940; --edge: #5b212b; }
 body.is-story-shelf .promo-card:nth-child(3n+3) { --cloth: #455581; --edge: #283252; }
 body.is-story-shelf .promo-card:nth-child(5n) { --cloth: #85512b; --edge: #4c2b16; }
-html[dir=rtl] body.is-story-shelf .promo-card { --hinge: right; --swing: 1; --across: 270deg; }
+html[dir=rtl] body.is-story-shelf .promo-card { --hinge: right; --turn: 1; --across: 270deg; }
 body.is-story-shelf .shelf-section .promo-card picture {
   position: relative; align-self: start; width: 100%; box-sizing: border-box;
   padding: 7% 6% 8%; isolation: isolate; pointer-events: none;
@@ -108,12 +111,14 @@ body.is-story-shelf .shelf-section .promo-grid .promo-card picture img {
 /* No perspective or query containers on the forty closed covers at first paint. */
 body.is-story-shelf .shelf-section .promo-card picture.book-open { container-type: inline-size; }
 body.is-story-shelf .shelf-section .promo-grid .promo-card picture.book-open img {
-  transform: perspective(660cqi) rotateY(calc(var(--swing) * var(--open)));
+  transform: perspective(660cqi) rotateY(calc(var(--turn) * var(--open)));
 }
 body.is-story-shelf main .shelf-section .promo-kicker {
   position: static; width: fit-content; max-width: 100%; background: none; box-shadow: none; padding: 0;
 }
 body.is-story-shelf .shelf-section :is(.promo-body,.promo-link) { min-width: 0; overflow-wrap: anywhere; }
+/* An automatic column grows with a long Thai word in Safari and Firefox, and the card cuts it on both sides. */
+body.is-story-shelf .shelf-section .promo-body { grid-template-columns: minmax(0, 1fr); }
 body.is-story-shelf main .shelf-section .promo-link span[aria-hidden] { transform: none; transition: none; }
 body.is-story-shelf .shelf-section .promo-link::after { z-index: 2; }
 body.is-story-shelf .shelf-section .promo-card:focus-within { outline: 3px solid #74451a; outline-offset: 2px; }

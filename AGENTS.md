@@ -217,6 +217,14 @@ or product HTML: it holds a private address. Link to it instead.
 - Keep the clothing studies in `#clothing` and `#kids` separate from the live apparel rail and the cart. Use the exact garment, design and side for each view. Match front, model and back to the same Printful product. A jogger’s printed color can differ from its unprinted base. Match the two leg panels and stitch color before using its photos. The baby and toddler collection uses the five family designs and two printed medals. Keep It Is Finished adult-only.
 - Color and size belong to one variant. If that combination is missing, unavailable or has no matching picture, keep the visitor’s choice visible. Never substitute a neighboring color, size or photo. Each sellable variant must have a unique, nonblank SKU. Preserve it when restoring the tote and compare it with the latest cart and the catalog before checkout. Read the cart again, clear zero-quantity lines, and require review when the items, availability, currency or total change. Check the color in the hosted checkout as well as on the site. Never place a test order.
 
+### One page for each piece of the rooms
+
+- `/store/<Shopify handle>` is made by `scripts/lib/store-products.mjs` from `src/pages/store-product.tpl` and the `.line` entries of `src/pages/store.html`. Never edit `store/*.html` by hand. A piece without our own words and two pictures gets no page. Every page also needs its line in `sitemap.xml`.
+- The page is complete without scripts. `store-product.js` adds price, sizes, stock and the Product data for search engines, all from one answer of the shop, so they always agree. If the shop does not answer there is no Product data.
+- These pages have no cart of their own: the button leads to `/store#<handle>`. Endpoint, version and public token must equal those in `store.js`; `test_hidden_store.py` compares them.
+- In the store a plain press opens the piece in place. The link itself leads to the page, so search engines and new tabs find it.
+- Do not give these pages the class `store-page`: `nav.js` would then point the tote at a dialog that is not there.
+
 ## Personal links and offline storage
 
 Feedback includes only the HTTPS site origin and page path. Discard query strings and fragments from both the referring address and an explicit page link. Omit an invalid or oversized source so it cannot block a valid message.
@@ -274,6 +282,20 @@ Check whether a feature is enabled before describing when a third-party check st
 When approved wording moves between a heading and its introduction, update the browser checks for both. Verify the words are present before measuring line breaks and separation from the photograph.
 
 When extending a command in `scripts/qa/run_full_qa.sh`, update the corresponding command in `scripts/qa/shard-manifest.tsv` and run `python3 scripts/qa/test_shard_manifest.py`. Keep measured weights and assignments intact for a command-only update.
+
+## Prayer library mountain
+
+Give each complete prayer card and each novena day its own Amen. The litany and chaplet each have one ending. Test a real cached Back after a small scroll, both with and without an Amen, and a second tab finishing a prayer while someone reads lower down. Opening the library alone must keep the ring empty.
+
+Test a stylesheet that takes effect after the load event. Keep the full blessing while assets continue arriving. Verify the still portrait and verse after eight seconds without progress while the ring is in view. Hold a finger down as the verse appears and check that release preserves the announcement's position, the verse and the replay control.
+
+Keep all twelve cave links, their painted doorways and the text of the verse usable without WebGL or script. The painted figure waits for a completed prayer. Count keyboard stops at each layout and tap the projected doorways on both sides of a rotation, including Firefox. Test a cave press interrupted by a lost context, a preference change and an offscreen pause. Check both sides of the picture breakpoint with a late response and with a failed one.
+
+Check the position of every name between pointer down and release, then verify the destination. Double the type after load with reduced motion. Repeat a return from Amen with the mountain stylesheet, detailed photograph and rim each missing in turn. The twelve links must remain reachable and the finished prayer must still reveal the painted figure.
+
+Turn the device with a missing photograph or rim both during the blessing and after it ends. Check the well across local midnight with drawing suspended and with a replacement image still pending. The invitation must never share the screen with yesterday's painted figure. Hold back Share without the mountain stylesheet and verify that a press still opens the intended prayer at both text sizes.
+
+At 320 px with doubled letters, check the first layout and then scroll down and back up. The floating menu must settle without resize errors, including when the Novena button has room only for the flame.
 
 ## Gallery files and navigation
 

@@ -165,3 +165,10 @@ if (hasLentCountdown) {
   updateCountdown();
   setInterval(updateCountdown, 1000);
 }
+
+// The well is available only on the English library while the translated wording is in review.
+if (document.documentElement.lang === 'en' && /^\/(?:saint-charbel-prayer-for-(?:the-sick|healing|anxiety|depression|family|a-miracle|students|pregnancy|addiction)|saint-charbel-(?:novena|chaplet)|litany-of-saint-charbel|novena)(?:\.html)?\/?$/.test(location.pathname)) {
+  const amen = document.createElement('script');
+  amen.src = '/prayer-amen.js';
+  document.head.append(amen);
+}

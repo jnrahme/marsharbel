@@ -1,0 +1,33 @@
+@media print { .prayer-amen { display: none; } }
+@media screen {
+  .prayer-amen {
+    position: relative;
+    margin-block: 1rem .25rem;
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .prayer-amen button {
+    min-height: 46px;
+    min-width: max(44px, 6rem);
+    padding: .5rem 2rem;
+    border-radius: 2rem;
+    border: 1px solid #795634;
+    background: #49311c;
+    color: #fff0cb;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+  }
+  .prayer-amen a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: .5rem;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .prayer-amen :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .prayer-amen button:focus-visible { outline-color: #ac7841; }
+}

@@ -84,6 +84,7 @@ test('the fonts come from our own server', () => {
 
 const ENTRIES = {
   scStill: 'your choice to stop moving scenes until you start them again',
+  scPrayerWell: 'the prayer you finished last, so that the well can answer with a blessing; it is deleted when you close the tab',
   sc_lang_pref: 'your language', sc_last_explicit_language: 'your language', 'sc-search-recent': 'your last five searches',
   storybook_last_page: 'in the children’s books: your page', storybook_voice_pack_: 'the reading voice', storybook_voice_pack_explicit_: 'the reading voice',
   storybook_browser_voice_by_lang: 'the reading voice', storybook_auto_continue: 'and your settings', storybook_reader_mode: 'and your settings',

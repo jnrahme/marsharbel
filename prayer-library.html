@@ -89,15 +89,78 @@
   }
 }
   </script>
-  <link rel="preload" href="./media/fonts/cormorant-garamond-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="./media/fonts/manrope-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="./styles.css?v=20261002-share-2" />
+  <link rel="stylesheet" href="./styles.css?v=20261230-10" />
+  <style id="pv-base">
+    @media screen {
+      body { overflow-x: hidden; overflow-x: clip; }
+      @media (max-height: 520px) { body > .topbar { position: relative; } }
+      @media (scripting: enabled) {
+        :root:not(.sc-menu) > body:not(#_#_, .sc-plain) > .topbar :is(.links > a, .nav-parent) { color: #fff7e3; }
+      }
+      @supports (top: anchor(top)) { .pv-caves { --plate-top: anchor(--plate top); } }
+      .pv-figure { margin: 0; }
+      .pv-stage { display: grid; grid-template-columns: 100%; overflow-wrap: anywhere; }
+      /* Reserve the Share button and its bar before the script arrives. */
+      .pv-head { display: grid; justify-items: start; grid-template-rows: auto auto minmax(var(--share-row, calc(max(44px, 2.1rem) + 1.3rem)), auto); }
+      .pv-caves { display: flex; flex-wrap: wrap; width: min(100%, 35rem); margin: 0 auto; }
+      .pv-cave {
+        flex: 1 0 clamp(31%, 7.5em, 50%); display: flex; align-items: center; justify-content: center;
+        min-width: 44px; min-height: 44px; padding: 4px; text-align: center;
+      }
+      .pv-art { grid-row: 3; position: relative; overflow: hidden; }
+      .pv-picture, .pv-plate { display: block; width: 100%; height: auto; }
+      .pv-still-rim, .pv-canvas { display: none; }
+      .pv-still-saint { position: absolute; width: auto; height: 39%; inset-inline-start: 39.593%; top: 91.605%; transform: translate(-47.5%, -55.5%); }
+      @media (max-width: 480px), (max-width: 1087px) and (orientation: portrait) {
+        .pv-still-saint { height: 28%; inset-inline-start: 44.633%; top: 87.919%; }
+      }
+      .pv-stage:not([data-frame]) .pv-still-saint { clip-path: ellipse(60% 48% at 50% 7.5%); }
+      @supports not (container-type: inline-size) {
+        .pv-figure .pv-stage { display: flex; flex-direction: column; }
+        .pv-art { order: 1; }
+        .pv-blessing { order: 2; }
+      }
+    }
+    /* Short upright phones fit the finder by sharing the label row with
+       the result count. With large type the form stays in one column. */
+    @media screen and (orientation: portrait) and (min-height: 440px) and (max-height: 559px) and (max-width: 390px) {
+      @container valley (width < 18.5em) {
+        .pv-figure .pv-stage:not(.is-waiting) { --art-height: 150vw; }
+      }
+      .pv-blessing .pv-verse { font-size: .875rem; line-height: 1.2; }
+      .pv-blessing .pv-verse cite { margin-top: 2px; }
+      .pv-figure .pv-caption { line-height: 1.22; border-radius: 12px; padding-block: 3px; }
+      main .prayer-valley { margin-bottom: 0; }
+      #find-a-prayer { container: finder / inline-size; }
+      @container finder (min-width: 19em) {
+        #main-content:has(.prayer-valley) #find-a-prayer.section {
+          h2 { margin-block: 0; font-size: 1.16rem; line-height: 1.05; }
+          .section-sub { margin: 0; line-height: 1.15; }
+          .coach-grid[role=search] { grid-template-columns: auto auto; align-items: center; row-gap: 2px; margin-bottom: 0; }
+          .coach-grid label, #prayer-finder-count { font-size: .8125rem; line-height: 1.3; }
+          #prayer-finder-count { grid-area: 1/2; justify-self: end; }
+          .prayer-query { grid-column: 1/-1; }
+          .prayer-finder-card { padding-block: 6px; }
+          .prayer-finder-card h3 { margin: 0; }
+        }
+        #find-a-prayer .prayer-finder-card > .tag { float: inline-start; margin-inline-end: .75rem; }
+      }
+    }
+    @media screen and (prefers-reduced-motion: reduce) {
+      /* Even .01ms can delay inherited type in Firefox and keep a section
+         background at the previous window width for one frame in Chromium. */
+      html, body, main, .prayer-valley, .prayer-valley *, .prayer-valley ~ .section::before { transition: none !important; }
+    }
+  </style>
+  <noscript><style media="screen">.pv-stage:not([data-well]) .pv-verse { display: block !important; }</style></noscript>
+  <link rel="stylesheet" href="/prayer-valley.css?v=20261230-13" />
+  <link rel="preload" as="image" href="/media/prayer/valley-first-tall.avif" type="image/avif" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" fetchpriority="low" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/prayer-library" />
   <link rel="alternate" hreflang="en" href="https://marsharbel.com/prayer-library" />
   <link rel="alternate" hreflang="ar" href="https://marsharbel.com/ar/prayer-library" />
   <!-- hreflang:end -->
-<link rel="stylesheet" href="/prayer-library-print.css" media="print" />
+<link rel="stylesheet" href="/prayer-library-print.css?v=20261230-11" media="print" />
 <link id="sc-language-css" rel="stylesheet" href="/same-page-switcher.css" />
 </head>
 <body>
@@ -182,21 +245,63 @@
 
   <noscript><nav class="sc-static-language" aria-label="Language"><a href="https://marsharbel.com/ar/prayer-library" hreflang="ar" lang="ar" dir="rtl">العربية</a></nav></noscript>
   <main id="main-content" class="site-shell prayer-page" tabindex="-1">
-    <section class="hero">
-      <span class="kicker">Prayer Library</span>
-      <h1>Catholic &amp; Maronite Prayer Library</h1>
-      <p>Traditional Catholic and Maronite prayers in one place, organized by tradition, need, season, and sacrament. Every entry explains its purpose, how and when to pray it, its source, and the spiritual fruit tradition associates with it, with honest labels on every claimed promise.</p>
-      <figure class="hero-figure"><img src="./media/annaya/annaya-church-interior.webp" alt="Inside the monastery church at Annaya" width="1500" height="661" loading="lazy" /><figcaption>The Monastery of Saint Maron in Annaya - where Saint Charbel lived as a monk, and where pilgrims still come to pray.</figcaption></figure>
-      <div class="cta-row">
-        <a class="btn subtle" href="./en/prayers">Saint Charbel Prayers</a>
-        <a class="btn subtle" href="./rosary-visual-guide">Rosary Hub</a>
-        <a class="btn subtle" href="./rosary-intro">New to the Rosary?</a>
-        <a class="btn subtle" href="./st-nimatullah">St Nimatullah, Charbel's Teacher</a>
-        <a class="btn subtle" href="./mystery-meditation">Guided Meditation</a>
-      </div>
-      <figure class="scripture-quote"><blockquote><p>"For the continual prayer of a just man availeth much."</p></blockquote><figcaption><cite>James 5:16 (Douay-Rheims), second half of the verse</cite></figcaption><p class="scripture-note">Prayer is never wasted. Choose any prayer in this library and pray it as your own.</p></figure>
+    <section class="prayer-valley" id="prayer-valley" aria-labelledby="prayer-valley-title">
+      <figure class="pv-figure" id="blessing">
+        <div class="pv-stage" data-valley-data="/media/prayer/valley-data.json">
+          <div class="pv-art">
+            <picture class="pv-picture">
+              <source media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" srcset="/media/prayer/valley-tall.webp" width="624" height="1109" />
+              <img class="pv-plate" loading="lazy" src="/media/prayer/valley-wide.webp" alt="A Lebanese mountainside at dusk dotted with small stone-framed prayer caves connected by winding paths, and a low stone ring on the terrace" width="1536" height="864" fetchpriority="low" decoding="async" />
+            </picture>
+            <div class="pv-pool" aria-hidden="true"></div>
+            <picture class="pv-still-rim" aria-hidden="true">
+              <source media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" srcset="/media/prayer/valley-tall-rim.webp" width="475" height="124" />
+              <img loading="lazy" src="/media/prayer/valley-wide-rim.webp" alt="" width="497" height="109" decoding="async" />
+            </picture>
+            <div class="pv-scrim" aria-hidden="true"></div>
+            <svg class="pv-veil" aria-hidden="true" width="0" height="0" focusable="false">
+              <filter id="pv-evening" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+                <feGaussianBlur in="SourceAlpha" stdDeviation=".012 .006" result="soft" />
+                <feOffset in="soft" dx=".036" />
+                <feComposite in="SourceAlpha" operator="out" result="shade" />
+                <feFlood flood-color="#201812" flood-opacity=".86" />
+                <feComposite in2="shade" operator="in" />
+                <feComposite in2="SourceGraphic" operator="atop" result="cloth" />
+                <feOffset in="soft" dx="-.012" />
+                <feComposite in="SourceAlpha" operator="out" result="edge" />
+                <feFlood flood-color="#e09a52" flood-opacity=".7" />
+                <feComposite in2="edge" operator="in" />
+                <feComposite in2="cloth" operator="atop" />
+              </filter>
+            </svg>
+          </div>
+          <div class="pv-head">
+            <span class="kicker">Prayer Library</span>
+            <h1 id="prayer-valley-title">Catholic &amp; Maronite Prayer Library</h1>
+          </div>
+          <nav class="pv-caves" aria-label="Prayer caves">
+            <a class="pv-cave" href="./saint-charbel-prayer-for-the-sick" data-wide="W01" data-tall="T01" style="--wx:.83553;--wy:.78257;--ww:.188869;--wh:.278747;--tx:.87566;--ty:.786128;--tw:.230694;--th:.105436;--wi:35.5vw -35.5vw;--wv:.927 * var(--H);--ti:auto 12px;--tv:.858 * var(--H)"><span>For the sick</span><i aria-hidden="true" data-name="For the sick"></i></a>
+            <a class="pv-cave" href="./saint-charbel-prayer-for-healing" data-wide="W02" data-tall="T03" style="--wx:.54067;--wy:.773432;--ww:.100345;--wh:.146222;--tx:.2508;--ty:.731098;--tw:.088416;--th:.041151;--wi:5.9vw -5.9vw;--wv:.667 * var(--H);--ti:6.5vw auto;--tv:.76 * var(--H)"><span>Healing</span><i aria-hidden="true" data-name="Healing"></i></a>
+            <a class="pv-cave" href="./saint-charbel-prayer-for-anxiety" data-wide="W03" data-tall="T06" style="--wx:.86304;--wy:.487992;--ww:.066976;--wh:.082259;--tx:.85228;--ty:.570456;--tw:.112224;--th:.043709;--wi:36.3vw -36.3vw;--wv:.532 * var(--H);--ti:auto 6vw;--tv:.635 * var(--H)"><span>Anxiety</span><i aria-hidden="true" data-name="Anxiety"></i></a>
+            <a class="pv-cave" href="./saint-charbel-prayer-for-depression" data-wide="W04" data-tall="T07" style="--wx:.58912;--wy:.599782;--ww:.057408;--wh:.073121;--tx:.16684;--ty:.59342;--tw:.071424;--th:.033432;--wi:62.45vw auto;--wv:.538 * var(--H);--ti:3.1vw auto;--tv:min(.625 * var(--H), .731 * var(--H) - 77px)"><span>Depression</span><i aria-hidden="true" data-name="Depression"></i></a>
+            <a class="pv-cave" href="./saint-charbel-prayer-for-family" data-wide="W05" data-tall="T09" style="--wx:.39055;--wy:.568968;--ww:.055488;--wh:.061683;--tx:.83209;--ty:.422846;--tw:.095232;--th:.044999;--wi:-10.94vw 10.94vw;--wv:.604 * var(--H);--ti:auto 4.4vw;--tv:min(.49 * var(--H), .57045 * var(--H) - 74px)"><span>Family</span><i aria-hidden="true" data-name="Family"></i></a>
+            <a class="pv-cave" href="./saint-charbel-prayer-for-a-miracle" data-wide="W06" data-tall="T11" style="--wx:.51555;--wy:.414874;--ww:.073696;--wh:.084538;--tx:.25399;--ty:.43888;--tw:.071424;--th:.030852;--wi:1.56vw -1.56vw;--wv:.4463 * var(--H);--ti:5vw auto;--tv:.464 * var(--H)"><span>A miracle</span><i aria-hidden="true" data-name="A miracle"></i></a>
+            <a class="pv-cave pv-wide-only" href="./saint-charbel-prayer-for-students" data-wide="W07" data-tall="T14" style="--wx:.72129;--wy:.419342;--ww:.059328;--wh:.063984;--tx:.77683;--ty:.19905;--tw:.071424;--th:.030852;--wi:22.13vw -22.13vw;--wv:.4431 * var(--H)"><span>Students</span><i aria-hidden="true" data-name="Students"></i></a>
+            <a class="pv-cave pv-wide-only pv-flow-only" href="./saint-charbel-prayer-for-pregnancy" data-wide="W08" data-tall="T04" style="--wx:.35407;--wy:.393404;--ww:.042112;--wh:.047988;--tx:.40064;--ty:.601674;--tw:.105408;--th:.051428"><span>Pregnancy</span><i aria-hidden="true" data-name="Pregnancy"></i></a>
+            <a class="pv-cave pv-wide-only pv-flow-only" href="./saint-charbel-prayer-for-addiction" data-wide="W09" data-tall="T05" style="--wx:.87261;--wy:.190438;--ww:.059328;--wh:.070821;--tx:.63549;--ty:.614238;--tw:.095232;--th:.038571"><span>Addiction</span><i aria-hidden="true" data-name="Addiction"></i></a>
+            <a class="pv-cave pv-wide-only pv-flow-only" href="./saint-charbel-novena" data-wide="W10" data-tall="T08" style="--wx:.74223;--wy:.23146;--ww:.05168;--wh:.054825;--tx:.44527;--ty:.450484;--tw:.115616;--th:.052718"><span>Novena</span><i aria-hidden="true" data-name="Novena"></i></a>
+            <a class="pv-cave pv-wide-only pv-flow-only" href="./saint-charbel-chaplet" data-wide="W13" data-tall="T10" style="--wx:.35287;--wy:.223594;--ww:.042112;--wh:.03885;--tx:.64612;--ty:.450958;--tw:.085024;--th:.038571"><span>Chaplet</span><i aria-hidden="true" data-name="Chaplet"></i></a>
+            <a class="pv-cave pv-wide-only pv-flow-only" href="./litany-of-saint-charbel" data-wide="W12" data-tall="T13" style="--wx:.52691;--wy:.23699;--ww:.04784;--wh:.045687;--tx:.55579;--ty:.248442;--tw:.071424;--th:.028294"><span>Litany</span><i aria-hidden="true" data-name="Litany"></i></a>
+          </nav>
+          <div class="pv-blessing">
+            <p class="pv-invitation">Pray in one of the caves. A blessing waits here for you afterwards.</p>
+            <p class="pv-verse"><span class="pv-verse-text">"The Lord bless thee, and keep thee. The Lord shew his face to thee, and have mercy on thee. The Lord turn his countenance to thee, and give thee peace."</span> <cite>Numbers 6:24-26 (Douay-Rheims)</cite></p>
+            <button type="button" class="pv-bless-btn" hidden>Receive the blessing again</button>
+          </div>
+        </div>
+        <figcaption class="pv-caption">The creator of this website dreamed of this place: a mountainside of small caves, like Wadi Qannoubine, where monks walked alone into the dark to pray, and Saint Charbel sat in a ring of stones, giving blessings. This is an artistic scene of a personal dream, not a historical record.</figcaption>
+      </figure>
     </section>
-
 
     <section class="section" id="find-a-prayer">
       <h2>Find a Prayer for What You Are Carrying</h2>
@@ -206,8 +311,9 @@
         <input id="prayer-finder-q" type="text" aria-controls="prayer-finder-grid" placeholder="sick, anxiety, students, family, miracle, rosary..." autocomplete="off" />
       </div>
       <div class="grid-2" id="prayer-finder-grid">
-        <article class="card update prayer-finder-card" data-keywords="sick illness hospital surgery pain disease bedside">
+        <article class="card update prayer-finder-card" data-search="sick" data-keywords="sick illness hospital surgery pain disease bedside">
           <span class="tag">Prayer page</span>
+          <span hidden>sick illness</span>
           <h3><a class="card-cover" href="./saint-charbel-prayer-for-the-sick">Saint Charbel Prayer for the Sick</a></h3>
           <p>For someone lying in a sickbed, and for the people keeping watch beside it.</p>
         </article>
@@ -226,8 +332,9 @@
           <h3><a class="card-cover" href="./saint-charbel-prayer-for-depression">Prayer for Depression</a></h3>
           <p>For the heavy season - prayer paired honestly with professional help.</p>
         </article>
-        <article class="card update prayer-finder-card" data-keywords="students exams study school university tests learning">
+        <article class="card update prayer-finder-card" data-search="students" data-keywords="students exams study school university tests learning">
           <span class="tag">Prayer page</span>
+          <span hidden>students exams</span>
           <h3><a class="card-cover" href="./saint-charbel-prayer-for-students">Prayer for Students</a></h3>
           <p>For exams, studies, and the young person who needs focus and courage.</p>
         </article>
@@ -246,8 +353,9 @@
           <h3><a class="card-cover" href="./saint-charbel-prayer-for-pregnancy">Prayer for Pregnancy</a></h3>
           <p>For the mother carrying a child, and for those praying to conceive.</p>
         </article>
-        <article class="card update prayer-finder-card" data-keywords="miracle impossible desperate urgent need hopeless">
+        <article class="card update prayer-finder-card" data-search="miracle" data-keywords="miracle impossible desperate urgent need hopeless">
           <span class="tag">Prayer page</span>
+          <span hidden>miracle</span>
           <h3><a class="card-cover" href="./saint-charbel-prayer-for-a-miracle">Prayer for a Miracle</a></h3>
           <p>For the thing that looks impossible - asked honestly, without promises.</p>
         </article>
@@ -266,8 +374,9 @@
           <h3><a class="card-cover" href="./litany-of-saint-charbel">Litany of Saint Charbel</a></h3>
           <p>Twenty-nine invocations to the hermit, prayed to the refrain "pray for us."</p>
         </article>
-        <article class="card update prayer-finder-card" data-keywords="intercession collection sharbel traditional texts">
+        <article class="card update prayer-finder-card" data-search="intercession" data-keywords="intercession collection sharbel traditional texts">
           <span class="tag">Prayer page</span>
+          <span hidden>forgiveness reconciliation</span>
           <h3><a class="card-cover" href="./en/prayers">Saint Charbel Prayers</a></h3>
           <p>The collection: his intercession prayer and the traditional texts around him.</p>
         </article>
@@ -276,8 +385,9 @@
           <h3><a class="card-cover" href="./saint-charbel-feast-day">Feast Day of Saint Charbel</a></h3>
           <p>Why the Church celebrates him in July, and how to keep the day.</p>
         </article>
-        <article class="card update prayer-finder-card" data-keywords="rosary beads mysteries hail mary how to pray guide">
+        <article class="card update prayer-finder-card" data-search="rosary" data-keywords="rosary beads mysteries hail mary how to pray guide">
           <span class="tag">Prayer page</span>
+          <span hidden>rosary</span>
           <h3><a class="card-cover" href="./rosary-visual-guide">Rosary Visual Guide</a></h3>
           <p>The Rosary bead by bead, with the mysteries - for first-timers and daily pray-ers.</p>
         </article>
@@ -313,6 +423,19 @@
         </article>
       </div>
       <p id="prayer-finder-empty" hidden>No prayer page matches that yet - try "healing", "anxiety", or "family".</p>
+    </section>
+
+    <section class="hero">
+      <p>Traditional Catholic and Maronite prayers in one place, organized by tradition, need, season, and sacrament. Every entry explains its purpose, how and when to pray it, its source, and the spiritual fruit tradition associates with it, with honest labels on every claimed promise.</p>
+      <figure class="hero-figure"><img src="./media/annaya/annaya-church-interior.webp" alt="Inside the monastery church at Annaya" width="1500" height="661" loading="lazy" /><figcaption>The Monastery of Saint Maron in Annaya - where Saint Charbel lived as a monk, and where pilgrims still come to pray.</figcaption></figure>
+      <div class="cta-row">
+        <a class="btn subtle" href="./en/prayers">Saint Charbel Prayers</a>
+        <a class="btn subtle" href="./rosary-visual-guide">Rosary Hub</a>
+        <a class="btn subtle" href="./rosary-intro">New to the Rosary?</a>
+        <a class="btn subtle" href="./st-nimatullah">St Nimatullah, Charbel's Teacher</a>
+        <a class="btn subtle" href="./mystery-meditation">Guided Meditation</a>
+      </div>
+      <figure class="scripture-quote"><blockquote><p>"For the continual prayer of a just man availeth much."</p></blockquote><figcaption><cite>James 5:16 (Douay-Rheims), second half of the verse</cite></figcaption><p class="scripture-note">Prayer is never wasted. Choose any prayer in this library and pray it as your own.</p></figure>
     </section>
 
     <section class="section">
@@ -486,7 +609,7 @@
             <dt>Purpose</dt><dd>To ask God's protection against spiritual evil through Saint Michael's intercession.</dd>
             <dt>How to pray</dt><dd>Once, attentively; many parishes pray it together after Mass.</dd>
             <dt>When &amp; how long</dt><dd>After Mass, in temptation or spiritual distress, and any time; under a minute.</dd>
-            <dt>Source &amp; tradition</dt><dd>Composed by Pope Leo XIII in 1884 for the Leonine Prayers after Mass.</dd>
+            <dt>Source &amp; tradition</dt><dd><a href="https://archivum.pecsiegyhazmegye.hu/images/PEL.I.1.f.1_1886.pdf#page=56">In 1886 Pope Leo XIII added this prayer to the Leonine Prayers recited after Low Mass.</a></dd>
             <dt>Spiritual fruit</dt><dd>Confidence that evil is resisted by God's power, not ours.</dd>
             <dt>Promises &amp; status</dt><dd>Devotional tradition only: no indulgence attaches to this prayer in the current Enchiridion, and it is a prayer of petition, not an exorcism or a guarantee of protection from harm.</dd>
           </dl>
@@ -719,9 +842,11 @@
   <script defer src="./app.js"></script>
   <script defer src="/locale-routes.js"></script>
   <script defer src="./translate.js?v=20260922-1"></script>
-  <script defer src="prayer-finder.js?v=20260925-1"></script>
+  <script defer src="prayer-finder.js?v=20261229-4"></script>
+  <script defer src="/prayer-well.js?v=20261230-13"></script>
+  <script defer src="/prayer-scene.js?v=20261230-13"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
-  <script defer src="share.js?v=20261002-share-2" data-share-mode="page"></script>
+  <script defer src="share.js?v=20261230-13" data-share-mode="page"></script>
 <script defer src="/same-page-manifest.js"></script>
 <script defer src="/same-page-copy.js"></script>
 <script defer src="/same-page-resolver.js"></script>

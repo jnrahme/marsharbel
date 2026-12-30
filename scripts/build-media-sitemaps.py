@@ -25,7 +25,7 @@ from sitemap_lastmod import ENTRY, SITE, source_for  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE_EXT = ('.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif')
-SKIP_PARTS = ('/media/flags/', '/pwa/', '/icons/', '/fonts/')
+SKIP_PARTS = ('/media/flags/', '/pwa/', '/icons/', '/fonts/', '-rim.')
 YOUTUBE = re.compile(r'youtube(?:-nocookie)?\.com/embed/([A-Za-z0-9_-]{11})')
 GENERIC_TITLES = {'', 'youtube video player', 'video', 'player'}
 IMG_NS = 'http://www.google.com/schemas/sitemap-image/1.1'

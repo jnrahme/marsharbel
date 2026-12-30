@@ -581,13 +581,15 @@
 
       function sized() { fit(); scrolled(); }
       window.addEventListener('resize', sized);
-      /* Measure and adjust the bar outside ResizeObserver delivery. A layout
-         change here can leave WebKit with an undelivered menu size. */
-      var sizes = new ResizeObserver(function () { window.requestAnimationFrame(sized); });
-      [toggle, tiles].forEach(function (el) { sizes.observe(el); }); /* Their size follows the size of the text. */
-      new ResizeObserver(function () {
-        window.requestAnimationFrame(function () { if (seal.scrollHeight > seal.clientHeight + 4) root.classList.add('sc-menu-spare'); });
-      }).observe(seal); /* No room for its word */
+      /* Fitting the seal also changes the menu button's width. Measure the
+         whole line together, outside the resize notification. */
+      var sizes = new ResizeObserver(function () {
+        window.requestAnimationFrame(function () {
+          sized();
+          if (seal.scrollHeight > seal.clientHeight + 4) root.classList.add('sc-menu-spare');
+        });
+      });
+      [toggle, tiles, seal].forEach(function (el) { sizes.observe(el); });
       fit();
       tint();
       scrolled();
