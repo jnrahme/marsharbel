@@ -156,7 +156,7 @@ float rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.
 vec2 soft(vec2 p){return textureLod(uN,p,0.).rg-.5;}
 vec2 white(vec2 p){return texelFetch(uN,ivec2(p)&255,0).ba;}
 float cloud(vec2 p){return soft(p*.2).r+.42*soft(p*.67).g+.2*soft(p*1.9).r;}
-vec3 photo(vec2 u,float lod){return pow(mix(textureLod(uA,u,lod).rgb,textureLod(uB,u,lod).rgb,uMix),vec3(2.2));}
+vec3 photo(vec2 u,float lod){vec3 a=textureLod(uA,u,lod).rgb;if(uMix>0.)a=mix(a,textureLod(uB,u,lod).rgb,uMix);return pow(a,vec3(2.2));}
 vec3 fire(float l){return 1.-exp(-l*vec3(1.,.41,.11));}
 // Light in the air. Its turn is the turn of the lanterns that shine there, by their strength.
 float glow(vec4 h){float l=max(0.,h.g-.07);return l*l*rise(-.01,.03,uGo-h.b/max(h.g,.004));}
@@ -169,7 +169,7 @@ void main(){
   vec2 q=u-vec2(0.,uFar*rise(.3,.9,D.r));
   if(textureLod(uD,q,1.6).a>.01)q=u;
   float e=textureLod(uD,q,0.).r;
-  vec3 c=mix(photo(q,uLod),photo(u,uLod),near),blur=photo(u,6.5);
+  vec3 here=photo(u,uLod),c=mix(photo(q,uLod),here,near),blur=photo(u,6.5);
   float far=80.*pow(500.,mix(e,D.r,near));
   // Stars, each in its own cell of the sky.
   vec2 g=p/13.,i=floor(g);
@@ -179,7 +179,7 @@ void main(){
   // Mist on three planes in the gorge, each in front of whatever is farther. In metres, so it lies as deep as it is far.
   vec2 ray=vec2(u.x-.5,(uLens.w-u.y)*uLens.y/uLens.x)/uLens.z;
   vec3 air=mix(blur,uAir,.62);
-  for(int n=0;n<3;n++){
+  if(near<1.)for(int n=0;n<3;n++){
     float b=pow(.47,float(n)),d=5200.*b,k=640.*b,top=245.*b-60.; // Farthest first: distance, size of a cloud, height of the bank.
     vec2 m=ray*d,w=vec2(m.x+uT*d*(.009+.002*float(n)),m.y*2.3)/k+float(n)*9.3;
     w+=soft(w*.16+uT*.012)*.8;
@@ -189,7 +189,7 @@ void main(){
   }
   // The light of a lantern lies on stones and grass when its turn has come, and glows in the air around it.
   // The field is half as fine as the picture. What is missing comes from the grain of the picture itself.
-  float wide=mix(.16,.03,rise(0.,.45,D.g)),l=max(0.,D.g-.08),fine=dot(photo(u,uLod),vec3(1.))/dot(photo(u,uLod+1.7)+.0004,vec3(1.));
+  float wide=mix(.16,.03,rise(0.,.45,D.g)),l=max(0.,D.g-.08),fine=dot(here,vec3(1.))/dot(photo(u,uLod+1.7)+.0004,vec3(1.));
   l*=l*(.65+1.8*pow(D.g,6.))*rise(turn-wide*.3,turn+wide,uGo)*(1.+.3*soft(vec2(turn*9.,uT*.3)).r)*clamp(fine,.55,1.8);
   vec4 b=textureLod(uD,u,1.6),h=vec4(0.);
   for(int n=0;n<4;n++)h+=.25*textureLod(uD,u+(vec2(n&1,n>>1)-.5)*16./uLens.xy,3.);
@@ -201,16 +201,20 @@ void main(){
   float a=length(d),x=a/uLamp.z,y=a/uLamp.w;
   c+=fire(uGlow.x*(1.-uGlow.y)*(1.1*exp(-x*x/9.)+.2*exp(-y*y/1.6)+.8*near*uGlow.z*exp(-dot(t,t)/60.)))*(1.-c);
   // The page above ends as a bank of cloud, the page below begins as low mist. k: 0 = open air, 1 and more = paper.
-  float R=min(uBox.x*.62,uBox.y*.55),low=step(.5,v.y);
-  t=mix(vec2(p.x+uT*10.,p.y*1.3),vec2(p.x*.5-uT*6.,p.y*1.5),low)/R*1.7;
-  t+=soft(t*.12+uT*.004)*.6;
-  float f=cloud(t),shade=1.+(f-cloud(t+vec2(.02,-.12)))*.9*rise(0.,.1,abs(v.y-.5));
-  float k=mix((.235-v.y)/.13+f*2.2*rise(0.,.17,v.y)*rise(.5,.3,v.y),(v.y-.9)/.052+f*2.4*rise(.99,.92,v.y)-halo*.4,low);
-  k=max(k,-2.)+uOpen*(8.+9.*soft(p/R*.25).r); // While it opens, the cloud parts in many places.
-  // What hangs low has the light of the valley, what is high the light of the page.
-  float page=max(max(rise(.28,.09,v.y),rise(.9,.96,v.y)),rise(0.,.2,uOpen));
-  c=mix(c,mix(mix(blur,uBank,.65),uPage,rise(.2,.9,k)*mix(.45,1.,page))*shade+fire(halo*uLight*.6),rise(-.25,.6,k));
-  float A=1.-rise(.5,1.6,k)*page;
+  // In the middle of the picture there is neither, unless the cloud is still opening.
+  float k=-2.,A=1.;
+  if(v.y<.4||v.y>.8||uOpen>0.){
+    float R=min(uBox.x*.62,uBox.y*.55),low=step(.5,v.y);
+    t=mix(vec2(p.x+uT*10.,p.y*1.3),vec2(p.x*.5-uT*6.,p.y*1.5),low)/R*1.7;
+    t+=soft(t*.12+uT*.004)*.6;
+    float f=cloud(t),shade=1.+(f-cloud(t+vec2(.02,-.12)))*.9*rise(0.,.1,abs(v.y-.5));
+    k=max(k,mix((.235-v.y)/.13+f*2.2*rise(0.,.17,v.y)*rise(.5,.3,v.y),(v.y-.9)/.052+f*2.4*rise(.99,.92,v.y)-halo*.4,low))
+      +uOpen*(8.+9.*soft(p/R*.25).r); // While it opens, the cloud parts in many places.
+    // What hangs low has the light of the valley, what is high the light of the page.
+    float page=max(max(rise(.28,.09,v.y),rise(.9,.96,v.y)),rise(0.,.2,uOpen));
+    c=mix(c,mix(mix(blur,uBank,.65),uPage,rise(.2,.9,k)*mix(.45,1.,page))*shade+fire(halo*uLight*.6),rise(-.25,.6,k));
+    A=1.-rise(.5,1.6,k)*page;
+  }
   o=vec4((pow(clamp(c,0.,1.),vec3(1./2.2))+(white(gl_FragCoord.xy).x-.5)/255.)*A,A);
   // The lamp over everything. Over cloud and paper its halo is amber, as in the margin.
   vec4 L=vec4(mix(vec3(1.,.98,.74),vec3(.98,.69,.1),rise(0.,.4,y)),rise(1.15,0.,y)*max(uGlow.y,rise(.3,.8,k)));
@@ -306,15 +310,15 @@ out vec2 s;void main(){s=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;gl_Position=vec4(
       }
       gl.linkProgram(program);
       return program;
-    }, program = mine.program = make(SCENE), kit = mine.kit = make(KIT), fence = ext ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-    const done = one => ext ? gl.getProgramParameter(one, ext.COMPLETION_STATUS_KHR) : gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.SIGNALED;
+    }, program = mine.program = make(SCENE), kit = mine.kit = make(KIT);
     gl.flush();
     dress();
-    for (let i = 0; i < 500; i++) {
-      await pause(i || ext ? 20 : 120);
+    // Firefox cannot say whether a program is ready. It gets time for it. The others are asked for ten seconds at most.
+    let asks = 500;
+    do {
+      await pause(ext ? 20 : 600);
       if (mine !== card || gl.isContextLost()) return;
-      if (done(program) && done(kit)) break;
-    }
+    } while (ext && asks-- && ![program, kit].every(one => gl.getProgramParameter(one, ext.COMPLETION_STATUS_KHR)));
     if (![program, kit].every(one => gl.getProgramParameter(one, gl.LINK_STATUS))) return plain();
     gl.useProgram(program);
     ['uA','uB','uD','uN'].forEach((name, i) => gl.uniform1i(gl.getUniformLocation(program, name), i));

@@ -38,10 +38,10 @@ for (const shape of ['wide', 'tall']) {
 // The names of the graphics library are numbers in the end.
 const numbers = { TEXTURE_2D:3553, TEXTURE0:33984, TEXTURE2:33986, RGBA:6408, RED:6403, R8:33321, UNSIGNED_BYTE:5121, REPEAT:10497, CLAMP_TO_EDGE:33071, LINEAR_MIPMAP_LINEAR:9987,
   TEXTURE_MIN_FILTER:10241, TEXTURE_WRAP_S:10242, TEXTURE_WRAP_T:10243, FRAMEBUFFER:36160, COLOR_ATTACHMENT0:36064, TRIANGLES:4, VERTEX_SHADER:35633, FRAGMENT_SHADER:35632, LINK_STATUS:35714,
-  RENDERER:7937, UNMASKED_RENDERER_WEBGL:37446, COMPLETION_STATUS_KHR:37297, SYNC_GPU_COMMANDS_COMPLETE:37143, SYNC_STATUS:37140, SIGNALED:37145 };
+  RENDERER:7937, UNMASKED_RENDERER_WEBGL:37446, COMPLETION_STATUS_KHR:37297 };
 // Shaders: comments and needless spaces go, long names become letters that are free there. The first line keeps its end.
 const letters = { rise:'P', soft:'M', white:'s2', cloud:'b2', strip:'p2', photo:'c2', fire:'V', near:'ee', turn:'T', blur:'C', wide:'W', shade:'j', page:'Z', light:'e1', deep:'p1', hill:'e2',
-  air:'cc', ray:'X', top:'S', far:'f1', low:'r2', fine:'B', halo:'Y', glow:'ll',
+  air:'cc', ray:'X', top:'S', far:'f1', low:'r2', fine:'B', halo:'Y', here:'g0', glow:'ll',
   uAll:'K', uFit:'K[0]', uLens:'K[1]', uLamp:'K[2]', uGlow:'K[3]', uGo:'K[3].w', uT:'K[4].x', uMix:'K[4].y', uFar:'K[4].z', uLod:'K[4].w', uOpen:'K[5].x', uBox:'K[5].zw',
   uAir:'K[6].rgb', uMist:'K[6].w', uBank:'K[7].rgb', uLight:'K[7].w', uPage:'K[8].rgb', uStars:'K[8].w' };
 function free(text) {
