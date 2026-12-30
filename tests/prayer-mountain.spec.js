@@ -2234,3 +2234,87 @@ test('a phone sets aside the words once and never moves a line under the reader'
     await page.evaluate(prayerCompleted, false);
   }
 });
+
+// Compare the actual draws on the same frame. Even a shadow must stop at the
+// photographed jamb. A second render a moment later would also count the lamp.
+function crossing(c) {
+  const proto = WebGL2RenderingContext.prototype;
+  const shots = document.createElement('canvas'), ctx = shots.getContext('2d');
+  const times = [.46, 1.09, 1.58, 1.88, 2.03, 2.16, 2.28, 2.4, 2.52, 2.7, 3, 3.45];
+  shots.width = 4 * 210; shots.height = 3 * 204;
+  let frame, index, data, box;
+  for (const [method, name] of [['drawArrays', 'ground'], ['drawArraysInstanced', 'shadow'], ['drawElementsInstanced', 'robe']]) {
+    const native = proto[method];
+    proto[method] = function (...args) {
+      native.apply(this, args);
+      if (!frame || data[name] || data.robe) return;
+      const W = this.drawingBufferWidth, H = this.drawingBufferHeight;
+      if (name === 'ground') {
+        const program = this.getParameter(this.CURRENT_PROGRAM);
+        const uniform = key => this.getUniform(program, this.getUniformLocation(program, key));
+        const [dx, dy, z, flip] = uniform('uCam'), [sx, sy, ox, oy] = uniform('uCover');
+        const u = (c.x - .5 + dx * (c.d - .36)) * z + .5;
+        const cx = ((flip ? 1 - u : u) - ox) * W / sx;
+        const bottom = ((c.y - .5 + dy * (c.d - .36)) * z + .5 - oy) * H / sy;
+        const w = c.w * W * z / sx, h = c.h * H * z / sy;
+        const side = Math.round(h * 1.37);
+        box = { flip, cx, bottom, w, h, left: Math.round(cx - side / 2), top: Math.round(bottom - h * 1.18), side };
+      }
+      const { left, top, side } = box;
+      const bytes = data[name] = new Uint8Array(side * side * 4);
+      this.readPixels(left, H - top - side, side, side, this.RGBA, this.UNSIGNED_BYTE, bytes);
+      if (name === 'robe') ctx.drawImage(this.canvas, left, top, side, side, index % 4 * 210, Math.floor(index / 4) * 204, 200, 200);
+    };
+  }
+  let now = 100;
+  const sill = 100 + Math.round((.9 + 3.6 * c.slot - 3.7) * 1000);
+  paintWell(now);
+  const rows = times.map((t, n) => {
+    const target = sill + Math.round(t * 1000);
+    while (now + 40 < target) paintWell(now += 40);
+    index = n; data = {}; frame = true;
+    paintWell(now = target); frame = false;
+    const { ground, shadow, robe } = data;
+    const { cx, bottom, w, h, flip, left, top, side } = box;
+    let cloth = 0, shade = 0, spill = 0;
+    for (let k = 0; k < side * side; k++) {
+      const i = 4 * k, body = Math.abs(robe[i] - shadow[i]) > 6, dark = ground[i] - shadow[i] > 6;
+      if (!body && !dark) continue;
+      if (body) cloth++;
+      if (dark) shade++;
+      if (t < 1.08) continue;
+      const x = (left + k % side + .5 - cx) * (flip ? -1 : 1);
+      const y = bottom - (top + side - Math.floor(k / side) - .5);
+      const f = Math.max(0, Math.min(12, y / h * 12)), j = Math.min(11, Math.floor(f));
+      const edge = a => w / 100 * (c.arch[j * 2 + a] * (1 - f + j) + c.arch[j * 2 + a + 2] * (f - j));
+      if (y > h + 1 || x < edge(0) - 1 || x > edge(1) + 1) spill++;
+    }
+    return { t, cloth, shade, spill };
+  });
+  return { rows, image: shots.toDataURL() };
+}
+
+test('the photographed stone covers both the robe and its shadow on either side of the screen', async ({ baseURL }, info) => {
+  test.skip(info.project.name !== 'laptop', 'both directions and viewports on hardware');
+  const ran = await withCard(chromium, baseURL, async page => {
+    await page.addInitScript(stageClock);
+    for (const prefix of ['', '/ar']) for (const [w, h] of [[390, 844], [1366, 768]]) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto(prefix + route);
+      await page.waitForFunction(() => !!window.paintWell);
+      const { rows, image } = await page.evaluate(crossing, projection(w, h).caves[0]);
+      if (process.env.MOUNTAIN_REVIEW) {
+        const name = 'walk-' + (prefix ? 'ar' : 'en') + '-' + w;
+        require('node:fs').writeFileSync(join(process.env.MOUNTAIN_REVIEW, 'images', name + '.png'),
+          Buffer.from(image.split(',')[1], 'base64'));
+        console.log(name, rows);
+      }
+      expect.soft(rows.filter(r => r.spill)).toEqual([]);
+      expect.soft(rows[0].cloth).toBeGreaterThan(50);
+      expect.soft(rows[0].shade).toBeGreaterThan(10);
+      expect.soft(rows.filter(r => r.cloth > 0 && r.cloth < .75 * rows[1].cloth).length).toBeGreaterThan(1);
+      expect.soft(rows.at(-1)).toMatchObject({ cloth: 0, shade: 0 });
+    }
+  });
+  test.skip(!ran, 'hardware WebGL unavailable');
+});
