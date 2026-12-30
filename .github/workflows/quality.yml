@@ -78,7 +78,8 @@ jobs:
     defaults:
       run:
         shell: bash
-    timeout-minutes: 40
+    # Full shards ran 37 to 40 minutes on 30 December 2026 and two were cancelled with every test passing.
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
