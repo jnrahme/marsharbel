@@ -763,11 +763,11 @@
     } catch {}
   });
 
-  let opener = null;
+  let from = {};
   const now = () => (bag.open ? 'bag' : sheet.open ? sheet.dataset.handle : '');
   function go(name) {
     if (name === now()) return;
-    if (!now()) opener = document.activeElement;
+    if (!now()) from = { el: document.activeElement, y: scrollY, hash: location.hash };
     if (!name) { if (history.state?.store) history.back(); else plain(); return; }
     if (sheet.open && name !== 'bag') history.replaceState(history.state, '', `#${name}`); else history.pushState({ store: (history.state?.store || 0) + 1 }, '', `#${name}`);
     route();
@@ -782,7 +782,10 @@
     art?.change(name);
     note('');
     [sheet, bag].forEach(d => { if (d.open && d !== next) shut(d, !next); });
-    if (!next) return;
+    if (!next) { // Chrome would jump first.
+      if (from.hash === location.hash) requestAnimationFrame(() => scrollTo({ top: from.y, behavior: 'instant' }));
+      return;
+    }
     next.classList.remove('is-leaving');
     load();
     if (!next.open) next.showModal();
@@ -803,7 +806,10 @@
       dialog.classList.remove('is-leaving');
       dialog.close();
       if (dialog === sheet) { dropModel(); hold = null; }
-      if (last) (opener?.isConnected && opener !== document.body ? opener : tote()).focus({ preventScroll: true });
+      if (last) {
+        (from.el?.isConnected && from.el !== document.body && from.hash === location.hash ? from.el : tote()).focus({ preventScroll: true });
+        from = {};
+      }
     };
     dialog.classList.add('is-leaving');
     if (dialog === bag) halt();
