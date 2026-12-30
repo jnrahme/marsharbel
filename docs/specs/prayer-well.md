@@ -2,9 +2,17 @@
 
 The mountain illustrates the owner's dream. A visitor first sees water, low light, the rim and an invitation. The figure at the well appears after the visitor chooses Amen at the end of a prayer. The illustration makes no claim about the effect of praying.
 
+## The first view
+
+Only the English and Arabic libraries ask for the mountain through their response headers. The tall and wide AVIFs show the same empty mountainside and crop as the fine WebP. The still picture is independent of WebGL. The camera and the weather come to rest by the fifth second. Flames and walkers keep their own clocks.
+
 ## Visiting a cave
 
 Each of the twelve links on the English mountain has an Arabic counterpart. The language selector and the destination URLs stay the same. Every visible stone arch remains part of its own named link.
+
+`prayer-walk.js` uses thirteen measured pairs of stone edges at each entrance. The monk stops and bows at the threshold, then takes four steps behind the nearer jamb. A fragment of either the habit or its shadow outside the opening is hidden by the same stone. The path at the edge of the tall photograph continues off screen.
+
+A normal visit from the moving scene expands the selected opening over the window in 220 ms. The clipping path starts at the projected doorway, including the crop, depth and reading direction. The navigation timer is independent of animation frames. Losing the renderer hands off the visit immediately. Reduced motion and unenhanced pages use the link directly.
 
 - `app.js` loads `prayer-amen.js` on those prayer routes. Its controls use `prayer-amen.css` and `locales/{en,ar}/prayer-well.json`.
 - The existing prayer keeps its final Amen for anyone reading or listening. A native button follows the last prayer paragraph. Each of the nine days has its own ending on the full novena page. The chaplet and litany each have one.
@@ -29,10 +37,14 @@ The page has no image of the seated figure in its initial markup or preload list
 | Arrival | The sky darkens. One lamp marks the visitor's cave. Light follows the steps down. |
 | 1.57–3.19 s | Light travels once around the rim. Each stone keeps some light. |
 | About 3–6 s | Walkers pause. Lamps answer in order. Shafts of light, dust and a few blossoms rise. |
-| 5.33–7.32 s | The opaque outline appears. Details of the robe, beard and face return as the gold subsides. |
+| 5.33–7.06 s | The front stones cover the umber outline. A soft gold edge gives way to the painted habit and face between 6.16 and 7.06 s. |
 | 7–9.75 s | The hand rises. Light travels across stone, paths and foliage. |
 | 8.15 s | The verse appears and a polite live region reads it. |
 | 10 s onward | The replay button appears. The verse remains until the visitor leaves or the local day changes. |
+
+The same foreground rim covers both the beam and the painted figure. Rock and leaves share the widening cone of light. Where the beam crosses a name its ink recedes from 3.5 to 3.8 s and returns from 7.6 to 8.2 s. Its link and accessible name remain in place.
+
+On arrival the verse and replay control reserve their final space before the first glow. A completion from another open tab waits while someone reads lower on the page. Returning to the top lets the words take their space. The page never scrolls to compensate for an arriving verse.
 
 A new completion starts a new moment. A repeat visit on the same day opens on the peaceful end. Replay keeps the verse and keyboard focus. Scrolling away during the moment completes it. A stopped renderer, reduced motion, forced colors, data saving or missing WebGL gives the appropriate still and no replay animation. With scripting disabled the well stays empty and the verse is plain text below the caves. Printing omits the artwork.
 

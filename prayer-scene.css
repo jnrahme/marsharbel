@@ -54,14 +54,9 @@
   .pv-stage.is-live .pv-canvas { opacity: 1; transition: opacity .45s ease-out; }
   .pv-stage.is-held .pv-canvas { opacity: 1; object-fit: contain; background: #312318; }
   @media (scripting: enabled) {
-    .pv-stage:not([data-frame]) { background: radial-gradient(ellipse at 50% 68%, #63442a, #312318 75%); }
-    .pv-stage:not([data-frame]) .pv-art { visibility: hidden; }
-    .pv-stage:not([data-frame]) .pv-cave {
-      border-radius: 24px;
-      box-shadow: inset 0 0 0 1px #ffe2aa59;
-      & i { opacity: 0; }
-      & span::before { display: none; }
-    }
+    .pv-picture { background: var(--first, url(/media/prayer/valley-first-wide.avif)) 50% calc(var(--ay) * 100%) / cover; }
+    .pv-stage:not([data-frame]) :is(.pv-plate,.pv-still-rim,.pv-still-saint) { opacity: 0; }
+    .pv-stage.can-fade .pv-plate { transition: opacity .38s; }
     .pv-stage.is-waiting { padding-top: var(--sc-top, 60px); }
     .pv-stage.is-waiting:not([data-frame]) :is(.pv-art, i) { display: none; }
   }
@@ -93,7 +88,7 @@
     width: calc(var(--rimw) * var(--w));
     height: calc(var(--rimh) * var(--h));
   }
-  [dir="rtl"] :is(.pv-plate, .pv-still-rim img) { transform: scaleX(-1); }
+  [dir="rtl"] :is(.pv-picture, .pv-still-rim img) { transform: scaleX(-1); }
 
   .pv-head {
     position: relative; z-index: 4;
@@ -170,7 +165,7 @@
     mix-blend-mode: screen;
   }
   .pv-pool:dir(rtl) { translate: 50% -96%; }
-  .pv-stage[data-well=peace] :is(.pv-plate,.pv-still-rim) { filter: brightness(.62) saturate(.67); }
+  .pv-stage[data-well=peace] :is(.pv-picture,.pv-still-rim) { filter: brightness(.62) saturate(.67); }
   .pv-blessing {
     position: relative; z-index: 4;
     max-width: 38rem; margin: 12px auto; padding: 8px 16px;
@@ -265,7 +260,7 @@
     .pv-wide-only { display: none; }
   }
   @media (max-width: 480px), (max-width: 1087px) and (orientation: portrait) {
-    .pv-stage { --art-height: calc(100vw + 96px); }
+    .pv-stage { --art-height: calc(100vw + 96px); --first: url(/media/prayer/valley-first-tall.avif); }
     .pv-stage:not([data-frame]) {
       --ar: .56280; --ay: .86;
       --rx: .44633; --rfy: .87919; --ch: .28;
@@ -284,10 +279,10 @@
           .pv-stage { --art-height: min(177.68vw, max(100vw + 12rem, 92svh)); }
         }
         .pv-stage:not(.is-waiting) {
-          &[data-frame] { background: #f4ede1; }
+          background: #f4ede1;
           .pv-art { mask-image: linear-gradient(black calc(100% - 32px), transparent); }
           .pv-blessing { margin-block: -20px 0; padding-top: 18px; color: #493116; }
-          &[data-well] { background: #17161c; }
+          &[data-well] { background: radial-gradient(ellipse 43% 9rem at 45% var(--art-height),#543820,#17161c); }
           &[data-well] .pv-blessing { color: #fff1ce; }
           .share-status:not(:empty) { margin-bottom: 32px; }
           .pv-head {

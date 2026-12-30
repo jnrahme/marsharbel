@@ -1,8 +1,8 @@
 {
   "version": 1,
   "master": "prayer-library.html",
-  "masterSha256": "7279bae4a86e01b7b8deff95dc8452bc45d78afbdc7a3ab3b96fcce48cbe62c6",
-  "sourceRevision": "The well after the prayer (owner, 2026-12-29)",
+  "masterSha256": "362f27283f290188baeea0d4fbc0ab6511d292788a9b91bdeab54e27900e475a",
+  "sourceRevision": "First picture of the mountain (owner, 2026-12-30)",
   "bindings": [
     {
       "key": "prayer-library.title",

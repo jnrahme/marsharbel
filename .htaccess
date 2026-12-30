@@ -167,6 +167,9 @@ RewriteRule ^(.+?)/?$ $1.html [L]
   <IfModule mod_setenvif.c>
     SetEnvIf Request_URI "^/(?:(?:ar|de|en|es|fr|it|pl|pt|ru)/)?(?:22-chislo-mesyaca|22-dnia-miesiaca|22-du-mois|22nd-of-the-month|der-22-des-monats|el-22-de-cada-mes|il-22-del-mese|o-dia-22-do-mes|gebete|lebanese-mountain-prayers|litany-of-saint-charbel|modlitwy|molitvy|neuvaine|novena|novene|nowenna|oraciones|oracoes|powerful-secret-prayers|prayers|preghiere|prieres|rosary|rosary-(?:intro|minibook|prayer-coach|visual-guide)|saint-charbel-(?:chaplet|novena(?:-day-[1-9])?|prayers|prayer-request|prayer-for-[a-z-]+)|terco-da-batalha|(?!daily-)[a-z-]+-prayer)(?:\.html)?$" prayer_room
     SetEnvIf Request_URI "^/en/(?:novena|rosary)(?:\.html)?$" !prayer_room
+    SetEnvIf Request_URI "^/(?:ar/)?prayer-library(?:\.html)?$" prayer_mountain
+    Header add Link "</media/prayer/valley-first-wide.avif>; rel=preload; as=image; type=image/avif; media=\"(width > 1087px), (width > 480px) and (orientation: landscape)\"" env=prayer_mountain
+    Header add Link "</media/prayer/valley-first-tall.avif>; rel=preload; as=image; type=image/avif; media=\"(max-width: 480px), (max-width: 1087px) and (orientation: portrait)\"" env=prayer_mountain
     Header add Link "</media/prayer/cave-wide.webp>; rel=preload; as=image; type=image/webp; media=\"(min-width: 37.5em), (min-aspect-ratio: 1/1)\"" env=prayer_room
     Header add Link "</media/prayer/cave-tall.webp>; rel=preload; as=image; type=image/webp; media=\"(max-width: 37.49em) and (max-aspect-ratio: 999/1000)\"" env=prayer_room
   </IfModule>

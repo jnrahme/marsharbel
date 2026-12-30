@@ -140,20 +140,30 @@ void main(){
     function frame(scale) {
       const sides = [[], []];
       c.arch.forEach((value, i) => {
-        const px = x + (flip ? -1 : 1) * width * scale * value / 100;
-        const py = y + height * scale * (.5 - floor(i / 2) / 12);
+        const px = 64 + x + (flip ? -1 : 1) * width * scale * value / 100;
+        const py = 64 + y + height * scale * (.5 - floor(i / 2) / 12);
         sides[i % 2].push(px + 'px ' + py + 'px');
       });
       return { clipPath: 'polygon(' + sides[0].concat(sides[1].reverse()).join() + ')' };
     }
-    const dark = document.createElement('div');
+    // Once close to the rock the eye can no longer resolve its sharp edge.
+    // Blur the clipped shape, leaving the page and the first frame untouched.
+    const layer = document.createElement('div'), dark = document.createElement('div');
+    layer.setAttribute('aria-hidden', 'true');
+    layer.style.cssText = 'position:fixed;inset:-64px;z-index:2147483647;pointer-events:none';
     dark.className = 'pv-passage';
-    dark.setAttribute('aria-hidden', 'true');
-    dark.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#100c09';
+    dark.style.cssText = 'position:absolute;inset:0;pointer-events:auto;background:#100c09';
     const end = max(5 * (innerWidth + abs(x)) / width, 3 * (innerHeight + abs(y)) / height);
     dark.animate([frame(1), frame(end)], { duration: 220, easing: 'cubic-bezier(.6,0,.84,.28)', fill: 'both' });
-    document.body.append(dark);
-    return dark;
+    layer.animate([
+      { filter: 'blur(0)', background: '#100c0900' },
+      { offset: .34, filter: 'blur(5px)', background: '#100c0920' },
+      { offset: .72, filter: 'blur(36px)', background: '#100c09ad' },
+      { filter: 'blur(0)', background: '#100c09' }
+    ], 220);
+    layer.append(dark);
+    document.body.append(layer);
+    return layer;
   }
   return { shad: SHAD, monk: MONK, walk, trace, enter };
 };

@@ -19,10 +19,24 @@ test.beforeEach(async ({ context }) => local(context));
 test('the initial picture, script and stylesheet stay within budget', () => {
   expect(statSync(file('media/prayer/valley-wide.webp')).size).toBeLessThan(195000);
   expect(statSync(file('media/prayer/valley-tall.webp')).size).toBeLessThan(146370);
+  const config = readFileSync(file('.htaccess'), 'utf8');
+  const rules = [...config.matchAll(/SetEnvIf Request_URI "([^"]+)" (!?)prayer_mountain/g)];
+  const links = [...config.matchAll(/Header add Link (".*") env=prayer_mountain/g)].map(m => JSON.parse(m[1]));
+  expect(links).toHaveLength(2);
+  for (const shape of ['wide', 'tall']) {
+    const path = 'media/prayer/valley-first-' + shape + '.avif';
+    expect(statSync(file(path)).size).toBeLessThanOrEqual(shape === 'wide' ? 28000 : 16000);
+    expect(links.some(s => s.startsWith('</' + path + '>; rel=preload; as=image; type=image/avif;'))).toBe(true);
+  }
+  for (const path of [route, '/ar' + route, '/ar' + route + '.html', route + '.html', '/prayers', '/novena', '/ar/novena']) {
+    const applies = rules.reduce((on, [, pattern, off]) => new RegExp(pattern).test(path) ? !off : on, false);
+    expect(applies, path).toBe(path.includes(route));
+  }
   for (const lang of ['', 'ar/']) {
     const html = readFileSync(file(lang + 'prayer-library.html'), 'utf8');
-    const preload = html.match(/<link [^>]*valley-tall\.webp[^>]*>/)?.[0];
+    const preload = html.match(/<link [^>]*valley-first-tall\.avif[^>]*>/)?.[0];
     expect(preload).toContain('rel="preload"');
+    expect(html.match(/<img [^>]*loading="lazy"[^>]*valley-wide(?:-rim)?\.webp/g)).toHaveLength(2);
     expect(preload).toContain('media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)"');
   }
   const initial = ['prayer-scene.js', 'prayer-scene.css', 'prayer-well.js', 'prayer-walk.js'];
@@ -168,10 +182,10 @@ for (const lang of ['en', 'ar']) for (const percent of [100, 200]) {
     for (const [width, height] of sizes) {
       if (info.project.name === 'phone' && width > 480) continue;
       await page.setViewportSize({ width, height });
-      await page.waitForFunction(() => {
+      await page.waitForFunction(({ width, mode }) => {
         const stage = document.querySelector('.pv-stage');
-        return !stage.matches('.is-waiting') && stage.dataset.frame === (innerWidth <= 480 || (innerWidth <= 1087 && innerHeight >= innerWidth) ? 'tall' : 'wide');
-      }, null, { timeout: 5000 });
+        return innerWidth === width && !stage.matches('.is-waiting') && stage.dataset.frame === mode;
+      }, { width, mode: projection(width, height).mode }, { timeout: 5000 });
       await page.evaluate(async () => {
         await Promise.all([...document.querySelectorAll('.pv-art img')].map(i => i.decode()));
         await document.fonts.ready;
@@ -387,6 +401,7 @@ for (const reason of ['forced', 'reduced', 'save']) {
     await expect(page.locator('.pv-still-saint')).toHaveCount(0);
     await expect(page.locator('.pv-pool')).toBeVisible();
     await expect(page.locator('.pv-verse')).toBeHidden();
+    await expect(page.locator('.pv-plate')).not.toHaveCSS('transition-property', 'opacity');
     await page.evaluate(prayerCompleted, true);
     await expect(page.locator('.pv-still-saint')).toBeVisible();
     if (reason === 'reduced') await visibleSaint(page);
@@ -555,9 +570,18 @@ test('a decoded photograph still waits for the page load', async ({ page }) => {
   await page.addInitScript(instrument);
   let release;
   const held = new Promise(resolve => { release = resolve; });
-  await page.route('**/valley-*-rim.webp', async r => { await held; await r.continue(); });
+  // The two sharp layers start lazily and do not block window.load. Hold
+  // an independent eager resource so the page really is still interactive.
+  await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+    const img = new Image();
+    img.hidden = true;
+    img.src = '/media/prayer/valley-wide-rim.webp?hold-load';
+    document.body.append(img);
+  }));
+  await page.route('**/valley-wide-rim.webp?hold-load', async r => { await held; await r.continue(); });
   try {
     await page.goto(route, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', /tall|wide/);
     await page.locator('.pv-plate').evaluate(i => i.decode());
     await still(page);
     expect(await page.evaluate(() => [document.readyState, card.links])).toEqual(['interactive', 0]);
@@ -590,7 +614,7 @@ test('an undecoded plate and an offscreen opening delay scene requests', async (
   await page.locator('.pv-cave').first().focus();
   expect(requests.filter(url => url.includes('mouth-'))).toEqual([]);
   const plate = await page.locator('.pv-plate').evaluate(i => [i.fetchPriority, performance.getEntriesByName(i.currentSrc).length]);
-  expect(plate).toEqual(['high', 1]);
+  expect(plate).toEqual(['low', 1]);
 });
 
 test('hidden startup never draws and entry uses only the selected photograph', async ({ page }) => {
@@ -771,10 +795,13 @@ for (const resource of ['plate', 'rim', 'script']) {
         .evaluateAll(els => els.map(el => el.getBoundingClientRect().toJSON()));
       const before = await geometry();
       await expect(page.locator('.pv-head h1')).toBeInViewport();
-      await expect(page.locator('.pv-art')).toHaveCSS('visibility', 'hidden');
+      await expect(page.locator('.pv-art')).toBeVisible();
+      await expect(page.locator('.pv-plate')).toHaveCSS('opacity', '0');
+      const first = await page.locator('.pv-picture').evaluate(p => getComputedStyle(p).backgroundImage);
+      expect(first).toContain('valley-first-' + (width === 390 ? 'tall' : 'wide') + '.avif');
       const ground = await slope(page);
       const red = ground.filter((_, i) => i % 3 === 0).sort((a, b) => a - b);
-      expect(red[Math.floor(red.length / 2)], 'warm ground behind the links').toBeGreaterThan(50);
+      expect(red[Math.floor(red.length * .95)] - red[Math.floor(red.length * .05)], 'visible mountain detail').toBeGreaterThan(40);
       const healing = page.locator('[data-tall="T03"]');
       await healing.click({ trial: true });
       if (resource === 'script') {
@@ -783,9 +810,9 @@ for (const resource of ['plate', 'rim', 'script']) {
         await expect(page).toHaveURL(url);
       } else {
         await page.evaluate(() => releaseLayer());
-        await expect(page.locator('.pv-art')).toBeVisible();
+        await expect(page.locator('.pv-plate')).toHaveCSS('opacity', '1');
         expect(await geometry()).toEqual(before);
-        expect(difference(ground, await slope(page)), 'still photograph paints').toBeGreaterThan(15);
+        expect(difference(ground, await slope(page)), 'same crop and tones as the sharp picture').toBeLessThan(13);
       }
     }
   });
@@ -876,6 +903,15 @@ test('the moving scene in Firefox and WebKit agrees with Chromium on a phone and
 for (const path of [route, '/ar' + route]) {
   test('visible second choice wins during rotation and Back clears the trip ' + path, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
+    // A rotation and the second tap both happen before the navigation
+    // deadline. Keep that interval independent of the automation host's load.
+    await page.addInitScript(() => {
+      const schedule = window.setTimeout;
+      let expired;
+      window.addEventListener('click', () => { if (expired) expired(); });
+      window.setTimeout = (fn, ms, ...args) => fn.name === 'travel'
+        ? schedule(() => { expired = fn; }, ms) : schedule(fn, ms, ...args);
+    });
     await running(page, path);
     const [first, second] = await page.locator('.pv-cave').evaluateAll(as => as.slice(0, 2).map(a => a.href));
     const visits = [];
@@ -901,7 +937,7 @@ for (const path of [route, '/ar' + route]) {
       if (method === page.mouse) await method.click(x, y);
       else await method.tap(x, y);
       await expect.poll(() => visits).toEqual([second]);
-      await page.waitForTimeout(940);
+      await page.waitForTimeout(300);
       expect(visits).not.toContain(first);
       deliver();
       await page.waitForURL(second);
@@ -2054,7 +2090,9 @@ test('the shared motion switch releases the blessing and Play returns to peace',
   await waitingWell(page);
   await page.evaluate(() => card.step(4900));
   await expect(page.locator('.pv-verse')).toBeHidden();
+  await expect(page.locator('.pv-plate')).toHaveCSS('transition-property', 'opacity');
   await page.evaluate(() => calm(true));
+  await expect(page.locator('.pv-plate')).not.toHaveCSS('transition-property', 'opacity');
   await expect(page.locator('.pv-canvas')).toHaveCount(0);
   await expect(page.locator('.pv-still-saint')).toBeVisible();
   await expect(page.locator('.pv-verse')).toBeVisible();
@@ -2314,6 +2352,122 @@ test('the photographed stone covers both the robe and its shadow on either side 
       expect.soft(rows[0].shade).toBeGreaterThan(10);
       expect.soft(rows.filter(r => r.cloth > 0 && r.cloth < .75 * rows[1].cloth).length).toBeGreaterThan(1);
       expect.soft(rows.at(-1)).toMatchObject({ cloth: 0, shade: 0 });
+    }
+  });
+  test.skip(!ran, 'hardware WebGL unavailable');
+});
+
+test('the server hint and both layers select one crop at every boundary', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'both shapes in a single session');
+  const links = [...readFileSync(file('.htaccess'), 'utf8').matchAll(/Header add Link (".*") env=prayer_mountain/g)]
+    .map(m => JSON.parse(m[1])).map(line => [line.match(/<([^>]+)>/)[1], line.match(/media="([^"]+)"/)[1]]);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(route);
+  for (const [width, height] of [[320, 568], [480, 320], [481, 320], [481, 481], [820, 1180], [1087, 1200], [1088, 1200], [1366, 768]]) {
+    const mode = projection(width, height).mode;
+    await page.setViewportSize({ width, height });
+    await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', mode);
+    const first = '/media/prayer/valley-first-' + mode + '.avif';
+    await expect.poll(() => page.evaluate(links => {
+      const picture = document.querySelector('.pv-picture');
+      return { width: innerWidth, height: innerHeight,
+        hints: links.filter(([, m]) => matchMedia(m).matches).map(([url]) => url),
+        paint: getComputedStyle(picture).backgroundImage,
+        sharp: new URL(picture.querySelector('img').currentSrc).pathname };
+    }, links)).toEqual({ width, height, hints: [first], paint: expect.stringContaining(first),
+      sharp: '/media/prayer/valley-' + mode + '.webp' });
+  }
+  await page.route('**/valley-first-*', r => r.abort());
+  await page.reload();
+  await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', 'wide');
+  await expect(page.locator('.pv-plate')).toHaveCSS('opacity', '1');
+  expect(await page.locator('.pv-plate').evaluate(img => img.naturalWidth)).toBe(1536);
+});
+
+// Sample the image before and after both parts of the figure are drawn. Use
+// the alpha of the original, independent photograph of the foreground stones.
+function foreground(rimBox) {
+  const mask = document.querySelector('.pv-still-rim img');
+  const canvas = document.createElement('canvas');
+  const mw = canvas.width = mask.naturalWidth, mh = canvas.height = mask.naturalHeight;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(mask, 0, 0);
+  const stone = ctx.getImageData(0, 0, mw, mh).data;
+  const proto = WebGL2RenderingContext.prototype, draw = proto.drawArrays;
+  let before, after, cut, left, top, width, height;
+  proto.drawArrays = function (...args) {
+    const program = this.getParameter(this.CURRENT_PROGRAM);
+    const at = key => this.getUniformLocation(program, key);
+    if (!at('uRect')) return draw.apply(this, args);
+    const W = this.drawingBufferWidth, H = this.drawingBufferHeight;
+    if (!before) {
+      const [x0, y0, w, h] = rimBox;
+      const [dx, dy, z, mirror] = this.getUniform(program, at('uCam'));
+      const [sx, sy, ox, oy] = this.getUniform(program, at('uCover'));
+      const d = this.getUniform(program, at('uSun'))?.[3] || .36;
+      const x = ((x0 - .5 + dx * (d - .36)) * z + .5 - ox) * W / sx;
+      const y = ((y0 - .5 + dy * (d - .36)) * z + .5 - oy) * H / sy;
+      const rw = w * z * W / sx, rh = h * z * H / sy;
+      left = Math.floor(mirror ? W - x - rw : x);
+      top = Math.floor(y - 1.8 * rh);
+      width = Math.floor(rw);
+      height = Math.min(H - top, Math.floor(2.65 * rh));
+      cut = (px, py) => {
+        const u = ((mirror ? W - px : px) - x) * mw / rw;
+        const v = (py - y) * mh / rh;
+        // A bilinear sample is on solid stone only if all four contributing
+        // texels are opaque. A single nearest texel includes the antialiased edge.
+        const i = Math.floor(u - .5), j = Math.floor(v - .5);
+        const opaque = k => stone[4 * k + 3] > 251, k = j * mw + i;
+        return i >= 0 && j >= 0 && i + 1 < mw && j + 1 < mh &&
+          opaque(k) && opaque(k + 1) && opaque(k + mw) && opaque(k + mw + 1);
+      };
+    }
+    const sample = () => {
+      const bytes = new Uint8Array(width * height * 4);
+      this.readPixels(left, H - top - height, width, height, this.RGBA, this.UNSIGNED_BYTE, bytes);
+      return bytes;
+    };
+    before ??= sample();
+    draw.apply(this, args);
+    after = sample();
+  };
+  try { paintWell(6930); } finally { proto.drawArrays = draw; }
+  let stones = 0, spill = 0, dark = 0, gold = 0, bright = 0;
+  for (let p = 0; p < width * height; p++) {
+    const i = p * 4, r = after[i], g = after[i + 1], b = after[i + 2];
+    if (cut(left + p % width + .5, top + height - Math.floor(p / width) - .5)) {
+      stones++;
+      if (Math.abs(r - before[i]) > 6) spill++;
+      if (r > 245 && g > 230 && b > 185) bright++;
+    } else if (before[i] > 182 && before[i] - r > 55) {
+      if (r >= 18 && r < 45 && r > g && g > b) dark++;
+      if (r > 66 && r > g + 12 && g > b + 10) gold++;
+    }
+  }
+  return { stones, spill, bright, dark, gold };
+}
+
+test('the beam preserves stone detail and curls around an opaque umber figure behind the rim', async ({ baseURL }, info) => {
+  test.skip(info.project.name !== 'laptop', 'compare hardware pixels at phone and laptop sizes');
+  const ran = await withCard(chromium, baseURL, async page => {
+    await page.addInitScript(stageClock);
+    await page.addInitScript(prayerCompleted, true);
+    for (const [w, h] of [[390, 844], [1366, 768]]) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto(route);
+      await page.waitForFunction(() => {
+        if (!window.paintWell || window.times.length !== 9) return false;
+        paintWell(1000); paintWell(1001);
+        return window.__VALLEY_STATE__.well > 0;
+      });
+      const pixels = await page.evaluate(foreground, require('../media/prayer/valley-data.json')[projection(w, h).mode].rimBox);
+      if (process.env.MOUNTAIN_REVIEW) console.log('front stones', w, pixels);
+      expect.soft(pixels.stones).toBeGreaterThan(1000);
+      expect.soft(pixels.spill).toBe(0);
+      expect.soft(pixels.bright / pixels.stones).toBeLessThan(.02);
+      expect.soft(pixels.dark).toBeGreaterThan(200);
+      expect.soft(pixels.gold).toBeGreaterThan(40);
     }
   });
   test.skip(!ran, 'hardware WebGL unavailable');

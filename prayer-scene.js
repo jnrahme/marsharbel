@@ -20,6 +20,9 @@
   const media = matchMedia(plate.previousElementSibling.media);
   const shape = () => media.matches ? 'tall' : 'wide';
   const sources = [plate, rim].map(img => {
+    // Only the small first view competes with the render-blocking CSS.
+    // Explicitly start both fine layers before decode, including in Gecko.
+    img.loading = 'eager';
     const source = img.previousElementSibling;
     if (media.matches) source.media = 'all';
     else source.remove();
@@ -178,7 +181,9 @@ void main(){
   // A stop disposes one renderer completely. Photo selection and the
   // prayer receipt outlive it, including when the visitor chooses Play.
   function sync() {
-    if (isCalm() || saveData()) {
+    const still = isCalm() || saveData();
+    stage.classList.toggle('can-fade', !still);
+    if (still) {
       scene?.stop();
       scene = null;
       well.stop();

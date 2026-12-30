@@ -89,11 +89,11 @@
   }
 }
   </script>
-  <link rel="preload" as="image" href="/media/prayer/valley-tall.webp" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" fetchpriority="high" />
+  <link rel="preload" as="image" href="/media/prayer/valley-first-tall.avif" type="image/avif" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" fetchpriority="high" />
   <link rel="preload" href="./media/fonts/cormorant-garamond-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./media/fonts/manrope-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./styles.css?v=20261229-4" />
-  <link rel="stylesheet" href="/prayer-scene.css?v=20261229-7" />
+  <link rel="stylesheet" href="/prayer-scene.css?v=20261230-8" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/prayer-library" />
   <link rel="alternate" hreflang="en" href="https://marsharbel.com/prayer-library" />
@@ -190,12 +190,12 @@
           <div class="pv-art">
             <picture class="pv-picture">
               <source media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" srcset="/media/prayer/valley-tall.webp" width="624" height="1109" />
-              <img class="pv-plate" src="/media/prayer/valley-wide.webp" alt="A Lebanese mountainside at dusk dotted with small stone-framed prayer caves connected by winding paths, and a low stone ring on the terrace" width="1536" height="864" fetchpriority="high" decoding="async" />
+              <img class="pv-plate" loading="lazy" src="/media/prayer/valley-wide.webp" alt="A Lebanese mountainside at dusk dotted with small stone-framed prayer caves connected by winding paths, and a low stone ring on the terrace" width="1536" height="864" fetchpriority="low" decoding="async" />
             </picture>
             <div class="pv-pool" aria-hidden="true"></div>
             <picture class="pv-still-rim" aria-hidden="true">
               <source media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" srcset="/media/prayer/valley-tall-rim.webp" width="475" height="124" />
-              <img src="/media/prayer/valley-wide-rim.webp" alt="" width="497" height="109" decoding="async" />
+              <img loading="lazy" src="/media/prayer/valley-wide-rim.webp" alt="" width="497" height="109" decoding="async" />
             </picture>
             <div class="pv-scrim" aria-hidden="true"></div>
             <svg class="pv-veil" aria-hidden="true" width="0" height="0" focusable="false">
@@ -776,8 +776,8 @@
   <script defer src="/locale-routes.js"></script>
   <script defer src="./translate.js?v=20260922-1"></script>
   <script defer src="prayer-finder.js?v=20261229-4"></script>
-  <script defer src="/prayer-well.js?v=20261229-7"></script>
-  <script defer src="/prayer-scene.js?v=20261229-7"></script>
+  <script defer src="/prayer-well.js?v=20261230-8"></script>
+  <script defer src="/prayer-scene.js?v=20261230-8"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
   <script defer src="share.js?v=20261229-5" data-share-mode="page"></script>
 <script defer src="/same-page-manifest.js"></script>
