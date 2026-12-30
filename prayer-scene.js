@@ -267,7 +267,7 @@ void main(){
   if(uCam.w>.5&&uAnim.y<.5){
     col=mix(col,vec3(.12,.09,.07),.86*(1.-textureLod(uTex,vT-vec2(.035,0.),3.).a));
     col=mix(col,vec3(.88,.61,.32),.7*(1.-textureLod(uTex,vT+vec2(.012,0.),3.).a));
-  }
+  }else if(uCam.w>.5)col*=1.-.6*rise(.32,.4,vY)*rise(.56,.4,vT.x);
   o=vec4(clamp(col,0.,1.),a);
 }`
   ];

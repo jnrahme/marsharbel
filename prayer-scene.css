@@ -222,7 +222,7 @@
         .pv-stage .pv-cave[data-wide="W01"] { --u: .855; --v: .927; }
         .pv-stage .pv-cave[data-wide="W02"] { --u: .559; --v: .667; --a: -50%; }
         .pv-stage .pv-cave[data-wide="W03"] { --v: .532; }
-        .pv-stage .pv-cave[data-wide="W04"] { --u: .699; --v: .622; }
+        .pv-stage .pv-cave[data-wide="W04"] { --v: .622; inset-inline-start: max(63vw, 55.9vw + 6.25em); }
         .pv-stage .pv-cave[data-wide="W05"] { --v: .604; }
       }
       @container valley (31em <= width < 54em) {

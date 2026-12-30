@@ -178,7 +178,7 @@ for (const prefix of ['', '/ar']) {
           await document.fonts.ready;
           scrollTo({ top: 0, behavior: 'instant' });
         }, scale);
-        await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', width > 480 ? 'wide' : 'tall');
+        await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', width > 1087 ? 'wide' : 'tall');
         if (scale === 200) await trigger.evaluate(el => {
           scrollBy({ top: el.getBoundingClientRect().bottom - innerHeight + 1, behavior: 'instant' });
         });
@@ -295,7 +295,10 @@ test.describe('landscape sharing', () => {
           scrollBy({ top: el.getBoundingClientRect().top - y, behavior: 'instant' });
         }, top);
         const rect = await trigger.boundingBox();
-        expect(Math.abs(rect.y - top)).toBeLessThan(1);
+        // The short-screen heading comes first, so the available scroll can be less.
+        expect(rect.y).toBeLessThanOrEqual(top + 1);
+        expect(rect.y).toBeGreaterThanOrEqual(0);
+        if (rect.y < top - 1) expect(await page.evaluate(() => scrollY)).toBe(0);
         await trigger.tap();
         const dialog = page.getByRole('dialog').filter({ has: page.locator('.share-copy') });
         await expect(dialog).toBeInViewport({ ratio: .999 });

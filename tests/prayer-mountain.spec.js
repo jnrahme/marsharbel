@@ -6,7 +6,8 @@ const { join } = require('node:path');
 const file = name => join(__dirname, '..', name);
 const route = '/prayer-library';
 const sizes = [[320, 568], [360, 740], [390, 844], [430, 932], [480, 860], [481, 860], [680, 960],
-  [681, 960], [768, 1024], [820, 1180], [1024, 768], [1100, 620], [1366, 768], [1920, 1080]];
+  [681, 960], [600, 960], [768, 1024], [820, 1180], [834, 1194], [912, 1368], [1024, 1366],
+  [844, 390], [768, 600], [900, 600], [1024, 768], [1100, 620], [1366, 768], [1920, 1080]];
 test.use({ serviceWorkers: 'block' });
 
 async function local(context) {
@@ -22,7 +23,7 @@ test('the initial picture, script and stylesheet stay within budget', () => {
     const html = readFileSync(file(lang + 'prayer-library.html'), 'utf8');
     const preload = html.match(/<link [^>]*valley-tall\.webp[^>]*>/)?.[0];
     expect(preload).toContain('rel="preload"');
-    expect(preload).toContain('media="(max-width: 480px)"');
+    expect(preload).toContain('media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)"');
   }
   expect(gzipSync(readFileSync(file('prayer-scene.js'))).length).toBeLessThan(13000);
   expect(gzipSync(readFileSync(file('prayer-scene.css'))).length).toBeLessThan(4096);
@@ -35,15 +36,17 @@ function coveredTrails({ ar, caves }) {
   const art = document.querySelector('.pv-art').getBoundingClientRect();
   const h = Math.max(art.width / ar, art.height);
   const dir = document.dir === 'rtl' ? -1 : 1;
-  const top = art.top + (art.height - h) * (innerWidth <= 480 ? .86 : 1);
+  const top = art.top + (art.height - h) * (ar < 1 ? .86 : 1);
   const names = [...document.querySelectorAll('.pv-cave span')].filter(e => e.offsetWidth)
     .map(e => [e.textContent, e.getBoundingClientRect()]);
   const hits = new Set();
   for (const c of caves) {
-    const height = .87 * c.h * h * 1.045;
+    const adult = .87 * c.h * h * 1.045;
     for (let i = 1; i < c.path.length; i++) {
       const a = c.path[i - 1], b = c.path[i];
       for (let j = 0; j <= 8; j++) {
+        const t = Math.min(1, 2.5 * (i - 1 + j / 8) / (c.path.length - 1));
+        const height = adult * (1 - (1 - (c.start || 1)) * (1 - t));
         const x = art.width / 2 + dir * (a[0] + (b[0] - a[0]) * j / 8 - .5) * 1.045 * h * ar;
         const y = top + h * (.5 + (a[1] + (b[1] - a[1]) * j / 8 - .5) * 1.045);
         for (const [name, r] of names) {
@@ -68,16 +71,20 @@ function measure(open) {
   const heading = $('.pv-head'), links = [...document.querySelectorAll('.pv-cave')].filter(e => e.offsetWidth);
   const overlay = getComputedStyle(heading).position === 'absolute';
   const phone = innerWidth <= 480;
+  const tall = phone || (innerWidth <= 1087 && innerHeight >= innerWidth);
   const scale = parseFloat(getComputedStyle($('.prayer-valley')).fontSize);
-  const intended = innerHeight >= 560 && (innerWidth / scale >= 68 || (phone && innerWidth / scale >= 19));
+  const intended = innerHeight >= 560 && (tall || innerWidth >= 896) && innerWidth / scale >= (tall ? 18.5 : 31);
   if (overlay !== intended) problems.push('wrong layout');
-  if (links.length !== (phone ? 6 : overlay ? 7 : 12)) problems.push('missing caves');
-  if (phone && overlay) {
+  if (links.length !== (tall ? 6 : overlay ? 7 : 12)) problems.push('missing caves');
+  const typography = new Set([...document.querySelectorAll('.pv-head h1,.kicker,.pv-head button,.pv-cave,summary,.pv-verse,.pv-verse cite,.pv-caption')]
+    .filter(e => e.closest('.prayer-valley') && e.offsetWidth).map(e => parseFloat(getComputedStyle(e).fontSize)));
+  if (typography.size > 4 || Math.min(...typography) < 13) problems.push(['type scale', ...typography]);
+  if (tall && overlay) {
     const healing = box($('[data-tall="T03"]'));
     const inset = document.dir === 'rtl' ? art.right - healing.right : healing.left - art.left;
     if (inset < art.width * .05 || inset > art.width * .09) problems.push('Healing detached from its arch');
   }
-  if (!photo.naturalWidth || !photo.currentSrc.endsWith(phone ? 'tall.webp' : 'wide.webp')) problems.push('plate');
+  if (!photo.naturalWidth || !photo.currentSrc.endsWith(tall ? 'tall.webp' : 'wide.webp')) problems.push('plate');
   if (art.height < 220 || art.width < innerWidth - 1 || stage.height < art.height || box($('.pv-caption')).top < box($('.pv-stage')).bottom - 1) problems.push('collapsed stage');
   if (document.documentElement.scrollWidth > innerWidth + 1) problems.push('page overflow');
   if ($('.pv-verse').checkVisibility() !== open) problems.push('verse');
@@ -93,7 +100,7 @@ function measure(open) {
   const boxes = [['saint', body]];
   if (body.top < art.top || body.left < 0 || body.right > innerWidth || body.bottom <= body.top) problems.push('cropped saint');
   for (const e of items) {
-    const b = box(e), name = e.className || e.tagName;
+    const b = box(e), name = e.dataset.wide || e.className || e.tagName;
     if (!b.width || !b.height || b.left < -1 || b.right > innerWidth + 1 || b.top < -1 || b.bottom > box($('.pv-stage')).bottom + 1) problems.push([name, 'outside', b.toJSON()]);
     for (const [other, r] of boxes) {
       if (b.left < r.right - .5 && b.right > r.left + .5 && b.top < r.bottom - .5 && b.bottom > r.top + .5) problems.push([name, 'overlaps', other]);
@@ -106,6 +113,11 @@ function measure(open) {
       const y = b.y + b.height / 2;
       if (y < innerHeight && !e.contains(document.elementFromPoint(b.x + b.width * k, y))) problems.push([name, 'covered']);
     }
+  }
+  if (overlay && !tall) {
+    const label = box($('[data-wide="W01"] span'));
+    const x = (label.x + label.width / 2) / art.width;
+    if (Math.abs((document.dir === 'rtl' ? 1 - x : x) - .83553) > .03) problems.push('For the sick detached');
   }
   if (innerWidth === 390 && scale === 16 && box(details).bottom > innerHeight) problems.push('blessing below fold');
   if (phone) {
@@ -141,14 +153,14 @@ for (const lang of ['en', 'ar']) for (const percent of [100, 200]) {
       await page.setViewportSize({ width, height });
       await page.waitForFunction(() => {
         const stage = document.querySelector('.pv-stage');
-        return !stage.matches('.is-waiting') && stage.dataset.frame === (innerWidth <= 480 ? 'tall' : 'wide');
+        return !stage.matches('.is-waiting') && stage.dataset.frame === (innerWidth <= 480 || (innerWidth <= 1087 && innerHeight >= innerWidth) ? 'tall' : 'wide');
       }, null, { timeout: 5000 });
       await page.evaluate(async () => {
         await Promise.all([...document.querySelectorAll('.pv-art img')].map(i => i.decode()));
         await document.fonts.ready;
       });
-      if (percent === 100) {
-        const { ar, caves } = require('../media/prayer/valley-data.json')[width <= 480 ? 'tall' : 'wide'];
+      {
+        const { ar, caves } = require('../media/prayer/valley-data.json')[width <= 480 || (width <= 1087 && height >= width) ? 'tall' : 'wide'];
         expect.soft(await page.evaluate(coveredTrails, { ar, caves }), lang + ' ' + width).toEqual([]);
       }
       for (const open of [false, true]) {
@@ -367,7 +379,7 @@ test('changing shape replaces everything together, including after an obsolete f
   const delay = new Promise(resolve => { fail = resolve; });
   await page.route('**/valley-wide-mask.webp', async r => { await delay; await r.abort(); }, { times: 1 });
   const request = page.waitForRequest('**/valley-wide-mask.webp');
-  await page.setViewportSize({ width: 481, height: 844 });
+  await page.setViewportSize({ width: 960, height: 844 });
   await request;
   await expect(page.locator('.pv-stage')).not.toHaveClass(/is-live/);
   await still(page);
@@ -375,7 +387,7 @@ test('changing shape replaces everything together, including after an obsolete f
   await moving(page);
   fail();
   const data = require('../media/prayer/valley-data.json');
-  for (const [width, name] of [[480, 'tall'], [481, 'wide'], [680, 'wide'], [390, 'tall']]) {
+  for (const [width, name] of [[480, 'tall'], [481, 'tall'], [960, 'wide'], [1088, 'wide'], [680, 'tall'], [390, 'tall']]) {
     await page.setViewportSize({ width, height: 844 });
     await expect.poll(() => page.evaluate(() => {
       const s = window.__VALLEY_STATE__;
@@ -452,7 +464,7 @@ test('print preview during a picture change resumes with the current mountain', 
   const held = new Promise(resolve => { release = resolve; });
   await page.route('**/valley-wide-mask.webp', async r => { await held; await r.continue(); }, { times: 1 });
   const request = page.waitForRequest('**/valley-wide-mask.webp');
-  await page.setViewportSize({ width: 820, height: 900 });
+  await page.setViewportSize({ width: 900, height: 820 });
   await request;
   await page.emulateMedia({ media: 'print' });
   const response = page.waitForResponse('**/valley-wide-mask.webp');
@@ -893,7 +905,7 @@ async function visibleSaint(page) {
 function watchPainting() {
   const frame = window.requestAnimationFrame;
   const phone = innerWidth === 390;
-  const area = phone ? [245, 374, 120, 105] : [950, 524, 260, 158];
+  const area = phone ? [310, 374, 80, 105] : [950, 524, 260, 158];
   let tick, time = 100, layers;
   window.requestAnimationFrame = fn => fn.name === 'loop' ? (tick = fn, 999999) : frame(fn);
   const read = (gl, x, y, w, h) => {
@@ -951,7 +963,8 @@ function watchPainting() {
         y += Math.floor(i / (4 * 52));
       }
     }
-    return { ...data, hand: y / n };
+    const center = 4 * (52 * 58 + 12);
+    return { ...data, hand: y / n, wrist: [...hand.slice(center, center + 3)] };
   }
   Object.defineProperty(window, 'advancePainting', { get: () => tick && step });
 }
@@ -994,10 +1007,10 @@ test('the GPU paints a walking monk, contact shadow, rising hand and lamplight',
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(route);
     await page.waitForFunction(() => !!window.advancePainting, null, { timeout: 12000 });
-    const phone = await inspect(0), later = await inspect(1500);
+    const phone = await inspect(0), later = await inspect(900);
     if (process.env.MOUNTAIN_REVIEW) console.log({ phone, later });
     expect(phone.robe, 'solid robe on the phone path').toBeGreaterThan(65);
-    expect(later.x - phone.x, 'phone walker moves towards the door').toBeGreaterThan(7);
+    expect(phone.x - later.x, 'phone walker moves left towards the door').toBeGreaterThan(5);
   });
   test.skip(!ran, 'hardware Chromium unavailable');
 });
@@ -1009,7 +1022,7 @@ test('each cave points to its own prayer in the selected language', async ({ pag
     ['Students', 'الطلاب', 'students'], ['Pregnancy', 'الحمل', 'pregnancy'], ['Addiction', 'الإدمان', 'addiction']
   ];
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.setViewportSize({ width: 844, height: 390 });
   for (const prefix of ['', '/ar']) {
     await page.goto(prefix + route);
     const names = [...intentions.map(([en, ar, slug]) => [en, ar, 'saint-charbel-prayer-for-' + slug]),
@@ -1305,8 +1318,9 @@ function checkCycle(caves) {
       if (!actor) {
         if (last) {
           ends.add(cave.id);
-          if (last[6] > .001 || Math.abs(last[0] - cave.x) > .0001 ||
-              Math.abs(last[1] + last[3] * .19 - cave.y) > .0001) faults.add('vanished ' + cave.id);
+          const [x, y] = cave.edge || [cave.x, cave.y];
+          if (last[6] > .001 || Math.abs(last[0] - x) > .0001 ||
+              Math.abs(last[1] + last[3] * .19 - y) > .0001) faults.add('vanished ' + cave.id);
           previous.delete(cave.id);
         }
         continue;
@@ -1316,9 +1330,10 @@ function checkCycle(caves) {
       if (!last && frame > 1) {
         const origin = caves.find(c => c.id === cave.from);
         starts.add(cave.id);
-        if (!origin || origin === cave || actor[6] > .001 || Math.abs(actor[0] - origin.x) > .0001 ||
-            Math.abs(actor[1] + actor[3] * .19 - origin.y) > .0001 ||
-            actor[3] > origin.h) faults.add('appeared ' + cave.id);
+        const [x, y] = origin.edge || [origin.x, origin.y];
+        if (origin === cave || actor[6] > .001 || Math.abs(actor[0] - x) > .0001 ||
+            Math.abs(actor[1] + actor[3] * .19 - y) > .0001 ||
+            (origin.edge ? x - .25 * actor[3] / actor[7] < 1 : actor[3] > origin.h)) faults.add('appeared ' + cave.id);
       }
       if (last && (Math.abs(last[6] - actor[6]) > .018 ||
         Math.hypot((last[0] - actor[0]) * actor[7], last[1] - actor[1]) > .014 * actor[3])) {
@@ -1327,11 +1342,15 @@ function checkCycle(caves) {
       previous.set(cave.id, actor);
     }
     if (current.size !== actors.length) faults.add('unmatched actor');
-    for (const [inward, outward] of [['T04', 'T05'], ['W12', 'W13']]) {
-      const a = onPath.get(inward), b = onPath.get(outward);
-      if (!a || !b) continue;
-      const gap = Math.hypot((a[0] - b[0]) * a[7], a[1] - b[1]);
-      if (gap < .5 * Math.min(a[3], b[3])) faults.add('crossed robes ' + inward + ' ' + outward);
+    // Project every visible pair, including walkers on different terraces and
+    // arrivals sharing a threshold with an outgoing monk from a different route.
+    for (const [first, a] of onPath) for (const [second, b] of onPath) {
+      if (first >= second) continue;
+      const dx = Math.abs((a[0] - b[0]) * a[7] + x * (a[2] - b[2]));
+      const dy = a[1] - b[1] + y * (a[2] - b[2]);
+      if (dx < .22 * (a[3] + b[3]) && Math.abs(dy) < (dy > 0 ? a[3] : b[3])) {
+        faults.add('crossed robes ' + first + ' ' + second);
+      }
     }
   }
   for (const [i, [id, time]] of rises.entries()) {
@@ -1355,3 +1374,232 @@ for (const [mode, width, height] of [['tall', 390, 844], ['wide', 1366, 768]]) {
     expect(cycle.max).toBeGreaterThan(0);
   });
 }
+for (const prefix of ['', '/ar']) for (const failure of ['script', 'photograph']) {
+  test('a sideways phone has a heading and a prayer before a missing ' + failure + ' ' + prefix, async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    let resume;
+    const held = new Promise(resolve => { resume = resolve; });
+    if (failure === 'script') await page.route('**/prayer-scene.js*', r => r.abort());
+    else await page.route('**/valley-wide.webp', async r => { await held; await r.continue(); });
+    try {
+      await page.goto(prefix + route, { waitUntil: 'domcontentloaded' });
+      await page.evaluate(() => document.fonts.ready);
+      const heading = page.locator('.pv-head h1'), link = page.locator('.pv-cave').first();
+      await expect(heading).toBeInViewport({ ratio: 1 });
+      await expect(link).toBeInViewport({ ratio: 1 });
+      const b = await link.boundingBox();
+      const picture = await page.locator('.pv-art').boundingBox();
+      expect(picture.y).toBeGreaterThan(b.y + b.height);
+      if (failure === 'photograph') {
+        resume();
+        await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', 'wide');
+        expect(await link.boundingBox()).toEqual(b);
+      }
+      await link.click();
+      await page.waitForURL(/for-the-sick$/);
+    } finally { resume(); }
+  });
+}
+
+test('the glass blessing stays legible on white and clear of every target', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const prefix of ['', '/ar']) {
+    await page.goto(prefix + route);
+    await page.locator('.pv-bless-btn').click();
+    for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [900, 600], [1024, 768], [1366, 768]]) {
+      await page.setViewportSize({ width, height });
+      await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', width > height ? 'wide' : 'tall');
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const result = await page.locator('.pv-blessing').evaluate(el => {
+        const card = el.getBoundingClientRect(), css = getComputedStyle(el);
+        const art = document.querySelector('.pv-art'), bottom = art.getBoundingClientRect().bottom;
+        const rgb = value => value.match(/[\d.]+/g).map(Number);
+        const lum = values => values.slice(0, 3).reduce((s, c, i) => {
+          const v = c / 255;
+          return s + [0.2126, 0.7152, 0.0722][i] * (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+        }, 0);
+        const bg = rgb(css.backgroundColor), opacity = bg[3] ?? 1;
+        const white = lum(bg.map(c => opacity * c + (1 - opacity) * 255));
+        const ratios = [...el.querySelectorAll('.pv-verse-text,cite')].map(e => (lum(rgb(getComputedStyle(e).color)) + .05) / (white + .05));
+        const hit = [...document.querySelectorAll('.pv-head,.pv-cave')].filter(e => {
+          const b = e.getBoundingClientRect();
+          return b.width && b.left < card.right && card.left < b.right && b.top < card.bottom && card.top < b.bottom;
+        }).map(e => e.textContent);
+        return { hit, ratios, glass: css.backdropFilter, opacity, inset: bottom - card.top, fade: getComputedStyle(art).maskImage };
+      });
+      expect(result.hit, prefix + width).toEqual([]);
+      expect(Math.min(...result.ratios)).toBeGreaterThanOrEqual(4.5);
+      expect(result.glass).toContain('blur(16px) saturate(1.25)');
+      expect(result.opacity).toBeLessThanOrEqual(.72);
+      if (width < height) {
+        expect(result.fade).toContain('linear-gradient');
+        expect(result.inset, prefix + width).toBeGreaterThan(12);
+        expect(result.inset).toBeLessThan(40);
+      }
+    }
+  }
+});
+
+// Use the decoded outlines, including the blessing hand. An enclosing walker
+// silhouette also allows for the swinging hem, stride, breathing and parallax.
+test('the robe meets the stones and all trails clear the painted silhouette by a hood width', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(route);
+  const result = await page.evaluate(async () => {
+    const read = async name => {
+      const i = new Image();
+      i.src = '/media/prayer/' + name + '.webp';
+      await i.decode();
+      const c = document.createElement('canvas');
+      c.width = i.width; c.height = i.height;
+      const g = c.getContext('2d');
+      g.drawImage(i, 0, 0);
+      const a = g.getImageData(0, 0, i.width, i.height).data;
+      return (x, y, channel = 3) => a[(y * i.width + x) * 4 + channel];
+    };
+    const data = await (await fetch('/media/prayer/valley-data.json')).json();
+    const [rest, torso, arm] = await Promise.all(['charbel-resting', 'charbel-torso', 'charbel-arms'].map(read));
+    let speck = 0, width = 0;
+    for (let x = 507; x < 516; x++) for (let y = 7; y < 22; y++) speck = Math.max(speck, arm(x, y));
+    const rows = [];
+    for (let y = 0; y <= 395; y++) {
+      const xs = [];
+      for (let x = 0; x < 512; x++) if (rest(x, y) > 24 || torso(x, y) > 24) xs.push(x);
+      if (y >= 70 && y <= 120) width = Math.max(width, xs.at(-1) - xs[0]);
+      const v = Math.round(160 + (y - 768 * data.pivot[1]) / 1.5);
+      for (let u = 0; v >= 0 && u < 320; u++) if (arm(u + 320, v) > 24) xs.push((u - 160) * 1.5 + 512 * data.pivot[0]);
+      if (xs.length) rows.push([y, Math.min(...xs), Math.max(...xs)]);
+    }
+    const gaps = {}, stones = [], shrubs = new Set();
+    for (const mode of ['wide', 'tall']) {
+      const [rim, mask] = await Promise.all(['rim', 'mask'].map(k => read('valley-' + mode + '-' + k)));
+      const [x0, y0, w, h, mw, mh, lip] = mode === 'wide'
+        ? [414, 826, 1672, 941, 768, 432, [37, 34, 40, 35, 37, 40, 34]]
+        : [183, 1429, 941, 1672, 432, 768, [44, 40, 42, 44, 40, 46, 38]];
+      // Independent landmarks traced on the top faces of the front stones.
+      for (const [i, top] of lip.entries()) {
+        const x = 168 + i * 20;
+        const u = Math.floor((x + x0) * mw / w);
+        let y = 0, v = Math.floor(y0 * mh / h);
+        while (y < 100 && rim(x, y) <= 128) y++;
+        while (v < mh && mask(u, v, 0) <= 128) v++;
+        const cut = (v + .5) * h / mh - y0;
+        if (Math.abs(y - top) > 3 || cut < top - 1 || cut > top + 7) stones.push({ mode, x, top, y, cut });
+      }
+      const { ar, ring, caves, foliage } = data[mode], scale = 768 / ring.charbelH;
+      for (const cave of caves) {
+        let closest = Infinity;
+        for (let i = 1; i < cave.path.length; i++) {
+          const a = cave.path[i - 1], b = cave.path[i];
+          for (let j = 0; j <= 16; j++) {
+            const t = (i - 1 + j / 16) / (cave.path.length - 1);
+            const height = cave.h * .87 * (1 - (1 - cave.start) * (1 - Math.min(t * 2.5, 1)));
+            const x = a[0] + (b[0] - a[0]) * j / 16, y = a[1] + (b[1] - a[1]) * j / 16;
+            for (const [u, v, depth, , size] of foliage) {
+              if (cave.id === 'W01' && depth > cave.d && Math.abs(x - u) * ar < .22 * size &&
+                  v > y - .9 * height && v - .83 * size < y - .73 * height) shrubs.add(cave.id);
+            }
+            const dy = (y - ring.frontY) * scale + 768 * ring.waistV;
+            const depth = Math.abs(cave.d - ring.d);
+            const padX = scale * (.027 * ar * depth + .26 * height) + 2;
+            const padY = scale * (.012 * depth + .08 * height) + 7;
+            if (dy + padY < -width) continue;
+            for (const side of [-1, 1]) {
+              const dx = (x - ring.cx) * side * ar * scale + 512 * ring.centerU;
+              for (const [row, left, right] of rows) {
+                closest = Math.min(closest, Math.hypot(Math.max(0, left - dx - padX, dx - right - padX),
+                  Math.max(0, row - dy - padY, dy - row - height * scale - padY)));
+              }
+            }
+          }
+        }
+        if (closest < 2 * width) gaps[cave.id] = Math.floor(closest);
+      }
+    }
+    return { speck, width, stones, gaps, shrubs: [...shrubs] };
+  });
+  if (process.env.MOUNTAIN_REVIEW) console.log(result);
+  expect.soft(result.speck).toBeLessThan(32);
+  expect.soft(result.stones).toEqual([]);
+  expect.soft(result.shrubs).toEqual([]);
+  expect(result.width).toBeGreaterThan(120);
+  for (const [id, distance] of Object.entries(result.gaps)) expect.soft(distance, id).toBeGreaterThanOrEqual(result.width);
+});
+
+test('sunset changes sides on the unmirrored robe and the elbow uses one painted arm at a time', async ({ baseURL }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sample the same projected shoulder at 1366px');
+  test.setTimeout(120000);
+  const ran = await withCard(chromium, baseURL, async page => {
+    await page.addInitScript(watchPainting);
+    await page.setViewportSize({ width: 1366, height: 768 });
+    for (const reducedMotion of ['reduce', 'no-preference']) for (const prefix of ['', '/ar']) {
+      await page.emulateMedia({ reducedMotion });
+      await page.goto(prefix + route);
+      await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', 'wide');
+      if (reducedMotion === 'no-preference') {
+        await page.waitForFunction(() => !!window.advancePainting);
+        await page.evaluate(() => window.advancePainting(0));
+        await expect(page.locator('.pv-canvas')).toHaveCSS('opacity', '1');
+      }
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator('.pv-still-saint')).toBeVisible();
+      await page.waitForTimeout(600);
+      const png = await page.screenshot({ scale: 'css' });
+      const [left, right] = await page.evaluate(async bytes => {
+        const saint = document.querySelector('.pv-still-saint'), rect = saint.getBoundingClientRect();
+        const frame = new Image();
+        frame.src = 'data:image/png;base64,' + bytes;
+        await frame.decode();
+        const pixels = image => {
+          const c = document.createElement('canvas');
+          c.width = image.naturalWidth; c.height = image.naturalHeight;
+          const g = c.getContext('2d');
+          g.drawImage(image, 0, 0);
+          return g.getImageData(0, 0, c.width, c.height).data;
+        };
+        const outline = pixels(saint), rgb = pixels(frame);
+        // Follow the actual edges of the hood and shoulders. Measure the
+        // warmest pixel within four screen pixels on each side of the habit.
+        const rows = [47, 65, 80, 94, 110, 119, 130, 152, 168, 184, 198, 204, 219, 233, 244, 255, 266];
+        return [1, -1].map(side => rows.reduce((sum, y) => {
+          const xs = [];
+          for (let x = 0; x < 512; x++) if (outline[(y * 512 + x) * 4 + 3] > 127) xs.push(x);
+          let peak = 0;
+          for (let d = 1; d <= 10; d++) {
+            const x = side > 0 ? xs[0] + d : xs.at(-1) - d;
+            const i = (Math.floor(rect.y + rect.height * y / 768) * frame.naturalWidth + Math.floor(rect.x + rect.width * x / 512)) * 4;
+            peak = Math.max(peak, rgb[i] - rgb[i + 2]);
+          }
+          return sum + peak;
+        }, 0) / rows.length);
+      }, png.toString('base64'));
+      if (process.env.MOUNTAIN_REVIEW) console.log({ prefix, reducedMotion, left, right });
+      expect(prefix ? right - left : left - right).toBeGreaterThan(4);
+      expect(Math.max(left, right)).toBeGreaterThan(48);
+    }
+    // Substitute red and green for the two halves of the actual atlas. The
+    // shader must never show both sleeves, even halfway through the lift.
+    const atlas = await page.evaluate(() => {
+      const c = document.createElement('canvas');
+      c.width = 640; c.height = 320;
+      const g = c.getContext('2d');
+      g.fillStyle = '#f00'; g.fillRect(0, 0, 320, 320);
+      g.fillStyle = '#0f0'; g.fillRect(320, 0, 320, 320);
+      return c.toDataURL().split(',')[1];
+    });
+    await page.route('**/charbel-arms.webp', r => r.fulfill({ contentType: 'image/png', body: Buffer.from(atlas, 'base64') }));
+    await page.goto(route);
+    await page.waitForFunction(() => !!window.advancePainting);
+    await page.evaluate(() => window.advancePainting(0));
+    await page.locator('.pv-bless-btn').click();
+    await expect(page.locator('.pv-announcement')).not.toBeEmpty();
+    const wrist = await page.evaluate(() => {
+      window.advancePainting(385);
+      return Array.from({ length: 22 }, () => window.advancePainting(10).wrist);
+    });
+    expect(wrist[0][0]).toBeGreaterThan(180);
+    expect(wrist.at(-1)[1]).toBeGreaterThan(180);
+    for (const [r, g] of wrist) expect(Math.min(r, g), 'mixed sleeves').toBeLessThan(32);
+  });
+  test.skip(!ran, 'hardware Chromium unavailable');
+});
