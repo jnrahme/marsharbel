@@ -1,6 +1,11 @@
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
+test.beforeEach(async ({ context }) => {
+  await context.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'look' }; });
+  await context.route(url => url.hostname !== '127.0.0.1', r => r.fulfill({ status: 204, body: '' }));
+});
+
 test('/prayer-library.html loads cleanly, is responsive, and accessible', async ({ page }) => {
   const errors = [];
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
