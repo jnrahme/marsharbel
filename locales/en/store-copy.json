@@ -709,14 +709,12 @@
       ".piece-facts ul": 1,
       ".room-kicker, h2": 1,
       ".store-page .collection": 1,
-      "Escape": 1,
-      "900px 0px": 1
+      "Escape": 1
     },
     "store-wardrobe.js": {
       "(prefers-reduced-motion: reduce)": 1,
       ".collection-pieces button": 1,
-      ".store-page .collection": 1,
-      "700px 0px": 1
+      ".store-page .collection": 1
     },
     "store-tote.js": {}
   }
