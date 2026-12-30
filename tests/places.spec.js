@@ -527,7 +527,8 @@ test.describe('the picture', () => {
         const [r, , q] = mean(seen), [R, , Q] = mean(dark); return [r - R, r - q - (R - Q)];
       });
       expect(warm.length).toBeGreaterThan(8);
-      const brighter = warm.filter(([r]) => r > 12).length, warmer = warm.filter(([, w]) => w > 12).length;
+      // By day the sun is stronger than any lantern, only its glass shines.
+      const least = hour === 'day' ? 5 : 12, brighter = warm.filter(([r]) => r > least).length, warmer = warm.filter(([, w]) => w > least).length;
       expect(brighter / warm.length).toBeGreaterThan(.85);
       expect(warmer / warm.length).toBeGreaterThan(.85);
     });

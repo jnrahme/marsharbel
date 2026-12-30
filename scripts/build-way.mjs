@@ -91,7 +91,7 @@ if (process.argv.includes('--still')) {
   await writeFile(still + '.png', Buffer.from(data, 'base64'));
   // As good as 90,000 bytes allow. The clear edges are a picture of their own in the file.
   let size = 1e9;
-  for (let q = 90; size > 90000 && q > 20; q -= 4) {
+  for (let q = 90; size > 90000 && q > 20; q -= 2) {
     execFileSync('cwebp', ['-quiet', '-m', '6', '-q', q, '-alpha_q', '70', '-alpha_filter', 'best', '-sharp_yuv', still + '.png', '-o', still]);
     size = (await stat(still)).size;
     console.log(`quality ${q}: ${size} bytes`);

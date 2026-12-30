@@ -219,7 +219,8 @@ void main(){
     c=mix(c,mix(mix(blur,uBank,.65),uPage,rise(.2,.9,k)*mix(.45,1.,page))*shade+halo*uLight*vec3(.5,.31,.15),rise(-.25,.6,k)); // Mist is white: it shows the light as it is, not as the ground does.
     A=1.-rise(.5,1.6,k)*page;
   }
-  o=vec4((pow(clamp(c,0.,1.),vec3(1./2.2))+(white(gl_FragCoord.xy).x-.5)/255.)*A,A);
+  // One fine grain over everything, as in a photograph. It ties the computed cloud to the landscape, and the sky gets no bands.
+  o=vec4((pow(clamp(c,0.,1.),vec3(1./2.2))+(white(gl_FragCoord.xy).x-.5)*.03)*A,A);
   // The lamp over everything. Over cloud and paper its halo is amber, as in the margin.
   vec4 L=vec4(mix(vec3(1.,.98,.74),vec3(.98,.69,.1),rise(0.,.4,y)),rise(1.15,0.,y)*max(uGlow.y,rise(.3,.8,k)));
   L=mix(L,vec4(.76,.46,.04,1.),rise(1.25,1.12,x)*uGlow.y);
@@ -245,7 +246,8 @@ void main(){
       a=6.2832*(dot(round(k*vec2(cos(a),sin(a))),s)+r.z);
       m+=vec2(cos(a),sin(a))/k;
     }
-    o=vec4(.5+m*.055,texelFetch(uD,ivec2(gl_FragCoord.xy)&63,0).zw);
+    ivec2 a=ivec2(gl_FragCoord.xy);
+    o=vec4(.5+m*.055,texelFetch(uD,(a+a.yx/64*23)&63,0).zw); // Every tile of the grain begins at another place.
   }
 }`;
 
