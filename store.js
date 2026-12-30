@@ -266,7 +266,7 @@
     $('button', el).textContent = say('tote.reviewed');
     box.replaceChildren(el);
     if (held) (look() || $('h2', bag)).focus();
-    if (!bag.open && some) note(text); // An empty tote tells it later.
+    if (!bag.open && some) note(text);
     return true;
   }
   const look = () => $('.is-review button', bag), next = () => look() || (seen().length ? checkout : $('.bag-browse', bag));
@@ -820,7 +820,7 @@
     route();
     if (was) return;
     if (now()) from = history.state?.store ? from : {}; // Forward finds the opener again.
-    else if (due && here()) home(); // Chrome has moved the page and the focus once more.
+    else if (due && here() && [document.body, from.el].includes(document.activeElement)) home(); // Chrome has moved both once more.
     due = false;
   }));
   [sheet, bag].forEach(dialog => {
@@ -858,7 +858,7 @@
     load();
     const asked = mark();
     if (there !== asked) strange = true; // The tote changed under the finger.
-    if (news() || !seen().length) { draw(); next().focus(); return; } // Emptied in another window.
+    if (news() || !seen().length) { draw(); next().focus(); return; }
     trouble('');
     checkout.classList.add('is-done');
     const mine = ++attempt, still = () => { load(); return mine === attempt && up(bag) && mark() === asked && !news(); };

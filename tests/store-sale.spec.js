@@ -426,6 +426,31 @@ test('Forward opens the sheet again and closing it still finds the card, also af
   }
 });
 
+test('whoever has moved on after closing a sheet keeps the focus, however late the browser reports the address', async ({ page }) => {
+  const pair = sample('high-neck', 'still');
+  await replay(page, [pair]);
+  // A busy computer: the page hears of its new address half a second after the way back.
+  await page.addInitScript(() => {
+    const listen = window.addEventListener;
+    window.addEventListener = function (type, then, ...rest) {
+      return listen.call(this, type, type === 'hashchange' && typeof then === 'function' ? e => setTimeout(() => then.call(this, e), 500) : then, ...rest);
+    };
+  });
+  await page.goto('/store#clothing');
+  await ready(page);
+  const action = await panel(await choose(page, pair), pair);
+  await action.focus();
+  await page.keyboard.press('Enter');
+  await expect(sheet(page)).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(sheet(page)).toBeHidden();
+  await page.locator('.sc-menu-tote').focus();
+  await page.evaluate(() => new Promise(go => setTimeout(go, 800)));
+  await expect(page.locator('.sc-menu-tote')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(bag(page)).toBeVisible();
+});
+
 test('at the address of one piece the sheet of another one opens again after it was closed', async ({ page }) => {
   const jacket = sample('denim', 'michael');
   await replay(page, [sample('crew', 'charbel'), sample('crew', 'michael'), jacket]);
