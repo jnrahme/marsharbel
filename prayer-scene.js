@@ -39,13 +39,10 @@
     return { tall: source.srcset, wide: img.src };
   });
   let shown, pair, requested, frozen, thaw, pressed;
-  const props = ['display', 'position', 'order', 'top', 'right', 'bottom', 'left', 'width', 'height',
-    'margin', 'padding', 'transform', 'font-size', 'grid-template-columns', 'grid-area', 'gap', 'align-items', 'justify-self'];
   function releaseLayout() {
     clearTimeout(thaw);
     pressed?.classList.remove('lit');
-    // The blessing or the picture can change while a finger is down.
-    frozen?.forEach(([el]) => props.forEach(k => el.style.removeProperty(k)));
+    frozen?.();
     frozen = null;
   }
   // Reveal the whole focused label, never move it under a finger.
@@ -67,19 +64,7 @@
     releaseLayout();
     pressed = e.target.closest('.pv-cave');
     pressed?.classList.add('lit');
-    frozen = [stage, ...stage.querySelectorAll(':scope > *, .pv-head *, .pv-cave, i, .pv-blessing *')].map(el => {
-      const css = getComputedStyle(el);
-      return [el, props.map(k => k + ':' + css.getPropertyValue(k)).join(';')];
-    });
-    frozen.forEach(([el, box]) => {
-      el.style.cssText += ';' + box;
-      // Centered links and rows can report zero margins.
-      if (el.matches('.pv-caves,.pv-cave,.pv-blessing')) {
-        el.style.removeProperty('margin-left');
-        el.style.removeProperty('margin-right');
-      }
-    });
-    stage.style.marginRight = 'auto';
+    frozen = well.hold();
   });
   for (const type of ['click', 'pointercancel', 'pagehide', 'blur']) window.addEventListener(type, releaseLayout);
   window.addEventListener('pointerup', () => { if (frozen) thaw = setTimeout(releaseLayout, 500); });
@@ -108,7 +93,7 @@
       candidate.src = sources[i][next];
       return candidate;
     });
-    const request = pair = Promise.all(images.map(i => i.decode())).then(() =>
+    const request = pair = Promise.all(images.map(i => i.decode().then(well.progress))).then(() =>
       images.every((img, i) => fits(img, next, i)) ? images : null, () => null);
     request.then(photos => {
       if (pair !== request || next !== shape()) return;
@@ -228,6 +213,9 @@ void main(){
   media.onchange = selectPair;
   selectPair();
   for (const m of [forcedMQ, reducedMQ, shared, navigator.connection]) m?.addEventListener?.('change', sync);
+  window.addEventListener('pagehide', e => {
+    if (e.persisted && scene?.signal.aborted && !isCalm() && !saveData()) well.start();
+  });
   window.addEventListener('pageshow', e => {
     // Navigating away can cancel an outstanding photograph or program.
     if (e.persisted && scene?.signal.aborted) {
@@ -289,13 +277,13 @@ void main(){
     async function get(url, kind) {
       const r = await fetch(url, { signal });
       if (!r.ok) throw Error(url);
-      return r[kind]();
+      return r[kind]().then(well.progress);
     }
     async function picture(url, transparent = false) {
       const img = new Image(), cancel = () => img.removeAttribute('src');
       signal.addEventListener('abort', cancel);
       img.src = url;
-      try { await img.decode(); }
+      try { await img.decode().then(well.progress); }
       finally { signal.removeEventListener('abort', cancel); }
       signal.throwIfAborted();
       const b = await createImageBitmap(img, { premultiplyAlpha: transparent ? 'premultiply' : 'none' });
@@ -401,7 +389,7 @@ void main(){
       } catch { if (!stale()) stop(); }
       finally {
         images.forEach(release);
-        if (mine === generation) asked = modeName;
+        if (mine === generation && stale()) asked = undefined;
       }
     }
     function setupGL() {
@@ -441,10 +429,13 @@ void main(){
         const end = min(period - s.duration - 5, 29 + 7 * s.seed);
         s.lamp = at - pathTime > 0 && at < period - 13 ? 0 : smooth(0, 2.1, age) * (1 - smooth(end - 3, end, age));
         if (well.time > 0) {
+          const usual = s.lamp;
           const wave = well.time - (2.84 + 2.51 * s.order);
           const first = s.c.id === well.source && well.time < 2;
           s.lamp = mix(first ? 3.35 * smooth(0, .33, well.time) * smooth(1.93, .46, well.time) : 0,
             1.32 + 1.71 * exp(-7 * (wave - .44) ** 2), smooth(0, .46, wave));
+          // The chosen entrance stands alone at the first beat (440 ms).
+          s.lamp = mix(usual, s.lamp, smooth(0, .44, well.time));
         }
         if (s.lamp > .08) state.litCaves++;
         s.left = period - age - 3.7;
@@ -596,7 +587,7 @@ void main(){
     }
     function stop(lost = false) {
       if (signal.aborted) return;
-      end.abort(); pause(); well.stop();
+      end.abort(); pause(); if (!away) well.stop();
       eyes.disconnect(); size.disconnect(); menu.disconnect();
       state.live = false; state.lost = lost; state.mode = '';
       stage.classList.remove('is-live', 'is-held');
@@ -620,7 +611,7 @@ void main(){
       if (SOFT.test(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return stop();
       window.scMotion?.();
       on(canvas, 'webglcontextlost', () => stop(true));
-      await import('/prayer-walk.js?v=20261230-8');
+      await import('/prayer-walk.js?v=20261230-8').then(well.progress);
       if (signal.aborted) return;
       pilgrims = window.scPrayerWalk(HEAD, COVER, smooth, mix, clamp);
       const [json, monk, plants] = await Promise.all([
@@ -634,7 +625,7 @@ void main(){
       ready = true; wake();
     }
     async function prepare() {
-      await import('/prayer-blessing.js?v=20261230-11');
+      await import('/prayer-blessing.js?v=20261230-11').then(well.progress);
       moment = window.scPrayerWell.painting;
       if (signal.aborted) return;
       const [torso, arms] = await Promise.all([
@@ -652,7 +643,7 @@ void main(){
     const size = new ResizeObserver(wake), menu = new MutationObserver(wake);
     eyes.observe(art); size.observe(art); menu.observe(root, { attributes: true, attributeFilter: ['class'] });
     on(print, 'change', wake);
-    on(window, 'load', wake);
+    on(window, 'load', () => { well.progress(); wake(); });
     on(document, 'visibilitychange', wake);
     on(window, 'pagehide', e => { away = true; reset(); if (e.persisted) pause(); else stop(); });
     on(window, 'pageshow', e => { if (e.persisted) { away = native = false; reset(); wake(); } });

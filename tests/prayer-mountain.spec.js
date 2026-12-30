@@ -3166,7 +3166,7 @@ test('lamps keep burning until the blessing can start', async ({ page }) => {
   expect(await lit()).toBeGreaterThan(0);
 });
 
-for (const delay of ['window load', 'a second tab', 'the ring entering view']) {
+for (const delay of ['window load', 'a second tab', 'the ring entering view', 'the depth map']) {
   test('eight seconds in view bound the wait for ' + delay, async ({ page }) => {
     await page.clock.install();
     const outside = delay.startsWith('the ring'), loading = delay === 'window load';
@@ -3178,7 +3178,8 @@ for (const delay of ['window load', 'a second tab', 'the ring entering view']) {
     if (delay !== 'a second tab') await page.addInitScript(prayerCompleted, true);
     let release;
     const gate = new Promise(resolve => { release = resolve; });
-    const url = loading ? '**/wait-for-load.png' : '**/prayer-blessing.js*';
+    const url = loading ? '**/wait-for-load.png' :
+      delay === 'the depth map' ? '**/valley-wide-depth.webp' : '**/prayer-blessing.js*';
     await page.route(url, async r => { await gate; await (loading ? r.abort() : r.continue()); });
     const request = page.waitForRequest(url);
     const stage = page.locator('.pv-stage'), ring = page.locator('.pv-pool');
@@ -3503,4 +3504,130 @@ test('the opening settles without shifting the first screen', async ({ page }) =
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(650);
   expect(await page.evaluate(() => shifts.reduce((a, b) => a + b, 0))).toBeLessThan(.1);
+});
+
+test('Safari applies the valley style a moment after load', async ({ page }) => {
+  await page.addInitScript(instrument);
+  await page.route('**/prayer-library', async r => {
+    const response = await r.fetch();
+    const html = (await response.text()).replace(/<link [^>]*href="\/prayer-valley\.css[^>]*>/,
+      tag => tag.replace('<link ', '<link media="print" '));
+    await r.fulfill({ response, body: html });
+  });
+  await page.goto(route);
+  await page.waitForTimeout(80);
+  await page.locator('link[href*="prayer-valley.css"]').evaluate(link => { link.media = 'all'; });
+  await expect(page.locator('.pv-stage')).toHaveClass(/is-live/, { timeout: 2500 });
+});
+
+test('passing the ring shows the words while the top of the picture can still be seen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await waitingWell(page);
+  await page.evaluate(() => { card.step(4300); scrollTo(0, 530); });
+  await expect(page.locator('.pv-art')).toBeInViewport();
+  await expect(page.locator('.pv-verse')).toBeVisible({ timeout: 1000 });
+});
+
+test('a release keeps the announcement off the page without losing its words', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await waitingWell(page);
+  await page.evaluate(() => card.step(8200));
+  await page.mouse.move(200, 320);
+  await page.mouse.down();
+  await page.evaluate(() => card.step(8500));
+  await page.mouse.up();
+  await page.waitForFunction(() => !document.querySelector('.pv-stage').style.width);
+  const status = page.locator('.pv-announcement');
+  await expect(status).not.toBeEmpty();
+  await expect(status).toHaveCSS('position', 'absolute', { timeout: 500 });
+  expect(await status.boundingBox()).toMatchObject({ width: 1, height: 1 });
+  expect(await page.locator('.pv-verse').evaluate(el => el.style.visibility)).toBe('');
+});
+
+test('the first frame of light fades the ordinary lamps instead of extinguishing them', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(instrument, { replay: true });
+  await page.goto(route);
+  await page.waitForFunction(() => !!card.step);
+  const lit = () => page.evaluate(() => [...card.uLamps].reduce((s, n, i) => s + (i % 4 === 3 ? n : 0), 0));
+  await page.evaluate(() => { for (let t = 1; t <= 120; ++t) card.step(t * 40); });
+  const before = await lit();
+  expect(before).toBeGreaterThan(2);
+  await page.evaluate(prayerCompleted, true);
+  await page.waitForFunction(() => card.queries.length === 9);
+  await page.evaluate(() => { card.step(4820); card.step(4840); });
+  expect(await lit()).toBeGreaterThan(.9 * before);
+  await page.evaluate(() => card.step(5390));
+  expect(await page.evaluate(() => window.__VALLEY_STATE__.litCaves)).toBe(1);
+});
+
+test('progress on a slow line keeps the full blessing', async ({ page }) => {
+  await page.clock.install();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(instrument);
+  await page.addInitScript(prayerCompleted, true);
+  const files = ['**/valley-plants.webp', '**/charbel-arms.webp'];
+  const open = [];
+  for (const path of files) {
+    const gate = new Promise(done => open.push(done));
+    await page.route(path, async r => { await gate; await r.continue(); });
+  }
+  const requests = files.map(path => page.waitForRequest(path));
+  try {
+    await page.goto(route);
+    for (const [i, request] of requests.entries()) {
+      await request;
+      await page.clock.fastForward(4900);
+      expect(await page.locator('.pv-stage').getAttribute('data-well')).toBe('waiting');
+      open[i]();
+    }
+    await page.waitForFunction(() => window.__VALLEY_STATE__.well > 0);
+    expect(await page.evaluate(() => window.__VALLEY_STATE__.well)).toBeLessThan(5);
+  } finally { open.forEach(resolve => resolve()); }
+});
+
+test('leaving an unseen well does not consume the blessing', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 590 });
+  await running(page);
+  await page.evaluate(prayerCompleted, true);
+  await page.waitForFunction(() => card.queries.length === 9);
+  await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: false })));
+  expect(await page.evaluate(() => JSON.parse(sessionStorage.scPrayerWell).seen)).toBeFalsy();
+});
+
+test('a cancelled renderer accepts a new prayer before the cached page is shown', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await running(page);
+  await page.locator('.pv-canvas').dispatchEvent('webglcontextlost');
+  await expect(page.locator('.pv-canvas')).toHaveCount(0);
+  await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+  await page.evaluate(prayerCompleted, true);
+  await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+  await expect(page.locator('.pv-stage')).toHaveClass(/is-live/, { timeout: 2500 });
+  await page.waitForFunction(() => window.__VALLEY_STATE__.well > 0);
+  expect(await page.evaluate(() => window.__VALLEY_STATE__.well)).toBeLessThan(5);
+});
+
+test('a hidden return to the loaded shape releases the held canvas', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await running(page);
+  let release;
+  const gate = new Promise(done => { release = done; });
+  const url = '**/valley-wide-depth.webp';
+  await page.route(url, async r => { await gate; await r.continue(); });
+  const request = page.waitForRequest(url);
+  try {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await request;
+    await expect(page.locator('.pv-stage')).toHaveClass(/is-held/);
+    await page.evaluate(() => document.documentElement.classList.add('sc-menu-open'));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('.pv-stage')).not.toHaveClass(/is-waiting/);
+  } finally { release(); }
+  await page.waitForFunction(() => card.textures.length >= 5);
+  await page.waitForTimeout(100);
+  await page.evaluate(() => document.documentElement.classList.remove('sc-menu-open'));
+  await expect(page.locator('.pv-stage')).toHaveClass(/is-live/, { timeout: 1500 });
+  await expect(page.locator('.pv-stage')).not.toHaveClass(/is-held/);
+  await moving(page);
 });

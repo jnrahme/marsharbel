@@ -88,7 +88,7 @@ window.scPrayerWell = (stage, wake) => {
     late = null;
   }
   function limitWait() {
-    if (!inView || time !== 0 || available || stopped || document.hidden) return cancelWait();
+    if (!inView || time !== 0 || origin != null || stopped || document.hidden) return cancelWait();
     if (!late) late = setTimeout(() => {
       stage.classList.remove('is-live', 'is-held');
       finish();
@@ -144,6 +144,7 @@ window.scPrayerWell = (stage, wake) => {
     }
     letters(0);
     prayer = value;
+    if (prayer.seen) arrival = false;
     door = cave;
     still?.remove(); still = null;
     announce.textContent = '';
@@ -229,6 +230,7 @@ window.scPrayerWell = (stage, wake) => {
       inView = entries.at(-1).intersectionRatio >= .3;
       land();
       if (inView && pending) receive(pending, true);
+      if (!inView && origin != null && entries.at(-1).boundingClientRect.top < height) finish();
       limitWait();
       wake();
     }, { rootMargin: [-height, 0, 0].map(n => n + 'px').join(' '), threshold: .3 });
@@ -253,14 +255,50 @@ window.scPrayerWell = (stage, wake) => {
   });
   queueMicrotask(() => { connect(); askSender(); });
 
+  // Restore only the layout properties we freeze. The status line keeps
+  // its original size and the verse can become visible during a press.
+  const props = ['display', 'position', 'order', 'top', 'right', 'bottom', 'left', 'width', 'height',
+    'margin', 'margin-right', 'padding', 'transform', 'font-size', 'grid-template-columns', 'grid-area', 'gap', 'align-items', 'justify-self'];
+  function hold() {
+    const boxes = [stage, ...stage.querySelectorAll(':scope > *, .pv-head *, .pv-cave, i, .pv-blessing *')].map(el => {
+      const css = getComputedStyle(el);
+      return [el, props.map(k => k + ':' + css.getPropertyValue(k)).join(';'),
+        props.map(k => el.style.getPropertyValue(k))];
+    });
+    boxes.forEach(([el, box]) => {
+      el.style.cssText += ';' + box;
+      // Centered links and rows can report zero margins.
+      if (el.matches('.pv-caves,.pv-cave,.pv-blessing')) {
+        el.style.removeProperty('margin-left');
+        el.style.removeProperty('margin-right');
+      }
+    });
+    stage.style.marginRight = 'auto';
+    return () => boxes.forEach(([el, , old]) => props.forEach((k, i) => el.style.setProperty(k, old[i])));
+  }
+
   return {
+    hold,
+    progress(value) {
+      if (late) {
+        cancelWait();
+        limitWait();
+      }
+      return value;
+    },
     // Safari can start deferred scripts before their styles arrive. The
     // receipt still works while we wait, even if the sheet fails entirely.
     styled() {
       return new Promise(resolve => {
+        let deadline, retry;
         function check() {
+          clearTimeout(retry);
           const ready = getComputedStyle(stage).getPropertyValue('--H');
-          if (!ready && document.readyState !== 'complete') return;
+          if (document.readyState === 'complete') deadline ??= performance.now() + 1000;
+          if (!ready && (!deadline || performance.now() < deadline)) {
+            retry = setTimeout(check, 125);
+            return;
+          }
           removeEventListener('load', check, true);
           removeEventListener('error', check, true);
           resolve(ready);
@@ -276,7 +314,6 @@ window.scPrayerWell = (stage, wake) => {
     start() { stopped = false; },
     ready() {
       available = true;
-      cancelWait();
       if (time >= 10) {
         again.hidden = false;
         again.style.visibility = '';
@@ -293,7 +330,7 @@ window.scPrayerWell = (stage, wake) => {
     leave() { if (origin != null) finish(); },
     tick(now) {
       if (!prayer || !available || (!inView && origin == null) || time >= 10) return;
-      if (origin == null) { origin = now; remember(); }
+      if (origin == null) { cancelWait(); origin = now; remember(); }
       time = (now - origin) / 1000;
       letters(time);
       // The light comes to rest where the verse will appear. Keep the
