@@ -15,16 +15,19 @@ HERO = re.compile(rb'    <section class="hero">\n(.*?)    </section>\n\n', re.S)
 KEYWORDS = re.compile(rb'          <span hidden>[^<]+</span>\n')
 MICHAEL = re.compile(rb'<a href="https://archivum\.pecsiegyhazmegye\.hu/[^>]+>[^<]+</a>')
 SOURCE = 'prayer-library.main-p-st-michael-composed-by-pope-leo-xiii-in'
+BASE_STYLE = re.compile(rb'  <style id="pv-base">.*?</style>\n', re.S)
+BASE_SHA = 'dc6824877287080b2cf018be7663696a3045354fa67b22bc90b8db8deed4807c'
 EDITS = (
     (b'  <link rel="preload" as="image" href="/media/prayer/valley-first-tall.avif" type="image/avif" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" fetchpriority="low" />\n', b''),
     (b'  <link rel="stylesheet" href="./styles.css?v=20261230-10" />\n', b''),
-    (b'  <link rel="stylesheet" href="/prayer-valley.css?v=20261230-10" />\n',
+    (b'  <link rel="stylesheet" href="/prayer-valley.css?v=20261230-11" />\n',
      b'  <link rel="preload" href="./media/fonts/cormorant-garamond-latin-v1.woff2" as="font" type="font/woff2" crossorigin />\n'
      b'  <link rel="preload" href="./media/fonts/manrope-latin-v1.woff2" as="font" type="font/woff2" crossorigin />\n'
      b'  <link rel="stylesheet" href="./styles.css?v=20261002-share-2" />\n'),
     (b'src="prayer-finder.js?v=20261229-4', b'src="prayer-finder.js?v=20260925-1'),
-    (b'  <script defer src="/prayer-well.js?v=20261230-10"></script>\n', b''),
-    (b'  <script defer src="/prayer-scene.js?v=20261230-10"></script>\n', b''),
+    (b'href="/prayer-library-print.css?v=20261230-11"', b'href="/prayer-library-print.css"'),
+    (b'  <script defer src="/prayer-well.js?v=20261230-11"></script>\n', b''),
+    (b'  <script defer src="/prayer-scene.js?v=20261230-11"></script>\n', b''),
     (b'src="share.js?v=20261229-5', b'src="share.js?v=20261002-share-2'),
 )
 
@@ -38,6 +41,10 @@ def strip(root, path, raw):
     if list(map(len, pieces)) != [1, 1, 5, 1]:
         raise ValueError('Prayer library: incomplete or duplicated English sections')
     (valley,), (intro,), keywords, (link,) = pieces
+    styles = BASE_STYLE.findall(raw)
+    if len(styles) != 1 or sha256(styles[0]).hexdigest() != BASE_SHA:
+        raise ValueError('Prayer library: missing, duplicated or changed fallback layout')
+    raw = raw.replace(styles[0], b'')
     if sha256(valley + b''.join(keywords) + link).hexdigest() != 'f9ae714a2a45427d380f839d303389f29e05198225ab57462eb8f638f8c4cdc5':
         raise ValueError('Prayer library: unreviewed change inside the English-only sections')
     kicker = re.search(rb'<span class="kicker">[^<]+</span>', valley)[0]

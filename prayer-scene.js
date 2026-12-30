@@ -13,24 +13,30 @@
   const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 
   const art = stage.querySelector('.pv-art');
-  // A plain header is already above the image. Older engines also need the
-  // photograph's origin when they cannot resolve a CSS anchor.
+  // A plain header already sits above the photograph.
   if (!matchMedia('(scripting: enabled)').matches)
     stage.closest('.prayer-valley').style.setProperty('--sc-top', '28px');
-  if (!CSS.supports('top: anchor(--plate top)')) {
-    const placement = new ResizeObserver(() => stage.style.setProperty('--art-top', art.offsetTop + 'px'));
-    placement.observe(stage);
-    placement.observe(art);
-  }
   let scene, passage;
   const well = window.scPrayerWell(stage, () => scene?.wake());
+  if (!getComputedStyle(stage).getPropertyValue('--art-height')) return well.stop();
   let plate = art.querySelector('.pv-plate'), rim = art.querySelector('.pv-still-rim>img');
   if (!plate || !rim) return;
   const media = matchMedia(plate.previousElementSibling.media);
   const shape = () => media.matches ? 'tall' : 'wide';
+  const figure = stage.parentElement;
+  const anchored = CSS.supports('top: anchor(--plate top)');
+  // Firefox can retain an em query after a text-only zoom. Observe a
+  // line of type too, including when the mountain itself is at rest.
+  function place() {
+    const width = figure.clientWidth, em = parseFloat(getComputedStyle(figure).fontSize);
+    const room = innerHeight >= 560 && width >= (media.matches ? 18.5 * em : max(896, 31 * em));
+    figure.style.containerName = room && !stage.classList.contains('is-waiting') ? 'placed' : 'none';
+    if (!anchored) stage.style.setProperty('--art-top', art.offsetTop + 'px');
+  }
+  const placement = new ResizeObserver(place);
+  for (const box of [stage, art, stage.querySelector('.kicker')]) placement.observe(box);
   const sources = [plate, rim].map(img => {
-    // Only the small first view competes with the render-blocking CSS.
-    // Explicitly start both fine layers before decode, including in Gecko.
+    // Gecko needs both requests before decode.
     img.loading = 'eager';
     const source = img.previousElementSibling;
     if (media.matches) source.media = 'all';
@@ -38,16 +44,13 @@
     return { tall: source.srcset, wide: img.src };
   });
   let shown, pair, requested, frozen, thaw, pressed;
-  // A touch can predate this script.
-  let keepLayout = performance.getEntriesByType('paint').length > 0;
   function releaseLayout() {
     clearTimeout(thaw);
     pressed?.classList.remove('lit');
     frozen?.forEach(([el, style]) => el.style.cssText = style);
     frozen = null;
   }
-  // Firefox can leave the label below the fold when just the edge of a
-  // target is visible. Only move for keyboard focus, never under a finger.
+  // Reveal the whole focused label, never move it under a finger.
   stage.addEventListener('focusin', ({ target }) => {
     if (frozen || !target.matches('.pv-cave:focus-visible')) return;
     function reveal() {
@@ -66,14 +69,17 @@
     releaseLayout();
     pressed = e.target.closest('.pv-cave');
     pressed?.classList.add('lit');
-    keepLayout = true;
     const props = ['display', 'position', 'order', 'top', 'right', 'bottom', 'left', 'width', 'height',
       'margin', 'padding', 'transform', 'font-size', 'grid-template-columns', 'grid-area', 'gap', 'align-items', 'justify-self'];
     frozen = [stage, ...stage.querySelectorAll(':scope > *, .pv-head *, .pv-cave, i, .pv-blessing *')].map(el => {
       const css = getComputedStyle(el);
       return [el, el.style.cssText, props.map(k => k + ':' + css.getPropertyValue(k)).join(';')];
     });
-    frozen.forEach(([el, style, box]) => el.style.cssText = style + ';' + box);
+    frozen.forEach(([el, style, box]) => {
+      el.style.cssText = style + ';' + box;
+      // Centered links and rows can report zero margins.
+      if (el.matches('.pv-caves,.pv-cave,.pv-blessing')) el.style.removeProperty('margin');
+    });
     stage.style.marginRight = 'auto';
   });
   for (const type of ['click', 'pointercancel', 'pagehide', 'blur']) window.addEventListener(type, releaseLayout);
@@ -89,16 +95,17 @@
       [plate, rim] = images;
     }
     stage.dataset.frame = shown = next;
-    stage.classList.remove('is-waiting');
+    stage.classList.remove('is-waiting'); place();
   }
   function selectPair() {
     const next = requested = shape();
-    if (shown) stage.classList.toggle('is-waiting', next !== shown);
+    if (shown) { stage.classList.toggle('is-waiting', next !== shown); place(); }
     stage.classList.remove('is-entering');
     passage?.remove(); passage = null;
     const images = [plate, rim].map((img, i) => {
       if (shown === next || !pair) return img;
       const candidate = img.cloneNode();
+      candidate.style.visibility = '';
       candidate.src = sources[i][next];
       return candidate;
     });
@@ -106,9 +113,11 @@
       images.every((img, i) => fits(img, next, i)) ? images : null, () => null);
     request.then(photos => {
       if (pair !== request) return;
-      if (!photos && !shown) scene?.stop();
-      if (!photos && !keepLayout) stage.classList.add('is-waiting');
-      else if (!scene?.ready) display(next, photos);
+      if (!photos && !shown) {
+        scene?.stop();
+        // Leave the small plate and the painted blessing in the same crop.
+        for (const img of [plate, rim]) img.style.visibility = 'hidden';
+      } else if (!scene?.ready) display(next, photos);
       scene?.wake();
     });
     if (shown) scene?.wake();
@@ -347,7 +356,7 @@ void main(){
       const mine = ++generation, m = data[next], images = [];
       asked = next;
       if (next === modeName) {
-        stage.classList.remove('is-waiting');
+        stage.classList.remove('is-waiting'); place();
         state.live = true; wake(); return;
       }
       state.live = false; pause();

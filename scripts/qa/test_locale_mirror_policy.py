@@ -134,6 +134,7 @@ class LocaleMirrorPolicy(unittest.TestCase):
         self.assertEqual(strip(ROOT, library, original), original)
         self.assertEqual(strip(ROOT, 'other.html', english), english)
         for needle in (b'prayer-valley-title', b'valley-first-tall', b'data-search="students"', b'prayer-well.js',
+                       b'pv-base', b'grid-row: 3;', b'prayer-library-print.css?v=20261230-11',
                        b'prayer-scene.js', b'prayer-finder.js', b'1886.pdf', b'<span hidden>'):
             self.assertIn(needle, english)
             for replacement in (b'', needle * 2):

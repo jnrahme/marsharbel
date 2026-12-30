@@ -301,9 +301,8 @@ VALLEY_LAYERS = {
     ('.pv-canvas', 'opacity', '0'),
     ('.pv-stage.is-live .pv-canvas', 'transition', 'opacity .45s ease-out'),
     ('.pv-stage.can-fade .pv-plate', 'transition', 'opacity .38s'),
-    ('.pv-stage:not([data-frame]) :is(.pv-plate,.pv-still-rim,.pv-still-saint)', 'opacity', '0'),
+    ('.pv-stage:not([data-frame]) :is(.pv-plate,.pv-still-rim)', 'opacity', '0'),
     ('.pv-stage[data-well=peace] :is(.pv-picture,.pv-still-rim)', 'filter', 'brightness(.62) saturate(.67)'),
-    ('.pv-still-saint', 'transform', 'translate(-47.5%, -55.5%)'),
     ('[dir="rtl"] .pv-still-saint', 'filter', 'url(#pv-evening)'),
     ('[dir="rtl"] .pv-still-saint', 'transform', 'translate(52.5%, -55.5%)'),
     ('[dir="rtl"] :is(.pv-picture, .pv-still-rim img)', 'transform', 'scalex(-1)'),
@@ -329,8 +328,7 @@ def valley_hidden(selector, parents):
     """Only the alternate forms, their own layout, and the print copy."""
     if selector == '.pv-stage > :not(.pv-head), .pv-caption':
         return parents == ('@media print',)
-    if selector in ('.pv-stage.is-waiting:not([data-frame]) :is(.pv-art, i)',
-                    '.pv-stage:not([data-well]) .pv-verse, [data-well] .pv-invitation'):
+    if selector == '.pv-stage:not([data-well]) .pv-verse, [data-well] .pv-invitation':
         return '@media (scripting: enabled)' in parents
     return selector == 'main:has(> .prayer-valley) > .hero::before, main:has(> .prayer-valley) > .hero::after'
 

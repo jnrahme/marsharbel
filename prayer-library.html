@@ -90,14 +90,33 @@
 }
   </script>
   <link rel="stylesheet" href="./styles.css?v=20261230-10" />
-  <link rel="stylesheet" href="/prayer-valley.css?v=20261230-10" />
+  <style id="pv-base">
+    @media screen {
+      .pv-figure { margin: 0; }
+      .pv-stage { display: grid; grid-template-columns: 100%; overflow-wrap: anywhere; }
+      .pv-caves { display: flex; flex-wrap: wrap; width: min(100%, 35rem); margin: 0 auto; }
+      .pv-cave {
+        flex: 1 0 clamp(31%, 7.5em, 50%); display: flex; align-items: center; justify-content: center;
+        min-width: 44px; min-height: 44px; padding: 4px; text-align: center;
+      }
+      .pv-art { grid-row: 3; position: relative; overflow: hidden; }
+      .pv-picture, .pv-plate { display: block; width: 100%; height: auto; }
+      .pv-still-rim, .pv-canvas { display: none; }
+      .pv-still-saint { position: absolute; width: auto; height: 39%; inset-inline-start: 39.593%; top: 91.605%; transform: translate(-47.5%, -55.5%); }
+      @media (max-width: 480px), (max-width: 1087px) and (orientation: portrait) {
+        .pv-still-saint { height: 28%; inset-inline-start: 44.633%; top: 87.919%; }
+      }
+      .pv-stage:not([data-frame]) .pv-still-saint { clip-path: ellipse(60% 48% at 50% 7.5%); }
+    }
+  </style>
+  <link rel="stylesheet" href="/prayer-valley.css?v=20261230-11" />
   <link rel="preload" as="image" href="/media/prayer/valley-first-tall.avif" type="image/avif" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" fetchpriority="low" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/prayer-library" />
   <link rel="alternate" hreflang="en" href="https://marsharbel.com/prayer-library" />
   <link rel="alternate" hreflang="ar" href="https://marsharbel.com/ar/prayer-library" />
   <!-- hreflang:end -->
-<link rel="stylesheet" href="/prayer-library-print.css" media="print" />
+<link rel="stylesheet" href="/prayer-library-print.css?v=20261230-11" media="print" />
 <link id="sc-language-css" rel="stylesheet" href="/same-page-switcher.css" />
 </head>
 <body>
@@ -780,8 +799,8 @@
   <script defer src="/locale-routes.js"></script>
   <script defer src="./translate.js?v=20260922-1"></script>
   <script defer src="prayer-finder.js?v=20261229-4"></script>
-  <script defer src="/prayer-well.js?v=20261230-10"></script>
-  <script defer src="/prayer-scene.js?v=20261230-10"></script>
+  <script defer src="/prayer-well.js?v=20261230-11"></script>
+  <script defer src="/prayer-scene.js?v=20261230-11"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
   <script defer src="share.js?v=20261229-5" data-share-mode="page"></script>
 <script defer src="/same-page-manifest.js"></script>

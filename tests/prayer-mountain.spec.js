@@ -1418,8 +1418,39 @@ test.describe('a held touch keeps its prayer', () => {
   }
 });
 
+test('a missing valley stylesheet keeps the names first, the still blessing in its ring and paper clear', async ({ page }) => {
+  await page.addInitScript(instrument);
+  await page.route('**/prayer-valley.css*', r => r.abort());
+  for (const [width, height] of [[390, 844], [1366, 768]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    const title = page.locator('.pv-head h1'), names = page.locator('.pv-caves');
+    const art = page.locator('.pv-art');
+    await expect(title).toBeInViewport({ ratio: 1 });
+    await expect(names.locator('a:visible')).toHaveCount(12);
+    await expect(page.locator('.pv-still-saint,.pv-canvas')).toHaveCount(0);
+    expect(await page.evaluate(() => [innerWidth, document.documentElement.scrollWidth, card.links])).toEqual([width, width, 0]);
+    const row = await names.boundingBox();
+    expect(row.y + row.height).toBeLessThanOrEqual((await art.boundingBox()).y + 1);
+    await page.evaluate(prayerCompleted, true);
+    await expect(page.locator('.pv-verse')).toBeVisible();
+    await page.locator('.pv-still-saint').evaluate(e => e.decode());
+    await art.scrollIntoViewIfNeeded();
+    await visibleSaint(page);
+    await page.emulateMedia({ media: 'print' });
+    await expect(art).toBeHidden();
+    await expect(names).toBeHidden();
+    await expect(title).toBeVisible();
+    await page.emulateMedia({ media: 'screen' });
+    await page.evaluate(prayerCompleted, false);
+    await names.locator('a').last().click();
+    await expect(page).toHaveURL(/litany-of-saint-charbel$/);
+  }
+});
+
 for (const failure of ['missing', 'wrong shape', 'wrong rim', 'missing rim']) {
-  test('initial ' + failure + ' leaves a compact library and never uploads a mixed pair', async ({ page }) => {
+  test('initial ' + failure + ' keeps the smaller landscape and the finished blessing without a mixed pair', async ({ page }) => {
     await page.addInitScript(instrument);
     for (const [path, width, height, mode, wrong] of [
       [route, 390, 844, 'tall', 'wide'], [paths.at(-1), 1366, 768, 'wide', 'tall']
@@ -1432,9 +1463,9 @@ for (const failure of ['missing', 'wrong shape', 'wrong rim', 'missing rim']) {
         : r.fulfill({ path: file('media/prayer/valley-' + wrong + ext), contentType: 'image/webp' }));
       await page.goto(path);
       const stage = page.locator('.pv-stage');
-      await expect(stage).toHaveClass(/is-waiting/);
-      await expect(page.locator('.pv-art')).toBeHidden();
-      await expect(page.locator('.pv-head')).toHaveCSS('position', 'relative');
+      await expect(page.locator('.pv-art')).toBeVisible();
+      await expect(page.locator('.pv-picture')).toHaveCSS('background-image', new RegExp('valley-first-' + mode + '.avif'));
+      await expect(page.locator('.pv-still-saint,.pv-canvas')).toHaveCount(0);
       await expect(page.locator('.pv-caves')).toHaveCSS('position', 'static');
       await expect(page.locator('.pv-head h1')).toBeInViewport({ ratio: 1 });
       await expect(page.locator('.pv-head .share-trigger')).toBeInViewport();
@@ -1443,6 +1474,11 @@ for (const failure of ['missing', 'wrong shape', 'wrong rim', 'missing rim']) {
       await expect(page.locator('.pv-invitation')).toBeVisible();
       await expect(page.locator('.pv-bless-btn')).toBeHidden();
       expect(await page.evaluate(() => [card.links, card.photo || '', card.draws])).toEqual([0, '', 0]);
+      await page.evaluate(prayerCompleted, true);
+      await expect(page.locator('.pv-verse')).toBeVisible();
+      await page.locator('.pv-still-saint').evaluate(e => e.decode());
+      await visibleSaint(page);
+      await page.evaluate(prayerCompleted, false);
       const link = page.locator('.pv-cave').first();
       const url = await link.evaluate(a => a.href);
       await link.click();
@@ -1611,6 +1647,20 @@ for (const prefix of prefixes) for (const failure of ['script', 'photograph']) {
     } finally { resume(); }
   });
 }
+
+test('the invitation and verse have their own dark ground even without image masks', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(route);
+  await page.addStyleTag({ content: '.pv-art{background:white!important;mask-image:none!important;-webkit-mask-image:none!important}.pv-art>*{visibility:hidden!important}' });
+  for (const [width, height] of [[390, 844], [320, 568]]) {
+    await page.setViewportSize({ width, height });
+    for (const done of [false, 'seen']) {
+      await page.evaluate(prayerCompleted, done);
+      await page.evaluate(() => document.fonts.ready);
+      expect(await contrast(page, true)).toBeGreaterThanOrEqual(4.5);
+    }
+  }
+});
 
 test('the invitation and the finished verse are legible over the brightest possible photograph', async ({ page }) => {
   test.setTimeout(90000);
@@ -1853,6 +1903,100 @@ function archFaults() {
   }
   return faults;
 }
+
+test('pressing each name holds the row in place through release and opens that prayer', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'use both touch and mouse in one browser');
+  test.setTimeout(180000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    for (const [width, height] of [[768, 1024], [1366, 768], [320, 568], [390, 844], [844, 390], [1920, 1080]]) {
+      await page.setViewportSize({ width, height });
+      for (let n = 0; n < 12; n++) {
+        await page.goto(route);
+        await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', projection(width, height).mode);
+        await page.evaluate(() => document.fonts.ready);
+        const label = page.locator('.pv-cave span').nth((n + 6) % 12);
+        const href = await label.evaluate(s => {
+          s.scrollIntoView({ block: 'center', behavior: 'instant' });
+          return s.closest('a').href;
+        });
+        const boxes = () => page.locator('.pv-caves,.pv-cave span').evaluateAll(nodes => nodes.map(node => {
+          const b = node.getBoundingClientRect();
+          return [b.x, b.y, b.width, b.height].map(Math.round);
+        }));
+        const { x, y } = await label.evaluate(s => {
+          const r = document.createRange();
+          r.selectNodeContents(s);
+          const b = r.getClientRects()[0];
+          return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+        });
+        const before = await boxes();
+        if (width <= 844) await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+        else { await page.mouse.move(x, y); await page.mouse.down(); }
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        const during = await boxes();
+        const over = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('a')?.href, [x, y]);
+        if (width <= 844) await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        else await page.mouse.up();
+        expect.soft(during, width + ' ' + href).toEqual(before);
+        expect.soft(over, width + ' ' + href).toBe(href);
+        await expect(page).toHaveURL(href);
+      }
+    }
+  } finally { await cdp.detach(); }
+});
+
+test.describe('Firefox text resizing', () => {
+  test.use({ context: async ({ baseURL }, use) => {
+    const browser = await firefox.launch();
+    try { await use(await browser.newContext({ baseURL, serviceWorkers: 'block', reducedMotion: 'reduce', hasTouch: true })); }
+    finally { await browser.close(); }
+  } });
+  test('doubling text after load moves every name into the list before a tap', async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop', 'both portrait windows are covered here');
+    for (const [width, height] of [[390, 844], [320, 568]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(route);
+      await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', 'tall');
+      await page.evaluate(() => document.fonts.ready);
+      const heading = page.locator('.pv-head');
+      await expect(heading).toHaveCSS('position', 'absolute');
+      const zoom = await page.addStyleTag({ content: 'html{font-size:200%!important}' });
+      await expect(heading).toHaveCSS('position', 'relative');
+      await page.waitForTimeout(2600);
+      expect((await page.evaluate(measure, false)).problems).toEqual([]);
+      await zoom.evaluate(e => e.remove());
+      await expect(heading).toHaveCSS('position', 'absolute');
+      await page.evaluate(() => document.documentElement.style.setProperty('font-size', '200%', 'important'));
+      await expect(heading).toHaveCSS('position', 'relative');
+      const anxiety = page.locator('[data-wide=W03] span');
+      await anxiety.tap();
+      await expect(page).toHaveURL(/for-anxiety$/);
+    }
+  });
+});
+
+test('portrait doors follow the photograph when the browser ignores nested CSS rules', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(route);
+  await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', 'tall');
+  await page.evaluate(() => {
+    function flatten(group) {
+      for (const rule of group.cssRules) {
+        if (rule instanceof CSSStyleRule) {
+          while (rule.cssRules?.length) rule.deleteRule(0);
+        } else if (rule.cssRules) flatten(rule);
+      }
+    }
+    flatten([...document.styleSheets].find(s => s.href?.includes('prayer-valley.css')));
+  });
+  const doors = (await page.evaluate(doorways, projection(390, 844))).filter(d => d.href);
+  expect(doors).toHaveLength(12);
+  for (const { centre, href } of doors)
+    expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('a')?.pathname, centre), href).toBe(href);
+});
 
 test('the painted entrances stay aligned without CSS anchors after rotation', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop', 'rotate a single window through all three sizes');
