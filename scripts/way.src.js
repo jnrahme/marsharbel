@@ -155,7 +155,7 @@ float rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.
 // uN: two cloud fields without any direction, and white grain.
 vec2 soft(vec2 p){return textureLod(uN,p,0.).rg-.5;}
 vec2 white(vec2 p){return texelFetch(uN,ivec2(p)&255,0).ba;}
-float cloud(vec2 p){return soft(p*.2).r+.3*soft(p*.83).g+.13*soft(p*2.9).r;}
+float cloud(vec2 p){return soft(p*.2).r+.42*soft(p*.67).g+.2*soft(p*1.9).r;}
 vec3 photo(vec2 u,float lod){return pow(mix(textureLod(uA,u,lod).rgb,textureLod(uB,u,lod).rgb,uMix),vec3(2.2));}
 vec3 fire(float l){return 1.-exp(-l*vec3(1.,.41,.11));}
 void main(){
