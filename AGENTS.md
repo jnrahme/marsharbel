@@ -281,6 +281,8 @@ Check the position of every name between pointer down and release, then verify t
 
 Turn the device with a missing photograph or rim both during the blessing and after it ends. Check the well across local midnight with drawing suspended and with a replacement image still pending. The invitation must never share the screen with yesterday's painted figure. Hold back Share without the mountain stylesheet and verify that a press still opens the intended prayer at both text sizes.
 
+At 320 px with doubled letters, check the first layout and then scroll down and back up. The floating menu must settle without resize errors, including when the Novena button has room only for the flame.
+
 ## Gallery files and navigation
 
 On the gallery, check each filename in Image Sources against the full-size link in the same position. A smaller thumbnail may use its own file. Keep source links and permissions separate from filename changes.

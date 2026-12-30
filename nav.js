@@ -570,9 +570,15 @@
 
       function sized() { fit(); scrolled(); }
       window.addEventListener('resize', sized);
-      var sizes = new ResizeObserver(sized);
-      [toggle, tiles].forEach(function (el) { sizes.observe(el); }); /* Their size follows the size of the text. */
-      new ResizeObserver(function () { if (seal.scrollHeight > seal.clientHeight + 4) root.classList.add('sc-menu-spare'); }).observe(seal); /* No room for its word */
+      /* Fitting the seal also changes the menu button's width. Measure the
+         whole line together, outside the resize notification. */
+      var sizes = new ResizeObserver(function () {
+        window.requestAnimationFrame(function () {
+          sized();
+          if (seal.scrollHeight > seal.clientHeight + 4) root.classList.add('sc-menu-spare');
+        });
+      });
+      [toggle, tiles, seal].forEach(function (el) { sizes.observe(el); });
       fit();
       tint();
       scrolled();

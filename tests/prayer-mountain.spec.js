@@ -2057,6 +2057,13 @@ test('WebKit can resize the type repeatedly without a ResizeObserver loop or a m
         await expect(page.locator('.pv-head')).toHaveCSS('position', size === 200 ? 'relative' : 'absolute');
       }
       expect.soft(await page.evaluate(() => resizeErrors), width + 'px').toEqual([]);
+      await page.evaluate(() => { resizeErrors.length = 0; scrollTo({ top: 900, behavior: 'instant' }); });
+      await page.waitForFunction(() => scrollY > 800);
+      await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+      await page.evaluate(() => scrollTo({ top: 680, behavior: 'instant' }));
+      await expect(page.locator('.sc-menu-begin')).toBeInViewport();
+      await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+      expect.soft(await page.evaluate(() => resizeErrors), 'floating header at ' + width).toEqual([]);
       await page.locator('[data-wide=W03] span').tap();
       await expect(page).toHaveURL(/for-anxiety$/);
       await ctx.close();
