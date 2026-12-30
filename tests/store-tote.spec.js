@@ -197,7 +197,9 @@ test('a confirmation that is held while the sizes change places confirms nothing
 
 test('a key that is held and a finger that taps twice confirm nothing', async ({ page }) => {
   const s = await withTee(page); s.price('M / Black', 52); await s.again(); await pay(page).focus(); await page.keyboard.down('Enter'); await expect(told(page).locator('button')).toBeFocused(); await page.waitForTimeout(600); for (let i = 0; i < 12; i++) { await page.keyboard.down('Enter'); await page.waitForTimeout(40); } await page.keyboard.up('Enter');
-  await locked(page); expect(s.checkouts).toBe(0); await confirm(page); await free(page); s.price('M / Black', 55); await pay(page).click(); await expect(told(page).locator('button')).toBeVisible(); await told(page).locator('button').click(); await page.waitForTimeout(100); await locked(page); expect(s.checkouts).toBe(0);
+  await locked(page); expect(s.checkouts).toBe(0); await confirm(page); await free(page); s.price('M / Black', 55);
+  await page.evaluate(() => { const bag = document.querySelector('#store-bag'); window.tapped = 0; new MutationObserver((_, eye) => { const button = bag.querySelector('.is-review button'); if (button) { eye.disconnect(); setTimeout(() => { button.click(); window.tapped++; }, 120); } }).observe(bag, { childList: true, subtree: true }); }); // The page itself taps again, so a slow computer changes nothing.
+  await pay(page).click(); await expect.poll(() => page.evaluate(() => window.tapped)).toBe(1); await page.waitForTimeout(100); await locked(page); expect(s.checkouts).toBe(0);
   await confirm(page); await free(page); await pay(page).click(); await bought(page, s, { [M]: 1 });
 });
 
