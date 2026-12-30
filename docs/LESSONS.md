@@ -588,3 +588,10 @@ The first correction still missed labels that the clothing rail reads from data 
 The first promotion compared against an October 2 base, so 16 pages already live before the October 7 rule appeared new. The owner approved those exact paths on December 29. Reproduce their scope from Git, compare both committed and working files to the reviewed publication, and test a new page, an edit and a reused URL. A matching filename alone proves nothing about the current words.
 
 Git quoted an accented filename, so its reported name ended with a quote and the new-page check missed the HTML suffix. Use NUL-delimited names and test real additions and renames with Git quoting enabled.
+
+## 2026-12-28 — Gallery files and navigation
+
+- Replacing the gallery's second portrait left its removed filename in the English and Arabic source lists. Check all nine filenames against the full-size links. Scope the historical reversal to the displayed code element so it cannot rewrite the working image address.
+- The general permission entry left the first three gallery copies ambiguous. The owner confirmed all three on December 28. Tie that confirmation to the actual files, including the separate portrait thumbnail, so a later replacement is visible.
+- Back from a search result skipped the photo because a fresh history visit used the reload shortcut. Check the type of navigation first. A shared link can clear focus on either side of the history event. Check that closing the photo restores a visible card after the browser finishes visiting the fragment.
+- At 200% text a long caption left a two-pixel photo on a small phone. Keep room for the image and controls, allow the caption to scroll by keyboard and touch, and reset its position when the photo changes.

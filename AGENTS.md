@@ -259,3 +259,13 @@ Check whether a feature is enabled before describing when a third-party check st
 When approved wording moves between a heading and its introduction, update the browser checks for both. Verify the words are present before measuring line breaks and separation from the photograph.
 
 When extending a command in `scripts/qa/run_full_qa.sh`, update the corresponding command in `scripts/qa/shard-manifest.tsv` and run `python3 scripts/qa/test_shard_manifest.py`. Keep measured weights and assignments intact for a command-only update.
+
+## Gallery files and navigation
+
+On the gallery, check each filename in Image Sources against the full-size link in the same position. A smaller thumbnail may use its own file. Keep source links and permissions separate from filename changes.
+
+Test shared gallery links with a fresh document on Back, a reload and Forward. On close, verify keyboard focus and visibility of the original card. At 200% text on a narrow screen, check the photograph, every control and keyboard access to the end of a long caption in both directions of text.
+
+Record permission for specific gallery copies against the files actually displayed, including any separate thumbnails. Recheck the permission record when a copy changes.
+
+For nested dialogs, test Tab, arrows and Escape with the site search open above the original dialog. Only the active dialog handles keys. Check Back and Forward while both are open.
