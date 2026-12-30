@@ -1279,3 +1279,47 @@ test('returning phone strip hides real lettering behind the bar and gap in Firef
     }
   });
 });
+
+test('each hook turns independently and the hanger shades only the shoulder', async ({}, info) => {
+  const at = await open(info, WIDE, 'kids', { before: atRest });
+  try {
+    await expect.poll(async () => (await seen(at)).length, { timeout:12000 }).toBe(7);
+    const pixels = await at.section.evaluate(e => {
+      const api = e.wardrobe, canvas = e.querySelector('canvas'), gl = canvas.getContext('webgl2');
+      const copy = document.createElement('canvas'), ctx = copy.getContext('2d', { willReadFrequently:true });
+      copy.width = canvas.width; copy.height = canvas.height;
+      const two = gl.uniform2fv, three = gl.uniform3fv, four = gl.uniform4fv, hooks = new Map(), sizes = new Set();
+      gl.uniform4fv = function(loc,v) {
+        if (v[1] === 0 && Math.abs(Math.hypot(v[0],v[2]+.8)-.8) < .001) {
+          const key = v.slice(0,3).join(',');
+          if (!hooks.has(key)) hooks.set(key, new Set());
+          hooks.get(key).add(v[3]);
+        }
+        return four.apply(this, arguments);
+      };
+      gl.uniform3fv = function(loc,v) {
+        if (v[0] === 0 && v[2] === .012) sizes.add(v[1]);
+        return three.apply(this, arguments);
+      };
+      function sample() {
+        api.paint();
+        ctx.drawImage(canvas,0,0);
+        const read = (u,v) => {
+          const q = canvas.width / canvas.getBoundingClientRect().width;
+          const [x,y] = api.where(u,v);
+          const area = ctx.getImageData(q*x-5,q*y-5,10,10).data;
+          return area.reduce((sum,v,i) => i%4 === 1 ? sum+v : sum, 0)/100;
+        };
+        return [read(.63,.101),read(.5,.32)];
+      }
+      const regular = sample();
+      gl.uniform2fv = function(loc,v) { return two.call(this,loc,v[0] === .067 ? [2,0] : v); };
+      const unshaded = sample();
+      return [Array.from(hooks.values()).filter(a => a.size === 2).length, sizes.size, unshaded[0]-regular[0], unshaded[1]-regular[1]];
+    });
+    expect(pixels.slice(0,2)).toEqual([7,7]);
+    expect(pixels[2]).toBeGreaterThan(8);
+    expect(pixels[2]).toBeLessThan(44);
+    expect(pixels[3]).toBe(0);
+  } finally { await at.end(); }
+});

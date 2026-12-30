@@ -180,7 +180,7 @@ void main(){
   if(uForm.z==.03&&uForm.w<.6)vl=1.;
   vl*=rise(.09,.22,at.y)*(1.-rise(.53,.73,at.y));gl_Position=seen(p);
 }`, LIGHT + `
-in vec2 uv;in vec3 vp,vn;in float ve,vl;uniform sampler2D uPhoto,uGrain;uniform vec4 uForm,uTone;uniform vec3 uBare;uniform float uFringe;out vec4 o;
+in vec2 uv;in vec3 vp,vn;in float ve,vl;uniform sampler2D uPhoto,uGrain;uniform vec4 uForm,uTone;uniform vec2 uGrip;uniform vec3 uBare;uniform float uFringe;out vec4 o;
 void main(){
   vec4 t=texture(uPhoto,uv,-.7);
   float a=texture(uPhoto,uv).a;
@@ -209,6 +209,10 @@ void main(){
     vec3 r=c*sqrt(max(light,vec3(.32)))*(1.-.05*hem-.11*inside);
     r+=vec3(1.,.87,.64)*(.023*hem+.045*turn*turn);
     r=mix(r,c,(uTone.w==2.?1.-rise(.10,.19,abs(vl-.5)):vl)*.96*(1.-inside)*rise(.54,.94,abs(dot(n,e)))*rise(-.5,-.04,vp.z));
+    if(uTone.w<2.){
+      float d=abs(uv.x-.5),h=uv.y-uGrip.x-.022-(d-.09)*uGrip.y;
+      r*=1.-.14*rise(.027,.003,abs(h))*rise(.075,.104,d)*rise(.205,.14,d);
+    }
     o=vec4(r*uTone.x,(uFringe>.5?b/.55:1.)*stay);
   }
 }`];
@@ -265,6 +269,7 @@ void main(){
     }else if(vm>.5){
       c=lin(mix(vec3(.39,.225,.136),vec3(.69,.44,.256),.28+.58*wood+.14*pore)*(.79+.16*pore+.22*fibre));
       c*=uSun*sh*nl*.82+mix(uGround,uSky,n.y*.5+.5)*.81;
+      if(vm<1.5)c*=vec3(vm,.94+.06*vm,1.06-.06*vm);
       c+=uSun*sh*nl*ggx(max(0.,dot(n,h)),.71)*.019;
     }else{
       vec3 f0=lin(vec3(.82,.633,.35));
@@ -354,10 +359,13 @@ in vec2 q;in vec4 seed;uniform vec4 uSpan;uniform float uGust,uDark,uCard;out ve
 void main(){
   float kind=floor(seed.w),side=fract(seed.w)>.5?-1.:1.,t=q.y,deep=uSpan.z-seed.y,X=mix(uSpan.x,uSpan.y,seed.x)*deep,h=seed.z*mix(1.,.62,step(uCard,seed.x))*mix(1.,mix(.42,1.,rise(.30,.72,abs(X))),rise(-.7,.1,seed.y)); // Low before the piece in front and behind the words.
   float wave=(uGust-(X+2.4)/2.1)/.62,wind=.42*(.65+.35*sin(uTime*.9+X*1.3))+2.1*exp(-wave*wave),bend=t*t*(.085*wind+.03*sin(uTime*1.7+X*5.+seed.y*9.)),shake=t*(.4+.5*wind)*.010*sin(uTime*6.1+q.x*9.+X*31.);
-  vec3 foot=vec3(X,${FLOOR.toFixed(3)}-.012,seed.y),p=foot+vec3(((q.x-(kind>2.5?.32:.49))*side+bend+shake)*h,t*h*(1.-1.6*bend*bend),0.);
+  float turn=.78*sin(seed.x*72.);
+  vec3 foot=vec3(X,${FLOOR.toFixed(3)}-.012,seed.y);
+  vec3 across=vec3(cos(turn),0.,sin(turn))*(q.x-(kind>2.5?.32:.49))*side;
+  vec3 p=foot+(across+vec3(bend+shake,t*(1.-1.6*bend*bend),0.))*h;
   if(uDark>.5)p=vec3(p.x,foot.y+.006,p.z)-vec3(uL.x,0.,uL.z)/uL.y*t*h*.8;
   uv=(vec2(mod(kind,2.),floor(kind*.5))+vec2(q.x,1.-t))*.5;gl_Position=seen(p);at=p;root=t;
-  lod=max(0.,log2(352./(h*uLens.y*.5*uSpan.w/gl_Position.w)))+clamp((seed.y-.25)*2.6,0.,2.4)+(uDark>.5?1.6:1.1)+rise(-.5,.85,seed.y)*1.35;pale=rise(-.6,-2.6,seed.y)*.34;
+  lod=max(0.,log2(352./(h*uLens.y*.5*uSpan.w/gl_Position.w)))+clamp((seed.y-.25)*2.6,0.,2.4)+(uDark>.5?1.6:1.1)+rise(-.5,.85,seed.y)*1.35;pale=rise(-.6,-2.6,seed.y)*.34+.04*(1.+turn);
 }`, LIGHT + `
 in vec2 uv;in float lod,root,pale;in vec3 at;uniform sampler2D uFlora;uniform float uDark,uFresh;out vec4 o;
 void main(){
@@ -485,13 +493,13 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
         M.post = tubes([{ m: 2, sides: 22, path: turned.map(([x, y, r]) => [x, y, 0, r]) }, ...Array.from({ length: 4 }, (_, i) => { const a = i * PI / 2 + PI / 4; return { m: 1, sides: 12, path: curve(16, k => { const r = .02 + .30 * k; return [r * cos(a), base + .15 - .136 * ease(0, 1, k) + .02 * sin(k * PI) - .004, r * sin(a), mix(.022, .013, k) * (k > .97 ? .8 : 1)]; }) }; })]);
         M.arms = tubes(Array.from({ length: N }, (_, i) => {
           const a = i * STEP, cap = i === N - 1;
-          return { m: 1, sides: 14, path: curve(40, t => {
+          return { m: 1 + .11 * sin(i * 4), sides: 14, path: curve(40, t => {
             if (cap) {
               const r = .018 + .563 * sin(1.57 * t);
               const y = -.102 - (.17 + PEG) * ease(.06, .59, t) + .20 * ease(.64, 1, t);
               return [r * sin(a), y, r * cos(a), .014 + .007 * ease(.87, 1, t), .84];
             }
-            const k = min(1, t * 1.06), r = .018 + (RING + .026) * t;
+            const k = min(1, t * 1.06), r = .018 + (RING + .026 + .014 * cos(i * 3)) * t;
             const y = mix(-.102, -.009, ease(0, .92, k)) + (.032 + .010 * sin(i * 4)) * sin(PI * k);
             const f = .019 - .009 * t + .0015 * sin(5 * t + i);
             return [r * sin(a), y, r * cos(a), f * (1 - .96 * ease(.975, 1, t)), .78];
@@ -522,8 +530,8 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
           }
         }
         M.roof = mesh(v, t, [3, 3, 1]);
-        M.arms = tubes(Array.from({ length: N }, (_, i) => ({ m: 1, sides: 12, path: curve(16, k => {
-          const a = i * STEP, r = .02 + (RING + .014) * k;
+        M.arms = tubes(Array.from({ length: N }, (_, i) => ({ m: 1 + .10 * sin(i * 4), sides: 12, path: curve(16, k => {
+          const a = i * STEP, r = .02 + (RING + .014 + .012 * sin(i * 4)) * k;
           return [r * sin(a), mix(.039, -.007, k) + .009 * sin(k * PI) * sin(i * 2), r * cos(a), mix(.0145, .0085, k) * (k === 1 ? .45 : 1)];
         }) })));
       }
@@ -667,7 +675,14 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     const shown = g => g.kind && g.art[g.face] && (g.single || g.i === ahead() || g.art.every(Boolean)) && g.lift > .02 && g.fade < .97;
     function solids() {
       put(P.solid, { uAt: [0, 0, -RING, -turnAt * STEP + sway()], uBend: [0, 1, 0] }); draw(M.arms); draw(M.post); if (garden) draw(M.roof);
-      items.forEach(g => { if (!shown(g) || g.kind === 'caps' || g.fade > .5) return; const k = KINDS[g.kind], at = [g.hx, g.hy, g.hz, g.yaw]; put(P.solid, { uAt: at, uBend: [g.lean, 1, 0] }); draw(M.hook); if (g.kind !== 'pants') put(P.solid, { uBend: [g.lean, 1, .012] }); draw(M[g.kind]); });
+      items.forEach(g => {
+        if (!shown(g) || g.kind === 'caps' || g.fade > .5) return;
+        const size = 1 + .035 * cos(g.seed);
+        put(P.solid, { uAt: [g.hx, g.hy, g.hz, g.yaw + .28 * sin(g.seed + .4)], uBend: [g.lean, size, 0] });
+        draw(M.hook);
+        put(P.solid, { uAt: [g.hx, g.hy, g.hz, g.yaw], uBend: [g.lean, size, g.kind === 'pants' ? 0 : .012] });
+        draw(M[g.kind]);
+      });
     }
     function cloths(cast_, fringe) {
       gl.activeTexture(gl.TEXTURE1);
@@ -685,7 +700,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, g.net.edge);
         for (const side of [1, -1]) {
           const j = side > 0 ? 0 : 1, art = detail?.key === g.key && detail.side === j ? detail.tex : g.art[j] || g.art[1 - j]; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, art);
-          put(P.cloth, { uArea: g.net.area, uForm: [side, k.thick * k.size, k.thin, k.heavy], uTone: [dim, 1150, g.fade, g.art[j] ? 0 : 1], uBare: g.bare, uFringe: fringe ? 1 : 0 }); draw(cast_ ? M.shade : M.cloth);
+          put(P.cloth, { uArea: g.net.area, uGrip: [k.top, k.slope || 0], uForm: [side, k.thick * k.size, k.thin, k.heavy], uTone: [dim, 1150, g.fade, g.art[j] ? 0 : 1], uBare: g.bare, uFringe: fringe ? 1 : 0 }); draw(cast_ ? M.shade : M.cloth);
         }
       });
     }
@@ -762,7 +777,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       face(i, back) { const g = items[i]; const to = back ? 1 : 0; if (g.face === to) return; g.face = to; if (!g.art.every(Boolean)) { g.spin = to * PI; g.spinV = 0; g.goal = undefined; hang(g); settle(g); } else if (g.goal !== undefined) g.goal += PI; else { g.goal = round(g.spin / PI) * PI + PI; } wake(2); },
       near(z, img, side) {
         if (detail && (!z || detail.img !== img)) { gl.deleteTexture(detail.tex); detail = null; }
-        if (z && !detail && img.naturalWidth > MAX) {
+        if (z && !detail && img.complete && img.naturalWidth > MAX) {
           const { piece, pattern } = img.dataset;
           gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
           detail = { img, key: `${piece}/${pattern}`, side, tex: texture(0, img) };
