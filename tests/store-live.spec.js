@@ -1222,3 +1222,60 @@ test('the background reaches the end of both cards at 320 with double type', asy
     }
   } finally { await at.end(); }
 });
+
+test('returning phone strip hides real lettering behind the bar and gap in Firefox, day and night', async ({}, info) => {
+  test.skip(!fs.existsSync(firefox.executablePath()), 'browser unavailable');
+  test.setTimeout(90000);
+  await withBrowser(firefox, async by => {
+    for (const [width,height] of [[320,480],[390,844]]) {
+      const at = await open(info, {viewport:{width,height}, deviceScaleFactor:2, hasTouch:true}, 'kids', { by, before: atRest });
+      try {
+        const { page, section } = at;
+        await page.keyboard.press('Shift');
+        await expect(section).toHaveClass(/is-live/, {timeout:15000});
+        const text = section.locator('.collection-heading p:last-child');
+        await text.evaluate(e => scrollBy({top:e.getBoundingClientRect().top + 118, behavior:'instant'}));
+        await page.waitForTimeout(380);
+        for (let i=0; i<6; i++) {
+          await page.evaluate(() => scrollBy({top:-30, behavior:'instant'}));
+          await page.waitForTimeout(110);
+        }
+        await page.waitForTimeout(650);
+        const strip = page.locator('.strip');
+        await expect(strip).toBeVisible();
+        const rect = await strip.boundingBox();
+        expect(rect.y).toBeGreaterThan(55);
+        const clip = { x:20, y:Math.round(rect.y)-8, width:width-40, height:Math.round(rect.height)+4 };
+        const image = async hidden => {
+          await text.evaluate((el, hide) => { el.style.visibility = hide ? 'hidden' : 'visible'; }, hidden);
+          return (await page.screenshot({clip})).toString('base64');
+        };
+        for (const mode of ['day','night','uncovered']) {
+          if (mode === 'uncovered') await strip.evaluate(e => { e.style.opacity = '0'; });
+          else await page.evaluate(mode => { document.documentElement.dataset.act = mode; }, mode);
+          await page.waitForTimeout(600);
+          const photos = [await image(false),await image(true)];
+          const difference = await page.evaluate(async photos => {
+            const read = async data => {
+              const img = new Image();
+              img.src = 'data:image/png;base64,' + data;
+              await img.decode();
+              const c = document.createElement('canvas');
+              c.width = img.width; c.height = img.height;
+              const ctx = c.getContext('2d');
+              ctx.drawImage(img,0,0);
+              return ctx.getImageData(0,0,c.width,c.height).data;
+            };
+            const [a,b] = await Promise.all(photos.map(read));
+            const diff = [];
+            for (let i=1; i<a.length; i+=4) diff.push(Math.abs(a[i]-b[i]));
+            return diff.sort((x,y) => y-x)[40];
+          }, photos);
+          console.log(width, mode, difference);
+          if (mode === 'uncovered') expect(difference).toBeGreaterThan(120);
+          else expect.soft(difference, width + ' ' + mode).toBeLessThan(21);
+        }
+      } finally { await at.end(); }
+    }
+  });
+});
