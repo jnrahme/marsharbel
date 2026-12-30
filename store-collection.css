@@ -23,7 +23,10 @@
     from { width: calc(100% - var(--gutter, 1.25rem)); padding: 0 var(--pad, .3rem); }
   }
 }
-@media (max-width: 369px) { .strip { --gutter: 2px; --pad: 1px; } }
+@media (max-width: 369px) {
+  .strip { --gutter: 2px; --pad: 1px; }
+  .sc-menu-btn { flex-shrink: 0; }
+}
 @media (max-width: 559px), (max-height: 500px) {
   .sc-menu-afloat:has([data-under-strip]) .strip::after {
     content: ""; position: absolute; z-index: -2; inset: -18px 0 3px; background: #fff7e3fc;
