@@ -1,7 +1,7 @@
-/* Prayer rooms. CSS chooses the still. See vigil-visual-revamp.md, Part 6. */
+/* Prayer rooms: vigil-visual-revamp.md, Part 6. */
 (() => {
-  const hero = document.querySelector('main > .hero'), calm = matchMedia('(prefers-reduced-motion:reduce)');
-  if (!hero || !getComputedStyle(hero).getPropertyValue('--room') || navigator.connection?.saveData || matchMedia('(forced-colors:active)').matches) return;
+  const hero = document.querySelector('main > .hero'), calm = matchMedia('(prefers-reduced-motion:reduce)'), plain = matchMedia('(forced-colors:active)'), line = navigator.connection;
+  if (!hero || !getComputedStyle(hero).getPropertyValue('--room') || line?.saveData || plain.matches) return;
   // Monk: knees and height. Candles: foot and height, back to front on either side of the lamp. Plants: anchor, height, kind (1 ivy, 2 thyme, negative mirrors).
   const ROOMS = {
     wide: { wick: [.6295, .806], monk: [.496, .954, .548], candles: [[.690, .858, .017], [.605, .860, .018], [.620, .864, .019], [.713, .868, .021], [.612, .870, .023], [.697, .872, .027], [.722, .874, .033], [.675, .876, .035], [.705, .879, .048]], green: [[.858, .150, .30, 1], [.985, -.02, .56, -1], [.950, 1.02, .235, 2]] },
@@ -113,7 +113,7 @@ void main(){
   c=c/(1.+c*.32);o=vec4(pow(max(c,0.),vec3(1./2.2))+(h2(gl_FragCoord.xy)-.5)/255.,1.);
 }`;
 
-  const root = document.documentElement, end = new AbortController(), on = (el, type, then) => el.addEventListener(type, then, { passive: true, signal: end.signal }), over = () => end.signal.aborted || gl.isContextLost();
+  const root = document.documentElement, end = new AbortController(), on = (el, type, then) => el?.addEventListener?.(type, then, { passive: true, signal: end.signal }), over = () => end.signal.aborted || gl.isContextLost();
   let raf = 0, last = 0, seen = false, ready = false, lit = 0, time = 0, begun = 0, kind = '', asked = '', turn = 0, at, tex = {}, prog = null, fine = 1, lv = 0, old = 0, cap = 1 / 42, good = 0, nap = 7, sum = 0, n = 0, rest = 0, W = 0, H = 0, eye = [0, 0], aim = [0, 0], sizes = {};
   function stop() {
     if (end.signal.aborted) return;
@@ -143,7 +143,7 @@ void main(){
     tex.plate = put(0, plate, true); tex.deep = put(1, deep); if (monk) { tex.monk = put(2, monk, true); tex.green = put(3, green, true); sizes.monk = monk.width / monk.height; } sizes.plate = plate.width / plate.height; at = ROOMS[want]; kind = want; canvas.style.opacity = 1;
   }
   function draw() {
-    const px = min(clamp(devicePixelRatio || 1, 1, innerWidth < 700 ? 1.4 : 1.6), sqrt(2.6e6 / max(1, box.clientWidth * box.clientHeight))) * fine, w = max(2, round(box.clientWidth * px)), h = max(2, round(box.clientHeight * px)); if (w !== W || h !== H) { canvas.width = W = w; canvas.height = H = h; } gl.viewport(0, 0, W, H);
+    const px = min(clamp(devicePixelRatio, 1, innerWidth < 700 ? 1.4 : 1.6), sqrt(2.6e6 / (box.clientWidth * box.clientHeight))) * fine, w = max(2, round(box.clientWidth * px)), h = max(2, round(box.clientHeight * px)); if (w !== W || h !== H) { canvas.width = W = w; canvas.height = H = h; } gl.viewport(0, 0, W, H);
     const A = sizes.plate, width = plate.offsetWidth, height = plate.offsetHeight;
     const cw = box.clientWidth / width, ch = box.clientHeight / height, x0 = -plate.offsetLeft / width, y0 = -plate.offsetTop / height, fires = new Float32Array(40);
     for (let i = 0; i < day; i++) { const [x, y, high] = at.candles[i]; fires.set([x, y, high, i < day - 1 ? ease(0, .9, begun) : ease(2, 2.9, begun)], i * 4); } // The days before burn already. Today's candle catches now.
@@ -171,10 +171,10 @@ void main(){
     const dt = min(gap, .05); time += dt; begun += dt; lit = ease(.55, 1.9, begun) * (1 + .5 * exp(-(((begun - 1.25) / .28) ** 2)));
     const slow = 1 - exp(-dt * 2.2); eye[0] += (.017 * sin(time * .21) + aim[0] * .016 - eye[0]) * slow; eye[1] += (.007 * sin(time * .27 + 1) + aim[1] * .012 - eye[1]) * slow; draw(); box.classList.add('is-lit'); raf = requestAnimationFrame(frame);
   }
-  const wake = () => { if (!raf && ready && !over() && looked() && kind) raf = requestAnimationFrame(frame); };
-  const eyes = new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }), shape = new ResizeObserver(() => dress().then(() => { wake(); setTimeout(wake, 99); }, stop)), menu = new MutationObserver(wake);
-  on(canvas, 'webglcontextlost', stop); on(document, 'visibilitychange', wake); on(calm, 'change', wake);
-  const plain = matchMedia('(forced-colors:active)'), line = navigator.connection; on(plain, 'change', () => { if (plain.matches) stop(); }); if (line?.addEventListener) on(line, 'change', () => { if (line.saveData) stop(); });
+  const wake = () => { if (!raf && ready && !over() && looked() && kind) raf = requestAnimationFrame(frame); }, again = () => { wake(); setTimeout(wake, 99); };
+  const eyes = new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }), shape = new ResizeObserver(() => dress().then(again, stop)), menu = new MutationObserver(wake);
+  on(window, 'resize', () => requestAnimationFrame(again)); on(canvas, 'webglcontextlost', stop); on(document, 'visibilitychange', wake); on(calm, 'change', wake);
+  on(plain, 'change', () => { if (plain.matches) stop(); }); on(line, 'change', () => { if (line.saveData) stop(); });
   on(window, 'pointermove', e => { if (e.pointerType === 'mouse' && !calm.matches) aim = [.5 - e.clientX / innerWidth, .5 - e.clientY / innerHeight]; }); on(window, 'scroll', () => { aim[1] = -clamp(scrollY / innerHeight, 0, 1) * 1.6; });
   const ext = gl.getExtension('KHR_parallel_shader_compile');
   prog = build(); prog.at = {}; hero.append(box); window.scPrayerRoom = { get state() { return { lit, fine, kind, day, time, rooms: ROOMS }; } };
