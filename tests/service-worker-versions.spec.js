@@ -118,11 +118,38 @@ test.describe('scripts and styles in the service worker', () => {
     expect(results).toEqual(scripts.map(() => ''));
   });
 
+  test('a missing home stylesheet prevents takeover', async ({ page }) => {
+    live.link.unavailable = ['/home.css'];
+    await page.goto(base + '/menu-words.js');
+    const state = await page.evaluate(async () => {
+      const reg = await navigator.serviceWorker.register('/service-worker.js');
+      const worker = reg.installing || reg.waiting || reg.active;
+      return new Promise(resolve => {
+        const check = () => { if (['redundant','activated'].includes(worker.state)) resolve(worker.state); };
+        worker.addEventListener('statechange', check);
+        check();
+      });
+    });
+    expect(state).toBe('redundant');
+  });
+
+  test('the earlier letters globe stays available offline until its replacement arrives', async ({ page }) => {
+    await open(page, '/history');
+    const old = '/letters-globe.js?v=2';
+    await page.evaluate(async old => {
+      const cache = await caches.open((await caches.keys()).find(k => k.startsWith('st-charbel-pwa-')));
+      for (const req of await cache.keys()) if (new URL(req.url).pathname === '/letters-globe.js') await cache.delete(req);
+      await cache.put(old,new Response('old globe',{headers:{'Content-Type':'application/javascript'}}));
+    },old);
+    live.link.down = true;
+    expect(await page.evaluate(async old => (await fetch(old)).text(),old)).toBe('old globe');
+  });
+
   test('returning readers use the new motion scripts and styles even with obsolete offline copies', async ({ page }) => {
     await open(page, '/history');
-    const scenes = ['/angel-start.js', '/angel-scene.js', '/letters-globe.js?v=2'];
+    const scenes = ['/angel-start.js', '/angel-scene.js', '/letters-globe.js?v=2', '/media-motion.js', '/scene-clock.js'];
     const old = [...scenes, '/translate.js?v=20260922-1', '/app.js', '/styles.css?v=20260922-1', '/home.css?v=20261003-1',
-      '/menu-words.js', '/vigil.js?v=1', '/nav.js?v=20260922-1'];
+      '/menu-words.js', '/vigil.js?v=1', '/vigil.js?v=2', '/vigil.css?v=1', '/nav.js?v=20260922-1', '/nav.js?v=20261230-1'];
     await page.evaluate(async urls => {
       const cache = await caches.open((await caches.keys()).find(k => k.startsWith('st-charbel-pwa-')));
       for (const url of urls) await cache.put(url, new Response('window.obsolete = true;', {
@@ -136,7 +163,7 @@ test.describe('scripts and styles in the service worker', () => {
     const urls = await savedURLs(page);
     for (const path of old) {
       const name = path.split('?')[0];
-      expect(urls, name).toContain(base + name + '?v=' + (name === '/vigil.js' ? '2' : '20261230-1'));
+      expect(urls, name).toContain(base + name + '?v=' + (name === '/vigil.js' ? '3' : name === '/vigil.css' ? '2' : '20261230-4'));
     }
     // A tab opened before the worker took over can still ask for the earlier addresses.
     live.link.down = true;

@@ -133,8 +133,9 @@ test('a picture that is asked for and no longer needed cannot end the room', asy
   await paper(page); await page.setViewportSize({ width: 560, height: 900 }); let fail; const held = new Promise(go => { fail = go; });
   await page.route('**/cave-wide-depth.webp', async r => { await held; await r.abort(); });
   await page.goto('/saint-charbel-prayer-for-healing'); await expect(room(page)).toHaveClass(/is-lit/, { timeout: 15_000 });
-  await page.setViewportSize({ width: 1000, height: 700 }); await page.waitForTimeout(400); expect(await page.evaluate(() => window.last.uWide)).toEqual([0]);
-  await page.setViewportSize({ width: 560, height: 900 }); await page.waitForTimeout(200); fail(); await page.waitForTimeout(400);
+  const seen = () => page.evaluate(() => getComputedStyle(document.querySelector('.prayer-room canvas')).opacity); expect(await seen()).toBe('1');
+  await page.setViewportSize({ width: 1000, height: 700 }); await page.waitForTimeout(400); expect(await page.evaluate(() => window.last.uWide)).toEqual([0]); expect(await seen(), 'the old shape is not drawn over the new one').toBe('0');
+  await page.setViewportSize({ width: 560, height: 900 }); await page.waitForTimeout(200); expect(await seen()).toBe('1'); fail(); await page.waitForTimeout(400);
   await expect(room(page)).toHaveCount(1); expect(await page.evaluate(() => window.scPrayerRoom.state.kind)).toBe('tall'); expect(await drawing(page)).toBeGreaterThan(3);
 });
 
@@ -759,7 +760,7 @@ test('when a script of the menu is lost, its plain links can be read on the dark
   test.skip(!['phone', 'laptop'].includes(info.project.name), 'phone and laptop cover it');
   test.setTimeout(90_000); const usual = page.viewportSize();
   for (const lost of [/\/nav\.js/, /\/menu-words\.js/]) for (const size of [usual, { width: 568, height: 320 }, { width: 844, height: 390 }]) { // In a low window the header stands free.
-    await page.setViewportSize(size); await page.route(lost, r => r.abort()); await page.goto('/saint-charbel-prayer-for-healing'); await expect(page.locator('.topbar .links > a').first()).toBeVisible({ timeout: 7000 }); await page.waitForTimeout(300);
+    await page.setViewportSize(size); await page.route(lost, r => r.abort()); await page.goto('/saint-charbel-prayer-for-healing'); await expect(page.locator('.topbar .links > a').first()).toBeVisible({ timeout: 15_000 }); await page.waitForTimeout(300);
     const all = await letters(page, '.topbar :is(.links > a, .nav-parent)'); expect(all.length, String(lost)).toBeGreaterThan(5); expect(letters.bad(all), `${lost} lost, ${size.width}x${size.height}`).toEqual([]); await page.unroute(lost);
   }
 });
@@ -779,7 +780,7 @@ test('Arabic titles and small lines stand in the Arabic letters of the site, not
 // Phones, tablets, laptops, on their side and upright, with usual letters, with letters of 32 points by the setting of the browser, and with a style that doubles them.
 const SCREENS = [[320, 568], [360, 640], [390, 664], [430, 932], [480, 320], [510, 320], [568, 320], [600, 480], [640, 360], [768, 600], [768, 1024], [820, 1180], [844, 390], [844, 480], [844, 481], [932, 430], [960, 540], [979, 520], [1000, 500], [1024, 768], [1112, 834], [1366, 768], [1920, 1080]];
 for (const letterSize of ['usual', 'large by the setting', 'doubled by a style']) for (const half of [0, 1]) test(`Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters ${letterSize}, half ${half + 1}`, async ({}, info) => {
-  test.skip(info.project.name !== 'laptop', 'sets its own windows'); test.setTimeout(150_000); const bad = []; let seen = 0;
+  test.skip(info.project.name !== 'laptop', 'sets its own windows'); test.setTimeout(240_000); const bad = []; let seen = 0;
   const { baseURL } = info.project.use, browser = await chromium.launch({ args: ['--font-render-hinting=none'] }), page = await browser.newPage({ baseURL: baseURL || process.env.BASE_URL, serviceWorkers: 'block' });
   await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname) || /\.(mp4|webm|mp3|js|webp|avif|jpg|png)$/.test(url.pathname) && !url.pathname.endsWith('/monk.webp'), r => r.abort()); await arabicLetters(page); await page.emulateMedia({ reducedMotion: 'reduce' });
   if (letterSize === 'large by the setting') await (await page.context().newCDPSession(page)).send('Page.setFontSizes', { fontSizes: { standard: 32, fixed: 26 } });
@@ -788,9 +789,10 @@ for (const letterSize of ['usual', 'large by the setting', 'doubled by a style']
     const here = await page.evaluate(async () => {
       // The room as prayer-room.js builds it, without its picture, and the outline of the one who prays.
       const room = document.createElement('div'); room.className = 'prayer-room'; room.innerHTML = '<i></i>'; document.querySelector('main > .hero').append(room);
+      for (const e of document.querySelectorAll('main > :not(.hero), body > footer')) e.style.display = 'none'; // Only the opening is looked at. The rest costs a slow machine most of its time.
       const img = await createImageBitmap(await (await fetch('/media/prayer/monk.webp')).blob()), g = new OffscreenCanvas(img.width, img.height).getContext('2d'); g.drawImage(img, 0, 0); window.monk = { w: img.width, h: img.height, data: g.getImageData(0, 0, img.width, img.height).data };
       const wide = f => { const e = document.createElement('span'); e.textContent = 'مار شربل'; e.style.cssText = `position:absolute;white-space:nowrap;font:700 40px ${f}`; document.body.append(e); const n = e.getBoundingClientRect().width; e.remove(); return n; };
-      await Promise.all(["'Noto Naskh Arabic'", "'Noto Sans Arabic'", 'Manrope', "'Room Naskh'", "'Room Naskh Apple'", "'Room Arabic'", "'Room Arabic Apple'"].map(f => document.fonts.load(`700 40px ${f}`, 'مار')));
+      await Promise.all(["'Noto Naskh Arabic'", "'Noto Sans Arabic'", 'Manrope', "'Room Naskh'", "'Room Naskh Apple'", "'Room Arabic'", "'Room Arabic Apple'"].map(f => document.fonts.load(`700 40px ${f}`, 'مار').catch(() => {}))); // Linux has none of the three, and there a face that is missing is an error.
       return ["'Room Naskh'", "'Room Naskh Apple'", "Manrope, 'Room Arabic'", "Manrope, 'Room Arabic Apple'"].filter(f => Math.abs(wide(`${f}, monospace`) - wide('monospace')) > .5);
     });
     for (const [width, height] of SCREENS) {
@@ -835,4 +837,13 @@ test('a window only decides which column a title takes, and never narrows it', a
     await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
   }
   expect(bad).toEqual([]);
+});
+
+test('with larger letters set in the browser the photograph stands below the title, also before the scripts have come', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop' || info.project.use.browserName === 'firefox', 'a setting of Chrome, in its own windows');
+  await page.route(/\.js(\?|$)/, r => r.abort()); await (await page.context().newCDPSession(page)).send('Page.setFontSizes', { fontSizes: { standard: 24, fixed: 20 } });
+  for (const route of ['/saint-charbel-prayer-for-healing', '/saint-charbel-novena']) {
+    await page.setViewportSize({ width: 1366, height: 768 }); await page.goto(route); const at = await page.evaluate(() => { const box = s => document.querySelector('main > .hero > ' + s).getBoundingClientRect(); return { title: box('h1').bottom, photo: box('.hero-figure').top }; });
+    expect(at.photo, route).toBeGreaterThan(at.title);
+  }
 });

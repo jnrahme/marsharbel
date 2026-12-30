@@ -24,6 +24,15 @@ class LastingRulesTest(unittest.TestCase):
     def test_the_design_keeps_its_rules(self):
         self.assertEqual(guard.lasting(ROOT), [])
 
+    def test_only_the_two_plain_header_feature_checks_are_known(self):
+        for query in ('&', ':nth-child(1 of a)'):
+            header = '@supports not selector(' + query + ')'
+            self.assertEqual(guard.css_problems(header + ' { main { margin: 0; } }'), [])
+            self.assertTrue(guard.css_problems(header + ' { main { color: red; } }'))
+            self.assertTrue(guard.css_problems(header + ' { main { color: unknown(1); } }'))
+        self.assertTrue(guard.css_problems('@supports not selector(x) { main { margin: 0; } }'))
+        self.assertTrue(guard.css_problems('main { --x: selector(&); }'))
+
     def test_hidden_faded_and_moving_words_are_found(self):
         for rule in ('main p { display: none; }', 'main p { DISPLAY: NONE; }', '@media print { main p { display: none } }', 'main p { visibility: hidden; }', 'main p { opacity: 0; }',
                      'main p { opacity: .3; }', 'main p { font-size: 0; }', 'main { direction: ltr; }', 'main { unicode-bidi: bidi-override; }', 'main p { font: 1rem Arial; }',
@@ -67,6 +76,7 @@ class LastingRulesTest(unittest.TestCase):
         """Each break stands in a copy of the real stylesheet; everything else is the real folder."""
         css, sky = (ROOT / 'styles.css').read_text(), 'media/sky/heaven-wide.webp'
         breaks = {
+            'a disabled header fallback': ('animation-duration: .01ms !important;', 'animation: none !important;'),
             'a lost stop mark': ('/* calm:start */', ''),
             'motion while stopped': ('/* calm:end */', 'html[data-sc-still] body { animation: spin 1s; }\n/* calm:end */'),
             'a global stop': ('html[data-sc-still] body *::after {', 'body *::after {'),

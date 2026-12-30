@@ -56,6 +56,18 @@ test('the first words wait neither for the scene nor for a large picture', async
   expect(scene).toBeGreaterThanOrEqual(styles); expect(await page.evaluate(() => performance.getEntriesByType('resource').map(e => e.name.split('/').pop()).find(n => /^angel-(earth|whole)/.test(n))), 'the first picture').toBe('angel-earth-720.avif');
 });
 
+test('the scene is asked for when the first picture is on the screen, and it also comes where no browser can tell', async ({ page }, info) => {
+  only(info); await page.addInitScript(() => { window.painted = 0; if (PerformanceObserver.supportedEntryTypes.includes('largest-contentful-paint')) new PerformanceObserver(l => l.getEntries().forEach(e => { if (e.element?.matches('.angel-view img')) window.painted = e.startTime; })).observe({ type: 'largest-contentful-paint', buffered: true }); });
+  const visit = async (width, height) => {
+    await page.setViewportSize({ width, height }); await page.goto(ROUTE); const asked = () => page.evaluate(() => performance.getEntriesByType('resource').find(e => /angel-scene\.js/.test(e.name))?.startTime ?? 0); await expect.poll(asked, { timeout: 8000 }).toBeGreaterThan(0);
+    return page.evaluate(() => ({ painted, asked: performance.getEntriesByType('resource').find(e => /angel-scene\.js/.test(e.name)).startTime, loaded: performance.getEntriesByType('navigation')[0].loadEventStart, times: document.querySelectorAll('script[src*="angel-scene"]').length }));
+  };
+  for (const [width, height] of [[390, 844], [1366, 768]]) { const s = await visit(width, height); expect(s.painted, `${width}x${height}`).toBeGreaterThan(0); expect(s.asked, `${width}x${height}: the picture goes first`).toBeGreaterThanOrEqual(s.painted); }
+  let s = await visit(768, 768); expect(s.painted, 'a picture that fills the window is never named').toBe(0); expect(s.asked - s.loaded).toBeGreaterThan(1400);
+  await page.addInitScript(() => Object.defineProperty(PerformanceObserver, 'supportedEntryTypes', { get: () => ['paint', 'resource'] })); s = await visit(390, 844); expect(s.asked - s.loaded, 'a browser that cannot tell').toBeGreaterThan(280);
+  await page.waitForTimeout(1600); expect(await page.evaluate(() => document.querySelectorAll('script[src*="angel-scene"]').length), 'once').toBe(1);
+});
+
 // The free room beside him or below him is worked out in angel-scene.css, and where he stands in fit() of angel-scene.js. Here both are laid on each other.
 const WINDOWS = [[320, 568], [360, 640], [390, 664], [412, 915], [568, 320], [667, 375], [844, 390], [604, 640], [700, 600], [768, 768], [820, 1180], [725, 500], [800, 640], [883, 640], [1000, 800], [1000, 900], [1024, 768], [1180, 745], [1366, 768], [1920, 1080]];
 const laid = async (page, width, height) => { await page.setViewportSize({ width, height }); await expect.poll(async () => (await state(page)).side).toBe(width / height >= 1.25 ? 'wide' : 'tall'); await page.evaluate(() => new Promise(go => requestAnimationFrame(() => requestAnimationFrame(go)))); return onHim(page); };
@@ -78,6 +90,20 @@ test('letters that grow after the landing push the words down, not onto him', as
   for (const [width, height] of [[320, 568], [390, 844], [768, 768], [1024, 768]]) for (const letters of ['', '150%', '200%', '']) {
     await page.setViewportSize({ width, height }); await page.evaluate(letters => { document.documentElement.style.fontSize = letters; }, letters);
     await expect.poll(async () => { const [skin, silk] = await onHim(page); return skin <= 2 && silk <= 1.5; }, { message: `${width}x${height}, letters ${letters || '100%'}`, timeout: 3000 }).toBe(true).catch(e => bad.push(e.message.split('\n')[0]));
+  }
+  expect(bad).toEqual([]);
+});
+for (const [language, route] of Object.entries(ROUTES)) test(`${language}: letters doubled after the landing leave him free, and every word stays whole and in its panel`, async ({ page }, info) => {
+  only(info); test.setTimeout(60_000); await paper(page); await page.goto(route); await live(page); await page.evaluate(() => document.fonts.ready); const bad = [];
+  await page.setViewportSize({ width: 1024, height: 768 }); await page.evaluate(() => document.documentElement.style.setProperty('font-size', '200%', 'important'));
+  for (const [width, height] of [[320, 568], [390, 844], [768, 768], [844, 390], [901, 720], [1015, 768], [1024, 768], [1083, 768], [1280, 1024], [1366, 768], [1440, 900]]) {
+    const [skin, silk] = await laid(page, width, height), where = `${width}x${height}`; if (skin > 2 || silk > 1.5) bad.push(`${where}: ${skin} % on his foot, ${silk} % on the silk`);
+    bad.push(...(await page.evaluate(() => {
+      const out = [], range = document.createRange(), lines = () => new Set([...range.getClientRects()].filter(r => r.width > 1).map(r => Math.round(r.top))).size;
+      for (const e of document.querySelectorAll('.angel-open :is(.btn, .share-trigger)')) { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); while (w.nextNode()) for (const word of w.currentNode.data.matchAll(/[^\s\-–—/]+/g)) { range.setStart(w.currentNode, word.index); range.setEnd(w.currentNode, word.index + word[0].length); if (e.checkVisibility() && innerWidth > 359 && lines() > 1) out.push(word[0] + ' is broken'); } }
+      for (const e of document.querySelectorAll('.angel-glass :is(p, h1, h2)')) { const own = e.closest('.angel-glass').getBoundingClientRect(); range.selectNodeContents(e); if ([...range.getClientRects()].some(r => r.right > own.right + 1 || r.left < own.left - 1)) out.push(e.textContent.trim().slice(0, 20) + ' leaves its panel'); }
+      return out;
+    })).map(fault => `${where}: ${fault}`));
   }
   expect(bad).toEqual([]);
 });
@@ -209,13 +235,32 @@ test('without a network the picture stays when the phone is turned, and a stop b
   let s = await state(page); expect(s.over).toBe(false); expect(s.side).toBe('tall'); await expect(view(page)).toHaveClass(/is-live/);
   await page.unroute('**/angel-wide-*'); await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(200); await page.setViewportSize({ width: 844, height: 390 }); await expect.poll(async () => (await state(page)).side).toBe('wide');
   // The robe is still on its way when somebody asks for calm; later they let it move again, in the middle of the prayers.
-  let go; const wait = new Promise(r => { go = r; }); await page.setViewportSize({ width: 390, height: 844 }); await page.route('**/angel-tall-robe.webp', async r => { await wait; await r.continue(); }); await page.goto(ROUTE); await page.waitForTimeout(500);
+  let go, came; const wait = new Promise(r => { go = r; }), asked = new Promise(r => { came = r; }); await page.setViewportSize({ width: 390, height: 844 }); await page.route('**/angel-tall-robe.webp', async r => { came(); await wait; await r.continue(); }); await page.goto(ROUTE); await asked; await page.waitForTimeout(200);
   await page.emulateMedia({ reducedMotion: 'reduce' }); await expect(view(page)).toHaveClass(/is-whole/); go(); await page.waitForTimeout(300); await page.emulateMedia({ reducedMotion: 'no-preference' }); await live(page);
   s = await state(page); expect(s.time, 'the journey does not run behind the prayers').toBeGreaterThanOrEqual(s.way); expect(faults).toEqual([]);
 });
 
+test('the Earth does not reappear after a live scene loses its graphics context', async ({ page }) => {
+  await paper(page);
+  let release;
+  const wait = new Promise(done => { release = done; });
+  await page.route('**/angel-whole-*', async route => { await wait; await route.continue(); });
+  try {
+    await page.goto(ROUTE);
+    await live(page);
+    const request = page.waitForRequest('**/angel-whole-*');
+    await view(page).locator('canvas').dispatchEvent('webglcontextlost');
+    await request;
+    await expect(view(page).locator('img')).toHaveCSS('opacity', '0');
+    release();
+    await expect(view(page)).toHaveClass(/is-whole/);
+    await expect(view(page).locator('img')).toHaveCSS('opacity', '1');
+    expect(await shown(page)).toEqual([expect.stringMatching(/^angel-whole-/), true]);
+  } finally { release(); }
+});
+
 test('with less motion his foot stands still, also when that is asked for midway', async ({ page }) => {
-  await paper(page); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto(ROUTE); await page.waitForTimeout(500);
+  await paper(page); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto(ROUTE); await expect.poll(() => page.evaluate(() => !!document.querySelector('.angel-view canvas').scene), { timeout: 8000 }).toBe(true); await page.waitForTimeout(500);
   expect(await page.evaluate(() => card.asked)).toBe(0); expect(await shown(page)).toEqual([expect.stringMatching(/^angel-whole-(tall|wide)\.webp$/), true]);
   await page.emulateMedia({ reducedMotion: 'no-preference' }); await live(page); await expect.poll(() => pictures(page)).toBeGreaterThan(3);
   await page.emulateMedia({ reducedMotion: 'reduce' }); await expect.poll(() => pictures(page)).toBe(0); const s = await state(page); expect(s.time, 'the journey is over, his foot is there').toBeGreaterThanOrEqual(s.way); expect(s.drawing).toBe(false); expect(await page.evaluate(() => card.lost)).toBe(0);
@@ -234,10 +279,10 @@ test('without a card, with Save-Data, with forced colours and after a lost card 
     if (kind === 'no styles for the scene') await page.route('**/angel-scene.css*', r => r.abort());
     await page.goto(ROUTE);
     const stays = async (over = true) => {
-      await expect(view(page)).not.toHaveClass(/is-live/); expect((await shown(page))).toEqual([expect.stringMatching(/^angel-whole-/), true]);
+      await expect(view(page)).not.toHaveClass(/is-live/); await expect.poll(() => shown(page), { timeout: 8000 }).toEqual([expect.stringMatching(/^angel-whole-/), true]);
       if (over && kind !== 'none') { await expect.poll(async () => (await state(page)).over).toBe(true); expect(await pictures(page)).toBe(0); }
     };
-    if (['card', 'lost', 'save later', 'forced later'].includes(kind)) await live(page); else { await page.waitForTimeout(700); await stays(); }
+    if (['card', 'lost', 'save later', 'forced later'].includes(kind)) await live(page); else { await expect.poll(async () => (await shown(page))[0], { timeout: 8000 }).toMatch(/^angel-whole-/); await page.waitForTimeout(400); await stays(); }
     if (kind === 'lost') await page.evaluate(() => document.querySelector('.angel-view canvas').dispatchEvent(new Event('webglcontextlost')));
     if (kind === 'save later') await page.evaluate(() => { navigator.connection.saveData = true; navigator.connection.dispatchEvent(new Event('change')); });
     if (kind === 'forced later') await page.emulateMedia({ forcedColors: 'active' });
@@ -264,9 +309,9 @@ test('a window turned while the other picture is loading, and a picture nobody n
 });
 
 test('turned while everything is still loading, it begins with the right picture', async ({ page }, info) => {
-  only(info); await paper(page); await page.setViewportSize({ width: 700, height: 1000 }); let go; const held = new Promise(r => { go = r; });
-  await page.route('**/angel-tall-glow.webp', async r => { await held; await r.abort(); });
-  await page.goto(ROUTE); await page.waitForTimeout(900); await page.setViewportSize({ width: 1000, height: 700 }); await page.waitForTimeout(200); go();
+  only(info); await paper(page); await page.setViewportSize({ width: 700, height: 1000 }); let go, came; const held = new Promise(r => { go = r; }), asked = new Promise(r => { came = r; });
+  await page.route('**/angel-tall-glow.webp', async r => { came(); await held; await r.abort(); });
+  await page.goto(ROUTE); await asked; await page.waitForTimeout(200); await page.setViewportSize({ width: 1000, height: 700 }); await page.waitForTimeout(200); go();
   await live(page); expect(await state(page)).toMatchObject({ side: 'wide', over: false });
 });
 
@@ -341,6 +386,54 @@ test('on every phone the whole foot stands above the first words, with the strap
     const f = await foot(page), where = `${width}x${height}`, title = await page.locator('.angel-open .angel-glass').evaluate(e => e.getBoundingClientRect().top), header = await page.locator('.topbar').evaluate(e => e.getBoundingClientRect().bottom);
     expect(f.left, where).toBeGreaterThan(-1); expect(f.right, where).toBeLessThan(width + 1); expect(f.right - f.left, `${where}: it takes the whole width`).toBeGreaterThan(width * .9);
     expect(f.sole, `${where}: the sole stands above the words`).toBeLessThan(title); expect(f.top, `${where}: the hem hangs below the header`).toBeGreaterThan(header);
+  }
+});
+
+// iOS 15 and 16 and Chrome before 120 do not know the media feature `scripting`, so they keep the plain header, which stands above the picture and takes a part of the first window.
+test('under the plain header of older browsers his foot, the title and the first line still share the first window', async ({ browser }, info) => {
+  only(info); test.setTimeout(60_000); const plain = text => text.replace(/\(\s*scripting\s*(:[^)]*)?\)/g, '(not-known)');
+  for (const [width, height] of [[375, 548], [390, 844], [360, 640], [320, 568], [768, 1024], [1366, 768], [1366, 650], [1024, 768], [844, 390]]) {
+    const context = await browser.newContext({ viewport: { width, height }, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }), page = await context.newPage();
+    await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort()); await context.route(/\.css(\?|$)/, async r => { const a = await r.fetch(); await r.fulfill({ response: a, body: plain(await a.text()) }); });
+    await page.addInitScript(() => { const real = window.matchMedia; window.matchMedia = q => real.call(window, String(q).replace(/\(\s*scripting\s*(:[^)]*)?\)/g, '(not-known)')); });
+    await paper(page);
+    // The plain header has no motion control. Check the actual still image first,
+    // then keep exercising the animated frame with the scene's test signal.
+    for (const moving of [false, true]) {
+      if (moving) await page.addInitScript(() => {
+        const signal = matchMedia('(prefers-reduced-motion: reduce)');
+        Object.defineProperty(window, 'scMotion', { get: () => () => signal, set() {}, configurable: true });
+      });
+      await page.goto(ROUTE);
+      await expect(page.locator('.sc-menu-btn, .sc-motion')).toHaveCount(0);
+      let sole, top;
+      if (moving) {
+        await live(page);
+        ({ sole, top } = await foot(page));
+      } else {
+        await expect(view(page)).toHaveClass(/is-whole/);
+        expect(await shown(page)).toEqual([expect.stringMatching(/^angel-whole-/), true]);
+        expect(await page.evaluate(() => card.asked)).toBe(0);
+        ({ sole, top } = await page.evaluate(() => {
+          const image = document.querySelector('.angel-view img').getBoundingClientRect();
+          const view = document.querySelector('.angel-view').getBoundingClientRect();
+          const tall = innerWidth / innerHeight < 1.25;
+          const y = image.top - view.top, h = image.width * (tall ? 1672 / 941 : 941 / 1672);
+          return { sole: y + h * (tall ? .7249 : .9107), top: y + h * (tall ? .4222 : .3486) };
+        }));
+      }
+      const at = await page.evaluate(() => {
+        const box = s => document.querySelector(s).getBoundingClientRect();
+        return { header: box('.topbar').height, view: box('.angel-view').top, glass: box('.angel-open .angel-glass').top, line: box('.angel-open p').bottom };
+      });
+      expect(at.header, 'the plain header').toBeGreaterThan(90);
+      expect(at.line, `${width}x${height}: the first line`).toBeLessThanOrEqual(height);
+      const where = `${width}x${height} ${moving ? 'live' : 'still'}`;
+      expect(sole, where).toBeGreaterThan(0);
+      expect(sole + at.view, where + ' whole sandal in view').toBeLessThanOrEqual(width < height * 1.25 ? at.glass : height);
+      if (height > 500) expect(top + at.view, where + ' clear of header').toBeGreaterThanOrEqual(at.header - 1);
+    }
+    await context.close();
   }
 });
 

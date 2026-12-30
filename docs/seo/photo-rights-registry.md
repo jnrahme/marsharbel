@@ -256,6 +256,17 @@ figcaption. New images: add a record here in the same batch.
 - Rejected: File:Harissa Cathedral From Front.jpg (photographer watermark "Paul Saad Photography" under a different Commons uploader name, provenance unclear); File:Our Lady of Lebanon church, Harissa, Jounieh, Lebanon.jpg (top-down drone view, not recognisable to a visitor); Panoramio-origin file (archived third-party source).
 - Reused: lebanon-harissa.webp (hero, Paul Saad CC BY-SA 4.0, already registered above).
 
+## First three images on /gallery and /ar/gallery (2026-12-28)
+
+The site owner confirmed on December 28, 2026 that marsharbel.com has permission to display all three of these images. This confirmation covers the copies identified below. The earlier entries about the Lebanese Maronite Order record the general permission separately. The gallery's source links identify where the images came from. This record grants no reuse rights to others.
+
+| Position | Image | File | SHA-256 |
+|---|---|---|---|
+| 1 | Group at the Annaya hermitage, May 8, 1950 | `gallery/user-link-1.jpg` | `8ff786da0d007349a252baa779801c6bbbb2f6e469d7a4c2de6e21858e0e382b` |
+| 2 | Sepia devotional portrait | `gallery/8-saint-charbel-sepia-portrait.jpg` | `5b731105cbe8cefeeb28fe394c4359cbda3e11ea52d6e7dff8c8359bc1bf3af6` |
+| 2 | Card thumbnail of the same portrait | `gallery/8-saint-charbel-sepia-portrait-card.webp` | `329d4dcae88ee447fc06a1fc6cee2ca37698ab9bb08753bc2a38431a361f1f40` |
+| 3 | Enlarged figure of the monk from the group photograph | `gallery/user-link-4-lady.jpg` | `7d880e970c244ed6c29f7cbebfe499e3623f9191e2b564c774eee5d3ced76ec3` |
+
 ## Gallery historic photograph reuse (2026-10-01)
 
 - Existing asset: media/annaya/charbel-historic-photo.webp (419x595), reused unchanged from the news page.
@@ -539,3 +550,7 @@ The pictures in `media/prayer/` (the cave, the one who prays seen from behind, i
 ### Light and sky behind the titles (2026-12-29)
 
 `media/sky/` (golden clouds, a sea of cloud, the window of an old chapel with a jug, the shadow of olive leaves) was made for this site with the image generator of OpenAI (ImageGen) on 2026-12-29. The pictures show no real place and no person, and they only stand behind the titles. The documentary photographs of these pages are separate and unchanged.
+
+### Clothing line and alcove study (2026-12-29)
+
+OpenAI ImageGen made the empty limestone wall in `media/store/garden/stone.webp` and the empty evening recess in `media/store/room/alcove.webp` for this store study at the owner's request. Both are imagined settings. Neither depicts a specific house, person or product. The clothing, prints and photographs of models come from the existing collection files.

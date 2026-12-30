@@ -653,12 +653,39 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - Rule: a page that appears in all languages at once meets three lists that no single check names together: `check_new_page_locales.py`, the families of Hindi and Thai in `test_limited_launch.py`, and the published twins in `test_static_language_fallback.py`. Run these three before the full static gate, which finds them after half an hour.
 - Mistake: letters were hidden for the contrast check while a color transition was running, so the check read black instead of white. Rule: switch transitions off for the whole page before a test reads computed colors.
 
+## Browsers that know half of what we use (2026-12-30)
+
+- Mistake: the dark opening of the prayer rooms set `--sc-ink` on the header inside `@supports selector(&)`, but not inside `@media (scripting: enabled)`. `nav.js` takes this color as the sign that the browser has the styles of the menu. iOS 16.5 to 16.7 (the last system of iPhone 8 and X) and Chrome 112 to 119 know nested styles and do not know `scripting`: there it built a menu without any style, 2000 px high, over all 88 prayers. Thirteen independent rounds and every test had passed, all in current browsers. A reader of the code found it an hour before the release.
+- Rule: a sign that a script asks for is set only where everything it stands for is there. Every `--sc-ink` belongs inside `@media (scripting: enabled)`.
+- Rule: a new look is also opened in a browser that lacks one of its parts. `tests/floating-menu.spec.js` ("a browser that cannot tell whether scripting is on…") takes the media feature away; new kinds of pages join its list. The same trick works for `@supports`, `:has()` and WebGL2.
+- Nested rules never begin with a letter (`h1 { … }` inside a rule): these browsers drop them.
+- Mistake: `@supports selector(&)` was the whole gate for nested styles. Chrome 109 (the last one for Windows 7 and 8.1) to 111 say yes and nest nothing: half of the prayer room arrived, and its title stood in a narrow column. The gate also asks for `(animation-composition: add)`, which came with nesting in Chrome 112. `tests/living-sky.spec.js` checks every gate.
+- `:nth-child(n of …)` is unknown before Chrome 111, and one unknown selector drops the whole rule. The plain count stays for these browsers in `@supports not selector(:nth-child(1 of a))`.
+- `@supports` or `@media` inside `&::after { … }` is lost before Chrome 130 and Safari 18.2. And `@supports` inside any style rule makes Safari 16.5 forget that rule's own declarations: clouds stood where the cave should be. So `@supports` always stands outside, with the whole selector inside it.
+- `round()` with `lh` is accepted by Safari 16.4 and worked out as nothing: the captions of the gallery had no height. `@supports` cannot tell; ask for something younger (`text-wrap: balance`).
+- One look behind (`(?<=…)`) in a script and Safari before 16.4 refuses the whole file. `querySelector(':has(…)')` stops a script in Firefox before 121.
+- Whoever moves rules from `vigil.css` to `styles.css` for the first paint keeps them in `vigil.css` for browsers that cannot read the new place (`forced-colors` before Safari 16, `:has()` before Firefox 121).
+- A value with `var()` in it is accepted when it is read and fails only when it is worked out, so an earlier plain line does not help: `background: color-mix(in srgb, var(--tab) 68%, transparent)` left dark words without a ground on a dark wall (Chrome before 111, Safari before 16.2). The plain value is the rule, `color-mix()` stands in `@supports`.
+- What moves from `@media` to `@container` keeps a line in `@supports not (container-type: inline-size)` for iOS 15. Beside every `svh` without `var()` stands the same line in `vh`: on Android 6 the tote was 0 by 0 and nobody could check out.
+- Chrome 115 to 120 can lose the whole tab when a named colour (`transition: --ink .4s`) is on its way while a script sets the same name elsewhere. Chrome 120 still does. The strip therefore animates its real `color`, never the name; the rooms keep the named colours where `scripting` is known (`--turn` in `store.css`). The crash reports in `~/Library/Logs/DiagnosticReports` name the function; `--js-flags=--expose-gc` with `gc()` in a loop makes it happen every time.
+- Reading the code found all of these; pretended old browsers had shown none. Look at a real one: the Intel builds of Chromium 106, 109 and 115 from the Playwright download run under Rosetta (`executablePath`, with the Playwright version of their time); macOS 27 refuses their Apple builds.
+
+- Reading the code found all of these; pretended old browsers had shown none. Look at a real one: the Intel builds of Chromium 106, 109 and 115 from the Playwright download run under Rosetta (`executablePath`, with the Playwright version of their time); macOS 27 refuses their Apple builds. WebKit 1837 (nests) and 1792 (does not) from the same place run as they are (`pw_run.sh`).
+
+- A scene with less motion is drawn once, so it must be drawn when everything stands. Just after a window has turned, `offsetTop` of an element placed in container units (`cqh`) still tells the old place for a frame or two, and the picture stayed 173 px beside the still one. `prayer-room.js` draws again a tenth of a second later.
+
 ## New looks need their own marked part in styles.css (2026-12-30)
 
 - Mistake: the styles of the prayer rooms and of the living sky stood in the design block, and their paper rules in the menu block. Both blocks have strict rules of their own. `scripts/qa/test_design_parity.py` refused it, but GitHub does not run that test, so it came up only in the last check by hand.
 - Rule: after every change to `styles.css` run `python3 -m unittest test_design_parity` in `scripts/qa`. It takes a second.
 - Rule: a new scene gets its own marked part (`room:start` to `room:end`, `paper:start` to `paper:end`) with its own colors, functions and pictures in `check_design_parity.py`, and a test that breaks each rule on purpose. Do not widen the rules of the block that happens to be nearby.
 - `!important` counted as another value and slipped through the rule about hidden links. The guard now reads values without it.
+
+## Focus that nobody asked for (2026-12-30)
+
+- A dialog that closes gives the focus back by itself to whatever had it when it opened. The store then focused the button of an earlier sheet, although the present one had come by its address. Nobody saw it until the page began to follow the focus: in Safari it jumped several screens back. Rule: remember who opened something together with its address, use it only at that address, forget it after closing. Whoever adds a scroll to a focus tries every way in and out, also a direct link after an earlier sheet.
+- On the way back in the history Chrome shows the place of the address for some pictures before a script restores the old one. Restore it in the first frame, not when the closing movement is over; with less motion the browser moves the page once more after `popstate`, so the later correction stays, too.
+- Weigh files the way the test does: `gzipSync(file)` without a level is 20 to 60 bytes more than level 9.
 
 ## What the independent check of the angel page found (2026-12-30)
 
@@ -669,6 +696,12 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - On a slow line all files share the capacity, whatever their priority says. What the first words do not need is asked for after the stylesheet, and the first picture stays below 16 KB.
 - A prayer that names its source agrees with it letter by letter, also in a comma, in "satana" and in "Ámen". A correction is named on the page.
 
+## Letters that a reader enlarges later (2026-12-30)
+
+- `white-space: nowrap` out of a container query stayed in Firefox when only the letters grew and the window did not: long Thai words ran out of their panel. An inline block with `max-inline-size: 100%` keeps a word whole where there is room and needs no query.
+- A threshold in pixels that was measured with usual letters is wrong for doubled ones. Look at every language and at the windows on both sides of the threshold, before and after loading (`letters doubled after the landing` in `tests/angel-prayers.spec.js`).
+- A sticky header is only safe while something folds it. Without scripts and with 200 % letters the plain header was 753 px high on a phone of 568 and no line of any page could be read. It now goes with the page.
+
 ## Arabic letters that nobody sees at home (2026-12-30)
 
 - The Arabic letter files of the live site (`-v3`) are not in this repository. On every local server Arabic titles therefore stand in the letters of the computer, on the old page and on the new one alike. The prayer rooms named only Latin fonts for their titles, and 20 Arabic titles would have gone live in Times New Roman. No picture and no test showed it.
@@ -676,6 +709,7 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - Rule: a new `font-family` for a heading names the letters of every script that can stand there. Arabic also needs its own columns and lines (1.2 and more), and no letter spacing.
 - Rule: a column in per cent of the page is an edge that some title always hits. Where a title has only a part of the page (beside the cross, beside the one who prays), its letters give way to that part, so that the column fits whole (`--part`). Test every title in every shape of window with usual letters, with 32 points by the setting of the browser (`Page.setFontSizes`) and with a style that doubles them; the three behave differently.
 - Mistake: I took the free part of the page from single pictures (45 %, 47 %) and guarded that number in the test. With large letters on a phone on its side the monk is wider than that, and the check itself had slipped behind a `//` on its line and never ran. Rule: what a title must not touch is measured itself. The test lays the letters of every title over the outline of the one who prays and over the cross. After writing a check, run it once against the state it should refuse.
+- `document.fonts.load()` rejects when a face has only `local()` sources and the computer has none of them. GitHub's Linux has neither Times, Arial nor Geeza Pro, so five parts of the browser check failed within seconds, although the pages were right. Catch it, and try such a test at home once with a name in `local()` that nobody has.
 - A script can be lost in a low window as well: below 520 points the plain header is `static`, and the dark of the title lay over its links.
 - When `nav.js` is lost, the plain links return in the ink of a bright page. A dark opening has to give them light ink, but only where the header has no ground of its own.
 
@@ -683,3 +717,18 @@ On a direct link to a clothing section, Chromium focused the original button whe
 
 - On the All Saints pages navigation can run before the translation script that provides `scMotion()`. A slow script let the sky start despite a saved stop. Wait for the preference before loading the scene and repeat the test with translation held back.
 - With a tight file limit, measure the exact gzip settings used in each test on both Node 20 and the local Node version. The larger result can come from either one.
+
+## The first picture goes before the scene (2026-12-30)
+
+- `load`, `decode()` and two animation frames do not mean that a picture is on the screen. On slow cores the scene of the angel page took the card before Safari's engine had painted the still picture, and the picture came more than a second later. GitHub's slow WebKit found it; a fast Mac never shows it.
+- Ask for the scene when `largest-contentful-paint` names the picture. Give it a limit: a picture that fills the whole window is never named, and Safari before 26.2 names nothing.
+- To see such an order at home, run the browser on the slow cores (`taskpolicy -b node ...`) and hold the page still for a second inside `getContext`.
+- A time limit in a test counts only on a real graphics card. WebKit on Linux hides that it has none, so test the order there, not the time.
+
+## 2026-12-28 — Gallery files and navigation
+
+- Replacing the gallery's second portrait left its removed filename in the English and Arabic source lists. Check all nine filenames against the full-size links. Scope the historical reversal to the displayed code element so it cannot rewrite the working image address.
+- The general permission entry left the first three gallery copies ambiguous. The owner confirmed all three on December 28. Tie that confirmation to the actual files, including the separate portrait thumbnail, so a later replacement is visible.
+- Back from a search result skipped the photo because a fresh history visit used the reload shortcut. Check the type of navigation first. A shared link can clear focus on either side of the history event. Check that closing the photo restores a visible card after the browser finishes visiting the fragment.
+- At 200% text a long caption left a two-pixel photo on a small phone. Keep room for the image and controls, allow the caption to scroll by keyboard and touch, and reset its position when the photo changes.
+- A delayed scroll to a shared photo moved the grid between pressing and releasing a different photo. Arabic also lacked fragment IDs because the sharing script returned before assigning them. Resolve gallery links as soon as the cards are ready, even without sharing labels. Hold a real pointer down across the former delay in both languages.

@@ -4,7 +4,7 @@
   const reader = document.querySelector('.read-aloud-btn');
   if (!navigator.wakeLock?.request || !window.IntersectionObserver) return;
   const texts = document.querySelectorAll([
-    '.angel-verse', '.prayer-first', '[data-prayer-text]', '.monthly-prayer-text', '.prayer-sample-text',
+    '#stage-text', '.angel-verse', '.prayer-first', '[data-prayer-text]', '.monthly-prayer-text', '.prayer-sample-text',
     '#section-commonPrayer p', '#the-litany .story', '#main-content.prayer-page .practice p',
     'main .prayer-grid .prayer-card:not(#selection .prayer-card)',
     'main .story p > em:only-child'
@@ -44,12 +44,26 @@
       request(current);
     }
   }
-  document.addEventListener('pointerup', () => {
+  // A scroll may end with pointercancel. Safari remembers a request made
+  // during a real click, even if the prayer comes into view much later.
+  let clicked = false;
+  function gesture(event) {
+    if (!event.isTrusted || away || document.hidden) return;
+    if (event.type === 'click' && !clicked) {
+      clicked = true;
+      if (!visit) {
+        try { navigator.wakeLock.request('screen').then(release, () => {}); } catch {}
+        return;
+      }
+    }
     if (visit && !visit.expired && !visit.lock && !visit.waiting && !visit.retried) {
+      if (event.type === 'pointerup' && !navigator.userActivation?.isActive) return;
       visit.retried = visit.waiting = true;
       request(visit);
     }
-  }, { passive: true });
+  }
+  document.addEventListener('pointerup', gesture, { passive: true });
+  document.addEventListener('click', gesture, true);
   const eyes = new IntersectionObserver(entries => {
     for (const e of entries) {
       if (e.isIntersecting && e.intersectionRect.height > 0) visible.add(e.target);

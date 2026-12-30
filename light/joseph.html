@@ -31,7 +31,7 @@ img {
 }
 figure p { font-style:italic; color:#f4d6a7; margin:0 auto 1.5rem }
 .flame { display:block; height:36px; width:26px; margin:-15px auto 0; position:relative; filter:drop-shadow(0 0 9px #ff9327); transform-origin:50% 100% }
-@media (prefers-reduced-motion:no-preference) { .flame { animation:flicker 2.7s ease-in-out infinite alternate } }
+@media (prefers-reduced-motion:no-preference) { .flame { animation:flicker 2.4s ease-in-out 2 alternate } }
 @keyframes flicker { 32% { transform:rotate(-5deg) scaleY(.93) } 70% { transform:rotate(4deg) scaleY(1.05) } }
 h1 { font-size:clamp(2rem,8vw,3rem); line-height:1.15; font-weight:400; margin:.6rem 0; color:#f4d6a7; text-wrap:balance }
 p { margin:.6rem auto; text-wrap:pretty }
@@ -57,7 +57,7 @@ time { font:1.35rem system-ui; font-variant-numeric:tabular-nums; min-width:4.1e
 .track { flex-basis:70%; height:3px; background:#59432c; overflow:hidden; border-radius:1rem }
 .track span { display:block; height:100%; background:#f4c882; transform-origin:left }
 [dir=rtl] .track span { transform-origin:right }
-[data-key=done] { display:block; margin-top:.7rem; color:#f4d6a7 }
+[data-message=done] { display:block; margin-top:.7rem; color:#f4d6a7 }
 a { color:#f0c994; text-underline-offset:.3rem; display:inline-block; min-height:44px; padding:.65rem .15rem; font-size:1.06rem }
 footer { margin:.6rem auto 0; font: .87rem/1.6 system-ui; color:#cfbda9; max-width:26rem; text-wrap:balance }
 @media (min-width:58rem) {
@@ -90,38 +90,39 @@ footer { margin:.6rem auto 0; font: .87rem/1.6 system-ui; color:#cfbda9; max-wid
 </svg>
 </figure>
 <article>
-<h1 data-key="name">Saint Joseph</h1>
-<p class="prayer" data-key="prayer">Saint Joseph, you worked with your hands. Pray that I may do my work with patience and share its fruits freely.</p>
-<p class="amen" data-key="amen">Amen.</p>
+<h1 data-message="name">Saint Joseph</h1>
+<p class="prayer" data-message="prayer">Saint Joseph, you worked with your hands. Pray that I may do my work with patience and share its fruits freely.</p>
+<p class="amen" data-message="amen">Amen.</p>
 <section aria-labelledby="quiet">
-<h2 id="quiet" data-key="silence">A moment of silence</h2>
-<p class="reflect" data-key="reflection">Whose work made my day easier?</p>
+<h2 id="quiet" data-message="silence">A moment of silence</h2>
+<p class="reflect" data-message="reflection">Whose work made my day easier?</p>
 <div id="choices" hidden>
-<button data-min="1" data-key="minute">1 min</button>
-<button data-min="3" data-key="three">3 min</button>
-<button data-min="5" data-key="five">5 min</button>
+<button data-min="1" data-message="minute">1 min</button>
+<button data-min="3" data-message="three">3 min</button>
+<button data-min="5" data-message="five">5 min</button>
 </div>
 <div id="running" hidden>
 <time dir="ltr" role="timer" aria-labelledby="quiet"></time>
-<button data-key="stop">Stop</button>
+<button data-message="stop">Stop</button>
 <div class="track" aria-hidden="true"><span></span></div>
 </div>
-<div role="status"><span hidden data-key="done">The silence has ended.</span></div>
+<div role="status"><span hidden data-message="done">The silence has ended.</span></div>
 </section>
-<a href="/saint-charbel-novena" data-key="novena">Pray Saint Charbel’s novena</a>
-<footer data-key="source">An original devotion from marsharbel.com, an independent site. This is not an official prayer.</footer>
+<a href="/saint-charbel-novena" data-message="novena">Pray Saint Charbel’s novena</a>
+<footer data-message="source">An original devotion from marsharbel.com, an independent site. This is not an official prayer.</footer>
 </article>
 </main>
 <script type="application/json" id="translations">{"en":{"language":"Language","silence":"A moment of silence","minute":"1 min","three":"3 min","five":"5 min","stop":"Stop","done":"The silence has ended.","source":"An original devotion from marsharbel.com, an independent site. This is not an official prayer.","amen":"Amen.","novena":"Pray Saint Charbel’s novena","instruction":"Light. Scan. Pray.","name":"Saint Joseph","line":"Faithful hands","prayer":"Saint Joseph, you worked with your hands. Pray that I may do my work with patience and share its fruits freely.","reflection":"Whose work made my day easier?","alt":"Joseph and Jesus at the workbench","dir":"ltr","href":"/saint-charbel-novena"},"ar":{"language":"اللغة","silence":"لحظة صمت","minute":"دقيقة","three":"٣ دقائق","five":"٥ دقائق","stop":"إيقاف","done":"انتهى وقت الصمت.","source":"صلاة من تأليف موقع marsharbel.com المستقل، وليست صلاة رسمية.","amen":"آمين.","novena":"صلِّ تساعية القديس شربل","instruction":"أشعل. امسح الرمز. صلِّ.","name":"القديس يوسف","line":"يدان أمينتان","prayer":"يا قديس يوسف، لقد عملت بيديك. صلِّ لكي أعمل بصبر وأشارك الآخرين بسخاء في ثمر عملي.","reflection":"عمل مَن جعل يومي أسهل؟","alt":"يوسف ويسوع عند منضدة النجارة","dir":"rtl","href":"/ar/novena"},"fr":{"language":"Langue","silence":"Un moment de silence","minute":"1 min","three":"3 min","five":"5 min","stop":"Arrêter","done":"Le temps de silence est terminé.","source":"Dévotion originale de marsharbel.com, site indépendant. Cette prière n’est pas officielle.","amen":"Amen.","novena":"Prier la neuvaine à saint Charbel","instruction":"Allumez. Scannez. Priez.","name":"Saint Joseph","line":"Des mains fidèles","prayer":"Saint Joseph, tu as travaillé de tes mains. Prie pour que je travaille avec patience et que je partage généreusement le fruit de mon travail.","reflection":"Quel travail a rendu ma journée plus facile, et qui l’a fait ?","alt":"Joseph et Jésus à l’établi","dir":"ltr","href":"/fr/neuvaine"},"es":{"language":"Idioma","silence":"Un momento de silencio","minute":"1 min","three":"3 min","five":"5 min","stop":"Detener","done":"Ha terminado el tiempo de silencio.","source":"Devoción original de marsharbel.com, sitio independiente. No es una oración oficial.","amen":"Amén.","novena":"Rezar la novena a san Chárbel","instruction":"Enciende. Escanea. Reza.","name":"San José","line":"Manos fieles","prayer":"San José, trabajaste con tus manos. Ruega para que trabaje con paciencia y comparta con generosidad los frutos de mi trabajo.","reflection":"¿Quién me hizo el día más fácil con su trabajo?","alt":"José y Jesús en el banco de carpintero","dir":"ltr","href":"/es/novena"},"pt":{"language":"Idioma","silence":"Um momento de silêncio","minute":"1 min","three":"3 min","five":"5 min","stop":"Parar","done":"Terminou o tempo de silêncio.","source":"Devoção original de marsharbel.com, um site independente. Esta oração não é oficial.","amen":"Amém.","novena":"Rezar a novena de São Charbel","instruction":"Acenda. Escaneie. Reze.","name":"São José","line":"Mãos fiéis","prayer":"São José, trabalhastes com as mãos. Rogai para que eu trabalhe com paciência e partilhe com generosidade os frutos do meu trabalho.","reflection":"O trabalho de quem tornou meu dia mais fácil?","alt":"José e Jesus na bancada de carpintaria","dir":"ltr","href":"/pt/novena"},"it":{"language":"Lingua","silence":"Un momento di silenzio","minute":"1 min","three":"3 min","five":"5 min","stop":"Ferma","done":"Il tempo di silenzio è finito.","source":"Devozione originale di marsharbel.com, sito indipendente. Non è una preghiera ufficiale.","amen":"Amen.","novena":"Prega la novena a san Charbel","instruction":"Accendi. Scansiona. Prega.","name":"San Giuseppe","line":"Mani fedeli","prayer":"San Giuseppe, hai lavorato con le tue mani. Prega perché io lavori con pazienza e condivida con generosità i frutti del mio lavoro.","reflection":"Chi mi ha reso più facile la giornata con il suo lavoro?","alt":"Giuseppe e Gesù al banco da lavoro","dir":"ltr","href":"/it/novena"},"de":{"language":"Sprache","silence":"Ein Moment der Stille","minute":"1 Min.","three":"3 Min.","five":"5 Min.","stop":"Stopp","done":"Die Zeit der Stille ist zu Ende.","source":"Ein eigenes Gebet der unabhängigen Website marsharbel.com. Es ist kein offizielles Gebet.","amen":"Amen.","novena":"Die Novene zum heiligen Charbel beten","instruction":"Anzünden. Scannen. Beten.","name":"Heiliger Josef","line":"Treue Hände","prayer":"Heiliger Josef, du hast mit deinen Händen gearbeitet. Bitte für mich, damit ich geduldig arbeite und die Früchte meiner Arbeit großzügig teile.","reflection":"Wessen Arbeit hat mir heute den Tag erleichtert?","alt":"Josef und Jesus an der Werkbank","dir":"ltr","href":"/de/novene"},"pl":{"language":"Język","silence":"Chwila ciszy","minute":"1 min","three":"3 min","five":"5 min","stop":"Zatrzymaj","done":"Czas ciszy dobiegł końca.","source":"Autorska modlitwa niezależnego serwisu marsharbel.com. Nie jest to oficjalna modlitwa.","amen":"Amen.","novena":"Odmów nowennę do św. Szarbela","instruction":"Zapal. Zeskanuj. Pomódl się.","name":"Święty Józef","line":"Wierne dłonie","prayer":"Święty Józefie, pracowałeś własnymi rękami. Módl się, abym cierpliwie pracował i hojnie dzielił się owocami pracy.","reflection":"Czyja praca ułatwiła mi dzisiejszy dzień?","alt":"Józef i Jezus przy stole stolarskim","dir":"ltr","href":"/pl/nowenna"},"ru":{"language":"Язык","silence":"Минута тишины","minute":"1 мин","three":"3 мин","five":"5 мин","stop":"Остановить","done":"Время тишины подошло к концу.","source":"Авторская молитва независимого сайта marsharbel.com. Это не официальная молитва.","amen":"Аминь.","novena":"Прочитать новенну святому Шарбелю","instruction":"Зажгите. Отсканируйте. Помолитесь.","name":"Святой Иосиф","line":"Верные руки","prayer":"Святой Иосиф, ты трудился своими руками. Молись, чтобы я мог терпеливо трудиться и щедро делиться плодами труда.","reflection":"Чей труд облегчил мне сегодняшний день?","alt":"Иосиф и Иисус у верстака","dir":"ltr","href":"/ru/novena"},"hi":{"language":"भाषा","silence":"कुछ पल मौन में","minute":"१ मिनट","three":"३ मिनट","five":"५ मिनट","stop":"रोकें","done":"मौन का समय पूरा हुआ।","source":"यह स्वतंत्र वेबसाइट marsharbel.com की मौलिक प्रार्थना है। यह आधिकारिक प्रार्थना नहीं है।","amen":"आमेन।","novena":"संत शारबेल की नोवेना करें (अंग्रेज़ी में)","instruction":"जलाएँ। स्कैन करें। प्रार्थना करें।","name":"संत यूसुफ","line":"निष्ठावान हाथ","prayer":"हे संत यूसुफ, आपने अपने हाथों से काम किया। प्रार्थना करें कि मैं धीरज से काम करूँ और अपने श्रम का फल उदारता से बाँटूँ।","reflection":"किसके काम से आज मेरा दिन आसान हुआ?","alt":"बढ़ई की मेज़ पर यूसुफ और येसु","dir":"ltr","href":"/saint-charbel-novena"},"th":{"language":"ภาษา","silence":"ช่วงเวลาแห่งความเงียบ","minute":"1 นาที","three":"3 นาที","five":"5 นาที","stop":"หยุด","done":"หมดเวลาเงียบแล้ว","source":"บทภาวนานี้แต่งขึ้นโดยเว็บไซต์อิสระ marsharbel.com ไม่ใช่บทภาวนาอย่างเป็นทางการ","amen":"อาเมน","novena":"สวดนพวารถึงนักบุญชาร์เบล (ภาษาอังกฤษ)","instruction":"จุดเทียน สแกน ภาวนา","name":"นักบุญโยเซฟ","line":"มือที่ซื่อสัตย์","prayer":"ท่านนักบุญโยเซฟ ท่านทำงานด้วยมือของท่าน โปรดภาวนาให้ลูกทำงานด้วยความอดทนและแบ่งปันผลจากงานนั้นด้วยใจกว้าง","reflection":"วันนี้งานของใครทำให้ชีวิตลูกง่ายขึ้น","alt":"โยเซฟและพระเยซูเจ้าที่โต๊ะช่างไม้","dir":"ltr","href":"/saint-charbel-novena"},"zh-Hans":{"language":"语言","silence":"静默片刻","minute":"1 分钟","three":"3 分钟","five":"5 分钟","stop":"停止","done":"静默时间已结束。","source":"这是独立网站 marsharbel.com 原创的祷词，并非官方经文。","amen":"阿们。","novena":"诵念圣沙贝尔九日敬礼经（英文）","instruction":"点烛。扫码。祈祷。","name":"圣若瑟","line":"忠信的双手","prayer":"圣若瑟，你曾用双手劳作。请为我祈祷，让我耐心工作，慷慨分享劳动的成果。","reflection":"今天谁的付出让我轻松了一些？","alt":"圣若瑟和耶稣在木工台旁","dir":"ltr","href":"/saint-charbel-novena"}}</script>
 <script>
 const find = selector => document.querySelector(selector);
+try { if (localStorage.getItem('scStill') === '1') find('.flame').style.animation = 'none'; } catch {}
 const language = find('select');
 const translations = JSON.parse(find('#translations').textContent);
 const portrait = find('img');
 function describePortrait() {
   if (portrait.hidden) return;
   const description = document.createElement('p');
-  description.dataset.key = 'alt';
+  description.dataset.message = 'alt';
   description.textContent = portrait.alt;
   portrait.hidden = true;
   portrait.after(description);
@@ -137,12 +138,12 @@ function translate() {
   find('img').alt = copy.alt;
   find('a').href = copy.href;
   language.setAttribute('aria-label', copy.language);
-  for (const node of document.querySelectorAll('[data-key]')) node.textContent = copy[node.dataset.key];
+  for (const node of document.querySelectorAll('[data-message]')) node.textContent = copy[node.dataset.message];
 }
 language.addEventListener('change', translate);
 window.addEventListener('pageshow', translate);
 find('header').hidden = false;
-const choices = find('#choices'), running = find('#running'), done = find('[data-key=done]');
+const choices = find('#choices'), running = find('#running'), done = find('[data-message=done]');
 const stop = running.querySelector('button'), clock = find('time'), bar = find('.track span');
 choices.hidden = false;
 for (const button of choices.children) button.onclick = () => {
@@ -152,7 +153,30 @@ for (const button of choices.children) button.onclick = () => {
   choices.hidden = done.hidden = true;
   running.hidden = false;
   stop.focus({preventScroll:true});
+  // These printed candles are self-contained. Hold the screen only for
+  // the chosen silence and release a late grant even after a new start.
+  let request, lock;
+  function rest() {
+    request = null;
+    if (lock) lock.release().catch(() => {});
+    lock = null;
+  }
+  function awake() {
+    if (document.hidden || Date.now() >= end) return rest();
+    if (!navigator.wakeLock || request) return;
+    try {
+      const pending = request = navigator.wakeLock.request('screen');
+      pending.then(grant => {
+        if (request === pending) lock = grant;
+        else grant.release().catch(() => {});
+      }, () => {});
+    } catch {}
+  }
   function finish(completed) {
+    rest();
+    document.removeEventListener('visibilitychange', awake);
+    window.removeEventListener('pagehide', rest);
+    window.removeEventListener('pageshow', awake);
     clearInterval(timer);
     document.removeEventListener('visibilitychange', tick);
     window.removeEventListener('pageshow', tick);
@@ -173,7 +197,11 @@ for (const button of choices.children) button.onclick = () => {
   const timer = setInterval(tick, 500);
   document.addEventListener('visibilitychange', tick);
   window.addEventListener('pageshow', tick);
+  document.addEventListener('visibilitychange', awake);
+  window.addEventListener('pagehide', rest);
+  window.addEventListener('pageshow', awake);
   tick();
+  awake();
 };
 </script>
 </body>

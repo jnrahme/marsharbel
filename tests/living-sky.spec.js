@@ -322,7 +322,7 @@ test('the brake: made-up phones, and both scripts brake alike', async ({}, info)
   test.skip(info.project.name !== 'laptop', 'no page is needed');
   // Exercise the actual shared resolution governor independently of the five-second arrival.
   const { resolution: make } = require('../scene-clock.js');
-  for (const file of ['prayer-room.js', 'living-sky.js']) expect(readFileSync(at(file), 'utf8')).toContain("import('/scene-clock.js')");
+  for (const file of ['prayer-room.js', 'living-sky.js']) expect(readFileSync(at(file), 'utf8')).toContain("import('/scene-clock.js?v=20261230-4')");
   const run = (gap, seconds = 60) => { const b = make(), log = [1]; let t = 0, sum = 0, n = 0; while (t < seconds) { const g = gap(b.fine ** 2, t); t += g; sum += Math.min(g, .2); if (++n === 45 || sum > 1.6) { b.judge(sum / n); n = sum = 0; if (b.fine !== log.at(-1)) log.push(b.fine); } } return { end: b.fine, log }; };
   const beat = ms => Math.ceil(ms / 16.7 - 1e-6) * .0167;
   expect(run(() => .0167).log, 'a fast phone is left alone').toEqual([1]);
@@ -350,12 +350,17 @@ test('it is light to carry', () => {
 /* ---- On a real graphics card. GitHub's machines have none. ---- */
 test.describe('on a real card', () => {
   let own, real;
+  const startChrome = () => chromium.launch({ args: [process.platform === 'darwin' ? '--use-angle=metal' : '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist'] });
   test.beforeAll(async ({}, info) => {
-    if (info.project.name !== 'laptop') return; own = await chromium.launch({ args: [process.platform === 'darwin' ? '--use-angle=metal' : '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist'] }); const page = await own.newPage();
+    if (info.project.name !== 'laptop') return; own = await startChrome(); const page = await own.newPage();
     real = await page.evaluate(() => { const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }), d = gl?.getExtension('WEBGL_debug_renderer_info'); return !!gl && !/swiftshader|llvmpipe|software/i.test(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); }); await page.close();
   });
   test.afterAll(() => own?.close());
-  test.beforeEach(({}, info) => { test.skip(info.project.name !== 'laptop', 'opens its own windows'); test.skip(!real, 'needs a real graphics card'); });
+  test.beforeEach(async ({}, info) => {
+    test.skip(info.project.name !== 'laptop', 'opens its own windows');
+    test.skip(!real, 'needs a real graphics card');
+    if (!own.isConnected()) own = await startChrome();
+  });
   for (const [name, size] of [['phone', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }], ['wide', { viewport: { width: 1366, height: 768 } }]]) test(`it moves plainly and calmly, and every word stays easy to read: ${name}`, async ({}, info) => {
     test.setTimeout(120_000); const context = await own.newContext({ ...size, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }); await local(context);
     for (const route of ['/history', '/saints', '/news', '/testimonies', '/ar/biography']) {
@@ -386,10 +391,17 @@ test.describe('on a real card', () => {
     await context.close();
   });
   for (const [name, kind] of [['Firefox', firefox], ['WebKit', webkit]]) test(`${name} draws the same light and never waits long for the card`, async ({}, info) => {
-    test.skip(!existsSync(kind.executablePath()), 'needs this browser of Playwright'); test.setTimeout(120_000); const other = await kind.launch(), before = () => {
+    test.skip(!existsSync(kind.executablePath()), 'needs this browser of Playwright'); test.setTimeout(120_000); const before = () => {
       const real = window.matchMedia; window.matchMedia = q => /reduced-motion: ?reduce/.test(q) ? { matches: true, addEventListener() {}, removeEventListener() {} } : real.call(window, q);
       window.waited = 0; const ask = WebGL2RenderingContext.prototype.getProgramParameter; WebGL2RenderingContext.prototype.getProgramParameter = function (...a) { const t = performance.now(), r = ask.apply(this, a); window.waited = Math.max(window.waited, performance.now() - t); return r; };
     };
+    const look = async (by, route) => { const c = await by.newContext({ viewport: { width: 1366, height: 768 }, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }); await local(c); await c.addInitScript(before); const page = await c.newPage(); await page.goto(route); await expect(box(page)).toHaveClass(/is-lit/, { timeout: 15_000 }); await page.waitForTimeout(1400); const png = (await page.screenshot()).toString('base64'), waited = await page.evaluate(() => window.waited);
+      const data = await page.evaluate(async png => { const i = new Image(); i.src = 'data:image/png;base64,' + png; await i.decode(); const c = document.createElement('canvas'); c.width = 60; c.height = 30; const h = Math.min(innerHeight, document.querySelector('main > .hero').getBoundingClientRect().bottom - 100); c.getContext('2d').drawImage(i, innerWidth * .56, 60, innerWidth * .44, h - 60, 0, 0, 60, 30); return [...c.getContext('2d').getImageData(0, 0, 60, 30).data]; }, png); await c.close(); return { data, waited }; };
+    // Compare the same pixels without holding two graphics cards at once.
+    const samples = new Map();
+    for (const route of ['/history', '/saints', '/news', '/testimonies']) samples.set(route, await look(own, route));
+    await own.close();
+    const other = await kind.launch();
     try {
       // Firefox gives the last Arabic line a taller ink box. Leave room for the sun above the fade.
       const context = await other.newContext({ viewport: { width: 740, height: 360 }, reducedMotion: 'reduce', baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' });
@@ -401,11 +413,45 @@ test.describe('on a real card', () => {
       const gap = await box(page).evaluate(el => el.getBoundingClientRect().height - window.scLivingSky.state.sun[1]);
       expect(gap).toBeGreaterThan(35);
       await context.close();
-      for (const route of ['/history', '/saints', '/news', '/testimonies']) {
-        const look = async by => { const c = await by.newContext({ viewport: { width: 1366, height: 768 }, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }); await local(c); await c.addInitScript(before); const page = await c.newPage(); await page.goto(route); await expect(box(page)).toHaveClass(/is-lit/, { timeout: 15_000 }); await page.waitForTimeout(1400); const png = (await page.screenshot()).toString('base64'), waited = await page.evaluate(() => window.waited);
-          const data = await page.evaluate(async png => { const i = new Image(); i.src = 'data:image/png;base64,' + png; await i.decode(); const c = document.createElement('canvas'); c.width = 60; c.height = 30; const h = Math.min(innerHeight, document.querySelector('main > .hero').getBoundingClientRect().bottom - 100); c.getContext('2d').drawImage(i, innerWidth * .56, 60, innerWidth * .44, h - 60, 0, 0, 60, 30); return [...c.getContext('2d').getImageData(0, 0, 60, 30).data]; }, png); await c.close(); return { data, waited }; };
-        const a = await look(own), b = await look(other); let far = 0; for (let i = 0; i < a.data.length; i += 4) if (Math.max(...[0, 1, 2].map(k => Math.abs(a.data[i + k] - b.data[i + k]))) > 40) far++; expect(far / 1800, route).toBeLessThan(.05); expect(b.waited, route).toBeLessThan(50);
+      for (const [route, a] of samples) {
+        const b = await look(other, route); let far = 0; for (let i = 0; i < a.data.length; i += 4) if (Math.max(...[0, 1, 2].map(k => Math.abs(a.data[i + k] - b.data[i + k]))) > 40) far++; expect(far / 1800, route).toBeLessThan(.05); expect(b.waited, route).toBeLessThan(50);
       }
     } finally { await other.close(); }
   });
+});
+
+// Chrome 109, the last one for Windows 7 and 8.1, says yes to `selector(&)` and nests nothing; it cannot count only some children either. A real one was looked at on 2026-12-30.
+test('a browser that only claims to nest styles keeps the golden opening, whole', async ({ browser, baseURL }, info) => {
+  test.skip(info.project.name !== 'laptop', 'opens its own window'); const old = await browser.newContext({ baseURL, viewport: { width: 1366, height: 768 }, serviceWorkers: 'block' }); await local(old);
+  await old.route(/\.css(\?|$)/, async r => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text()).replaceAll('animation-composition', 'not-known').replace(/:nth-(last-)?child\((\d+) of/g, ':nth-not-known($2 of') }); });
+  const page = await old.newPage();
+  for (const route of ['/how-did-saint-charbel-die', '/st-padre-pio', '/saint-charbel-tomb', '/saint-charbel-prayer-for-healing', '/saint-charbel-novena']) {
+    await page.goto(route, { waitUntil: 'load' }); await page.waitForTimeout(400); await expect(page.locator('.living-sky, .prayer-room'), route).toHaveCount(0);
+    const at = await page.evaluate(() => { const box = s => document.querySelector('main > .hero > ' + s).getBoundingClientRect(), k = box('.kicker'), h = box('h1'), f = box('.hero-figure'); return { gap: h.top - k.bottom, words: h.width, beside: f.left - h.right, level: h.top - f.top }; });
+    expect(at.gap, `${route}: the title follows the small line`).toBeLessThan(60); expect(at.words, `${route}: the title has its whole column`).toBeGreaterThan(480); expect(at.beside, `${route}: the photograph stands beside it`).toBeGreaterThan(8); expect(at.level, route).toBeLessThan(120);
+  }
+  await old.close();
+});
+
+test('every gate for nested styles also asks for what came with them, and no question stands inside a drawn part', () => {
+  let gates = 0;
+  for (const file of readdirSync(at('.')).filter(f => f.endsWith('.css'))) {
+    const css = readFileSync(at(file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), open = [];
+    for (const [ask] of css.matchAll(/@supports (?!not )[^{]*selector\(&\)[^{]*/g)) { gates++; expect(ask, file).toContain('(animation-composition:'); }
+    for (const [part] of css.matchAll(/[^{}"]*(?:"[^"]*"[^{}"]*)*[{}]/g)) {
+      if (part.endsWith('}')) { open.pop(); continue; }
+      const head = part.slice(0, -1).split(';').pop().trim(); // Before Chrome 130 and Safari 18.2 what stands in such a question is lost.
+      if (/^@(media|supports|container)/.test(head)) expect(open.filter(h => /::(before|after)$/.test(h)), `${file}: ${head}`).toEqual([]);
+      if (head.startsWith('@supports')) expect(open.filter(h => h && !h.startsWith('@')).map(h => h.slice(0, 80)), `${file}: Safari 16.5 forgets the rule around ${head}`).toEqual([]);
+      open.push(head);
+    }
+  }
+  expect(gates).toBeGreaterThan(1);
+});
+
+test('no script asks in words that stop it in an older browser', () => {
+  // Firefox knows :has() from 121 on, and an unknown selector ends the script. Safari before 16.4 refuses a whole file for one look behind.
+  for (const file of readdirSync(at('.')).filter(f => f.endsWith('.js') && !/\.min\.js$/.test(f))) {
+    const code = readFileSync(at(file), 'utf8'); expect(code.match(/(?:querySelector(?:All)?|matches|closest)\([^)]*:has\([^)]*\)/g), file).toBeNull(); expect(code.match(/\(\?<[=!]/g), file).toBeNull();
+  }
 });

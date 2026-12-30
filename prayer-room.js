@@ -1,7 +1,7 @@
-/* Prayer rooms. CSS chooses the still. See vigil-visual-revamp.md, Part 6. */
+/* Prayer rooms: vigil-visual-revamp.md, Part 6. */
 (() => {
-  const hero = document.querySelector('main > .hero'), calm = window.scMotion?.() || matchMedia('(prefers-reduced-motion:reduce)');
-  if (!hero || !getComputedStyle(hero).getPropertyValue('--room') || navigator.connection?.saveData || matchMedia('(forced-colors:active)').matches) return;
+  const hero = document.querySelector('main > .hero'), plain = matchMedia('(forced-colors:active)'), line = navigator.connection;
+  if (!hero || !getComputedStyle(hero).getPropertyValue('--room') || line?.saveData || plain.matches) return;
   const KEEP_FLAME = true;
   // Monk: knees and height. Candles: foot and height, back to front on either side of the lamp. Plants: anchor, height, kind (1 ivy, 2 thyme, negative mirrors).
   const ROOMS = {
@@ -17,6 +17,7 @@
     const d = gl.getExtension('WEBGL_debug_renderer_info');
     if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return;
   } catch { return; }
+  const calm = window.scMotion?.() || matchMedia('(prefers-reduced-motion:reduce)');
   const hour = new Date().getHours(), sky = hour < 5 || hour > 20 ? [.30, .42, .66] : hour < 9 ? [.86, .62, .42] : hour < 17 ? [.66, .64, .58] : [.84, .50, .32];
   const day = +(/novena-day-(\d)/.exec(location.pathname)?.[1] || 0), flip = document.documentElement.dir === 'rtl';
 
@@ -114,13 +115,13 @@ void main(){
   c=c/(1.+c*.32);o=vec4(pow(max(c,0.),vec3(1./2.2))+(h2(gl_FragCoord.xy)-.5)/255.,1.);
 }`;
 
-  const end = new AbortController(), on = (el, type, then) => el.addEventListener(type, then, { passive: true, signal: end.signal }), over = () => end.signal.aborted || gl.isContextLost();
+  const end = new AbortController(), on = (el, type, then) => el?.addEventListener?.(type, then, { passive: true, signal: end.signal }), over = () => end.signal.aborted || gl.isContextLost();
   let wake = () => {}, lit = 0, time = 0, drift = 0, begun = 0, kind = '', asked = '', turn = 0, at, tex = {}, prog = null, fine = 1, W = 0, H = 0, eye = [0, 0], aim = [0, 0], sizes = {};
   function stop() {
     if (end.signal.aborted) return;
     end.abort(); shape.disconnect(); box.remove(); delete window.scPrayerRoom; Object.values(tex).forEach(t => gl.deleteTexture(t)); gl.deleteProgram(prog); tex = {}; gl.getExtension('WEBGL_lose_context')?.loseContext();
   }
-  const load = src => new Promise((yes, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode() : Promise.resolve()).then(() => yes(i), () => yes(i)); i.onerror = no; i.src = src; });
+  const load = src => new Promise((yes, no) => { const i = new Image(); i.onload = () => i.decode().then(() => yes(i), () => yes(i)); i.onerror = no; i.src = src; });
   function put(slot, img, mips) {
     const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, slot > 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
     const set = (k, v) => gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], v); set('WRAP_S', gl.CLAMP_TO_EDGE); set('WRAP_T', gl.CLAMP_TO_EDGE); set('MAG_FILTER', gl.LINEAR); set('MIN_FILTER', mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mips) gl.generateMipmap(gl.TEXTURE_2D); return t;
@@ -134,17 +135,17 @@ void main(){
   const plateFor = shape => load(`/media/prayer/cave-${shape}.avif`).catch(() => load(`/media/prayer/cave-${shape}.webp`));
   async function dress() {
     if (over() || !box.clientWidth || !box.clientHeight) return;
-    const want = form(); if (want === asked) return;
+    const want = form(); canvas.style.opacity = +(want === kind); if (want === asked) return;
     asked = want; const mine = ++turn; if (want === kind) return;
     let all;
     try { all = await Promise.all([plateFor(want), load(`/media/prayer/cave-${want}-depth.webp`), ...(tex.monk ? [] : ['monk', 'green'].map(n => load(`/media/prayer/${n}.webp`)))]); }
     catch { if (mine !== turn || over()) return; if (form() !== want) { asked = kind; return dress(); } throw Error('picture'); }
     if (over() || mine !== turn) return;
     const [plate, deep, monk, green] = all; for (const k of ['plate', 'deep']) if (tex[k]) gl.deleteTexture(tex[k]);
-    tex.plate = put(0, plate, true); tex.deep = put(1, deep); if (monk) { tex.monk = put(2, monk, true); tex.green = put(3, green, true); sizes.monk = monk.width / monk.height; } sizes.plate = plate.width / plate.height; at = ROOMS[want]; kind = want;
+    tex.plate = put(0, plate, true); tex.deep = put(1, deep); if (monk) { tex.monk = put(2, monk, true); tex.green = put(3, green, true); sizes.monk = monk.width / monk.height; } sizes.plate = plate.width / plate.height; at = ROOMS[want]; kind = want; canvas.style.opacity = 1;
   }
   function draw() {
-    const px = min(clamp(devicePixelRatio || 1, 1, innerWidth < 700 ? 1.4 : 1.6), sqrt(2.6e6 / max(1, box.clientWidth * box.clientHeight))) * fine, w = max(2, round(box.clientWidth * px)), h = max(2, round(box.clientHeight * px)); if (w !== W || h !== H) { canvas.width = W = w; canvas.height = H = h; } gl.viewport(0, 0, W, H);
+    const px = min(clamp(devicePixelRatio, 1, innerWidth < 700 ? 1.4 : 1.6), sqrt(2.6e6 / (box.clientWidth * box.clientHeight))) * fine, w = max(2, round(box.clientWidth * px)), h = max(2, round(box.clientHeight * px)); if (w !== W || h !== H) { canvas.width = W = w; canvas.height = H = h; } gl.viewport(0, 0, W, H);
     const A = sizes.plate, width = plate.offsetWidth, height = plate.offsetHeight;
     const cw = box.clientWidth / width, ch = box.clientHeight / height, x0 = -plate.offsetLeft / width, y0 = -plate.offsetTop / height, fires = new Float32Array(40);
     for (let i = 0; i < day; i++) { const [x, y, high] = at.candles[i]; fires.set([x, y, high, i < day - 1 ? ease(0, .9, begun) : ease(2, 2.9, begun)], i * 4); } // The days before burn already. Today's candle catches now.
@@ -166,14 +167,14 @@ void main(){
   // The viewport can move the plate without resizing either observed box.
   on(window, 'resize', () => requestAnimationFrame(wake));
   on(canvas, 'webglcontextlost', stop);
-  const plain = matchMedia('(forced-colors:active)'), line = navigator.connection; on(plain, 'change', () => { if (plain.matches) stop(); }); if (line?.addEventListener) on(line, 'change', () => { if (line.saveData) stop(); });
+  on(plain, 'change', () => { if (plain.matches) stop(); }); on(line, 'change', () => { if (line.saveData) stop(); });
   on(window, 'pointermove', e => { if (e.pointerType === 'mouse' && !calm.matches) aim = [.5 - e.clientX / innerWidth, .5 - e.clientY / innerHeight]; }); on(window, 'scroll', () => { aim[1] = -clamp(scrollY / innerHeight, 0, 1) * 1.6; });
   const ext = gl.getExtension('KHR_parallel_shader_compile');
   prog = build(); prog.at = {}; hero.append(box); window.scPrayerRoom = { get state() { return { lit, fine, kind, day, time, rooms: ROOMS }; } };
   shape.observe(box); shape.observe(plate);
   const fence = ext ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), done = () => ext ? gl.getProgramParameter(prog, ext.COMPLETION_STATUS_KHR) : gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.SIGNALED; gl.flush();
   (async () => {
-    const { sceneClock } = await import('/scene-clock.js');
+    const { sceneClock } = await import('/scene-clock.js?v=20261230-4');
     const pause = ms => new Promise(go => setTimeout(go, ms)); if (!ext) await pause(120); for (let i = 0; i < 600 && !over() && !done(); i++) await pause(16);
     if (over()) return;
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog) + (gl.getAttachedShaders(prog) ?? []).map(s => gl.getShaderInfoLog(s)).join(''));

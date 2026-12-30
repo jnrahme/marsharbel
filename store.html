@@ -74,7 +74,7 @@
   <link rel="stylesheet" href="./styles.css?v=20260922-1" />
   <link rel="stylesheet" href="./store-rail.css?v=4" />
   <link rel="stylesheet" href="./store.css?v=20261230-2" />
-  <link rel="stylesheet" href="./store-collection.css?v=20261230-1" />
+  <link rel="stylesheet" href="./store-collection.css?v=20261230-3" />
   <link rel="stylesheet" href="./store-candles.css" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/store" />
@@ -272,13 +272,13 @@
       </template>
     </section>
 
-    <template id="garment-facts" data-choose="Choose a size" data-add="Add to tote"
+    <template id="garment-facts" data-choose="Choose a size" data-add="Look closer"
       data-from="from {price}" data-sizes="Available sizes · {sizes}" data-out="Sold out">
       <ul id="facts-917"><li>Heavyweight cotton, combed and ring-spun for a smooth finish.</li><li>A relaxed, boxy cut with dropped shoulders and a ribbed neckline.</li></ul>
       <ul id="facts-892"><li>Cotton and polyester fleece with a soft, brushed interior.</li><li>An oversized unisex cut with a double-layer hood and no drawcord.</li></ul>
       <ul id="facts-1783"><li>Medium-wash denim. Sizes L and up contain spandex for a little stretch.</li><li>A relaxed fit with four pockets.</li></ul>
       <ul id="facts-145"><li>50% cotton and 50% polyester.</li><li>A unisex crewneck with a classic fit.</li></ul>
-      <ul id="facts-823"><li>100% organic cotton.</li><li>Oversized, with a wide neckline and dropped shoulders. Sizes are European. Choose one size up for a US fit.</li></ul>
+      <ul id="facts-823"><li>100% organic cotton.</li><li>Oversized, with a wide neckline and dropped shoulders. Laid flat, S is 24¾ inches across (63 cm), M 26⅜ (67 cm), L 28 (71 cm), XL 29⅞ (76 cm) and 2XL 31⅞ (81 cm).</li></ul>
       <ul id="facts-400"><li>Recycled polyester with a brushed lining. The white base fabric may show at folds and seams.</li><li>Slim through the leg, with an elastic waist and a white drawstring.</li></ul>
       <ul id="facts-252"><li>A cotton and polyester blend with a mesh back.</li><li>The adjustable snap closure fits head sizes from 21⅝ to 23⅝ inches.</li></ul>
       <ul id="facts-308"><li>Cotton.</li><li>The neckline opens over the shoulders. Three snaps fasten between the legs.</li></ul>
@@ -288,11 +288,11 @@
       <ul id="facts-306-heather"><li>52% cotton and 48% polyester.</li><li>A relaxed fit in preshrunk jersey.</li></ul>
     </template>
 
-    <section class="collection" id="clothing" data-live="Adults" data-filter="Adults" data-tab="vespers" aria-labelledby="clothing-title">
+    <section class="collection" id="clothing" data-soon="Adults · Coming soon" data-filter="Adults" data-tab="vespers" aria-labelledby="clothing-title">
       <div class="collection-inner">
         <div class="collection-targets" aria-hidden="true"><span id="denim-jacket" data-piece="denim"></span><span id="crewneck" data-piece="crew"></span><span id="high-neck-tee" data-piece="high-neck"></span><span id="joggers" data-piece="pants"></span><span id="trucker-cap" data-piece="caps"></span></div>
         <header class="collection-heading">
-          <p class="room-kicker">Adults · Coming soon</p>
+          <p class="room-kicker">Adults</p>
           <h2 class="store-title" id="clothing-title">Vespers in layers</h2>
           <p>Six designs, from Saint Charbel and the Angels to Be Still. Pair the denim jacket or crewneck with a high-neck tee, matching joggers and a trucker cap.</p>
         </header>
@@ -315,23 +315,23 @@
           </div>
           <label class="collection-pattern"><span>Design</span>
             <span class="collection-select"><span aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              <select>
-                <option value="charbel">Saint Charbel and the Angels</option>
-                <option value="michael">Saint Michael</option>
-                <option value="found">Found</option>
-                <option value="iron">Iron Sharpens Iron</option>
-                <option value="still">Be Still</option>
-                <option value="crown">It Is Finished</option>
+              <select autocomplete="off">
+                <option value="charbel" data-slug="saint-charbel-and-the-angels">Saint Charbel and the Angels</option>
+                <option value="michael" data-slug="saint-michael">Saint Michael</option>
+                <option value="found" data-slug="found">Found</option>
+                <option value="iron" data-slug="iron-sharpens-iron">Iron Sharpens Iron</option>
+                <option value="still" data-slug="be-still">Be Still</option>
+                <option value="crown" data-slug="it-is-finished">It Is Finished</option>
               </select>
             </span>
           </label>
         </div>
         <div class="collection-info">
-            <div data-piece="denim"><h3>Men’s denim jacket</h3><p>Wings or laurel branches frame the artwork on the back. A narrow red ribbon carries the words below.</p><p class="collection-sizes">Sizes S to 2XL.</p></div>
-            <div data-piece="crew" hidden><h3>Gildan 18000 crewneck</h3><p>Arched lettering follows the curve of the artwork on the front of this unisex sweatshirt. The back is plain.</p><p class="collection-sizes">Sizes S to 2XL. Some colors run up to 5XL.</p></div>
-            <div data-piece="high-neck" hidden><h3>Oversized high-neck tee</h3><p>A small chest design echoes the larger print on the back of this organic cotton Stanley/Stella tee.</p><p class="collection-sizes">Sizes S to 2XL.</p></div>
-            <div data-piece="pants" hidden><h3>Men’s printed joggers</h3><p>A vertical design runs down the right thigh, with a smaller emblem by the left pocket. Slim-fit recycled fleece with a brushed lining, cuffs and a white drawstring.</p><p class="collection-sizes">Sizes S to 3XL.</p></div>
-            <div data-piece="caps" hidden><h3>Retro trucker cap</h3><p>A simple embroidered symbol and lettering sit above the curved brim of the Yupoong 6606.</p><p class="collection-sizes">One size, with an adjustable snap closure.</p></div>
+            <div data-piece="denim" data-slug="mens-denim-jacket"><h3>Men’s denim jacket</h3><p>Wings or laurel branches frame the artwork on the back. A narrow red ribbon carries the words below.</p><p class="collection-sizes">Sizes S to 2XL.</p></div>
+            <div data-piece="crew" data-slug="gildan-18000-crewneck" hidden><h3>Gildan 18000 crewneck</h3><p>Arched lettering follows the curve of the artwork on the front of this unisex sweatshirt. The back is plain.</p><p class="collection-sizes">Sizes S to 2XL. Some colors run up to 5XL.</p></div>
+            <div data-piece="high-neck" data-slug="oversized-high-neck-tee" hidden><h3>Oversized high-neck tee</h3><p>A small chest design echoes the larger print on the back of this organic cotton Stanley/Stella tee.</p><p class="collection-sizes">Sizes S to 2XL.</p></div>
+            <div data-piece="pants" data-slug="mens-printed-joggers" hidden><h3>Men’s printed joggers</h3><p>A vertical design runs down the right thigh, with a smaller emblem by the left pocket. Slim-fit recycled fleece with a brushed lining, cuffs and a white drawstring.</p><p class="collection-sizes">Sizes S to 3XL.</p></div>
+            <div data-piece="caps" data-slug="retro-trucker-cap" hidden><h3>Retro trucker cap</h3><p>A simple embroidered symbol and lettering sit above the curved brim of the Yupoong 6606.</p><p class="collection-sizes">One size, with an adjustable snap closure.</p></div>
           <div class="collection-offer" hidden>
             <strong id="clothing-price"></strong>
             <button class="step" type="button" aria-haspopup="dialog" aria-describedby="clothing-selection clothing-price" hidden></button>
@@ -390,11 +390,11 @@
       </div>
     </section>
 
-    <section class="collection" id="kids" data-live="Kids · Baby and toddler" data-filter="Kids" aria-labelledby="kids-title">
+    <section class="collection" id="kids" data-soon="Kids · Baby and toddler · Coming soon" data-filter="Kids" aria-labelledby="kids-title">
       <div class="collection-inner">
         <div class="collection-targets" aria-hidden="true"><span id="baby-one-piece" data-piece="baby"></span><span id="toddler-tee" data-piece="toddler"></span></div>
         <header class="collection-heading">
-          <p class="room-kicker">Kids · Baby and toddler · Coming soon</p>
+          <p class="room-kicker">Kids · Baby and toddler</p>
           <h2 class="store-title" id="kids-title">Little blessings</h2>
           <p>Five designs to match the grown-ups, plus two Gospel verses for little ones. On the baby one-piece and toddler tee, each medal is printed directly on the fabric.</p>
         </header>
@@ -414,21 +414,21 @@
           </div>
           <label class="collection-pattern"><span>Design</span>
             <span class="collection-select"><span aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              <select>
-                <option value="always">I am with you always</option>
-                <option value="love">Remain in my love</option>
-                <option value="charbel">Saint Charbel and the Angels</option>
-                <option value="michael">Saint Michael</option>
-                <option value="found">Found</option>
-                <option value="iron">Iron Sharpens Iron</option>
-                <option value="still">Be Still</option>
+              <select autocomplete="off">
+                <option value="always" data-slug="i-am-with-you-always">I am with you always</option>
+                <option value="love" data-slug="remain-in-my-love">Remain in my love</option>
+                <option value="charbel" data-slug="saint-charbel-and-the-angels">Saint Charbel and the Angels</option>
+                <option value="michael" data-slug="saint-michael">Saint Michael</option>
+                <option value="found" data-slug="found">Found</option>
+                <option value="iron" data-slug="iron-sharpens-iron">Iron Sharpens Iron</option>
+                <option value="still" data-slug="be-still">Be Still</option>
               </select>
             </span>
           </label>
         </div>
         <div class="collection-info">
-            <div data-piece="baby"><h3>Baby one-piece</h3><p>The Bella + Canvas 100B has short sleeves, a snap closure and a print on each side.</p><p class="collection-sizes">Sizes 3–6, 6–12 and 12–18 months.</p></div>
-            <div data-piece="toddler" hidden><h3>Toddler tee</h3><p>A small, short-sleeved Bella + Canvas 3001T tee, printed on both sides.</p><p class="collection-sizes">Sizes 2T to 5T.</p></div>
+            <div data-piece="baby" data-slug="baby-one-piece"><h3>Baby one-piece</h3><p>The Bella + Canvas 100B has short sleeves, a snap closure and a print on each side.</p><p class="collection-sizes">Sizes 3–6, 6–12 and 12–18 months.</p></div>
+            <div data-piece="toddler" data-slug="toddler-tee" hidden><h3>Toddler tee</h3><p>A small, short-sleeved Bella + Canvas 3001T tee, printed on both sides.</p><p class="collection-sizes">Sizes 2T to 5T.</p></div>
           <div class="collection-offer" hidden>
             <strong id="kids-price"></strong>
             <button class="step" type="button" aria-haspopup="dialog" aria-describedby="kids-selection kids-price" hidden></button>
@@ -643,7 +643,7 @@
 
     <section class="all" id="everything" aria-labelledby="all-title">
       <div class="all-head">
-        <h2 class="store-title" id="all-title">Every piece in one place</h2>
+        <h2 class="store-title" id="all-title" tabindex="-1">Every piece in one place</h2>
         <p class="all-ships">Ships within the United States.</p>
       </div>
       <p class="collection-links"><span>Explore the collections</span><a href="#clothing">Adult clothing</a><a href="#kids">Kids’ clothing</a></p>
@@ -856,10 +856,10 @@
   <script defer src="/locale-routes.js"></script>
   <script defer src="./translate.js?v=20260922-1"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
-  <script src="./store-collection.js?v=20261230-1" defer></script>
+  <script src="./store-collection.js?v=20261230-3" defer></script>
   <script src="./store-rail.js?v=5" defer></script>
-  <script src="./store-tote.js?v=20261230-3" defer></script>
-  <script src="./store.js?v=20261230-3" defer></script>
+  <script src="./store-tote.js?v=20261230-4" defer></script>
+  <script src="./store.js?v=20261230-4" defer></script>
 <script defer src="/same-page-manifest.js"></script>
 <script defer src="/same-page-copy.js"></script>
 <script defer src="/same-page-resolver.js"></script>

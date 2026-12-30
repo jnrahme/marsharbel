@@ -1451,6 +1451,41 @@ h3 {
   display: none !important;
 }
 
+/* Let a long caption scroll while the photo and the controls stay in view. */
+@media screen {
+  #gallery-lightbox.gallery-lightbox {
+    overflow: auto;
+    overscroll-behavior: contain;
+    gap: min(.8rem, 2dvh);
+    padding: clamp(60px, 15dvh, 72px) min(1rem, 4vw) min(1rem, 3dvh);
+  }
+
+  #gallery-lightbox #lightbox-close {
+    top: min(.75rem, 2.5dvh);
+    right: min(1rem, 4vw);
+  }
+
+  #gallery-lightbox .btn {
+    min-height: 44px;
+    padding: min(.7rem, 10px) min(1rem, 4vw);
+  }
+
+  #gallery-lightbox #lightbox-caption {
+    max-height: 30dvh;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+  }
+
+  /* Whole lines. Safari 16.4 makes nothing of this sum, and the words were gone: so only where a later property is known. */
+  @supports (text-wrap: balance) { #gallery-lightbox #lightbox-caption { max-height: max(1lh, round(down, 30dvh, 1lh)); } }
+
+  #gallery-lightbox #lightbox-caption:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
 .shop-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2919,7 +2954,7 @@ main[id="main-content"]:focus{outline:none}
 .share-backdrop{display:block;position:fixed;inset:0;z-index:2000;background:rgba(10,8,6,.55)}
 .share-menu{left:0;right:0;bottom:0;top:auto;width:auto;border-radius:22px 22px 0 0;border-bottom:0;padding:.6rem 1rem calc(1.2rem + env(safe-area-inset-bottom));transform-origin:bottom center;animation:share-sheet .22s cubic-bezier(.2,.8,.2,1)}
 .share-grip{display:block;width:40px;height:4px;margin:0 auto .9rem;border-radius:2px;background:var(--theme-line-soft)}
-.share-grid{grid-template-columns:repeat(5,1fr);gap:.8rem .4rem}
+.share-grid{grid-template-columns:repeat(auto-fit,minmax(max(48px,(100% - 1.6rem)/5 - 1px),1fr));gap:.8rem .4rem}
 .share-btn{width:48px;height:48px}
 }
 @keyframes share-sheet{from{transform:translateY(100%)}to{transform:none}}
@@ -3717,10 +3752,12 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 /* Prayer pages open inside a cave of prayer: dark, quiet rock for the title, and a lamp before the cross. This is the finished still picture;
    prayer-room.js strikes the lamp. Narrow windows: title, picture, then the words on the ivory page. Wide windows: the words stand in the room, on glass.
    A page of prayer without the class is known by its English twin. `#_` belongs to nothing; it only lifts these rules above the sky of the golden family.
-   Where styles cannot be nested, the golden sky stays. */
-@supports selector(&) {
+   Where styles cannot be nested, the golden sky stays. Chrome 109 to 111 say yes to `selector(&)` and nest nothing, so the gate also asks for a property that came with nesting. */
+@supports selector(&) and (animation-composition: add) {
 @media (forced-colors: none) {
-  :root:not(:has(> body > main > .prayer-valley)):is(:has(> body > main.prayer-page > .hero), :has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"]))):not(.sc-menu-afloat, .sc-menu-open) > body:not(#_#_) > .topbar { --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important;
+  :root:not(:has(> body > main > .prayer-valley)):is(:has(> body > main.prayer-page > .hero), :has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"]))):not(.sc-menu-afloat, .sc-menu-open) > body:not(#_#_) > .topbar {
+    /* nav.js takes --sc-ink as the sign that this browser has the styles of the menu. They ask for `scripting`; iOS 16 and Chrome before 120 do not know it and keep the plain header. */
+    @media (scripting: enabled) { --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important; }
     @media (scripting: enabled) { :root:not(.sc-menu) body:not(.sc-plain) > & :is(.links > a, .nav-parent) { color: #fff7e3; } } /* If nav.js never comes, the plain links return: on this dark rock they are light. */
     @media (max-height: 520px) { :root:not(.sc-menu) & { position: relative; } } /* A low window sets the plain header free; the dark of the title would lie on it. */
   }
@@ -3743,7 +3780,6 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
     &::after {
       --shade: linear-gradient(rgba(13, 10, 8, .5), rgba(13, 10, 8, 0) 60%);
       --first: url(/media/prayer/first-tall.webp); background: var(--shade), #110d0a var(--first) var(--crop);
-      @supports (background: image-set(url("a") type("image/avif"))) { --first: image-set(url(/media/prayer/first-tall.avif) type("image/avif"), url(/media/prayer/first-tall.webp) type("image/webp")); }
     }
     > .prayer-room > i {
       --available: 100cqh; --free-x: calc(100cqw - var(--pw)); --free-y: calc(100cqh - var(--ph));
@@ -3777,7 +3813,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
       :root:lang(ar) & > .kicker { max-inline-size: 10.345em; font-size: min(.8125rem, (100vw - 2.4rem) / 10.345); } /* One line in every window. */
     }
     > h1::before { content: ""; position: absolute; z-index: -1; inset: -14rem calc(50% - 50vw) -3.5rem; background: linear-gradient(rgba(13, 10, 8, .76) calc(100% - 3.5rem), rgba(13, 10, 8, 0)); pointer-events: none; } /* The dark above the lamp. It ends with the title, however long that is: every letter can be read whatever the light does. */
-    > .hero-figure { position: static; max-inline-size: 44rem; margin-block: 0 1rem; }
+    > .hero-figure { position: static; grid-row: auto; max-inline-size: 44rem; margin-block: 0 1rem; }
     > .hero-figure > figcaption { font-size: .8125rem; }
     > :is(h1, p), .btn { min-inline-size: 0; overflow-wrap: anywhere; }
     > .kicker, > .hero-figure > figcaption { font-size: .8125rem; }
@@ -3817,7 +3853,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
     @media (min-aspect-ratio: 1 / 1), (min-width: 37.5em) {
       --room-shape: wide;
       &::after, > .prayer-room > i { --ph: min(94vw, max(61vw, var(--available, 100%))); --pw: calc(var(--ph) * 1672 / 941); --px: calc(.60 * var(--free-x, 100%)); }
-      &::after { --first: url(/media/prayer/first-wide.webp); @supports (background: image-set(url("a") type("image/avif"))) { --first: image-set(url(/media/prayer/first-wide.avif) type("image/avif"), url(/media/prayer/first-wide.webp) type("image/webp")); } }
+      &::after { --first: url(/media/prayer/first-wide.webp); }
     }
     @media (min-width: 37.5em) and (width < 61.25em) { /* A tablet: the dark belongs to the title's side, so that the whole cross can be seen beside it. */
       --see: min(46vw, 34svh);
@@ -3857,6 +3893,14 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
       > .hero-figure.hero-figure { grid-area: 14 / 1 / 15 / 3; justify-self: center; width: min(100%, 44rem); margin-block: 2.5rem 0; }
     }
   }
+  /* In a rule of its own: inside `&::after` browsers before Chrome 130 and Safari 18.2 drop the answer, load the heavier picture and the light one for nothing;
+     beside the other nested rules Safari 16.5 forgets the declarations of the whole rule, and clouds stand where the cave should be. */
+  @supports (background: image-set(url("a") type("image/avif"))) {
+    :is(main.prayer-page, :root:has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"])) main.site-shell):not(#_#_, :has(> .prayer-valley)) > .hero {
+      &::after { --first: image-set(url(/media/prayer/first-tall.avif) type("image/avif"), url(/media/prayer/first-tall.webp) type("image/webp")); }
+      @media (min-aspect-ratio: 1 / 1), (min-width: 37.5em) { &::after { --first: image-set(url(/media/prayer/first-wide.avif) type("image/avif"), url(/media/prayer/first-wide.webp) type("image/webp")); } }
+    }
+  }
 }
 }
 /* Keep the full cave above the pregnancy prayer. Recover space at the two edges of the introduction. */
@@ -3878,7 +3922,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 }
 /* Long words with very large letters: they break instead of pushing the page apart. */
 .footer a { max-inline-size: 100%; overflow-wrap: anywhere; }
-main :is(.mini-section, .mini-item, .mini-item > *) { min-inline-size: 0; overflow-wrap: anywhere; }
+main :is(.mini-section, .mini-item, .mini-item > *, .step-list > li) { min-inline-size: 0; overflow-wrap: anywhere; }
 /* Let calendar columns and policy cards yield to enlarged text. */
 @media screen {
   main :is(.policy-card, .policy-card > *, .policy-list > *, .cw-split > *, .cw-sec, .cw-sec *, .cw-cal > *, .cw-legend > *) { min-inline-size: 0; overflow-wrap: anywhere; }
@@ -3890,7 +3934,7 @@ main :is(.mini-section, .mini-item, .mini-item > *) { min-inline-size: 0; overfl
 /* The living sky of all other pages of light: sunbeams through golden clouds, sunrise for news and pictures, the window of an old chapel for the pages of his life.
    First only its colors are there: a photograph that is as large as the window would be waited for by everybody who reads. living-sky.js paints the picture over them and moves it;
    when that ends (`sc-sky-still`), and without scripts, the finished still picture stands here; where nothing can be painted the colors stay. Pages of prayer have their own room (its rules weigh more). */
-@supports selector(&) {
+@supports selector(&) and (animation-composition: add) {
 @media (forced-colors: none) {
   body:not(#_, .layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page) > main.site-shell:not(:has(> .prayer-valley, > .travel-breadcrumb)) > .hero {
     --sky: heaven; --sky-shape: tall; --theme-button: #7d5c2f; --theme-button-end: #5c411d; --theme-button-ink: #fff7e3; /* The first button is bronze: grey on gold looked switched off. */
@@ -4030,6 +4074,17 @@ html:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(7 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto auto auto auto auto 1fr; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(8 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto auto auto auto auto auto 1fr; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(9 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto auto auto auto auto auto auto 1fr; }
+  /* Chrome before 111 cannot count only some children. It also gets no scene in the opening, so there all children count. */
+  @supports not selector(:nth-child(1 of a)) {
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(2):last-child) { grid-template-rows: 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(3):last-child) { grid-template-rows: auto 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(4):last-child) { grid-template-rows: auto auto 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(5):last-child) { grid-template-rows: auto auto auto 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(6):last-child) { grid-template-rows: auto auto auto auto 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(7):last-child) { grid-template-rows: auto auto auto auto auto 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(8):last-child) { grid-template-rows: auto auto auto auto auto auto 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(9):last-child) { grid-template-rows: auto auto auto auto auto auto auto 1fr; }
+  }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure) > .hero-figure { grid-column: 2; grid-row: 1 / -1; margin: 0; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero, .annaya-tour-hero, .film-news-article)) > main.site-shell > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .arrive-grid, .sc-glance, .mockup-product, .news-row-link, .shelf-section, .gallery-grid, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); column-gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero, .annaya-tour-hero, .film-news-article)) > main.site-shell > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .arrive-grid, .sc-glance, .mockup-product, .news-row-link, .shelf-section, .gallery-grid, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) > * { grid-column: 2; min-width: 0; }
@@ -4478,6 +4533,8 @@ body.layout-open > main.site-shell > .launch-availability > .launch-availability
 /* The foot of the children's books stands on the dark stage; storybook-joy.css still wrote it brown for the old cream page (contrast 1.9). */
 html > body.is-story-page .footer { color: #c7bdb0; }
 html > body.is-story-page .footer a { color: #d4b58e; }
+/* Without scripts nobody folds the links away: the plain header goes with the page instead of covering it, and a long name takes two lines. */
+@media screen and (scripting: none) { .topbar { position: relative; } .topbar .links :is(a, span) { flex-shrink: 1; flex-wrap: wrap; max-width: 100%; white-space: normal; } }
 /* menu:start */
 @media screen {
 /* The menu. At the top of a page one quiet line: three lines, the name, the language. Once the page is scrolled, a slim glass bar that
@@ -4584,7 +4641,7 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   .sc-menu-flame { display: block; overflow: visible; }
   .sc-menu-fire { transform-box: fill-box; transform-origin: 50% 90%; }
   /* Computers: the word "Menu" and the search stand in the line too. */
-  .sc-menu-wide #sc-bar#sc-bar#sc-bar { --sc-side: max(1.25rem, 50% - 430px); --sc-gap: max(16px, env(safe-area-inset-top)); --sc-tall: max(60px, 2.6rem); }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar { --sc-side: max(1.25rem, 50% - 26.875rem); --sc-gap: max(16px, env(safe-area-inset-top)); --sc-tall: max(60px, 2.6rem); }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar > .nav { display: grid; padding-inline: calc(clamp(1.25rem, 3.4vw, 3rem) - 14px) calc(clamp(1.25rem, 3.4vw, 3rem) - 10px); }
   .sc-menu-wide.sc-menu-afloat #sc-bar#sc-bar#sc-bar > .nav { gap: 1rem; padding-inline: 13px 8px; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-btn { margin: 0; gap: 12px; padding-inline: 10px 14px; font-size: 1.4375rem; }
@@ -4749,7 +4806,9 @@ html > body.is-story-page .footer a { color: #d4b58e; }
 /* The same choice applies below the fold, even to sections that have not arrived yet. */
 html[data-sc-still], html[data-sc-still] body, html[data-sc-still] body *, html[data-sc-still] body *::before, html[data-sc-still] body *::after {
   scroll-behavior: auto !important;
-  animation: none !important;
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  animation-timeline: auto !important;
   transition: none !important;
 }
 html[data-sc-still] body .reveal-pending { opacity: 1 !important; transform: none !important; }
@@ -5164,4 +5223,8 @@ body.layout-open > main.site-shell > .home-pair .home-gallery-card { grid-templa
   body.layout-open > .footer .site-shell { width: calc(100% - 2rem); }
   body.layout-open > .footer .sponsor-line { margin-bottom: .5rem; }
   body.layout-open > .footer .sponsor-line::before { width: 1.5rem; height: 1.5rem; margin-inline-end: .4rem; }
+}
+@media screen {
+/* Safari took "the whole height" of the picture for that of the window, and the words lay on it. */
+.gallery-lightbox#gallery-lightbox img { height: auto; align-self: stretch; }
 }

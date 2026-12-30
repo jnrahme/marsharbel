@@ -335,7 +335,7 @@
     "facts.apparel.892.fit": "An oversized unisex cut with a double-layer hood and no drawcord.",
     "clothing.kids": "Kids · Baby and toddler",
     "clothing.choose": "Choose a size",
-    "clothing.add": "Add to tote",
+    "clothing.add": "Look closer",
     "clothing.from": "from {price}",
     "clothing.sizes": "Available sizes · {sizes}",
     "facts.apparel.1783.cloth": "Medium-wash denim. Sizes L and up contain spandex for a little stretch.",
@@ -343,7 +343,7 @@
     "facts.apparel.145.cloth": "50% cotton and 50% polyester.",
     "facts.apparel.145.fit": "A unisex crewneck with a classic fit.",
     "facts.apparel.823.cloth": "100% organic cotton.",
-    "facts.apparel.823.fit": "Oversized, with a wide neckline and dropped shoulders. Sizes are European. Choose one size up for a US fit.",
+    "facts.apparel.823.fit": "Oversized, with a wide neckline and dropped shoulders. Laid flat, S is 24¾ inches across (63 cm), M 26⅜ (67 cm), L 28 (71 cm), XL 29⅞ (76 cm) and 2XL 31⅞ (81 cm).",
     "facts.apparel.400.cloth": "Recycled polyester with a brushed lining. The white base fabric may show at folds and seams.",
     "facts.apparel.400.fit": "Slim through the leg, with an elastic waist and a white drawstring.",
     "facts.apparel.252.cloth": "A cotton and polyester blend with a mesh back.",
@@ -387,8 +387,7 @@
       "A wooden workbench at dusk beside a stone bowl of glowing coals, with the Iron Sharpens Iron poster, a black and a white mug, a gift bag and a sticker.": 1,
       "Add": 14,
       "Adult clothing": 1,
-      "Adults": 1,
-      "Adults · Coming soon": 1,
+      "Adults": 2,
       "Adults · Tees and hoodies": 1,
       "All": 2,
       "All pieces": 1,
@@ -536,7 +535,7 @@
       "Joseph and Jesus at the workbench": 1,
       "Khaki green joggers with “Found” down the right thigh and a lamb and shepherd’s crook by the left pocket.": 1,
       "Kids": 1,
-      "Kids · Baby and toddler · Coming soon": 1,
+      "Kids · Baby and toddler": 1,
       "Kids’ clothing": 1,
       "Light": 1,
       "Little blessings": 1,
@@ -698,7 +697,7 @@
       "Cotton jersey.": 1,
       "Explore the collections": 1,
       "Medium-wash denim. Sizes L and up contain spandex for a little stretch.": 1,
-      "Oversized, with a wide neckline and dropped shoulders. Sizes are European. Choose one size up for a US fit.": 1,
+      "Oversized, with a wide neckline and dropped shoulders. Laid flat, S is 24¾ inches across (63 cm), M 26⅜ (67 cm), L 28 (71 cm), XL 29⅞ (76 cm) and 2XL 31⅞ (81 cm).": 1,
       "Recycled polyester with a brushed lining. The white base fabric may show at folds and seams.": 1,
       "Shop Saint Charbel gifts and clothing for adults, babies and toddlers in the US. Preview prayer candles and sacred art prints.": 2,
       "Slim through the leg, with an elastic waist and a white drawstring.": 1,
@@ -750,6 +749,11 @@
       ".store-page .collection": 1,
       "Escape": 1,
       "Product": 1
+    },
+    "store-wardrobe.js": {
+      "(prefers-reduced-motion: reduce)": 1,
+      ".collection-pieces button": 1,
+      ".store-page .collection": 1
     },
     "store-tote.js": {}
   }

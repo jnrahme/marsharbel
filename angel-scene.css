@@ -1,4 +1,4 @@
-/* Praying with the Angels: words on frosted glass over one scene. Four sizes of type; every space is a multiple of 8 px. */
+/* Words on frosted glass over one scene: docs/angel-scene.md. Four sizes of type; every space is a multiple of 8 px. */
 .angel-page { background: #f3ede3; }
 .angel {
   --air-title: 1; --air-verse: 1.28; --air-text: 1.55; --air-small: 1.5; /* heights of a line */
@@ -15,12 +15,15 @@
 .angel-view img { left: 50%; top: 43%; width: min(144%, 1.44 * var(--h)); height: auto; aspect-ratio: 1; transform: translate(-50%, -50%); }
 @media (min-aspect-ratio: 5/4) { .angel-view img { left: 62%; top: 50%; width: min(89.28%, 1.44 * var(--h)); } [dir="rtl"] .angel-view img { left: 38%; } }
 /* Where nothing moves: his foot, above the first words or beside them (fit() in angel-scene.js). */
-.angel { --more: 0px; --sole: max(50vh, 100svh - 13rem - var(--more)); }
+.angel { --more: 0px; --head: 328px; --least: 0px; --sole: calc(max(var(--least), 100svh - var(--head)) - var(--more)); } /* Below the plain header (docs/angel-scene.md). */
 .angel-view { --w: clamp(101.5vw, 104.2vh, 125.8vw); --l: 0px; --t: min(0px, var(--sole) - 1.2893 * var(--w)); --s: none; }
-@media (min-width: 600px) { .angel { --sole: max(50vh, 100svh - 15.5rem - var(--more)); } }
-@media (min-width: 600px) and (min-aspect-ratio: 4/5) { .angel { --sole: clamp(50vh, 100svh - 11.5rem - var(--more), 74vh); } }
-@media (scripting: none) { .angel { --sole: calc(100svh - 328px - var(--more)); } } /* The plain header stands above the picture. */
-@media (scripting: none) and (min-width: 600px) { .angel { --sole: calc(100svh - 408px - var(--more)); } }
+@media (min-width: 370px) { .angel { --least: min(47vh, 160svh - 620px); } }
+@media (min-width: 600px) { .angel { --head: 408px; } }
+@media (min-aspect-ratio: 5/4) { .angel-sky { top: -12rem; } }
+@media (max-height: 520px) { .angel-page > .topbar { position: relative; } }
+@media (scripting: enabled) { .angel { --sole: max(50vh, 100svh - 13rem - var(--more)); } .angel-sky { top: 0; } }
+@media (scripting: enabled) and (min-width: 600px) { .angel { --sole: max(50vh, 100svh - 15.5rem - var(--more)); } }
+@media (scripting: enabled) and (min-width: 600px) and (min-aspect-ratio: 4/5) { .angel { --sole: clamp(50vh, 100svh - 11.5rem - var(--more), 74vh); } }
 @media (min-aspect-ratio: 5/4) {
   .angel-view { --w: max(107.1vw, 1.693 * var(--h)); --l: calc(97% - .9211 * var(--w)); --t: min(0px, (var(--h) - .5628 * var(--w)) * .62, var(--h) - .5238 * var(--w)); }
   [dir="rtl"] .angel-view { --l: calc(3% - .0789 * var(--w)); --s: scaleX(-1); }
@@ -47,7 +50,7 @@
 .angel h2 { margin-block-end: 8px; color: var(--gold); }
 .angel .source-meta { margin-block-start: 16px; color: var(--soft); font-weight: 500; }
 .angel figcaption { margin-block-start: 40px; color: var(--soft); font-weight: 500; }
-.angel-open { display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh + 80px); /* The row of buttons lies just below the first screen. */ padding-block: calc(var(--sole) + 20px) 16px; box-sizing: border-box; } /* The words begin below the sole, however large the letters are. */
+.angel-open { display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - 7.5rem); /* Below the plain header. */ padding-block: calc(var(--sole) + 20px) 16px; box-sizing: border-box; } /* The words begin below the sole, however large the letters are. */
 .angel-open::before { content: ''; position: absolute; inset: 0 0 auto; height: calc(var(--sc-top, 0px) + max(56px, 3.5rem)); background: linear-gradient(rgba(5, 7, 12, .8) 24%, rgba(5, 7, 12, .46) 52%, rgba(5, 7, 12, .14) 78%, transparent); }
 .angel-open .angel-glass { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 8px; }
 .angel-open :is(h1, p) { flex: 1 0 100%; }
@@ -66,10 +69,11 @@
 .angel:lang(zh) h1 { font-size: min(max(2rem, 10.4vw), 16vw, 3.5rem, 13.6cqi); } /* The seven signs of the title stand in one line. */
 .angel:is(:lang(ar), :lang(hi), :lang(th), :lang(zh)) :is(h1, h2, p, figcaption, .btn, button) { letter-spacing: normal; }
 .angel:lang(hi) .angel-verse { white-space: pre-line; } /* The lines of the source. */
-.angel:lang(th) .angel-verse { container-type: inline-size; } /* Long Thai words stay whole where a line has room for them. */
-.angel thai-word-wide { white-space: normal; }
-@container (min-width: 7em) { .angel thai-word-wide { white-space: nowrap; } }
-@media (min-width: 600px) and (min-aspect-ratio: 4/5) { .angel-open { min-height: calc(100svh + 7rem); } .angel h1 { font-size: min(3.25rem, 19cqi); } } /* Nearly square: a little lower, so that the robe stays in sight. */
+.angel thai-word-wide { display: inline-block; max-inline-size: 100%; white-space: normal; vertical-align: top; } /* Long Thai words stay whole where a line has room for them. */
+@media (scripting: enabled) { .angel-open { min-height: calc(100svh + 80px); } } /* The row of buttons lies just below the first screen. */
+@media (min-width: 600px) and (min-aspect-ratio: 4/5) { .angel h1 { font-size: min(3.25rem, 19cqi); } }
+@media (scripting: enabled) and (min-width: 600px) and (min-aspect-ratio: 4/5) { .angel-open { min-height: calc(100svh + 7rem); } } /* Nearly square: a little lower, so that the robe stays in sight. */
+@supports not (height: 1svh) { .angel { --sole: calc(100vh - var(--head) - var(--more)); } .angel-open { min-height: calc(100vh - 7.5rem); } .angel-glass { margin-block-start: 72vh; } }
 @supports (margin: round(1svh, 8px)) { .angel-glass { margin-block-start: round(72svh, 8px); } }
 .angel-open .angel-glass { margin-block-start: 0; }
 .angel .angel-memory > figcaption { margin-block-start: 24px; }
@@ -77,9 +81,9 @@
 @media (max-width: 359px), (max-width: 900px) and (min-aspect-ratio: 5/4) { .angel-open :is(.btn, .share-bar button) { padding-inline: 16px; } }
 @media (max-width: 900px) and (min-aspect-ratio: 5/4) { .angel:lang(zh) h1 { font-size: min(2.25rem, 24cqi); } } /* Beside him the seven signs take two lines. */
 @media (max-width: 479px) { .angel-open:is(:lang(es), :lang(fr), :lang(it), :lang(pl), :lang(pt)) :is(.btn, .share-bar button) { padding-inline: 16px; } } /* Longer words, still side by side. */
-/* Wide windows: the words stand beside him. --room: where the silk or, in low windows, the small toe begins. --side: what is left for words. Too little for the words on the buttons: --low sets them below his sole. */
+/* Wide windows: the words stand beside him. --room: where the silk or, in low windows, the small toe begins. --side: what is left for words. Too little for the words on the buttons: --low sets them below his sole. With large letters the panel reaches down to the toe in every window. */
 @media (min-aspect-ratio: 5/4) {
-  .angel { --room: min(39.2vw, 97vw - 91vh); --pad: clamp(16px, min(6vw, var(--room) - 19rem), 96px); --side: min(30rem, 32vw, var(--room) - var(--pad) - 8px); --low: clamp(0px, (6.2rem + 64px - var(--side)) * 9999, 9999px); }
+  .angel { --room: min(39.2vw, 97vw - 91vh - clamp(0px, (1rem - 20px) * 99, 6vh)); --pad: clamp(16px, min(6vw, var(--room) - 19rem), 96px); --side: min(30rem, 32vw, var(--room) - var(--pad) - 8px); --low: clamp(0px, (6.2rem + clamp(64px, (100vw - 900px) * 99, 52px + 2 * clamp(16px, 2.2vw, 32px)) - var(--side)) * 9999, 9999px); }
   .angel-open { justify-content: center; min-height: 100svh; padding-block: max(var(--sc-top, 0px) + 16px, min(var(--low), clamp(87vh, 52vw + 5vh, 97.5vh) + 12px)) 28svh; }
   .angel-open .angel-glass { width: min(100%, max(var(--side), var(--low))); margin-inline: 0 auto; padding: clamp(16px, 2.2vw, 32px); }
   .angel h1 { font-size: min(2.25rem, 19cqi); }
@@ -100,8 +104,6 @@
   .angel-open { padding-block-end: 8px; }
 }
 @media (min-width: 600px) and (max-height: 540px) and (min-aspect-ratio: 5/4) { .angel-glass { width: min(100%, max(min(22rem, 38vw), var(--low))); margin-inline: 0 auto; padding: 16px; } }
-/* Without scripts the plain header stands above the picture: foot and title still share the first window. */
-@media (scripting: none) and (aspect-ratio < 5/4) { .angel-open { min-height: calc(100svh - 7.5rem); } }
 @media (max-width: 12em) { .angel-glass { hyphens: auto; hyphenate-limit-chars: 11 4 3; } } /* Very large letters: only long words are divided, with a hyphen. */
 @media (forced-colors: active) { .angel-page > .topbar { background: Canvas !important; } } /* The browser chooses the colours of the signs, so it chooses their ground. */
 /* On paper only the words. */

@@ -88,7 +88,7 @@ async function main() {
         assert.equal(await page.locator('#choices').isVisible(),width!==320);
         const animation = await page.locator('.flame').evaluate(el=>getComputedStyle(el).animationName);
         assert.equal(animation,width===390?'none':'flicker');
-        const colors = await page.locator('[data-key],select').evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).color));
+        const colors = await page.locator('[data-message],select').evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).color));
         for (const color of colors) assert((luminance(color)+.05)/(luminance('73 48 31')+.05)>=4.5,color);
         await page.screenshot({path:root+'/'+id+'-'+width+'.png',fullPage:true});
         if (width===390) {
@@ -108,26 +108,26 @@ async function main() {
           await page.click('[data-min="'+minutes+'"]');
           assert.equal(await page.locator('time').textContent(),minutes+':00');
           await page.clock.fastForward(minutes*60000+500);
-          assert(await page.locator('[data-key=done]').isVisible());
+          assert(await page.locator('[data-message=done]').isVisible());
           assert.equal(await page.evaluate(() => document.activeElement.dataset.min), String(minutes));
         }
         await page.click('[data-min="1"]');
         await page.keyboard.press('Enter');
         assert.equal(await page.evaluate(() => document.activeElement.dataset.min), '1');
         await page.clock.fastForward(61000);
-        assert(!(await page.locator('[data-key=done]').isVisible()));
+        assert(!(await page.locator('[data-message=done]').isVisible()));
         await page.click('[data-min="1"]');
         await page.locator('select').focus();
         await page.selectOption('select','ar');
         assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
         await page.clock.fastForward(61000);
         assert.equal(await page.evaluate(() => document.activeElement.id), 'sc-language-select');
-        assert.equal(await page.locator('[data-key=done]').innerText(),require('../locales/ar/candles.json').done);
+        assert.equal(await page.locator('[data-message=done]').innerText(),require('../locales/ar/candles.json').done);
 
         await page.setViewportSize({width:320,height:720});
         await page.route('**/charbel.webp', route => route.abort());
         await page.goto('https://candle.invalid' + pinned.charbel);
-        const description = page.locator('figure [data-key=alt]');
+        const description = page.locator('figure [data-message=alt]');
         assert(await description.isVisible());
         assert.equal(await description.innerText(), en.charbel.alt);
         await page.selectOption('select','ar');

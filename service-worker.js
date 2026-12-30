@@ -1,9 +1,8 @@
 const CACHE_NAME = 'st-charbel-pwa-v6';
 const OFFLINE_URL = '/';  // Not /index.html: that answer was redirected, and browsers refuse it for a page.
 const PRECACHE_URLS = [
-  '/',
-  '/styles.css?v=20261230-1',
-  '/menu-words.js?v=20261230-1',
+  '/styles.css?v=20261230-4',
+  '/menu-words.js?v=20261230-4',
   '/media/fonts/cormorant-garamond-latin-v1.woff2',
   '/media/fonts/manrope-latin-v1.woff2',
   '/manifest.webmanifest',
@@ -17,6 +16,8 @@ const PRECACHE_URLS = [
 // Leave other query strings alone, including versions from a later release.
 const sharedCode = new Map([
   ['/app.js', ['']],
+  ['/media-motion.js', ['']],
+  ['/scene-clock.js', ['']],
   ['/menu-words.js', ['']],
   ['/angel-start.js', ['']],
   ['/angel-scene.js', ['']],
@@ -28,23 +29,29 @@ const sharedCode = new Map([
     '20261003-1', '20261008-1', '20261013-art-1', '20261013-face-crop-1', '20261013-movie-1', '20261209-heading']]
 ]);
 const codeAddress = url => {
-  if (url.pathname === '/vigil.js' && url.search === '?v=1') return url.origin + '/vigil.js?v=2';
+  if (url.pathname === '/vigil.js' && /^\?v=[12]$/.test(url.search)) return url.origin + '/vigil.js?v=3';
+  if (url.pathname === '/vigil.css' && url.search === '?v=1') return url.origin + '/vigil.css?v=2';
   const versions = sharedCode.get(url.pathname);
-  return versions?.some(v => url.search === (v ? '?v=' + v : ''))
-    ? url.origin + url.pathname + '?v=20261230-1' : url.href;
+  return versions && (url.search === '?v=20261230-1' || versions.some(v => url.search === (v ? '?v=' + v : '')))
+    ? url.origin + url.pathname + '?v=20261230-4' : url.href;
 };
 
 // The styles and scripts of the homepage are read from the homepage. A list by hand named an older version of them, and without
 // a network the homepage came as a bare list of links.
 const saveHomepage = async cache => {
-  const page = await (await cache.match(OFFLINE_URL)).text();
+  const home = await fetch(OFFLINE_URL);
+  if (!home.ok || home.redirected) throw new Error(OFFLINE_URL);
+  const page = await home.clone().text();
   const names = [...page.matchAll(/<(?:link|script)\b[^>]*\b(?:href|src)="([^"]+\.(?:css|js)(?:\?[^"]*)?)"/g)].map(found => new URL(found[1], self.location.origin + OFFLINE_URL));
-  await Promise.all(names.filter(name => name.origin === self.location.origin).map(name => cache.add(codeAddress(name)).catch(() => {})));
+  // One failed file must leave the earlier worker and its complete set in charge.
+  const assets = names.filter(name => name.origin === self.location.origin).map(codeAddress);
+  await cache.addAll([...new Set([...PRECACHE_URLS.map(path => self.location.origin + path), ...assets])]);
+  await cache.put(OFFLINE_URL, home);
 };
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(PRECACHE_URLS).then(() => saveHomepage(cache))).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(saveHomepage).then(() => self.skipWaiting())
   );
 });
 
@@ -107,7 +114,7 @@ const offlineAsset = async (req, url) => {
   if (url.pathname === '/analytics-init.js' || url.pathname === '/feedback.js' || legacyLetter) {
     return new Response('', { headers: { 'Content-Type': 'application/javascript' } });
   }
-  return await saved(req) || Response.error();
+  return await saved(req) || (url.href !== req.url && await saved(url.href)) || Response.error();
 };
 
 self.addEventListener('fetch', event => {

@@ -5,7 +5,7 @@
   var panel=root.querySelector('[data-globe-panel]');
   var chips=root.querySelector('[data-globe-chips]');
   var SPR='/media/letters/flags-sprite.webp?v=1',DATA='/media/letters/letters-countries.json?v=1',WORLD='/media/letters/world-110m.json?v=1';
-  var calm=window.scMotion?.()||matchMedia('(prefers-reduced-motion: reduce)');
+  var calm=window.scMotion&&window.scMotion()||matchMedia('(prefers-reduced-motion: reduce)');
   var conn=navigator.connection||{};
   var saver=conn.saveData===true||/^(slow-2g|2g)$/.test(conn.effectiveType||'');
   var countries=[],land=[],sprite=null,active=null,rot=[-30,24],drag=null,spin=true,raf=0,visible=false,size=0,dpr=1,ctx=canvas.getContext&&canvas.getContext('2d');
@@ -95,7 +95,8 @@
     kick();
   }
   function kick(){if(!raf&&spin&&visible&&!document.hidden&&!calm.matches)raf=requestAnimationFrame(frame)}
-  calm.addEventListener('change',kick);
+  if(calm.addEventListener) calm.addEventListener('change',kick);
+  else if(calm.addListener) calm.addListener(kick);
   document.addEventListener('visibilitychange',kick);
   function show(k){
     active=k;

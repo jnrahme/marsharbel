@@ -75,31 +75,11 @@ window.storeGlide = (from, place, bag, still) => {
   place.append(light);
 };
 
-// Deferred views.
 (() => {
-  const designs = {
-    charbel: 'saint-charbel-and-the-angels', michael: 'saint-michael', found: 'found', iron: 'iron-sharpens-iron',
-    still: 'be-still', crown: 'it-is-finished', always: 'i-am-with-you-always', love: 'remain-in-my-love'
-  };
-  const styles = {
-    denim: 'mens-denim-jacket', crew: 'gildan-18000-crewneck', 'high-neck': 'oversized-high-neck-tee',
-    pants: 'mens-printed-joggers', caps: 'retro-trucker-cap', baby: 'baby-one-piece', toddler: 'toddler-tee'
-  };
-  const handle = (piece, design) => designs[design] + '-' + styles[piece];
   const copy = document.getElementById('garment-facts')?.dataset;
   const available = product => product.variants.filter(v => v.open);
-  let catalog, money, open, back;
-  // Fragment navigation can move focus again after the store closes its dialog.
-  addEventListener('close', () => requestAnimationFrame(() => {
-    if (!back || document.querySelector('dialog[open]')) return;
-    if (location.hash === back.hash && [document.body, back.action].includes(document.activeElement)) {
-      scrollTo({ top: back.y, behavior: 'instant' });
-      back.action.focus({ preventScroll: true });
-    }
-    back = null;
-  }), true);
+  let catalog, money, open;
 
-  // Each of these designs has one color. Other views are safe only while every size shares the same picture.
   function photographs(product, variant) {
     const photo = variant.image;
     if (!product.pictures.includes(photo)) return [];
@@ -109,31 +89,32 @@ window.storeGlide = (from, place, bag, still) => {
 
   function prepare(section) {
     const find = selector => section.querySelector(selector);
-    const stage = find('.collection-stage');
-    const buttons = section.querySelectorAll('.collection-pieces button');
+    const stage = find('.collection-stage'), buttons = section.querySelectorAll('.collection-pieces button');
     const captions = section.querySelectorAll('.collection-info [data-piece]');
     const notes = section.querySelectorAll('.collection-info [data-pattern]');
     const pattern = find('select'), chosen = find('.collection-select span');
     const flip = find('.collection-flip'), zoom = find('.collection-zoom');
     const error = find('.collection-error'), loading = find('.collection-loading'), status = find('[role="status"]');
     let image = find('img');
-    const views = [image, ...find('template').content.querySelectorAll('img')];
-    let piece = image.dataset.piece;
-
-    const kicker = find('.room-kicker'), preview = kicker.textContent, offer = find('.collection-offer');
-    const handles = [...buttons].flatMap(b => [...pattern.options].map(o => handle(b.dataset.piece, o.value)));
-    const descriptions = new Map([...captions].map(el => {
+    const views = section.collectionViews = [image, ...find('template').content.querySelectorAll('img')];
+    const links = [...section.querySelectorAll('.collection-targets span')], link = () => links.find(el => '#' + el.id === location.hash);
+    const src = el => el.getAttribute('src');
+    let piece;
+    const kicker = find('.room-kicker'), live = kicker.textContent, offer = find('.collection-offer');
+    const handles = [], descriptions = new Map();
+    for (const el of captions) {
       const title = el.querySelector('h3'), sizes = el.querySelector('.collection-sizes');
-      return [el.dataset.piece, { title, sizes, name: title.textContent, range: sizes.textContent }];
-    }));
+      const slug = o => o.dataset.slug + '-' + el.dataset.slug;
+      for (const option of pattern.options) handles.push(slug(option));
+      descriptions.set(el.dataset.piece, { title, sizes, name: title.textContent, range: sizes.textContent, slug });
+    }
 
     function panel() {
       if (!offer || !catalog) return;
-      const product = catalog.get(handle(piece, pattern.value)), { title, sizes, name, range } = descriptions.get(piece);
-      const price = offer.querySelector('strong'), action = offer.querySelector('button');
+      const { title, sizes, name, range, slug } = descriptions.get(piece);
+      const product = catalog.get(slug(pattern.selectedOptions[0])), price = offer.querySelector('strong'), action = offer.querySelector('button');
       title.textContent = product?.name || name;
-      const choices = product?.open ? available(product) : [];
-      const values = [...new Set(choices.map(v => v.picks.Size))];
+      const choices = product?.open ? available(product) : [], values = [...new Set(choices.map(v => v.picks.Size))];
       sizes.hidden = !!product && !product.open;
       sizes.textContent = product?.open ? piece === 'caps' ? values[0] : copy.sizes.replace('{sizes}', values.join(' · ')) : range;
       offer.hidden = !product;
@@ -149,8 +130,7 @@ window.storeGlide = (from, place, bag, still) => {
         price.textContent = low === Math.max(...prices) ? cost : copy.from.replace('{price}', cost);
         action.textContent = piece === 'caps' ? copy.add : copy.choose;
         action.onclick = () => {
-          action.focus({ preventScroll: true });
-          back = { action, hash: location.hash, y: scrollY };
+          action.focus({ preventScroll: true }); // Safari does not.
           open(product.handle);
         };
       }
@@ -158,32 +138,38 @@ window.storeGlide = (from, place, bag, still) => {
     }
 
     function enlarge(pressed) {
-      zoom.setAttribute('aria-pressed', String(pressed));
+      zoom.setAttribute('aria-pressed', pressed);
       stage.classList.toggle('is-enlarged', pressed);
     }
-    function readImage() {
+    async function readImage() {
       if (this !== image) return;
-      const missing = image.complete && !image.naturalWidth;
-      image.hidden = missing;
-      if (loading) loading.hidden = image.complete;
-      error.hidden = !missing;
-      stage.setAttribute('aria-busy', String(!image.complete));
-      zoom.hidden = !image.complete || !image.naturalWidth;
-      if (image.complete && !missing && !image.hasAttribute('data-lit')) {
-        image.setAttribute('data-lit', '');
+      let missing = image.complete && !image.naturalWidth;
+      if (image.dataset.view === 'model' && !missing) {
+        image.hidden = zoom.hidden = error.hidden = true;
+        loading.hidden = false;
+        stage.setAttribute('aria-busy', true);
+        if (!image.complete) return;
+        try { await image.decode(); } catch { missing = true; }
+        if (this !== image) return;
       }
+      image.hidden = zoom.hidden = missing;
+      loading.hidden = image.complete;
+      error.hidden = !missing;
+      stage.setAttribute('aria-busy', !image.complete);
+      if (image.complete && !missing) image.setAttribute('data-lit', '');
       if (missing) {
         enlarge(false);
         status.textContent = error.textContent;
       }
     }
-    function show(view, initial = false) {
+    function show(view, initial, turn) {
+      if (!pattern.value) pattern.value = image.dataset.pattern;
       const options = views.filter(el => el.dataset.piece === piece && el.dataset.pattern === pattern.value);
       const choice = options.find(el => el.dataset.view === view) || options[0];
       if (!choice) return;
       const next = options[(options.indexOf(choice) + 1) % options.length].dataset.view;
-      if (chosen) chosen.textContent = pattern.selectedOptions[0].textContent;
-      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.piece === piece)));
+      chosen.textContent = pattern.selectedOptions[0].textContent;
+      buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.piece === piece));
       captions.forEach(el => {
         el.hidden = el.dataset.piece !== piece;
         el.id = el.hidden ? '' : section.id + '-selection';
@@ -191,7 +177,7 @@ window.storeGlide = (from, place, bag, still) => {
       notes.forEach(el => { el.hidden = el.dataset.pattern !== pattern.value; });
       flip.hidden = options.length === 1;
       flip.querySelectorAll('[data-show]').forEach(el => { el.hidden = el.dataset.show !== next; });
-      flip.onclick = () => show(next);
+      flip.onclick = () => show(next, false, true);
       enlarge(false);
       const old = image;
       if (!initial || old !== choice) {
@@ -202,7 +188,11 @@ window.storeGlide = (from, place, bag, still) => {
         old.replaceWith(image);
         status.textContent = image.alt;
       }
-      if (!view) panel();
+      try {
+        const url = link() ? '#' + links.find(el => el.dataset.piece === piece).id : location.href;
+        history.replaceState({ ...history.state, [section.id]: src(image) }, '', url);
+      } catch {}
+      if (!turn) panel();
       image.onload = image.onerror = readImage;
       readImage.call(image);
     }
@@ -211,26 +201,33 @@ window.storeGlide = (from, place, bag, still) => {
       show();
     });
     pattern.onchange = () => show();
-    zoom.onclick = () => enlarge(zoom.getAttribute('aria-pressed') !== 'true');
+    zoom.onclick = () => {
+      zoom.focus({ preventScroll: true });
+      enlarge(zoom.getAttribute('aria-pressed') !== 'true');
+    };
     section.addEventListener('keydown', e => {
       if (e.key === 'Escape' && !e.defaultPrevented) enlarge(false);
     });
-    function followLink() {
-      if (back?.hash === location.hash) return;
-      const link = Array.from(section.querySelectorAll('.collection-targets span')).find(el => '#' + el.id === location.hash);
-      if (link) {
-        piece = link.dataset.piece;
-        show();
+    // Safari leaves an enlarged page where it was, and undoes a scroll in the same frame.
+    section.addEventListener('focusin', ({ target }) => requestAnimationFrame(() => {
+      if (target.matches(':focus-visible')) target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }));
+    function restore(initial = false) {
+      const choice = views.find(el => src(el) === history.state?.[section.id]) || image;
+      piece = link()?.dataset.piece || choice.dataset.piece;
+      pattern.value = choice.dataset.pattern;
+      if (initial || piece !== image.dataset.piece || src(choice) !== src(image)) {
+        show(piece === choice.dataset.piece ? choice.dataset.view : null, initial);
       }
     }
-    show(null, true);
+    bar.observe(section);
+    restore(true);
     find('.collection-choices').hidden = false;
-    addEventListener('hashchange', followLink);
-    followLink();
+    for (const event of ['pageshow', 'popstate', 'hashchange']) addEventListener(event, () => restore());
     return groups => {
       if (!offer) return;
       const items = handles.filter(h => catalog.has(h));
-      kicker.textContent = items.some(h => catalog.get(h).open) ? section.dataset.live : preview;
+      kicker.textContent = catalog.size && !items.length ? section.dataset.soon : live; // Neither a shop that cannot be reached nor clothes that are sold out are "coming soon".
       for (const h of items) {
         const product = catalog.get(h);
         product.name = product.name.replace(' · ', '\u00a0· ');
@@ -243,7 +240,10 @@ window.storeGlide = (from, place, bag, still) => {
       panel();
     };
   }
-  const stands = Array.from(document.querySelectorAll('.store-page .collection'), prepare);
+  const sections = document.querySelectorAll('.store-page .collection'), bar = new IntersectionObserver(list => {
+    for (const e of list) e.target.toggleAttribute('data-under-strip', e.isIntersecting);
+  }, { rootMargin: '-6% 0px -93%' });
+  const stands = Array.from(sections, prepare);
   window.storeCollection = (products = new Map(), groups = [], format, go) => {
     catalog = products;
     money = format;
@@ -264,12 +264,22 @@ window.storeGlide = (from, place, bag, still) => {
     script.textContent = JSON.stringify(page);
   };
 
-  // Fix early jumps only.
   const fragment = location.hash, target = document.getElementById(fragment.slice(1));
+  if (!navigator.connection?.saveData) {
+    const load = () => {
+      near.disconnect();
+      document.head.append(Object.assign(document.createElement('script'), { src: '/store-wardrobe.js?v=4' }));
+    };
+    const near = new IntersectionObserver(list => {
+      if (list.some(e => e.isIntersecting)) load();
+    }, { rootMargin: Math.round(innerHeight / 3) + 'px' });
+    if (target?.closest('.collection')) load();
+    else sections.forEach(el => near.observe(el));
+  }
+
   if (!target?.matches('.collection, .collection-targets span, #candlelight, #candles, #bench, #everything') ||
       performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return;
-  const guard = new AbortController();
-  const stop = () => guard.abort();
+  const guard = new AbortController(), stop = () => guard.abort();
   for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'popstate', 'hashchange', 'pagehide']) {
     addEventListener(type, stop, { capture: true, passive: true, signal: guard.signal });
   }
@@ -277,11 +287,8 @@ window.storeGlide = (from, place, bag, still) => {
     if (guard.signal.aborted || location.hash !== fragment || document.querySelector('dialog[open]')) return;
     const above = target.getBoundingClientRect().top < 0;
     target.scrollIntoView({ block: 'start', behavior: 'instant' });
-    // Returning header.
     if (above || document.documentElement.classList.contains('is-up')) {
-      const title = target.closest('section').querySelector('.room-kicker, h2');
-      const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-      const gap = title.getBoundingClientRect().top - inset;
+      const gap = target.closest('section').querySelector('.room-kicker, h2').getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
       if (gap < 0) scrollBy({ top: gap, behavior: 'instant' });
     }
   }

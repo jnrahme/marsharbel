@@ -2,7 +2,7 @@
 (() => {
   const view = document.querySelector('.angel-view'), canvas = view?.querySelector('canvas'), first = view?.querySelector('img'); if (!canvas) return;
   const { min, max, round, sin, exp, abs } = Math, clamp = (v, a, b) => max(a, min(b, v)), smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
-  const calm = window.scMotion?.() || matchMedia('(prefers-reduced-motion:reduce)'), plain = matchMedia('(forced-colors:active)'), net = navigator.connection, root = document.documentElement, rtl = root.dir === 'rtl', bare = () => net?.saveData || plain.matches;
+  const calm = window.scMotion?.('read') || matchMedia('(prefers-reduced-motion:reduce)'), plain = matchMedia('(forced-colors:active)'), net = navigator.connection, root = document.documentElement, rtl = root.dir === 'rtl', bare = () => net?.saveData || plain.matches;
   // Made with the pictures: size of the plate, last row of the cloth, its lowest point, horizon, contact of the sole, highest point of the hem over the foot, both edges of the foot, its heart of light, both edges of the cloth at 24 heights.
   const PLATES = { tall: {w: 941, h: 1672, top: 0.5658, low: 0.5371, horizon: 0.6196, sole: 0.7249, arch: 0.4222, foot: [0.0096, 0.7662], light: [0.3879, 0.5493], sides: [0.1828, 0.9989, 0.1785, 0.9989, 0.1743, 0.9989, 0.169, 0.9989, 0.1615, 0.9989, 0.152, 0.9989, 0.1403, 0.9989, 0.1296, 0.9989, 0.118, 0.9989, 0.1063, 0.9989, 0.0967, 0.9989, 0.0882, 0.9989, 0.0808, 0.9989, 0.0606, 0.9989, 0.0436, 0.9989, 0.0319, 0.9989, 0.0255, 0.9989, 0.0244, 0.9989, 0.0244, 0.9989, 0.0244, 0.9989, 0.0244, 0.9989, 0.0244, 0.9989, 0.0096, 0.9989, 0.0096, 0.9989]}, wide: {w: 1672, h: 941, top: 0.6121, low: 0.5611, horizon: 0.7481, sole: 0.9107, arch: 0.3486, foot: [0.3487, 0.9211], light: [0.6349, 0.5847], sides: [0.4414, 0.9994, 0.4384, 0.9994, 0.4348, 0.9994, 0.4312, 0.9994, 0.427, 0.9994, 0.4234, 0.9994, 0.4199, 0.9994, 0.4157, 0.9994, 0.4121, 0.9994, 0.4067, 0.9994, 0.4019, 0.9994, 0.3977, 0.9994, 0.3941, 0.9994, 0.3911, 0.9994, 0.3888, 0.9994, 0.3882, 0.9994, 0.3882, 0.9994, 0.3882, 0.9994, 0.3882, 0.9994, 0.3882, 0.9994, 0.3882, 0.9994, 0.378, 0.9994, 0.378, 0.9994, 0.378, 0.9994]} };
   // The way of the eye while the prayers go by (data-eye): how far to the side, how far up or down, how near. It never looks higher than he could.
@@ -15,10 +15,10 @@ uniform sampler2D uBelow,uRobe,uKinds,uBeams,uEarth,uMoon;uniform vec4 uFit,uFor
 float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float soft(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}
-// uForm: last row of the cloth, its lowest point, the horizon, the contact of the front sole.
+// uForm: last row of the cloth, its lowest point, horizon, sole.
 // Where a point lies between the two edges of the robe: a fold keeps its number from the top to the hem.
 float fold(vec2 p){float r=clamp(p.y/uForm.y,0.,1.)*23.;int i=int(min(r,22.));vec2 e=mix(uSide[i],uSide[i+1],r-float(i));return(p.x-e.x)/max(e.y-e.x,.05);}
-// The robe lives: it swings as one, and every fold opens and closes in its own place. The movement begins above and runs down to the hem, which follows late and widest. Nothing rolls across the cloth, and in neither picture it turns over itself.
+// The robe swings as one, and every fold opens and closes in its own place, from above down to the hem, which follows late and widest. Nothing rolls across the cloth.
 vec2 sway(vec2 p){
   float f=fold(p)*6.2832,y=clamp(p.y/uForm.y,0.,1.1),w=y*sqrt(y)*(.30+.70*y),wind=.74+.26*sin(uT*.27+.6)+.14*sin(uT*.71+2.);
   bool tall=uShape.x<1.;vec4 k=tall?vec4(.050,.011,.0045,.0016):vec4(.054,.010,.0036,.001);vec3 j=tall?vec3(.030,.008,.003):vec3(.0396,.0096,.0024);
@@ -102,7 +102,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   function card() {
     const g = !bare() && canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true }), d = g && g.getExtension('WEBGL_debug_renderer_info');
     if (!g || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(g.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : g.RENDERER))) return false;
-    gl = g; return true;
+    gl = g; window.scMotion?.(); return true;
   }
   // Pictures are laid on the card one by one, with a breath between them.
   const picture = src => fetch(src).then(r => (r.ok ? r.blob() : Promise.reject(Error(src)))).then(b => createImageBitmap(b, { premultiplyAlpha: 'premultiply' }));
@@ -118,7 +118,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     if (over || !gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error('program');
     // Every question waits for the card's earlier work: ask before the pictures.
     for (const k of NAMES) at[k] = gl.getUniformLocation(p, k);
-    // A card finishes a program only with its first picture, and Safari's page waits for that at the canvas. So all are drawn aside and laid on it whole, and the first is a single point.
+    // A card finishes a program only with its first picture, and Safari's page waits for that. So all are drawn aside, and the first is a single point.
     const points = [0, 1, 2, 3, 4, 5].map(i => paint(none(), i)); gl.useProgram(p); ['uBelow', 'uRobe', 'uKinds', 'uBeams', 'uEarth', 'uMoon'].forEach((k, i) => gl.uniform1i(at[k], i));
     sheet(1, 1); gl.viewport(0, 0, 1, 1); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.flush(); await rest(240); if (over) return; points.forEach(t => gl.deleteTexture(t));
   }
@@ -134,7 +134,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     await built; const fresh = []; for (const [i, img] of all.entries()) { fresh.push(paint(img, i)); await breath(); if (over) return; if (mine !== turn) return fresh.forEach(t => gl.deleteTexture(t)); }
     tex.forEach(t => gl.deleteTexture(t)); tex = fresh; side = want;
   }
-  async function heaven() { // Earth and Moon for the way here. The Earth is already on the page. Without them we begin at his foot.
+  async function heaven() { // Earth and Moon for the way here. Without them we begin at his foot.
     if (time >= WAY_IN) return; const all = await Promise.all([load('earth-1200'), load('moon')]).catch(() => null); if (over) return;
     if (all && /angel-earth/.test(first.currentSrc)) { await built; const wide = all.map(i => i.width), fresh = []; for (const [i, img] of all.entries()) { fresh.push(paint(img, 4 + i)); await breath(); if (over) return; } sky.forEach(t => gl.deleteTexture(t)); sky = fresh; size = wide; } else time = WAY_IN;
   }
@@ -163,7 +163,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   }
   let W = 0, H = 0, time = 0, shown = 0, size = [1, 1], stand = 0, lie = null;
   /* How the window lies over the picture. Upright: his foot takes the whole width and stands above the first words. Wide: it stands beside them. */
-  function measure() { const r = title?.getBoundingClientRect(), h = view.clientHeight; stand = r && h ? clamp((r.top + scrollY - 20) / h, .5, .74) : .7; }
+  function measure() { const r = title?.getBoundingClientRect(), h = view.clientHeight; stand = r && h ? clamp((r.top - view.parentElement.getBoundingClientRect().top - 20) / h, .33, .74) : .7; } // A plain header stands above the picture.
   function fit(p, land = 1) {
     const f = PLATES[side], a = W / H, A = f.w / f.h, [dx, dy, near] = eye(p), z = near * (1 + .01 * sin(max(0, time - WAY_IN) * .16)), tall = side === 'tall', wide = f.foot[1] - f.foot[0], first = smooth(1 - p / .09);
     const most = tall ? 1.26 * a / A : min(.985, 1.12 * a / A), there = min(most, (tall ? max(wide / .955, min(.985, .96 * a)) : min(.934, 1.05 * a / A)) / z), w = there + (min(most, there / .84) - there) * (1 - land), h = w * A / a, x = tall ? (f.foot[0] + f.foot[1] - w) / 2 : min(.985, f.foot[1] + .03 * w) - w, y = tall ? f.sole - (stand * first + .7 * (1 - first)) * h : max((1 - h) * .62, f.sole + .02 - h);
@@ -211,8 +211,16 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   }
   const off = new AbortController(), hear = (who, what, does) => who?.addEventListener?.(what, does, { passive: true, signal: off.signal });
   const eyes = new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }, { rootMargin: '64px' }), ears = new MutationObserver(wake);
-  // Where nothing moves, his foot is the picture, not the Earth.
-  const whole = () => { view.classList.add('is-whole'); view.querySelectorAll('source[data-whole]').forEach(s => { s.media = s.dataset.whole; }); };
+  // Leave the Earth in its own frame until the still arrives. After a live scene, do not show it a second time.
+  const show = () => {
+    if (!first.naturalWidth || !/angel-whole-/.test(first.currentSrc)) return;
+    view.classList.add('is-whole'); first.style.opacity = '';
+  };
+  first.addEventListener('load', show);
+  const whole = () => {
+    if (view.classList.contains('is-live')) first.style.opacity = 0;
+    view.querySelectorAll('source[data-whole]').forEach(s => { s.media = s.dataset.whole; }); show();
+  };
   // Stop: the journey is over at once, and his foot stands still where it is.
   const halt = () => { cancelAnimationFrame(raf); raf = 0; if (over) return; time = max(time, WAY_IN + 2); if (!ready || !side) return whole(); draw(); view.classList.add('is-live'); };
   function end() {
@@ -226,23 +234,13 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   const again = () => requestAnimationFrame(() => {
     if (!gl || over) return; if (view.clientHeight) measure(); if (sideOf() !== asked) dress().then(() => { if (still && ready) halt(); wake(); }, end); else if (still && ready) halt(); });
   hear(window, 'resize', again); if (title) new ResizeObserver(again).observe(title.firstElementChild);
-  eyes.observe(view); ears.observe(root, { attributeFilter: ['class'] }); if (bare()) end(); else if (still) whole();
+  eyes.observe(view); ears.observe(root, { attributeFilter: ['class'] }); if (bare()) end(); else if (still) { window.scMotion?.(); whole(); }
   const foot = () => { // Where his foot stands in the window.
     const f = PLATES[side], [x, y, w, h] = fit(shown), l = (f.foot[0] - x) / w, r = (f.foot[1] - x) / w, back = rtl && side === 'wide';
     return { left: (back ? 1 - r : l) * view.clientWidth, right: (back ? 1 - l : r) * view.clientWidth, top: (f.arch - y) / h * view.clientHeight, sole: (f.sole - y) / h * view.clientHeight };
   };
   canvas.scene = { hold(p, t) { held = true; shown = p; time = t; draw(); }, step(dt) { held = true; step(dt); }, free() { held = false; wake(); }, end, where, get state() { return { ready, drawing: !!raf, shown, time, fine, W, H, side, over, way: WAY_IN, fit: lie, foot: side && W ? foot() : null }; } };
+  // angel-start.js asks for this file when the first picture is on the screen. What else the page loads still goes first.
   const begin = () => first.decode().catch(() => {}).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { shownFirst = true; wake(); })));
-  const loaded = go => { if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); }; loaded(begin);
-
-  // The same prayer stays before the reader when the phone is turned and when a page left behind is opened again.
-  let place = null, wide = innerWidth, quiet = 0, own = false;
-  const spot = () => { const mid = innerHeight / 2, i = words.findIndex(el => el.getBoundingClientRect().bottom > mid); if (i < 0 || scrollY < 40) return [0, 0]; const r = words[i].getBoundingClientRect(); return [i, clamp((mid - r.top) / r.height, -.5, 1)]; };
-  const back = () => { if (own || !place || !(place[0] || place[1])) return; const now = spot(); if (now[0] === place[0] && abs(now[1] - place[1]) < .1) return; const r = words[place[0]].getBoundingClientRect(); scrollTo({ top: scrollY + r.top + r.height * place[1] - innerHeight / 2, behavior: 'instant' }); };
-  addEventListener('scroll', () => { if (innerWidth === wide && performance.now() > quiet) place = spot(); }, { passive: true });
-  addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; own = false; quiet = performance.now() + 700; setTimeout(back, 120); setTimeout(back, 600); }, { passive: true });
-  for (const t of ['wheel', 'touchmove', 'keydown']) addEventListener(t, () => { own = true; quiet = 0; }, { passive: true }); // Whoever moves on is not taken back.
-  let paper = 0; addEventListener('beforeprint', () => { paper = scrollY; }); addEventListener('afterprint', () => { setTimeout(() => scrollTo({ top: paper, behavior: 'instant' }), 120); }); // The sheet is shorter than the page.
-  addEventListener('pagehide', () => { try { history.replaceState({ ...history.state, angel: [...spot(), innerWidth] }, ''); } catch { /* the browser's own memory is enough */ } });
-  if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward' && history.state?.angel) loaded(() => document.fonts.ready.then(() => setTimeout(() => { if (scrollY < 40 || history.state.angel[2] !== innerWidth) { place = history.state.angel; back(); } }, 120)));
+  if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
 })();
