@@ -204,8 +204,7 @@ void main(){
 void main(){
   vec3 q=vOwn=aP;
   float t=iS.y,amp=iE.z,hem=rise(.84,.02,q.y);
-  // In stance the hem retreats by exactly the ground covered. In swing it
-  // clears the path and catches up, with folds above the ankle following late.
+  // In stance, cancel forward motion at the feet.
   float cloth=step(0.,aAo);
   float f=fract(t+.5*step(0.,q.x)-cloth*(.06+.05*rise(.03,.42,q.y)));
   float foot=.25-f+rise(.5,1.,f),wave=t*6.283;
@@ -243,7 +242,7 @@ void main(){
   vec2 sp=vec2(mix(dp.x,1.-dp.x,uCam.w),dp.y);vPl=sp;
   vec2 s=p2s(sp+uCam.xy*(uSun.w-.36));gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.);
 }`,
-    HEAD + `in vec2 vT,vPl;in float vY;uniform sampler2D uTex,uMask;uniform vec4 uFocus,uAnim;out vec4 o;
+    HEAD + `in vec2 vT,vPl;in float vY;uniform sampler2D uTex,uMask;uniform vec4 uFocus,uAnim,uCam;out vec4 o;
 vec2 turn(vec2 q,float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c)*q;}
 vec2 arm(vec2 q,float side){return vec2(.25+.5*side,.5)+clamp(q,-156.,156.)/vec2(640.,320.);}
 void main(){
@@ -259,16 +258,16 @@ void main(){
     vec2 lo=turn(q,a)+vec2(55.,18.)*joint+vec2(3.,2.)*bend*k;
     vec2 hi=turn(q,a-1.56-.16*bend)+vec2(26.,-76.)*joint+vec2(17.,-22.)*(1.-k)*bend;
     hi.x+=19.*rise(39.,51.,hi.x)*rise(.72,.43,k);
-    vec4 folded=texture(uTex,arm(lo,0.)),openHand=texture(uTex,arm(hi,1.));
-    float t=rise(.38,.61,k);
-    c=mix(folded,openHand,t);
-    float edge=rise(.26,.74,c.a);
-    c*=mix(1.,edge/max(c.a,.001),4.*t*(1.-t));
+    c=texture(uTex,k<.5?arm(lo,0.):arm(hi,1.));
   }
   float a=c.a*(1.-texture(uMask,clamp(vPl,.003,.997)).r);if(a<.02)discard;
   vec3 rgb=c.rgb/max(c.a,.003);float t=uFocus.w,l=dot(rgb,vec3(.299,.587,.114));
   vec3 col=mix(rgb*vec3(.91,.93,1.02),rgb*vec3(1.03,.98,.91),rise(.12,.55,l))*(.95+.05*sin(t*.42));
   col+=vec3(.14,.074,.026)*rise(.18,.62,vY)*(.65+.35*sin(t*2.1)*cos(t*3.7+.8))*(.28+.72*l);
+  if(uCam.w>.5&&uAnim.y<.5){
+    col=mix(col,vec3(.12,.09,.07),.86*(1.-textureLod(uTex,vT-vec2(.035,0.),3.).a));
+    col=mix(col,vec3(.88,.61,.32),.7*(1.-textureLod(uTex,vT+vec2(.012,0.),3.).a));
+  }
   o=vec4(clamp(col,0.,1.),a);
 }`
   ];
@@ -394,7 +393,7 @@ void main(){
       state.live = true; wake(); return;
     }
     state.live = false; pause();
-    stage.classList.toggle('is-held', stage.classList.contains('is-live') || stage.classList.contains('is-held'));
+    if (stage.classList.contains('is-live')) stage.classList.add('is-held');
     stage.classList.remove('is-live', 'is-entering');
     const stale = () => signal.aborted || mine !== generation || next !== shape();
     try {
@@ -620,7 +619,7 @@ void main(){
     if (SOFT.test(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return stop();
     on(canvas, 'webglcontextlost', () => stop(true));
     const [json, monk, torso, arms, plants] = await Promise.all([
-      get(stage.dataset.valleyData + '?v=5', 'json'), get('/media/prayer/monk.bin', 'arrayBuffer'),
+      get(stage.dataset.valleyData + '?v=6', 'json'), get('/media/prayer/monk.bin', 'arrayBuffer'),
       ...['charbel-torso', 'charbel-arms', 'valley-plants'].map(k => picture('/media/prayer/' + k + '.webp', true)),
       programs()
     ]);
