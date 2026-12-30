@@ -52,7 +52,11 @@ async function choose(page, word) {
 }
 async function scroll(page, by) {
   await page.evaluate(y => scrollBy({ top: y, behavior: 'instant' }), by);
-  await page.waitForTimeout(400);
+  // The scroll handler schedules its own frame. Wait for its header transitions before hit testing.
+  await frame(page);
+  await page.locator('.topbar').evaluate(bar => Promise.allSettled(bar.getAnimations({ subtree: true })
+    .filter(a => ['transform', 'opacity'].includes(a.transitionProperty))
+    .map(a => a.finished)));
 }
 async function toBar(page, top = 1500) { // Down the page and a little up again: the bar is there.
   await page.evaluate(y => scrollTo({ top: Math.min(y, document.documentElement.scrollHeight - innerHeight), behavior: 'instant' }), top);
@@ -355,26 +359,28 @@ test('the bar leaves on the way down, returns on the way up, and none stands at 
   });
   expect(await state(), 'at the top a line without a box').toEqual({ seen: true, glass: false, low: false });
   await scroll(page, 900);
-  expect((await state()).seen, 'down: gone').toBe(false);
+  // A slow frame can outlast the transition. Wait for the entire button to leave the viewport.
+  const bottom = () => button(page).evaluate(el => el.getBoundingClientRect().bottom);
+  await expect.poll(bottom, { message: 'the menu scrolls out of view' }).toBeLessThanOrEqual(0);
   await scroll(page, -30);
-  expect(await state(), 'a little up: there').toEqual({ seen: true, glass: true, low: false });
+  await expect.poll(state, { message: 'the menu returns on upward scroll' }).toEqual({ seen: true, glass: true, low: false });
   const r = await page.evaluate(() => { const bar = document.querySelector('.topbar'), s = getComputedStyle(bar, '::before'); return { top: parseFloat(s.top), left: parseFloat(s.left), right: parseFloat(s.right), tall: parseFloat(s.height) }; });
   expect(r.top, 'it floats: air above and beside it').toBeGreaterThan(5);
   expect(Math.min(r.left, r.right)).toBeGreaterThan(5);
   expect(r.tall, 'and it is slim').toBeLessThan(76);
   await scroll(page, 200);
-  expect((await state()).seen, 'down again: gone').toBe(false);
+  await expect.poll(bottom, { message: 'the menu hides again on downward scroll' }).toBeLessThanOrEqual(0);
   await button(page).focus();
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Tab');
   await page.waitForTimeout(400);
-  expect((await state()).seen, 'the keyboard always sees where it is').toBe(true);
+  await expect.poll(async () => (await state()).seen, { message: 'keyboard focus brings the menu back' }).toBe(true);
   await page.evaluate(() => scrollTo({ top: 1e7, behavior: 'instant' }));
   await page.waitForTimeout(400);
   expect((await state()).low, 'nothing at the end of the page').toBe(false);
   await page.evaluate(() => { document.activeElement.blur(); scrollTo({ top: 0, behavior: 'instant' }); });
   await page.waitForTimeout(400);
-  expect(await state(), 'at the top the line again').toEqual({ seen: true, glass: false, low: false });
+  await expect.poll(state, { message: 'the header returns to its initial appearance at the top' }).toEqual({ seen: true, glass: false, low: false });
   for (const route of ['/', '/ar/novena', '/account', '/saint-charbel-prayers']) {
     await open(page, route);
     await expect(page.locator('.sc-tabs')).toHaveCount(0);
