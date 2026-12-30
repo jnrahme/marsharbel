@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 import sys
 import unittest
+from urllib.parse import urlsplit
+from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -131,6 +133,24 @@ class EveryLanguage(unittest.TestCase):
                 sealed = repairs.restore(page, ROOT)
                 self.assertEqual(repairs.apply(ROOT, REGISTRY, sealed), page)
                 self.assertEqual(repairs.restore(page.encode(), ROOT), sealed.encode())
+
+
+class GalleryCredits(unittest.TestCase):
+    def test_sources_name_the_full_size_pictures_in_gallery_order(self):
+        for name in ('gallery.html', 'ar/gallery.html'):
+            with self.subTest(page=name):
+                raw = (ROOT / name).read_text(encoding='utf-8')
+                page = BeautifulSoup(raw, 'html.parser')
+                files = [Path(urlsplit(link['href']).path).name for link in page.select('main a.gallery-item')]
+                credits = [code.get_text(strip=True).strip('\u2066\u2068\u2069') for code in page.select('main li code')]
+                self.assertEqual(len(files), 9)
+                self.assertEqual(credits, files)
+                # The old filename belongs only in the earlier credit. A broad
+                # substitution would also undo the real portrait address.
+                sealed = BeautifulSoup(repairs.restore(raw, ROOT), 'html.parser')
+                self.assertEqual([a['href'] for a in page.select('a.gallery-item')],
+                                 [a['href'] for a in sealed.select('a.gallery-item')])
+                self.assertIn('user-link-3.jpg', sealed.select('main li code')[1].get_text())
 
 
 class EnglishPages(unittest.TestCase):

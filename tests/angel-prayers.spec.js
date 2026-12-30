@@ -260,7 +260,7 @@ test('without a card, with Save-Data, with forced colours and after a lost card 
     if (kind === 'no styles for the scene') await page.route('**/angel-scene.css*', r => r.abort());
     await page.goto(ROUTE);
     const stays = async (over = true) => {
-      await expect(view(page)).not.toHaveClass(/is-live/); expect((await shown(page))).toEqual([expect.stringMatching(/^angel-whole-/), true]);
+      await expect(view(page)).not.toHaveClass(/is-live/); await expect.poll(() => shown(page), { timeout: 8000 }).toEqual([expect.stringMatching(/^angel-whole-/), true]);
       if (over && kind !== 'none') { await expect.poll(async () => (await state(page)).over).toBe(true); expect(await pictures(page)).toBe(0); }
     };
     if (['card', 'lost', 'save later', 'forced later'].includes(kind)) await live(page); else { await expect.poll(async () => (await shown(page))[0], { timeout: 8000 }).toMatch(/^angel-whole-/); await page.waitForTimeout(400); await stays(); }
@@ -367,6 +367,19 @@ test('on every phone the whole foot stands above the first words, with the strap
     const f = await foot(page), where = `${width}x${height}`, title = await page.locator('.angel-open .angel-glass').evaluate(e => e.getBoundingClientRect().top), header = await page.locator('.topbar').evaluate(e => e.getBoundingClientRect().bottom);
     expect(f.left, where).toBeGreaterThan(-1); expect(f.right, where).toBeLessThan(width + 1); expect(f.right - f.left, `${where}: it takes the whole width`).toBeGreaterThan(width * .9);
     expect(f.sole, `${where}: the sole stands above the words`).toBeLessThan(title); expect(f.top, `${where}: the hem hangs below the header`).toBeGreaterThan(header);
+  }
+});
+
+// iOS 15 and 16 and Chrome before 120 do not know the media feature `scripting`, so they keep the plain header, which stands above the picture and takes a part of the first window.
+test('under the plain header of older browsers his foot, the title and the first line still share the first window', async ({ browser }, info) => {
+  only(info); test.setTimeout(60_000); const plain = text => text.replace(/\(\s*scripting\s*(:[^)]*)?\)/g, '(not-known)');
+  for (const [width, height] of [[375, 548], [390, 844], [360, 640], [768, 1024], [1366, 768]]) {
+    const context = await browser.newContext({ viewport: { width, height }, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }), page = await context.newPage();
+    await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort()); await context.route(/\.css(\?|$)/, async r => { const a = await r.fetch(); await r.fulfill({ response: a, body: plain(await a.text()) }); });
+    await page.addInitScript(() => { const real = window.matchMedia; window.matchMedia = q => real.call(window, String(q).replace(/\(\s*scripting\s*(:[^)]*)?\)/g, '(not-known)')); });
+    await paper(page); await page.goto(ROUTE); await live(page); const { sole } = await foot(page), at = await page.evaluate(() => { const box = s => document.querySelector(s).getBoundingClientRect(); return { header: box('.topbar').height, view: box('.angel-view').top, glass: box('.angel-open .angel-glass').top, line: box('.angel-open p').bottom }; });
+    expect(at.header, 'the plain header').toBeGreaterThan(90); expect(at.line, `${width}x${height}: the first line`).toBeLessThanOrEqual(height); if (width < height * 1.25) expect(sole + at.view, `${width}x${height}: his foot stands above the words`).toBeLessThanOrEqual(at.glass);
+    await context.close();
   }
 });
 

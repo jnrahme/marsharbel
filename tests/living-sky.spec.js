@@ -405,3 +405,38 @@ test.describe('on a real card', () => {
     } finally { await other.close(); }
   });
 });
+
+// Chrome 109, the last one for Windows 7 and 8.1, says yes to `selector(&)` and nests nothing; it cannot count only some children either. A real one was looked at on 2026-12-30.
+test('a browser that only claims to nest styles keeps the golden opening, whole', async ({ browser, baseURL }, info) => {
+  test.skip(info.project.name !== 'laptop', 'opens its own window'); const old = await browser.newContext({ baseURL, viewport: { width: 1366, height: 768 }, serviceWorkers: 'block' }); await local(old);
+  await old.route(/\.css(\?|$)/, async r => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text()).replaceAll('animation-composition', 'not-known').replace(/:nth-(last-)?child\((\d+) of/g, ':nth-not-known($2 of') }); });
+  const page = await old.newPage();
+  for (const route of ['/how-did-saint-charbel-die', '/st-padre-pio', '/saint-charbel-tomb', '/saint-charbel-prayer-for-healing', '/saint-charbel-novena']) {
+    await page.goto(route, { waitUntil: 'load' }); await page.waitForTimeout(400); await expect(page.locator('.living-sky, .prayer-room'), route).toHaveCount(0);
+    const at = await page.evaluate(() => { const box = s => document.querySelector('main > .hero > ' + s).getBoundingClientRect(), k = box('.kicker'), h = box('h1'), f = box('.hero-figure'); return { gap: h.top - k.bottom, words: h.width, beside: f.left - h.right, level: h.top - f.top }; });
+    expect(at.gap, `${route}: the title follows the small line`).toBeLessThan(60); expect(at.words, `${route}: the title has its whole column`).toBeGreaterThan(480); expect(at.beside, `${route}: the photograph stands beside it`).toBeGreaterThan(8); expect(at.level, route).toBeLessThan(120);
+  }
+  await old.close();
+});
+
+test('every gate for nested styles also asks for what came with them, and no question stands inside a drawn part', () => {
+  let gates = 0;
+  for (const file of readdirSync(at('.')).filter(f => f.endsWith('.css'))) {
+    const css = readFileSync(at(file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), open = [];
+    for (const [ask] of css.matchAll(/@supports (?!not )[^{]*selector\(&\)[^{]*/g)) { gates++; expect(ask, file).toContain('(animation-composition:'); }
+    for (const [part] of css.matchAll(/[^{}"]*(?:"[^"]*"[^{}"]*)*[{}]/g)) {
+      if (part.endsWith('}')) { open.pop(); continue; }
+      const head = part.slice(0, -1).split(';').pop().trim(); // Before Chrome 130 and Safari 18.2 what stands in such a question is lost.
+      if (/^@(media|supports|container)/.test(head)) expect(open.filter(h => /::(before|after)$/.test(h)), `${file}: ${head}`).toEqual([]);
+      open.push(head);
+    }
+  }
+  expect(gates).toBeGreaterThan(1);
+});
+
+test('no script asks in words that stop it in an older browser', () => {
+  // Firefox knows :has() from 121 on, and an unknown selector ends the script. Safari before 16.4 refuses a whole file for one look behind.
+  for (const file of readdirSync(at('.')).filter(f => f.endsWith('.js') && !/\.min\.js$/.test(f))) {
+    const code = readFileSync(at(file), 'utf8'); expect(code.match(/(?:querySelector(?:All)?|matches|closest)\([^)]*:has\([^)]*\)/g), file).toBeNull(); expect(code.match(/\(\?<[=!]/g), file).toBeNull();
+  }
+});

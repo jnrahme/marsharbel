@@ -276,3 +276,15 @@ When extending a command in `scripts/qa/run_full_qa.sh`, update the correspondin
 ## Prayer library mountain
 
 Keep all twelve cave links, their painted doorways and the text of the verse usable without WebGL or script. The painted figure waits for a completed prayer. Count keyboard stops at each layout and tap the projected doorways on both sides of a rotation, including Firefox. Test a cave press interrupted by a lost context, a preference change and an offscreen pause. Check both sides of the picture breakpoint with a late response and with a failed one.
+
+## Gallery files and navigation
+
+On the gallery, check each filename in Image Sources against the full-size link in the same position. A smaller thumbnail may use its own file. Keep source links and permissions separate from filename changes.
+
+Test shared gallery links with a fresh document on Back, a reload and Forward. On close, verify keyboard focus and visibility of the original card. At 200% text on a narrow screen, check the photograph, every control and keyboard access to the end of a long caption in both directions of text.
+
+Record permission for specific gallery copies against the files actually displayed, including any separate thumbnails. Recheck the permission record when a copy changes.
+
+For nested dialogs, test Tab, arrows and Escape with the site search open above the original dialog. Only the active dialog handles keys. Check Back and Forward while both are open.
+
+Keep gallery photo IDs available even when the page has no translated sharing controls. Check a press and release on another photo immediately after following a shared link in each language.

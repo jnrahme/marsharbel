@@ -119,7 +119,7 @@ void main(){
     if (end.signal.aborted) return;
     end.abort(); cancelAnimationFrame(raf); [eyes, shape, menu].forEach(w => w.disconnect()); box.remove(); delete window.scPrayerRoom; Object.values(tex).forEach(t => gl.deleteTexture(t)); gl.deleteProgram(prog); tex = {}; gl.getExtension('WEBGL_lose_context')?.loseContext();
   }
-  const load = src => new Promise((yes, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode() : Promise.resolve()).then(() => yes(i), () => yes(i)); i.onerror = no; i.src = src; });
+  const load = src => new Promise((yes, no) => { const i = new Image(); i.onload = () => i.decode().then(() => yes(i), () => yes(i)); i.onerror = no; i.src = src; });
   function put(slot, img, mips) {
     const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, slot > 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
     const set = (k, v) => gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], v); set('WRAP_S', gl.CLAMP_TO_EDGE); set('WRAP_T', gl.CLAMP_TO_EDGE); set('MAG_FILTER', gl.LINEAR); set('MIN_FILTER', mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mips) gl.generateMipmap(gl.TEXTURE_2D); return t;
@@ -133,14 +133,14 @@ void main(){
   const plateFor = shape => load(`/media/prayer/cave-${shape}.avif`).catch(() => load(`/media/prayer/cave-${shape}.webp`));
   async function dress() {
     if (over() || !box.clientWidth || !box.clientHeight) return;
-    const want = form(); if (want === asked) return;
+    const want = form(); canvas.style.opacity = +(want === kind); if (want === asked) return;
     asked = want; const mine = ++turn; if (want === kind) return;
     let all;
     try { all = await Promise.all([plateFor(want), load(`/media/prayer/cave-${want}-depth.webp`), ...(tex.monk ? [] : ['monk', 'green'].map(n => load(`/media/prayer/${n}.webp`)))]); }
     catch { if (mine !== turn || over()) return; if (form() !== want) { asked = kind; return dress(); } throw Error('picture'); }
     if (over() || mine !== turn) return;
     const [plate, deep, monk, green] = all; for (const k of ['plate', 'deep']) if (tex[k]) gl.deleteTexture(tex[k]);
-    tex.plate = put(0, plate, true); tex.deep = put(1, deep); if (monk) { tex.monk = put(2, monk, true); tex.green = put(3, green, true); sizes.monk = monk.width / monk.height; } sizes.plate = plate.width / plate.height; at = ROOMS[want]; kind = want;
+    tex.plate = put(0, plate, true); tex.deep = put(1, deep); if (monk) { tex.monk = put(2, monk, true); tex.green = put(3, green, true); sizes.monk = monk.width / monk.height; } sizes.plate = plate.width / plate.height; at = ROOMS[want]; kind = want; canvas.style.opacity = 1;
   }
   function draw() {
     const px = min(clamp(devicePixelRatio || 1, 1, innerWidth < 700 ? 1.4 : 1.6), sqrt(2.6e6 / max(1, box.clientWidth * box.clientHeight))) * fine, w = max(2, round(box.clientWidth * px)), h = max(2, round(box.clientHeight * px)); if (w !== W || h !== H) { canvas.width = W = w; canvas.height = H = h; } gl.viewport(0, 0, W, H);
@@ -172,8 +172,8 @@ void main(){
     const slow = 1 - exp(-dt * 2.2); eye[0] += (.017 * sin(time * .21) + aim[0] * .016 - eye[0]) * slow; eye[1] += (.007 * sin(time * .27 + 1) + aim[1] * .012 - eye[1]) * slow; draw(); box.classList.add('is-lit'); raf = requestAnimationFrame(frame);
   }
   const wake = () => { if (!raf && ready && !over() && looked() && kind) raf = requestAnimationFrame(frame); };
-  const eyes = new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }), shape = new ResizeObserver(() => dress().then(wake, stop)), menu = new MutationObserver(wake);
-  on(window, 'resize', () => requestAnimationFrame(wake)); on(canvas, 'webglcontextlost', stop); on(document, 'visibilitychange', wake); on(calm, 'change', wake);
+  const eyes = new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }), shape = new ResizeObserver(() => dress().then(() => { wake(); setTimeout(wake, 99); }, stop)), menu = new MutationObserver(wake);
+  on(canvas, 'webglcontextlost', stop); on(document, 'visibilitychange', wake); on(calm, 'change', wake);
   const plain = matchMedia('(forced-colors:active)'), line = navigator.connection; on(plain, 'change', () => { if (plain.matches) stop(); }); if (line?.addEventListener) on(line, 'change', () => { if (line.saveData) stop(); });
   on(window, 'pointermove', e => { if (e.pointerType === 'mouse' && !calm.matches) aim = [.5 - e.clientX / innerWidth, .5 - e.clientY / innerHeight]; }); on(window, 'scroll', () => { aim[1] = -clamp(scrollY / innerHeight, 0, 1) * 1.6; });
   const ext = gl.getExtension('KHR_parallel_shader_compile');

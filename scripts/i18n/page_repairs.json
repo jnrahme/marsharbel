@@ -3814,7 +3814,15 @@
     "second-line": "My Lord and my God, I stand in awe of You. The one who fears You was afraid; the one who does not fear You was afraid. (Literal wording; the intended dialectal meaning needs review.)"
    }
   },
+  "gallery": {
+   "words": {
+    "code.sepiaPortrait": "user-link-3.jpg"
+   }
+  },
   "ar/gallery": {
+   "words": {
+    "code.sepiaPortrait": "\u2068user-link-3.jpg\u2069"
+   },
    "steps": {
     "/ar/encyclopedia": "/saint-charbel-encyclopedia"
    }

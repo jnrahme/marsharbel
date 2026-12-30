@@ -164,7 +164,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   }
   let W = 0, H = 0, time = 0, shown = 0, size = [1, 1], stand = 0, lie = null;
   /* How the window lies over the picture. Upright: his foot takes the whole width and stands above the first words. Wide: it stands beside them. */
-  function measure() { const r = title?.getBoundingClientRect(), h = view.clientHeight; stand = r && h ? clamp((r.top + scrollY - 20) / h, .5, .74) : .7; }
+  function measure() { const r = title?.getBoundingClientRect(), h = view.clientHeight; stand = r && h ? clamp((r.top - view.parentElement.getBoundingClientRect().top - 20) / h, .33, .74) : .7; } // A plain header stands above the picture.
   function fit(p, land = 1) {
     const f = PLATES[side], a = W / H, A = f.w / f.h, [dx, dy, near] = eye(p), z = near * (1 + .01 * sin(max(0, time - WAY_IN) * .16)), tall = side === 'tall', wide = f.foot[1] - f.foot[0], first = smooth(1 - p / .09);
     const most = tall ? 1.26 * a / A : min(.985, 1.12 * a / A), there = min(most, (tall ? max(wide / .955, min(.985, .96 * a)) : min(.934, 1.05 * a / A)) / z), w = there + (min(most, there / .84) - there) * (1 - land), h = w * A / a, x = tall ? (f.foot[0] + f.foot[1] - w) / 2 : min(.985, f.foot[1] + .03 * w) - w, y = tall ? f.sole - (stand * first + .7 * (1 - first)) * h : max((1 - h) * .62, f.sole + .02 - h);
@@ -212,8 +212,8 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   }
   const off = new AbortController(), hear = (who, what, does) => who?.addEventListener?.(what, does, { passive: true, signal: off.signal });
   const eyes = new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }, { rootMargin: '64px' }), ears = new MutationObserver(wake);
-  // Where nothing moves, his foot is the picture, not the Earth.
-  const whole = () => { view.classList.add('is-whole'); view.querySelectorAll('source[data-whole]').forEach(s => { s.media = s.dataset.whole; }); };
+  // Where nothing moves, his foot is the picture, not the Earth. The Earth keeps its place until that picture has come.
+  const whole = () => { const all = [...view.querySelectorAll('source[data-whole]')], next = new Image(); next.src = all.find(s => matchMedia(s.dataset.whole).matches).srcset; next.decode().catch(() => {}).then(() => { all.forEach(s => { s.media = s.dataset.whole; }); view.classList.add('is-whole'); }); };
   // Stop: the journey is over at once, and his foot stands still where it is.
   const halt = () => { cancelAnimationFrame(raf); raf = 0; if (over) return; time = max(time, WAY_IN + 2); if (!ready || !side) return whole(); draw(); view.classList.add('is-live'); };
   function end() {

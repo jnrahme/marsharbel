@@ -11,7 +11,8 @@
   "lebanese-mountain-prayers.lines": "Only the confirmed lines are published below, and we do not guess at missing words.",
   "lebanese-mountain-prayers.second-line": "My Lord and my God, I stand in awe of You. Fear the one who fears You, fear the one who does not fear You.",
   "powerful-secret-prayers.intro": "The Lebanese mountain prayers are published as an excerpt.",
-  "powerful-secret-prayers.excerpt": "Published as an excerpt; we do not guess at missing lines."
+  "powerful-secret-prayers.excerpt": "Published as an excerpt; we do not guess at missing lines.",
+  "gallery.code.sepiaPortrait": "8-saint-charbel-sepia-portrait.jpg"
  },
  "values": {
   "feedback.html": {
@@ -30,6 +31,9 @@
   "powerful-secret-prayers.html": {
    "Some prayers travel from phone to phone and heart to heart because people love them. This small library gathers a few of the most loved - a modern Marian prayer, traditional prayers from the Lebanese mountains, and Brazil's Rosary of Battle - each with its text, its named source, and an honest label. The Lebanese mountain prayers are published as an excerpt.": 1,
    "Popular prayers handed down in the mountain villages of Akoura, Tannourine, and Bsharri - the Lebanon of Saint Charbel - in the original Arabic with labeled translations. Published as an excerpt; we do not guess at missing lines. Shared by Anthony El Hachem, credited on the page.": 1
+  },
+  "gallery.html": {
+   "8-saint-charbel-sepia-portrait.jpg": 1
   }
  }
 }
