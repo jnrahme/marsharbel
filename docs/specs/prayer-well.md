@@ -48,7 +48,13 @@ On arrival the verse and replay control reserve their final space before the fir
 
 A new completion starts a new moment. A repeat visit on the same day opens on the peaceful end. Replay keeps the verse and keyboard focus. Scrolling away during the moment completes it. A stopped renderer, reduced motion, forced colors, data saving or missing WebGL gives the appropriate still and no replay animation. With scripting disabled the well stays empty and the verse is plain text below the caves. Printing omits the artwork.
 
+## Arabic source check
+
+Numbers 6, verses 24–26, appears in the upper left column of printed page 61, [leaf 65 of the Beirut 1897 scan](https://archive.org/download/AlKitabAlMoqadas/AlKitabAlMoqadas.pdf#page=65). Some marks in verses 25 and 26 are indistinct even at the native scan resolution. The draft therefore keeps its earlier wording and attribution. It must not be credited to the Beirut edition until the exact text can be verified.
+
 ## Verification
+
+The mountain styles live between `valley:start` and `valley:end` in the design block of `styles.css`. The guard in `scripts/qa/check_design_parity.py` checks the two still AVIFs, filters, layout exceptions and the brief retreat of the overlaid name above the well. Run `python3 -B scripts/qa/test_design_parity.py` after any stylesheet change.
 
 Run `tests/prayer-well.spec.js` and `tests/prayer-mountain.spec.js` with the phone and laptop projects. The laptop project also runs the separate browser engines at phone and desktop sizes. The real-card tests step only the scene clock. The browser still compiles the shaders, decodes the images and composites the actual frames. Supply `MOUNTAIN_REVIEW` to retain the frames outside the checkout. Other tests use an instrumented context to check the exact lamp, path, release of resources, interrupted navigation and replay when a real GPU is absent.
 

@@ -1,7 +1,7 @@
 // Follow the prayer itself rather than forcing a result into the DOM.
 const { test, expect, chromium, webkit, firefox } = require('@playwright/test');
 const key = 'scPrayerWell';
-const languages = ['', '/ar'];
+const { prefixes: languages } = require('./helpers/prayer-valley');
 const prayers = ['the-sick', 'healing', 'anxiety', 'depression', 'family', 'a-miracle', 'students', 'pregnancy', 'addiction']
   .map(s => '/saint-charbel-prayer-for-' + s).concat(['/saint-charbel-novena', '/saint-charbel-chaplet', '/litany-of-saint-charbel']);
 test.use({ serviceWorkers: 'block' });

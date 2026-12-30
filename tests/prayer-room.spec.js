@@ -38,13 +38,26 @@ const paper = page => page.addInitScript(() => {
 const room = page => page.locator('main > .hero > .prayer-room');
 const drawing = page => page.evaluate(async () => { const a = window.drawn; await new Promise(go => setTimeout(go, 400)); return window.drawn - a; });
 
-test('88 pages open in the room, no page outside prayer does, and the server names the picture of just these', () => {
-  expect(ROUTES.length).toBe(88);
+test('every room and mountain has just its own first picture, with or without .html', () => {
+  const { paths: libraries } = require('./helpers/prayer-valley');
+  expect(ROUTES.length).toBe(88 - libraries.length);
   const rules = [...readFileSync(at('.htaccess'), 'utf8').matchAll(/SetEnvIf Request_URI "([^"]+)" (!?)prayer_room/g)].map(m => [new RegExp(m[1]), !m[2]]);
   expect(rules.length).toBe(2);
   const named = route => rules.reduce((on, [rule, yes]) => rule.test(route) ? yes : on, false);
-  expect(PAGES.filter(p => named(p.route) !== p.room).map(p => p.route)).toEqual([]);
-  expect(PAGES.filter(p => named(p.route + '.html') !== p.room).map(p => p.route)).toEqual([]);
+  const config = readFileSync(at('.htaccess'), 'utf8');
+  const mountain = [...config.matchAll(/SetEnvIf Request_URI "([^"]+)" (!?)prayer_mountain/g)];
+  for (const suffix of ['', '.html']) {
+    const hinted = p => mountain.reduce((on, [, pattern, off]) =>
+      new RegExp(pattern).test(p.route + suffix) ? !off : on, false);
+    expect(PAGES.filter(p => named(p.route + suffix) !== p.room).map(p => p.route)).toEqual([]);
+    expect(PAGES.filter(hinted).map(p => p.route).sort()).toEqual([...libraries].sort());
+    expect(PAGES.filter(p => hinted(p) && named(p.route + suffix))).toEqual([]);
+  }
+  for (const [scene, image] of [['room', 'first-'], ['mountain', 'valley-first-']]) {
+    const paths = [...config.matchAll(/Header add Link "<([^>]+)>; rel=preload; as=image; .*" env=prayer_(room|mountain)/g)]
+      .filter(([, , group]) => group === scene).map(([, path]) => path).sort();
+    expect(paths).toEqual(['tall', 'wide'].map(shape => '/media/prayer/' + image + shape + '.avif'));
+  }
 });
 
 async function settled(row) {

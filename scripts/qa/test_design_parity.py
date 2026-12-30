@@ -58,11 +58,58 @@ class LastingRulesTest(unittest.TestCase):
                      '&::after { --first: url(/media/prayer/first-tall.webp); }', "@font-face { font-family: 'Room Label Android'; font-weight: 100 900; src: local('Roboto-Bold'), local('Roboto'); }", '&::before { backdrop-filter: blur(16px) saturate(1.25); }'):
             self.assertEqual(guard.room_look_problems(rule), [], rule)
 
+    def test_the_mountain_moves_only_the_picture_and_uses_its_own_palette(self):
+        for rule in (
+            'main p { color: #fff8e6; }', '.pv-cave, .prayer-room { color: #fff8e6; }',
+            '.pv-cave { color: #12ab34; }', '.pv-head { color: red; }', '.pv-head { color: hsl(41 90% 76%); }',
+            '.pv-verse { opacity: .5; }', '.pv-cave span { opacity: 0; }', '.pv-head { visibility: hidden; }',
+            '.pv-caption { display: none; }', '.pv-stage > :not(.pv-head), .pv-caption { display: none !important; }',
+            '.pv-wide-only { display: none; }', '.pv-flow-only { display: none; }', '.pv-verse { display: none; }',
+            '.pv-head h1 { max-height: 0; }', '.pv-head h1 { line-clamp: 1; }', '.pv-verse { font-size: 0; }',
+            '.pv-head { color: transparent; }', '.pv-head { color: #fff7e300; }', '.pv-cave { font-family: Arial; }', '.pv-head { text-transform: uppercase; }',
+            '.pv-verse { text-indent: -999px; }', '.pv-verse { letter-spacing: .1em; }', '.pv-head { direction: rtl; }',
+            '.pv-blessing { order: 2; }', '.pv-cave::before { content: "Peace"; }', '@import "a.css";',
+            '.pv-picture { background: url(https://example.org/a.avif); }', '.pv-stage { --first: url(/media/prayer/first-tall.avif); }',
+            '.pv-cave { background: url(/media/prayer/valley-first-wide.avif); }', '.pv-head { filter: url(#pv-evening); }',
+            '.pv-cave { --ink: attr(data-ink); }', '.pv-cave { mask-image: none; }', '.pv-head { transform: translate(0,1px); }', '.pv-head { translate: 0 1px; }',
+            '.pv-cave { transform: var(--drift); }', '.pv-stage.is-live .pv-canvas, .pv-cave { transition: opacity .45s ease-out; }',
+            '.pv-stage.can-fade .pv-plate { transition: opacity 1s; }', '.pv-cave { transition: opacity .38s; }',
+            '.pv-cave { mix-blend-mode: screen; }', '.pv-plate { -webkit-animation: pan 1s; }', '@keyframes pan { to { opacity: 1; } }',
+        ):
+            with self.subTest(rule=rule):
+                self.assertTrue(guard.valley_look_problems(rule))
+        for rule in (
+            '.pv-picture { background: url(/media/prayer/valley-first-wide.avif); }',
+            '.pv-stage.can-fade .pv-plate { transition: opacity .38s; }', '.pv-head { color: #fff8e6; }',
+            '.is-live .pv-cave i { transform: var(--drift); }',
+        ):
+            with self.subTest(rule=rule):
+                self.assertEqual(guard.valley_look_problems(rule), [])
+                self.assertTrue(guard.paper_look_problems(rule))
+        for rule in ('.pv-head { color: #fff8e6; }', '.pv-stage.can-fade .pv-plate { transition: opacity .38s; }'):
+            self.assertTrue(guard.look_problems(rule))
+            self.assertTrue(guard.room_look_problems(rule))
+            self.assertTrue(guard.menu_look_problems(rule))
+
+    def test_only_the_name_crossed_by_the_blessing_recedes_and_returns(self):
+        script = (ROOT / 'prayer-well.js').read_text()
+        self.assertEqual(guard.valley_fade_problems(script), [])
+        for before, after in (
+            ('show(again, 850)', 'show(label, 850)'), ('{ opacity: 0 }', '{ transform: 0 }'),
+            ('W05', 'W03'), ('T11', 'T09'), ('W05] span', 'W05]'), ('age > 3.5', 'age > 2'), ('age < 8.2', 'age < 12'),
+            ("=== 'absolute'", "=== 'relative'"), (' / .3,', ' / 2,'), (' / .6)', ' / 8)'),
+            ("bright.style.removeProperty('opacity')", 'null'), ('letters(time);', 'letters(6);'),
+        ):
+            with self.subTest(before=before):
+                self.assertIn(before, script)
+                self.assertTrue(guard.valley_fade_problems(script.replace(before, after)))
+
+
     def test_the_colors_and_pictures_of_the_room_stay_in_the_room(self):
         for rule in ('main p { color: #e6c98d; }', 'main { background: url(/media/prayer/first-tall.webp); }', 'main > .prayer-room { transition: opacity .9s; }'):
             self.assertTrue(guard.look_problems(rule), rule)
         look = (ROOT / 'styles.css').read_text()
-        for name in ('room', 'paper'):
+        for name in ('room', 'paper', 'valley'):
             for mark in ('start', 'end'):
                 self.assertEqual(look.count(f'/* {name}:{mark} */\n'), 1, f'{name}:{mark}')
 

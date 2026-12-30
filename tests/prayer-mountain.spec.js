@@ -5,6 +5,7 @@ const { gzipSync } = require('node:zlib');
 const { join } = require('node:path');
 const file = name => join(__dirname, '..', name);
 const route = '/prayer-library';
+const { prefixes, paths, languages } = require('./helpers/prayer-valley');
 const sizes = [[320, 568], [360, 740], [390, 664], [390, 844], [430, 932], [480, 860], [481, 860], [680, 960],
   [681, 960], [600, 960], [768, 1024], [820, 1180], [834, 1194], [912, 1368], [1024, 1366],
   [844, 390], [768, 600], [900, 600], [1024, 768], [1100, 620], [1366, 768], [1920, 1080]];
@@ -30,20 +31,21 @@ test('the initial picture, script and stylesheet stay within budget', () => {
   }
   for (const path of [route, '/ar' + route, '/ar' + route + '.html', route + '.html', '/prayers', '/novena', '/ar/novena']) {
     const applies = rules.reduce((on, [, pattern, off]) => new RegExp(pattern).test(path) ? !off : on, false);
-    expect(applies, path).toBe(path.includes(route));
+    expect(applies, path).toBe(paths.includes(path.replace(/\.html$/, '')));
   }
-  for (const lang of ['', 'ar/']) {
-    const html = readFileSync(file(lang + 'prayer-library.html'), 'utf8');
+  for (const path of paths) {
+    const html = readFileSync(file(path.slice(1) + '.html'), 'utf8');
     const preload = html.match(/<link [^>]*valley-first-tall\.avif[^>]*>/)?.[0];
     expect(preload).toContain('rel="preload"');
     expect(html.match(/<img [^>]*loading="lazy"[^>]*valley-wide(?:-rim)?\.webp/g)).toHaveLength(2);
     expect(preload).toContain('media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)"');
   }
-  const initial = ['prayer-scene.js', 'prayer-scene.css', 'prayer-well.js', 'prayer-walk.js'];
-  const bytes = initial.reduce((sum, path) => sum + gzipSync(readFileSync(file(path))).length, 0);
+  const valley = readFileSync(file('styles.css'), 'utf8').split('/* valley:start */')[1].split('/* valley:end */')[0];
+  const initial = ['prayer-scene.js', 'prayer-well.js', 'prayer-walk.js'];
+  const bytes = initial.reduce((sum, path) => sum + gzipSync(readFileSync(file(path))).length, gzipSync(valley).length);
   expect(bytes).toBeLessThan(12955 + 4091 + 60000);
   expect(gzipSync(readFileSync(file('prayer-scene.js'))).length).toBeLessThan(13000);
-  expect(gzipSync(readFileSync(file('prayer-scene.css'))).length).toBeLessThan(4096);
+  expect(gzipSync(valley).length).toBeLessThan(4096);
 });
 
 // A first-frame check misses the next walkers. Project each approach into the
@@ -168,7 +170,7 @@ function measure(open) {
   return { width: innerWidth, scale, problems };
 }
 
-for (const lang of ['en', 'ar']) for (const percent of [100, 200]) {
+for (const lang of languages) for (const percent of [100, 200]) {
   test('mountain layout ' + lang + ' at ' + percent + '% with verse open and closed', async ({ page }, info) => {
     test.setTimeout(90000);
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -210,7 +212,7 @@ test('without JavaScript the empty well and the ordinary verse are both availabl
   try {
     await local(ctx);
     const page = await ctx.newPage();
-    for (const path of [route, '/ar' + route]) {
+    for (const path of paths) {
       await page.goto(path);
       await expect(page.locator('.pv-still-saint,.pv-canvas')).toHaveCount(0);
       await expect(page.locator('.pv-pool')).toBeVisible();
@@ -738,11 +740,11 @@ async function contrast(page, well = false) {
   } finally { await style.evaluate(s => s.remove()); }
 }
 
-test('title contrast over the moving mountain in English and Arabic', async ({ baseURL }, info) => {
+test('title contrast over the moving mountain in every published language', async ({ baseURL }, info) => {
   test.skip(info.project.name !== 'laptop', 'one run includes both device sizes');
   test.setTimeout(120000);
   const ran = await withCard(chromium, baseURL, async page => {
-    for (const path of [route, '/ar' + route]) for (const [width, height] of [[320, 568], [1366, 768]]) {
+    for (const path of paths) for (const [width, height] of [[320, 568], [1366, 768]]) {
       await live(page, width, height, path);
       for (const scale of [100, 200]) {
         await page.evaluate(n => { document.documentElement.style.fontSize = n + '%'; }, scale);
@@ -787,7 +789,7 @@ for (const resource of ['plate', 'rim', 'script']) {
         return this.matches(selector) ? ready.then(() => decode.call(this)) : decode.call(this);
       };
     }, resource === 'rim' ? '.pv-still-rim img' : '.pv-plate');
-    for (const [width, height, path] of [[390, 844, route], [1366, 768, '/ar' + route]]) {
+    for (const [width, height, path] of [[390, 844, route], [1366, 768, paths.at(-1)]]) {
       await page.setViewportSize({ width, height });
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
@@ -822,7 +824,7 @@ for (const motion of ['reduce', 'no-preference']) {
   test('only a completed prayer announces the localized verse ' + motion, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: motion });
     await page.addInitScript(instrument, { replay: true });
-    for (const path of [route, '/ar' + route]) {
+    for (const path of paths) {
       await page.goto(path);
       await page.evaluate(prayerCompleted, false);
       const status = page.locator('.pv-announcement').and(page.getByRole('status'));
@@ -890,7 +892,7 @@ test('the moving scene in Firefox and WebKit agrees with Chromium on a phone and
         info.annotations.push({ type: 'render', description: JSON.stringify(evidence) });
         if (review) console.log(evidence);
       }
-      await live(page, 320, 568, '/ar' + route);
+      await live(page, 320, 568, paths.at(-1));
       await page.addStyleTag({ content: 'html{font-size:200%!important}*{transition:none!important}' });
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(measure, false), type.name()).toEqual({ width: 320, scale: 32, problems: [] });
@@ -900,7 +902,7 @@ test('the moving scene in Firefox and WebKit agrees with Chromium on a phone and
   }
 });
 
-for (const path of [route, '/ar' + route]) {
+for (const path of paths) {
   test('visible second choice wins during rotation and Back clears the trip ' + path, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     // A rotation and the second tap both happen before the navigation
@@ -1154,7 +1156,7 @@ test('each cave points to its own prayer in the selected language', async ({ pag
   ];
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 844, height: 390 });
-  for (const prefix of ['', '/ar']) {
+  for (const prefix of prefixes) {
     await page.goto(prefix + route);
     const names = [...intentions.map(([en, ar, slug]) => [en, ar, 'saint-charbel-prayer-for-' + slug]),
       ['Novena', 'النوفينا', prefix ? 'novena' : 'saint-charbel-novena'],
@@ -1263,7 +1265,7 @@ for (const type of [chromium, firefox, webkit]) {
           setTimeout(window.releaseMask, 35);
         }, true);
       });
-      for (const path of [route, '/ar' + route]) for (const [width, height] of [[390, 844], [768, 1024], [1366, 768]]) {
+      for (const path of paths) for (const [width, height] of [[390, 844], [768, 1024], [1366, 768]]) {
         await test.step(path + ' at ' + width, async () => {
           await page.goto('about:blank');
           taps = [];
@@ -1306,7 +1308,7 @@ for (const type of [chromium, firefox, webkit]) {
 
 test.describe('a held touch keeps its prayer', () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
-  for (const lang of ['en', 'ar']) for (const change of ['valley-tall', 'charbel-resting', 'valley-tall-rim', 'rotation', 'text', 'arrival', 'context loss', 'late script with missing saint']) {
+  for (const lang of languages) for (const change of ['valley-tall', 'charbel-resting', 'valley-tall-rim', 'rotation', 'text', 'arrival', 'context loss', 'late script with missing saint']) {
     test(lang + ' through ' + change, async ({ page, browserName }) => {
       test.skip(browserName !== 'chromium', 'Split native touch input uses CDP');
       const target = change === 'charbel-resting' || change === 'rotation' ? 'T11' : 'T09';
@@ -1374,7 +1376,7 @@ for (const failure of ['missing', 'wrong shape', 'wrong rim', 'missing rim']) {
   test('initial ' + failure + ' leaves a compact library and never uploads a mixed pair', async ({ page }) => {
     await page.addInitScript(instrument);
     for (const [path, width, height, mode, wrong] of [
-      [route, 390, 844, 'tall', 'wide'], ['/ar' + route, 1366, 768, 'wide', 'tall']
+      [route, 390, 844, 'tall', 'wide'], [paths.at(-1), 1366, 768, 'wide', 'tall']
     ]) {
       await page.goto('about:blank');
       await page.setViewportSize({ width, height });
@@ -1536,7 +1538,7 @@ for (const [mode, width, height] of [['tall', 390, 844], ['wide', 1366, 768]]) {
     expect(cycle.max).toBeGreaterThan(0);
   });
 }
-for (const prefix of ['', '/ar']) for (const failure of ['script', 'photograph']) {
+for (const prefix of prefixes) for (const failure of ['script', 'photograph']) {
   test('a sideways phone has a heading and a prayer before a missing ' + failure + ' ' + prefix, async ({ page }) => {
     await page.setViewportSize({ width: 844, height: 390 });
     let resume;
@@ -1566,7 +1568,7 @@ for (const prefix of ['', '/ar']) for (const failure of ['script', 'photograph']
 test('the invitation and the finished verse are legible over the brightest possible photograph', async ({ page }) => {
   test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const prefix of ['', '/ar']) {
+  for (const prefix of prefixes) {
     await page.goto(prefix + route);
     await page.addStyleTag({ content: '*{transition:none!important}.pv-art{background:white!important}.pv-art > *{visibility:hidden!important}' });
     for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [900, 600], [1024, 768], [1366, 768]]) {
@@ -1678,7 +1680,7 @@ test('sunset changes sides on the unmirrored robe and the elbow uses one painted
     await page.addInitScript(watchPainting);
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.addInitScript(prayerCompleted, 'seen');
-    for (const reducedMotion of ['reduce', 'no-preference']) for (const prefix of ['', '/ar']) {
+    for (const reducedMotion of ['reduce', 'no-preference']) for (const prefix of prefixes) {
       await page.emulateMedia({ reducedMotion });
       await page.goto(prefix + route);
       await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', 'wide');
@@ -1811,7 +1813,7 @@ for (const engine of [chromium, webkit]) for (const js of [true, false]) {
       // place so every edge can be tapped without reloading the whole library.
       await page.route(url => url.hostname === '127.0.0.1' && !url.pathname.endsWith(route),
         r => r.request().isNavigationRequest() ? r.fulfill({ status: 204 }) : r.fallback());
-      for (const prefix of ['', '/ar']) for (const [width, height] of [...archSizes, [768, 600]]) {
+      for (const prefix of prefixes) for (const [width, height] of [...archSizes, [768, 600]]) {
         await page.setViewportSize({ width, height });
         await page.goto(prefix + route);
         await page.evaluate(() => document.fonts.ready);
@@ -1853,7 +1855,7 @@ for (const engine of [chromium, webkit]) for (const js of [true, false]) {
   });
 }
 
-for (const prefix of ['', '/ar']) {
+for (const prefix of prefixes) {
   test('each target follows its own moving arch, including drift ' + prefix, async ({ page }, info) => {
     test.skip(info.project.name !== 'laptop', 'all viewport sizes are exercised together');
     await page.addInitScript(instrument, { replay: true });
@@ -1962,7 +1964,7 @@ for (const type of [chromium, firefox, webkit]) {
         if (/^(charbel-(arms|torso|resting)\.webp|prayer-blessing\.js)$/.test(name)) files.push(name);
       });
       await page.addInitScript(stageClock);
-      for (const prefix of ['', '/ar']) for (const [width, height] of [[390, 844], [1366, 768]]) {
+      for (const prefix of prefixes) for (const [width, height] of [[390, 844], [1366, 768]]) {
         files.length = 0;
         await page.setViewportSize({ width, height });
         await page.goto(prefix + route);
@@ -2126,7 +2128,7 @@ test('scrolling away completes the moment without displacing the prayer being re
 });
 
 test('a cave chosen during the light still opens when the card is lost', async ({ page }) => {
-  await waitingWell(page, '/ar' + route);
+  await waitingWell(page, paths.at(-1));
   await page.evaluate(() => card.step(5050));
   const link = page.locator(innerCave(page.viewportSize().width));
   const href = await link.evaluate(a => a.href);
@@ -2191,7 +2193,7 @@ test('well startup waits for layout and a late Arabic font cannot move its contr
 test('the selected arch grows to cover the window without moving the camera', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop', 'both viewports in one pass');
   await page.addInitScript(instrument, { replay: true });
-  for (const prefix of ['', '/ar']) for (const [width, height] of [[390, 844], [1366, 768]]) {
+  for (const prefix of prefixes) for (const [width, height] of [[390, 844], [1366, 768]]) {
     await page.setViewportSize({ width, height });
     await page.goto(prefix + route);
     await page.waitForFunction(() => !!card.step);
@@ -2239,7 +2241,7 @@ test('a phone sets aside the words once and never moves a line under the reader'
   test.skip(info.project.name !== 'laptop', 'full phone geometry in one pass');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(instrument, { replay: true });
-  for (const prefix of ['', '/ar']) {
+  for (const prefix of prefixes) {
     await page.goto(prefix + route);
     await page.evaluate(prayerCompleted, false);
     await page.evaluate(() => document.fonts.ready);
@@ -2339,7 +2341,7 @@ test('the photographed stone covers both the robe and its shadow on either side 
   test.skip(info.project.name !== 'laptop', 'both directions and viewports on hardware');
   const ran = await withCard(chromium, baseURL, async page => {
     await page.addInitScript(stageClock);
-    for (const prefix of ['', '/ar']) for (const [w, h] of [[390, 844], [1366, 768]]) {
+    for (const prefix of prefixes) for (const [w, h] of [[390, 844], [1366, 768]]) {
       await page.setViewportSize({ width: w, height: h });
       await page.goto(prefix + route);
       await page.waitForFunction(() => !!window.paintWell);

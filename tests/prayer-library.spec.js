@@ -99,7 +99,9 @@ test('scripture quotes name their public-domain translation', async ({ page }) =
   await expect(page.locator('main')).toContainText(/Douay-Rheims/);
 });
 
-for (const [lang, prefix] of [['en', ''], ['ar', '/ar']]) {
+const { prefixes, paths } = require('./helpers/prayer-valley');
+for (const prefix of prefixes) {
+  const lang = prefix.slice(1) || 'en';
   test('every suggested search leads to a relevant prayer and Share opens in ' + lang, async ({ page }) => {
     await page.goto(prefix + '/prayer-library');
     const share = page.locator('.pv-head .share-trigger');
@@ -128,7 +130,7 @@ for (const [lang, prefix] of [['en', ''], ['ar', '/ar']]) {
   });
 }
 
-for (const prefix of ['', '/ar']) {
+for (const prefix of prefixes) {
   test('the mountain is disclosed as a personal dream in the visible caption ' + prefix, async ({ page }) => {
     await page.goto(prefix + '/prayer-library');
     const caption = page.locator('#prayer-valley figcaption');
@@ -161,7 +163,7 @@ for (const prefix of ['', '/ar']) {
   });
 }
 
-for (const prefix of ['', '/ar']) {
+for (const prefix of prefixes) {
   test('copy shares the current language without obscuring the mountain ' + prefix, async ({ page }, info) => {
     test.setTimeout(60000);
     await page.addInitScript(() => {
@@ -259,7 +261,7 @@ test.describe('landscape sharing', () => {
       expect(await status.evaluate(e => e.scrollWidth <= e.clientWidth)).toBeTruthy();
     }
   });
-  for (const path of ['/prayer-library', '/ar/prayer-library', '/saint-charbel-novena', '/ar/novena']) {
+  for (const path of [...paths, '/saint-charbel-novena', '/ar/novena']) {
     test('printing an open Share sheet leaves the page visible ' + path, async ({ page }) => {
       await page.goto(path);
       await page.locator('.share-trigger:visible').first().tap();
@@ -273,7 +275,7 @@ test.describe('landscape sharing', () => {
       await expect(panel).toBeVisible();
     });
   }
-  for (const path of ['/prayer-library', '/ar/prayer-library', '/saint-charbel-novena']) {
+  for (const path of [...paths, '/saint-charbel-novena']) {
     test('all destinations remain reachable after a turn at double text ' + path, async ({ page }) => {
       await page.addInitScript(() => {
         Object.defineProperty(navigator, 'share', { value: async () => {} });
