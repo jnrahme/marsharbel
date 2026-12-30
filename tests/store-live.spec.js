@@ -1820,7 +1820,8 @@ for (const engine of [chromium, firefox, webkit]) test('a ready photo stays visi
           const label = size.viewport.width + ' ' + path;
           console.log(label, report);
           expect.soft(report.frames, label).toBeGreaterThan(8);
-          expect.soft(report.photo + await section.evaluate(e => e.beforeZoom), label).toBeGreaterThan(0);
+          // Behind the photograph of a model the piece has turned already: nothing has to stand in for it.
+          if (path !== 'model') expect.soft(report.photo + await section.evaluate(e => e.beforeZoom), label).toBeGreaterThan(0);
           expect.soft(report.live, label).toBeGreaterThan(0);
           expect.soft(report.low, label + ' both layers below 30%').toBe(0);
           await expect(section).toHaveClass(/is-live/);
