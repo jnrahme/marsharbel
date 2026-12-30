@@ -914,6 +914,39 @@ test('without the words of the menu, and without scripting, the header is comple
   await none.close();
 });
 
+// With letters of 200 % the plain header is higher than a small phone. While it was sticky, no line of a prayer could be read.
+test('without scripting the header goes with the page, and long names stay in the window with large letters', async ({ browser, baseURL }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sets its own windows');
+  const context = await browser.newContext({ baseURL, viewport: { width: 320, height: 568 }, javaScriptEnabled: false }), page = await context.newPage();
+  await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+  await context.route(url => /^\/([a-zA-Z-]+(\/[a-z-]*)?)?$/.test(url.pathname), async r => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text()).replace('</head>', '<style>html { font-size: 200% !important; }</style></head>') }); });
+  for (const route of ['/', '/news', '/saint-charbel-prayer-for-healing', '/fr/prieres', '/pl/modlitwy', '/de/gebete', '/ar/prayers', '/store']) {
+    await page.goto(route, { waitUntil: 'load' });
+    const [outside, bottom] = await page.evaluate(() => {
+      const bar = document.querySelector('.topbar'), over = [...bar.querySelectorAll('.links a, .links span')].filter(e => e.checkVisibility() && (e.getBoundingClientRect().right > innerWidth + 1 || e.getBoundingClientRect().left < -1)).map(e => e.textContent.trim());
+      document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, document.documentElement.scrollHeight / 2);
+      return [over, bar.getBoundingClientRect().bottom];
+    });
+    expect(outside, route).toEqual([]);
+    expect(bottom, route + ': the header covers what is read').toBeLessThanOrEqual(0);
+  }
+  await context.close();
+});
+
+test('the signs of Share stay in the window with large letters, five in a row where there is room', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'the sheet of a phone');
+  for (const [width, letters, columns] of [[320, 100, 5], [360, 100, 5], [390, 100, 5], [430, 100, 5], [320, 200, 4], [390, 200, 5]]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto('/saint-charbel-prayer-for-healing');
+    await page.addStyleTag({ content: `html { font-size: ${letters}% !important; }` });
+    await page.locator('.share-trigger').first().click();
+    const signs = await page.locator('.share-menu:not([hidden]) .share-grid .share-btn').evaluateAll(all => all.map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [Math.round(r.left), Math.round(r.right), Math.round(r.top)]));
+    expect(signs.length).toBeGreaterThan(5);
+    expect(new Set(signs.map(s => s[0])).size, `${width} px, ${letters} %`).toBe(columns);
+    expect(Math.max(...signs.map(s => s[1])), `${width} px, ${letters} %`).toBeLessThanOrEqual(width);
+  }
+});
+
 test('on paper the header is only the name of the site, and the words of the menu keep their order for the screen', async ({ page }) => {
   await open(page, '/saint-charbel-prayers');
   const file = fs.readFileSync('saint-charbel-prayers.html', 'utf8').match(/<nav[^>]*class="links"[\s\S]*?<\/nav>/)[0];

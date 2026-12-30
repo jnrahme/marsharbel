@@ -671,6 +671,12 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - On a slow line all files share the capacity, whatever their priority says. What the first words do not need is asked for after the stylesheet, and the first picture stays below 16 KB.
 - A prayer that names its source agrees with it letter by letter, also in a comma, in "satana" and in "Ámen". A correction is named on the page.
 
+## Letters that a reader enlarges later (2026-12-30)
+
+- `white-space: nowrap` out of a container query stayed in Firefox when only the letters grew and the window did not: long Thai words ran out of their panel. An inline block with `max-inline-size: 100%` keeps a word whole where there is room and needs no query.
+- A threshold in pixels that was measured with usual letters is wrong for doubled ones. Look at every language and at the windows on both sides of the threshold, before and after loading (`letters doubled after the landing` in `tests/angel-prayers.spec.js`).
+- A sticky header is only safe while something folds it. Without scripts and with 200 % letters the plain header was 753 px high on a phone of 568 and no line of any page could be read. It now goes with the page.
+
 ## Arabic letters that nobody sees at home (2026-12-30)
 
 - The Arabic letter files of the live site (`-v3`) are not in this repository. On every local server Arabic titles therefore stand in the letters of the computer, on the old page and on the new one alike. The prayer rooms named only Latin fonts for their titles, and 20 Arabic titles would have gone live in Times New Roman. No picture and no test showed it.
@@ -678,5 +684,6 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - Rule: a new `font-family` for a heading names the letters of every script that can stand there. Arabic also needs its own columns and lines (1.2 and more), and no letter spacing.
 - Rule: a column in per cent of the page is an edge that some title always hits. Where a title has only a part of the page (beside the cross, beside the one who prays), its letters give way to that part, so that the column fits whole (`--part`). Test every title in every shape of window with usual letters, with 32 points by the setting of the browser (`Page.setFontSizes`) and with a style that doubles them; the three behave differently.
 - Mistake: I took the free part of the page from single pictures (45 %, 47 %) and guarded that number in the test. With large letters on a phone on its side the monk is wider than that, and the check itself had slipped behind a `//` on its line and never ran. Rule: what a title must not touch is measured itself. The test lays the letters of every title over the outline of the one who prays and over the cross. After writing a check, run it once against the state it should refuse.
+- `document.fonts.load()` rejects when a face has only `local()` sources and the computer has none of them. GitHub's Linux has neither Times, Arial nor Geeza Pro, so five parts of the browser check failed within seconds, although the pages were right. Catch it, and try such a test at home once with a name in `local()` that nobody has.
 - A script can be lost in a low window as well: below 520 points the plain header is `static`, and the dark of the title lay over its links.
 - When `nav.js` is lost, the plain links return in the ink of a bright page. A dark opening has to give them light ink, but only where the header has no ground of its own.

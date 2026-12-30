@@ -66,9 +66,7 @@
 .angel:lang(zh) h1 { font-size: min(max(2rem, 10.4vw), 16vw, 3.5rem, 13.6cqi); } /* The seven signs of the title stand in one line. */
 .angel:is(:lang(ar), :lang(hi), :lang(th), :lang(zh)) :is(h1, h2, p, figcaption, .btn, button) { letter-spacing: normal; }
 .angel:lang(hi) .angel-verse { white-space: pre-line; } /* The lines of the source. */
-.angel:lang(th) .angel-verse { container-type: inline-size; } /* Long Thai words stay whole where a line has room for them. */
-.angel thai-word-wide { white-space: normal; }
-@container (min-width: 7em) { .angel thai-word-wide { white-space: nowrap; } }
+.angel thai-word-wide { display: inline-block; max-inline-size: 100%; white-space: normal; vertical-align: top; } /* Long Thai words stay whole where a line has room for them. */
 @media (min-width: 600px) and (min-aspect-ratio: 4/5) { .angel-open { min-height: calc(100svh + 7rem); } .angel h1 { font-size: min(3.25rem, 19cqi); } } /* Nearly square: a little lower, so that the robe stays in sight. */
 @supports (margin: round(1svh, 8px)) { .angel-glass { margin-block-start: round(72svh, 8px); } }
 .angel-open .angel-glass { margin-block-start: 0; }
@@ -77,9 +75,9 @@
 @media (max-width: 359px), (max-width: 900px) and (min-aspect-ratio: 5/4) { .angel-open :is(.btn, .share-bar button) { padding-inline: 16px; } }
 @media (max-width: 900px) and (min-aspect-ratio: 5/4) { .angel:lang(zh) h1 { font-size: min(2.25rem, 24cqi); } } /* Beside him the seven signs take two lines. */
 @media (max-width: 479px) { .angel-open:is(:lang(es), :lang(fr), :lang(it), :lang(pl), :lang(pt)) :is(.btn, .share-bar button) { padding-inline: 16px; } } /* Longer words, still side by side. */
-/* Wide windows: the words stand beside him. --room: where the silk or, in low windows, the small toe begins. --side: what is left for words. Too little for the words on the buttons: --low sets them below his sole. */
+/* Wide windows: the words stand beside him. --room: where the silk or, in low windows, the small toe begins. --side: what is left for words. Too little for the words on the buttons: --low sets them below his sole. With large letters the panel reaches down to the toe in every window. */
 @media (min-aspect-ratio: 5/4) {
-  .angel { --room: min(39.2vw, 97vw - 91vh); --pad: clamp(16px, min(6vw, var(--room) - 19rem), 96px); --side: min(30rem, 32vw, var(--room) - var(--pad) - 8px); --low: clamp(0px, (6.2rem + 64px - var(--side)) * 9999, 9999px); }
+  .angel { --room: min(39.2vw, 97vw - 91vh - clamp(0px, (1rem - 20px) * 99, 6vh)); --pad: clamp(16px, min(6vw, var(--room) - 19rem), 96px); --side: min(30rem, 32vw, var(--room) - var(--pad) - 8px); --low: clamp(0px, (6.2rem + clamp(64px, (100vw - 900px) * 99, 52px + 2 * clamp(16px, 2.2vw, 32px)) - var(--side)) * 9999, 9999px); }
   .angel-open { justify-content: center; min-height: 100svh; padding-block: max(var(--sc-top, 0px) + 16px, min(var(--low), clamp(87vh, 52vw + 5vh, 97.5vh) + 12px)) 28svh; }
   .angel-open .angel-glass { width: min(100%, max(var(--side), var(--low))); margin-inline: 0 auto; padding: clamp(16px, 2.2vw, 32px); }
   .angel h1 { font-size: min(2.25rem, 19cqi); }
