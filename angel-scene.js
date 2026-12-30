@@ -134,7 +134,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     for (const k of NAMES) at[k] = gl.getUniformLocation(p, k);
     // A card finishes a program only with its first picture, and Safari's page waits for that. So all are drawn aside, and the first is a single point.
     const points = [0, 1, 2, 3, 4, 5].map(i => paint(none(), i)); gl.useProgram(p); ['uBelow', 'uRobe', 'uKinds', 'uBeams', 'uEarth', 'uMoon'].forEach((k, i) => gl.uniform1i(at[k], i));
-    sheet(1, 1); gl.viewport(0, 0, 1, 1); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.flush(); await rest(240); if (over) return; points.forEach(t => gl.deleteTexture(t));
+    sheet(1, 1); gl.viewport(0, 0, 1, 1); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.flush(); await rest(240); tex = points.slice(0, 4); sky = points.slice(4);
   }
   function paint(img, unit) {
     const t = gl.createTexture(), set = (k, v) => gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl[v]); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
@@ -148,9 +148,8 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     await built; const fresh = []; for (const [i, img] of all.entries()) { fresh.push(paint(img, i)); await breath(); if (over) return; if (mine !== turn) return fresh.forEach(t => gl.deleteTexture(t)); }
     tex.forEach(t => gl.deleteTexture(t)); tex = fresh; side = want;
   }
-  async function heaven() { // Earth and Moon
-    const all = await Promise.all([load('earth-1200'), load('moon')]); if (over) return; await built; const fresh = [], tilted = gl.getExtension('EXT_texture_filter_anisotropic'); for (const [i, img] of all.entries()) { fresh.push(paint(img, 4 + i)); if (i && tilted) gl.texParameterf(gl.TEXTURE_2D, tilted.TEXTURE_MAX_ANISOTROPY_EXT, 4); await breath(); if (over) return; }
-    sky.forEach(t => gl.deleteTexture(t)); sky = fresh;
+  async function hang(i, name) { // The Earth (0) and the Moon (1). First the Earth that stands in the page: it is there already.
+    const img = await (name ? load(name) : picture(first.currentSrc)); if (over) return; await built; const t = paint(img, 4 + i), tilted = i && gl.getExtension('EXT_texture_filter_anisotropic'); if (tilted) gl.texParameterf(gl.TEXTURE_2D, tilted.TEXTURE_MAX_ANISOTROPY_EXT, 4); gl.deleteTexture(sky[i]); sky[i] = t; await breath();
   }
   let leaf = null;
   function sheet(w, h) { // Where the picture is drawn before it is laid on the canvas.
@@ -166,21 +165,21 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     for (const el of words) { const r = el.getBoundingClientRect(), y = r.top + r.height / 2 - mid, p = +el.dataset.eye; if (y > 0) return a ? a.p + (p - a.p) * -a.y / (y - a.y) : p; a = { y, p }; }
     return a ? a.p : 0;
   }
-  function eye(p) { const w = WAY[side]; let i = 0; while (i < w.length - 2 && w[i + 1][0] <= p) i++; const a = w[i], b = w[i + 1], t = smooth((p - a[0]) / (b[0] - a[0])); return [1, 2, 3].map(k => a[k] + (b[k] - a[k]) * t); }
+  function eye(p) { const w = WAY[side || sideOf()]; let i = 0; while (i < w.length - 2 && w[i + 1][0] <= p) i++; const a = w[i], b = w[i + 1], t = smooth((p - a[0]) / (b[0] - a[0])); return [1, 2, 3].map(k => a[k] + (b[k] - a[k]) * t); }
   let W = 0, H = 0, time = 0, place = 1, shown = 0, stand = 0, lie = null;
   /* How the window lies over the picture. Upright: his foot takes the whole width and stands above the first words. Wide: it stands beside them. */
   function measure() { // Where the title stands under his foot, wherever it is at this moment. A plain header stands above the picture.
     const r = title?.getBoundingClientRect(), h = view.clientHeight; stand = r && h ? clamp((r.top - open.getBoundingClientRect().top + open.offsetTop - view.parentElement.offsetTop - 20) / h, .33, .74) : .7;
   }
   function fit(p) {
-    const f = PLATES[side], a = W / H, A = f.w / f.h, [dx, dy, near] = eye(p), z = near * (1 + .01 * sin(time * .16)), tall = side === 'tall', wide = f.foot[1] - f.foot[0], first = smooth(1 - p / .09);
+    const now = side || sideOf(), f = PLATES[now], a = W / H, A = f.w / f.h, [dx, dy, near] = eye(p), z = near * (1 + .01 * sin(time * .16)), tall = now === 'tall', wide = f.foot[1] - f.foot[0], first = smooth(1 - p / .09);
     const most = tall ? 1.26 * a / A : min(.985, 1.12 * a / A), w = min(most, (tall ? max(wide / .955, min(.985, .96 * a)) : min(.934, 1.05 * a / A)) / z), h = w * A / a, x = tall ? (f.foot[0] + f.foot[1] - w) / 2 : min(.985, f.foot[1] + .03 * w) - w, y = tall ? f.sole - (stand * first + .7 * (1 - first)) * h : max((1 - h) * .62, f.sole + .02 - h);
     return [clamp(x + dx, 0, .985 - w), clamp(y + dy, 0, max(0, (tall ? 1.26 : 1.05) - h)), w, h];
   }
   function draw() {
     const px = min(clamp(devicePixelRatio || 1, 1, innerWidth < 700 ? 2 : 1.5), Math.sqrt(2.4e6 / max(1, view.clientWidth * view.clientHeight))) * fine, w = max(2, round(view.clientWidth * px)), h = max(2, round(view.clientHeight * px));
     if (w !== W || h !== H) { canvas.width = W = w; canvas.height = H = h; }
-    const f = PLATES[side], u = (k, ...v) => { const l = at[k] ??= gl.getUniformLocation(prog, k); if (l) gl[`uniform${v.length}f`](l, ...v); }, tall = side === 'tall', a = W / H;
+    const now = side || sideOf(), f = PLATES[now], u = (k, ...v) => { const l = at[k] ??= gl.getUniformLocation(prog, k); if (l) gl[`uniform${v.length}f`](l, ...v); }, tall = now === 'tall', a = W / H;
     sheet(W, H); gl.viewport(0, 0, W, H); gl.useProgram(prog); [0, 1, 2, 3, 4, 5].forEach(i => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, [...tex, ...sky][i]); });
     // Where his sole stands on the screen once we have landed. On the way there he is as large as the Moon under him.
     lie = fit(shown); const mid = (f.foot[0] + f.foot[1]) / 2, x = (mid - lie[0]) / lie[2], end = (f.sole - lie[1]) / lie[3];
@@ -204,9 +203,10 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     else if (old = 0, a > .036 || !lv) good = 0;
     else if (++good > nap) { nap *= 4; points(lv - 1, 0); }
   }
-  const may = () => ready && seen && !held && !over && !printing && !still && side && !document.hidden && !root.classList.contains('sc-menu-open');
+  let moon = false; const has = p => (p < .28 || p > .94 || moon) && (p < .62 || side); // Is there everything that this place needs?
+  const may = () => ready && seen && !held && !over && !printing && !still && !document.hidden && (raf || has(way.place) || view.classList.contains('is-live')) && !root.classList.contains('sc-menu-open');
   // The picture follows the finger: 95 % of the way in 140 ms, back to the Earth in 70. After a jump it is there at once.
-  function step(dt) { const to = way.place, d = to - place; place = !dt || abs(d) > .12 || abs(d) < 2e-5 ? to : place + d * (1 - exp(-dt / (d > 0 ? .047 : .023))); time += dt; shown += (where() - shown) * (1 - exp(-dt / .32)); draw(); }
+  function step(dt) { const to = has(way.place) ? way.place : place, d = to - place; place = !dt || abs(d) > .12 || abs(d) < 2e-5 ? to : place + d * (1 - exp(-dt / (d > 0 ? .047 : .023))); time += dt; shown += (where() - shown) * (1 - exp(-dt / .32)); draw(); }
   function frame(now) {
     raf = 0; if (!may()) { last = sum = n = 0; return; }
     const gap = last ? (now - last) / 1000 : 0; last = now; sum += min(gap || 1 / 60, .2); if (++n === 45 || sum > 1.6) { judge(sum / n); n = sum = 0; }
@@ -217,8 +217,9 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     if (building || over || still || printing || !seen || !shownFirst || document.hidden) return; building = true;
     try {
       if (getComputedStyle(view).position !== 'sticky' || !card()) return end();
-      built = build(); await Promise.all([built, dress(), heaven()]); gl.flush(); await rest(160); if (over) return; measure(); // Time to put the pictures away.
-      place = way.place; shown = where(); ready = true; wake();
+      built = build(); const earth = /angel-earth/.test(first.currentSrc); if (way.place < .28 && earth) await hang(0); else await Promise.all([dress(), earth || hang(0, 'earth-720')]); if (over) return; // What is needed first comes first.
+      const later = Promise.all([dress(), hang(1, 'moon').then(() => { moon = true; wake(); })]); if (!has(way.place)) await later; gl.flush(); await rest(60); if (over) return; measure(); place = way.place; shown = where(); ready = true; wake();
+      await later; if (!/1200/.test(first.currentSrc)) await hang(0, 'earth-1200');
     } catch (e) { if (!over) console.warn('angel', e.message); end(); }
   }
   const off = new AbortController(), hear = (who, what, does) => who?.addEventListener?.(what, does, { passive: true, signal: off.signal });

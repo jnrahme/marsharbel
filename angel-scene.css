@@ -116,10 +116,10 @@
   .angel-open::before { inset-inline: calc(50% - 50vw); }
   .is-there > .angel-open { transform: translateY(var(--way)); }
   .is-there > .angel-open::before { content: none; }
-  .angel:not(.is-there) .angel-open .angel-glass { position: relative; justify-content: center; border-color: transparent; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-align: center; }
+  .angel:not(.is-there) .angel-open .angel-glass { position: relative; justify-content: center; margin-block-end: -16px; border-color: transparent; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-align: center; }
   .angel:not(.is-there) .angel-glass::before { content: ''; position: absolute; inset: -11rem calc(50% - 50vw) -3rem; z-index: -1; background: linear-gradient(transparent, rgba(4, 6, 10, .80) 36%, rgba(4, 6, 10, .88) 60%, transparent); }
   .angel:not(.is-there) .angel-open :is(h1, p, .angel-skip) { transform: translateY(-4rem); }
-  .angel:not(.is-there) .angel-skip { display: block; flex: 1 0 100%; height: 0; margin-block-end: -16px; }
+  .angel:not(.is-there) .angel-skip { display: block; flex: 1 0 100%; height: 0; }
   .angel-skip .btn::after { content: ''; width: .5em; height: .5em; margin: -.2em .1em 0; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }
   .angel:not(.is-there) .angel-glass::after { content: ''; position: absolute; bottom: calc(100% + 4.5rem); left: 50%; width: 20px; height: 8rem; margin-left: -10px; background: radial-gradient(circle, #fff7e3 1.5px, rgba(211, 178, 110, .6) 3px, rgba(211, 178, 110, .2) 6px, transparent 10px) 0 0 / 20px 20px no-repeat, linear-gradient(transparent, rgba(255, 247, 227, .8)) 50% 0 / 2px 5rem no-repeat; animation: angel-way 2.6s .4s infinite both; }
 }
