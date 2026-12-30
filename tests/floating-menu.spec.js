@@ -914,7 +914,7 @@ test('without the words of the menu, and without scripting, the header is comple
   await none.close();
 });
 
-test('on paper the header is the plain one, in its own order', async ({ page }) => {
+test('on paper the header is only the name of the site, and the words of the menu keep their order for the screen', async ({ page }) => {
   await open(page, '/saint-charbel-prayers');
   const file = fs.readFileSync('saint-charbel-prayers.html', 'utf8').match(/<nav[^>]*class="links"[\s\S]*?<\/nav>/)[0];
   const words = [...file.matchAll(/<a[^>]*\bnav-parent\b[^>]*>/g)].map(m => m[0].match(/href="([^"]+)"/)[1]);
@@ -925,7 +925,9 @@ test('on paper the header is the plain one, in its own order', async ({ page }) 
     for (const face of await page.locator('.sc-menu-face').all()) await expect(face).toBeHidden();
     expect(await page.locator('.topbar').evaluate(e => e.getBoundingClientRect().height), why).toBeLessThan(260);
     expect(await page.locator('.nav-parent').evaluateAll(all => all.map(a => a.getAttribute('href'))), why).toEqual(words);
-    for (const word of await page.locator('.nav-parent').all()) await expect(word).toBeVisible();
+    /* Nobody can press a word on paper, and on a phone the menu filled the first sheet. */
+    await expect(page.locator('.topbar .brand'), why).toBeVisible();
+    for (const word of await page.locator('.nav-parent').all()) await expect(word).toBeHidden();
     await page.emulateMedia({ media: 'screen' });
   };
   await paper('fresh');
