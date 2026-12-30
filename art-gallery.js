@@ -136,7 +136,17 @@ precision mediump float; in float A; out vec4 o; void main(){ float r=length(gl_
     o[dk] = q + (w * w * (to - o[k]) - 2 * w * q) * dt;
     o[k] += o[dk] * dt;
   };
-  api.frame = t => { const got = ready.shift(); if (got) { got[0].tex = texture(got[1]); got[1].close(); got[0].born = t; } const dt = Math.min(.12, (t - (was || t - 16)) / 1000); was = t; const w = canvas.width, h = canvas.height, asp = w / h, tall = asp < .8;
+  api.frame = t => {
+    // Moving rooms spread uploads across frames. A still room paints the
+    // pictures already decoded together, without a queue of spare frames.
+    while (ready.length) {
+      const [picture, bitmap] = ready.shift();
+      picture.tex = texture(bitmap);
+      bitmap.close();
+      picture.born = t;
+      if (frozen === null) break;
+    }
+    const dt = Math.min(.12, (t - (was || t - 16)) / 1000); was = t; const w = canvas.width, h = canvas.height, asp = w / h, tall = asp < .8;
     const half = Math.tan((tall ? 62 : 52) * Math.PI / 360);
     const q = v.focus;
     let X = 0, Y = EYE, Z = v.to, yaw = -v.px * .16, pit = v.py * .05, field = half;
