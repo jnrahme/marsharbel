@@ -38,6 +38,25 @@ An ellipsis marks a passage that ends or begins inside a sentence of its edition
 
 The prayer was added in 1886 to the prayers after Low Mass that Leo XIII had ordered in 1884.
 
-## Still to be read by a native speaker
+## Arabic and German wait
 
-New Arabic and German wording needs the approval of a native reader before publication (`AGENTS.md`, "Editorial review"). No such review of this page has taken place yet. The Hindi, Thai and Chinese translations have not been read by a native speaker either.
+New Arabic and German wording needs the approval of a native reader before publication (`AGENTS.md`, "Editorial review"). No such review of this page has taken place yet, so both pages are not built, not linked and not listed. Their catalogs are complete and stand in `locales/ar` and `locales/de`; `.htaccess` keeps them off the site. The Hindi, Thai and Chinese translations have not been read by a native speaker either.
+
+When the words are approved:
+
+1. Record who read them and when, here and in the pull request.
+2. Name the routes `/ar/angel-prayers` and `/de/mit-den-engeln-beten` in `locales/registry.json` (`angel-prayers-master`), in `scripts/i18n/angel_registry_continuation.py`, in `config/locale-mirror-policy.json` (as for the French page), and in `src/pages/angel-prayers.html` (`hreflang` and `og:locale:alternate`). Take `ar` and `de` out of the expected gaps in `scripts/qa/test_static_language_fallback.py`.
+3. Delete `scripts/i18n/angel_library_section.py` and its five uses, bind the English library anew (`python3 scripts/i18n/make_bindings.py prayer-library.html prayer-library-master prayer-library`) and give `locales/ar/prayer-library-master-copy.json` these words:
+
+```json
+{
+  "prayer-library.main-p-st-michael-saint-michael-the-archangel-defend-us": "يا ميخائيل رئيس الملائكة، دافِعْ عنا في المعركة؛ وكُن لنا حماية من شرور الشيطان ومكائده. لِيَزجُرْهُ الله، نلتمس ذلك بتواضع؛ وأنتَ يا رئيس الجند السماوي، بقوة الله، اطرحْ في الجحيم الشيطان وسائر الأرواح الشريرة التي تجوب العالم لتهلكة النفوس. آمين.",
+  "prayer-library.main-prayer-finder-grid-prayer-page-21": "صفحة صلاة",
+  "prayer-library.main-prayer-finder-grid-praying-with-the-angels": "الصلاة مع الملائكة",
+  "prayer-library.main-prayer-finder-grid-six-passages-of-the-psalms": "ستّة مقاطع من المزامير، وصلاة الملاك الحارس، وصلاة القديس ميخائيل، أمام صورة حيّة.",
+  "prayer-library.main-p-st-michael-img-alt-brown-sandals-and-a-green": "قدم واحدة في صندل بنّي سميك على أرض القمر الرماديّة، وفوقها طرف ثوب من الحرير الأخضر",
+  "prayer-library.main-p-st-michael-pray-it-with-the-psalms": "صلِّها مع مزامير الملائكة"
+}
+```
+
+4. Delete the rule for the two catalogs in `.htaccess`, take `prayer-library.html` out of `values` in `locales/en/angel-prayers-copy.json`, run `python3 scripts/i18n/make_bindings.py angel-prayers.html angel-prayers-master angel-prayers`, `npm run i18n:build`, `python3 scripts/build-same-page-control.py`, the sitemaps and the search index.

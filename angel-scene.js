@@ -147,7 +147,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   }
   const none = () => { const c = document.createElement('canvas'); c.width = c.height = 1; return c; };
 
-  const words = [...document.querySelectorAll('[data-eye]')], title = document.querySelector('.angel-open .angel-glass');
+  const words = [...document.querySelectorAll('[data-eye]')], title = document.querySelector('.angel-open>.angel-glass');
   function where() { // Between which two texts does the middle of the window stand?
     const mid = innerHeight / 2; let a = null;
     for (const el of words) { const r = el.getBoundingClientRect(), y = r.top + r.height / 2 - mid, p = +el.dataset.eye; if (y > 0) return a ? a.p + (p - a.p) * -a.y / (y - a.y) : p; a = { y, p }; }

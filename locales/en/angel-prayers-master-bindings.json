@@ -1,8 +1,8 @@
 {
   "version": 1,
   "master": "angel-prayers.html",
-  "masterSha256": "acee061b61ec78322ea009dbb81e5fde5501b2f3b7ef301adbfdb11f30c9b957",
-  "sourceRevision": "ba8268d50",
+  "masterSha256": "a8d2a86ee0eb5b9585d9ae64763fce6e696ae47a76bde504185fddade93c913c",
+  "sourceRevision": "28c5dfeaf",
   "bindings": [
     {
       "key": "angel-prayers.metadata.title-praying-with-the-angels-psalms-and-angel-prayers",
@@ -48,7 +48,7 @@
     },
     {
       "key": "angel-prayers.metadata.og-image-alt-one-foot-of-white-shining-skin-as-large-as-a-mo",
-      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(29)",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(27)",
       "source": "One foot of white, shining skin, as large as a mountain, in a thick brown leather sandal with two narrow straps, one around the big toe and one across the instep. It stands on the grey ground of the moon. Above it hangs the hem of a green silk robe, under a black sky.",
       "kind": "attribute",
       "attribute": "content"

@@ -9,6 +9,6 @@ New page [/angel-prayers](https://marsharbel.com/angel-prayers): six passages of
 - French, Spanish, Portuguese, Italian and Polish quote a printed Catholic Bible. Hindi, Thai and Chinese show this site's own translation of the Douay-Rheims text and say so ([sources](../../angel-prayers-sources.md)).
 - The scene follows the owner's description of the evening of 29 December: the way from the Earth to the Moon, one foot, the beginning of the robe. The Earth and the Moon are NASA photographs, named on the page and in the [rights registry](../photo-rights-registry.md).
 - The Polish Guardian Angel prayer has the wording the Polish bishops settled on (Akta KEP 32, 2020, appendix 2, no. 18).
-- Arabic and German are written and wait for a native reader (`AGENTS.md`). Until then the language control shows them as not available on this page, and the Arabic prayer library stays as it was (`scripts/i18n/angel_library_section.py`). The branch `feature/angel-page-ten-languages` holds both pages.
+- Arabic and German are written and wait for a native reader (`AGENTS.md`). Until then the language control shows them as not available on this page, and the Arabic prayer library stays as it was (`scripts/i18n/angel_library_section.py`). How they come back: [angel-prayers-sources.md](../../angel-prayers-sources.md), "Arabic and German wait".
 
 After deployment: verify the page, its pictures and both link pages on a phone and a wide window, then submit the changed URLs to IndexNow.

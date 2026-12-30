@@ -86,36 +86,6 @@ def film_shell_coverage(root,page,family,contract,soup,uncovered):
     return True
 
 
-def written_later(root, registry, soup):
-    """What the builders add after the bindings are made: the Store link of the shared menu and the list of languages without scripts.
-
-    The seals of a master leave both out (keyed_master.py). Only their exact wording counts as covered here, so that nothing else
-    can hide in them. sync-navigation and build-same-page-control check that they stand where they belong.
-    """
-    sys.path.insert(0, str(ROOT / 'scripts'))
-    from i18n.store_nav import wording
-    covered = set()
-    store = wording(root, soup)
-    for link in soup.select('header nav.links > a[href]'):
-        if link.get_text(strip=True) in store and re.fullmatch(r'(?:\./|\.\./|\.\./\.\./)store', link['href']):
-            covered.add(('text', id(link.string)))
-    words = root / 'locales/same-page-copy.json'
-    words = json.loads(words.read_text()).get(soup.html.get('lang', 'en'), {}) if words.exists() else {}
-    for nav in soup.select('footer nav.locale-fallback[data-i18n-generated]') if words else ():
-        if nav.get('aria-label') == words['choose']:
-            covered.add(('attr', id(nav), 'aria-label'))
-        for node in nav.find_all(string=True):
-            link = node.parent
-            name = registry['locales'].get(link.get('hreflang'), {}).get('nativeName')
-            if name and link.get('aria-disabled') == 'true':
-                name += f" ({words['suffix']})"
-            if (link.name == 'a' and str(node) == name
-                    or link.name == 'span' and link.get('aria-hidden') == 'true' and str(node) == '-'
-                    or 'sc-language-helper' in link.get('class', []) and str(node) == words['helper']):
-                covered.add(('text', id(node)))
-    return covered
-
-
 def check_page(root, page, registry, required, family_override=None):
     families = [(name, cfg) for name, cfg in registry.get('pageMirrors', {}).items()
                 if cfg.get('master') == page]
@@ -177,7 +147,6 @@ def check_family(root, page, family, required):
                 covered.add(('text', id(node.contents[binding['nodeIndex']])))
             else:
                 covered.add(('attr', id(node), binding['attribute']))
-        covered |= written_later(root, registry, soup)
         uncovered=Counter()
         coverage_start=len(errors)
         # Prevent satisfying page coverage with selector/header labels alone.
