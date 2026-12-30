@@ -282,7 +282,9 @@ jobs:
         self.assertEqual(text.count("timeout-minutes:"), 2)
         self.assertIn("\n  ci-ok-report:\n", text)
         self.assertIn("name: fast-gates\n", text)
-        self.assertIn("actions/checkout@11d5960a326750d5838078e36cf38b85af677262", text)
+        # The pin is read from the workflow, so an update to it needs no hand edit here.
+        self.assertRegex(text, r"uses: actions/checkout@[0-9a-f]{40} # v\d")
+        self.assertEqual(facts.unpinned, [])
         self.assertIn("persist-credentials: false", text)
         self.assertIn("cancel-in-progress: ${{ github.event_name == 'pull_request' }}", text)
         self.assertNotIn("cancel-in-progress: true", text)
