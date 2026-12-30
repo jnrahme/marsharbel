@@ -1,0 +1,117 @@
+/* Without scripts: three pieces of the collection side by side. */
+#vespers {
+  position: relative; scroll-margin-block-start: -76px !important; display: grid; grid-template-columns: 1.1fr repeat(3,minmax(0,1fr)); gap: clamp(1rem,2vw,2rem);
+  align-items: center; background: #201e1b; color: #fff5e0; padding: clamp(2rem,5vw,5rem) calc((100% - var(--wrap))/2);
+}
+#vespers .room-kicker { color: #ffa66a; }
+#vespers h2 { font-size: clamp(3rem,5.3vw,6rem); margin: .24em 0; }
+#vespers header p:last-child { max-width: 35ch; line-height: 1.55; color: #e0d4c3; }
+#vespers a { align-self: start; display: grid; color: inherit; gap: .32rem; line-height: 1.3; }
+#vespers img { width: 100%; height: auto; margin-bottom: .55rem; background: white; }
+#vespers small { color: #d6bda4; }
+#vespers a[href] span { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 900px) {
+  #vespers { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #vespers header { grid-column: 1/-1; }
+  #vespers header p:last-child { max-width: 60ch; }
+}
+@media (max-width: 600px) {
+  #vespers { grid-template-columns: repeat(2,minmax(0,1fr)); padding-top: 5rem; }
+  #vespers a:first-of-type { grid-column: 1/-1; }
+}
+@media (max-width: 820px) { #vespers { scroll-margin-block-start: -64px !important; } }
+
+/* With them: the rail. */
+#vespers .rail-ui, #vespers.rail-ready > a, #vespers.rail-ready header p:last-child { display:none }
+#vespers.rail-ready {
+  --slot: min(78vw,47svh,480px);
+  display:block; text-align:center; padding:4rem 0 2.5rem;
+  background:radial-gradient(ellipse at 50% 45%,#966645 0,#583c2c 30%,#2b201b 61%,#191412 92%);
+}
+#vespers.rail-ready h2 { margin:.1em 0 .24em }
+#vespers.rail-ready .rail-ui { display:block; position:relative }
+.rail-ui::before {
+  content:""; position:absolute; inset:calc(var(--slot)*.036) 0 auto;
+  height:calc(var(--slot)*.032); background:linear-gradient(#45220f,#cb8751 20%,#96572c 45%,#421d0e 92%,#211007);
+  box-shadow:0 8px 15px #17090088;
+}
+.rail {
+  position:relative; display:flex; overflow:auto hidden; scroll-snap-type:x mandatory;
+  scrollbar-width:none; overscroll-behavior-x:contain; padding-bottom:1rem;
+}
+.rail::before,.rail::after { content:""; flex:none; width:calc((100% - var(--slot))/2) }
+.hanger {
+  flex:0 0 var(--slot); aspect-ratio:1/1.12; scroll-snap-align:center;
+  perspective:950px; cursor:pointer; transform-origin:50% 5%; user-select:none;
+  opacity:.72; transition:opacity .45s;
+}
+.hanger.chosen { opacity:1 }
+.pivot { position:absolute; inset:0; transform-style:preserve-3d; transform:rotateY(var(--angle,0deg)); transition:transform .68s cubic-bezier(.25,.7,.2,1) }
+.front .pivot { transform:rotateY(calc(180deg + var(--angle,0deg))) }
+.pivot svg { position:absolute; inset:0 0 auto; width:100% }
+#vespers .pivot img {
+  background:none;
+  position:absolute; left:0; bottom:0; margin:0; backface-visibility:hidden;
+  transform:translateZ(3px); pointer-events:none;
+  clip-path:polygon(43% 4.5%,57% 4.5%,61% 7%,75% 14%,80% 20%,91% 42%,75% 50%,74% 49%,74% 94%,26% 94%,26% 49%,25% 50%,9% 42%,20% 20%,25% 14%,39% 7%);
+}
+#vespers .hood img { clip-path:polygon(39% 4%,61% 4%,65% 6%,66% 15%,75% 21%,79% 27%,82% 60%,81% 89%,79% 94%,73% 94%,72% 88%,70% 82%,69% 86%,31% 86%,30% 82%,28% 88%,27% 94%,21% 94%,19% 89%,18% 60%,21% 27%,25% 21%,34% 15%,35% 6%) }
+#vespers .pivot img:last-child { transform:rotateY(180deg) translateZ(3px) }
+.rail-controls { display:grid; grid-template-columns:auto minmax(0,9rem) auto; gap:clamp(.4rem,3vw,1rem); justify-content:center; padding-inline:.4rem }
+.rail-controls button { border:1px solid #d7ae86; color:inherit; background:#22171188; min-width:46px; min-height:46px; border-radius:40px; font:inherit; cursor:pointer }
+@media(hover:hover) { .rail-controls button:hover { background:#805538 } }
+.rail-controls button:active { background:#805538 }
+.rail-controls button:disabled { opacity:.36; cursor:default }
+.rail-controls .rail-flip { min-width:0; padding-inline:.4rem; overflow-wrap:normal; word-break:normal; hyphens:none }
+.rail-controls :is(.rail-prev,.rail-next) { width:46px; height:46px; align-self:center; padding:0; font-size:1rem }
+#vespers a.rail-link { display:inline-block; margin:1rem 1rem .5rem; font-size:1.2rem; text-decoration:underline; text-underline-offset:.24em }
+#rail-help { font-size:.94rem; color:#e5cdb5; margin:.5rem auto; padding-inline:1rem; text-wrap:balance }
+@media(prefers-reduced-motion:reduce) { .hanger,.pivot { transition:none } }
+#vespers .hood svg { transform:scaleX(.7) }
+
+/* The drawn rack: one canvas behind the words, the rail itself is only the scroller. */
+#vespers.rail-drawn { --unit:min(76vw,44svh,540px); position:relative; isolation:isolate; padding:clamp(1.6rem,3.4svh,3.4rem) 0 1.6rem; background:radial-gradient(ellipse at 50% 45%,#7a5136 0,#4d3527 30%,#2b201b 61%,#191412 92%) }
+.rail-canvas { position:absolute; inset:0; z-index:-1; width:100%; height:100%; opacity:0; transition:opacity .7s }
+.rail-live .rail-canvas { opacity:1 }
+.rail-drawn .rail-ui::before,.rail-drawn .hanger > * { display:none }
+.rail-drawn .rail { --pace:clamp(72px,9vw,128px); height:calc(var(--unit)*1.2); padding:0; cursor:grab; touch-action:pan-x pan-y pinch-zoom }
+.rail-drawn .rail::before,.rail-drawn .rail::after { width:calc((100% - var(--pace))/2) }
+#vespers,.rail::before,.rail::after,.rail-drawn .hanger { transition:none !important }
+.rail-drawn .rail.is-held { cursor:grabbing; user-select:none }
+.rail-drawn .hanger { flex:0 0 var(--pace); aspect-ratio:auto; height:100%; opacity:1; perspective:none; cursor:inherit; transition:none }
+#vespers :focus-visible { outline:2px solid #ffcf94; outline-offset:2px }
+#vespers .rail:focus-visible { outline-offset:-6px; border-radius:12px }
+
+#vespers header { position:relative; z-index:1 }
+#vespers.rail-ready::before { z-index:0; top:-2px; height:calc(3.2rem + 2px) } /* Over the seam: half pixels would leave a dark line there. */
+
+/* The name, and a small rail with one pin for every garment. */
+.rail-name { display:grid; place-items:center; align-content:center; min-height:2.6rem; padding-inline:1rem }
+@media(max-width:600px) { .rail-name { min-height:5.4rem } #vespers.rail-drawn { --unit:min(76vw,39svh) } } /* Room for a name of two lines and its colours, so the slider never hops. */
+@media(max-height:480px) { #vespers.rail-drawn { --unit:min(60vw,62svh) } }
+#vespers .rail-name a.rail-link { margin:0; text-wrap:balance }
+#vespers .pivot img:is([hidden],:not([src])) { display:none }
+.rail-tones { display:flex; flex-wrap:wrap; justify-content:center; align-content:center; gap:7px; min-height:18px; margin:.45rem 0 0 }
+.rail-tones i { width:13px; height:13px; border-radius:50%; background:var(--cloth); box-shadow:0 0 0 1.5px #e9c99a }
+@media (forced-colors:active) { .rail-tones i { forced-color-adjust:none } }
+.rail-sorry { margin:.3rem 0 0; color:#e5cdb5; font-size:1rem; text-wrap:balance }
+.rail-sorry[hidden] { display:none }
+.rail-pick { --pins:calc((100% - 26px)/var(--n,10)); appearance:none; display:block; width:min(23rem,80vw); height:44px; margin:0 auto .35rem; cursor:pointer;
+  background:radial-gradient(circle,#e9bd78 2.6px,#0000 3.2px) calc(13px - var(--pins)/2) 50%/var(--pins) 100% repeat-x,linear-gradient(#a8663a,#5e3018) 50%/100% 3px no-repeat }
+.rail-pick::-webkit-slider-runnable-track { background:none }
+.rail-pick::-moz-range-track { background:none }
+.rail-pick::-webkit-slider-thumb { appearance:none; width:26px; height:26px; border:0; border-radius:50%; background:radial-gradient(circle at 36% 30%,#fff0c9,#d9a75c 42%,#7d5122); box-shadow:0 3px 8px #0009 }
+.rail-pick::-moz-range-thumb { width:26px; height:26px; border:0; border-radius:50%; background:radial-gradient(circle at 36% 30%,#fff0c9,#d9a75c 42%,#7d5122); box-shadow:0 3px 8px #0009 }
+.rail-pick:focus-visible { border-radius:12px }
+
+@media (forced-colors:active) {
+  .rail-canvas,.rail-pick,.rail-pick::-webkit-slider-thumb { forced-color-adjust:none }
+  .rail-pick::-moz-range-thumb { forced-color-adjust:none }
+  #vespers :focus-visible { outline:3px solid Canvas; outline-offset:2px; border-color:Highlight } #vespers .rail:focus-visible { outline-offset:-8px }
+}
+@media (forced-colors:active) and (prefers-color-scheme:dark) { #vespers :focus-visible { outline-color:CanvasText } }
+@media print { /* On paper: three photographs with their names, whatever hung on the screen. */
+  #vespers.rail-ready { display:block; background:none } #vespers :is(h2,p,a,span,small) { color:#000 !important }
+  .rail-canvas,#vespers .rail-ui,#vespers::before { display:none !important }
+  #vespers.rail-ready > a { display:inline-block; width:30%; vertical-align:top }
+}

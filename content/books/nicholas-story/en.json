@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "bookId": "bk-nicholas",
+  "locale": "en",
+  "review": "independent-text-wordcheck-and-final-original-art-PASS; user-final-listen-and-reader-gates-pending",
+  "title": "The Story of Saint Nicholas",
+  "summary": "A family read-aloud about Nicholas of Myra, quiet generosity and devotional traditions, with a safe family reflection.",
+  "kicker": "Read-Aloud Storybook",
+  "keywords": [
+    "nicholas",
+    "faith",
+    "generosity"
+  ],
+  "coverAlt": "A mature Nicholas offers bread to adult neighbors in an imaginative scene of life at Myra.",
+  "linkLabel": "Read the story of Saint Nicholas",
+  "pages": [
+    {
+      "id": "bk-nicholas-p01",
+      "title": "Bishop of Myra",
+      "body": "In the fourth century, Nicholas was a bishop in Myra, a town near the Mediterranean Sea. Christians have remembered him for many centuries. They tell stories of a man who noticed people in trouble and helped without asking for praise.\n\nHis name has traveled from one shore to another. One story begins before he became a bishop, in the seaside town of Patara.",
+      "prayer": "",
+      "heart": "",
+      "alt": "A mature Nicholas offers bread to adult neighbors in an imaginative scene of life at Myra."
+    },
+    {
+      "id": "bk-nicholas-p02",
+      "title": "Generosity begins",
+      "body": "According to the tradition, Nicholas grew up in a Christian family. His parents died while he was young, leaving him an inheritance. He could use that money to help other people.\n\nVatican News tells how the Gospel story of the rich young man inspired his generosity. Nicholas gave to people who were poor or sick. The gifts in his best-known story would reach a family without anyone knocking at their door.",
+      "prayer": "",
+      "heart": "",
+      "alt": "Young adult Nicholas carries food and cloth toward adult neighbors in a scene of traditional generosity."
+    },
+    {
+      "id": "bk-nicholas-p03",
+      "title": "The hidden gift",
+      "body": "One of the oldest stories people tell about Nicholas begins with a father who had three daughters. The family was poor, and the father was worried, because he could not give his daughters the gifts they needed to be married. One night, a small bag of coins came flying through the open window. Nobody saw who threw it. Another night, a second bag came. On the third night, the father waited in the dark, and when the bag sailed in, he ran outside and caught the secret giver. It was Nicholas. Nicholas begged him not to tell anyone what he had done.",
+      "prayer": "",
+      "heart": "",
+      "alt": "A small bag flies through an open window while Nicholas stands outside, illustrating the secret-gift tradition."
+    },
+    {
+      "id": "bk-nicholas-p04",
+      "title": "Prayer in the storm",
+      "body": "Sailors tell another story about Nicholas. On a voyage home from the Holy Land, his ship was caught in a storm. Waves threatened the vessel, and the sailors feared a shipwreck.\n\nThe story says Nicholas prayed, and the wind and waves became quiet. Christians remember this as a miracle, not a promise that every storm will stop when someone prays. For centuries, people facing the dangers of the sea have asked Saint Nicholas to pray for them.",
+      "prayer": "",
+      "heart": "",
+      "alt": "Nicholas prays aboard a boat with adult sailors, an imaginative scene from the storm miracle tradition."
+    },
+    {
+      "id": "bk-nicholas-p05",
+      "title": "A shepherd for the community",
+      "body": "The stories return to Myra, where Nicholas became a bishop. A bishop has the care of a community in the Church. Nicholas is remembered for serving people in need of help or protection.\n\nThe giver became a shepherd for a whole community. People remembered his help as well as his name.",
+      "prayer": "",
+      "heart": "",
+      "alt": "A mature Nicholas listens to adult neighbors in Myra, an imaginative scene of pastoral care."
+    },
+    {
+      "id": "bk-nicholas-p06",
+      "title": "Returning to service",
+      "body": "Church tradition also tells of Nicholas being imprisoned during the persecution under Emperor Diocletian. Christians could be punished for their faith. According to the account, Nicholas was later released when Constantine came to power.\n\nReleased from prison, Nicholas returned to his work as bishop. The tradition remembers his care for people continuing after a time of danger.",
+      "prayer": "",
+      "heart": "",
+      "alt": "A mature gray-haired Nicholas leaves a stone arch with an adult neighbor, illustrating the tradition of release from prison."
+    },
+    {
+      "id": "bk-nicholas-p07",
+      "title": "Basileos comes home",
+      "body": "Another old story follows a boy called Basileos. He had been taken from Myra and forced to serve a ruler far from home. His work included carrying the ruler's golden cup.\n\nWhile his parents prayed for him, the story says Nicholas appeared to the boy. Basileos was brought home, still carrying the cup. This is a miracle story handed down in devotion to Nicholas. It helped people remember him as a friend of children far from safety and home.",
+      "prayer": "",
+      "heart": "",
+      "alt": "Basileos holds a golden cup beside his parents and Nicholas, illustrating a posthumous devotional miracle story, not a documented historical encounter."
+    },
+    {
+      "id": "bk-nicholas-p08",
+      "title": "Remembered in Myra",
+      "body": "Nicholas died in Myra. The Church remembers him on December the sixth, although the early accounts do not agree on the year of his death. His burial place became a place of pilgrimage. Pilgrims are people who make a journey to pray.\n\nThe bishop could no longer walk through his town. But stories of his generosity continued to travel. Families told them to children, who grew up and told them again.",
+      "prayer": "",
+      "heart": "",
+      "alt": "An unoccupied stone memorial with a cross, an imaginative scene of remembrance, not a reconstruction of Nicholas's tomb."
+    },
+    {
+      "id": "bk-nicholas-p09",
+      "title": "Across the sea to Bari",
+      "body": "In the year 1087, men from Bari took Nicholas's remains from Myra to Italy. They were later placed in a new church in Bari. That is why he is also called Saint Nicholas of Bari.\n\nFarther north, his feast became a day for giving children gifts. Shoes or stockings were left out overnight. Those customs helped shape the later Santa Claus tradition. Behind the changing customs, the old story still holds a small bag at a window: help offered without a crowd watching.",
+      "prayer": "",
+      "heart": "",
+      "alt": "An imaginative Bari waterfront church, a boat, a shoe and a gift symbolize the spread of devotion, not a reconstruction of the 1087 transfer."
+    },
+    {
+      "id": "bk-nicholas-p10",
+      "title": "A thoughtful kindness",
+      "body": "What makes a gift thoughtful, even when nobody applauds?\n\nRead Matthew chapter six, verses one through four, with a parent or caregiver. In this passage Jesus teaches about giving without showing off. That is a paraphrase of His teaching, and it connects with Nicholas's hidden gift.\n\nToday, choose a small kindness with your caregiver. You could help put something away without asking for praise. You never need to hide a gift, a worry, or someone else's request from a trusted grown-up.\n\nGod of generosity, help us notice who needs care. Saint Nicholas, pray for us as we learn to give with love. Amen.",
+      "prayer": "",
+      "heart": "",
+      "alt": "A present-day child and caregiver fold blankets together as a quiet act of kindness."
+    }
+  ]
+}

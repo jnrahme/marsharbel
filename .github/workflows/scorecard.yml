@@ -1,0 +1,54 @@
+name: OpenSSF Scorecard
+
+# Weekly supply-chain scan. No pull_request trigger. The action rejects every
+# ref except the repository default branch, so a schedule or dispatch on any
+# other branch is skipped instead of failing. This repo's default branch is
+# main. The file arrives through stage; the weekly run starts once main has it.
+# publish_results is false: no OIDC token and no Scorecard API publish.
+# Results go to the job summary and a SARIF artifact, not to code scanning.
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  scorecard:
+    name: OpenSSF Scorecard
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Run analysis
+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: false
+
+      - name: Summarize
+        if: always()
+        run: python3 scripts/ci/scorecard_summary.py results.sarif
+
+      - name: Upload SARIF
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: scorecard-sarif
+          path: results.sarif
+          if-no-files-found: ignore
+          retention-days: 14

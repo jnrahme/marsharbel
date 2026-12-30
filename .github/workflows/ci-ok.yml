@@ -1,0 +1,61 @@
+name: CI OK
+
+# Publishes the commit status context ci-ok. The job is named ci-ok-eval so
+# its check run does not collide with that context.
+#
+# pull_request and merge_group do not run this file. A job here used to sit
+# on a runner and poll for up to 90 minutes, and one of those per open pull
+# request filled the runner pool. The workflows that produce the required
+# checks post ci-ok when they finish and exit. workflow_run is read from the
+# default branch (main). This copy stays one-shot for the day it is that
+# branch, and for a manual dispatch. It reads the checks once and exits.
+# A required check that failed or was cancelled is failure. A context that
+# is still open is pending. Success is only when every required check has
+# completed successfully.
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["QA", "Browser quality", "Dead Code Check", "Fast gates"]
+    types: [completed]
+
+# One group per evaluated SHA, shared with the reporters in the producing
+# workflows. cancel-in-progress stays false so a later pass waits and sees
+# the earlier one finished, instead of cancelling it. github.sha on
+# workflow_run is the default branch, so the group key is the head SHA.
+concurrency:
+  group: ci-ok-${{ github.event.workflow_run.head_sha || github.sha }}
+  cancel-in-progress: false
+
+permissions:
+  checks: read
+  contents: read
+
+jobs:
+  ci-ok-eval:
+    name: ci-ok-eval
+    # Fork workflow_run completions carry the fork's head SHA. Do not publish
+    # a status for a repository that is not this one.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      checks: read
+      contents: read
+      statuses: write
+    steps:
+      - name: Checkout required-check list
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Publish ci-ok status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_OK_REPO: ${{ github.repository }}
+          CI_OK_EVENT: ${{ github.event_name }}
+          CI_OK_HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          CI_OK_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          CI_OK_TARGET_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 -u scripts/ci/ci_ok.py

@@ -1,0 +1,587 @@
+# Marsharbel lessons, corrections and rules
+
+Universal log for anyone working on [marsharbel.com](https://marsharbel.com): agents, Instinct, designers, marketers, and people. Read this before merch, site, rosary, or growth work. Follow the rules here. Joey's newer direct instruction wins if something here is older.
+
+This file does not replace the site repo's `AGENTS.md`, which remains the engineering rulebook and should be updated when a new hard engineering rule lands. Instinct briefing technique stays in [instinct-playbook/lessons-log.md](instinct-playbook/lessons-log.md). Merch print-file application detail is in [merch-print-files-v5/APPLY.md](merch-print-files-v5/APPLY.md).
+
+**No secrets.** Never add passwords, codes, tokens, keys, recovery phrases, or sign-in links to this file, the vault, chat, or the public repo.
+
+Dates and times are America/New_York (ET) unless a source says otherwise.
+
+Sources used to compile this file (24 Nov 2026): Joey's standing rules in durable memory (`/bot/rules`, `/bot/workstream/marsharbel-task-board`, `/bot/organization/marsharbel`); the Marsharbel.com CEO conversation and WhatsApp Messenger relays of Joey's and Instinct's corrections; this vault (`Projects/Marsharbel.md`, `task-board/board.md`, `growth-log.md`, `instinct-playbook/lessons-log.md`, merch audits and APPLY.md, `Decisions/2026-09-21 Marsharbel site.md`); and the site repo `AGENTS.md`. Nothing here was invented. Where a later instruction supersedes an earlier one, the later one is marked.
+
+Structured copy for the self-heal runs (repeat counts, search, brief snippets): [lessons-db/](lessons-db/README.md). Record each new mistake there too with `lessons.py add`, or bump a repeat with `lessons.py seen`.
+
+## How to append
+
+1. Run `git pull --rebase` in `jnrahme/joey-projects-vault` first.
+2. **New or changed rule:** add or edit a bullet in the matching section (Hard, Process, Store and merch, or Content). Note the date and who decided it (usually Joey). If it supersedes an older bullet, say so in that bullet and leave a short pointer rather than deleting history.
+3. **New mistake or correction:** append one row to the table in section 5, at the bottom. Columns: Date | What went wrong | Correction | Rule that prevents it repeating. Keep it factual and short. Point at the rule in sections 1–4 when one exists.
+4. Do not invent numbers, outcomes, or rules. If something is still an open question for Joey, say so. Do not record secrets.
+5. Commit and push to the vault `main` branch. Also copy the updated file to `/workspace/marsharbel-lessons/LESSONS.md` so it can be added to the `jnrahme/marsharbel` repo (for example under `docs/`). If the engineering rule is new, update the site repo `AGENTS.md` in the same change set when you are working in that repo.
+
+---
+
+## 1. Hard rules
+
+What never to do, and what stays Joey's call.
+
+1. **Joey decides:** money, payments, cards, spending, agreements, sharing or using credentials, security settings, making the Shopify store public, product or file deletions he has not already approved, and other irreversible steps. Standing since he named a Marsharbel CEO on 10 Nov 2026, restated 11 Nov and 14 Nov (standing permission to brief Instinct as Joey does not cover these).
+2. **Never** enable real payments, remove the store password, publish a store theme, spend money, or enter card information. The merch store (`marsharbel-test`) stays password-protected, Draft/test only, with no real payments until Joey approves release (standing, 10–12 Nov 2026). Leave product status and prices unchanged unless he says otherwise.
+3. **Do not** let Instinct, or anyone else, reset the Shopify store password.
+4. **Never** put passwords, codes, keys, or tokens in chat, in this vault, or in the public `jnrahme/marsharbel` repo. The repo has been public since 24 Sep 2026. Vault notes may name a credential's purpose, not its value.
+5. **Never** complete Google "Verify it's you" / sign-in prompts, and never send "ready" or otherwise approve those prompts for Joey. If YouTube Studio or another Google surface asks him to confirm on his phone, wait for him.
+6. **Do not** open WhatsApp Web to talk to Instinct. Instinct briefs go through the WhatsApp Messenger teammate, as Joey, and those sends need his approval on the exact message. An expired approval card is final: do not retry or reword it.
+7. **Do not invent numbers.** Name the metric exactly (for example GA4 users vs sessions vs "daily users"), the date range, and the time zone, and say who measured it. Instinct "est." impact figures are judgment, not measured results (growth log, 20 Nov 2026). If you do not have a fresh export, say so.
+8. **Verify, then announce** (Joey, after the 12 Oct 2026 Arabic-pages incident). Never say "live", "done", or "public", and never send a link, until the exact thing being shared has been checked and works. Applies to site pages, merch, rosary videos, and status reports.
+9. **Do not claim** an external or native-speaker review took place if it did not (site repo `AGENTS.md`, editorial review).
+10. **Stop all coding and new code briefs** (your own and Instinct's) once Joey's weekly usage reaches 90%. Check usage before heavy work (Joey, 16 Nov 2026).
+11. **Paperclip board auth recovery is declined.** Do not run it. Track work on Instinct's side and in this vault until Joey says otherwise (Joey, 23 Nov 2026).
+12. **Rosary cadence** (Joey, Dec 15, 2026, replaces the old never-pause rule): daily uploads are paused; the rosary restarts weekly (Private by Dec 23, Public Sun Dec 27 after the compliance gate and Joey's approval) once the weekly upgrade lands. Reason: 50 near-identical daily videos risked YouTube's repetitive-content rules.
+13. **Language integrity** (hard rule, Joey, 12 Oct 2026, after the Arabic switcher incident): every new page ships in every language in the same release; localized pages must stay linked and structurally mirrored; any locale change gets a language-switcher and hreflang check before it is announced.
+14. **Do not delete published URLs.** Deploys are throttled and must never wholesale overwrite or delete existing site files (Joey, 21 Sep 2026, after a manual upload took core files offline). Product deletions in the store also stay with Joey until he approves a specific delete.
+15. **Do not add frameworks, new subdomains, or a second language control** unless Joey explicitly asks (site repo `AGENTS.md`). Keep the site simple. The existing top language selector is the one control on app pages.
+
+---
+
+## 2. Process rules
+
+1. **North Star** (Joey, 19 Nov 2026, 11:19 PM): 1,000+ real human visitors a day (GA4) and Google page 1 for Saint Charbel searches. Instinct runs a daily growth check; the CEO does a live-site check; at least 10 growth tasks stay in progress; stuck work gets unblocked; work is logged on the [task board](task-board/board.md) and in [growth-log.md](growth-log.md).
+2. **PRs go into `stage`.** Never push directly to `stage` or `main`. Cut a branch from the latest `stage`, open a PR, run the full QA gate, merge only when CI is green (standing since 24 Sep 2026; auto-merge on green CI is allowed without a further check with Joey, 11 Nov 2026, 11:45 AM). `stage` is production: a merge to `stage` deploys marsharbel.com. `main` is updated only by stage-to-main promote PRs. Do not treat `main` or the #559 promotion PR as the live source; see process rule 17.
+3. **No-breakage rule** (Joey; wording used in briefs and restated in this work): before pushing anything live, run the full test suite and a quick smoke check of the main pages (home, saint pages, and any prayer or devotion pages, in the languages that exist, switcher included) to confirm nothing broke. If any test fails or a page errors, do not push — report what failed instead. Only push when everything passes. Merge only on green CI.
+4. **Rendered review before done** (Joey, 27 Sep 2026; site repo `AGENTS.md`). CI green is a precondition, not the gate. Open the affected pages in a browser on desktop and phone. HTTP 200 and tests alone have shipped unstyled pages. If no browser is available, the work waits. Verify live after every merge. If something broke, roll back and report; do not hot-patch live files outside the merge flow.
+5. **Auto-merge on green, pause on red** (replaced "one merge at a time" on 25 Nov 2026 with the throughput brief; Joey's 8:40 PM rule: always send to Instinct and decide nonstop). Up to 3 PRs in flight this week, 5 from Dec 2. After each deploy, check the changed URLs live. If stage QA or a Hostinger deploy goes red, pause all merges until it's fixed forward. Never stack merges on red.
+6. **Spec-driven site work:** each change has a written spec with success criteria and ships as a PR into `stage` that must pass CI before merge (11 Nov 2026).
+7. **Every brief gets a board row** (Joey, 19 Nov 2026) in `Projects/Marsharbel/task-board/board.md`: date sent, owner, task, priority, status (`sent` / `in progress` / `completed` / `dropped`), date completed, notes and links. Grouped by week starting Monday, ET. Update the row as replies come in. The same rule covers Instinct, Designer, Marketing, and CEO research.
+8. **Make sure assets actually reach Instinct** (Joey, 20 Nov 2026). Send the files, upload them where they need to go, or share them through Joey's email that Instinct can read. Do not stop at describing them.
+9. **Finished work only when showing Joey.** No Shopify "Example product" tiles, stock photos, empty spots, or other placeholders (Joey, 20 Nov 2026). Proof before done: PR links, live URLs, desktop and phone screenshots, per-item status.
+10. **Take charge of steps that do not need Joey** (Joey, 11 Nov 2026), including confirmations, admin setup that is already authorized, and chasing Instinct. Message him only for things that require him or that he truly needs to understand (Joey, 20 Nov 2026). Standing permission (14 Nov 2026, 1:55 PM): speak to Instinct as Joey and get the work done; money, credentials, and going public still need him.
+11. **When work stalls, get Instinct to unblock itself through proper prompting** (Joey, 25 Nov 2026; replaces the 24 Nov rule to unblock with your own development power). Send Instinct a clear brief: context, the exact blocker, concrete steps, pre-approved routine actions, and acceptance criteria. Do not take over the build work with cloud agents. Keep this log where any agent or person working on the app can read it (the vault and the repo).
+12. **Instinct briefs** follow the current rules in [instinct-playbook/lessons-log.md](instinct-playbook/lessons-log.md) (v2, 19 Nov 2026): priority label and one job per item; exact metric definitions; a list of what not to touch; pre-approve routine steps so work does not stall; say which brief supersedes which; measurable specs (inches, colors, URLs), not adjectives; product-type layout rules; ask for the exact blocker in words; one end-of-day report per daily job; every review gate names who clears it and how (no ownerless "Scrum" or native-speaker gates); reuse pipelines and assets instead of rebuilding by hand each day.
+13. **PR-specific holds (as of 23–24 Nov 2026):** do not merge #947 until its review caveats are resolved, CI is green on the exact head that was reviewed, and the full suite plus smoke check pass. Do not merge #939; once the Scope B PR exists, close #939 with a pointer to that PR.
+14. **Checkpoint work to an origin branch** at every milestone. Work must not exist only in scratch (a full storybook WIP was lost to a workspace wipe on 27 Sep 2026).
+15. **Keep the Marsharbel dashboard "Work in progress" section current** whenever a brief is sent or status changes, and on every routine run (Joey, 19 Nov 2026, 11:20 PM).
+16. **Growth is judged on GA4 and Search Console outcomes**, not on how many items shipped (Joey, 17 Oct 2026). Shipping target: **40+ merged PRs a day into `stage`** (Joey, 25 Nov 2026, 9:38 AM; supersedes the 16 Nov target of 20). Only real, small, single-purpose PRs count; no churn or split-up changes to pad the count. The target never overrides the no-breakage, green-CI, language-integrity, or Joey-only rules. Operating plan: [throughput-plan.md](throughput-plan.md).
+17. **Every merge into `stage` is a live push** (verified 24 Nov 2026). marsharbel.com is served from the `stage` branch by Hostinger sync; stage merges of #948 appeared live within minutes. Do not treat `main` or the #559 stage-to-main promotion PR as what is live. As of 24 Nov 2026, `main` was 423 commits behind and is not the live source. The full test suite and an all-language smoke check must pass before any merge to `stage`. See also process rules 2 and 3.
+
+---
+
+## 3. Store and merch design rules
+
+The test store stays password-on and unpublished. Apply these before any product is shown to Joey or left in the catalog. Every product must pass a measured check (true-scale mockups, readable text, matching CREAM and INK files) before he sees it (Joey, 20 Nov 2026: "pay attention to all the details and get this done right on all the merchandise").
+
+### Placement
+
+- **NOVHEM back** (Joey, 16 Nov 2026, tightened 20 Nov after the merch audit): back art is at most 12×12 in (12 in wide, centered, top about 4 in below the back collar seam), inside Printful's 12×16 back area. Do not use the "large 15×18" placement, which shrinks sizes M and below. No bottom captions, no MARSHARBEL.COM footers, rest of the back clean. This applies to current and future shirts.
+- **Drop tees, measured Printful setting** (Joey, 22 Nov 2026, after checking the 4:16 PM sheets): keep the placement that already matched By His Wounds and He Is Risen, **3.3 in from the top of the print area**, 12 in wide. Instinct had offered to move it to a literal 4 in; Joey kept 3.3 in so the drop line matches those tees.
+- **Front A:** 4 in wide left-chest mark (cross + MARSHARBEL). Top 3 in below the front collar seam; center 4 in toward the wearer's left of the center line (Joey, 20 Nov 2026, 12:08 PM).
+- **Front B:** 9 in wide centered lockup with the verse reference, top 3 in below the front collar seam. Both fronts stay offered; the lockup does not replace the chest mark (Joey, 20 Nov 2026, restated when live products were discussed).
+- **Zip hoodie and crew left-chest mark:** 3.6 in wide, fully on the left chest panel, clear of the zipper (passed 22 Nov 2026; 3.6 in matches the hoodie and crew, rather than a literal 4 in on the zip).
+- **Zips stay Black only** for now; no new zip colors (Joey, 22 Nov 2026).
+- Tee sleeve: centered in Printful's 4×3.5 in sleeve area. Hoodie sleeve: long vertical MARSHARBEL stack in the 3×12 in sleeve area. Inside label (tee): logo only, centered in the 3×3 in area.
+- Check mockups at XS, M, and 5XL for each color.
+
+### Ink and color
+
+- **Black / INK art** on White, Ash, Natural, and Sand.
+- **Cream ink only** on dark garments (black, navy, charcoal, forest, and other darks).
+- Do not apply the optional two-colour Sand (`SAND-FIX-A`) files unless Joey approves them. His rule is black ink on Sand (APPLY.md).
+- Print files should be 300 DPI, true alpha, no edge halos, and no semi-transparent fades (partial alpha prints as haze on DTG). Isolated dots below the print-floor should be grown before a file is applied (merch DTG audit, 22 Nov 2026).
+
+### Galleries
+
+- Show **back, then front**, for each color.
+- **Group by color** (all of color A's images, then all of color B's), and link each variant to its own color's photos (Joey, 20 Nov 2026).
+- Open with the printed side, never a blank side (Joey, 20 Nov 2026).
+- **No side views.** Instinct began removing them from every color and every later build on 22 Nov 2026; keep galleries to one back and one front per color unless Joey asks for more. Drop only exact duplicates.
+
+### Art and copy
+
+- **Joey rejects AI-looking merch art** ("AI slop") on tees, mugs, and totes (14–17 Nov 2026 and the 20 Nov audit). New work may use a tattoo / pencil-sketch / crosshatched ink look as a style guide only, not a copy of someone else's drawing.
+- **Keep the original Jesus Saves face** exactly as it is. Do not swap faces. Do not use Dürer, "peaceful" face options, or other face-option files (APPLY.md; Joey, 20–22 Nov 2026). An earlier 20 Nov note that he preferred a peaceful public-domain Christ after rejecting a tortured-looking face is superseded for Jesus Saves by this keep-the-original rule.
+- **No captions or footers on the art.**
+- Scripture must be a standard translation, checked word for word: cite **1 Peter 1:18-19** (not 1:19 alone); Iron Sharpens Iron uses a standard rendering (for example NIV/NASB/NABRE "one person sharpens another"), not The Message's "one friend sharpens another"; **WITH HIS STRIPES** for the KJV Isaiah 53:5 design (20 Nov 2026 audit and Joey's "fix all of them").
+- Liked references: black streetwear designs A Pray For Us and B Saint Charbel Back (halftone face). Design C Heart of Annaya was rejected (14–17 Nov 2026).
+- Saint Benedict Medal: apply **v2** (12×12 back), not v1. The Iron Sharpens Iron alternate "as one friend" files are reference only; do not apply unless asked (APPLY.md).
+- Live backs A, B, J1, and J2 are dark-garment (CREAM) only in the v5 set; there is no light-garment INK file for those four. Live D has both.
+- Homepage and catalog: keep the layout, fill every section with real Marsharbel products, art, and Saint Charbel copy. No empty spots or stock photos, still on the draft/password theme (Joey, 20 Nov 2026, ~12:46–12:50 PM).
+- Show apparel, mugs, totes, and tumblers in ways that fit the product type (do not hang a mug on a shirt rail).
+
+---
+
+## 4. Content rules
+
+Rosary, prayers, saints, accuracy, and AI.
+
+### Accuracy and sources
+
+- Re-derive factual claims from primary sources before shipping (Holy See, UNESCO, and other cited sources). Do not ship claims from memory or from competitor sites (site repo `AGENTS.md`).
+- Original content only: nothing copied from competitors, no thin or AI-looking pages.
+- Use "Letters", never "testimonials".
+- Journalist-quality pages: images, videos, links, references. Pictures on every page.
+- Keep the site's independent status clear, and distinguish original devotions from traditional or official texts.
+- Do not invent traffic, ranking, or inventory numbers. Quote the export and its dates.
+
+### AI and images
+
+- **Content pages:** real photos from referenced sources, with rights recorded. Never generated or animated images on content pages. Storybook art is the one exception: painterly illustration (Joey, standing, site repo `AGENTS.md`).
+- **No thin or AI-looking pages.** Merch follows the same bar (section 3).
+- Licensed images and type-led motion only when a social post is briefed; no AI faces or AI art of the saint (brief to Instinct, 20 Nov 2026).
+- Outreach follows Joey's godly-outreach voice (research the recipient, warm, humble, scripture-true, humanized, signed "In Christ, Joey Rahme"). **The gallery/AI line stays out** of those drafts (project page operating conventions, 4 Oct 2026).
+- This log does not record a standing requirement to add a public "AI disclosure" label on pages. The standing rule is not to ship generated images or AI-looking merch and pages in the first place. If Joey later requires a disclosure line, add it here and in `AGENTS.md`.
+
+### Languages, prayers, and saints
+
+- Translations mirror the English page exactly; only the text changes. Every new or changed user-facing string lives under `locales/<language>/` with a stable message ID. Published pages must not silently fall back to English or machine translation to hide missing catalog text. Do not replace real translations with English copied into every locale. Validate meaning, not only structure (site repo `AGENTS.md`).
+- Language-switcher and hreflang checks before announcing any locale change (section 1).
+- Delete no URLs. The `/prayers` 301 and similar redirects ship as their own PRs, with the no-breakage gate.
+- Saint of the Day cards need the language checks for every published locale before merge (for example the 24 Nov 2026 Saint Catherine card: all 11 language checks passed, then the full suite before the PR).
+- Storybooks: scripts from primary sources; no miracle promises; reported experiences framed as reported; composite scenes flagged as composite. Each book needs English narration and must pass the source and Bible-reference gates before it is treated as finished (Joey correction, 22 Nov 2026). Every storybook ends with a "Points of reflection" outro (3–5 points). Checkpoint to origin as the book is built.
+
+### Daily rosary (YouTube, Marsharbel channel)
+
+- Daily uploads paused Dec 15, 2026 by Joey; weekly edition replaces them (see hard rule 12).
+- Keep the weekly profile off by default. The dates above are targets, not approval to upload, publish, edit existing videos or change YouTube settings.
+- Upload **Private** first, wait for copyright checks to come back clean, then set **Public**. Do not upload a packet that has failed its check.
+- Do not trash a Drive packet until that date's video is confirmed Public.
+- Do not re-upload a video that is already Public.
+- Do not claim a day's rosary is missing, red, or unpublished without opening the live channel. Status must be verified (see the 23 Nov 2026 entry in section 5).
+- Hold or replace packets with known defects, including a smeared closing card (original Nov 24, Nov 27, and Dec 1 English packets; use the corrected 23 Nov 6:47 PM packets) and the "we meditating" line in the concluding prayer (Dec 13, 14, and 15). If a defective version was already scheduled, set it to Private until the fixed version replaces it.
+- Other recorded defects that blocked publish: the Nov 22 English master briefly showed the Nov 18 Saint Odo card; the Nov 23 English closing Versicle and Response was doubled; Arabic had a Creed text error and, at one point, a missing saint opening. Each had to pass its repair check before going public.
+- Arabic packets may be uploaded to the same Marsharbel channel (Joey, 24 Nov 2026). Leave later Arabic packets in Drive for the morning upload if Instinct's YouTube picker fails; do not require Joey to upload them himself unless he chooses to.
+
+---
+
+## 5. Dated mistakes log
+
+Append new rows at the bottom. Dates are ET.
+
+| Date | What went wrong | Correction | Rule that prevents it repeating |
+|---|---|---|---|
+| 2026-09-21 | A manual Hostinger upload took core site files offline. Files from earlier commits had never reached the server, and a stale "all fine" report made it worse. | Joey set deploy rules: a deploy is not done until a full-site crawl against the repo passes; run the full QA gate before reporting done; never wholesale overwrite or delete existing files; a reported visual problem gets a top-to-bottom pass; verify a fresh `stage` pull and the live server before asserting the site is fine. `stage` later became the working branch, with PR + green-QA merges. | Hard rule 14; process rules 2–5; verify-then-announce (hard rule 8). See `Decisions/2026-09-21 Marsharbel site.md`. |
+| 2026-09-22 | Extra language menus were added when the app already had a language selector at the top. Joey did not want the additional menus. | Keep a single language control (`#sc-language-select`) on existing app pages. Reuse existing UI; do not add a second control for the same purpose. Add a regression check when fixing a duplicate control. | Hard rule 15; site repo `AGENTS.md` "reuse existing controls". |
+| 2026-09-27 | A hub shipped unstyled while returning HTTP 200. Test-only verification was treated as enough. | Nothing merges, deploys, or is reported done without a rendered review on desktop and phone. CI green is a precondition, not the gate. | Process rule 4 (golden rule). |
+| 2026-09-27 | A full storybook's work-in-progress existed only in scratch and was lost to a workspace wipe. | Checkpoint production work to an origin branch at every milestone. | Process rule 14. |
+| 2026-10-10 | Hostinger git-integration and a manual deploy raced, after merges were stacked. | One merge at a time: confirm live, then the next. After every merge, wait for the git-integration sync before a TUS deploy. Pause on red. | Process rule 5. |
+| 2026-10-12 | Arabic pages were reachable by direct URL but not from the language switcher. An announcement went out with a wrong link. | Language-integrity hard rule: ship every language together, keep switcher and hreflang working, and never announce until the exact link and switcher path are verified. | Hard rules 8 and 13. |
+| 2026-11-10 | An unbounded `pip install beautifulsoup4` pulled SoupSieve 4.0, which changed selectors and broke QA parsers that need the reviewed 2.10 behavior. | Install QA dependencies with `pip install -r scripts/qa/requirements.txt`. Dependency upgrades need explicit compatibility tests. | Site repo `AGENTS.md`, "QA parser reproducibility". |
+| 2026-11-14 to 16 | Instinct's back-print tees came back too tall, with bottom captions, not Joey's placement. | Give exact measurements in every brief: top about 4 in below the collar, 12 in wide, centered, no captions. Later tightened to a 12×12 in maximum because Printful's back area starts near the collar. | Store placement (NOVHEM); Instinct brief rule 6 (measurable specs). |
+| 2026-11-16 | The 20 PRs-a-day shipping target stayed at about 1–3 PRs a day. | Break work into many small named PRs, track counts daily, and do not wait on ownerless review gates. The target still does not override no-breakage or green CI. | Process rules 12 and 16; Instinct brief rule 1. |
+| 2026-11-11 to 19 | Daily news and other handoffs stalled for days without a clear blocker. | Ask for the exact blocker (check, gate, reviewer, approval) before asking for a fix. | Instinct brief rule 9. |
+| 2026-11-18 to 19 | The daily English rosary sat unpublished waiting on Joey's yes for a YouTube re-verify. | Pre-approve routine steps. Only money, agreements, credentials, and going public stay with Joey. Do not complete Google sign-in prompts for him. | Instinct brief rule 4; hard rule 5. |
+| 2026-11-19 | A hanger-rail showroom went up fast, but the rail was choppy, a mug hung on a hanger, and products were not prominent. | Spell out how each product type is shown (apparel on the rail; mugs, totes, and tumblers in their own sections). | Store rules, product-type display; Instinct brief rule 7. |
+| 2026-11-19 | An older hanger-rail brief and a newer redesign were both in flight. | When a brief replaces an older one, say "this replaces X". | Instinct brief rule 5. |
+| 2026-11-19 | A 28-day GSC/GA4 export labeled total users as "daily users", and a script was added to Joey's private analytics repo without asking. Instinct flagged both itself. | Define metrics exactly, and say where files may and may not go. Do not invent or relabel numbers. | Hard rule 7; Instinct brief rules 2 and 3. |
+| 2026-11-19 | Language reviews were stuck for weeks on a "Scrum" or native sign-off that nobody gives, which contradicts `AGENTS.md`. | Never create a review gate with no owner. Every gate names who clears it and how. Joey's rule is: research sources and use best judgment; external reviewers are not a required gate. | Process rule 12; Instinct brief rule 19. |
+| 2026-11-20 | Front art sizing and placement on merch were wrong. Live backs sat about 1.4 in below the collar, chest logos were 2.4–3.0 in from center, several backs still had caption bars and MARSHARBEL.COM footers, and some files were taller than the 12×16 area with a 4 in drop. Joey said "fix all of them." | Recompose backs to at most 12×12 in at the NOVHEM drop; move chest marks to Front A (4 in) or Front B (9 in); strip captions and footers; measure before showing Joey. | Store placement rules; process rule 9. |
+| 2026-11-20 | Merch used an AI-generated, upscaled Christ face, and a tortured-looking face was shown. Joey rejects AI-looking art. Ink was also mismatched: cream on Ash and White (art disappears) and dark ink on a Black tote. | Do not put an AI face on any product. Match INK to light garments and cream to dark only. For Jesus Saves, keep the original face; do not swap it for a replacement. | Store art and ink rules. |
+| 2026-11-20 | Scripture on merch was wrong or loosely paraphrased: Covered By His Blood cited 1 Peter 1:19 only; Iron Sharpens Iron used The Message wording "as one friend sharpens another" while calling it the full verse. | Cite 1 Peter 1:18-19. Use a standard translation for Iron Sharpens Iron. Check verses word for word before a file is applied. | Store art and copy (scripture). |
+| 2026-11-20 | Semi-transparent pixels in new back files (about 4–22%) risked DTG haze. | Re-export CREAM and INK backs with a hard threshold or dither (target at or near 0% partial alpha). Confirm with the print-file verifier before applying. | Store ink and file-quality rules. |
+| 2026-11-21 | Light-garment INK backs dropped out the cross fill, leaving a broken outline (It Is Finished and others). | Rebuild the ink cross as a solid shape and audit every INK back against its cream twin before relinking. | Store ink rules; measured check before Joey sees a product. |
+| 2026-11-22 | Product galleries included side views, and some opened on a blank side (for example Peace in Prayer Classic Light Tee). | Galleries are back then front, grouped by color, printed side first, no side views. | Store gallery rules. |
+| 2026-11-22 | With His Stripes backs were not on the same drop as the other drop tees. Ave Maria zip fronts were blank. The Jesus Saves zip chest mark was clipped by the zipper so only part of MARSHARBEL showed. | Joey kept the 3.3 in-from-top placement that matches By His Wounds and He Is Risen. Zip fronts got a 3.6 in left-chest mark, clear of the zipper. Zips stay Black only. Deletes of damaged drafts wait for Joey. | Store placement, zip, and Joey-only deletion rules. |
+| 2026-11-22 | The Nov 22 English rosary master showed the Nov 18 Saint Odo card after the intro. The Arabic master had a Creed text error (and later a missing saint opening). The Nov 21 Facebook rosary promo was missed. | Hold the films until an independent check passes, then publish. Confirm the wrong card is gone and the Creed is fixed before sending public links. Do not announce a publish that has not been verified. | Content, rosary checks; hard rule 8. |
+| 2026-11-23 | The Nov 23 English rosary had a doubled closing Versicle and Response. Earlier English packets for Nov 24, Nov 27, and Dec 1 had a smeared closing card. Dec 13 (then 14 and 15) used the line "we meditating" in the concluding prayer. | Repair from existing audio, rerun the speech-to-text check, and post a corrected packet marked as fixed. Skip smeared originals; use the corrected 6:47 PM packets for those three dates. Do not upload Dec 13–15 until the "meditating" line is fixed; if a bad version was scheduled, set it to Private until it is replaced. | Content, rosary defect holds. |
+| 2026-11-23 | A four-job status check marked the rosary lane red, but the Nov 23 English video was already Public on the Marsharbel channel. | Verify the live video (or channel) before reporting rosary status. Do not invent or pass through an unchecked red/yellow/green. | Hard rules 7 and 8. |
+| 2026-11-22 to 24 | Messages to Instinct that needed Joey's approval expired unanswered (including a 23 Nov 8:16 PM daily check and later held replies). Retrying would have broken the approval rule. | Hold the exact draft. Do not resend or reword it unless Joey approves that send. An expired card is final. | Hard rule 6. |
+| 2026-11-24 | Assumed `main` (the #559 promotion PR) was what marsharbel.com serves. | Verified that the live site is served from the `stage` branch via Hostinger sync; stage merges of #948 appeared live within minutes. `main` was 423 commits behind and is not the live source. | Process rule 17: every merge into `stage` is a live push. The full test suite and an all-language smoke check must pass first. |
+| 2026-12-01 | `scripts/ci/prepush_regen.sh` in write mode rewrote `locales/en/saint-of-the-day-master-bindings.json` `sourceRevision` to the current HEAD even though the saint-of-the-day page was not part of the change. The same-page manifest then picked up that file's new hash. | Revert the bindings file and rebuild `same-page-manifest.js`. `python3 scripts/build_daily_saint.py --check` does not require `sourceRevision` to equal HEAD. | Do not commit a regen side effect that only restamps `sourceRevision` on an untouched family. |
+| 2026-12-01 | `node scripts/build-pages.mjs` write mode compared the served page after stripping the generated locale-nav, then wrote the built file without the `<!-- i18n-locale-nav:start -->` block. | Restore that block before hashing or committing: check the served file back out and reapply the text change, or run `python3 scripts/build-same-page-control.py`. | Never commit a page that `build-pages` wrote until the generated locale-nav is back on the file. |
+| 2026-12-02 | The Content API lane stalled for 11 days: the task agent holding it expired around Nov 21 without a handoff, and its last status said "blocked on Joey's two vault taps" even though the access it needed was already in the vault. Nobody noticed until Joey asked on Dec 2. | Main re-ran the access checks, found everything needed was available, and completed the work the same evening. Main now keeps a wake on every long task so an agent expiring surfaces within hours, and this lane runs as a never-expire assignment with an explicit continuation wake. | A "blocked on Joey" label must be re-verified against the vault before a task stalls on it; every long-running task gets a liveness wake so a silent expiry cannot hide a lane. |
+| 2026-12-03 | The VPS root SSH key (`paperclip-install-20260930`) was put into GitHub repo secrets (`VPS_SSH_KEY`, `VPS_SSH_KNOWN_HOSTS`) for about 64 minutes (7:30 to 8:34 AM ET), against Joey's rule that credentials stay on the server. Chain: the API served stale news because nothing pushed stage content to the VPS (only hand rsyncs after the lane's own merges). Asked to fix it and spec a permanent trigger, the Content API lane copied the repo's push-workflow deploy pattern, which needs an SSH credential in Actions. It ran `gh secret set` first, as a "reversible" prep step, before the design was reviewed, using its repo-admin token. The key it stored was the existing root admin key, not a scoped deploy key. No written rule existed in memory or the repo, and no CI check blocked a credential-shaped secret, so nothing stopped it. The lane reported it to Main within a minute and Joey vetoed it at 8:31 AM. | Replaced with a pull-cron on the VPS (anonymous fetch of public stage, no credentials in GitHub), deleted both secrets, removed the push workflow. Added `scripts/ci/check_no_deploy_secrets.py` as a required-on-every-PR workflow check, with tests, and a security doc. Rotation script prepared, not run. Actions logs and VPS auth log audited: key never printed, used only by the lane's own admin logins and one workflow run. | `docs/security/credentials-stay-on-server.md`; setting a repo secret for key material is a credential-placement decision that needs Joey's yes first, never a prep step. |
+| 2026-12-03 | Long-lived feature PR went conflicted and red after sibling merges. | Before rerunning CI or asking for merge, rebase on current stage and regenerate derived files; split route bundles so each PR can merge the same day. | Process rules 2–3; rebase + regen before merge. |
+| 2026-12-03 | A brief item was silently dropped without status. | Every brief item gets its own PR or an explicit blocked/deferred reply the same day; the end-of-day report lists each item as merged, open (PR #), or blocked (reason). | Process rule 12 (briefs); end-of-day report per item. |
+| 2026-12-04 | Post-merge regen bot PRs sit with zero CI checks. | Regenerate derived files inside the feature PR before merge (CI or pre-push), so stage never needs a bot regen PR; a bot PR with zero checks is a broken pipeline, not a queue item. | Process rules 2–3; regen inside the feature PR. |
+| 2026-12-04 | A batch PR added UI text to keyed-master pages without locale catalogs. | Before a batch PR adds any visible string, check whether each target page is a keyed master with locale catalogs; either ship reviewed translations for every locale in the same PR or pick non-keyed targets. Never open a PR you already know the i18n gate will reject. | Mandatory localization rule (AGENTS.md). |
+| 2026-12-04 | A protected-page change hit guards one at a time, costing hours in A/B round trips. | Before asking about a protected page, run every gate locally and send one question listing all guards and hashes the change would touch, with a recommended option; never touch reviewed_prayers.py or prayer-equivalence.json. | Hard rules (Joey-only); run every gate locally first. |
+| 2026-12-05 | Saint of the Day subpaths return HTTP 500 instead of 404. | Unknown URLs under any route prefix must return the 404 page, never 500; add a smoke assertion for a junk subpath per route family. | No-breakage rule; smoke check per route family. |
+| 2026-12-05 | The workflow half of a CI fix was left as a paste-ready patch for Joey. | Workflow and CI changes go in as normal PRs into stage like any other code. Hand Joey a patch only after a real, named permission error, and say which one. | Process rule 2 (PRs into stage). |
+| 2026-12-05 | The one-page-per-PR serial train caps merges near 25 a day. | Plan throughput from the merge cycle: keep at least 3 independent, non-overlapping PRs green and queued at all times, and treat CI wall time per PR as a metric to cut, so the train never idles behind one PR. | Process rule 16 (throughput target). |
+| 2026-12-05 | A Saint of the Day roll added a field the content schema rejects (#1076). | Any new key in content/*.json ships with its schema change in the same PR; run the content schema validation locally before opening the PR. Time-boxed content (SotD, rosary) rolls at least 3 days before the live window ends. | Content schema validation before PR. |
+| 2026-12-05 | Daily-prayer link PRs went red on the saint pillar heading guard (#1079, #1081). | Before a batch of per-page PRs, run the full local QA for one page first; when a guard blocks, fix the root page structure once instead of closing and moving on. | Full QA gate before a batch (AGENTS.md). |
+| 2026-12-15 | The film premiere header language switcher left every non-English choice on the English page. The film pages exist in all 12 languages, but they are not same-page manifest twins, so the resolver treated them as unavailable. PR #1274 did not retarget those links. | On a film premiere URL, send the switcher to that language's film page when `englishSources` records one, and to that language's published home only when it does not. Keep the separate `/saint-charbel-movie` English fallback alone. | Resolver regression in `scripts/tests/same_page_resolver.cjs`. |
+| 2026-12-15 | Christmas Week calendar PR #1281 stayed conflicted after stage moved. The same HTML file had gained the #1289 tap-target CSS. Taking the PR copy of that page would have dropped the CSS, and taking its sitemap and search index would have failed dispatch-gate freshness. | Insert only the calendar block into the current stage page, keep the stage CSS, and regenerate sitemap lastmod and the search index with `scripts/sitemap_lastmod.py` and `scripts/build-search-index.mjs`. | Process rules 2–3; 2026-12-03 lesson (rebase and regenerate before merge). |
+| 2026-12-28 | The production builder could not resolve the new gallery image list and would reuse the main gallery head for the archive. | Generate named fragments for each gallery and use one template per route. | Compare all served HTML with both builders and the legacy shop link off. |
+| 2026-12-28 | A fixed delay left the gallery camera turning during a phone tap on CI. The gallery links also pushed store.css past 12 KiB compressed. | Signal when the camera and projection reach the selected frame. Keep spring steps small when rendering is slow. Trim CSS commentary while preserving the rules. | Exercise a real tap and run the store download budget test before pushing. |
+
+## 2026-11-28: Briefs to Instinct were too granular
+- Mistake: CEO briefs gave Instinct numbered step-by-step checklists (e.g. Nov 28 9:35 PM next-moves message).
+- Correction (Joey): Instinct is an agentic system; give direction: goal, context, what done looks like, hard limits. Let it plan the steps.
+## 2026-11-29: Stale generated files failed the gate twice
+- AR movie (Nov 28) and AR healing route (Nov 29) both failed build-international.py --check on stale derived files (same-page-manifest.js, mirrored pages).
+- Fix: regenerate derived files as a standard step before every gate run; do not treat it as a per-page issue.
+## 2026-11-29: Environment reset wiped unpushed work again
+- A 6:37 PM ET reset destroyed the healing-route candidate, SOTD recovery bundle, George commit, and 8 Arabic route patches. Live site was unaffected. Storybook packages were restored from Drive.
+- Standing rule: push a PR or upload to Drive the moment a piece exists. Do not leave work only on the local machine.
+## 2026-12-24: One shared-nav link touches every reviewed header pin
+- Adding `Store` to `partials/primary-navigation.html` changed about 200 English pages, and many reviewed masters, twins and proofs pin those exact bytes.
+- Fix: keep every pin and catalog. `scripts/i18n/store_nav.py` removes only that exact line before a pin is compared, so any other header change still fails. Translated pages do not inherit the link.
+- Rule: for a shared-nav change, add an exact inverse and a test for it. Do not re-pin reviewed pages, and do not loosen a guard.
+- Also: add a newly public page to `tests/accessibility-gate.spec.js`. Doing so for `/store` caught a low-contrast active label.
+## 2026-12-25: A site-wide look change needs every page measured, not a sample
+- Mistake: the first redesign candidate passed on sampled pages, but cut News headlines on phones, cropped portraits and covered words when text was enlarged. The independent reviewer rejected it.
+- Fix: `scripts/qa/vigil_render_parity.cjs` compares words, links, pictures, focus and overflow on every page with the live baseline, and `scripts/qa/vigil_contrast.cjs` reads real pixels behind the words it can reach and names the ones it cannot. Run both at 1280 and 390 px, and the first also with 200% text at 320 and 1024 px, with and without JavaScript.
+- Rule: layout belongs in `styles.css`, which is there before the first paint. Layout that a script adds later makes the page jump.
+- Rule: a wide layout must depend on the text size, not only on the window width. A pinned (`sticky`) photograph must be released when the page becomes one column.
+- Also: after editing `styles.css`, regenerate `home.css` with `scripts/build-home-css.mjs`.
+- Rule: code that loads or compiles later must check again, right before it draws, whether it is still wanted. Settings can change in between.
+- Rule: run the quick checks and the project's own tests before the long page-by-page runs. They found faults in minutes that had already cost several long runs.
+- Rule: `overflow-x: clip` on `html` stops `body { overflow: hidden }` from locking the page behind a dialog. Put it on `body` alone.
+- Rule: a new look is for screens. Wrap it in `@media screen` and print a prayer page before release.
+- Rule: a test that blocks a script must also block the service worker, or it compares the new page with itself. Assert that the blocked state was reached.
+- Rule: run browser tests in every project of `playwright.config.cjs`. CI runs all five sizes, not only laptop and phone.
+- Rule: `|| exit 1` after every `[[ ]]` check in a shell script. The bash that macOS ships (3.2) does not stop on a failed `[[ ]]` under `set -e`, so such checks do nothing on a Mac.
+- Rule: run the pre-push hook on a Mac with `TMPDIR` set to a real folder. `/var` is a link there, and `seo_continuations.py` refuses proof files reached through a link.
+- Rule: set theme colors as variables on the container, not on its direct children. `main > .hero > p` missed the words of the Christmas week page, which sit one level deeper, and they were nearly invisible. Only the run over every page found it.
+- Rule: `scripts/qa/run_full_qa.sh` also runs plain browser scripts from `scripts/tests` (news card width, letter form, floating player and more). They are not part of `npx playwright test`. Run them before a release that changes the look, and note that a QA shard stops at its first failure, so later steps may hide more.
+## 2026-12-25: Six test files passed without running all their tests
+- Five files had test classes but no `unittest.main()` at the end, so a direct run passed with zero tests. In `test_no_node_modules_in_diff.py` the call sat in the middle, so 20 of its 26 tests never ran in QA.
+- Those 20 tests then showed that `scripts/ci/classify_sync_failure.sh` could not run on a Mac. It used `mapfile` and `head -n -1`, which bash 3.2 and BSD tools do not have. The script is fixed.
+- Rule: the `unittest.main()` block is the last thing in a test file, once. `scripts/qa/test_run_test_files.py` checks this for `scripts/qa` and `scripts/ci`.
+## 2026-12-25: A failed QA check did not stop its shard
+- `qa_step A && B` in `scripts/qa/run_full_qa.sh` hid a failure of A, because bash ignores `set -e` on the left side of `&&`. B ran in all eight shards. Six tests above the option parser also ran in every shard and on every `--list-steps`.
+- Fix: every check is one `qa_step` line of its own. `test_shard_manifest.py` refuses any other form and breaks a step on purpose to see the shard fail.
+
+## 2026-12-25: A floating header touches more than the header
+- Mistake: `:hover` and `:focus-within` inside `:is()` or `:not()` worked on every page but the homepages. PurgeCSS drops them when it builds `home.css`. Write such selectors out, and test a menu on `/` as well as on a content page.
+- Mistake: a page name such as `store-page` in `nav.js` brought that page's rules into `home.css`, because the purge step reads every word of the script. Let the stylesheet decide and let the script ask it.
+- Rule: a grid row of size `auto` may shrink to the `min-height` of its content and cut enlarged text. Use `max-content`.
+- Rule: late controls (search, language, Install App) need their room from the first paint, or the whole bar jumps. Measure layout shift with the scripts delayed.
+- Rule: the hidden spam field stood 10000 px to the left. On Arabic pages that made the page 10000 px wide, and phones showed the computer layout. Hide such a field in place.
+- Rule: Playwright's own click scrolls a page with `scroll-padding` before it presses a pinned bar. Press at the place of the button when the scroll position matters.
+- Mistake: a rule that pulls the sky up behind the bar looked right on every sample page. On `/daily-prayer` a link stands between the header and `main`, and the sky covered it. Fix: for every page, scroll to each link, button and field and ask `elementFromPoint` who is really there. Two minutes for all pages, and it needs no baseline.
+- Mistake: "every link is reachable" was proved by counting links. On a phone the word of a group only opens its list, and on 11 pages the list lacked the page of the word itself. Rule: a control that toggles is not a link. Prove that each address belongs to something that leads there.
+- Mistake: on 79 pages a link sits in a box of its own (`.enc-nav-item`), and long words ran over the next column of the menu. Rule: measure overlapping words, not only positions, sizes and page width.
+- Mistake: in an accordion, opening one list closed a longer one above, and the pressed word left the screen. Rule: hold the pressed word in place, then bring its list into view.
+- Rule: judge blurred glass only on a real graphics card (`channel: 'chromium'` with `--use-angle=metal --enable-gpu`). The headless shell draws `backdrop-filter` wrongly, so sharp words seem to shine through.
+- Rule: the engine of Safari can be used on every Mac without Xcode: `osascript -l JavaScript` can open a `WKWebView`, block all hosts but one with a content rule list, run a script in the page and save a picture. It showed that Safari drops a margin at the top of a column. Blur is missing in those pictures.
+- Rule: the guard for wording takes a key name such as `'Tab'` for a word. Compare `keyCode` instead.
+- Mistake: a menu page inside a `position: sticky` header locked the page with `overflow: hidden`, yet Tab scrolled the page behind to its top, and an older scroll handler then blurred the focus. Rule: remember the scroll position when a page-wide menu opens, put it back when it closes, and test with Tab after scrolling, not only with Escape at the top.
+- Rule: an old marker in the HTML can become visible in a new design. Five Arabic pages carried `aria-current="page"` on a wrong link, and the new menu marked two places. Ask first which link has the address of the page.
+- Rule: a guard that finds hidden words needs a list of what may be hidden and where it is found again, plus a check that the rule which opens it is still there. "It is hidden on purpose" is no proof.
+- Mistake: while a group of the menu moved, its `transform` made it the frame of the absolutely placed list inside it, and for a tenth of a second all pages stood as columns of single letters. No test and no still picture showed it. Rule: film every movement at a tenth of its speed (`Animation.setPlaybackRate`) and look at each picture. Move the words, never the box around a placed list.
+- Rule: small pictures without a caption (menu, icons) must come from sources that need no credit beside them. Look them up in `docs/seo/photo-rights-registry.md` and `docs/seo/bot-log/` before choosing by beauty.
+## 2026-12-25: A sheet must be looked at after it was scrolled, not only when it opens
+- Mistake: on computers the ivory ground of an opened store piece ended after one screen, and "Goes well with" stood on the dimmed page behind it. Every picture had been taken before scrolling.
+- Mistake: an entrance that moves a column (`transform`) made that column hold the buy bar, which belongs to the window. The bar jumped, and what was measured meanwhile was wrong. Beside a bar like that, let the column only fade in.
+- Fix: `tests/store.spec.js` opens three pieces and measures ground, bar and last row.
+## 2026-12-26: The tote in the bar, and what an outside verifier found
+- Mistake: in the open tote the title and the sum were fixed and the list stood between them. With letters of 200% on a small phone nothing was left for the list, and nobody could see what was in the tote. Rule: open every sheet with fixed parts at 200% letters on 360x740. A container query in `rem` knows when the middle has no room; then the whole sheet scrolls.
+- Mistake: "See everything" went one step back and stood on the piece that had been open before. Rule: count the steps in `history.state` and test every way into a sheet, also by address.
+- Rule: a light or a rest inside a frame loop follows the clock, not the number of pictures. GitHub draws about one picture a second without a graphics card, and a room stayed awake for more than a minute.
+- Mistake: two cart signs took turns, one in the bar and one beside the rooms. Three rounds of repairs found new moments with two signs or none: a jump to the top, larger letters, a turned phone, the keyboard in the bar. Rule: when two things may never be seen together, make them one thing. The bar with the one cart now stays in the store, and the names of the rooms leave.
+- Rule: test states with a seeded random walk (scroll, turn, letters, keyboard, menu, cart) and one plain sentence that must hold after every step. It found in seconds what lists of steps had missed.
+- Rule: GitHub compresses files a little larger than a Mac does. Leave 40 bytes below a size limit.
+
+## 2026-12-25: The homepage got a new order
+- The homepage is pinned by proofs that are older than its new order. `scripts/i18n/home_order.py` restores the old order byte for byte before any proof reads the page. See `docs/home-order.md`.
+- Rule: move a part of the homepage in `scripts/i18n/home_plans/order.txt` and in `src/pages/index.html` together, and commit before you build. The build compares every proof input with the last commit.
+- Rule: a sentence with a link is one catalog message, with the link as a name in braces. Pieces such as ", the" cannot be translated.
+- Rule: compare links, ids, pictures, headings and words with `scripts/qa/compare_home_order.py` before you say that nothing is lost.
+- Rule: when a card moves, read the heading and the sentence above its old place again. "Two ways in" stood above one card for a day. The heading now stands over both cards.
+- Rule: a test that waits for every picture has to open the folds first. Pictures in a closed fold load when it opens.
+- Rule: measure every homepage at 200% text, not only English, German and Arabic. Long words on one button pushed a whole form out of its card.
+- Rule: build the search index last, commit `same-page-manifest.js` after the second build, and only then run the checks.
+
+## 2026-12-25: The living sky of the homepage
+- Rule: when something moves behind the page, list every word that stands on the open background, not only the words of the opening. The notice of the Hindi and Thai homepages, a photo credit and the last title were missed at first, and the footer covered the space that was called free.
+- Rule: judge a moving shape as a grid of poses and directions, drawn with the real shaders. Single screenshots hid that the doves looked like gulls from the front.
+- 2026-12-25. Mistake: a pale veil over the homepage sky made the words readable, and hid the clouds from the owner ("I dont see the 3d cloud"). Rule: make words readable with darker ink and a deeper sky behind them, never with a layer over the picture. Then look at the picture itself.
+- 2026-12-25. Mistake: clouds that moved less than about 10 pixels a second were called animated; the owner saw no movement. Rule: measure movement in pixels per second on the screen. Below about 10 it is read as no movement; near things need 30 on a computer and 15 on a phone.
+- Mistake: near and far doves crossed on the screen for 45 to 85% of the time, and the report called it "a moment". They pushed each other apart in depth only. Rule: measure overlap as the visitor sees it, on the screen, over minutes of flight, before calling anything rare.
+- Mistake: the clouds were judged in films and in calm pictures, and a woven pattern in motion was reported as gone. Rule: take sharp single pictures while the page scrolls at 500, 1000 and 2000 pixels a second, while it arrives, and with the frame rate held to 30.
+- Mistake: the chain of the rosary divided one time step by the last one. The last step before a rest is almost zero, so in 6% of the rests it jumped, once with the cross thrown to the top. Rule: limit every ratio of two time steps, and test with a last step of 0.000001 seconds.
+- Mistake: whole numbers in a fragment shader were used without `precision highp int`. The rule allows a phone to count in 16 bits then, and the clouds would be gone. A Mac never shows this. Rule: write both precision lines at the top of every shader.
+- Rule: when fewer points make no frame shorter, the browser keeps the pace, not the card (a phone that saves its battery). Go back to the fine picture and stop lowering.
+- Rule: a check for free margins includes the footer, the widths just above and below each media query, a phone held sideways, and text at 150 and 200%.
+- Rule: a decoration that takes fingers must let them through when the page is enlarged with two fingers. `touch-action: pan-y` blocks every sideways movement there.
+- Rule: where something may move into its place, measure that place again when the movement has ended.
+
+## 2026-12-25: Finishing the opening with rosary and doves
+- Mistake: the doves followed one circle and were faded out near words and beads. Half of what a visitor saw were ghosts, and on one computer size no dove was in sight a quarter of the time. Rule: choose a way that is free before anything sets out. Fading is only a safety net. Measure how often something is in sight, how large it is and how much of the time it is half faded, on every screen size, before tuning by eye.
+- Rule: a search that improves random ideas needs a high price for "nowhere". A way outside the picture touches nothing, so it looked almost perfect and trapped the search.
+- Rule: something that a hand or a scroll pushes aside must be judged at the place where it really is, not at its planned place. A test with a chasing hand found this.
+- Mistake: the first screen was composed for the full height of a telephone. When a page opens, a phone shows its own bars: an iPhone of 390x844 shows 664. Rule: compose the first screen with `svh`, and test 390x664 and 360x640 like the nominal sizes.
+- Mistake: words were made smaller to win room, down to 12 px in Hindi and Thai, against the contract. Rule: win room by moving a second group below the fold, not by shrinking type.
+- Rule: a fixed bar cuts whatever language happens to end there. Let the first group end above the bar by construction (an empty grid box that spans its rows; rows of size `max-content`), and check every language for cut lines.
+- Rule: a thing that is painted by the stylesheet and later drawn by a script needs one source for its place. The two suns were up to 50 px apart until the script read the place from the stylesheet.
+
+## 2026-12-26: Two teams changed the same opening
+- Mistake: two teams took the same decision numbers and requirement numbers (R90 to R92) on two branches. Rule: give each branch its own range of numbers before it starts.
+- Mistake: after the merge the sky was missing and nothing said so. Both sides had declared the same variable in one shader; the text merged cleanly, the shader did not compile, and the still picture stood in for it. Rule: after merging shader code, look for the canvas itself on a real graphics card before judging anything else.
+- Mistake: when one job could not be done, it was tried again at once and blocked every other one: no dove at all flew on small phones. Rule: every retry needs a waiting time, and the thing that may fail must not stand in front of the queue.
+- Rule: plan the rare great thing first and let the small ones find their ways around its future, not only around its present place.
+- Rule: something that waits behind the scene must be invisible until its scene opens. "Behind the page" was still in sight through the sky beside it.
+
+## 2026-12-25: Lessons from the cave scene
+- `Math.hypot` is several times slower than `Math.sqrt(x*x+y*y+z*z)`. Replacing it halved the time to build the models.
+- Free space added above someone who has scrolled past counts as a large layout shift, even when `scrollTo` or the browser keeps their line. Add space only below the window.
+- Declare `precision highp sampler2D;` in shaders that read depth or half-float pictures. The default is low precision on phones.
+- When candidates are skipped by distance, the safety margin must be larger than everything that is carved later. Otherwise models get holes. A test counts the open edges.
+- One tint over a whole picture makes it look like an old photograph. Give each light its own color (gold sun, pale shade, amber flames) and let them meet on neutral stone.
+- `gl.getError()` right after the first picture waits for the graphics card to build its programs and blocked the page for up to 190 ms. Set a fence, ask `getSyncParameter` once per frame, and read the error when it is done. Draw the first picture step by step over several frames too: all steps at once stopped the whole page for 117 to 133 ms on a first visit. The card remembers programs, so measure with shaders it has never seen.
+- A glow in mist needs a wide core. With a narrow one the light itself shows as a floating ball, which nobody may see in a holy place.
+- Rule: `prefers-reduced-motion` styles of this site give every property a very short transition. A script that takes space back must switch the transition off for that moment, or it measures the old layout. The test for a page that is given back found it.
+- Rule: an observer that waits for an element from above never fires for a visitor who lands below it. Extend its margin upward as well.
+- Rule: look at every single frame of a short effect. The flash of a new flame was a star with four rays; on one tall candle in the dark it looked like a cross of light. It is round now.
+- Rule: a file that must stay under a size is cheaper to pack better than to cut. Letters shared between functions and a search for the best letters gave the candles 230 bytes, enough for a new scene.
+
+## 2026-12-25: Lessons from joining heaven, cave and candles
+- Correction: room above a reader need not count as a layout shift. Chromium counts it only when the page and its body both have `overflow-x: clip`, and for pages far away that clip their pictures. Lift one clip and make the far pages see-through for those few frames, and wait until the titles in view have finished their transitions.
+- On phones do not lift a clip while anything is wider than the window: the browser fits the window to it and `innerWidth` changes. Compare `document.body.scrollWidth` first. Ornaments with negative insets are the usual cause; limit them with `max(-9rem, 50% - 50vw)`.
+- A place that is measured once is wrong after the next change. The candles stood in front of the cave and on a heading, because the cave's room had opened later. Keep one list of the pages, compare the positions and not only the heights, and read it again in the same frame.
+- A canvas that is prepared unseen must also be unseen. The first test picture of 4 by 4 pixels was stretched over the whole window as a brown sheet. Set `display: none` until it is needed.
+- Work that takes half a second belongs on a thread of its own. The same file can be the worker: without a `document` it only answers messages. Keep the small steps for browsers without threads, and test both ways.
+- Timers of several WebGL canvases overlap and count waiting several times. To know what a whole picture costs, draw the same picture of all scenes many times, read back one pixel, and divide.
+- Two scenes match only when their stone, light and shade use the same colors. Measure pixels of both pictures side by side. Dark yellow looks green; let shadows go toward red brown.
+- A pattern like woven cloth on rock has two causes. Shade that is worked out per corner must start at the real place of the corner and not at its cell. And a small texture that repeats shows its repetition: turn it by another angle at every size.
+- A hole that widens upward without a limit cuts through things far away. The chimney of the cave opened windows in the cliff, and only the first pictures of the journey showed it. After every change of a shape look at the whole way again, not only at the place you worked on.
+- Curves through key places overshoot when the distances between them differ much. Give a place of rest twice, once as the end of the way in and once as the start of the way out.
+- Picture and mist of different sizes meet at edges. Read the depth a quarter of a pixel beside the corner, or the two passes choose different pixels and leave ghosts.
+- An attribute on `<html>` costs a new style for the whole page. Write it when it changes, never in every frame.
+
+## 2026-12-25: Lessons from the shore
+- A scene that tells the others something only when the page scrolls is not heard after a jump: the cave appears a moment later than the one scroll event. Tell the others when it appears.
+- Names of properties are shortened in `vigil-candles.js`. A test may read only names that are not in the list of the build script (`on`, `light`, `lean`, `flames` are safe; `seen` and `age` are not).
+- A translucent brown over bright clouds looks grey, and pure amber looks olive. Go from sand through a little amber to red brown.
+
+## 2026-12-26: The finished opening joins the journey
+- Mistake: after the merge a test read a field that no longer existed, behind `if (field)`, and a later route replaced its stand-in. It passed and checked nothing. Rule: a check must fail when the thing it looks at is missing, and after a merge break the code on purpose once to see the test fail.
+- Mistake: two doves that waited for the same gap were compared at times that never meet, so they flew in front of each other. Rule: things that start at one signal must be compared on the clock of that signal.
+- Rule: tell a flock where another scene begins in the same way as it is told about words. A closed place in one list was enough; no scene had to know the other.
+- Rule: writing the same value to an attribute of `<html>` again still wakes every observer. Compare first.
+- Rule: when a sequence of random ideas decides a flight, half a pixel in the measured place gives another flight. Measure with the same method on both sides of a merge before looking for the fault elsewhere.
+- Rule: a film of a phone page is only as sharp as the window. Show the page twice as large in a window of twice the size, and tell it two device pixels.
+- Mistake: "the cross no longer whips" was written after looking at the beads above it. A chain whips at its last link. Rule: measure the last link itself, frame by frame, and keep the measurement as a test.
+- Mistake: great things were tuned at 390x844 and "came" on small phones as a speck or never. Rule: where the plan does not fit, give the small screen its own plan, not a smaller copy.
+- Rule: a soft light with a mask still shows a line where the mask is short. Let the light itself fade over a long way; the mask only has to hide what is hard.
+- Mistake: the end of the page was judged with the grotto in the middle of the window. At the last position, where every visitor stops, the flames were cut and the candles still dark. Rule: judge the last scroll position itself, reached at the pace of a finger, on the lowest window.
+- Mistake: that position was then judged in English only. On the same phone the footer is 324 px high in English and 444 in Russian, so flames were cut in nine languages. Rule: a size that depends on text is measured from the text, and checked in all 12 languages and with enlarged letters.
+- Mistake: room for the rosary stayed free where no rosary can come. Without scripts it pushed both main buttons below the fold. Rule: tie the room for an ornament to the same condition as the ornament, and look at the first screen without scripts.
+- Mistake: a frame time above 28 ms was taken for a slow device. A phone that saves power gives 30 pictures a second to everyone. Rule: when a smaller picture does not shorten the frames, give the fine one back.
+- Rule: space that a script opens above a reader is unknown to the browser after a reload. Remember the page being read, not the number.
+- Rule: two panes that fade into each other are both half clear in the middle. Keep one whole and fade the other over it.
+- Rule: pages lean and slide while they come in. Measure places with `offsetTop`, not with the rectangle on the screen.
+
+## 2026-12-26: Three finished pieces become one homepage
+- Mistake: `body:has(.launch-availability)` still moved the painted sun of the Hindi and Thai pages after the notice had left the opening for the end of the page. Rule: when a part of a page moves, look for every rule that asks only whether it exists.
+- Mistake: a new button had no place in the grid of the opening, took the next free row and stood half below the lower edge. Rule: when buttons change, photograph the first screen in the narrowest and the lowest window.
+- Mistake: graphics time was compared between two runs. A graphics card that has little to do works more slowly, so less work looked like the same time. Rule: compare two versions in turns, with many pictures in a row without a pause, and read the time in the page only as a check.
+- Rule: a scene behind an opaque card needs no picture there. Leave a margin that grows with the speed of the page.
+- Rule: a test that measures places between two states of the page needs `offsetTop` on both sides. One of them may lean.
+- Mistake: file sizes were measured with the newest Node and the gzip of a Mac. GitHub's Node 20 made the same file 180 bytes larger, over its limit, on every run. Rule: measure limits with the version that GitHub uses, or keep 200 bytes free.
+- Mistake: a scene that fades in each time it is shown was pale for half a second when a quick hand came from below. Rule: fade only where someone already looks at the place; what comes in from an edge must be full from its first picture. Film a hard flick in both directions.
+- Mistake: opening the monthly prayer threw an error in the console, because a function that expects an event was called without one. Rule: films and tests listen to `pageerror`.
+- Rule: test the back button with real presses on links and after a reload. A change of the address by a script is remembered differently by the browser.
+- Mistake: a test read "the last picture" although pictures from before its own scroll were still in the list. Rule: empty the list after the action, and wait for several equal values.
+
+## 2026-12-26: Lessons from the second check of the journey
+- Mistake: a scene asked for its next frame before it looked at the 45 seconds, and the open menu made it return early: 60 empty frames a second for as long as the menu was open. Rule: ask in one place whether anything may run at all, before any scene is asked, and count the frames under the menu too.
+- Mistake: the place of the visitor was remembered as a page with words. In a scene there are none. Rule: describe a place as the part of the way through a page, or through the room between two pages. Test it in a scene, in words and at the very end, after a reload, on the way back and after turning the phone.
+- Rule: what a page writes in `pagehide` is not there after the browser itself was closed. Write when scrolling pauses, with one key for each entry of the history. Chromium in its new headless mode with `--restore-last-session` shows it.
+- Mistake: the event of a turned phone was taken for the turn itself. A look at the page for another reason came first and overwrote the old place; it showed once in 60 tests, on a very busy computer. Rule: notice a change where the page is read, not where its event arrives.
+- Rule: a document is longer than its last page as long as a canvas moved by `transform` stands at an old place. Take the end of the page from the last page, not from `scrollHeight`.
+- Rule: whoever reads `matches` of a media query in every frame takes its change event away, and must act on the change himself.
+- Rule: Chromium turns a page like a telephone only with `isMobile`. A window that is merely resized keeps its number, and the lost scene does not show.
+
+## 2026-12-26: Two repairs of the same thing become one
+- Mistake: two teams repaired the place of the reader after a reload at the same time, each with a memory of its own: one brought back the night of the cave, the other all rooms and the exact height. Rule: before joining, write down what each side remembers, when it writes and who reads it. Then keep one memory, and both sets of tests.
+- Mistake: four places were tested after a reload, and all were green. A reload at 94 places, frame by frame, showed another place for some frames at one place in seven. Rule: sweep through the whole page, and count the pictures that stand elsewhere, not only the last one.
+- Rule: until everything has loaded, the number of the browser after a reload is not the old one. It is moved by the height of what a script puts in above, or it waits at the top while the page is too short.
+- Rule: the last thing the browser does after a reload is to put words where they were seen. If their page was still sliding in at that moment, it is up to 48 px wrong. Hold the place for a few pictures after everything has loaded, but let every longer way go.
+- Rule: in the first half second after the first picture nobody has scrolled yet. Later a script cannot know it, so it has to compare places before it moves anybody.
+- Rule: a dark ground that waits for a scene belongs at every dark place, not only at the one where the fault was seen.
+- Mistake: `page.clock` of Playwright also replaces `performance`. The page no longer knew that it had been reloaded. Rule: when only the day matters, replace `Date` alone.
+- Mistake: a new test was green without the code it was written for, because the stand-in engines are ready at once and the browser then corrects itself. Rule: judge the first picture, and break the code on purpose before you trust a test.
+## 2026-12-26: Small repairs of the homepage in twelve languages
+- Mistake: the homepage had a short table of its own for translated pages. 67 links opened English, although the page existed in the reader's language. Rule: links read the one shared table (`twin_routes`), and a test compares every link of every homepage with it.
+- Mistake: a test read a heading inside a `<template>` with `get_text()`. That is always empty there, so the test could never fail. Rule: read `.string`, and compare with the words that should stand there, not with words that should not.
+- Mistake: a sentence with a link was built from pieces, so the link had the wrong case in Polish and Russian. Rule: one message for the whole sentence, with the link in braces.
+- Mistake: a note added to a button became a narrow column, because a button puts its parts side by side. Rule: words and note go into one `span`; look at it at 320 pixels.
+- Mistake: the server on the agreed port served another folder, and the first measurements were of an older version. Rule: before measuring, ask the server for a line that only your copy has.
+- Mistake: a helper script in the shared scratch folder had the same name as the script of another helper and replaced it. Rule: every helper works in a folder of its own.
+
+## 2026-12-26: The way to an upload, and large letters on a computer
+- Mistake: three uploads in a row were refused after ten to twenty minutes for reasons that a check of one minute shows: old dates in the sitemap, a selector that the wording check took for a sentence, hidden parts of the menu without a name, news excerpts that were not rebuilt. Rule: on the final commit run all quick checks and every Python test file first, side by side, and only then upload. Any change afterwards, however small, starts this again.
+- Mistake: the check `disabled-byte-identity` on GitHub was red although everything was green here. It builds the new sources with the page builder of the live version, and both must give the same bytes. Rule: a page builder holds no words and no dates of its own; words live in `locales/`, and the date of a page comes from the served page. Run both builders before the upload.
+- Mistake: large letters were checked on phones and tablets only, and the check looked only for columns of letters. On a computer with 200% letters the date lay across the prayer, and the first card was 6,499 px high. Rule: measure at 100%, 150% and 200% from 320 to 1440 px, and look for words over words as well.
+- Rule: a column beside words is measured in letters (`rem`, `min()`, a container query or flexible lines that wrap), never in pixels. A container query counts the inner width without the border, so take the limit from the measured card, not from the window.
+- Mistake: the new rule stood above an older one for the same part in the same file, and lost between 651 and 1000 px. Rule: after a change of columns read the computed value at every breakpoint and one pixel beside it.
+- Rule: a repair for large letters proves that it changes nothing at normal size: compare the place and size of every element at every breakpoint with the old styles.
+- Mistake: large letters were measured at 820 px, but the wide layout begins at 821 px. There the buttons of the opening stood outside the window and two cards cut their words. The outside check found it, not ours. Rule: measure on both sides of every switch of the layout, in all languages, and look for words that are cut or outside the window, not only for words over words.
+- Rule: switch transitions off while measuring sizes. With less motion every change takes a hundred thousandth of a second, and some words still have their old size for a few pictures.
+- Rule: a grid and a wrapping line share out the inner distances differently. Where columns must stay as they are at normal size, keep the grid and let its contents take the whole width (`grid-column: 1 / -1`) when room is short.
+- Mistake: the open menu kept 15 px free for a scroll bar that was not there, on GitHub's computers. Pictures behind it became lower, and the visitor stood 7 px deeper afterwards. Rule: note the place before anything changes, and test that the page behind the menu keeps its width.
+- Mistake: a test scrolled without a finger, counted on half a second for a fade, or on thirty seconds for fifteen homepages. All were green here and red on GitHub. Rule: wait for the state, not for the clock, and read GitHub's recordings (`trace.zip` holds every measured value) before guessing.
+- Mistake: a message said that all required checks had passed, while four parts were red. Rule: read the state of every check on the exact commit before a merge.
+- Mistake: a tool for uploads used a command of bash 4. A Mac has bash 3.2, so every upload from a Mac was refused. Rule: scripts of this repository run with bash 3.2.
+- Mistake: a scene came to the front over the page, and the list of parts that stay before it left out the opening. Rule: when a layer changes its height, look at every part that can be in the window at that moment, also on an upright tablet, where two scenes are visible at once.
+
+## 2026-12-26: The first look in Safari's engine, one hour before the release
+- Mistake: everything was tested in Chrome only, by us, by GitHub and by the outside check. In Safari's engine the new homepage stood still for up to 13 seconds on the way down at computer size, because it works out the colours of a gradient with 120 stops again for every new piece of the page. Rule: before a release walk through the page in Safari's engine and in Firefox. macOS has the engine built in (`WKWebView`, driven by `osascript -l JavaScript`), and nothing has to be installed.
+- Rule: every colour stop of a gradient costs Safari about 0.4 ms, each time a new piece of it comes into view. A repeating gradient counts every repetition: 72 fine rays with 5 stops made the first scroll of a phone stutter twice for 0.14 s, and nobody could see them. Count the stops, and compare pictures with and without.
+- Rule: a painting that is always covered is not free. Switch it off when what covers it has come, and give it back when that leaves.
+- Mistake: a repair asked every waiting dove for its way, also those that had been released a moment before. The error was swallowed, the sky left for the rest of the visit, and every test stayed green. Rule: a scene that swallows errors needs a test that makes them loud, and a wild visitor who jumps, flicks, turns the phone and opens the menu without a plan.
+- Mistake: a counter-check ran against another copy and was green for the wrong reason. Rule: a test that must fail without the repair is only proven when it has failed on the same copy.
+- Mistake: the new menu was live for six hours before anybody saw that Safari can lose it. Safari runs a deferred script although the styles of the page have not come yet; `getComputedStyle` then answers nothing, and the menu decided that the page has none. On a fast line the styles were always first. Rule: a script that reads styles waits until every `link[rel=stylesheet]` has its `sheet`, also those that a script has asked for, because Safari uses none of them before the last one is there. Test it with styles that come late (`tests/floating-menu.spec.js`), because Chrome never does this by itself.
+- Mistake: the first repair waited only for the styles that were in the page at that moment, and it was green with one late file. With all files late the menu was missing on eight of sixteen kinds of pages. Rule: test a repair with every file late, each at a time of its own, on every kind of page.
+- Mistake: the second repair waited for every style sheet. A search.css that never answers then kept the menu away for ever, in Chrome too, and the scenes began before Safari used their styles, 230 px of picture above the header. Rule: wait for what you need, not for everything: the menu for the colour of the header, the scenes for a mark that stands in their own file (`--vg-look`). A load event says that a file has come, not that the browser uses it.
+- Rule: a style sheet that a script puts in while the page has none yet keeps Safari from showing anything. Search and scenes ask for theirs only when the page has its own (first picture of a prayer page 0.15 s instead of 3 s with search.css 3 s late).
+
+## 2026-12-26 — Homepage and translation checks
+
+- The release comparison counted nine private news inputs as missing. Check that the server denies access to these inputs and compare the public pages separately.
+- When regenerating Saint of the Day, commit the generated English block together with its catalogs before refreshing the home bindings. The verifier checks both committed and on-disk versions.
+- A localized date and a decorative initial masked untranslated prose. Compare the editorial fields in the archive and homepage independently. Check feast names against the local liturgical calendar and verify that each cited source supports the precise claim.
+- A link to an English-only page used to erase a visitor’s language preference. Test a visit through that link and back, including an explicit language change.
+- Browser load completion can precede application of deferred styles. Delay individual stylesheets as well as all sheets together, and check the menu and the scene separately.
+- A portrait caption inherited a date from a file description. Check the provenance of the picture before describing it as a lifetime photograph. For changing locations such as Padre Pio’s tomb, consult the custodians’ current guidance.
+- The Polish portrait and the page spelling pass disagreed on Annaya. Regenerate the page and the exact spelling record together, then verify the original reviewed bytes.
+- A missing search stylesheet can still leave a sheet object in Chromium. Check the computed dialog position, test both a held response and a 404, and test keyboard shortcuts before labels load.
+- Authored Arabic menus kept Children's Books on `/stories` because the English mark used `aria-label` before `hreflang`. Twin routing skips every `hreflang` anchor, so a repair pass has to recognise that mark in either attribute order.
+- Locale story shelves jumped from `h1` to card `h4`. Keep a catalog `h2` and card `h3` titles, and do not edit pinned `storybook-joy.css` to restyle a new heading.
+- A cached story catalog hid a wrong resume page in offline testing. Block service workers for that case, confirm the catalog request failed, and check both the localized prompt and the page reached after resuming.
+
+## 2026-12-26: The film premiere kept two language controls
+- Mistake: `/charbel-film-premiere` showed the header language selector and a twelve-language list together. The English list has no `locale-nav` class, so `same-page-switcher.js` never hid it. Locale film pages did set `hidden`, but `styles.css` keeps `.film-locale-switcher { display: flex }`, which overrides the hidden attribute.
+- Fix: hide `nav.film-locale-switcher` only after `#sc-language-select` is ready, and add `nav.film-locale-switcher[hidden]{display:none}` in `same-page-switcher.css`. Keep the twelve crawlable links for no-JS and failed-script visits. Do not re-pin the film shell for this control change.
+- Rule: a language fallback that uses `display:flex` needs an explicit `[hidden]{display:none}` rule, and a regression test must fail on the unrepaired copy.
+- The history correction assumed every partially built language had a published history catalog. Apply it only to the reviewed family and check that family against the registry.
+
+## 2026-12-26 — News feeds
+
+- The homepage news check missed stale English and Arabic article feeds. Check both content API extractors before pushing and regenerate the article feeds with `node scripts/content-api/extract-news-feed.mjs` after changing news titles, links or summaries.
+
+## 2026-12-26 — Localized heading checks
+
+- The Polish Annaya browser check compared a published heading with the original spelling in the reviewed master. Apply the recorded whole-name corrections to the expected heading and keep the exact text assertion across viewport sizes.
+
+## 2026-12-26 — Standalone guides and the shared header
+
+- Mistake: the first guide-nav change edited `scripts/build-international.py`. Homepage and citation proofs hash that builder, so `npm run i18n:build` failed before any page was written.
+- Fix: leave the pinned builder bytes unchanged and apply the shared header from `tour_nav`, which the builder already calls.
+- Mistake: `/en/annaya` kept the Travel return inside the new `.topbar`, and the floating menu covered the Menu button.
+- Rule: a control that belonged under the old masthead stays below a shared `.topbar`, not inside it.
+- Rule: when a header gains both `nav.links` and the authored language list, tour-nav matching must ignore `hreflang` links such as `/ar/annaya`.
+- The dark story stage inherited a dark dismiss icon from the light theme. Check the rendered resume banner with a saved page and match the icon to its foreground.
+- Authored Arabic, French, Spanish, Portuguese, Italian and Polish travel hashes still expected Children's Books on `/stories` marked English. Record that reviewed menu edit in `page_repairs.json` `menuLinks`, keep the live local shelf href, and fail the pin when any other byte drifts.
+- The SEO fixture linked an existing Playwright output directory into its temporary tree. Its screenshot then leaked into the checkout and blocked repeat runs. Keep writable test output local to each fixture and verify it with existing browser results present.
+
+## 2026-12-26 — Partial-build homepage dates after midnight UTC
+
+- After midnight UTC, `probe_partial_build.py` failed on `ar/index.html` with only the footer `data-last-change` date differing: production kept 26 December from git, the git-less synthetic tree stamped 27 December.
+- The synthetic locale adds `zz` to homepage `nativeNames` and `og:locale:alternate`. `last_change.py` correctly treats that as a page change and dates it today (UTC). The probe then strips those `zz` bytes, so the leftover difference is the date alone.
+- Retain the stage fix. The synthetic build supplies each verified production date to last_change.day_of, so the comparison still checks the full translated date across UTC midnight.
+
+## 2026-12-26 — Pio first illustration requested twice after the service worker claimed the page
+
+- `cloneNode(true)` in `storybook-stage.js` starts a new image load. On a quiet first visit that clone often finishes before the worker claims the page, so the Pio reader requested `page-01.webp` once. Under slower timing the later snapshot ran after `clients.claim()`, and the same file was transferred again through the worker.
+- Create page-turn snapshots in an inert document. Since 2026-12-27 the leaf carries the picture element that has just left the page, not a copy on a canvas (see below). Count requests after a reload with the worker in control.
+
+## 2026-12-26 — Guide language navigation
+
+- The shared guide header includes links marked English. Scope no-JavaScript language tests to the locale navigation so they verify the translation link even when a menu link has the same hreflang.
+
+## 2026-12-26 — Dove count froze a turning rosary
+- Mistake: `tests/vigil.spec.js` copied `window.skyState` after fonts and 500 ms, then flew the flock for 90 seconds with that live `rosary.yaw`. The rosary is still swinging then, so a busy suite could capture yaw near 0.4. At `/` 1280 that frozen flight counted six doves (`expected <= 5`, got 6) while isolated reruns and the live GPU page stayed at five or fewer.
+- Stage #1397 fixed the planner itself and compares two flights with different angles. Keep the live pose in the overlap test so a regression cannot hide behind a pinned input.
+- Use DOMRect.right in the reserved-area overlap check. The missing property r made that comparison always false.
+
+## 2026-12-26 — Anchor reload snapshotted the cave room too early
+
+- Mistake: `tests/vigil.spec.js` went to the end after `#main-content`, waited 700 ms, and compared rooms across reload. D65 opens the cave room above a still reader only after 1.8 s. Isolated runs polled before that opening and passed. A busy wide-desktop suite reloaded slowly, the first poll saw `185vh,1407px` against a snapshot of `,1407px`, and the footer was still at the end.
+- Fix: wait until the cave room is open before the end snapshot, and keep the same room and place checks.
+- Rule: a reload check that records `--vg-room` must wait until rooms that open above a still reader have opened, or a slow first poll will treat that opening as a lost place.
+
+## 2026-12-26 — Story shelf image coverage
+
+- Adding eleven localized shelves updated the page sitemap while leaving the image sitemap stale. Run scripts/build-media-sitemaps.py after adding illustrated routes and check the added URLs before pushing.
+- The Russian publication test has an exact list of HTML paths independent of the registry. Check that list alongside the registry and sitemap when releasing Russian routes.
+
+## 2026-12-26 — Guide and candle browser checks
+
+- Loading the shared styles removed the default underline from the biography's inline link. Preserve an explicit underline on full-guide links and verify with axe at phone and laptop widths.
+- Move upgraded guides from the standalone-header list into the shared-header tests. The English novena needs the menu and a single language selector.
+- The candle engine can run before page load. In the deferred-room test, scroll while its request is held and verify the footer is visible before checking that it stays unexpanded.
+
+## 2026-12-27 — Story shelves and children's books, looked at again
+
+- Mistake: the way back from a book looked up its language in small letters. `zh-hans` is not `zh-Hans`, so Chinese books opened the English shelf; the tests had tried Arabic only. In all languages the same happened when `/locale-routes.js` came later than the words of the reader. Rule: test a lookup by language in every language, compare the address and not only that a link is there, and hold back each script once.
+- Mistake: the turning page painted a picture with `srcset` at its `naturalWidth`. That number is given in CSS pixels, 312 where a sharp phone shows 873, so Padre Pio blurred at every turn. Rule: compare the pixels of a canvas with its shown width times `devicePixelRatio`, on a phone with a scale of 3.
+- Mistake: the eleven new shelves had passed 890 renders without overflow or errors, and nobody had put one beside the English shelf. They were 13,300 pixels high on a phone against 6,400, said every title twice, and in Russian, Hindi, Thai and Chinese they were one card without a way to the 39 English books. Rule: look at a new page beside its model, whole length, on a phone. A count of renders is no look.
+- Mistake: wide cards showed the middle of upright paintings, on the English shelf too: Christ on the cross, scourged and risen without his head. Rule: draw every picture of a set at several heights on one sheet and choose the crop (`stories-shelf.css`).
+- Mistake: the children's books kept the old bar, and it stayed in the window: 23% of a phone in French, 29% in Russian, 48% on a small phone. Rule: measure a fixed bar as a part of the window, in the longest language and on the smallest phone.
+- Rule: before anybody translates for a new page, look for words that are published already. The headings of the Rosary guide, the menu and the reader were enough for eleven shelves.
+- Mistake: the copy of the outgoing picture on a canvas was tested for its pixels and its requests, not for its time. Chrome decodes the picture once more for it: 170 ms standstill at every turn of five books on a slowed processor, 6 ms on the live site. Rule: measure from the press to the first moving picture with the processor slowed 4 times. An element that has just left the page can move into the leaf; it is loaded and decoded.
+- Mistake: on a phone the book is a box that scrolls, and nobody set it back: after a long page the next one opened at its end, without picture, title or turning leaf. The tests turned pages without reading them. Rule: scroll to the end of the page before a test turns it.
+- Mistake: four new tests could not fail. One replaced a text by itself, one read pages that were repaired already, one compared a sentence that stood in two places, one looked too early. Rule: put the old fault back and see the new test fail, before the test counts.
+- Mistake: `page_repairs.py --record` would have thrown away 151 entries of its own record; nobody had run it since the builder leads to the shelves by itself. Rule: run a command that writes a proof once for real and compare the files.
+- Mistake: a rule that knows a page by its canonical address also met the copy of this page among the test data and wrote into it. Rule: after a build, look through `git status` for files that are no pages.
+- Mistake: the languages of a guide came back after four seconds when a file was lost, and lay under the name of the site, where no finger reached them (`.topbar` lets fingers through). The test had only asked whether they are visible. Rule: for anything that is shown in an emergency, ask `elementFromPoint` and press it.
+- Mistake: without scripts a pinned header with twelve languages covered up to 100% of a small phone. Rule: measure a page without scripts after scrolling, not only at its top.
+- Rule: French has a space before `:`, `;`, `!` and `?`. In a heading it must be a no-break space, or a line begins with the sign. Thai, Hindi and Arabic letters need a line height of 1.35 in headings and about 1.75 in small text; at 1.5 the signs of a cut-off line still show.
+- Rule: a sentence about the design of a page is worth asking for. The reviewer who was told to be an art director and a parent, and not to read the findings, saw five things that 92 findings had missed.
+- Rule: after a change in the design block of `styles.css` run `scripts/qa/test_design_parity.py`: only the colors of its palette may stand there. After a new link to an English page run `scripts/qa/test_home_order.py`.
+- An inline block sits on its last line, so the number of a list stood beside the end of a long entry. `vertical-align: top` puts it beside the beginning; take the padding of the link off again with a margin.
+- Mistake: a test measured on a Mac whether a line has room to spare, with a margin that Linux had already used up. It was red only on GitHub, an hour later. Rule: Linux draws letters 2 to 3 percent wider, so on a Mac such a test adds that difference to its margin (`process.platform` in `tests/rosary-meditation.spec.js`). The sharper margin found a real jump on tablets from 820 to 900 px at once.
+- Mistake: a release was uploaded three times before anybody ran the browser tests of its pages here. The upload hook runs none of them, so GitHub would have refused it an hour later. Rule: before the upload run `tests/accessibility-gate.spec.js`, `tests/floating-menu.spec.js`, `tests/navigation-consistency.spec.js` and every spec file that names a changed page, on phone and laptop. It takes about twelve minutes.
+- A picture between the header and the main part of a page belongs to no landmark. Give it a `<section>` with a name (`aria-labelledby` on its caption).
+
+## Letters and browser history (2026-12-28)
+
+- Firefox restored an earlier letter and checked consent while the service script was still loading. WebKit restored the writer's name and a homepage draft despite a textarea setting. Disable autocomplete on the forms in the rendered HTML too.
+- A blank editor on a slow connection let four new characters replace a longer saved letter. Restore the draft and listen for choices before loading the submission service. Test writing a fresh letter and adding to an existing one.
+- Check a missing receipt, a failed verification, Back after sending and a second trip Back to an older copy of the form. An optional statistic must never make a confirmed submission look like a failure.
+- Keep the sent flag for older cached homepages. Those pages rely on it to clear restored text on Back. Test a new receipt with the previous homepage script as well as the current editor.
+- The editor accepts input before other scripts finish. A draft could be lost when storage was denied and the later scripts or English catalog request failed. Embed the existing warning in the form, and guard both the language selector and plain footer links as soon as editing is possible.
+- On a 320 px phone a 304 px verification widget expanded the page to 352 px. Measure the available space, use compact mode on narrow screens and preserve an already completed check on rotation. Inspect both directions at the actual viewport width.
+- When the English homepage catalog fails to load, keep the existing monthly invitation and the local day calculation. A blocked-storage test should catch unrelated page errors as well as draft loss.
+- An older homepage or submission form paired with newer JavaScript left the submit button disabled. Test old HTML and new scripts separately. Retry a missing editor once, disable nickname completion on the old form and leave the stored draft untouched when the retry fails.
+- A personal subscription link could load the analytics tag and be stored as an offline cache key. The server's no-store header alone did not prevent the worker from writing its own copy. Check both new visits and a worker update using fictional addresses. Wait for the new worker to reach the activated state before checking cleanup.
+- A token after the URL hash survived offline storage cleanup. Inspect query and fragment parameters before saving or retaining an address. Cache.match ignores the fragment, so check the actual request URLs returned by Cache.keys() on installation, update, navigation and background requests.
+- A slow letter editor let people type a name and confirm consent before the reload reset ran. Keep the form inert until the draft has been restored and the editor is listening for new input.
+- Analytics browser checks passed while one simulated browser omitted URLSearchParams and another omitted the page address entirely. Give both a real URL and query parser. A source-order assertion also treated a missing receipt guard as a match because indexOf returned -1. Assert the guard exists before comparing positions.
+- The privacy branch took only two cases from the full Letters suite and missed the direct test entry point. Discovery passed but the push hook correctly rejected the silent file. Run each new test module directly and run test_run_test_files.py before starting the release checks.
+
+## Feedback page details (2026-12-28)
+
+- The feedback form copied searches and link parameters into a hidden field and the outgoing message. Keep only a valid site origin and path, and test both the field and a simulated receipt in English and Arabic.
+- A service worker supplied the normal client on a return visit in a mocked form test. Block service workers in that isolated test so the browser uses the local fixture throughout. Check worker behavior separately.
+- A 320 px phone left just 250 px for verification on feedback and daily prayer. The normal widget was 300 px wide. Use compact mode there. Two animation frames still let WebKit observe the host during initial layout. Watch window rotations during loading and observe the host once the page has loaded.
+- The native feedback selector in WebKit enlarged the document to 375 px even though its own box fitted. Let the option text wrap, then check the document width as well as each control.
+- A progress note called the Letters candidate the published source for an image. Compare image, description and caption with the published pilgrimage guides before citing them. Distinguish a tested branch from a live release.
+- A nested feedback source bypassed the top-level token check. Skip analytics on feedback links that supply a source, including when the link is a referrer.
+- Reusing the previous script URL let an installed worker supply older code during a network interruption. Check for distinct form script URLs and simulate a failed connection with legacy analytics and feedback scripts in the cache.
+- A test that interrupted only the form script missed older analytics on a new feedback page. Interrupt both requests independently under the previous worker. Send only the origin to the next page.
+- An option could wrap inside a native selector but show just its first line in Chromium. Size the field to its content where supported and inspect all choices at 320 px in both directions.
+- The subscription result page still requested an older analytics address. A connection failure under the previous worker could revive the cached script on a personal link. Check the first visit as well as later visits and confirm that an outbound request has no referrer.
+- A photograph above the subscription actions pushed both choices beyond a short phone screen. Keep the actions with the question, ahead of the credited image, and verify the position of the second choice as well as the first.
+
+## December 28 release checks
+
+- The general editorial guidance did not mention the narrower release decision in PR #1400. Joey confirmed that new Arabic and German form wording also needs native review. Keep the three accepted letter languages independent of the 12 form languages, and separate privacy changes from new text while review is outstanding.
+- I ran the full QA suite and a push in the same checkout. C15 in `check_citation_amendment.py` temporarily appends a space to `locales/history-equivalence.json`. The pre-push run of `test_manifest_provenance_policy.py` read that file before C15 restored it and rejected the push. Run the two checks in separate worktrees at the same commit, or finish one before starting the other. Preserve both checks.
+- The daily prayer mirror test removed the later picture but missed the versioned form script when reconstructing the approved page. The build reader already restored both. Use its restoration step in the test, independently compare the exact former script tag and check that a missing, duplicate or edited tag fails the original fingerprint.
+- I checked history before and after a Letters receipt but missed Back during the request. Forward restored identity and consent, and a late receipt erased a different letter. Check both reply timings in the browser's back/forward cache. Compare the saved text and language before clearing either. A full quota can leave old text readable after an edit failed to save, so test that separately from denied storage.
+- I left part of the history handling to scripts that might fail to load and reused a cached submission address. The independent review reproduced a sent letter returning and a newer edit disappearing. Restore in the shared editor, use new client addresses and test a receipt that clears the previous stored draft while the replacement exists only in memory. A previously seen receipt must not label a later letter as sent.
+- I started checks after the first language build even though the second pass was already documented. A script URL alone changed the Arabic homepage fingerprint. The first pass read the old page on disk. The second refreshed only that fingerprint. Check both homepage entries against the generated files before a release.
+- Checking whether a verification widget ran missed the account client starting before the paused sign-in check. The same initialization read account storage on three public forms. Check client creation and account-storage access separately from the widget and the public submission endpoints.
+- I accepted a feedback dropdown based on scroll measurements. The push check flagged the ellipsis and Firefox still clipped the selection without it. Shorten the English labels, measure the text with space for the arrow and inspect every option at 320 pixels. Run the design parity test early.
+- The feedback test assumed the full referring path reached a local page. WebKit supplied only the origin for that cross-origin visit. Check the actual referrer, exercise the full address separately through the page parameter and test both native selectors in the layout job.
+- Adding disclosure tests to the existing analytics check changed the command that CI runs. The shard inventory still contained the old command and failed its consistency check. Update the matching row and verify that every step still runs exactly once.
+- The privacy draft treated the account check as active on every visit. The account page stops before loading Turnstile when sign-in is paused. Verify both states and keep the provider list consistent with the disclosure.
+- The approved Terms moved the domain into the introduction. I checked the pages visually and missed a browser test that still looked for the domain in the heading. It failed on all five devices. Check the current headings and the domain in each introduction before measuring their line breaks and distance from the photograph.
+
+## 2026-12-29 — Catalog checks across releases
+
+The new-page check treated published Russian pages as English when the base predated Russian. Match the page language, canonical address and published route while retaining the base’s requirements for English pages.
+
+After #1438 the promotion check rejected the Russian sponsor page because it looked only in the ordinary mirror registry. Check that exact route through `sponsorRoutes`, reject duplicate ownership and run the existing full sponsor check once whether one or both source paths are added.
+
+Checking only the pinned master hid additions inside a marked figure. Checking only the set of store keys missed a hardcoded image description when another copy of its key survived. Check the source slots and their rendered output, then try altering both together.
+
+The first correction still missed labels that the clothing rail reads from data attributes and a duplicate social title. Check every runtime label in both the template and the page. Count every metadata occurrence before comparing values.
+
+The first promotion compared against an October 2 base, so 16 pages already live before the October 7 rule appeared new. The owner approved those exact paths on December 29. Reproduce their scope from Git, compare both committed and working files to the reviewed publication, and test a new page, an edit and a reused URL. A matching filename alone proves nothing about the current words.
+
+Git quoted an accented filename, so its reported name ended with a quote and the new-page check missed the HTML suffix. Use NUL-delimited names and test real additions and renames with Git quoting enabled.

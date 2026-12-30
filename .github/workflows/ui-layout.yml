@@ -1,0 +1,73 @@
+name: UI layout (advisory)
+
+# The path filter is an in-job diff now. A path-skipped workflow never
+# reports, so the check would stay Pending if it were required. When no
+# layout file changed, the heavy steps are skipped and this job exits 0.
+# The Playwright image starts only for a relevant diff.
+
+on:
+  pull_request:
+    branches: [stage]
+  merge_group:
+    types: [checks_requested]
+    branches:
+      - stage
+  workflow_dispatch:
+
+concurrency:
+  group: ui-layout-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  ui-layout:
+    name: UI layout (advisory)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      UI_PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Decide whether layout files changed
+        id: changes
+        continue-on-error: true
+        env:
+          UI_WORKFLOW: ui-layout
+          UI_EVENT: ${{ github.event_name }}
+          UI_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: python3 scripts/ci/ui_changed_files.py
+
+      - name: Checkout full history when layout files changed
+        if: steps.changes.outcome != 'success' || steps.changes.outputs.relevant == 'true'
+        continue-on-error: true
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Run layout checks in the pinned Playwright image
+        id: layout
+        if: steps.changes.outcome != 'success' || steps.changes.outputs.relevant == 'true'
+        continue-on-error: true
+        run: bash scripts/ci/ui_layout_advisory.sh
+
+      - name: Upload layout artifacts
+        if: steps.layout.outcome == 'failure'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ui-layout-results
+          path: |
+            test-results/
+            output/ui-layout/
+          if-no-files-found: ignore
+
+      - name: Advisory result
+        if: always()
+        run: echo "UI layout is advisory; findings are warnings and this job exits 0."

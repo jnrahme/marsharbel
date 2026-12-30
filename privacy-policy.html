@@ -3,19 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <!-- Google tag (gtag.js) -->
-  <script>
-  (function () {
-    if (location.hostname !== 'marsharbel.com' && location.hostname !== 'www.marsharbel.com') return;
-    var tag = document.createElement('script');
-    tag.async = true;
-    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-CJX1M0VFKP';
-    document.head.appendChild(tag);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', 'G-CJX1M0VFKP');
-  })();
-</script>
+  <script defer src="/analytics-init.js"></script>
   <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ar_AR" />
     <meta property="og:locale:alternate" content="es_ES" />
@@ -26,25 +14,25 @@
     <meta property="og:locale:alternate" content="pl_PL" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy | Saint Charbel</title>
-  <meta name="description" content="Read the privacy policy for marsharbel.com and the Saint Charbel Mobile iPhone app, including website preferences, testimony submissions, and app data practices." />
+  <meta name="description" content="Privacy policy for marsharbel.com and the Saint Charbel Mobile iPhone app: the data we collect and your choices." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <link rel="canonical" href="https://marsharbel.com/privacy-policy" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Saint Charbel" />
   <meta property="og:title" content="Privacy Policy | Saint Charbel" />
-  <meta property="og:description" content="Read the privacy policy for marsharbel.com and the Saint Charbel Mobile iPhone app, including website preferences, testimony submissions, and app data practices." />
+  <meta property="og:description" content="Privacy policy for marsharbel.com and the Saint Charbel Mobile iPhone app: the data we collect and your choices." />
   <meta property="og:url" content="https://marsharbel.com/privacy-policy" />
   <meta property="og:image" content="https://marsharbel.com/saint-charbel.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Privacy Policy | Saint Charbel" />
-  <meta name="twitter:description" content="Read the privacy policy for marsharbel.com and the Saint Charbel Mobile iPhone app, including website preferences, testimony submissions, and app data practices." />
+  <meta name="twitter:description" content="Privacy policy for marsharbel.com and the Saint Charbel Mobile iPhone app: the data we collect and your choices." />
   <meta name="twitter:image" content="https://marsharbel.com/saint-charbel.jpg" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Privacy Policy | Saint Charbel",
-  "description": "Read the privacy policy for marsharbel.com and the Saint Charbel Mobile iPhone app, including website preferences, testimony submissions, and app data practices.",
+  "description": "Privacy policy for marsharbel.com and the Saint Charbel Mobile iPhone app: the data we collect and your choices.",
   "url": "https://marsharbel.com/privacy-policy",
   "isPartOf": {
     "@type": "WebSite",
@@ -90,6 +78,7 @@
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/privacy-policy" />
   <link rel="alternate" hreflang="en" href="https://marsharbel.com/privacy-policy" />
   <!-- hreflang:end -->
+<link id="sc-language-css" rel="stylesheet" href="/same-page-switcher.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -102,9 +91,9 @@
       <nav class="links" aria-label="Primary">
         <a href="./">Home</a>
         <div class="nav-group">
-        <a class="nav-parent" href="./stories" aria-haspopup="true" aria-expanded="false">Story<span class="nav-chev" aria-hidden="true"></span></a>
+        <a class="nav-parent" href="./saint-charbel-encyclopedia" aria-haspopup="true" aria-expanded="false">Legacy<span class="nav-chev" aria-hidden="true"></span></a>
         <div class="nav-sub">
-        <a href="./stories">Saint Storybooks</a>
+        <a href="./saint-charbel-encyclopedia">Saint Charbel Encyclopedia</a>
         <a href="./history">Full History</a>
         </div></div>
         <div class="nav-group">
@@ -112,11 +101,15 @@
         <div class="nav-sub">
         <a href="./miracles/">Miracles & Reports</a>
         <a href="./miracles/eucharistic/">Eucharistic Miracles</a>
-        <a href="./news">Latest News</a>
         <a href="./testimonies">Letters</a>
         <a href="./voice-testimony">Voice Testimony</a>
         </div></div>
+        <div class="nav-group">
+        <a class="nav-parent" href="./saints" aria-haspopup="true" aria-expanded="false">Saints<span class="nav-chev" aria-hidden="true"></span></a>
+        <div class="nav-sub">
         <a href="./saints">Saints</a>
+        <a href="./stories">Children's Books</a>
+        </div></div>
         <div class="nav-group">
         <a class="nav-parent" href="./prayer-library" aria-haspopup="true" aria-expanded="false">Prayer<span class="nav-chev" aria-hidden="true"></span></a>
         <div class="nav-sub">
@@ -140,8 +133,9 @@
         <a href="./become-like-charbel">Become Like Him</a>
         </div></div>
         <div class="nav-group">
-        <a class="nav-parent" href="./visit-annaya" aria-haspopup="true" aria-expanded="false">Travel<span class="nav-chev" aria-hidden="true"></span></a>
+        <a class="nav-parent" href="./travel" aria-haspopup="true" aria-expanded="false">Travel<span class="nav-chev" aria-hidden="true"></span></a>
         <div class="nav-sub">
+        <a href="./travel">Travel</a>
         <a href="./visit-annaya">Visiting Annaya</a>
         <a href="./annaya-tour">Annaya Online Tour</a>
         <a href="./bekaa-kafra">Bekaa Kafra</a>
@@ -155,7 +149,15 @@
         <a href="./saint-charbel-hermitage">The Hermitage</a>
         <a href="./saint-charbel-trail">Saint Charbel Trail</a>
         </div></div>
+        <a href="./news">News</a>
+        <div class="nav-group">
+        <a class="nav-parent" href="./music" aria-haspopup="true" aria-expanded="false">Media<span class="nav-chev" aria-hidden="true"></span></a>
+        <div class="nav-sub">
+        <a href="./music">Music</a>
+        <a href="./videos">Video</a>
         <a href="./gallery">Gallery</a>
+        </div></div>
+        <a href="./store">Store</a>
         </nav>
       <div class="lang-switcher-slot" aria-hidden="true"></div>
     </div>
@@ -164,50 +166,26 @@
   <main id="main-content" class="site-shell" tabindex="-1">
     <section class="hero">
       <span class="kicker">Privacy Policy</span>
-      <h1>Privacy for marsharbel.com and the Saint Charbel Mobile iPhone app</h1>
-      <p>
-        This policy explains what data may be processed when you browse this website, use optional testimony features,
-        or use the Saint Charbel Mobile iPhone app. Last updated September 19, 2026.
-      </p>
+      <h1>Privacy on this website and in our iPhone app</h1>
+      <p>This policy says what happens to your data when you read marsharbel.com, receive the daily prayer by email, write to us, visit the store, or use the Saint Charbel Mobile iPhone app. Last updated December 28, 2026.</p>
       <div class="cta-row">
         <a class="btn subtle" href="mailto:jnrahme@gmail.com?subject=Privacy%20Question%20-%20Saint%20Charbel">Privacy Contact</a>
         <a class="btn subtle" href="./">Return Home</a>
       </div>
+      <figure class="hero-figure" data-page-picture><img src="./media/annaya/annaya-monastery-aerial-day.webp" alt="The Monastery of Saint Maron in Annaya from the air, with the church and the mountainside" width="1080" height="608" loading="eager" decoding="async"/><figcaption>The Monastery of Saint Maron in Annaya - the heart of every pilgrimage to Saint Charbel.</figcaption></figure>
     </section>
 
-    <section class="section policy-grid">
+    <section class="section">
       <article class="card story policy-card">
         <h2>Quick Summary</h2>
         <ul class="policy-list">
+          <li>You need no account to read, to pray or to write to us.</li>
+          <li>We use Google Analytics to count visits. On most pages it starts when you open the page and can set two cookies in your browser.</li>
+          <li>We ask for your email address only to send you the daily prayer or, if you wish, to answer your feedback.</li>
+          <li>A letter stays private until a person has read and approved it. Letters are for adults of 18 or older.</li>
+          <li>The store runs on Shopify. You order and pay on Shopify’s pages, and we never see your card number.</li>
+          <li>Your browser remembers small things for you, such as your language or the page of a book. You can delete them at any time.</li>
           <li>The Saint Charbel Mobile iPhone app does not require an account, does not include advertising, and does not collect personal data for tracking or analytics.</li>
-          <li>The website may process standard server request data such as IP address, browser information, and request timestamps through hosting and security infrastructure.</li>
-          <li>The website stores limited device-side preferences such as language selection and a short testimony submission cooldown in your browser.</li>
-          <li>Guest testimony submission does not require an account and is limited to adults 18 or older. Text submissions stay private unless a human moderator approves them; photos are not accepted. Anyone can read approved testimonies without an account.</li>
-        </ul>
-      </article>
-      <article class="card story policy-card">
-        <h2>Scope</h2>
-        <p>
-          This policy applies to <strong>marsharbel.com</strong> and the <strong>Saint Charbel Mobile iPhone app</strong>
-          associated with this website. It does not govern third-party platforms such as Apple, Google, Supabase, Cloudflare,
-          Google Fonts, or jsDelivr except to describe how those services may be used alongside this project.
-        </p>
-      </article>
-    </section>
-
-    <section class="section">
-      <article class="card story policy-card">
-        <h2>Saint Charbel Mobile iPhone app</h2>
-        <p>
-          The iPhone app is designed as a focused devotional companion for prayer, story, and daily stillness. Based on the
-          current app build, it does not ask users to create accounts, does not sell data, does not use ad tracking, and does
-          not collect personal information for profiling or marketing.
-        </p>
-        <ul class="policy-list">
-          <li>The app streams story artwork, narration, and Rosary audio from marsharbel.com.</li>
-          <li>Your device necessarily makes network requests to load that remote content.</li>
-          <li>The app does not include in-app advertising or in-app testimony submission.</li>
-          <li>Apple or your device platform may collect diagnostics or crash information under Apple’s own policies, not this site’s custom in-app tracking system.</li>
         </ul>
       </article>
     </section>
@@ -215,104 +193,171 @@
     <section class="section">
       <div class="grid-2 policy-grid">
         <article class="card story policy-card">
-          <h2>Website browsing data</h2>
-          <p>
-            When you browse marsharbel.com, the hosting stack may process standard technical request data such as:
-          </p>
-          <ul class="policy-list">
-            <li>IP address</li>
-            <li>browser and device information</li>
-            <li>requested pages and files</li>
-            <li>referrer information</li>
-            <li>timestamps and response logs</li>
-          </ul>
-          <p>
-            This data is used for basic delivery, reliability, abuse prevention, and troubleshooting.
-          </p>
+          <h2>Scope</h2>
+          <p>This policy applies to marsharbel.com and to the Saint Charbel Mobile iPhone app. The companies that help us, such as Google, Shopify and Supabase, have privacy policies of their own. You find the links below.</p>
         </article>
         <article class="card story policy-card">
-          <h2>Local preferences and caching</h2>
+          <h2>Saint Charbel Mobile iPhone app</h2>
           <p>
-            The website stores a small amount of information on your device to improve the experience:
+            The iPhone app is designed as a focused devotional companion for prayer, story, and daily stillness. Based on the
+            current app build, it does not ask users to create accounts, does not sell data, does not use ad tracking, and does
+            not collect personal information for profiling or marketing.
           </p>
           <ul class="policy-list">
-            <li>a language preference in <code>localStorage</code></li>
-            <li>an optional remembered moderator session when the moderator selects that option</li>
-            <li>cached files through the site service worker for faster repeat visits</li>
+            <li>The app streams story artwork, narration, and Rosary audio from marsharbel.com.</li>
+            <li>Your device necessarily makes network requests to load that remote content.</li>
+            <li>The app does not include in-app advertising or in-app testimony submission.</li>
+            <li>Apple or your device platform may collect diagnostics or crash information under Apple’s own policies.</li>
           </ul>
-          <p>
-            These items stay on your device unless you clear browser data.
-          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid-2 policy-grid">
+        <article class="card story policy-card">
+          <h2>When you open a page</h2>
+          <p>Our host, Hostinger, delivers this site. Like every web server it receives with each request:</p>
+          <ul class="policy-list">
+            <li>your IP address</li>
+            <li>your browser and device type</li>
+            <li>the page or file you ask for</li>
+            <li>the page you came from</li>
+            <li>the date and time</li>
+          </ul>
+          <p>This is used to deliver the site, to find faults and to stop abuse.</p>
+          <p>If your browser meets a file on our pages that our security rules do not expect, it sends our server a short report. We keep from it the page, the address of the file and the time, but not your IP address.</p>
+        </article>
+        <article class="card story policy-card">
+          <h2>Visit statistics</h2>
+          <p>Google Analytics helps us count visits and see which pages people read. We skip it when the page address or the referring address contains a personal sign-in or subscription token. The site also keeps these personal links and the letter form out of its offline cache. On other visits, Google can receive the following information.</p>
+          <ul class="policy-list">
+            <li>the address and title of the page, the page you came from, and the time</li>
+            <li>your language, screen size, browser, device and operating system</li>
+            <li>how far you scroll, which links to other websites you press, which files you download, and which videos you play on our Videos and Music pages</li>
+            <li>whether you began a form, signed up for the daily prayer, sent a letter or shared a page, and, in the store, which pieces you look at and what you put into the tote</li>
+          </ul>
+          <p>Our analytics events omit the text of your letter, your name and your email address. Google can estimate your city and country from your IP address.</p>
+          <p>Two cookies, _ga and _ga_CJX1M0VFKP, help Google recognize a returning browser and group page views into visits. The default lifetime is two years. You can block or delete them and still read the site.</p>
+          <ul class="policy-list">
+            <li><a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses this data</a></li>
+            <li><a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google’s add-on that switches Analytics off</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid-2 policy-grid">
+        <article class="card story policy-card">
+          <h2>What your browser keeps</h2>
+          <p>To make the site easier to use, your browser remembers:</p>
+          <ul class="policy-list">
+            <li>your language</li>
+            <li>in the children’s books: your page, the reading voice and your settings</li>
+            <li>in the Rosary and the audio player: where you stopped, your settings and the place of the player</li>
+            <li>in the search: your last five searches</li>
+            <li>in the store: the pieces in your tote and the number of your cart at Shopify</li>
+            <li>copies of pages, pictures and other files that you have opened, so that they open faster</li>
+          </ul>
+          <p>You can remove these entries in your browser settings. Your browser may also clear them to free up space.</p>
+          <p>While this tab is open, it can remember your place on the homepage and your step in the Rosary.</p>
+          <p>If your browser allows it, this tab also saves the draft you type on the homepage or the letter form and the language you chose for that letter. You can return to the draft after reloading the page. Closing the tab normally clears it.</p>
+          <p>When we confirm receipt, the site clears the saved draft and language choice. The tab keeps a marker that the letter was sent so that older pages can clear the text when you go back. The marker contains no letter text.</p>
+        </article>
+        <article class="card story policy-card">
+          <h2>Videos from YouTube</h2>
+          <p>Some pages show videos in YouTube’s “privacy-enhanced” player (youtube-nocookie.com). As soon as the player loads, YouTube, a Google company, receives your IP address and data about your browser, and stores small technical entries in your browser. If you press play, it also learns that you watch the video.</p>
+          <p>On our Videos and Music pages, Google Analytics also loads a script from youtube.com. This sets YouTube’s own cookies as soon as the page opens, even if you press nothing. Some of them last about six months.</p>
         </article>
       </div>
     </section>
 
     <section class="section">
       <article class="card story policy-card">
-        <h2>Testimony submission and moderation</h2>
-        <p>
-          Guest testimony submission does not require an account and is limited to adults 18 or older. When these features are
-          enabled and you choose to submit a testimony, the site may collect information such as:
-        </p>
+        <h2>Letters</h2>
+        <p>You can send us a letter without an account if you are 18 or older. We store:</p>
         <ul class="policy-list">
-          <li>your public display name or nickname, language, and testimony text</li>
-          <li>optional country and event date</li>
-          <li>your age confirmation and consent to publication and automated screening</li>
-          <li>submission time and security-check results</li>
+          <li>the name you want readers to see, the language of your letter and the text you send</li>
+          <li>the country and the date of the event, if you give them</li>
+          <li>your statement that you are 18 or older, and your consent to publication and to automated screening</li>
+          <li>the time and a reference number</li>
         </ul>
-        <p>Submissions stay private until the authenticated moderator approves publication. Guest submissions do not create an account or collect a contact email. Photos and attachments are not accepted. Do not include private contact details, medical records, or information about other people without permission.</p>
-        <p>The moderator may review stories personally. Where automated screening is enabled, story text may also be processed to assist that review; it does not establish truth or automatically publish a story. Published fields are the display name, story, language, optional country and event date. Save your submission reference for any privacy request using the contact address below.</p>
-        <p>Rejected and withdrawn submissions remain private pending administrative removal. Administrative audit records retain decision metadata. See the contact details below to request removal.</p>
+        <p>We do not ask for your email address, and we do not accept photos or attachments. Please leave out private contact details, medical records, and anything about other people that they have not allowed.</p>
+        <p>Your letter stays private at Supabase until our moderator has read and approved it. Then everyone can read the name, the text, the language, the country and the date of the event.</p>
+        <p>If automated screening is switched on, OpenAI also receives the text, without the email addresses, links and phone numbers that our program recognizes. The result only helps the moderator. It never publishes or rejects a letter.</p>
+        <p>Rejected and withdrawn letters stay private until we delete them by hand, and we keep a record of each decision. With your reference number you can ask us to correct, take down or delete your letter.</p>
       </article>
     </section>
 
     <section class="section">
       <div class="grid-2 policy-grid">
         <article class="card story policy-card">
-          <h2>Third-party services</h2>
-          <p>The project may rely on third-party services to deliver specific functions, including:</p>
-          <ul class="policy-list">
-            <li>Hostinger for hosting and server delivery</li>
-            <li>hCaptcha for testimony human verification; Cloudflare Turnstile for account sign-in verification</li>
-            <li>Supabase for authentication, testimony storage, and moderation workflows</li>
-            <li>OpenAI for automated story screening when enabled</li>
-            <li>Google Fonts and jsDelivr for certain front-end assets</li>
-          </ul>
-          <p>
-            These services may process IP address, browser metadata, and request information according to their own privacy terms.
-          </p>
+          <h2>The daily prayer by email</h2>
+          <p>When you sign up, we store your email address, the language, the time when you signed up, confirmed or unsubscribed, and whether each email went out. The list is kept at Supabase, and Resend delivers the emails.</p>
+          <p>First you receive one email with a link. The daily prayer begins only after you tap it. We use the address for nothing else.</p>
+          <p>Every daily email has a link to unsubscribe. The emails then stop, but your address stays on the list, marked as unsubscribed. An address that was never confirmed stays there too. Write to us and we delete it.</p>
         </article>
         <article class="card story policy-card">
-          <h2>How data is used</h2>
-          <ul class="policy-list">
-            <li>to serve the website and remote app content</li>
-            <li>to remember language preference or temporary anti-spam cooldowns</li>
-            <li>to review and publish testimonies when that feature is used</li>
-            <li>to secure forms against abuse or automated spam</li>
-            <li>to diagnose operational issues and maintain the devotional resources</li>
-          </ul>
+          <h2>The feedback form</h2>
+          <p>You send us your message, the kind of feedback, and the page of this site you came from. Your name and email address are optional. We use the address only to answer you.</p>
+          <p>A person reads every message. We may use it to improve the site, but we never publish your words or your name.</p>
+          <p>Messages are kept at Supabase until we delete them by hand.</p>
         </article>
       </div>
+    </section>
+
+    <section class="section">
+      <div class="grid-2 policy-grid">
+        <article class="card story policy-card">
+          <h2>The store</h2>
+          <p>The store runs on Shopify. When you open it, your browser fetches the pieces, prices and pictures from Shopify. When you put a piece into the tote, Shopify opens a cart for it, without your name.</p>
+          <p>You give your name, address and payment details on Shopify’s own pages. These pages set cookies of their own. We never see your card number.</p>
+          <p>We receive your order with your name, delivery address and contact details. We use them to have it made and shipped and to answer you, and we pass on what the maker needs for that.</p>
+        </article>
+        <article class="card story policy-card">
+          <h2>The spam check</h2>
+          <p>We use hCaptcha on the letter submission form and Cloudflare Turnstile on the feedback and daily prayer forms. Turnstile also checks account sign-in when it is enabled.</p>
+          <p>The check starts when the page opens and stores a small entry of its own in your browser. hCaptcha also uses signs such as movements of the mouse or touches.</p>
+          <p>To stop floods of messages, our forms may also count attempts with a scrambled form of your IP address. It is used for about ten minutes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <article class="card story policy-card">
+        <h2>Companies that help us</h2>
+        <p>The companies that your browser talks to receive your IP address and data about your browser. Each has its own privacy policy:</p>
+        <ul class="policy-list">
+          <li>Hostinger delivers the site. <a href="https://www.hostinger.com/legal/privacy-policy" rel="noopener">Hostinger’s policy</a></li>
+          <li>Google counts visits and plays the YouTube videos. <a href="https://policies.google.com/privacy" rel="noopener">Google’s policy</a></li>
+          <li>Supabase stores letters, feedback, the daily prayer list and accounts. <a href="https://supabase.com/privacy" rel="noopener">Supabase’s policy</a></li>
+          <li>Resend delivers the daily prayer emails. <a href="https://resend.com/legal/privacy-policy" rel="noopener">Resend’s policy</a></li>
+          <li>hCaptcha checks the form for letters. <a href="https://www.hcaptcha.com/privacy" rel="noopener">hCaptcha’s policy</a></li>
+          <li>Cloudflare checks the feedback and daily prayer forms and, when enabled, account sign-in. <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">Cloudflare’s policy</a></li>
+          <li>Shopify runs the store and its checkout. <a href="https://www.shopify.com/legal/privacy" rel="noopener">Shopify’s policy</a></li>
+          <li>jsDelivr delivers one program file to the pages with letters and forms. <a href="https://www.jsdelivr.com/terms/privacy-policy" rel="noopener">jsDelivr’s policy</a></li>
+          <li>OpenAI helps to screen letters, if screening is switched on. <a href="https://openai.com/policies/privacy-policy/" rel="noopener">OpenAI’s policy</a></li>
+        </ul>
+        <p>The fonts of this site come from our own server. The share buttons are ordinary links: Facebook, WhatsApp and the others learn of you only when you press one.</p>
+      </article>
     </section>
 
     <section class="section">
       <div class="grid-2 policy-grid">
         <article class="card story policy-card">
           <h2>Children’s privacy</h2>
-          <p>
-            The story content is intended to be family-friendly, and the iPhone app is designed to be simple and child-friendly
-            without requiring sign-in or direct personal data collection. Testimony submission on the website is limited to
-            adults 18 or older; accounts and submission forms are not intended for minors.
-          </p>
+          <p>The stories are meant for families. Nobody has to sign in or give a name to read them, on the site or in the iPhone app. Letters are for adults of 18 or older; accounts and forms are not meant for minors.</p>
+          <p>The pages of the children’s books are counted in the visit statistics like every other page.</p>
         </article>
         <article class="card story policy-card">
           <h2>Your choices</h2>
           <ul class="policy-list">
+            <li>You can delete or block cookies and stored entries in your browser settings.</li>
+            <li>You can end the daily prayer with the link in every email.</li>
+            <li>You can leave every optional field empty.</li>
+            <li>You can ask us what we have stored about you, and ask us to correct or delete it: your email address, letters, feedback or account.</li>
             <li>You can stop using the iPhone app or website at any time.</li>
-            <li>You can clear browser storage and cached data through your browser settings.</li>
-            <li>You can choose not to submit testimonies or not to provide optional contact information.</li>
-            <li>You can request access to, correction of, or deletion of your account, submitted stories, and photos using the address below.</li>
-            <li>You can contact us about privacy questions or concerns using the address below.</li>
           </ul>
         </article>
       </div>
@@ -322,19 +367,17 @@
       <article class="card story policy-card">
         <h2>Contact and updates</h2>
         <p>
-          For privacy questions or requests about your account, submitted stories, or photos related to marsharbel.com or the Saint Charbel Mobile iPhone app, contact:
+          For privacy questions or requests about marsharbel.com or the Saint Charbel Mobile iPhone app, write to:
           <a href="mailto:jnrahme@gmail.com?subject=Privacy%20Question%20-%20Saint%20Charbel">jnrahme@gmail.com</a>
         </p>
-        <p>
-          This policy may be updated when the website, testimony features, or mobile app data practices change. The “Last updated”
-          date at the top of this page reflects the current version.
-        </p>
+        <p>If you write about a letter or a feedback message, please add its reference number.</p>
+        <p>We change this policy when the website or the app changes what it does with data. The “Last updated” date at the top of this page reflects the current version.</p>
       </article>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="site-shell">Privacy policy for marsharbel.com and the Saint Charbel Mobile iPhone app. Last updated September 19, 2026.</div>
+    <div class="site-shell">Privacy policy for marsharbel.com and the Saint Charbel Mobile iPhone app. Last updated December 28, 2026.</div>
   </footer>
 
   <script defer src="./app.js"></script>
@@ -342,5 +385,9 @@
   <script defer src="/locale-routes.js"></script>
   <script defer src="./translate.js?v=20260922-1"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
+<script defer src="/same-page-manifest.js"></script>
+<script defer src="/same-page-copy.js"></script>
+<script defer src="/same-page-resolver.js"></script>
+<script defer src="/same-page-switcher.js"></script>
 </body>
 </html>

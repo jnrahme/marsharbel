@@ -1,0 +1,944 @@
+{
+  "version": 1,
+  "master": "michael-story.html",
+  "masterSha256": "fe33a19ba47c502af5d6b81a452f7ac7211d6206ec3b58115c42a06a8b186d5f",
+  "sourceRevision": "7b38b10a",
+  "bindings": [
+    {
+      "key": "michael-story.metadata.title-saint-michael-story-for-kids-illustrated-catholic-read",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
+      "source": "Saint Michael Story for Kids | Illustrated Catholic Read-Aloud",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.metadata.description-a-family-read-aloud-about-michael-the-archangel",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(4)",
+      "source": "A family read-aloud about Michael the Archangel in Scripture, from Daniel's vision to the war in heaven, with guardian angels and a safe family reflection.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "michael-story.metadata.og-title-saint-michael-story-for-kids-illustrated-catholic-r",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(8)",
+      "source": "Saint Michael Story for Kids | Illustrated Catholic Read-Aloud",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "michael-story.metadata.og-description-a-family-read-aloud-about-michael-the-archang",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(9)",
+      "source": "A family read-aloud about Michael the Archangel in Scripture, from Daniel's vision to the war in heaven, with guardian angels and a safe family reflection.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "michael-story.metadata.twitter-title-saint-michael-story-for-kids-illustrated-catho",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(13)",
+      "source": "Saint Michael Story for Kids | Illustrated Catholic Read-Aloud",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "michael-story.metadata.twitter-description-a-family-read-aloud-about-michael-the-ar",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(14)",
+      "source": "A family read-aloud about Michael the Archangel in Scripture, from Daniel's vision to the war in heaven, with guardian angels and a safe family reflection.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "michael-story.body.skip-to-main-content",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Skip to main content",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.text",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "✦",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.saint-charbel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Saint Charbel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.accessibility.primary",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1)",
+      "source": "Primary",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "michael-story.header.home",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Home",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.legacy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Legacy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.saint-charbel-encyclopedia",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel Encyclopedia",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.full-history",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Full History",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.miracles-reports",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Miracles & Reports",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.eucharistic-miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Eucharistic Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.letters",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Letters",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.voice-testimony",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Voice Testimony",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.children-s-books",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Children's Books",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.prayer",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.prayer-library",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer Library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.find-a-prayer-by-intention",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Find a Prayer by Intention",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.prayer-for-the-sick",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.prayer-for-healing",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.prayer-for-anxiety",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Prayer for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.prayer-for-depression",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "Prayer for Depression",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.prayer-for-students",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Prayer for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.prayer-for-addiction",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Prayer for Addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.prayer-for-family",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Prayer for Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.prayer-for-pregnancy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.prayer-for-a-miracle",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.saint-charbel-prayers",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "Saint Charbel Prayers",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.saint-charbel-novena",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.feast-day",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(14)",
+      "source": "Feast Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.rosary-guide",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(15)",
+      "source": "Rosary Guide",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.rosary-minibook",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(16)",
+      "source": "Rosary Minibook",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.mystery-meditation",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(17)",
+      "source": "Mystery Meditation",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.become-like-him",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(18)",
+      "source": "Become Like Him",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.visiting-annaya",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Visiting Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.annaya-online-tour",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Annaya Online Tour",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.bekaa-kafra",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Bekaa Kafra",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.our-lady-of-lebanon-at-harissa",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Our Lady of Lebanon at Harissa",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.the-cedars-of-god",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "the Cedars of God",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.bkerke-and-the-maronite-patriarchate",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Bkerke and the Maronite Patriarchate",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.qadisha-valley",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Qadisha Valley",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.qannoubine-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Qannoubine Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.qozhaya-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Qozhaya Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.saint-charbel-s-lebanon",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Saint Charbel's Lebanon",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.the-hermitage",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "The Hermitage",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.saint-charbel-trail",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Trail",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.news",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "News",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.media",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Media",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.music",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Music",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.video",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Video",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.header.gallery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Gallery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.body.a-book-for-ages-6-12",
+      "selector": "#main-content > section:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "A Book for Ages 6-12",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.the-story-of-saint-micha.the-story-of-saint-michael",
+      "selector": "#main-content > section:nth-of-type(1) > h1:nth-of-type(1)",
+      "source": "The Story of Saint Michael",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.the-story-of-saint-micha.a-family-read-aloud-about-michael-the-archangel-in-scripture",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "A family read-aloud about Michael the Archangel in Scripture, from Daniel's vision to the war in heaven, with guardian angels and a safe family reflection.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.the-story-of-saint-micha.short-answer",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(2) > strong:nth-of-type(1)",
+      "source": "Short answer:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.the-story-of-saint-micha.a-family-read-aloud-about-michael-the-archangel-in-scripture-2",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "A family read-aloud about Michael the Archangel in Scripture, from Daniel's vision to the war in heaven, with guardian angels and a safe family reflection. Ten pages for ages 6 to 12, with narration and a family reflection.",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "michael-story.story-summary.story-summary",
+      "selector": "#main-content > section:nth-of-type(2) > h2:nth-of-type(1)",
+      "source": "Story Summary",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.story-summary.a-family-read-aloud-about-michael-the-archangel-in-scripture",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "A family read-aloud about Michael the Archangel in Scripture, from Daniel's vision to the war in heaven, with guardian angels and a safe family reflection.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.story-summary.continue-from-page-2",
+      "selector": "#story-resume-text",
+      "source": "Continue from Page 2?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.story-summary.resume",
+      "selector": "#story-resume-btn",
+      "source": "Resume",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.accessibility.dismiss",
+      "selector": "#story-resume-dismiss",
+      "source": "Dismiss",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "michael-story.story-summary.text",
+      "selector": "#story-resume-dismiss",
+      "source": "✕",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.accessibility.illustrated-storybook",
+      "selector": "#main-content > section:nth-of-type(3)",
+      "source": "Illustrated storybook",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "michael-story.story-summary.reading",
+      "selector": "#story-reading-label",
+      "source": "Reading…",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.story-summary.0-00",
+      "selector": "#story-elapsed",
+      "source": "0:00",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.story-summary.voice-pack",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > label:nth-of-type(1)",
+      "source": "Voice Pack",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.accessibility.select-story-voice-pack",
+      "selector": "#story-voice-pack",
+      "source": "Select story voice pack",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "michael-story.accessibility.previous-page",
+      "selector": "#story-prev",
+      "source": "Previous page",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "michael-story.story-summary.previous-page",
+      "selector": "#story-prev",
+      "source": "Previous Page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.story-summary.read-aloud",
+      "selector": "#story-read",
+      "source": "Read Aloud",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.accessibility.next-page",
+      "selector": "#story-next",
+      "source": "Next page",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "michael-story.story-summary.next-page",
+      "selector": "#story-next",
+      "source": "Next Page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.accessibility.story-settings",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > summary:nth-of-type(1)",
+      "source": "Story settings",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "michael-story.story-summary.story-settings",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > summary:nth-of-type(1)",
+      "source": "Story settings",
+      "kind": "attribute",
+      "attribute": "title"
+    },
+    {
+      "key": "michael-story.story-summary.toggle-reader-mode-for-easier-reading",
+      "selector": "#story-reader-toggle",
+      "source": "Toggle reader mode for easier reading",
+      "kind": "attribute",
+      "attribute": "title"
+    },
+    {
+      "key": "michael-story.story-summary.reader-mode",
+      "selector": "#story-reader-toggle",
+      "source": "Reader Mode",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.story-summary.automatically-read-next-page-when-current-page-finishes",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1)",
+      "source": "Automatically read next page when current page finishes",
+      "kind": "attribute",
+      "attribute": "title"
+    },
+    {
+      "key": "michael-story.story-summary.auto-continue",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1)",
+      "source": "Auto Continue",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "michael-story.accessibility.playback-speed",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+      "source": "Playback speed",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "michael-story.story-summary.slow",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "source": "Slow",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.story-summary.normal",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+      "source": "Normal",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.story-summary.fast",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(3)",
+      "source": "Fast",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.story-summary.page-1-of-10",
+      "selector": "#story-step",
+      "source": "Page 1 of 10",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.loading-story.loading-story",
+      "selector": "#story-title",
+      "source": "Loading story...",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.loading-story.please-wait-while-we-open-the-storybook",
+      "selector": "#story-body",
+      "source": "Please wait while we open the storybook.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.loading-story.evidence-for-this-page",
+      "selector": "#story-evidence-title",
+      "source": "Evidence for This Page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.loading-story.ai-generated-narration-original-wood-engraving-style-composi",
+      "selector": "#main-content > p:nth-of-type(1)",
+      "source": "AI-generated narration. Original wood-engraving-style composite illustrations, not historical records. Read together with a trusted adult.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.read-the-bible-and-pray.read-the-bible-and-pray-together",
+      "selector": "#family-bible-reading",
+      "source": "Read the Bible and pray together",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.read-the-bible-and-pray.read-revelation-chapter-12-verses-7-through-9-with-a-parent",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Read Revelation chapter 12, verses 7 through 9, with a parent or caregiver. The reflection paraphrases Scripture and invites courage and humility in God's strength. Never hide a gift, worry or request from a trusted adult.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.about-this-story.about-this-story",
+      "selector": "#main-content > section:nth-of-type(5) > h2:nth-of-type(1)",
+      "source": "About this story",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.about-this-story.these-illustrations-are-original-imaginative-composites-not",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "These illustrations are original imaginative composites, not eyewitness records or verified likenesses. Faces, casting ages, clothing colors and architectural details are design choices. The narration labels visionary and devotional accounts.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.about-this-story.the-dragon-battle-on-plates-6-and-7-illustrates-the-symbolic",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "The dragon battle on plates 6 and 7 illustrates the symbolic vision of Revelation 12, not a literal depiction of heaven. Michael's wings, clothing and the single madder-red mantle are design choices. The church interior on plate 9 is not a reconstruction of any real church.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.about-this-story.plates-8-and-10-show-a-present-day-child-on-a-hillside-no-ca",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "Plates 8 and 10 show a present-day child on a hillside; no caregiver appears in the illustrations.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.about-this-story.sources",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Sources",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.about-this-story.catechism-of-the-catholic-church-328-336",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Catechism of the Catholic Church, 328-336",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.about-this-story.daniel-10",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "Daniel 10",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.about-this-story.daniel-12",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Daniel 12",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.about-this-story.jude-1-9",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(7) > a:nth-of-type(1)",
+      "source": "Jude 1:9",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.about-this-story.revelation-12-7-9",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(8) > a:nth-of-type(1)",
+      "source": "Revelation 12:7-9",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.about-this-story.maronite-2026-liturgical-calendar-pdf",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(9) > a:nth-of-type(1)",
+      "source": "Maronite 2026 liturgical calendar (PDF)",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.frequently-asked-questio.frequently-asked-questions",
+      "selector": "#main-content > section:nth-of-type(6) > h2:nth-of-type(1)",
+      "source": "Frequently Asked Questions",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.frequently-asked-questio.who-is-this-book-for",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Who is this book for?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.frequently-asked-questio.children-ages-6-to-12-reading-or-listening-with-a-parent-or",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Children ages 6 to 12, reading or listening with a parent or caregiver.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.frequently-asked-questio.are-these-historical-illustrations",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(2)",
+      "source": "Are these historical illustrations?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.frequently-asked-questio.no-they-are-imaginative-composites-the-narration-distinguish",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "No. They are imaginative composites. The narration distinguishes traditions from secure history.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.more-saint-storybooks-fo.more-saint-storybooks-for-children",
+      "selector": "#main-content > section:nth-of-type(7) > h2:nth-of-type(1)",
+      "source": "More Saint Storybooks for Children",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.more-saint-storybooks-fo.all-saint-storybooks-for-children",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "All saint storybooks for children",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "michael-story.footer.a-storybook-for-children-author-please-pray-for-the-person-w",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
+      "source": "A storybook for children. Author: Please pray for the person who made this website.",
+      "kind": "text",
+      "nodeIndex": 0
+    }
+  ],
+  "messages": {
+    "michael-story.metadata.title-saint-michael-story-for-kids-illustrated-catholic-read": "Saint Michael Story for Kids | Illustrated Catholic Read-Aloud",
+    "michael-story.metadata.description-a-family-read-aloud-about-michael-the-archangel": "A family read-aloud about Michael the Archangel in Scripture, from Daniel's vision to the war in heaven, with guardian angels and a safe family reflection.",
+    "michael-story.metadata.og-title-saint-michael-story-for-kids-illustrated-catholic-r": "Saint Michael Story for Kids | Illustrated Catholic Read-Aloud",
+    "michael-story.metadata.og-description-a-family-read-aloud-about-michael-the-archang": "A family read-aloud about Michael the Archangel in Scripture, from Daniel's vision to the war in heaven, with guardian angels and a safe family reflection.",
+    "michael-story.metadata.twitter-title-saint-michael-story-for-kids-illustrated-catho": "Saint Michael Story for Kids | Illustrated Catholic Read-Aloud",
+    "michael-story.metadata.twitter-description-a-family-read-aloud-about-michael-the-ar": "A family read-aloud about Michael the Archangel in Scripture, from Daniel's vision to the war in heaven, with guardian angels and a safe family reflection.",
+    "michael-story.body.skip-to-main-content": "Skip to main content",
+    "michael-story.header.text": "✦",
+    "michael-story.header.saint-charbel": "Saint Charbel",
+    "michael-story.accessibility.primary": "Primary",
+    "michael-story.header.home": "Home",
+    "michael-story.header.legacy": "Legacy",
+    "michael-story.header.saint-charbel-encyclopedia": "Saint Charbel Encyclopedia",
+    "michael-story.header.full-history": "Full History",
+    "michael-story.header.miracles": "Miracles",
+    "michael-story.header.miracles-reports": "Miracles & Reports",
+    "michael-story.header.eucharistic-miracles": "Eucharistic Miracles",
+    "michael-story.header.letters": "Letters",
+    "michael-story.header.voice-testimony": "Voice Testimony",
+    "michael-story.header.saints": "Saints",
+    "michael-story.header.children-s-books": "Children's Books",
+    "michael-story.header.prayer": "Prayer",
+    "michael-story.header.prayer-library": "Prayer Library",
+    "michael-story.header.find-a-prayer-by-intention": "Find a Prayer by Intention",
+    "michael-story.header.prayer-for-the-sick": "Prayer for the Sick",
+    "michael-story.header.prayer-for-healing": "Prayer for Healing",
+    "michael-story.header.prayer-for-anxiety": "Prayer for Anxiety",
+    "michael-story.header.prayer-for-depression": "Prayer for Depression",
+    "michael-story.header.prayer-for-students": "Prayer for Students",
+    "michael-story.header.prayer-for-addiction": "Prayer for Addiction",
+    "michael-story.header.prayer-for-family": "Prayer for Family",
+    "michael-story.header.prayer-for-pregnancy": "Prayer for Pregnancy",
+    "michael-story.header.prayer-for-a-miracle": "Prayer for a Miracle",
+    "michael-story.header.saint-charbel-prayers": "Saint Charbel Prayers",
+    "michael-story.header.saint-charbel-novena": "Saint Charbel Novena",
+    "michael-story.header.feast-day": "Feast Day",
+    "michael-story.header.rosary-guide": "Rosary Guide",
+    "michael-story.header.rosary-minibook": "Rosary Minibook",
+    "michael-story.header.mystery-meditation": "Mystery Meditation",
+    "michael-story.header.become-like-him": "Become Like Him",
+    "michael-story.header.travel": "Travel",
+    "michael-story.header.visiting-annaya": "Visiting Annaya",
+    "michael-story.header.annaya-online-tour": "Annaya Online Tour",
+    "michael-story.header.bekaa-kafra": "Bekaa Kafra",
+    "michael-story.header.our-lady-of-lebanon-at-harissa": "Our Lady of Lebanon at Harissa",
+    "michael-story.header.the-cedars-of-god": "the Cedars of God",
+    "michael-story.header.bkerke-and-the-maronite-patriarchate": "Bkerke and the Maronite Patriarchate",
+    "michael-story.header.qadisha-valley": "Qadisha Valley",
+    "michael-story.header.qannoubine-monastery": "Qannoubine Monastery",
+    "michael-story.header.qozhaya-monastery": "Qozhaya Monastery",
+    "michael-story.header.saint-charbel-s-lebanon": "Saint Charbel's Lebanon",
+    "michael-story.header.the-hermitage": "The Hermitage",
+    "michael-story.header.saint-charbel-trail": "Saint Charbel Trail",
+    "michael-story.header.news": "News",
+    "michael-story.header.media": "Media",
+    "michael-story.header.music": "Music",
+    "michael-story.header.video": "Video",
+    "michael-story.header.gallery": "Gallery",
+    "michael-story.body.a-book-for-ages-6-12": "A Book for Ages 6-12",
+    "michael-story.the-story-of-saint-micha.the-story-of-saint-michael": "The Story of Saint Michael",
+    "michael-story.the-story-of-saint-micha.a-family-read-aloud-about-michael-the-archangel-in-scripture": "A family read-aloud about Michael the Archangel in Scripture, from Daniel's vision to the war in heaven, with guardian angels and a safe family reflection.",
+    "michael-story.the-story-of-saint-micha.short-answer": "Short answer:",
+    "michael-story.the-story-of-saint-micha.a-family-read-aloud-about-michael-the-archangel-in-scripture-2": "A family read-aloud about Michael the Archangel in Scripture, from Daniel's vision to the war in heaven, with guardian angels and a safe family reflection. Ten pages for ages 6 to 12, with narration and a family reflection.",
+    "michael-story.story-summary.story-summary": "Story Summary",
+    "michael-story.story-summary.a-family-read-aloud-about-michael-the-archangel-in-scripture": "A family read-aloud about Michael the Archangel in Scripture, from Daniel's vision to the war in heaven, with guardian angels and a safe family reflection.",
+    "michael-story.story-summary.continue-from-page-2": "Continue from Page 2?",
+    "michael-story.story-summary.resume": "Resume",
+    "michael-story.accessibility.dismiss": "Dismiss",
+    "michael-story.story-summary.text": "✕",
+    "michael-story.accessibility.illustrated-storybook": "Illustrated storybook",
+    "michael-story.story-summary.reading": "Reading…",
+    "michael-story.story-summary.0-00": "0:00",
+    "michael-story.story-summary.voice-pack": "Voice Pack",
+    "michael-story.accessibility.select-story-voice-pack": "Select story voice pack",
+    "michael-story.accessibility.previous-page": "Previous page",
+    "michael-story.story-summary.previous-page": "Previous Page",
+    "michael-story.story-summary.read-aloud": "Read Aloud",
+    "michael-story.accessibility.next-page": "Next page",
+    "michael-story.story-summary.next-page": "Next Page",
+    "michael-story.accessibility.story-settings": "Story settings",
+    "michael-story.story-summary.story-settings": "Story settings",
+    "michael-story.story-summary.toggle-reader-mode-for-easier-reading": "Toggle reader mode for easier reading",
+    "michael-story.story-summary.reader-mode": "Reader Mode",
+    "michael-story.story-summary.automatically-read-next-page-when-current-page-finishes": "Automatically read next page when current page finishes",
+    "michael-story.story-summary.auto-continue": "Auto Continue",
+    "michael-story.accessibility.playback-speed": "Playback speed",
+    "michael-story.story-summary.slow": "Slow",
+    "michael-story.story-summary.normal": "Normal",
+    "michael-story.story-summary.fast": "Fast",
+    "michael-story.story-summary.page-1-of-10": "Page 1 of 10",
+    "michael-story.loading-story.loading-story": "Loading story...",
+    "michael-story.loading-story.please-wait-while-we-open-the-storybook": "Please wait while we open the storybook.",
+    "michael-story.loading-story.evidence-for-this-page": "Evidence for This Page",
+    "michael-story.loading-story.ai-generated-narration-original-wood-engraving-style-composi": "AI-generated narration. Original wood-engraving-style composite illustrations, not historical records. Read together with a trusted adult.",
+    "michael-story.read-the-bible-and-pray.read-the-bible-and-pray-together": "Read the Bible and pray together",
+    "michael-story.read-the-bible-and-pray.read-revelation-chapter-12-verses-7-through-9-with-a-parent": "Read Revelation chapter 12, verses 7 through 9, with a parent or caregiver. The reflection paraphrases Scripture and invites courage and humility in God's strength. Never hide a gift, worry or request from a trusted adult.",
+    "michael-story.about-this-story.about-this-story": "About this story",
+    "michael-story.about-this-story.these-illustrations-are-original-imaginative-composites-not": "These illustrations are original imaginative composites, not eyewitness records or verified likenesses. Faces, casting ages, clothing colors and architectural details are design choices. The narration labels visionary and devotional accounts.",
+    "michael-story.about-this-story.the-dragon-battle-on-plates-6-and-7-illustrates-the-symbolic": "The dragon battle on plates 6 and 7 illustrates the symbolic vision of Revelation 12, not a literal depiction of heaven. Michael's wings, clothing and the single madder-red mantle are design choices. The church interior on plate 9 is not a reconstruction of any real church.",
+    "michael-story.about-this-story.plates-8-and-10-show-a-present-day-child-on-a-hillside-no-ca": "Plates 8 and 10 show a present-day child on a hillside; no caregiver appears in the illustrations.",
+    "michael-story.about-this-story.sources": "Sources",
+    "michael-story.about-this-story.catechism-of-the-catholic-church-328-336": "Catechism of the Catholic Church, 328-336",
+    "michael-story.about-this-story.daniel-10": "Daniel 10",
+    "michael-story.about-this-story.daniel-12": "Daniel 12",
+    "michael-story.about-this-story.jude-1-9": "Jude 1:9",
+    "michael-story.about-this-story.revelation-12-7-9": "Revelation 12:7-9",
+    "michael-story.about-this-story.maronite-2026-liturgical-calendar-pdf": "Maronite 2026 liturgical calendar (PDF)",
+    "michael-story.frequently-asked-questio.frequently-asked-questions": "Frequently Asked Questions",
+    "michael-story.frequently-asked-questio.who-is-this-book-for": "Who is this book for?",
+    "michael-story.frequently-asked-questio.children-ages-6-to-12-reading-or-listening-with-a-parent-or": "Children ages 6 to 12, reading or listening with a parent or caregiver.",
+    "michael-story.frequently-asked-questio.are-these-historical-illustrations": "Are these historical illustrations?",
+    "michael-story.frequently-asked-questio.no-they-are-imaginative-composites-the-narration-distinguish": "No. They are imaginative composites. The narration distinguishes traditions from secure history.",
+    "michael-story.more-saint-storybooks-fo.more-saint-storybooks-for-children": "More Saint Storybooks for Children",
+    "michael-story.more-saint-storybooks-fo.all-saint-storybooks-for-children": "All saint storybooks for children",
+    "michael-story.footer.a-storybook-for-children-author-please-pray-for-the-person-w": "A storybook for children. Author: Please pray for the person who made this website."
+  }
+}

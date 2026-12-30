@@ -1,0 +1,463 @@
+{
+  "schema": 1,
+  "id": "bk-george",
+  "slug": "george-story",
+  "legacyStoryId": "george",
+  "pageUrl": "/george-story",
+  "status": "private-review",
+  "access": "public",
+  "shelf": "centuries",
+  "order": 20,
+  "ageRange": "6-12",
+  "locales": [
+    "en"
+  ],
+  "cover": "bk-george-img-01",
+  "voices": {
+    "en": [
+      {
+        "id": "kokoro-george",
+        "label": "Story Voice",
+        "recommended": true,
+        "base": "media/storybook-george/en"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "id": "bk-george-p01",
+      "index": 1,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-george-img-01",
+      "audio": {
+        "en": "bk-george-aud-en-01"
+      },
+      "evidence": [
+        {
+          "type": "historical",
+          "claim": "Historical contextual composite, not an eyewitness reconstruction.",
+          "sources": [
+            "georgeHistory",
+            "georgeTradition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-george-p02",
+      "index": 2,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-george-img-02",
+      "audio": {
+        "en": "bk-george-aud-en-02"
+      },
+      "evidence": [
+        {
+          "type": "historical",
+          "claim": "Imaginative contextual composite for transmission of devotion, not a particular historical decree.",
+          "sources": [
+            "georgeHistory",
+            "georgeTradition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-george-p03",
+      "index": 3,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-george-img-03",
+      "audio": {
+        "en": "bk-george-aud-en-03"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Illustration of the traditional life, not confirmed biography.",
+          "sources": [
+            "georgeHistory",
+            "georgeTradition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-george-p04",
+      "index": 4,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-george-img-04",
+      "audio": {
+        "en": "bk-george-aud-en-04"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Traditional account imaginative composite, not documented eyewitness scene.",
+          "sources": [
+            "georgeHistory",
+            "georgeTradition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-george-p05",
+      "index": 5,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-george-img-05",
+      "audio": {
+        "en": "bk-george-aud-en-05"
+      },
+      "evidence": [
+        {
+          "type": "historical",
+          "claim": "Contextual composite for devotion to the martyr, not a reconstruction of an identified building.",
+          "sources": [
+            "georgeHistory",
+            "georgeTradition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-george-p06",
+      "index": 6,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-george-img-06",
+      "audio": {
+        "en": "bk-george-aud-en-06"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "A medieval legend, not a historical animal encounter.",
+          "sources": [
+            "georgeHistory",
+            "georgeTradition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-george-p07",
+      "index": 7,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-george-img-07",
+      "audio": {
+        "en": "bk-george-aud-en-07"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "A medieval legend. Illustrates the aftermath rather than violent attack.",
+          "sources": [
+            "georgeHistory",
+            "georgeTradition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-george-p08",
+      "index": 8,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-george-img-08",
+      "audio": {
+        "en": "bk-george-aud-en-08"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Symbolic contextual still life about the legend and Christian meaning, not a historical event.",
+          "sources": [
+            "georgeHistory",
+            "georgeTradition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-george-p09",
+      "index": 9,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-george-img-09",
+      "audio": {
+        "en": "bk-george-aud-en-09"
+      },
+      "evidence": [
+        {
+          "type": "historical",
+          "claim": "Symbolic composite of broad devotion, not one real location or proof of architectural history.",
+          "sources": [
+            "georgeHistory",
+            "georgeTradition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-george-p10",
+      "index": 10,
+      "kind": "reflection",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-george-img-10",
+      "audio": {
+        "en": "bk-george-aud-en-10"
+      },
+      "evidence": [
+        {
+          "type": "pastoral",
+          "claim": "Modern imaginative family reflection, not Saint George as a child.",
+          "sources": [
+            "georgeEphesians"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "georgeHistory": {
+      "label": "Catholic Encyclopedia: Saint George",
+      "url": "https://www.newadvent.org/cathen/06453a.htm"
+    },
+    "georgeTradition": {
+      "label": "Vatican News: Saint George",
+      "url": "https://www.vaticannews.va/en/saints/04/23/st--george--martyr.html"
+    },
+    "georgeEphesians": {
+      "label": "Ephesians 6:10-17",
+      "url": "https://bible.usccb.org/bible/ephesians/6"
+    }
+  },
+  "assets": [
+    {
+      "id": "bk-george-img-01",
+      "kind": "image",
+      "path": "media/storybook-george/images/page-01.webp",
+      "mime": "image/webp",
+      "bytes": 814116,
+      "sha256": "1b2d4123ffd211f8a85cd2ab61e10bcabdca81014075869a1b7c9ff10c7da897",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-george-aud-en-01",
+      "kind": "audio",
+      "path": "media/storybook-george/en/page-01.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 430893,
+      "sha256": "d563e7f779dea36525a6e8303aea1e8c3bf3e8999a034d4736532b4b340ee3da",
+      "access": "public",
+      "durationMs": 26904
+    },
+    {
+      "id": "bk-george-img-02",
+      "kind": "image",
+      "path": "media/storybook-george/images/page-02.webp",
+      "mime": "image/webp",
+      "bytes": 744288,
+      "sha256": "698950216f953b5641a35702bb3be30fcc4f91d2385eda37392f70e87d09d909",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-george-aud-en-02",
+      "kind": "audio",
+      "path": "media/storybook-george/en/page-02.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 403629,
+      "sha256": "b32b0868214f9d265c687f70052fc98d7de64624449c91e1cafdd93bee2db55b",
+      "access": "public",
+      "durationMs": 25200
+    },
+    {
+      "id": "bk-george-img-03",
+      "kind": "image",
+      "path": "media/storybook-george/images/page-03.webp",
+      "mime": "image/webp",
+      "bytes": 819122,
+      "sha256": "6a8f7ed4e7de657781e658cb634cb19e201ac54a148c418875bed14fbe1d4771",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-george-aud-en-03",
+      "kind": "audio",
+      "path": "media/storybook-george/en/page-03.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 445101,
+      "sha256": "64889a9e94671faecc3c798b7221e925e0ce7777e975b6e6a29744edbf13000d",
+      "access": "public",
+      "durationMs": 27792
+    },
+    {
+      "id": "bk-george-img-04",
+      "kind": "image",
+      "path": "media/storybook-george/images/page-04.webp",
+      "mime": "image/webp",
+      "bytes": 738090,
+      "sha256": "c83f0239f13735e7805b19b7aa0ff03ba14f994b9145a2aef7fd493037c5a4c3",
+      "access": "public",
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "id": "bk-george-aud-en-04",
+      "kind": "audio",
+      "path": "media/storybook-george/en/page-04.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 418221,
+      "sha256": "abbcd230ab83ad256a50b1d661fe626064ea46aa478d9d0e008920d5c8362a7f",
+      "access": "public",
+      "durationMs": 26112
+    },
+    {
+      "id": "bk-george-img-05",
+      "kind": "image",
+      "path": "media/storybook-george/images/page-05.webp",
+      "mime": "image/webp",
+      "bytes": 805242,
+      "sha256": "a620bbdb5eeafb84fabe7c429abab6680183331b1818b79ab329b7fa59eade12",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-george-aud-en-05",
+      "kind": "audio",
+      "path": "media/storybook-george/en/page-05.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 400941,
+      "sha256": "0faf5b4951b59bc58defed3457050a8fc76fd5e319855fab5be4290450c46b8d",
+      "access": "public",
+      "durationMs": 25032
+    },
+    {
+      "id": "bk-george-img-06",
+      "kind": "image",
+      "path": "media/storybook-george/images/page-06.webp",
+      "mime": "image/webp",
+      "bytes": 803690,
+      "sha256": "defb19da215147e180164b4a14ec728235bd516e2762cc0ad4d06adc118a9096",
+      "access": "public",
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "id": "bk-george-aud-en-06",
+      "kind": "audio",
+      "path": "media/storybook-george/en/page-06.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 413229,
+      "sha256": "ec5b3b0f6bf77991302cfc6cf952338c26b1fa8b2e63b931418d12e6c22b1880",
+      "access": "public",
+      "durationMs": 25800
+    },
+    {
+      "id": "bk-george-img-07",
+      "kind": "image",
+      "path": "media/storybook-george/images/page-07.webp",
+      "mime": "image/webp",
+      "bytes": 836512,
+      "sha256": "7e81d9d552283c7fd377520518c6d26027447fb7546cabf35f85b6094afb3403",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-george-aud-en-07",
+      "kind": "audio",
+      "path": "media/storybook-george/en/page-07.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 415917,
+      "sha256": "10d8e004dfd8067a7f888f1c4d679dfadbb3c6c2449c216d87ad20f13c5c6570",
+      "access": "public",
+      "durationMs": 25968
+    },
+    {
+      "id": "bk-george-img-08",
+      "kind": "image",
+      "path": "media/storybook-george/images/page-08.webp",
+      "mime": "image/webp",
+      "bytes": 766632,
+      "sha256": "02f00871706429aac09e0771ccdec683efeafa875b5a8a8246291ea6b149b10f",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-george-aud-en-08",
+      "kind": "audio",
+      "path": "media/storybook-george/en/page-08.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 444333,
+      "sha256": "e0c9e99ec2f03255ab6bb3f2dcc59e2ac7a7ccb9b59094ac0210d3b56b437baf",
+      "access": "public",
+      "durationMs": 27744
+    },
+    {
+      "id": "bk-george-img-09",
+      "kind": "image",
+      "path": "media/storybook-george/images/page-09.webp",
+      "mime": "image/webp",
+      "bytes": 808676,
+      "sha256": "327de9491bff11e7b28cea85860e35a68f5b475b19336f610bafb081a55d530b",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-george-aud-en-09",
+      "kind": "audio",
+      "path": "media/storybook-george/en/page-09.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 492333,
+      "sha256": "3acc1ebdb946a56b3fcc3d9eed3c484b7f734c10ed088bf1535f85584cdd5422",
+      "access": "public",
+      "durationMs": 30744
+    },
+    {
+      "id": "bk-george-img-10",
+      "kind": "image",
+      "path": "media/storybook-george/images/page-10.webp",
+      "mime": "image/webp",
+      "bytes": 700664,
+      "sha256": "56afe012b81e5684221285a70347583f700bb95527ac6f334b2be7495b3350c0",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-george-aud-en-10",
+      "kind": "audio",
+      "path": "media/storybook-george/en/page-10.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 642477,
+      "sha256": "c06021f985417f386abe23fd634a781fc73b2d62d58e4bb5a2f815d8e77ad3e9",
+      "access": "public",
+      "durationMs": 40128
+    }
+  ]
+}

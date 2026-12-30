@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "timezone": "America/New_York",
+  "weekdaySets": {
+    "monday": "joyful",
+    "tuesday": "sorrowful",
+    "wednesday": "glorious",
+    "thursday": "luminous",
+    "friday": "sorrowful",
+    "saturday": "joyful",
+    "sunday": "glorious"
+  },
+  "setPages": {
+    "joyful": "/mysteries/joyful-1",
+    "sorrowful": "/mysteries/sorrowful-1",
+    "glorious": "/mysteries/glorious-1",
+    "luminous": "/mysteries/luminous-1"
+  },
+  "episodes": [
+    {
+      "date": "2026-11-18",
+      "locale": "en",
+      "mystery": "glorious",
+      "title": "Today's Rosary | Wednesday, November 18, 2026 | Glorious Mysteries",
+      "youtubeId": "KBLRatggtPo"
+    },
+    {
+      "date": "2026-11-16",
+      "locale": "ar",
+      "mystery": "joyful",
+      "title": "المسبحة اليومية: أسرار الفرح (الاثنين، 16 تشرين الثاني 2026) | صلاة مارونية بالعربية",
+      "youtubeId": "ccs2FP6XoNA"
+    },
+    {
+      "date": "2026-10-18",
+      "locale": "en",
+      "mystery": "glorious",
+      "title": "Daily Rosary | Sunday, October 18, 2026 | Glorious Mysteries | Saint Luke the Evangelist",
+      "youtubeId": "SWljvt2f7iQ",
+      "saint": "Saint Luke the Evangelist"
+    }
+  ]
+}

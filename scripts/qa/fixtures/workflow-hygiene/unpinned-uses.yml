@@ -1,0 +1,27 @@
+name: Hygiene fixture
+
+# Seeded unpinned uses. The pinned, local, and script steps must not count.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hygiene-fixture
+  cancel-in-progress: true
+
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Unpinned
+        uses: actions/checkout@v4
+      - name: Pinned
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Local
+        uses: ./.github/actions/local
+      - name: Not a step
+        run: |
+          echo "uses: actions/checkout@v9"

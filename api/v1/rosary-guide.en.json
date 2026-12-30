@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "locale": "en",
+ "steps": [
+  "Sign of the Cross and settle your posture and breathing.",
+  "Crucifix: pray the Apostles' Creed.",
+  "First bead: pray one Our Father.",
+  "Next three beads: pray three Hail Marys (traditionally for increase in faith, hope, and charity).",
+  "Next bead: pray the Glory Be.",
+  "Announce the first Mystery, read a short Scripture line, and pause in silence for 5-10 seconds.",
+  "Pray one Our Father on the decade bead.",
+  "Pray ten Hail Marys on the decade beads while visualizing the mystery.",
+  "End the decade: pray Glory Be (and optional Fatima prayer).",
+  "Repeat for all five decades of the day's mysteries.",
+  "After five decades: pray Hail Holy Queen and concluding Rosary prayer.",
+  "Close with the Sign of the Cross."
+ ],
+ "plans": [
+  {
+   "minutes": 5,
+   "decades": 1,
+   "summary": "5 minutes, 1 decade, gentle guided mode."
+  },
+  {
+   "minutes": 10,
+   "decades": 2,
+   "summary": "10 minutes, 2 decades, gentle guided mode."
+  },
+  {
+   "minutes": 20,
+   "decades": 5,
+   "summary": "20 minutes, 5 decades, gentle guided mode."
+  }
+ ]
+}

@@ -9,7 +9,7 @@ async function pageFor(mode,width=375){
  // The jsdelivr script is mocked below, so its SRI digest cannot match; strip integrity from documents only in this mocked run.
  await page.route(u=>true,async r=>{if(r.request().resourceType()!=='document')return r.fallback();const resp=await r.fetch();const body=(await resp.text()).replace(/\sintegrity="sha384-[^"]+"/g,'');await r.fulfill({response:resp,body});});
  await page.route('**/testimony-config.js*',r=>r.fulfill({contentType:'application/javascript',body:`window.TESTIMONY_CONFIG={supabaseUrl:'https://test.supabase.co',supabaseAnonKey:'public-key',turnstileSiteKey:'test',accountsEnabled:true,submissionsEnabled:true,moderationEnabled:true,moderatorMfaRequired:${!mode.startsWith('admin-password')} };`}));
- await page.route('**/cdn.jsdelivr.net/**',r=>r.fulfill({contentType:'application/javascript',body:`
+ await page.route(/cdn\.jsdelivr\.net|\/assets\/vendor\/supabase-js-/,r=>r.fulfill({contentType:'application/javascript',body:`
  window.calls=[];window.level='aal1';window.role=${JSON.stringify(mode.startsWith('admin')?'moderator':'member')};window.signedIn=${!mode.endsWith('-login')};if(sessionStorage.getItem('mock-signed-out'))window.signedIn=false;
  const story={id:'one',author_id:'author',display_name:'A reader',story:'An experience of prayer and hope from my own life. '.repeat(3),status:'pending',review_state:'complete',revision:1,review_notes:{summary:'A report, not verified',recommendation:'review',flags:[],questions:[]}};
  window.row=story;window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:${mode==='guest'?'null':"{access_token:'token',user:{id:'author',email_confirmed_at:'2026-01-01'}}"}}}),getUser:async()=>({data:{user:window.signedIn?{id:'author',app_metadata:{role:window.role}}:null}}),onAuthStateChange:()=>{},signOut:async()=>{window.signedIn=false;sessionStorage.setItem('mock-signed-out','yes');return {error:null}},signInWithOtp:async(args)=>{window.calls.push({name:'signInWithOtp',args});return {error:null}},signInWithPassword:async(args)=>{window.calls.push({name:'signInWithPassword',args});if(window.failLogin)return {error:{message:'invalid'}};window.signedIn=true;sessionStorage.removeItem('mock-signed-out');return {error:null}},mfa:{getAuthenticatorAssuranceLevel:async()=>({data:{currentLevel:window.level}}),listFactors:async()=>({data:{all:[{id:'abandoned',factor_type:'totp',status:'unverified'}],totp:${mode==='admin-enroll'?'[]':"[{id:'factor',status:'verified'}]"}}}),unenroll:async(args)=>{window.calls.push({name:'unenroll',args});return {error:null}},enroll:async()=>({data:{id:'new-factor',totp:{secret:'TEST-ONLY',qr_code:'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22200%22%20height%3D%22200%22%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%2F%3E%3C%2Fsvg%3E'}}}),challengeAndVerify:async()=>{window.level='aal2';return {error:null}}}},
@@ -20,6 +20,17 @@ async function pageFor(mode,width=375){
  return page;
 }
 try{
+ const anonymous = await pageFor('guest');
+ for (const path of ['/submit-testimony','/ar/submit-testimony','/feedback','/ar/feedback','/daily-prayer']) {
+  await anonymous.goto(base+path+'.html');
+  assert.deepEqual(await anonymous.evaluate(()=>[window.Testimony.configured,window.Testimony.client]),[true,null],path);
+ }
+ await anonymous.route('**/testimony-config.js*',r=>r.fulfill({contentType:'application/javascript',body:"window.TESTIMONY_CONFIG={supabaseUrl:'https://test.supabase.co',supabaseAnonKey:'public-key',accountsEnabled:false};"}));
+ await anonymous.goto(base+'/account.html');
+ assert.deepEqual(await anonymous.evaluate(()=>[window.Testimony.configured,window.Testimony.client]),[true,null]);
+ assert.equal(await anonymous.locator('#account-login input').isDisabled(),true);
+ assert.equal(await anonymous.locator('#account-captcha > *').count(),0);
+ await anonymous.close();
  for(const width of [375,1366]){
   const page=await pageFor('member',width);let sent;
   await page.route('https://test.supabase.co/functions/v1/submit-testimony',async r=>{sent=r.request().postDataJSON();await r.fulfill({status:202,contentType:'application/json',body:'{"accepted":true,"reference":"one"}'});});
@@ -62,7 +73,12 @@ try{
  await feedback.goto(base+'/submit-testimony.html');
  assert.match(await feedback.locator('#submit-readiness').innerText(), /at least 2/);
  assert.equal(await feedback.locator('[name=display_name]').getAttribute('aria-invalid'),'true');
- assert.equal(await feedback.locator('[name=display_name]').evaluate(el=>getComputedStyle(el).borderTopColor),'rgb(237, 139, 133)');
+ // A missing field has a red outline that can be seen on the page around it, whatever the theme.
+ const outline=await feedback.locator('[name=display_name]').evaluate(el=>{const parse=c=>c.match(/[\d.]+/g).map(Number),ink=parse(getComputedStyle(el).borderTopColor);let p=el.parentElement;while(p&&(parse(getComputedStyle(p).backgroundColor)[3]??1)<1)p=p.parentElement;return {ink,ground:parse(getComputedStyle(p||document.body).backgroundColor)};});
+ const shade=([r,g,b])=>{const f=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;};return .2126*f(r)+.7152*f(g)+.0722*f(b);};
+ const [lighter,darker]=[shade(outline.ink),shade(outline.ground)].sort((a,b)=>b-a);
+ assert.ok(outline.ink[0]>=outline.ink[1]+80&&outline.ink[0]>=outline.ink[2]+80,`the outline is red: ${outline.ink}`);
+ assert.ok((lighter+.05)/(darker+.05)>=3,`the outline ${outline.ink} can be seen on ${outline.ground}`);
  assert.equal(await feedback.locator('.inline-check.field-missing').count(),3);
  assert.equal(new URL(await feedback.getByRole('link',{name:'Admin',exact:true}).getAttribute('href'),base).pathname,'/testimony-review');
 

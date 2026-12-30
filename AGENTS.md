@@ -2,6 +2,8 @@
 
 Read this file before touching the repo. It is the standing rulebook for every agent and contributor. **Update it whenever a new hard rule or lesson lands** - an unrecorded lesson will be re-learned the expensive way.
 
+**Every agent must read [`docs/LESSONS.md`](docs/LESSONS.md) before working, and must append new mistakes and corrections to it.** That file is the shared rules and mistakes log. Its source of truth is the vault (`jnrahme/joey-projects-vault`, `Projects/Marsharbel/LESSONS.md`). This engineering rulebook does not replace it.
+
 ## The golden rule: rendered review before done (Joey, 2026-09-27)
 
 Nothing merges, deploys, or is reported done without a real rendered review: open the affected pages in a browser and visually inspect them on desktop AND phone. CI green is a precondition, never the gate. HTTP 200 and test-only verification proved insufficient - a hub once shipped unstyled while returning 200.
@@ -24,11 +26,22 @@ Nothing merges, deploys, or is reported done without a real rendered review: ope
 - After every merge, wait for the git-integration sync to conclude before TUS-deploying, or the deploy races it.
 - Never upload Arabic woff2 fonts to git-tracked paths; the git-integration sync shadows them in some regions. Arabic webfonts live at TUS-only `-v3` filenames. `international.css` pages use system Arabic fonts by design - `document.fonts` empty there is expected, not a bug.
 
+### What the server and the delivery network say (measured 2026-12-27)
+
+- `.html` and `.json` pass through to the server: `no-cache` there costs a `304`. `.css` and `.js` are taken for static files: with `no-cache` the network sends them whole every time, and with a lifetime it keeps them longer than the header allows (`max-age=300` was still served after twelve minutes). So never give css or js a lifetime while their addresses do not change with their content. `service-worker.js` asks for their version with `HEAD` and reuses its copy only if the version is the same.
+- A page that gets a successor keeps its file in git and leads on with one 301 in `.htaccess`. Add it to `RETIRED_PAGES` in `scripts/qa/check_seo.py`: then no link and no sitemap entry may lead to it.
+- Notes and settings of the project (`*.md`, `*.cjs`, `package*.json`, `.git*`) answer 403. A page must not need one of them.
+
+### Looking at the live site is not a visit
+
+Every script that opens `https://marsharbel.com` in a browser sets the marker before the page runs, for example `context.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'live check' }; })`. Google Analytics then gets the visit as internal traffic, and no growth event is sent. `analytics-init.js` treats every browser with `navigator.webdriver` the same way, as a net for scripts that forget the marker. A browser that a person steers by hand is not caught: use the marker there too, or a window that blocks `googletagmanager.com`.
+
 ## Required verification (merge gate)
 
 Run the full gate before merging, in this order, and inspect the results:
 
 1. `python3 scripts/build-international.py --check` - generated international files fresh (build first with `npm run i18n:build` when catalogs/templates changed).
+   When a generated Arabic page changes, run the build again with that page on disk before checking. Its entry in `same-page-manifest.js` uses the previous file during the first pass. Build the search index last.
 2. `python3 scripts/qa/check_seo.py` - indexability, metadata, links, reciprocal hreflang.
 3. `python3 scripts/qa/check_i18n_policy.py` - hardcoded-wording policy (rebuild `locales/legacy-text-baseline.json` via its snapshot function when legacy wording legitimately changed).
 4. `node scripts/sync-navigation.mjs --check` - navigation parity (edit nav ONLY in `partials/primary-navigation.html` + `templates/mirrors/*.html`, then sync in write mode).
@@ -39,6 +52,16 @@ Run the full gate before merging, in this order, and inspect the results:
 9. New pages must also be registered in `scripts/apply_seo_tags.py`.
 
 Re-run the FULL gate after any edit, in gate order. Do not claim perfect SEO, guaranteed rankings, or worldwide field performance from structural tests alone.
+
+The push hook executes each Python test file directly. Keep the guarded `unittest.main()` call last in every test module, including when splitting a suite across releases. Check both direct execution and test discovery.
+
+When running the full QA suite and the pre-push hook on the same commit, run them in separate clean worktrees or one after the other. The citation check deliberately changes a tracked history file for one test before restoring it. A concurrent reader can fail on those temporary bytes.
+
+For a sealed English page, check the original fingerprint through the same restoration steps as the production reader. Test the exact permitted change independently and reject altered or duplicate tags. Keep the reviewed fingerprint intact.
+
+## Embedded-player focus and header menus
+
+Remote player interstitials may focus a cross-origin iframe during load. When header interaction reclaims focus, verify `document.hasFocus()` and real Escape delivery, not only `activeElement`: focusing during the frame blur event can change the latter without moving keyboard events back. Keep player focus usable after leaving the header, and cover both initial and late frame focus in the navigation regression suite.
 
 ## Secrets
 
@@ -110,6 +133,8 @@ All new or changed user-facing wording MUST live under `locales/<language>/`, ad
 
 Keep content, rendering, route configuration and tests separate. Prefer small functions with explicit inputs and no import-time writes. Use standard libraries and pinned dependencies where possible. Validate at boundaries, fail with actionable errors, preserve existing behavior and URLs, and test failure cases rather than only the happy path. Do not add frameworks, dependencies or abstractions without a concrete need.
 
+For a nested page in `src/pages`, resolve shared fragment links at the page's depth before substituting page content. Keep page-local URLs and the navigation renderer's prefixes intact. Check the fragment inventory and exact served paths with `python3 scripts/qa/test_head_fragments.py`.
+
 ## SEO ops on ship
 
 - Submit changed URLs to IndexNow (`scripts/submit-indexnow.py`).
@@ -118,8 +143,113 @@ Keep content, rendering, route configuration and tests separate. Prefer small fu
 
 ## Editorial review
 
-Joey asked the assistant to research authoritative sources and use best judgment; external/native-speaker reviewers are not a required gate. Do not claim an external review took place.
+Research authoritative sources and use best judgment. Under the release decision in PR #1400, a native reader of each language must approve new Arabic and German wording before publication. Joey reaffirmed this for Letters on 28 December 2026, including instructions, verification, errors and confirmation messages. Record the wording reviewed and the reader’s decision. Automated checks do not count as native review. Privacy fixes using existing published wording may ship separately. Other languages have no general external review requirement. Do not claim a review took place without evidence.
 
 ## SmartAssist
 
 When available, call `rag_search` before project-specific code, test, Git or architecture decisions. Use `apply_feedback_protocol` to persist user corrections and reusable rules. If SmartAssist is unconfigured, preserve the rule here and continue; do not install or configure it without a task reason.
+
+## QA parser reproducibility (2026-11-10)
+
+Install Python QA dependencies with `pip install -r scripts/qa/requirements.txt`,
+not unbounded `pip install beautifulsoup4`. SoupSieve 4.0 changed document-wide
+selectors to stop at inert `<template>` boundaries. Current generators and
+immutable historical citation validators require the reviewed 2.10 behavior.
+Keep their source and evidence unchanged. Dependency upgrades need explicit
+compatibility tests, including the historical chain and current saint bindings.
+
+## Checking catalog coverage across releases
+
+Use the actual PR base when checking added pages. Match each English binding against the same pinned source as the renderer. Verify generated controls, picture text and metadata against their own templates and catalogs before removing them from that comparison. Test changes in both the served page and its source so a clean rebuild cannot conceal unkeyed text.
+
+Check Russian pages against their declared language, canonical URL and registered renderer. The sponsor renderer owns `/ru/sponsors` through `sponsorRoutes`. Run the complete sponsor catalog and homepage check even if only the Russian page is added.
+
+For the one promotion from `main` at `93de999b`, Joey approved only the 16 verified URLs that were already published before the October 7 rule. Check their history and reviewed files against `3334e907`. Changed text, changed sources, deleted and reused URLs and new pages must pass the full catalog rule. Retain the encyclopedia's Arabic checks. This approval grants no translation or publication rights.
+
+Read added URLs from NUL-delimited Git output with rename detection off. Quoted or accented filenames must receive the same catalog checks.
+
+## Public /store (hidden 2026-11-11, public 2026-12-24)
+
+`/store` is an indexable English page: `index,follow`, one canonical
+(`https://marsharbel.com/store`), one `sitemap.xml` entry and one `Store` link
+at the end of `partials/primary-navigation.html`. `/store/` and `/store.html`
+301 to `/store`. It serves the Shopify Headless catalog from `store.html` +
+`/store.js` with the public Storefront token named `STOREFRONT_PUBLIC_TOKEN`.
+Fail closed on Admin or private secrets (`shpat_`, `shpca_`, `shpss_`, `sk_`,
+`/admin/api/`). Checkout uses `cart.checkoutUrl` via navigation, never a
+cross-origin form. Run `npm run test:hidden-store` (the name predates the
+launch). Keep `SHOP_LINK_ENABLED` off: it governs the separate legacy shop link.
+
+The store is English-only. Translated pages do not link to it, and only
+`locales/en/store-copy.json` exists. `scripts/i18n/store_nav.py` removes exactly
+the shared-nav Store line before reviewed master pins are compared, so those
+pins and catalogs stay unchanged. Do not re-pin reviewed pages for this link.
+
+Since 2026-12-26 the store is three rooms and one grid. `store.html` is complete
+without scripts and without WebGL2: `store3d.js` only brings the rooms and the
+pieces to life, from the files in `media/store/` (`rooms.json`, `products.json`,
+`things.json`). A product that Shopify adds later appears by itself, with Shopify's
+own photograph, until it has its own pictures there. Everything the shop shows is
+true: exact print, true size, no invented reviews, no countdowns, no devotional
+object as decoration that people could think is for sale. Prices, sizes and stock
+come live from Shopify; never write them into the page. Never print Shopify's policy
+or product HTML: it holds a private address. Link to it instead.
+- One cart: the tote at the end of the site's line on every page (`nav.js`, between `menu:start` and `menu:end`). It reads `storeTote` from this browser and leads to `/store#bag`. `store.js` tells it every change with the event `store-tote`. In the store that line stays in the window, and the names of the rooms leave on the way down. Never add a second cart that takes turns with the first.
+
+## Personal links and offline storage
+
+Feedback includes only the HTTPS site origin and page path. Discard query strings and fragments from both the referring address and an explicit page link. Omit an invalid or oversized source so it cannot block a valid message.
+
+Keep personal links out of analytics and the service worker cache. Test the page address and referring page with synthetic query and fragment parameters. Include a private address nested inside a feedback source. Inspect complete stored URLs with Cache.keys(). Verify that worker activation removes previously stored private routes, leaves public reading available offline and leaves unrelated caches alone. Honor no-store responses on navigation and background requests.
+
+When fixing scripts that used to send private addresses, check a previously installed worker and a connection failure during script loading. Give updated form scripts distinct URLs and prevent older, unverified copies from running offline.
+
+Keep the daily prayer result page on a no-referrer policy. Test with a simulated personal link and verify that no analytics tag starts, no outgoing request carries the address and no subscription change is made on page load.
+
+## Verification on small screens
+
+Use the shared verification client on all three public forms. Measure the available space before rendering a challenge. Test a 320 px viewport, rotation and a completed verification with both left-to-right and right-to-left layouts. Keep a successful check when the screen narrows.
+
+## Art gallery
+
+Keep the photographs and historic portraits at `/art/lebanese-saints` separate from contemporary works on `/art`. Archive records and new studies are for viewing only, with no product handle, print variants or tote. Website display permission does not establish print rights. Distinguish Saint Charbel’s devotional portrait from the group photograph taken at Annaya in 1950.
+
+Keep each gallery’s head, body and image list on its own canonical route. Generate named fragments before comparing all HTML with the production page builder and the candidate builder with the legacy shop link disabled. Check the home link and the font paths from nested galleries.
+
+In the art walk, scroll follows the selected wall until the visitor faces ahead or exits. Keep the same filtered wall order in the viewer, including after Back, Forward and a cold reload. Test returning through the link between galleries. Raw scroll offsets alone are unreliable because WebGL can start after the browser has already restored the page.
+
+Keep the previous and next arrows free of thumbnail pictures in both the walk and the viewer. Check short scrolls, horizontal trackpad swipes and a change of direction. The title of the adjacent picture belongs in each arrow’s accessible name.
+
+Check the walk and the print viewer at 200% text on a 320 × 480 screen. A wall change must bring the picture back into view. Reserve space for a wrapped size caption so the artwork, arrows and close button stay separate.
+
+Check the pixels on both walls at 320 × 480 with default text too. A correct caption and a visible canvas can still show bare floor. Keep the camera inside the room and frame a selected portrait above its caption with the projection matrix used for both rendering and picking.
+
+When changing gallery gestures, check a real touch sequence in the browser. Wait for the camera to settle on the named work before testing a tap. The caption updates at the start of the turn, and a software renderer may need more frames. Opening the picture on pointer release can send the following click to the dialog backdrop and close it immediately.
+
+## Prayer candles
+
+A candle address is printed on glass. Never retire, rename or reassign it. Keep the address pinned in the candle test before printing. Only approved live records may produce served files. Draft previews go to the system temporary directory. Candle prayers stay unlisted and noindex even after approval.
+
+## Private letter drafts
+
+Set `autocomplete="off"` in the generated HTML on both Letters forms, the homepage draft and the display name. No field may opt back in. Restore the tab's draft before accepting text or a language choice. Check Back and reload with scripts delayed in Chromium, Firefox and WebKit. Use an intercepted endpoint and fictional drafts. Verify that sent letters, identity and old consent stay cleared while new edits survive.
+
+Test Back and Forward during submission with both acceptance and rejection. Clear personal fields and consent even while waiting for a reply. A receipt may clear only the draft that was current when the request started. Check denied storage and a full storage quota separately.
+
+The shared Letters editor owns history restoration. Test it with each secondary script unavailable and with an older worker installed. Give changed clients fresh script addresses and check that offline fallbacks cannot load a version that erased unsent work.
+
+Keep the Letters, feedback and daily prayer intake forms and paused account page out of account storage. Exercise the real browser client with synthetic verification widgets. Confirm the account and moderation clients still start where needed.
+
+Inspect each selected feedback category at 320 pixels in Chromium, WebKit and Firefox. A native field can clip text even when its scroll dimensions fit. Keep the labels readable without truncation and run the design parity test before starting a long release check.
+
+When testing feedback sources, distinguish the referrer the browser actually supplied from the full address entered in the test. Exercise a full source link independently. Neither path may carry search terms or fragments into the submission.
+
+## Site notices and QA coverage
+
+The owner approves the text of the privacy notice, terms and accessibility statement before publication. Check the approved copy against the generated pages. Keep the privacy notice consistent with the code that handles drafts, analytics and browser storage.
+
+Check whether a feature is enabled before describing when a third-party check starts. Keep the account sign-in condition consistent in the spam check and the provider list.
+
+When approved wording moves between a heading and its introduction, update the browser checks for both. Verify the words are present before measuring line breaks and separation from the photograph.
+
+When extending a command in `scripts/qa/run_full_qa.sh`, update the corresponding command in `scripts/qa/shard-manifest.tsv` and run `python3 scripts/qa/test_shard_manifest.py`. Keep measured weights and assignments intact for a command-only update.

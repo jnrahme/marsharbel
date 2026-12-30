@@ -698,10 +698,7 @@ try {
       await page.waitForTimeout(300);
       const text = await page.locator('.story-production-note').last().textContent();
       if (!text.startsWith('AI-generated read-aloud narration.')) throw new Error(`${route}: stale rendered credit`);
-      if (route === 'pio-story') {
-        const film = await page.locator('#storybook-film .story-production-note').textContent();
-        if (!film.includes('This film') || !film.includes('openly licensed voice model')) throw new Error('Pio film credit overwritten');
-      }
+      if (route === 'pio-story' && await page.locator('#storybook-film').count()) throw new Error('pio-story: dead film player is back');
     }
   });
 

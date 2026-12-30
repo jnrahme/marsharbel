@@ -38,6 +38,43 @@ test('every "Prayers for Certain Things" finder link resolves to a prayer card',
     const target = page.locator(`.prayer-card${href}`);
     await expect(target, `finder link ${href} has no matching card`).toHaveCount(1);
   }
+
+  // A shortcut moves keyboard focus to the actual prayer, not just its URL.
+  const shortcut = page.locator('.cta-row.finder a[href="#p-healing"]');
+  await shortcut.press('Enter');
+  await expect(page.locator('#p-healing')).toBeFocused();
+
+  for (const [path, term, clearName, none] of [
+    ['/prayer-library', 'healing', 'Clear prayer search', 'No prayer pages match.'],
+    ['/ar/prayer-library', 'الشفاء', 'مسح البحث عن صلاة', 'لا توجد صفحات صلاة مطابقة.']
+  ]) {
+    await page.goto(path);
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    await page.evaluate(() => document.fonts.ready);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    const search = page.locator('#find-a-prayer').getByRole('search');
+    const input = search.getByRole('searchbox');
+    const reset = search.getByRole('button', { name: clearName });
+    const links = page.locator('#prayer-finder-grid h3 a:visible');
+    const total = await links.count();
+    expect(total).toBeGreaterThan(1);
+    await input.fill(term);
+    await expect(reset).toBeVisible();
+    await input.press('Enter');
+    await expect(links.first()).toBeFocused();
+    await expect(links.first()).toHaveAccessibleDescription(/.+/);
+    await input.press('Escape');
+    await expect(input).toBeFocused();
+    await expect(input).toHaveValue('');
+    await expect(links).toHaveCount(total);
+    await input.fill('zzzzqqq');
+    await expect(search.getByRole('status')).toHaveText(none);
+    await expect(links).toHaveCount(0);
+    await reset.click();
+    await expect(reset).toBeHidden();
+    await expect(input).toBeFocused();
+    await expect(links).toHaveCount(total);
+  }
 });
 
 test('promises carry Church-status labels and no guaranteed-outcome language', async ({ page }) => {

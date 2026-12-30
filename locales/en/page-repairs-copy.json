@@ -1,0 +1,35 @@
+{
+ "_note": "Words of today on sealed English pages, under <page>.<message>. scripts/i18n/page_repairs.py puts the sealed words back before a proof reads the page.",
+ "copy": {
+  "feedback.category.suggestion": "Suggestion",
+  "feedback.category.bug": "Problem or mistake",
+  "feedback.category.question": "Question",
+  "feedback.category.praise": "Encouragement",
+  "feedback.category.other": "Other feedback",
+  "lebanese-mountain-prayers.description": "with labeled translations.",
+  "lebanese-mountain-prayers.excerpt": "This is an excerpt.",
+  "lebanese-mountain-prayers.lines": "Only the confirmed lines are published below, and we do not guess at missing words.",
+  "lebanese-mountain-prayers.second-line": "My Lord and my God, I stand in awe of You. Fear the one who fears You, fear the one who does not fear You.",
+  "powerful-secret-prayers.intro": "The Lebanese mountain prayers are published as an excerpt.",
+  "powerful-secret-prayers.excerpt": "Published as an excerpt; we do not guess at missing lines."
+ },
+ "values": {
+  "feedback.html": {
+   "Suggestion": 1,
+   "Problem or mistake": 1,
+   "Question": 1,
+   "Encouragement": 1,
+   "Other feedback": 1
+  },
+  "lebanese-mountain-prayers.html": {
+   "Traditional Lebanese popular prayers from the mountain villages of Akoura, Tannourine, and Bsharri - confirmed lines in the original Arabic with labeled translations.": 2,
+   "This is an excerpt.": 1,
+   "Only the confirmed lines are published below, and we do not guess at missing words.": 1,
+   "My Lord and my God, I stand in awe of You. Fear the one who fears You, fear the one who does not fear You.": 1
+  },
+  "powerful-secret-prayers.html": {
+   "Some prayers travel from phone to phone and heart to heart because people love them. This small library gathers a few of the most loved - a modern Marian prayer, traditional prayers from the Lebanese mountains, and Brazil's Rosary of Battle - each with its text, its named source, and an honest label. The Lebanese mountain prayers are published as an excerpt.": 1,
+   "Popular prayers handed down in the mountain villages of Akoura, Tannourine, and Bsharri - the Lebanon of Saint Charbel - in the original Arabic with labeled translations. Published as an excerpt; we do not guess at missing lines. Shared by Anthony El Hachem, credited on the page.": 1
+  }
+ }
+}

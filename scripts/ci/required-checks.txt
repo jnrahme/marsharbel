@@ -1,0 +1,24 @@
+# Contexts the ci-ok commit status aggregates, one name per line.
+# Each producing workflow posts ci-ok once, when its required check has
+# finished, and exits. Nothing polls. workflow_run is read from the default
+# branch (main), so it is not what resolves a pull request. A skipped check
+# counts only when that same context's gate reported success. Heavy jobs
+# left skipped by a path filter still need that aggregate check to succeed.
+# Do not list ci-ok, ci-ok-eval, or ci-ok-report.
+# The pull_request workflow whose job reports that exact check name must
+# declare workflow_dispatch and be dispatched by autosync_open_prs.sh.
+# Exception: dead-code. GitHub reads workflow_dispatch from the default branch
+# (main). main's dead-code-check.yml has no workflow_dispatch, so
+# `gh workflow run dead-code-check.yml` is HTTP 422. Autosync dispatches
+# qa.yml instead. That run's dead-code job is the check on
+# workflow_dispatch. dead-code-check.yml still reports dead-code on
+# pull_request and push.
+# GITHUB_TOKEN pushes do not start pull_request runs, so a missing
+# dispatch leaves the check pending until a human pushes.
+qa
+browser-quality
+dead-code
+# fast-gates is the folded short-check job. CSS spacing stays advisory
+# inside it (continue-on-error), so a spacing finding does not fail this
+# context. A strict step in that job does.
+fast-gates

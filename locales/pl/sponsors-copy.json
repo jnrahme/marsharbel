@@ -1,0 +1,14 @@
+{
+  "copy": {
+    "heading": "Nasi sponsorzy",
+    "role": "Główny sponsor",
+    "footer": "Główny sponsor: AISWARM.cloud",
+    "aiswarm.thanks": "Dziękujemy AISWARM.cloud, głównemu sponsorowi tej strony.",
+    "aiswarm.description": "AISWARM tworzy systemy sztucznej inteligencji dla małych i średnich firm. Łączy narzędzia używane już w firmie, automatyzuje rutynowe zadania i gromadzi bieżące dane w jednym panelu.",
+    "aiswarm.visit": "Odwiedź AISWARM.cloud",
+    "contact": "Zapytaj o możliwość sponsorowania tej strony",
+    "photoAlt": "System operacyjny AI firmy AISWARM łączy sprzedaż, marketing, finanse i inne działy firmy.",
+    "logoAlt": "AISWARM.cloud",
+    "aiswarm.summary": "Systemy sztucznej inteligencji dla małych i średnich firm"
+  }
+}

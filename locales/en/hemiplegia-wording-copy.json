@@ -1,0 +1,13 @@
+{
+  "_note": "D-HEMIPLEGIA-20261205 wording batch 1 (PR #1200): reviewed EN hemiplegia wording on /how-did-saint-charbel-die (body + FAQ, rows 5.5-5.7) and the /saint-charbel milestone re-quote (row 5.9), attributed to the Catholic Bishops' Conference of England and Wales.",
+  "values": {
+    "how-did-saint-charbel-die.html": {
+      "Eight days earlier, on December 16, he had been struck with hemiplegia while celebrating Mass, as the Catholic Bishops' Conference of England and Wales records. He spent his last days as he had lived: in prayer, without complaint.": 1,
+      "On December 16, 1898, during the celebration of Mass, Saint Charbel was struck with hemiplegia, as the Catholic Bishops' Conference of England and Wales records. The Vatican's account records the same event simply: struck down at the altar, he died eight days later. He was seventy years old, and had spent twenty-three of them as a hermit at the hermitage of Saints Peter and Paul above the monastery - a body long thinned by fasting and austerity, which those around him believed had simply worn out in God's service.": 1,
+      "Hemiplegia, which struck him during Mass on December 16, 1898, as the Catholic Bishops' Conference of England and Wales records. He died eight days later.": 1
+    },
+    "saint-charbel.html": {
+      "Dies at the hermitage on Christmas Eve. He had been struck with hemiplegia during Mass on 16 December (Catholic Bishops' Conference of England and Wales).": 1
+    }
+  }
+}

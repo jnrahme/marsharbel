@@ -1,0 +1,11 @@
+{
+  "rule": "Addresses are printed on glass. Never change, remove or reassign a published address. Pin each address in tests/candles.cjs before printing.",
+  "art": "Owner-supplied Atelier copies for prayer candles. Charbel uses only the rear-view hermit.",
+  "candles": [
+    {"id":"charbel","address":"/light/charbel","status":"live","picture":"Catalogue/1-Black-and-Gold/12-Hermit.png"},
+    {"id":"michael","address":"/light/michael","status":"live","picture":"Catalogue/1-Black-and-Gold/01-Michael.png"},
+    {"id":"mary","address":"/light/mary","status":"live","picture":"Catalogue/1-Black-and-Gold/02-Mother-Child.png"},
+    {"id":"joseph","address":"/light/joseph","status":"live","picture":"Catalogue/1-Black-and-Gold/07-Joseph.png"},
+    {"id":"heart","address":"/light/heart","status":"live","picture":"House-style/Collection/07-Sacred-Heart.png"}
+  ]
+}

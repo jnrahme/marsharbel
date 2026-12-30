@@ -4,5 +4,12 @@
   "evidence": "Fontes desta página",
   "disclosure": "Narração por um modelo de voz com licença aberta. As ilustrações são cenas imaginadas, não imagens históricas.",
   "settingsShort": "Ajustes",
-  "allStories": "Todos os livros dos santos"
+  "allStories": "Todos os livros dos santos",
+  "resumePrompt": "Continuar a partir da página {page}?",
+  "pausedLabel": "Em pausa",
+  "deviceVoice": "Voz do dispositivo",
+  "evidenceTypes": {
+    "documented": "documentado",
+    "pastoral": "pastoral"
+  }
 }

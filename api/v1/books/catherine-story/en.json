@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "id": "bk-catherine",
+ "slug": "catherine-story",
+ "locale": "en",
+ "access": "public",
+ "status": "quoted-page",
+ "shelf": "saints",
+ "ageRange": null,
+ "webUrl": "https://www.franciscanmedia.org/saint-of-the-day/saint-catherine-of-alexandria/",
+ "title": "Saint Catherine of Alexandria",
+ "summary": "On November 24, the Maronite calendar remembers Saint Catherine of Alexandria, martyr. Later tradition portrays her as a learned young Christian who defended her faith before an emperor and whose witness led philosophers to Christ. Remembered for remaining faithful even unto death, she invites us to seek wisdom and courage in Jesus.",
+ "kicker": "From the Saint of the Day page",
+ "keywords": [],
+ "review": "quoted-from-published-page",
+ "cover": null,
+ "coverAlt": null,
+ "voices": [],
+ "pages": [
+  {
+   "id": "bk-catherine-p01",
+   "index": 1,
+   "kind": "note",
+   "scene": null,
+   "access": "public",
+   "title": "Saint Catherine of Alexandria",
+   "body": "On November 24, the Maronite calendar remembers Saint Catherine of Alexandria, martyr. Later tradition portrays her as a learned young Christian who defended her faith before an emperor and whose witness led philosophers to Christ. Remembered for remaining faithful even unto death, she invites us to seek wisdom and courage in Jesus.",
+   "prayer": "",
+   "heart": "",
+   "image": null,
+   "imageAlt": null,
+   "audio": null,
+   "evidence": []
+  }
+ ],
+ "sources": {},
+ "assets": {}
+}

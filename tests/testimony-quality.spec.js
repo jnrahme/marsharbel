@@ -3,7 +3,15 @@ const AxeBuilder = require('@axe-core/playwright').default;
 
 const pages = ['/submit-testimony.html', '/testimony-review.html', '/account.html'];
 // These checks exercise the paused setup state regardless of live rollout flags.
+// Pages that still load the pinned script from the CDN get the repo's copy, so a fault there cannot fail the run. The page still
+// checks the integrity hash, so these have to be the same bytes.
+const SUPABASE = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4';
 test.beforeEach(async ({ page }) => {
+  await page.route('https://cdn.jsdelivr.net/**', route => route.abort());
+  await page.route(SUPABASE, route => route.fulfill({
+    path: require('node:path').join(__dirname, '..', 'assets', 'vendor', 'supabase-js-2.57.4.umd.js'),
+    contentType: 'application/javascript', headers: { 'Access-Control-Allow-Origin': '*' }
+  }));
   await page.route('**/testimony-config.js*', route => route.fulfill({
     contentType: 'application/javascript',
     body: 'window.TESTIMONY_CONFIG = Object.freeze({accountsEnabled:false, submissionsEnabled:false, moderationEnabled:false});'
@@ -21,6 +29,7 @@ for (const path of pages) {
     const serious = (await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()).violations.filter(v => ['serious','critical'].includes(v.impact));
     expect(serious).toEqual([]);
     expect(errors).toEqual([]);
+    expect(await page.evaluate(() => typeof window.supabase?.createClient)).toBe('function');
   });
 }
 test('public intake cannot submit in QA', async ({ page }) => {
@@ -62,8 +71,8 @@ test('testimony footers provide discreet admin links outside primary navigation'
   for (const path of ['/', '/submit-testimony.html', '/testimonies.html', '/account.html']) {
     await page.goto(path);
     await expect(page.locator('header a[href*="testimony-review"]')).toHaveCount(0);
-    await expect(page.locator('footer a[href*="testimony-review"]')).toHaveCount(['/submit-testimony.html', '/testimonies.html'].includes(path) ? 1 : 0);
-    if (['/submit-testimony.html', '/testimonies.html'].includes(path)) {
+    await expect(page.locator('footer a[href*="testimony-review"]')).toHaveCount(path === '/submit-testimony.html' ? 1 : 0);
+    if (path === '/submit-testimony.html') {
       await page.getByRole('link', { name: 'Admin', exact: true }).click();
       await expect(page).toHaveURL(/testimony-review/);
       await expect(page.locator('#admin-login-form')).toBeVisible();
@@ -102,4 +111,39 @@ test('paused public forms prevent native GET submission', async ({ page }) => {
     await page.goto(path);
     expect(await page.locator(form).evaluate(el=>el.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})))).toBe(false);
   }
+});
+
+// A telephone loads the page anew when somebody comes back from another app: a long letter was gone.
+for (const [route, field] of [['/submit-testimony', '[name=story]'], ['/ar/submit-testimony', '[name=story]'], ['/', '#home-letter-draft']]) {
+  test(`a letter begun on ${route} is still there after a reload`, async ({ page }) => {
+    await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+    const words = 'We prayed the novena together every evening. '.repeat(20);
+    await page.goto(route);
+    if (route === '/') await expect(page.locator('#home-letter-form button[type=submit]')).toBeEnabled();
+    await page.locator(field).fill(words);
+    await page.reload();
+    await expect(page.locator(field)).toHaveValue(words);
+    expect(await page.evaluate(() => Object.keys(localStorage).filter(k => localStorage[k].includes('novena together')))).toEqual([]); // Only in this tab.
+  });
+}
+
+test('what was added on the form is still there after the way back, and a letter that was sent is gone', async ({ page }) => {
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+  const start = 'We prayed the novena together every evening. ', more = 'And in the morning she could stand.';
+  await page.goto('/');
+  const field = page.locator('#home-letter-draft'), go = page.locator('#home-letter-form button[type=submit]');
+  await expect(go).toBeEnabled();
+  await field.fill(start);
+  await go.click();
+  await page.waitForURL(/submit-testimony/);
+  await expect(page.locator('[name=story]')).toHaveValue(start);
+  await page.locator('[name=story]').fill(start + more);
+  await page.goBack();
+  await expect(field).toHaveValue(start + more);
+  await go.click();
+  await page.waitForURL(/submit-testimony/);
+  await expect(page.locator('[name=story]')).toHaveValue(start + more);
+  await page.evaluate(() => { sessionStorage.removeItem('saint_charbel_letter_draft'); sessionStorage.setItem('saint_charbel_letter_sent', '1'); }); // As after sending.
+  await page.goBack();
+  await expect(field).toHaveValue('');
 });

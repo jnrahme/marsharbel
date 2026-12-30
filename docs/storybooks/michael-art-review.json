@@ -1,0 +1,57 @@
+{
+  "book": "michael",
+  "attempts": 13,
+  "status": "FINAL_ORIGINAL_ART_INDEPENDENT_PASS; READER_AND_USER_LISTEN_PENDING",
+  "plates": [
+    {
+      "page": 1,
+      "sha256": "42906529fac4750fb0b643018ce39b05c286b21d78f74fff5fb07de5007b81fd",
+      "independentReview": "PASS relayed by Main Dec4 20:30-20:50 ET"
+    },
+    {
+      "page": 2,
+      "sha256": "eaaddf702f2e9ccd4a16c0465c215b5bd3c2d265720c5b12928b22611846aa88",
+      "independentReview": "PASS relayed by Main Dec4 20:30-20:50 ET"
+    },
+    {
+      "page": 3,
+      "sha256": "110ab978d72b53c7a990462cd5e061fbff6128a0071efd47675d8dce8aaeaa4a",
+      "independentReview": "PASS relayed by Main Dec4 20:30-20:50 ET"
+    },
+    {
+      "page": 4,
+      "sha256": "23251f3eef5a2bc186091d38b8490bd40736832e88079dd61174d4753b3d17c6",
+      "independentReview": "PASS relayed by Main Dec4 20:30-20:50 ET"
+    },
+    {
+      "page": 5,
+      "sha256": "09650ec37c42c86910702c8a1ee8f964374630e26d4ea12cd47bb9141a36a285",
+      "independentReview": "PASS relayed by Main Dec4 20:30-20:50 ET"
+    },
+    {
+      "page": 6,
+      "sha256": "0db536b6c8be070bf89cf14c3facb5bfeec3b4e70544be415ab5056732dcbf2f",
+      "independentReview": "PASS relayed by Main Dec4 20:30-20:50 ET"
+    },
+    {
+      "page": 7,
+      "sha256": "0ad05146d111b98cf5cdc935645d3a802d76da418baf7936051e6dc70ff47ab9",
+      "independentReview": "PASS relayed by Main Dec4 20:30-20:50 ET"
+    },
+    {
+      "page": 8,
+      "sha256": "330ea44fd1e5d9e5d05ef176cd320c2d991e7ce2b681f2381aa1afb3383864e4",
+      "independentReview": "PASS relayed by Main Dec4 20:30-20:50 ET"
+    },
+    {
+      "page": 9,
+      "sha256": "0b4efc374c05c7d587702240a057cf4fa852ef4e6863ff74b5336074629980bd",
+      "independentReview": "PASS relayed by Main Dec4 20:30-20:50 ET"
+    },
+    {
+      "page": 10,
+      "sha256": "c37028fbd4c1a9e795fe95da1ae69066eddcd0c4b9e7229424474c07a4a53134",
+      "independentReview": "PASS relayed by Main Dec4 20:30-20:50 ET"
+    }
+  ]
+}

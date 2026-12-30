@@ -1,0 +1,33 @@
+{
+  "titles_yt": [
+    "Luminous Mysteries | Rosary with Scripture",
+    "The Luminous Mysteries | Weekly Rosary",
+    "Luminous Mysteries | Pray the Rosary"
+  ],
+  "tags": [
+    "rosary",
+    "luminous mysteries",
+    "prayer",
+    "Catholic",
+    "rosary with scripture",
+    "marsharbel"
+  ],
+  "thumb": {
+    "label": "LUMINOUS MYSTERIES",
+    "colors": [
+      "#083436",
+      "#D6ECC4"
+    ],
+    "promise": "Pray the Rosary with Scripture"
+  },
+  "art_set_id": "luminous-standing-cana-commons-2026-12-15",
+  "edition_profile": "weekly-v1",
+  "description_template_weekly": "description-template-weekly.txt",
+  "art_shas": {
+    "g1": "dc57a1b3d61a190c8ced451831bc31f8d5b656a1d2745bd3b0e9cb220331133a",
+    "w2": "fbcb4b2c545773fa59a8598f63e2b477db473b0fabd68c8ea4f6feb1c7d6c45f",
+    "g3": "ebd6f9c2b3517b78c880dbfc319190661dbc7385a7e03db8c713947871632c10",
+    "g4": "371b07e9b2b4632b3db8c5c77f73a953c959f14388366d9f9b969cd900c43c71",
+    "g5": "e9bc482565eaa9bdcaa769005f3500ea898c04f22850e670c5947654a0ac0c82"
+  }
+}

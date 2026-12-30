@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "template": "story-page",
+  "slug": "george-story",
+  "storyId": "george",
+  "seoTitle": "Saint George Story for Kids | Illustrated Catholic Read-Aloud",
+  "seoDescription": "Ten illustrated pages about Saint George for ages 6 to 12, distinguishing the early martyr from the later dragon legend, with narration and a peaceful family reflection.",
+  "firstImage": "media/storybook-george/images/page-01.webp",
+  "firstScene": "birth",
+  "ageMin": 6,
+  "ageMax": 12,
+  "h1": "The Story of Saint George",
+  "intro": "Meet the martyr remembered at Lydda, explore a later medieval legend, and reflect on courage that serves others.",
+  "shortAnswer": "This ten-page family read-aloud distinguishes the early Christian martyr from later traditional stories and the medieval dragon legend. The final page invites peaceful courage with Ephesians 6:10-17.",
+  "summaryHtml": "<p>George is remembered as a martyr near Lydda. His later traditional life and the medieval dragon tale are clearly labeled, rather than presented as equally certain history. The book ends with peaceful courage today.</p>",
+  "familyReadingHtml": "<p>Read <a href=\"https://bible.usccb.org/bible/ephesians/6\">Ephesians 6:10-17</a> with a trusted adult. The armor imagery points to truth, faith and readiness for peace, not hurting other people. If you face bullying or threats, seek help from a trusted grown-up.</p>",
+  "aboutHtml": "<p>Little is securely known about George's life beyond his early remembrance as a martyr near Lydda. The later soldier stories are traditional accounts. The dragon episode belongs to a medieval legend, not a verified animal encounter.</p><p>All ten woodcut illustrations are original imaginative composites, not historical records or verified likenesses. Page 2 shows a later copyist remembering George. It is not George writing, nor a reconstruction of the ancient decree. Pages 6 and 7 use medieval clothing because they illustrate a medieval legend. Page 9 symbolically pairs Eastern and Western churches, not one real location. Page 10 is a present-day family reflection.</p><h3>Sources</h3><p><a href=\"https://www.newadvent.org/cathen/06453a.htm\">Catholic Encyclopedia: Saint George</a></p><p><a href=\"https://www.vaticannews.va/en/saints/04/23/st--george--martyr.html\">Vatican News: Saint George</a></p><p><a href=\"https://bible.usccb.org/bible/ephesians/6\">Ephesians 6:10-17</a></p>",
+  "faq": [
+    {
+      "q": "Who was Saint George?",
+      "a": "Christians remember George as a martyr near Lydda. Much of his traditional life was written down later."
+    },
+    {
+      "q": "Is the dragon story historical?",
+      "a": "This book presents the dragon story as a medieval legend, not a verified animal encounter."
+    },
+    {
+      "q": "Who is this book for?",
+      "a": "Children ages 6 to 12, reading or listening with a parent or caregiver."
+    }
+  ],
+  "related": [
+    {
+      "href": "./stories",
+      "label": "All saint storybooks for children"
+    }
+  ],
+  "footerFragment": "footer-credit-b",
+  "footerCredit": "A storybook for children.",
+  "ogLocales": [
+    "en_US"
+  ],
+  "dataFile": "george-story-data.js",
+  "reflectionPreLine": true,
+  "specificDisclosure": true,
+  "productionNote": "AI-generated narration. Original wood-engraving-style composite illustrations, not historical records. Read together with a trusted adult.",
+  "ogImage": "https://marsharbel.com/media/storybook-george/images/page-01.webp",
+  "extraCss": []
+}

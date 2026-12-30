@@ -1,0 +1,1 @@
+<a class="btn primary" data-shopify-cta href="{{url}}" rel="nofollow">{{label}}</a>

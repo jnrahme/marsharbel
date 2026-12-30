@@ -1,0 +1,48 @@
+{
+  "silence": "Un momento de silencio",
+  "stop": "Detener",
+  "done": "Ha terminado el tiempo de silencio.",
+  "amen": "Amén.",
+  "source": "Devoción original de marsharbel.com, sitio independiente. No es una oración oficial.",
+  "novena": "Rezar la novena a san Chárbel",
+  "instruction": "Enciende. Escanea. Reza.",
+  "minute": "1 min",
+  "three": "3 min",
+  "five": "5 min",
+  "language": "Idioma",
+  "charbel": {
+    "name": "San Chárbel",
+    "line": "En la quietud",
+    "prayer": "San Chárbel, ruega por mí. Cuando se agolpen mis pensamientos, ayúdame a hacer sitio a la voz de Dios.",
+    "reflection": "¿Qué puedo dejar de lado un momento?",
+    "alt": "Un ermitaño de espaldas, arrodillado bajo un árbol"
+  },
+  "michael": {
+    "name": "San Miguel",
+    "line": "Valor para mantenerse firme",
+    "prayer": "San Miguel, quédate a mi lado cuando tenga miedo. Pide a Dios que me dé valor para defender a quien está solo.",
+    "reflection": "¿Quién necesita que esté a su lado hoy?",
+    "alt": "Miguel de rodillas con su espada"
+  },
+  "mary": {
+    "name": "Nuestra Señora",
+    "line": "Cerca de Jesús",
+    "prayer": "María, tú estrechaste a Jesús en tus brazos. Ruega por el niño en quien pienso y por quienes lo cuidan.",
+    "reflection": "Recuerda a un niño por su nombre.",
+    "alt": "María acuna al niño Jesús"
+  },
+  "joseph": {
+    "name": "San José",
+    "line": "Manos fieles",
+    "prayer": "San José, trabajaste con tus manos. Ruega para que trabaje con paciencia y comparta con generosidad los frutos de mi trabajo.",
+    "reflection": "¿Quién me hizo el día más fácil con su trabajo?",
+    "alt": "José y Jesús en el banco de carpintero"
+  },
+  "heart": {
+    "name": "Sagrado Corazón",
+    "line": "Amor sin límites",
+    "prayer": "Jesús, manso de corazón, enséñame a escuchar sin ponerme a la defensiva. Dame la gracia de dar el primer paso para pedir perdón.",
+    "reflection": "Recuerda una conversación que convendría retomar.",
+    "alt": "Jesús señala su Sagrado Corazón"
+  }
+}

@@ -9,13 +9,67 @@
     const fromQuery = (params.get('story') || '').toLowerCase();
     const fromBody = (document.body && document.body.dataset ? (document.body.dataset.story || '') : '').toLowerCase();
     const raw = fromQuery || fromBody;
-    return raw === 'magdalene' ? 'magdalene' : raw === 'jude' ? 'jude' : raw === 'francis' ? 'francis' : raw === 'joseph' ? 'joseph' : raw === 'anthony' ? 'anthony' : raw === 'therese' ? 'therese' : raw === 'massabki' ? 'massabki' : raw === 'peter' ? 'peter' : raw === 'pio' ? 'pio' : raw === 'jpii' ? 'jpii' : raw === 'teresa' ? 'teresa' : raw === 'rafqa' ? 'rafqa' : raw === 'hardini' ? 'hardini' : raw === 'charbel-v2' ? 'charbel-v2' : 'charbel';
+    return raw === 'lucy' && Array.isArray(window.LUCY_STORY_EN) && window.LUCY_STORY_EN.length > 0 ? 'lucy' : raw === 'george' && Array.isArray(window.GEORGE_STORY_EN) && window.GEORGE_STORY_EN.length > 0 ? 'george' : raw === 'catherine' && Array.isArray(window.CATHERINE_STORY_EN) && window.CATHERINE_STORY_EN.length > 0 ? 'catherine' : raw === 'nicholas' && Array.isArray(window.NICHOLAS_STORY_EN) && window.NICHOLAS_STORY_EN.length > 0 ? 'nicholas' : raw === 'estephan-nehme' && Array.isArray(window.ESTEPHAN_NEHME_STORY_EN) && window.ESTEPHAN_NEHME_STORY_EN.length > 0 ? 'estephan-nehme' : raw === 'michael' && Array.isArray(window.MICHAEL_STORY_EN) && window.MICHAEL_STORY_EN.length > 0 ? 'michael' : raw === 'veronica' ? 'veronica' : raw === 'augustine' ? 'augustine' : raw === 'marina' ? 'marina' : raw === 'maroun' ? 'maroun' : raw === 'sergius' ? 'sergius' : raw === 'magdalene' ? 'magdalene' : raw === 'jude' ? 'jude' : raw === 'francis' ? 'francis' : raw === 'joseph' ? 'joseph' : raw === 'anthony' ? 'anthony' : raw === 'therese' ? 'therese' : raw === 'massabki' ? 'massabki' : raw === 'peter' ? 'peter' : raw === 'pio' ? 'pio' : raw === 'jpii' ? 'jpii' : raw === 'teresa' ? 'teresa' : raw === 'rafqa' ? 'rafqa' : raw === 'hardini' ? 'hardini' : raw === 'charbel-v2' ? 'charbel-v2' : 'charbel';
   };
   const storyId = getStoryId();
 
   const selectedLang = getLangCode();
-  const contentLang = selectedLang === 'ar' ? 'ar' : selectedLang === 'fr' ? 'fr' : 'en';
+  // Veronica-only locale contract: this book ships a localized edition for every active
+  // locale. Every other story keeps the legacy ar/fr query-param behavior below, because
+  // resolveVeronicaLang returns null for any other storyId.
+  const VERONICA_I18N = {
+    en: { global: 'VERONICA_STORY_EN', voice: 'en-US' },
+    ar: { global: 'VERONICA_STORY_AR', voice: 'ar-LB' },
+    fr: { global: 'VERONICA_STORY_FR', voice: 'fr-FR' },
+    es: { global: 'VERONICA_STORY_ES', voice: 'es-ES' },
+    pt: { global: 'VERONICA_STORY_PT', voice: 'pt-PT' },
+    it: { global: 'VERONICA_STORY_IT', voice: 'it-IT' },
+    de: { global: 'VERONICA_STORY_DE', voice: 'de-DE' },
+    pl: { global: 'VERONICA_STORY_PL', voice: 'pl-PL' },
+    ru: { global: 'VERONICA_STORY_RU', voice: 'ru-RU' },
+    hi: { global: 'VERONICA_STORY_HI', voice: 'hi-IN' },
+    th: { global: 'VERONICA_STORY_TH', voice: 'th-TH' },
+    'zh-Hans': { global: 'VERONICA_STORY_ZH_HANS', voice: 'zh-CN' }
+  };
+  const resolveVeronicaLang = (id, queryLang, docLang) => {
+    if (id !== 'veronica') return null;
+    // Case-insensitive lookup (?lang= arrives lowercased; document lang may be zh-Hans),
+    // returning the canonical contract key so catalog paths and voices stay exact.
+    const byLower = lang => Object.keys(VERONICA_I18N).find(k => k.toLowerCase() === String(lang || '').toLowerCase());
+    // docLang-first: a rendered twin's own locale always wins, so a stale ?lang= query on a
+    // twin URL cannot hijack the edition. The EN host page (docLang en) still honors an
+    // explicit ?lang= choice; anything unrecognized falls back to the document, then English.
+    const q = byLower(queryLang);
+    const d = byLower(docLang);
+    if (d && d !== 'en') return d;
+    return q || d || 'en';
+  };
+  const veronicaLang = resolveVeronicaLang(storyId, selectedLang, document.documentElement.lang);
+  const contentLang = veronicaLang || (selectedLang === 'ar' ? 'ar' : selectedLang === 'fr' ? 'fr' : 'en');
   const isRtl = contentLang === 'ar';
+  const resumePromptText = (messages, page) => {
+    const template = messages && typeof messages.resumePrompt === 'string' ? messages.resumePrompt : '';
+    return template.includes('{page}') ? template.split('{page}').join(String(page)) : '';
+  };
+
+  // The Settings control may share the shelf-link row (see storybook-stage.css) only when the
+  // row truly fits both controls. Measure the effective width in root-em units so text zoom
+  // (which grows both controls) closes the window and the static stacked fallback keeps them
+  // collision-free at any zoom level.
+  const settingsRowFit = () => {
+    const rootEm = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    // Never lift Settings while the resume banner owns the shelf row: the absolutely
+    // positioned control would land on the banner's Resume button (CI: peter-story at 390).
+    const banner = document.getElementById('story-resume-banner');
+    const resumeShown = banner && !banner.hidden;
+    document.body.classList.toggle('st-settings-row', !resumeShown && window.innerWidth >= 20 * rootEm && window.innerWidth <= 820);
+  };
+  settingsRowFit();
+  window.addEventListener('resize', settingsRowFit);
+  // Re-check when the root font size can change without a resize: injected style rules
+  // (accessibility tooling, tests) or runtime html style/class changes.
+  new MutationObserver(settingsRowFit).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] });
+  if (document.head) new MutationObserver(settingsRowFit).observe(document.head, { childList: true, subtree: true });
 
   const COPY = {
     en: {
@@ -57,6 +111,22 @@
   };
 
   const EVIDENCE_SOURCES = {
+    veronicaBenedict: {label: null, lang: 'en', url: "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20101215.html"},
+    veronicaNewAdvent: {label: null, lang: 'en', url: "https://www.newadvent.org/cathen/15363a.htm"},
+    veronicaTreccani: {label: null, lang: 'it', url: "https://www.treccani.it/enciclopedia/santa-veronica-giuliani/"},
+    romansUsccb8: {label: null, lang: 'en', url: "https://bible.usccb.org/bible/romans/8"},
+    sergiusPsalm133: {label: "USCCB: Psalm 133", url: "https://bible.usccb.org/bible/psalms/133"},
+    sergiusPassion: {label: "The Passion of Saints Serge and Bacchus (English translation)", url: "http://www.geocities.ws/mervatiskandercoptic/Synex/01/78Serge_Bacchus.htm"},
+    sergiusCE: {label: "Catholic Encyclopedia: Sergius and Bacchus", url: "https://www.newadvent.org/cathen/13728a.htm"},
+    marounTheodoret: {label: "Theodoret of Cyrrhus, Religious History 16 (translation by Fr Yuhanna Azize)", url: "https://www.fryuhanna.com/2026/01/28/maronite-history-st-theodoret-on-st-maroun/"},
+    marounChrysostom: {label: "John Chrysostom, Letter 36 to Maron (Roman Letters)", url: "https://romanletters.org/letters/chrysostom/36/"},
+    augBenedict: {label: "Benedict XVI, general audience on Saint Augustine, 9 January 2008", url: "http://www.vatican.va/content/benedict-xvi/en/audiences/2008/documents/hf_ben-xvi_aud_20080109.html"},
+    augConfessions: {label: "Augustine, Confessions, books 2 and 8 (translation at New Advent)", url: "https://www.newadvent.org/fathers/110108.htm"},
+    augJeremiah: {label: "Douay-Rheims: Jeremias (Jeremiah) 29:13", url: "https://drbo.org/drl/chapter/28029.htm"},
+    marinaMari: {label: "Marina the Monk (Maronite Research Institute, Journal of Maronite Studies, July 2000)", url: "http://www.maronite-institute.org/MARI/JMS/july00/Saint_Marina_The_Monk.htm"},
+    marinaWikipedia: {label: "Marina the Monk (Wikipedia)", url: "https://en.wikipedia.org/wiki/Marina_the_Monk"},
+    marinaSamuel: {label: "Douay-Rheims: 1 Kings (1 Samuel) 16:7", url: "https://www.drbo.org/chapter/09016.htm"},
+    marounPsalm92: {label: "USCCB: Psalm 92", url: "https://bible.usccb.org/bible/psalms/92"},
     magdaleneJohn19: {"label": "USCCB: John 19, Mary beside the cross", "url": "https://bible.usccb.org/bible/john/19"},
     magdaleneMatthew27: {"label": "USCCB: Matthew 27, burial and stone", "url": "https://bible.usccb.org/bible/matthew/27"},
     magdaleneVaticanNews: {"label": "Vatican News: Mary Magdalene, disciple of the Lord", "url": "https://www.vaticannews.va/en/saints/07/22/st--mary-magdalene--disciple-of-the-lord-.html"},
@@ -91,6 +161,7 @@
     hardiniSchool: { label: 'Holy See (Nimatullah beatification profile, 1998, Portuguese)', url: 'https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_19980510_kassab_po.html' },
     hardiniHomily: { label: 'Holy See (John Paul II canonization homily, 2004)', url: 'https://www.vatican.va/content/john-paul-ii/en/homilies/2004/documents/hf_jp-ii_hom_20040516_canonizations.html' },
     rafqaVatican: { label: 'Holy See (Saint Rafqa biography, 2001)', url: 'https://www.vatican.va/news_services/liturgy/documents/ns_lit_doc_20010610_rafqa-choboq_en.html' },
+    rafqaMatthew25: { label: 'USCCB: Matthew 25', url: 'https://bible.usccb.org/bible/matthew/25' },
     rafqaConvent: { label: 'Saint Rafqa Monastery (history of Jrabta)', url: 'https://www.rafqa.com/Convent-Saint-Rafqa' },
     rafqaCanonization: { label: 'Holy See (canonization homily, 2001)', url: 'https://www.vatican.va/content/john-paul-ii/en/homilies/2001/documents/hf_jp-ii_hom_20010610_canonizzazione.html' },
     teresaVatican: {
@@ -868,6 +939,12 @@
   ];
 
   const STORY_PAGES = {
+    lucy: { en: window.LUCY_STORY_EN || [] },
+    george: { en: window.GEORGE_STORY_EN || [] },
+    catherine: { en: window.CATHERINE_STORY_EN || [] },
+    nicholas: { en: window.NICHOLAS_STORY_EN || [] },
+    'estephan-nehme': { en: window.ESTEPHAN_NEHME_STORY_EN || [] },
+    michael: { en: window.MICHAEL_STORY_EN || [] },
     francis: { en: window.FRANCIS_STORY_EN || [] },
     joseph: { en: window.JOSEPH_STORY_EN || [] },
     anthony: { en: window.ANTHONY_STORY_EN || [] },
@@ -880,11 +957,27 @@
     rafqa: { en: window.RAFQA_STORY_EN || [] },
     'charbel-v2': { en: window.CHARBEL_V2_STORY_EN || [] },
     magdalene: { en: window.MAGDALENE_STORY_EN || [] },
+    sergius: { en: window.SERGIUS_STORY_EN || [] },
+    maroun: { en: window.MAROUN_STORY_EN || [] },
+    marina: { en: window.MARINA_STORY_EN || [] },
+    augustine: { en: window.AUGUSTINE_STORY_EN || [] },
     jude: { en: window.JUDE_STORY_EN || [] },
     peter: { en: window.PETER_STORY_EN || [] },
-    hardini: { en: window.HARDINI_STORY_EN || [] }
+    hardini: { en: window.HARDINI_STORY_EN || [] },
+    veronica: Object.fromEntries(Object.entries(VERONICA_I18N).map(([lang, cfg]) => [lang, window[cfg.global] || []]))
   };
-  const UI = COPY[contentLang];
+  // Veronica editions outside the inline set load their strings from the locale catalog in init().
+  // Veronica gets its own UI object: the per-locale fetch below assigns into UI, and a shared
+  // reference would write localized strings into the shared COPY table (COPY.en for 9 locales).
+  const UI = storyId === 'veronica' ? Object.assign({}, COPY[contentLang] || COPY.en) : (COPY[contentLang] || COPY.en);
+  // The words of the other languages come in a file. Until it is there, and if it never comes, the words that stand in the page hold.
+  if (!COPY[contentLang]) {
+    const word = id => document.getElementById(id)?.textContent.trim();
+    const step = (word('story-step') || '').match(/^(.*?)\s*\d+\s*(.*?)\s*\d+/) || [];
+    const own = { prev: word('story-prev'), next: word('story-next'), read: word('story-read'), stop: word('story-read'), paused: word('story-read'),
+      evidenceTitle: word('story-evidence-title'), pagePrefix: step[1], pageConnector: step[2] };
+    Object.keys(own).forEach(key => { if (own[key]) UI[key] = own[key]; });
+  }
   const storyPages = STORY_PAGES[storyId] || STORY_PAGES.charbel;
   const pages = storyPages[contentLang] || storyPages.en;
   const AUDIO_BASE = {
@@ -906,6 +999,12 @@
   const VOICE_PACK_STORAGE_KEY = storyId === 'charbel' ? `storybook_voice_pack_${contentLang}` : `storybook_voice_pack_${storyId}_${contentLang}`;
   const BROWSER_VOICE_PREF_KEY = 'rosary_audio_voice_pref';
   const VOICE_PACKS = {
+  lucy: { en: [{id:'kokoro-lucy',label:'Story Voice',type:'clips',base:'./media/storybook-lucy/en'}] },
+  george: { en: [{id:'kokoro-george',label:'Story Voice',type:'clips',base:'./media/storybook-george/en'}] },
+  catherine: { en: [{id:'kokoro-catherine',label:'Story Voice',type:'clips',base:'./media/storybook-catherine/en'}] },
+  nicholas: { en: [{id:'kokoro-nicholas',label:'Story Voice',type:'clips',base:'./media/storybook-nicholas/en'}] },
+  'estephan-nehme': { en: [{id:'kokoro-estephan-nehme',label:'Story Voice',type:'clips',base:'./media/storybook-estephan-nehme/en'}] },
+  michael: { en: [{id:'kokoro-michael',label:'Story Voice',type:'clips',base:'./media/storybook-michael/en'}] },
   francis: { en: [{ id: 'directed-francis', label: 'Story Voice (Recommended)', type: 'clips', base: './media/storybook-francis/en-directed' }, { id: 'browser', label: 'Browser Voice (Device)', type: 'browser' }] },
   joseph: { en: [{ id: 'directed-joseph', label: 'Story Voice (Recommended)', type: 'clips', base: './media/storybook-joseph/en-directed' }, { id: 'browser', label: 'Browser Voice (Device)', type: 'browser' }] },
   anthony: { en: [{ id: 'directed-anthony', label: 'Story Voice (Recommended)', type: 'clips', base: './media/storybook-anthony/en-directed' }, { id: 'browser', label: 'Browser Voice (Device)', type: 'browser' }] },
@@ -942,7 +1041,12 @@
       { id: 'kokoro-hardini', label: 'Story Voice (Recommended)', type: 'clips', base: './media/storybook-hardini/en' },
       { id: 'browser', label: 'Browser Voice (Device)', type: 'browser' }
     ] },
+  augustine: { en: [{ id: "directed-augustine", label: "Story Voice (Recommended)", type: "clips", base: "./media/storybook-augustine/en" }, { id: "browser", label: "Browser Voice (Device)", type: "browser" }] },
+  marina: { en: [{ id: "directed-marina", label: "Story Voice (Recommended)", type: "clips", base: "./media/storybook-marina/en" }, { id: "browser", label: "Browser Voice (Device)", type: "browser" }] },
+  maroun: { en: [{ id: "directed-maroun", label: "Story Voice (Recommended)", type: "clips", base: "./media/storybook-maroun/en" }, { id: "browser", label: "Browser Voice (Device)", type: "browser" }] },
+  sergius: { en: [{ id: "directed-sergius", label: "Story Voice (Recommended)", type: "clips", base: "./media/storybook-sergius-bacchus/en" }, { id: "browser", label: "Browser Voice (Device)", type: "browser" }] },
   magdalene: { en: [{ id: "directed-magdalene", label: "Story Voice (Recommended)", type: "clips", base: "./media/storybook-magdalene/en" }, { id: "browser", label: "Browser Voice (Device)", type: "browser" }] },
+  veronica: { en: [{ id: "browser", label: "Browser Voice (Device)", type: "browser" }] },
   jude: { en: [{ id: "directed-jude", label: "Story Voice (Recommended)", type: "clips", base: "./media/storybook-jude/en" }, { id: "browser", label: "Browser Voice (Device)", type: "browser" }] },
   peter: { en: [{ id: 'kokoro-peter', label: 'Story Voice (Recommended)', type: 'clips', base: './media/storybook-peter/en-directed-r1' }, { id: 'browser', label: 'Browser Voice (Device)', type: 'browser' }] },
   rafqa: { en: [
@@ -997,10 +1101,18 @@
   const linkMarkup = sourceId => {
     const source = EVIDENCE_SOURCES[sourceId];
     if (!source) return '';
-    return `<a href="${source.url}" target="_blank" rel="noopener">${source.label}</a>`;
+    let label = (storyId === 'veronica' && UI.sources && UI.sources[sourceId]) || source.label || source.url;
+    if (storyId === 'veronica' && source.lang && source.lang !== contentLang) {
+      const q = source.lang === 'it' ? UI.sourceItalianQualifier : UI.shelfEnglishQualifier;
+      if (q) label += ' ' + q;
+    }
+    return `<a href="${source.url}" target="_blank" rel="noopener">${label}</a>`;
   };
 
   const getEvidenceForPage = (_pageIndex, page) => {
+    if (Array.isArray(page.evidence) && page.evidence.length) {
+      return page.evidence;
+    }
     if (contentLang !== 'en') {
       return [
         {
@@ -1009,9 +1121,6 @@
           sources: ['vaticanBeatification1965', 'vaticanCanonization1977']
         }
       ];
-    }
-    if (Array.isArray(page.evidence) && page.evidence.length) {
-      return page.evidence;
     }
     if (page.evidencePreset && EVIDENCE_PRESETS[page.evidencePreset]) {
       return EVIDENCE_PRESETS[page.evidencePreset];
@@ -1025,7 +1134,7 @@
       const sourceLinks = (item.sources || []).map(linkMarkup).filter(Boolean).join(' | ');
       return `
         <li>
-          <span class="story-evidence-type">${item.type}</span>
+          <span class="story-evidence-type">${(storyId === 'veronica' && UI.evidenceTypes && UI.evidenceTypes[item.type]) || item.type}</span>
           ${item.claim}
           <span class="story-evidence-links">${sourceLinks}</span>
         </li>
@@ -1082,7 +1191,7 @@
   const readerToggle = document.getElementById('story-reader-toggle');
   const applyReaderMode = on => {
     if (el.frame) el.frame.classList.toggle('is-reader-mode', on);
-    if (readerToggle) readerToggle.textContent = on ? 'Reader Mode: On' : 'Reader Mode';
+    if (readerToggle) readerToggle.textContent = storyId === 'veronica' ? (on ? (UI.readerModeOn || UI.readerMode || 'Reader Mode: On') : (UI.readerMode || 'Reader Mode')) : (on ? 'Reader Mode: On' : 'Reader Mode');
     writeReaderModePref(on);
   };
   if (readerToggle) {
@@ -1115,13 +1224,14 @@
     elapsedTimer = null;
   };
 
+  const readingWord = el.readingLabel ? el.readingLabel.textContent : ''; // The page says it in its own language.
   const setReadingVisual = (active, isPaused) => {
     const textEl = el.body.closest('.storybook-text');
     if (el.readingIndicator) {
       el.readingIndicator.classList.toggle('is-active', active && !isPaused);
       el.readingIndicator.classList.toggle('is-paused', active && isPaused);
       if (el.readingLabel) {
-        el.readingLabel.textContent = isPaused ? 'Paused' : 'Reading…';
+        el.readingLabel.textContent = isPaused ? (UI.pausedLabel || 'Paused') : readingWord;
       }
     }
     if (textEl) {
@@ -1174,11 +1284,14 @@
     }
   };
 
-  const selectPreferredBrowserVoice = () => {
+  // A voice reads its own language only. Without one the device follows the language of the text.
+  const selectPreferredBrowserVoice = language => {
     if (!('speechSynthesis' in window)) {
       return null;
     }
-    const voices = window.speechSynthesis.getVoices() || [];
+    const wanted = language.toLowerCase(), family = wanted.split('-')[0];
+    const tag = voice => (voice.lang || '').toLowerCase().replace('_', '-');
+    const voices = (window.speechSynthesis.getVoices() || []).filter(voice => tag(voice).split('-')[0] === family);
     if (!voices.length) {
       return null;
     }
@@ -1194,11 +1307,14 @@
     } catch (_) {
       // no-op
     }
+    if (family !== 'en') {
+      return voices.find(voice => tag(voice) === wanted) || voices[0];
+    }
 
     const normalized = voices.map(voice => ({
       voice,
       name: (voice.name || '').toLowerCase(),
-      lang: (voice.lang || '').toLowerCase()
+      lang: tag(voice)
     }));
 
     const preferred = normalized.find(item =>
@@ -1212,10 +1328,7 @@
     if (enGbFemale) return enGbFemale.voice;
 
     const enGbAny = normalized.find(item => item.lang.startsWith('en-gb'));
-    if (enGbAny) return enGbAny.voice;
-
-    const enAny = normalized.find(item => item.lang.startsWith('en'));
-    return (enAny && enAny.voice) || voices[0];
+    return (enGbAny && enGbAny.voice) || voices[0];
   };
 
   const writeVoicePackPref = packId => {
@@ -1238,7 +1351,7 @@
       if (!pages.every(page => Boolean(page.audio))) {
         return false;
       }
-      const probeUrl = `${pack.base}/page-01.mp3`;
+      const probeUrl = absUrl(`${pack.base}/page-01.mp3`);
       return checkClipAvailability(probeUrl);
     }));
     availableVoicePacks = candidates.filter((_, idx) => checks[idx]);
@@ -1256,7 +1369,7 @@
   };
 
   const getPreferredInitialVoicePack = () => {
-    const recommendedId = storyId === 'magdalene' ? 'directed-magdalene' : storyId === 'jude' ? 'directed-jude' : storyId === 'francis' ? 'directed-francis' : storyId === 'joseph' ? 'directed-joseph' : storyId === 'anthony' ? 'directed-anthony' : storyId === 'therese' ? 'directed-therese-v2' : storyId === 'massabki' ? 'kokoro-massabki' : storyId === 'peter' ? 'kokoro-peter' : storyId === 'pio' ? 'kokoro-pio' : storyId === 'jpii' ? 'kokoro-jpii' : storyId === 'teresa' ? 'kokoro-teresa' : storyId === 'rafqa' ? 'kokoro-rafqa' : storyId === 'hardini' ? 'kokoro-hardini' : storyId === 'charbel-v2' ? 'kokoro-charbel-v2' : 'elevenlabs-charbel';
+    const recommendedId = storyId === 'veronica' ? 'browser' : storyId === 'augustine' ? 'directed-augustine' : storyId === 'marina' ? 'directed-marina' : storyId === 'maroun' ? 'directed-maroun' : storyId === 'sergius' ? 'directed-sergius' : storyId === 'magdalene' ? 'directed-magdalene' : storyId === 'jude' ? 'directed-jude' : storyId === 'francis' ? 'directed-francis' : storyId === 'joseph' ? 'directed-joseph' : storyId === 'anthony' ? 'directed-anthony' : storyId === 'therese' ? 'directed-therese-v2' : storyId === 'massabki' ? 'kokoro-massabki' : storyId === 'peter' ? 'kokoro-peter' : storyId === 'pio' ? 'kokoro-pio' : storyId === 'jpii' ? 'kokoro-jpii' : storyId === 'teresa' ? 'kokoro-teresa' : storyId === 'rafqa' ? 'kokoro-rafqa' : storyId === 'hardini' ? 'kokoro-hardini' : storyId === 'charbel-v2' ? 'kokoro-charbel-v2' : 'elevenlabs-charbel';
     const recommended = availableVoicePacks.find(pack => pack.id === recommendedId);
     if (contentLang === 'en' && recommended) {
       return recommended.id;
@@ -1280,13 +1393,21 @@
     }
   };
 
+  let request = 0, asking = false; // asking: the book looks whether there is a recording of the page.
+  let brokenOff = 0; // When the voice of the device was last stopped in the middle.
   const stopReading = () => {
+    request += 1;
+    asking = false;
+    // Pausing and cancelling report an end too. A page that was broken off has not been read, so nothing may follow it.
+    if (activeUtterance) activeUtterance.onend = activeUtterance.onerror = null;
     if (activeClip) {
+      activeClip.onended = activeClip.onerror = null;
       activeClip.pause();
       activeClip.currentTime = 0;
       activeClip = null;
     }
     if ('speechSynthesis' in window) {
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) brokenOff = Date.now();
       window.speechSynthesis.cancel();
     }
     reading = false;
@@ -1319,9 +1440,14 @@
   let afterBook = book;
   for (const section of precedingSections) { afterBook.after(section); afterBook = section; }
   const scrollToReader = () => {
+    document.body.classList.add('is-in-the-book'); // On a phone the book has the window from now on: same-page-switcher.css.
     updateReaderInsets();
     const inset = readerHeader?.getBoundingClientRect().height || 0;
-    const target = window.scrollY + el.panel.getBoundingClientRect().top - inset - controls.getBoundingClientRect().height - 12;
+    const bar = controls.getBoundingClientRect().height, box = el.panel.getBoundingClientRect();
+    // On a phone, and in a low window, the book needs the room above it for itself.
+    const above = window.matchMedia('(max-width:740px)').matches ? 12 : Math.max(12, Math.min(inset + bar + 12, window.innerHeight - box.height - bar - 24));
+    const target = window.scrollY + box.top - above;
+    if (above < inset) window.dispatchEvent(new Event('sc-own-way')); // No room for the site bar. It stays away while the book takes its place: nav.js.
     window.scrollTo({top:Math.max(0,target), behavior:window.matchMedia(['(prefers-reduced-motion:', ' reduce)'].join('')).matches ? 'instant' : 'smooth'});
   };
 
@@ -1336,7 +1462,9 @@
     syncAudioContext({ playing: false, paused: false, completed: false });
 
     if (el.autoContinue?.checked && index < pages.length - 1) {
+      const finishedIndex = index;
       setTimeout(() => {
+        if (index !== finishedIndex || reading) return; // The visitor has turned or started already, as in storybook-rosary.js.
         index++;
         render();
         scrollToReader();
@@ -1345,17 +1473,47 @@
     }
   };
 
-  const animatePageTurn = () => {
-    if (window.matchMedia(['(prefers-reduced-motion:', 'reduce)'].join(' ')).matches) return;
-    el.panel.classList.remove('is-turning');
-    window.requestAnimationFrame(() => {
-      el.panel.classList.add('is-turning');
-    });
+  let pageTurnAnimation = null;
+  let lastRenderedIndex = 0;
+  const animatePageTurn = direction => {
+    pageTurnAnimation?.cancel();
+    const art = el.art.querySelector('.scene-art');
+    if (!art || !direction || window.matchMedia(['(prefers-reduced-motion:', 'reduce)'].join(' ')).matches) return;
+    // One bounded hinge explains the new page. Never move the art during reading.
+    art.style.transformOrigin = [direction > 0 ? 'left' : 'right', 'center'].join(' ');
+    pageTurnAnimation = art.animate([
+      { transform: `rotateY(${direction > 0 ? -4 : 4}deg)`, opacity: .86 },
+      { transform: 'rotateY(0deg)', opacity: 1 }
+    ], { duration: 240, easing: 'cubic-bezier(.23, 1, .32, 1)' });
   };
 
-  const render = () => {
+  // Locale twins live under /<lang>/, so relative asset paths must resolve from the site root.
+  const absUrl = p => (typeof p === 'string' && p.startsWith('./') ? '/' + p.slice(2) : p);
+
+  // On a slow line the book keeps the height of the last picture until the new one is there, and the picture of the
+  // next page comes while this one is read.
+  const showScene = (scene, illustration) => {
+    const height = getComputedStyle(el.art).height;
+    el.art.innerHTML = sceneMarkup(scene, illustration);
+    const photo = el.art.querySelector('.scene-photo');
+    el.art.style.minHeight = photo.complete ? '' : height;
+    const release = () => { if (el.art.contains(photo)) el.art.style.minHeight = ''; };
+    photo.addEventListener('load', release, { once: true });
+    photo.addEventListener('error', release, { once: true });
+  };
+  const pictureOf = page => absUrl(page.illustration || SCENE_IMAGES[page.scene] || './gallery/charbel-portrait.jpg');
+  const fetchNextPicture = () => {
+    const next = pages[index + 1], photo = el.art.querySelector('.scene-photo');
+    if (settling || !next || !photo || pictureOf(next) === pictureOf(pages[index]) || navigator.connection?.saveData) return;
+    const fetchIt = () => { new Image().src = pictureOf(next); };
+    if (photo.complete) fetchIt(); else photo.addEventListener('load', fetchIt, { once: true });
+  };
+
+  let opened = false;
+  let settling = false; // The question for the saved page is looking for its place.
+  const render = (withMotion = true) => {
     const page = pages[index];
-    const illustration = page.illustration || SCENE_IMAGES[page.scene] || './gallery/charbel-portrait.jpg';
+    const illustration = absUrl(page.illustration || SCENE_IMAGES[page.scene] || './gallery/charbel-portrait.jpg');
     const stepText = `${UI.pagePrefix} ${index + 1} ${UI.pageConnector} ${pages.length}`;
     el.step.textContent = stepText;
     el.title.textContent = page.title;
@@ -1368,21 +1526,48 @@
     // Keep the server-rendered first scene when it already shows this page's
     // art; replacing it would repaint the LCP image for no visual change.
     const currentPhoto = el.art.querySelector('.scene-photo');
-    const sameScene = currentPhoto && currentPhoto.getAttribute('src') === illustration
+    const sameScene = currentPhoto && absUrl(currentPhoto.getAttribute('src')) === illustration
       && el.art.querySelector(`.scene-art.scene-${page.scene}`);
-    if (!sameScene) el.art.innerHTML = sceneMarkup(page.scene, illustration);
+    if (!sameScene) showScene(page.scene, illustration);
+    if (storyId === 'lucy') {
+      el.art.removeAttribute('aria-hidden');
+      el.art.querySelector('.scene-photo')?.setAttribute('alt', page.alt || '');
+    }
+    if (storyId === 'george') {
+      el.art.removeAttribute('aria-hidden');
+      el.art.querySelector('.scene-photo')?.setAttribute('alt', page.alt || '');
+    }
+    if (storyId === 'catherine') {
+      el.art.removeAttribute('aria-hidden');
+      el.art.querySelector('.scene-photo')?.setAttribute('alt', page.alt || '');
+    }
+    if (storyId === 'nicholas') {
+      el.art.removeAttribute('aria-hidden');
+      el.art.querySelector('.scene-photo')?.setAttribute('alt', page.alt || '');
+    }
+    if (storyId === 'estephan-nehme') {
+      el.art.removeAttribute('aria-hidden');
+      el.art.querySelector('.scene-photo')?.setAttribute('alt', page.alt || '');
+    }
+    if (storyId === 'michael') {
+      el.art.removeAttribute('aria-hidden');
+      el.art.querySelector('.scene-photo')?.setAttribute('alt', page.alt || '');
+    }
     renderEvidence(index, page);
     el.art.setAttribute('data-scene', page.scene);
     el.prev.disabled = index === 0;
     el.next.disabled = index === pages.length - 1;
-    writeLastPage(index);
+    if (opened) writeLastPage(index); // Opening a book is no turn: page 1 would take the place of the saved page.
+    opened = true;
+    fetchNextPicture();
     syncAudioContext({ playing: false, paused: false, completed: false });
-    animatePageTurn();
+    animatePageTurn(withMotion ? Math.sign(index - lastRenderedIndex) : 0);
+    lastRenderedIndex = index;
   };
 
   const getClipUrl = page => {
     if (!page.audio || !activeVoicePack || activeVoicePack.type !== 'clips') return null;
-    return `${activeVoicePack.base}/${page.audio}`;
+    return absUrl(`${activeVoicePack.base}/${page.audio}`);
   };
 
   const checkClipAvailability = async clipUrl => {
@@ -1453,16 +1638,19 @@
 
     const page = pages[index];
     const clipUrl = getClipUrl(page);
+    const mine = ++request;
+    asking = true;
     const hasClip = await checkClipAvailability(clipUrl);
+    if (mine !== request) return; // The visitor has turned or stopped in the meantime. Another page is open now.
 
     stopReading();
 
     if (hasClip && clipUrl) {
+      const clip = new Audio(clipUrl);
       try {
-        const clip = new Audio(clipUrl);
         clip.playbackRate = playbackRate;
         clip.onended = () => onPageReadingFinished();
-        clip.onerror = () => onPageReadingFinished();
+        clip.onerror = () => stopReading();
         activeClip = clip;
         reading = true;
         paused = false;
@@ -1473,6 +1661,8 @@
         await clip.play();
         return;
       } catch (_) {
+        clip.onended = clip.onerror = null;
+        if (activeClip !== clip) return; // The visitor has stopped or turned while the recording was on its way.
         activeClip = null;
       }
     }
@@ -1485,10 +1675,12 @@
     utterance.rate = 0.92 * playbackRate;
     utterance.pitch = 1.02;
     utterance.volume = 0.98;
-    utterance.lang = contentLang === 'ar' ? 'ar-LB' : contentLang === 'fr' ? 'fr-FR' : 'en-US';
-    utterance.voice = selectPreferredBrowserVoice();
-    utterance.onend = () => onPageReadingFinished();
-    utterance.onerror = () => onPageReadingFinished();
+    utterance.lang = veronicaLang ? VERONICA_I18N[veronicaLang].voice : (contentLang === 'ar' ? 'ar-LB' : contentLang === 'fr' ? 'fr-FR' : 'en-US');
+    utterance.voice = selectPreferredBrowserVoice(utterance.lang);
+    let started = Date.now();
+    // A device without a usable voice is ready at once. It has read nothing and must not run through the book.
+    utterance.onend = () => (Date.now() - started < 1000 ? stopReading() : onPageReadingFinished());
+    utterance.onerror = () => stopReading();
 
     reading = true;
     paused = false;
@@ -1497,16 +1689,23 @@
     setReadingVisual(true, false);
     startElapsedTimer();
     syncAudioContext({ mode: 'speech', playing: true, paused: false, completed: false, startedAt: Date.now() });
-    window.speechSynthesis.speak(utterance);
+    // Safari ends a text at once if the one before it was broken off a moment ago.
+    const speak = () => {
+      if (activeUtterance !== utterance) return;
+      started = Date.now();
+      window.speechSynthesis.speak(utterance);
+    };
+    const wait = brokenOff + 250 - Date.now();
+    if (wait > 0) setTimeout(speak, wait); else speak();
   };
 
-  const movePage = direction => {
-    const wasReading = reading;
+  const movePage = (direction, withMotion = true) => {
+    const wasReading = reading || asking;
     stopReading();
     const nextIndex = Math.max(0, Math.min(pages.length - 1, index + direction));
     if (nextIndex === index) return;
     index = nextIndex;
-    render();
+    render(withMotion);
     scrollToReader();
     if (wasReading) {
       syncAudioContext({ playing: true, paused: false, completed: false });
@@ -1541,10 +1740,10 @@
       return;
     }
     if (event.key === 'ArrowRight') {
-      movePage(isRtl ? -1 : 1);
+      movePage(isRtl ? -1 : 1, false);
     }
     if (event.key === 'ArrowLeft') {
-      movePage(isRtl ? 1 : -1);
+      movePage(isRtl ? 1 : -1, false);
     }
   });
 
@@ -1571,18 +1770,43 @@
   }
 
   const init = async () => {
+    let storyMessages = null;
+    // A file with words may be lost on the way. The book opens after four seconds without it.
+    const late = new Promise((_, giveUp) => setTimeout(giveUp, 4000));
+    const inTime = address => Promise.race([fetch(address), late]);
     try {
-      const response = await fetch(`./locales/${contentLang}/storybook.json`);
+      // Veronica editions whose strings are not in the inline COPY set read them from the
+      // per-locale catalog file; the inline en/ar/fr path is unchanged.
+      if (storyId === 'veronica') {
+        const uiResponse = await inTime(`/locales/${contentLang}/veronica-story-ui.json`);
+        // Catalog strings arrive after first paint, so re-apply the reader-mode label
+        // from the merged UI once the per-locale file has landed.
+        if (uiResponse.ok) { Object.assign(UI, await uiResponse.json()); applyReaderMode(readReaderModePref()); }
+      }
+      const response = await inTime(`/locales/${contentLang}/storybook.json`);
       if (response.ok) {
         const messages = await response.json();
+        storyMessages = messages;
         UI.read = messages.listen;
+        UI.pausedLabel = messages.pausedLabel;
         // One direct route back to the shelf; keep the existing site nav and reader controls.
         const hero = document.querySelector('.story-hero');
         if (hero && !hero.querySelector('.story-shelf-link')) {
           const shelfLink = document.createElement('a');
           shelfLink.className = 'story-shelf-link';
-          shelfLink.href = './stories';
-          shelfLink.textContent = messages.allStories;
+          // The route table is keyed by the published language code (zh-Hans, not zh-hans) and comes with a
+          // later script. Until then the menu of a translated page already names the same address.
+          const table = window.SC_LOCALE_ROUTES && window.SC_LOCALE_ROUTES.topics && window.SC_LOCALE_ROUTES.topics['/stories'];
+          const own = `/${contentLang}/stories`;
+          const localeShelf = contentLang !== 'en' && ((table && table[contentLang]) || (document.querySelector(`header a[href="${own}"]`) && own));
+          // Locale shelves are registered twins; keep the Veronica ?lang= hint only on English /stories.
+          shelfLink.href = localeShelf || (storyId === 'veronica' && contentLang !== 'en' ? `/stories?lang=${encodeURIComponent(contentLang.toLowerCase())}` : '/stories');
+          shelfLink.textContent = messages.allStories
+            + (storyId === 'veronica' && contentLang !== 'en' && !localeShelf
+              ? ' ' + (UI.shelfEnglishQualifier || '')
+              : '');
+          // An English book stands on the English shelf only. lang keeps a language chosen earlier from turning this link round.
+          if (contentLang === 'en') shelfLink.lang = 'en';
           hero.appendChild(shelfLink);
         }
         const summary = document.querySelector(['.story-settings', 'summary'].join(' '));
@@ -1602,6 +1826,8 @@
     setActiveVoicePack(getPreferredInitialVoicePack());
     renderVoicePackSelect();
     updateUiLabels();
+    // Safari goes back to its old place when the last picture has come. The one of the next page waits until the question has its place.
+    settling = savedLastPage > 0 && savedLastPage < pages.length && Boolean(document.getElementById('story-resume-banner'));
     render();
 
     // Resume reading banner
@@ -1612,16 +1838,41 @@
       const bannerBtn = document.getElementById('story-resume-btn');
       const bannerDismiss = document.getElementById('story-resume-dismiss');
       if (banner && bannerText && bannerBtn) {
-        bannerText.textContent = `Continue from ${UI.pagePrefix} ${lastPage + 1}?`;
+        const prompt = resumePromptText(storyMessages, lastPage + 1);
+        bannerText.textContent = prompt || bannerText.textContent.replace(/\d+/, String(lastPage + 1));
+        banner.setAttribute('dir', document.documentElement.getAttribute('dir') || (isRtl ? 'rtl' : 'ltr'));
         banner.hidden = false;
+        settingsRowFit();
+        // After a reload the browser goes back to where the open book stood. The question would be out of sight there, above the
+        // window, and the next turn would take the place of the saved page. Who reads far below the book stays where he is.
+        // Safari goes back some time after the page is complete: the question is kept in sight until the visitor moves the page.
+        const askInSight = () => {
+          const top = readerHeader?.getBoundingClientRect().height || 0, box = banner.getBoundingClientRect();
+          if (banner.hidden || box.top >= top || el.panel.getBoundingClientRect().bottom < 0) return;
+          window.scrollTo({ top: Math.max(0, window.scrollY + box.top - top - 12), behavior: 'instant' });
+        };
+        const hands = ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'keydown'];
+        const settled = () => {
+          if (!settling) return;
+          settling = false;
+          window.removeEventListener('scroll', askInSight);
+          hands.forEach(type => window.removeEventListener(type, settled, true));
+          fetchNextPicture();
+        };
+        window.addEventListener('scroll', askInSight);
+        hands.forEach(type => window.addEventListener(type, settled, true));
+        const complete = () => { requestAnimationFrame(askInSight); setTimeout(settled, 2000); };
+        askInSight();
+        if (document.readyState === 'complete') complete(); else window.addEventListener('load', complete, { once: true });
         bannerBtn.addEventListener('click', () => {
+          banner.hidden = true; // First: the place of the book is measured without the question above it.
+          settingsRowFit();
           index = lastPage;
           render();
           scrollToReader();
-          banner.hidden = true;
         });
         if (bannerDismiss) {
-          bannerDismiss.addEventListener('click', () => { banner.hidden = true; });
+          bannerDismiss.addEventListener('click', () => { banner.hidden = true; settingsRowFit(); writeLastPage(index); });
         }
       }
     }

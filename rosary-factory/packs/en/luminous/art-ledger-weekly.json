@@ -1,0 +1,68 @@
+{
+  "weekly_artworks": [
+    {
+      "slot": "luminous_1",
+      "title": "The Baptism of the Lord",
+      "artist": "Piero della Francesca",
+      "work": "Baptism of Christ, National Gallery, London",
+      "reproduction_source": "National Gallery, London",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Piero_della_Francesca_-_Battesimo_di_Cristo_(National_Gallery,_London).jpg",
+      "selected_sha256": "dc57a1b3d61a190c8ced451831bc31f8d5b656a1d2745bd3b0e9cb220331133a",
+      "licence_note": "Commons file page marks the reproduction Public domain (Public domain mark 1.0).",
+      "reference": "standing"
+    },
+    {
+      "slot": "luminous_2",
+      "title": "The Wedding at Cana",
+      "artist": "Gerard David",
+      "work": "The Marriage at Cana, 1500–1510",
+      "institution": "Musée du Louvre, Paris",
+      "country": "France",
+      "italian_held": false,
+      "commons_file": "Gerard David - The Marriage at Cana.jpg",
+      "licence": "Public domain (Commons PD-Art, faithful reproduction)",
+      "sha256": "fbcb4b2c545773fa59a8598f63e2b477db473b0fabd68c8ea4f6feb1c7d6c45f",
+      "date_checked": "2026-12-15",
+      "file": "packs/en/luminous/art-weekly/w2.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Gerard_David_-_The_Marriage_at_Cana.jpg",
+      "credit_copy": "Gerard David. The Marriage at Cana, 1500–1510. Public domain (Commons PD-Art, faithful reproduction) Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Gerard_David_-_The_Marriage_at_Cana.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Gerard_David_-_The_Marriage_at_Cana.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+      "download_variant": "Unmodified Commons JPEG (1456px wide as served for the 1600px request)",
+      "source_institution_url": "https://collections.louvre.fr/en/ark:/53355/cl010061836"
+    },
+    {
+      "slot": "luminous_3",
+      "title": "Proclamation of the Kingdom",
+      "artist": "Carl Heinrich Bloch",
+      "work": "Sermon on the Mount (1877)",
+      "reproduction_source": "freechristimages.com; Carl Bloch book p.313 ISBN 9788798746591",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bloch-SermonOnTheMount.jpg",
+      "selected_sha256": "ebd6f9c2b3517b78c880dbfc319190661dbc7385a7e03db8c713947871632c10",
+      "licence_note": "Commons file page marks the reproduction Public domain (Public domain mark 1.0).",
+      "reference": "standing"
+    },
+    {
+      "slot": "luminous_4",
+      "title": "The Transfiguration",
+      "artist": "Raphael",
+      "work": "Transfiguration (1516-1520), Pinacoteca Vaticana, Vatican Museums",
+      "reproduction_source": "Artist Hideout; photographer unspecified",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Transfiguration_Raphael.jpg",
+      "selected_sha256": "371b07e9b2b4632b3db8c5c77f73a953c959f14388366d9f9b969cd900c43c71",
+      "licence_note": "Commons file page marks the reproduction Public domain.",
+      "reference": "standing"
+    },
+    {
+      "slot": "luminous_5",
+      "title": "Institution of the Eucharist",
+      "artist": "Juan de Juanes",
+      "work": "The Last Supper, Museo del Prado, Madrid",
+      "reproduction_source": "Web Gallery of Art (WGA scan, frame-free)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Joan_de_Joanes_-_The_Last_Supper_-_WGA12058.jpg",
+      "selected_sha256": "e9bc482565eaa9bdcaa769005f3500ea898c04f22850e670c5947654a0ac0c82",
+      "licence_note": "Commons file page marks the reproduction Public domain; Commons names the artist Joan de Joanes - naming variant only.",
+      "reference": "standing"
+    }
+  ],
+  "note": "MB-20261215-12 (Joey, Dec 15): the Wedding at Cana slot is swapped to a Commons PD file with a clear source for weekly-v1 editions. luminous_3/luminous_4 keep their standing rows; their reproduction-source verification is still open per the spec section 2.3. Standing artworks are unchanged."
+}

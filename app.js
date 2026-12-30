@@ -1,3 +1,28 @@
+// Saint of the Day: today first (the date of New York, like the card on the homepage), then the days
+// to come, then the days gone by, newest first. Without this the page opens at its oldest day.
+const saintDays = document.querySelector('.news-list:has(> li > [id^="saint-day-"])');
+if (saintDays) {
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const dayOf = row => row.querySelector('[id^="saint-day-"]').id.slice(-10);
+  const rows = [...saintDays.children].sort((a, b) => dayOf(a).localeCompare(dayOf(b)));
+  saintDays.append(...rows.filter(row => dayOf(row) >= today), ...rows.filter(row => dayOf(row) < today).reverse());
+  const card = document.getElementById(`saint-day-${today}`);
+  if (card) {
+    // The browser's own word for today, in the language of the page.
+    const locale = document.documentElement.lang || 'en';
+    const word = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(0, 'day');
+    const mark = document.createElement('strong');
+    mark.className = 'saint-day-now';
+    mark.textContent = word.charAt(0).toLocaleUpperCase(locale) + word.slice(1);
+    card.querySelector('.news-lead-kicker').prepend(mark, ' ');
+    card.classList.add('is-today');
+  }
+  // Who comes for one day of the archive stays with it.
+  const wanted = location.hash.startsWith('#saint-day-') && document.getElementById(location.hash.slice(1));
+  // After a reload or on the way back the browser returns to the place of the reader by itself.
+  if (wanted && performance.getEntriesByType('navigation')[0]?.type === 'navigate') wanted.scrollIntoView();
+}
+
 const observer = new IntersectionObserver(
   entries => {
     entries.forEach(entry => {
@@ -21,6 +46,9 @@ revealElements.forEach(el => {
 const counters = document.querySelectorAll('[data-count]');
 const animateCounter = el => {
   const target = Number(el.dataset.count || 0);
+  // A year has no thousands separator: 1965, not 1,965.
+  const isYear = !el.dataset.suffix && target >= 1000 && target <= 2100;
+  const written = value => value.toLocaleString(undefined, { useGrouping: !isYear });
   const duration = 1100;
   const start = performance.now();
 
@@ -28,9 +56,7 @@ const animateCounter = el => {
     const progress = Math.min((now - start) / duration, 1);
     const eased = 1 - Math.pow(1 - progress, 3);
     const value = Math.floor(target * eased);
-    el.textContent = el.dataset.suffix
-      ? `${value.toLocaleString()}${el.dataset.suffix}`
-      : value.toLocaleString();
+    el.textContent = `${written(value)}${el.dataset.suffix || ''}`;
 
     if (progress < 1) {
       requestAnimationFrame(step);

@@ -530,21 +530,34 @@ try {
   await expect('Step counter shows last step correctly on final step', async () => {
     // Click Next until we reach the end
     await page.goto(`${baseUrl}/mysteries/joyful-1.html`, { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(300);
+    // #step-counter ships empty and is filled by deferred mystery-meditation.js.
+    await page.waitForFunction(() => /Step \d+ of \d+/i.test(document.getElementById('step-counter')?.textContent || ''));
     const totalText = await page.locator('#step-counter').textContent();
     const totalMatch = totalText.match(/of (\d+)/i);
     if (!totalMatch) throw new Error(`Cannot parse total from: "${totalText}"`);
     const total = parseInt(totalMatch[1]);
-    // Navigate to last step
-    for (let i = 0; i < total + 2; i++) {
+    // Advance only to the last in-page step. The last-step button is "Next Mystery"
+    // and assigns window.location; extra clicks then read the next page's still-empty
+    // #step-counter and flake with Final step counter format wrong: "".
+    for (let step = 0; step < total; step++) {
+      const currentText = await page.locator('#step-counter').textContent();
+      const currentMatch = currentText.match(/Step (\d+) of (\d+)/i);
+      if (!currentMatch) throw new Error(`Step counter format wrong while advancing: "${currentText}"`);
+      if (parseInt(currentMatch[1]) === parseInt(currentMatch[2])) break;
       await page.evaluate(() => document.getElementById('next-step').click());
-      await page.waitForTimeout(50);
+      await page.waitForFunction(prev => {
+        const text = document.getElementById('step-counter')?.textContent || '';
+        return text !== prev && /Step \d+ of \d+/i.test(text);
+      }, currentText);
     }
     const finalText = await page.locator('#step-counter').textContent();
     const finalMatch = finalText.match(/Step (\d+) of (\d+)/i);
     if (!finalMatch) throw new Error(`Final step counter format wrong: "${finalText}"`);
     if (parseInt(finalMatch[1]) > parseInt(finalMatch[2])) {
       throw new Error(`Step ${finalMatch[1]} exceeds total ${finalMatch[2]}`);
+    }
+    if (parseInt(finalMatch[1]) !== parseInt(finalMatch[2])) {
+      throw new Error(`Did not reach final step: "${finalText}"`);
     }
   });
 
@@ -1097,13 +1110,13 @@ try {
     if (!targets.includes('voice-full')) throw new Error('Missing copy button for full capture');
   });
 
-  await expect('Copy button shows "Copied!" feedback on click', async () => {
+  await expect('Copy button shows on click that it has copied', async () => {
     // Grant clipboard permission for the test
     await context.grantPermissions(['clipboard-write'], { origin: baseUrl });
     await page.click('.transcript-copy-btn[data-target="transcript-en"]');
     await page.waitForTimeout(200);
     const text = await page.locator('.transcript-copy-btn[data-target="transcript-en"]').textContent();
-    if (text !== 'Copied!') throw new Error(`Expected "Copied!" feedback, got: "${text}"`);
+    if (!/\S ✓$/.test(text)) throw new Error(`Expected the own words of the button and a sign, got: "${text}"`);
   });
 
   await expect('Copy button reverts to "Copy Transcript" after delay', async () => {

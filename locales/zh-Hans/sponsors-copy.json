@@ -1,0 +1,14 @@
+{
+  "copy": {
+    "heading": "我们的赞助方",
+    "role": "主要赞助方",
+    "footer": "主要赞助方：AISWARM.cloud",
+    "aiswarm.thanks": "感谢本站的主要赞助方 AISWARM.cloud。",
+    "aiswarm.description": "AISWARM 为中小企业开发人工智能系统。它将企业现有的工具连接起来，自动处理日常任务，并在同一个仪表板上实时显示最新数据。",
+    "aiswarm.visit": "访问 AISWARM.cloud",
+    "contact": "咨询如何赞助本站",
+    "photoAlt": "AISWARM 的人工智能操作系统连接销售、营销、财务等业务部门。",
+    "logoAlt": "AISWARM.cloud",
+    "aiswarm.summary": "面向中小企业的人工智能系统"
+  }
+}

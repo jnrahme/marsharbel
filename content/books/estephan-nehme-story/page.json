@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "template": "story-page",
+  "slug": "estephan-nehme-story",
+  "storyId": "estephan-nehme",
+  "seoTitle": "Blessed Estephan Nehme Story for Kids | Illustrated Catholic Read-Aloud",
+  "seoDescription": "A family read-aloud about Blessed Estephan Nehme, the Lebanese worker monk whose ordinary work, done with love, became holy, with a safe family reflection.",
+  "firstImage": "media/storybook-estephan-nehme/images/page-01.webp",
+  "firstScene": "birth",
+  "ageMin": 6,
+  "ageMax": 12,
+  "h1": "The Story of Blessed Estephan Nehme",
+  "intro": "A family read-aloud about Blessed Estephan Nehme, the Lebanese worker monk whose ordinary work, done with love, became holy, with a safe family reflection.",
+  "shortAnswer": "A family read-aloud about Blessed Estephan Nehme, the Lebanese worker monk whose ordinary work, done with love, became holy, with a safe family reflection. Ten pages for ages 6 to 12, with narration and a family reflection.",
+  "summaryHtml": "<p>A family read-aloud about Blessed Estephan Nehme, the Lebanese worker monk whose ordinary work, done with love, became holy, with a safe family reflection.</p>",
+  "familyReadingHtml": "<p>Read Matthew chapter 6, verses 1 through 4, with a parent or caregiver. The reflection invites doing good quietly, known to God, in the pattern of Brother Estephan's motto: God sees me. Never hide a gift, worry or request from a trusted adult.</p>",
+  "aboutHtml": "<p>These illustrations are original imaginative composites, not eyewitness records or verified likenesses. Faces, casting ages, clothing colors and architectural details are design choices. The narration labels composite and legendary accounts.</p><p>The morning work scene on page 5 is a labeled composite: Brother Estephan worked at several monasteries over thirty-one years, and one morning cannot show them all. Page 8 is legend-labeled: the 1951 account is told only as reported by the Order, and the Church does not ask us to believe it. The tomb is always shown closed.</p><p>Page 10 shows a present-day march in June 2026; no participant is depicted as Brother Estephan, and the banners carry no lettering.</p><h3>Sources</h3><p><a href=\"https://www.estephannehme.org/biography.php?lg=en\">Official biography, Lebanese Maronite Order (estephannehme.org)</a></p><p><a href=\"https://www.vaticannews.va/en/church/news/2026-07/lebanese-christians-remember-br-estephan-the-mountain-monk.html\">Vatican News: Lebanese Christians remember Br Estephan, the mountain monk (2026)</a></p><p><a href=\"https://www.causesanti.va/it/celebrazioni/beatificazioni/2010/06/27.html\">Holy See, Causes of Saints: beatification of Estephan Nehme, 27 June 2010</a></p>",
+  "faq": [
+    {
+      "q": "Who is this book for?",
+      "a": "Children ages 6 to 12, reading or listening with a parent or caregiver."
+    },
+    {
+      "q": "Are these historical illustrations?",
+      "a": "No. They are imaginative composites. The narration distinguishes reported traditions from secure history."
+    },
+    {
+      "q": "Is Brother Estephan a saint?",
+      "a": "He was declared Blessed on June 27, 2010. He is Blessed, not yet a saint."
+    }
+  ],
+  "related": [
+    {
+      "href": "./stories",
+      "label": "All saint storybooks for children"
+    }
+  ],
+  "footerFragment": "footer-credit-b",
+  "footerCredit": "A storybook for children.",
+  "ogLocales": [
+    "en_US"
+  ],
+  "dataFile": "estephan-nehme-story-data.js",
+  "reflectionPreLine": true,
+  "specificDisclosure": true,
+  "productionNote": "AI-generated narration. Original wood-engraving-style composite illustrations, not historical records. Read together with a trusted adult.",
+  "ogImage": "https://marsharbel.com/media/storybook-estephan-nehme/images/page-01.webp",
+  "extraCss": []
+}

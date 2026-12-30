@@ -1,0 +1,1993 @@
+{
+  "schema": 1,
+  "sets": {
+    "joyful": [
+      {
+        "id": "bk-joyful-annunciation",
+        "set": "joyful",
+        "order": 1,
+        "slug": "joyful-annunciation",
+        "pageUrl": "/joyful-annunciation",
+        "image": "/media/mysteries/j1.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Annunciation: First Joyful Mystery",
+          "ar": "The Annunciation: First Joyful Mystery",
+          "de": "The Annunciation: First Joyful Mystery",
+          "es": "The Annunciation: First Joyful Mystery",
+          "fr": "The Annunciation: First Joyful Mystery",
+          "it": "The Annunciation: First Joyful Mystery",
+          "pl": "The Annunciation: First Joyful Mystery",
+          "pt": "The Annunciation: First Joyful Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 214.675,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/joyful_1/step-01.mp3",
+              "durationSec": 40.699
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/joyful_1/step-02.mp3",
+              "durationSec": 29.257
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/joyful_1/step-03.mp3",
+              "durationSec": 14.211
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/joyful_1/step-04.mp3",
+              "durationSec": 13.27
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/joyful_1/step-05.mp3",
+              "durationSec": 15.047
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/joyful_1/step-06.mp3",
+              "durationSec": 15.308
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/joyful_1/step-07.mp3",
+              "durationSec": 13.087
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/joyful_1/step-08.mp3",
+              "durationSec": 11.624
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/joyful_1/step-09.mp3",
+              "durationSec": 11.886
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/joyful_1/step-10.mp3",
+              "durationSec": 15.726
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/joyful_1/step-11.mp3",
+              "durationSec": 11.964
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/joyful_1/step-12.mp3",
+              "durationSec": 10.658
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/joyful_1/step-13.mp3",
+              "durationSec": 11.938
+            }
+          ]
+        }
+      },
+      {
+        "id": "bk-joyful-visitation",
+        "set": "joyful",
+        "order": 2,
+        "slug": "joyful-visitation",
+        "pageUrl": "/joyful-visitation",
+        "image": "/media/mysteries/j2.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Visitation: Second Joyful Mystery",
+          "ar": "The Visitation: Second Joyful Mystery",
+          "de": "The Visitation: Second Joyful Mystery",
+          "es": "The Visitation: Second Joyful Mystery",
+          "fr": "The Visitation: Second Joyful Mystery",
+          "it": "The Visitation: Second Joyful Mystery",
+          "pl": "The Visitation: Second Joyful Mystery",
+          "pt": "The Visitation: Second Joyful Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 195.267,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/joyful_2/step-01.mp3",
+              "durationSec": 35.762
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/joyful_2/step-02.mp3",
+              "durationSec": 25.287
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/joyful_2/step-03.mp3",
+              "durationSec": 12.957
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/joyful_2/step-04.mp3",
+              "durationSec": 10.527
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/joyful_2/step-05.mp3",
+              "durationSec": 10.867
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/joyful_2/step-06.mp3",
+              "durationSec": 12.173
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/joyful_2/step-07.mp3",
+              "durationSec": 14.864
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/joyful_2/step-08.mp3",
+              "durationSec": 12.774
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/joyful_2/step-09.mp3",
+              "durationSec": 12.513
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/joyful_2/step-10.mp3",
+              "durationSec": 12.408
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/joyful_2/step-11.mp3",
+              "durationSec": 11.128
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/joyful_2/step-12.mp3",
+              "durationSec": 11.416
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/joyful_2/step-13.mp3",
+              "durationSec": 12.591
+            }
+          ]
+        }
+      },
+      {
+        "id": "bk-joyful-nativity",
+        "set": "joyful",
+        "order": 3,
+        "slug": "joyful-nativity",
+        "pageUrl": "/joyful-nativity",
+        "image": "/media/mysteries/j3.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Nativity: Third Joyful Mystery",
+          "ar": "The Nativity: Third Joyful Mystery",
+          "de": "The Nativity: Third Joyful Mystery",
+          "es": "The Nativity: Third Joyful Mystery",
+          "fr": "The Nativity: Third Joyful Mystery",
+          "it": "The Nativity: Third Joyful Mystery",
+          "pl": "The Nativity: Third Joyful Mystery",
+          "pt": "The Nativity: Third Joyful Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 199.418,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/joyful_3/step-01.mp3",
+              "durationSec": 34.508
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/joyful_3/step-02.mp3",
+              "durationSec": 26.514
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/joyful_3/step-03.mp3",
+              "durationSec": 12.748
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/joyful_3/step-04.mp3",
+              "durationSec": 11.207
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/joyful_3/step-05.mp3",
+              "durationSec": 12.042
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/joyful_3/step-06.mp3",
+              "durationSec": 14.602
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/joyful_3/step-07.mp3",
+              "durationSec": 11.154
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/joyful_3/step-08.mp3",
+              "durationSec": 15.543
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/joyful_3/step-09.mp3",
+              "durationSec": 12.434
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/joyful_3/step-10.mp3",
+              "durationSec": 12.826
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/joyful_3/step-11.mp3",
+              "durationSec": 12.069
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/joyful_3/step-12.mp3",
+              "durationSec": 12.669
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/joyful_3/step-13.mp3",
+              "durationSec": 11.102
+            }
+          ]
+        }
+      },
+      {
+        "id": "bk-joyful-presentation",
+        "set": "joyful",
+        "order": 4,
+        "slug": "joyful-presentation",
+        "pageUrl": "/joyful-presentation",
+        "image": "/media/mysteries/j4.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Presentation in the Temple: Fourth Joyful Mystery",
+          "ar": "The Presentation in the Temple: Fourth Joyful Mystery",
+          "de": "The Presentation in the Temple: Fourth Joyful Mystery",
+          "es": "The Presentation in the Temple: Fourth Joyful Mystery",
+          "fr": "The Presentation in the Temple: Fourth Joyful Mystery",
+          "it": "The Presentation in the Temple: Fourth Joyful Mystery",
+          "pl": "The Presentation in the Temple: Fourth Joyful Mystery",
+          "pt": "The Presentation in the Temple: Fourth Joyful Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 205.741,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/joyful_4/step-01.mp3",
+              "durationSec": 38.949
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/joyful_4/step-02.mp3",
+              "durationSec": 26.331
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/joyful_4/step-03.mp3",
+              "durationSec": 13.349
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/joyful_4/step-04.mp3",
+              "durationSec": 11.912
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/joyful_4/step-05.mp3",
+              "durationSec": 11.572
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/joyful_4/step-06.mp3",
+              "durationSec": 14.367
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/joyful_4/step-07.mp3",
+              "durationSec": 16.3
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/joyful_4/step-08.mp3",
+              "durationSec": 12.278
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/joyful_4/step-09.mp3",
+              "durationSec": 12.513
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/joyful_4/step-10.mp3",
+              "durationSec": 12.487
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/joyful_4/step-11.mp3",
+              "durationSec": 11.624
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/joyful_4/step-12.mp3",
+              "durationSec": 10.71
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/joyful_4/step-13.mp3",
+              "durationSec": 13.349
+            }
+          ]
+        }
+      },
+      {
+        "id": "bk-joyful-finding-temple",
+        "set": "joyful",
+        "order": 5,
+        "slug": "joyful-finding-temple",
+        "pageUrl": "/joyful-finding-temple",
+        "image": "/media/mysteries/j5.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Finding of Jesus in the Temple: Fifth Joyful Mystery",
+          "ar": "The Finding of Jesus in the Temple: Fifth Joyful Mystery",
+          "de": "The Finding of Jesus in the Temple: Fifth Joyful Mystery",
+          "es": "The Finding of Jesus in the Temple: Fifth Joyful Mystery",
+          "fr": "The Finding of Jesus in the Temple: Fifth Joyful Mystery",
+          "it": "The Finding of Jesus in the Temple: Fifth Joyful Mystery",
+          "pl": "The Finding of Jesus in the Temple: Fifth Joyful Mystery",
+          "pt": "The Finding of Jesus in the Temple: Fifth Joyful Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 202.684,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/joyful_5/step-01.mp3",
+              "durationSec": 37.512
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/joyful_5/step-02.mp3",
+              "durationSec": 24.529
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/joyful_5/step-03.mp3",
+              "durationSec": 13.662
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/joyful_5/step-04.mp3",
+              "durationSec": 10.945
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/joyful_5/step-05.mp3",
+              "durationSec": 11.886
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/joyful_5/step-06.mp3",
+              "durationSec": 13.113
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/joyful_5/step-07.mp3",
+              "durationSec": 13.819
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/joyful_5/step-08.mp3",
+              "durationSec": 14.158
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/joyful_5/step-09.mp3",
+              "durationSec": 14.132
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/joyful_5/step-10.mp3",
+              "durationSec": 13.584
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/joyful_5/step-11.mp3",
+              "durationSec": 11.233
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/joyful_5/step-12.mp3",
+              "durationSec": 12.669
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/joyful_5/step-13.mp3",
+              "durationSec": 11.442
+            }
+          ]
+        }
+      }
+    ],
+    "luminous": [
+      {
+        "id": "bk-luminous-baptism",
+        "set": "luminous",
+        "order": 1,
+        "slug": "luminous-baptism",
+        "pageUrl": "/luminous-baptism",
+        "image": "/media/mysteries/l1.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Baptism of the Lord: First Luminous Mystery",
+          "ar": "The Baptism of the Lord: First Luminous Mystery",
+          "de": "The Baptism of the Lord: First Luminous Mystery",
+          "es": "The Baptism of the Lord: First Luminous Mystery",
+          "fr": "The Baptism of the Lord: First Luminous Mystery",
+          "it": "The Baptism of the Lord: First Luminous Mystery",
+          "pl": "The Baptism of the Lord: First Luminous Mystery",
+          "pt": "The Baptism of the Lord: First Luminous Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 196.806,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/luminous_1/step-01.mp3",
+              "durationSec": 36.624
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/luminous_1/step-02.mp3",
+              "durationSec": 24.111
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/luminous_1/step-03.mp3",
+              "durationSec": 12.852
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/luminous_1/step-04.mp3",
+              "durationSec": 11.52
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/luminous_1/step-05.mp3",
+              "durationSec": 12.095
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/luminous_1/step-06.mp3",
+              "durationSec": 14.759
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/luminous_1/step-07.mp3",
+              "durationSec": 12.199
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/luminous_1/step-08.mp3",
+              "durationSec": 11.416
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/luminous_1/step-09.mp3",
+              "durationSec": 11.546
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/luminous_1/step-10.mp3",
+              "durationSec": 12.878
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/luminous_1/step-11.mp3",
+              "durationSec": 12.042
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/luminous_1/step-12.mp3",
+              "durationSec": 12.251
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/luminous_1/step-13.mp3",
+              "durationSec": 12.513
+            }
+          ]
+        }
+      },
+      {
+        "id": "bk-luminous-cana",
+        "set": "luminous",
+        "order": 2,
+        "slug": "luminous-cana",
+        "pageUrl": "/luminous-cana",
+        "image": "/media/mysteries/l2.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Wedding at Cana: Second Luminous Mystery",
+          "ar": "The Wedding at Cana: Second Luminous Mystery",
+          "de": "The Wedding at Cana: Second Luminous Mystery",
+          "es": "The Wedding at Cana: Second Luminous Mystery",
+          "fr": "The Wedding at Cana: Second Luminous Mystery",
+          "it": "The Wedding at Cana: Second Luminous Mystery",
+          "pl": "The Wedding at Cana: Second Luminous Mystery",
+          "pt": "The Wedding at Cana: Second Luminous Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 197.721,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/luminous_2/step-01.mp3",
+              "durationSec": 34.429
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/luminous_2/step-02.mp3",
+              "durationSec": 23.98
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/luminous_2/step-03.mp3",
+              "durationSec": 12.774
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/luminous_2/step-04.mp3",
+              "durationSec": 13.322
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/luminous_2/step-05.mp3",
+              "durationSec": 15.02
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/luminous_2/step-06.mp3",
+              "durationSec": 11.886
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/luminous_2/step-07.mp3",
+              "durationSec": 11.494
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/luminous_2/step-08.mp3",
+              "durationSec": 13.401
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/luminous_2/step-09.mp3",
+              "durationSec": 13.767
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/luminous_2/step-10.mp3",
+              "durationSec": 11.416
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/luminous_2/step-11.mp3",
+              "durationSec": 10.266
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/luminous_2/step-12.mp3",
+              "durationSec": 13.453
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/luminous_2/step-13.mp3",
+              "durationSec": 12.513
+            }
+          ]
+        }
+      },
+      {
+        "id": "bk-luminous-proclamation",
+        "set": "luminous",
+        "order": 3,
+        "slug": "luminous-proclamation",
+        "pageUrl": "/luminous-proclamation",
+        "image": "/media/mysteries/l3.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Proclamation of the Kingdom: Third Luminous Mystery",
+          "ar": "The Proclamation of the Kingdom: Third Luminous Mystery",
+          "de": "The Proclamation of the Kingdom: Third Luminous Mystery",
+          "es": "The Proclamation of the Kingdom: Third Luminous Mystery",
+          "fr": "The Proclamation of the Kingdom: Third Luminous Mystery",
+          "it": "The Proclamation of the Kingdom: Third Luminous Mystery",
+          "pl": "The Proclamation of the Kingdom: Third Luminous Mystery",
+          "pt": "The Proclamation of the Kingdom: Third Luminous Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 205.715,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/luminous_3/step-01.mp3",
+              "durationSec": 35.448
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/luminous_3/step-02.mp3",
+              "durationSec": 23.458
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/luminous_3/step-03.mp3",
+              "durationSec": 14.655
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/luminous_3/step-04.mp3",
+              "durationSec": 17.215
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/luminous_3/step-05.mp3",
+              "durationSec": 10.815
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/luminous_3/step-06.mp3",
+              "durationSec": 15.647
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/luminous_3/step-07.mp3",
+              "durationSec": 14.08
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/luminous_3/step-08.mp3",
+              "durationSec": 15.935
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/luminous_3/step-09.mp3",
+              "durationSec": 11.389
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/luminous_3/step-10.mp3",
+              "durationSec": 12.304
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/luminous_3/step-11.mp3",
+              "durationSec": 11.233
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/luminous_3/step-12.mp3",
+              "durationSec": 11.389
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/luminous_3/step-13.mp3",
+              "durationSec": 12.147
+            }
+          ]
+        }
+      },
+      {
+        "id": "bk-luminous-transfiguration",
+        "set": "luminous",
+        "order": 4,
+        "slug": "luminous-transfiguration",
+        "pageUrl": "/luminous-transfiguration",
+        "image": "/media/mysteries/l4.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Transfiguration: Fourth Luminous Mystery",
+          "ar": "The Transfiguration: Fourth Luminous Mystery",
+          "de": "The Transfiguration: Fourth Luminous Mystery",
+          "es": "The Transfiguration: Fourth Luminous Mystery",
+          "fr": "The Transfiguration: Fourth Luminous Mystery",
+          "it": "The Transfiguration: Fourth Luminous Mystery",
+          "pl": "The Transfiguration: Fourth Luminous Mystery",
+          "pt": "The Transfiguration: Fourth Luminous Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 284.186,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/luminous_4/step-01.mp3",
+              "durationSec": 39.027
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/luminous_4/step-02.mp3",
+              "durationSec": 36.911
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/luminous_4/step-03.mp3",
+              "durationSec": 18.756
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/luminous_4/step-04.mp3",
+              "durationSec": 19.409
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/luminous_4/step-05.mp3",
+              "durationSec": 19.644
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/luminous_4/step-06.mp3",
+              "durationSec": 19.905
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/luminous_4/step-07.mp3",
+              "durationSec": 19.435
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/luminous_4/step-08.mp3",
+              "durationSec": 19.435
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/luminous_4/step-09.mp3",
+              "durationSec": 18.678
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/luminous_4/step-10.mp3",
+              "durationSec": 20.114
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/luminous_4/step-11.mp3",
+              "durationSec": 18.416
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/luminous_4/step-12.mp3",
+              "durationSec": 19.801
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/luminous_4/step-13.mp3",
+              "durationSec": 14.655
+            }
+          ]
+        }
+      },
+      {
+        "id": "bk-luminous-eucharist",
+        "set": "luminous",
+        "order": 5,
+        "slug": "luminous-eucharist",
+        "pageUrl": "/luminous-eucharist",
+        "image": "/media/mysteries/l5.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Institution of the Eucharist: Fifth Luminous Mystery",
+          "ar": "The Institution of the Eucharist: Fifth Luminous Mystery",
+          "de": "The Institution of the Eucharist: Fifth Luminous Mystery",
+          "es": "The Institution of the Eucharist: Fifth Luminous Mystery",
+          "fr": "The Institution of the Eucharist: Fifth Luminous Mystery",
+          "it": "The Institution of the Eucharist: Fifth Luminous Mystery",
+          "pl": "The Institution of the Eucharist: Fifth Luminous Mystery",
+          "pt": "The Institution of the Eucharist: Fifth Luminous Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 292.179,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/luminous_5/step-01.mp3",
+              "durationSec": 41.77
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/luminous_5/step-02.mp3",
+              "durationSec": 32.862
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/luminous_5/step-03.mp3",
+              "durationSec": 19.879
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/luminous_5/step-04.mp3",
+              "durationSec": 20.872
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/luminous_5/step-05.mp3",
+              "durationSec": 19.592
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/luminous_5/step-06.mp3",
+              "durationSec": 19.435
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/luminous_5/step-07.mp3",
+              "durationSec": 20.741
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/luminous_5/step-08.mp3",
+              "durationSec": 18.965
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/luminous_5/step-09.mp3",
+              "durationSec": 20.741
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/luminous_5/step-10.mp3",
+              "durationSec": 18.181
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/luminous_5/step-11.mp3",
+              "durationSec": 20.271
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/luminous_5/step-12.mp3",
+              "durationSec": 20.454
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/luminous_5/step-13.mp3",
+              "durationSec": 18.416
+            }
+          ]
+        }
+      }
+    ],
+    "sorrowful": [
+      {
+        "id": "bk-sorrowful-agony-garden",
+        "set": "sorrowful",
+        "order": 1,
+        "slug": "sorrowful-agony-garden",
+        "pageUrl": "/sorrowful-agony-garden",
+        "image": "/media/mysteries/s1.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Agony in the Garden: First Sorrowful Mystery",
+          "ar": "The Agony in the Garden: First Sorrowful Mystery",
+          "de": "The Agony in the Garden: First Sorrowful Mystery",
+          "es": "The Agony in the Garden: First Sorrowful Mystery",
+          "fr": "The Agony in the Garden: First Sorrowful Mystery",
+          "it": "The Agony in the Garden: First Sorrowful Mystery",
+          "pl": "The Agony in the Garden: First Sorrowful Mystery",
+          "pt": "The Agony in the Garden: First Sorrowful Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 200.726,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/sorrowful_1/step-01.mp3",
+              "durationSec": 33.776
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/sorrowful_1/step-02.mp3",
+              "durationSec": 22.936
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/sorrowful_1/step-03.mp3",
+              "durationSec": 13.349
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/sorrowful_1/step-04.mp3",
+              "durationSec": 12.121
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/sorrowful_1/step-05.mp3",
+              "durationSec": 13.767
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/sorrowful_1/step-06.mp3",
+              "durationSec": 17.345
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/sorrowful_1/step-07.mp3",
+              "durationSec": 17.032
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/sorrowful_1/step-08.mp3",
+              "durationSec": 13.453
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/sorrowful_1/step-09.mp3",
+              "durationSec": 11.729
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/sorrowful_1/step-10.mp3",
+              "durationSec": 10.58
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/sorrowful_1/step-11.mp3",
+              "durationSec": 11.703
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/sorrowful_1/step-12.mp3",
+              "durationSec": 10.475
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/sorrowful_1/step-13.mp3",
+              "durationSec": 12.46
+            }
+          ]
+        }
+      },
+      {
+        "id": "bk-sorrowful-scourging",
+        "set": "sorrowful",
+        "order": 2,
+        "slug": "sorrowful-scourging",
+        "pageUrl": "/sorrowful-scourging",
+        "image": "/media/mysteries/s2.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Scourging at the Pillar: Second Sorrowful Mystery",
+          "ar": "The Scourging at the Pillar: Second Sorrowful Mystery",
+          "de": "The Scourging at the Pillar: Second Sorrowful Mystery",
+          "es": "The Scourging at the Pillar: Second Sorrowful Mystery",
+          "fr": "The Scourging at the Pillar: Second Sorrowful Mystery",
+          "it": "The Scourging at the Pillar: Second Sorrowful Mystery",
+          "pl": "The Scourging at the Pillar: Second Sorrowful Mystery",
+          "pt": "The Scourging at the Pillar: Second Sorrowful Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 188.654,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/sorrowful_2/step-01.mp3",
+              "durationSec": 32.731
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/sorrowful_2/step-02.mp3",
+              "durationSec": 22.282
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/sorrowful_2/step-03.mp3",
+              "durationSec": 13.531
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/sorrowful_2/step-04.mp3",
+              "durationSec": 12.722
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/sorrowful_2/step-05.mp3",
+              "durationSec": 13.714
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/sorrowful_2/step-06.mp3",
+              "durationSec": 11.624
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/sorrowful_2/step-07.mp3",
+              "durationSec": 11.494
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/sorrowful_2/step-08.mp3",
+              "durationSec": 10.919
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/sorrowful_2/step-09.mp3",
+              "durationSec": 11.337
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/sorrowful_2/step-10.mp3",
+              "durationSec": 11.964
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/sorrowful_2/step-11.mp3",
+              "durationSec": 11.833
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/sorrowful_2/step-12.mp3",
+              "durationSec": 11.99
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/sorrowful_2/step-13.mp3",
+              "durationSec": 12.513
+            }
+          ]
+        }
+      },
+      {
+        "id": "bk-sorrowful-crowning-thorns",
+        "set": "sorrowful",
+        "order": 3,
+        "slug": "sorrowful-crowning-thorns",
+        "pageUrl": "/sorrowful-crowning-thorns",
+        "image": "/media/mysteries/s3.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Crowning with Thorns: Third Sorrowful Mystery",
+          "ar": "The Crowning with Thorns: Third Sorrowful Mystery",
+          "de": "The Crowning with Thorns: Third Sorrowful Mystery",
+          "es": "The Crowning with Thorns: Third Sorrowful Mystery",
+          "fr": "The Crowning with Thorns: Third Sorrowful Mystery",
+          "it": "The Crowning with Thorns: Third Sorrowful Mystery",
+          "pl": "The Crowning with Thorns: Third Sorrowful Mystery",
+          "pt": "The Crowning with Thorns: Third Sorrowful Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 185.706,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/sorrowful_3/step-01.mp3",
+              "durationSec": 32.0
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/sorrowful_3/step-02.mp3",
+              "durationSec": 21.264
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/sorrowful_3/step-03.mp3",
+              "durationSec": 12.591
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/sorrowful_3/step-04.mp3",
+              "durationSec": 11.755
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/sorrowful_3/step-05.mp3",
+              "durationSec": 13.14
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/sorrowful_3/step-06.mp3",
+              "durationSec": 12.852
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/sorrowful_3/step-07.mp3",
+              "durationSec": 11.442
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/sorrowful_3/step-08.mp3",
+              "durationSec": 10.893
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/sorrowful_3/step-09.mp3",
+              "durationSec": 11.494
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/sorrowful_3/step-10.mp3",
+              "durationSec": 12.121
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/sorrowful_3/step-11.mp3",
+              "durationSec": 12.095
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/sorrowful_3/step-12.mp3",
+              "durationSec": 12.304
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/sorrowful_3/step-13.mp3",
+              "durationSec": 11.755
+            }
+          ]
+        }
+      },
+      {
+        "id": "bk-sorrowful-carrying-cross",
+        "set": "sorrowful",
+        "order": 4,
+        "slug": "sorrowful-carrying-cross",
+        "pageUrl": "/sorrowful-carrying-cross",
+        "image": "/media/mysteries/s4.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Carrying of the Cross: Fourth Sorrowful Mystery",
+          "ar": "The Carrying of the Cross: Fourth Sorrowful Mystery",
+          "de": "The Carrying of the Cross: Fourth Sorrowful Mystery",
+          "es": "The Carrying of the Cross: Fourth Sorrowful Mystery",
+          "fr": "The Carrying of the Cross: Fourth Sorrowful Mystery",
+          "it": "The Carrying of the Cross: Fourth Sorrowful Mystery",
+          "pl": "The Carrying of the Cross: Fourth Sorrowful Mystery",
+          "pt": "The Carrying of the Cross: Fourth Sorrowful Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 192.6,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/sorrowful_4/step-01.mp3",
+              "durationSec": 34.22
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/sorrowful_4/step-02.mp3",
+              "durationSec": 25.365
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/sorrowful_4/step-03.mp3",
+              "durationSec": 13.636
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/sorrowful_4/step-04.mp3",
+              "durationSec": 11.703
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/sorrowful_4/step-05.mp3",
+              "durationSec": 12.591
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/sorrowful_4/step-06.mp3",
+              "durationSec": 13.897
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/sorrowful_4/step-07.mp3",
+              "durationSec": 11.677
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/sorrowful_4/step-08.mp3",
+              "durationSec": 12.33
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/sorrowful_4/step-09.mp3",
+              "durationSec": 11.102
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/sorrowful_4/step-10.mp3",
+              "durationSec": 12.826
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/sorrowful_4/step-11.mp3",
+              "durationSec": 11.154
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/sorrowful_4/step-12.mp3",
+              "durationSec": 11.389
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/sorrowful_4/step-13.mp3",
+              "durationSec": 10.71
+            }
+          ]
+        }
+      },
+      {
+        "id": "bk-sorrowful-crucifixion",
+        "set": "sorrowful",
+        "order": 5,
+        "slug": "sorrowful-crucifixion",
+        "pageUrl": "/sorrowful-crucifixion",
+        "image": "/media/mysteries/s5.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Crucifixion: Fifth Sorrowful Mystery",
+          "ar": "The Crucifixion: Fifth Sorrowful Mystery",
+          "de": "The Crucifixion: Fifth Sorrowful Mystery",
+          "es": "The Crucifixion: Fifth Sorrowful Mystery",
+          "fr": "The Crucifixion: Fifth Sorrowful Mystery",
+          "it": "The Crucifixion: Fifth Sorrowful Mystery",
+          "pl": "The Crucifixion: Fifth Sorrowful Mystery",
+          "pt": "The Crucifixion: Fifth Sorrowful Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 200.045,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/sorrowful_5/step-01.mp3",
+              "durationSec": 34.403
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/sorrowful_5/step-02.mp3",
+              "durationSec": 23.641
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/sorrowful_5/step-03.mp3",
+              "durationSec": 13.035
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/sorrowful_5/step-04.mp3",
+              "durationSec": 13.74
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/sorrowful_5/step-05.mp3",
+              "durationSec": 13.192
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/sorrowful_5/step-06.mp3",
+              "durationSec": 15.673
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/sorrowful_5/step-07.mp3",
+              "durationSec": 12.356
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/sorrowful_5/step-08.mp3",
+              "durationSec": 14.446
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/sorrowful_5/step-09.mp3",
+              "durationSec": 12.983
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/sorrowful_5/step-10.mp3",
+              "durationSec": 11.52
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/sorrowful_5/step-11.mp3",
+              "durationSec": 12.225
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/sorrowful_5/step-12.mp3",
+              "durationSec": 10.71
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/sorrowful_5/step-13.mp3",
+              "durationSec": 12.121
+            }
+          ]
+        }
+      }
+    ],
+    "glorious": [
+      {
+        "id": "bk-glorious-resurrection",
+        "set": "glorious",
+        "order": 1,
+        "slug": "glorious-resurrection",
+        "pageUrl": "/glorious-resurrection",
+        "image": "/media/mysteries/g1.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Resurrection: First Glorious Mystery",
+          "ar": "The Resurrection: First Glorious Mystery",
+          "de": "The Resurrection: First Glorious Mystery",
+          "es": "The Resurrection: First Glorious Mystery",
+          "fr": "The Resurrection: First Glorious Mystery",
+          "it": "The Resurrection: First Glorious Mystery",
+          "pl": "The Resurrection: First Glorious Mystery",
+          "pt": "The Resurrection: First Glorious Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 190.721,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/glorious_1/step-01.mp3",
+              "durationSec": 33.019
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/glorious_1/step-02.mp3",
+              "durationSec": 21.76
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/glorious_1/step-03.mp3",
+              "durationSec": 13.218
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/glorious_1/step-04.mp3",
+              "durationSec": 12.46
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/glorious_1/step-05.mp3",
+              "durationSec": 12.095
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/glorious_1/step-06.mp3",
+              "durationSec": 12.957
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/glorious_1/step-07.mp3",
+              "durationSec": 12.487
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/glorious_1/step-08.mp3",
+              "durationSec": 11.86
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/glorious_1/step-09.mp3",
+              "durationSec": 10.318
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/glorious_1/step-10.mp3",
+              "durationSec": 14.158
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/glorious_1/step-11.mp3",
+              "durationSec": 11.651
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/glorious_1/step-12.mp3",
+              "durationSec": 12.408
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/glorious_1/step-13.mp3",
+              "durationSec": 12.33
+            }
+          ]
+        }
+      },
+      {
+        "id": "bk-glorious-ascension",
+        "set": "glorious",
+        "order": 2,
+        "slug": "glorious-ascension",
+        "pageUrl": "/glorious-ascension",
+        "image": "/media/mysteries/g2.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Ascension: Second Glorious Mystery",
+          "ar": "The Ascension: Second Glorious Mystery",
+          "de": "The Ascension: Second Glorious Mystery",
+          "es": "The Ascension: Second Glorious Mystery",
+          "fr": "The Ascension: Second Glorious Mystery",
+          "it": "The Ascension: Second Glorious Mystery",
+          "pl": "The Ascension: Second Glorious Mystery",
+          "pt": "The Ascension: Second Glorious Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 178.73,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/glorious_2/step-01.mp3",
+              "durationSec": 29.44
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/glorious_2/step-02.mp3",
+              "durationSec": 19.958
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/glorious_2/step-03.mp3",
+              "durationSec": 12.382
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/glorious_2/step-04.mp3",
+              "durationSec": 12.826
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/glorious_2/step-05.mp3",
+              "durationSec": 12.8
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/glorious_2/step-06.mp3",
+              "durationSec": 10.109
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/glorious_2/step-07.mp3",
+              "durationSec": 11.886
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/glorious_2/step-08.mp3",
+              "durationSec": 11.52
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/glorious_2/step-09.mp3",
+              "durationSec": 10.658
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/glorious_2/step-10.mp3",
+              "durationSec": 11.781
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/glorious_2/step-11.mp3",
+              "durationSec": 11.442
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/glorious_2/step-12.mp3",
+              "durationSec": 12.304
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/glorious_2/step-13.mp3",
+              "durationSec": 11.624
+            }
+          ]
+        }
+      },
+      {
+        "id": "bk-glorious-pentecost",
+        "set": "glorious",
+        "order": 3,
+        "slug": "glorious-pentecost",
+        "pageUrl": "/glorious-pentecost",
+        "image": "/media/mysteries/g3.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Descent of the Holy Spirit: Third Glorious Mystery",
+          "ar": "The Descent of the Holy Spirit: Third Glorious Mystery",
+          "de": "The Descent of the Holy Spirit: Third Glorious Mystery",
+          "es": "The Descent of the Holy Spirit: Third Glorious Mystery",
+          "fr": "The Descent of the Holy Spirit: Third Glorious Mystery",
+          "it": "The Descent of the Holy Spirit: Third Glorious Mystery",
+          "pl": "The Descent of the Holy Spirit: Third Glorious Mystery",
+          "pt": "The Descent of the Holy Spirit: Third Glorious Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 190.72,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/glorious_3/step-01.mp3",
+              "durationSec": 32.392
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/glorious_3/step-02.mp3",
+              "durationSec": 22.021
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/glorious_3/step-03.mp3",
+              "durationSec": 13.296
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/glorious_3/step-04.mp3",
+              "durationSec": 12.278
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/glorious_3/step-05.mp3",
+              "durationSec": 12.278
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/glorious_3/step-06.mp3",
+              "durationSec": 13.558
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/glorious_3/step-07.mp3",
+              "durationSec": 11.468
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/glorious_3/step-08.mp3",
+              "durationSec": 12.225
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/glorious_3/step-09.mp3",
+              "durationSec": 11.598
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/glorious_3/step-10.mp3",
+              "durationSec": 12.199
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/glorious_3/step-11.mp3",
+              "durationSec": 11.468
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/glorious_3/step-12.mp3",
+              "durationSec": 12.878
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/glorious_3/step-13.mp3",
+              "durationSec": 13.061
+            }
+          ]
+        }
+      },
+      {
+        "id": "bk-glorious-assumption",
+        "set": "glorious",
+        "order": 4,
+        "slug": "glorious-assumption",
+        "pageUrl": "/glorious-assumption",
+        "image": "/media/mysteries/g4.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Assumption of Mary: Fourth Glorious Mystery",
+          "ar": "The Assumption of Mary: Fourth Glorious Mystery",
+          "de": "The Assumption of Mary: Fourth Glorious Mystery",
+          "es": "The Assumption of Mary: Fourth Glorious Mystery",
+          "fr": "The Assumption of Mary: Fourth Glorious Mystery",
+          "it": "The Assumption of Mary: Fourth Glorious Mystery",
+          "pl": "The Assumption of Mary: Fourth Glorious Mystery",
+          "pt": "The Assumption of Mary: Fourth Glorious Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 194.142,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/glorious_4/step-01.mp3",
+              "durationSec": 35.762
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/glorious_4/step-02.mp3",
+              "durationSec": 23.406
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/glorious_4/step-03.mp3",
+              "durationSec": 12.147
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/glorious_4/step-04.mp3",
+              "durationSec": 12.591
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/glorious_4/step-05.mp3",
+              "durationSec": 11.807
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/glorious_4/step-06.mp3",
+              "durationSec": 11.729
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/glorious_4/step-07.mp3",
+              "durationSec": 13.244
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/glorious_4/step-08.mp3",
+              "durationSec": 12.643
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/glorious_4/step-09.mp3",
+              "durationSec": 12.722
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/glorious_4/step-10.mp3",
+              "durationSec": 11.781
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/glorious_4/step-11.mp3",
+              "durationSec": 11.024
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/glorious_4/step-12.mp3",
+              "durationSec": 13.061
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/glorious_4/step-13.mp3",
+              "durationSec": 12.225
+            }
+          ]
+        }
+      },
+      {
+        "id": "bk-glorious-coronation",
+        "set": "glorious",
+        "order": 5,
+        "slug": "glorious-coronation",
+        "pageUrl": "/glorious-coronation",
+        "image": "/media/mysteries/g5.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Coronation of Mary: Fifth Glorious Mystery",
+          "ar": "The Coronation of Mary: Fifth Glorious Mystery",
+          "de": "The Coronation of Mary: Fifth Glorious Mystery",
+          "es": "The Coronation of Mary: Fifth Glorious Mystery",
+          "fr": "The Coronation of Mary: Fifth Glorious Mystery",
+          "it": "The Coronation of Mary: Fifth Glorious Mystery",
+          "pl": "The Coronation of Mary: Fifth Glorious Mystery",
+          "pt": "The Coronation of Mary: Fifth Glorious Mystery"
+        },
+        "audio": {
+          "locale": "en",
+          "totalSec": 206.185,
+          "steps": [
+            {
+              "step": "step-01",
+              "path": "/media/rosary/glorious_5/step-01.mp3",
+              "durationSec": 35.866
+            },
+            {
+              "step": "step-02",
+              "path": "/media/rosary/glorious_5/step-02.mp3",
+              "durationSec": 22.361
+            },
+            {
+              "step": "step-03",
+              "path": "/media/rosary/glorious_5/step-03.mp3",
+              "durationSec": 15.491
+            },
+            {
+              "step": "step-04",
+              "path": "/media/rosary/glorious_5/step-04.mp3",
+              "durationSec": 13.192
+            },
+            {
+              "step": "step-05",
+              "path": "/media/rosary/glorious_5/step-05.mp3",
+              "durationSec": 13.218
+            },
+            {
+              "step": "step-06",
+              "path": "/media/rosary/glorious_5/step-06.mp3",
+              "durationSec": 14.132
+            },
+            {
+              "step": "step-07",
+              "path": "/media/rosary/glorious_5/step-07.mp3",
+              "durationSec": 13.349
+            },
+            {
+              "step": "step-08",
+              "path": "/media/rosary/glorious_5/step-08.mp3",
+              "durationSec": 13.505
+            },
+            {
+              "step": "step-09",
+              "path": "/media/rosary/glorious_5/step-09.mp3",
+              "durationSec": 13.27
+            },
+            {
+              "step": "step-10",
+              "path": "/media/rosary/glorious_5/step-10.mp3",
+              "durationSec": 12.565
+            },
+            {
+              "step": "step-11",
+              "path": "/media/rosary/glorious_5/step-11.mp3",
+              "durationSec": 11.572
+            },
+            {
+              "step": "step-12",
+              "path": "/media/rosary/glorious_5/step-12.mp3",
+              "durationSec": 15.386
+            },
+            {
+              "step": "step-13",
+              "path": "/media/rosary/glorious_5/step-13.mp3",
+              "durationSec": 12.278
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

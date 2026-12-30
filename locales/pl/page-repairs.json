@@ -1,0 +1,112 @@
+{
+  "pl/rozaniec": {
+    "related.annaya": "Annaja i święty Szarbel: przygotowanie do wizyty"
+  },
+  "pl/travel": {
+    "harissa": "Matka Boża Libańska w Harisie"
+  },
+  "pl/charbel-film-premiere": {
+    "description.the-saint": "fabularny o św. Szarbelu, miał swoją",
+    "description.young-charbel": "jako młodym Szarbelem i ojcem"
+  },
+  "pl/glorious-ascension": {
+    "description.mystery": "o drugiej tajemnicy chwalebnej",
+    "short-answer.mystery": "przez drugą tajemnicę chwalebną",
+    "short-answer.fruit": "rozmyślanie o nadziei i tęsknocie za niebem"
+  },
+  "pl/glorious-assumption": {
+    "description.mystery": "o czwartej tajemnicy chwalebnej",
+    "short-answer.mystery": "przez czwartą tajemnicę chwalebną",
+    "short-answer.fruit": "rozmyślanie o nabożeństwie do Maryi i czystości serca"
+  },
+  "pl/glorious-coronation": {
+    "description.mystery": "o piątej tajemnicy chwalebnej",
+    "short-answer.mystery": "przez piątą tajemnicę chwalebną",
+    "short-answer.fruit": "rozmyślanie o wytrwałości i zaufaniu wstawiennictwu Maryi"
+  },
+  "pl/glorious-pentecost": {
+    "description.mystery": "o trzeciej tajemnicy chwalebnej",
+    "short-answer.mystery": "przez trzecią tajemnicę chwalebną",
+    "short-answer.fruit": "rozmyślanie o mądrości i apostolskiej odwadze"
+  },
+  "pl/glorious-resurrection": {
+    "description.mystery": "o pierwszej tajemnicy chwalebnej",
+    "short-answer.mystery": "przez pierwszą tajemnicę chwalebną",
+    "short-answer.fruit": "rozmyślanie o wierze i nowym życiu"
+  },
+  "pl/joyful-annunciation": {
+    "description.mystery": "o pierwszej tajemnicy radosnej",
+    "short-answer.mystery": "przez pierwszą tajemnicę radosną",
+    "short-answer.fruit": "rozmyślanie o pokorze i oddaniu się Bogu"
+  },
+  "pl/joyful-finding-temple": {
+    "description.mystery": "o piątej tajemnicy radosnej",
+    "short-answer.mystery": "przez piątą tajemnicę radosną",
+    "short-answer.fruit": "rozmyślanie o wytrwałości w szukaniu Chrystusa"
+  },
+  "pl/joyful-nativity": {
+    "description.mystery": "o trzeciej tajemnicy radosnej",
+    "short-answer.mystery": "przez trzecią tajemnicę radosną",
+    "short-answer.fruit": "rozmyślanie o wyrzeczeniu i świętym ubóstwie"
+  },
+  "pl/joyful-presentation": {
+    "description.mystery": "o czwartej tajemnicy radosnej",
+    "short-answer.mystery": "przez czwartą tajemnicę radosną",
+    "short-answer.fruit": "rozmyślanie o posłuszeństwie i ofiarowaniu siebie"
+  },
+  "pl/joyful-visitation": {
+    "description.mystery": "o drugiej tajemnicy radosnej",
+    "short-answer.mystery": "przez drugą tajemnicę radosną",
+    "short-answer.fruit": "rozmyślanie o miłości bliźniego i radosnej służbie"
+  },
+  "pl/luminous-baptism": {
+    "description.mystery": "o pierwszej tajemnicy światła",
+    "short-answer.mystery": "przez pierwszą tajemnicę światła",
+    "short-answer.fruit": "rozmyślanie o otwarciu na Ducha Świętego"
+  },
+  "pl/luminous-cana": {
+    "description.mystery": "o drugiej tajemnicy światła",
+    "short-answer.mystery": "przez drugą tajemnicę światła",
+    "short-answer.fruit": "rozmyślanie o zaufaniu Jezusowi przez Maryję"
+  },
+  "pl/luminous-eucharist": {
+    "description.mystery": "o piątej tajemnicy światła",
+    "short-answer.mystery": "przez piątą tajemnicę światła",
+    "short-answer.fruit": "rozmyślanie o miłości Eucharystii i zjednoczeniu ofiarnym"
+  },
+  "pl/luminous-proclamation": {
+    "description.mystery": "o trzeciej tajemnicy światła",
+    "short-answer.mystery": "przez trzecią tajemnicę światła",
+    "short-answer.fruit": "rozmyślanie o nawróceniu i chrześcijańskim świadectwie"
+  },
+  "pl/luminous-transfiguration": {
+    "description.mystery": "o czwartej tajemnicy światła",
+    "short-answer.mystery": "przez czwartą tajemnicę światła",
+    "short-answer.fruit": "rozmyślanie o pragnieniu świętości i odwadze duchowej"
+  },
+  "pl/sorrowful-agony-garden": {
+    "description.mystery": "o pierwszej tajemnicy bolesnej",
+    "short-answer.mystery": "przez pierwszą tajemnicę bolesną",
+    "short-answer.fruit": "rozmyślanie o zgodności z wolą Ojca"
+  },
+  "pl/sorrowful-carrying-cross": {
+    "description.mystery": "o czwartej tajemnicy bolesnej",
+    "short-answer.mystery": "przez czwartą tajemnicę bolesną",
+    "short-answer.fruit": "rozmyślanie o cierpliwości i wiernej wytrwałości"
+  },
+  "pl/sorrowful-crowning-thorns": {
+    "description.mystery": "o trzeciej tajemnicy bolesnej",
+    "short-answer.mystery": "przez trzecią tajemnicę bolesną",
+    "short-answer.fruit": "rozmyślanie o odwadze moralnej i pokorze"
+  },
+  "pl/sorrowful-crucifixion": {
+    "description.mystery": "o piątej tajemnicy bolesnej",
+    "short-answer.mystery": "przez piątą tajemnicę bolesną",
+    "short-answer.fruit": "rozmyślanie o miłości oddającej siebie i skrusze"
+  },
+  "pl/sorrowful-scourging": {
+    "description.mystery": "o drugiej tajemnicy bolesnej",
+    "short-answer.mystery": "przez drugą tajemnicę bolesną",
+    "short-answer.fruit": "rozmyślanie o czystości i uzdrowieniu z grzechu"
+  }
+}

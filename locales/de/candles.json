@@ -1,0 +1,48 @@
+{
+  "silence": "Ein Moment der Stille",
+  "stop": "Stopp",
+  "done": "Die Zeit der Stille ist zu Ende.",
+  "amen": "Amen.",
+  "source": "Ein eigenes Gebet der unabhängigen Website marsharbel.com. Es ist kein offizielles Gebet.",
+  "novena": "Die Novene zum heiligen Charbel beten",
+  "instruction": "Anzünden. Scannen. Beten.",
+  "minute": "1 Min.",
+  "three": "3 Min.",
+  "five": "5 Min.",
+  "language": "Sprache",
+  "charbel": {
+    "name": "Heiliger Charbel",
+    "line": "In der Stille",
+    "prayer": "Heiliger Charbel, bitte für mich. Wenn meine Gedanken mich bedrängen, hilf mir, der Stimme Gottes Raum zu geben.",
+    "reflection": "Was kann ich für einen Moment beiseitelegen?",
+    "alt": "Ein Einsiedler kniet unter einem Baum, von hinten gesehen"
+  },
+  "michael": {
+    "name": "Heiliger Michael",
+    "line": "Mut zum Beistand",
+    "prayer": "Heiliger Michael, steh mir bei, wenn ich Angst habe. Bitte Gott um den Mut für mich, jemanden zu verteidigen, der allein dasteht.",
+    "reflection": "Wer braucht mich heute an seiner Seite?",
+    "alt": "Michael kniet mit seinem Schwert"
+  },
+  "mary": {
+    "name": "Unsere Liebe Frau",
+    "line": "Jesus nahe",
+    "prayer": "Maria, du hast Jesus an dich gedrückt. Bitte für das Kind, an das ich denke, und für alle, die für dieses Kind sorgen.",
+    "reflection": "Denke an ein Kind und nenne seinen Namen.",
+    "alt": "Maria wiegt das Jesuskind in ihren Armen"
+  },
+  "joseph": {
+    "name": "Heiliger Josef",
+    "line": "Treue Hände",
+    "prayer": "Heiliger Josef, du hast mit deinen Händen gearbeitet. Bitte für mich, damit ich geduldig arbeite und die Früchte meiner Arbeit großzügig teile.",
+    "reflection": "Wessen Arbeit hat mir heute den Tag erleichtert?",
+    "alt": "Josef und Jesus an der Werkbank"
+  },
+  "heart": {
+    "name": "Heiligstes Herz Jesu",
+    "line": "Grenzenlose Liebe",
+    "prayer": "Jesus, du bist gütig von Herzen. Lehre mich zuzuhören, ohne mich zu verteidigen. Schenke mir die Gnade, den ersten Schritt zu tun und um Vergebung zu bitten.",
+    "reflection": "Denke an ein Gespräch, das einen neuen Anfang braucht.",
+    "alt": "Jesus zeigt auf sein heiligstes Herz"
+  }
+}

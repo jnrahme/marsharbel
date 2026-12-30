@@ -6,10 +6,11 @@ const AxeBuilder = require('@axe-core/playwright').default;
 const pages = ['/', '/story', '/history', '/stories', '/saints', '/prayer-library', '/saint-charbel-prayers',
   '/saint-charbel-novena', '/litany-of-saint-charbel', '/saint-charbel-prayer-for-healing', '/saint-charbel-feast-day',
   '/rosary-intro', '/mystery-meditation', '/gallery', '/news', '/videos', '/miracles/', '/testimonies', '/submit-testimony',
-  '/visit-annaya', '/st-rafqa', '/pio-story', '/privacy-policy', '/terms-of-service', '/accessibility',
+  '/visit-annaya', '/st-rafqa', '/pio-story', '/store', '/art', '/privacy-policy', '/terms-of-service', '/accessibility',
   '/ar/', '/ar/prayers', '/ar/novena', '/fr/', '/es/',
   '/it/', '/it/preghiere', '/it/novena', '/de/', '/de/gebete', '/de/novene', '/pl/', '/pl/modlitwy', '/pl/nowenna',
-  '/en/prayers', '/en/novena', '/en/biography'];
+  '/en/prayers', '/en/novena', '/en/biography', '/de/rosenkranz',
+  '/de/stories', '/ar/stories', '/zh-Hans/stories', '/ar/joyful-annunciation', '/ru/veronica-giuliani-story'];
 const rtl = path => path.startsWith('/ar/');
 
 for (const path of pages) {

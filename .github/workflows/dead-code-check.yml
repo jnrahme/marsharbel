@@ -2,10 +2,28 @@ name: Dead Code Check
 
 on:
   pull_request:
+  merge_group:
+    types: [checks_requested]
   push:
     branches:
       - main
       - stage
+  # The trigger stays. GitHub reads workflow_dispatch from the default
+  # branch (main), and main's copy of this file has none, so
+  # `gh workflow run dead-code-check.yml` is HTTP 422. A dispatched run
+  # gets the dead-code check from qa.yml instead. This job has no
+  # duplicate-run gate: it is idempotent and short.
+  workflow_dispatch:
+
+# Same group shape as qa.yml. Cancel only pull_request runs: a dispatch,
+# a stage or main push, and a merge-queue run are never cancelled.
+# merge_group has no pull request number, so the group key is the SHA.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
   dead-code:
@@ -13,8 +31,45 @@ jobs:
     timeout-minutes: 5
 
     steps:
+      # Local actions are read from the workspace, so this checkout has to
+      # happen before `uses: ./`. The action checkouts again and is the
+      # copy of these steps that qa.yml runs on workflow_dispatch.
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: Run dead code check
-        run: bash scripts/qa/dead_code_check.sh
+        uses: ./.github/actions/dead-code
+
+  # Posts ci-ok once this required check has a conclusion, then exits.
+  # needs keeps the dead-code check completed before the read. The group is
+  # shared with the other reporters for this SHA and does not cancel them.
+  ci-ok-report:
+    name: ci-ok-report
+    needs: [dead-code]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: ci-ok-${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+      cancel-in-progress: false
+    permissions:
+      checks: read
+      contents: read
+      statuses: write
+    steps:
+      - name: Checkout ci-ok script
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Publish ci-ok status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_OK_REPO: ${{ github.repository }}
+          CI_OK_EVENT: ${{ github.event_name }}
+          CI_OK_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+          CI_OK_TARGET_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 -u scripts/ci/ci_ok.py

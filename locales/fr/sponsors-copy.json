@@ -1,0 +1,14 @@
+{
+  "copy": {
+    "heading": "Nos mécènes",
+    "role": "Mécène principal",
+    "footer": "Mécène principal : AISWARM.cloud",
+    "aiswarm.thanks": "Merci à AISWARM.cloud, mécène principal de ce site.",
+    "aiswarm.description": "AISWARM conçoit des systèmes d’intelligence artificielle pour les petites et moyennes entreprises. Elle relie les outils que l’entreprise utilise déjà, automatise les tâches courantes et rassemble les données en temps réel dans un tableau de bord.",
+    "aiswarm.visit": "Découvrir AISWARM.cloud",
+    "contact": "Nous écrire pour soutenir ce site",
+    "photoAlt": "Le système d’exploitation IA d’AISWARM relie les ventes, le marketing, les finances et les autres services de l’entreprise.",
+    "logoAlt": "AISWARM.cloud",
+    "aiswarm.summary": "Des systèmes d’intelligence artificielle pour les PME"
+  }
+}

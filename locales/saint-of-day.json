@@ -1,0 +1,111 @@
+{
+  "version": 2,
+  "timezone": "America/New_York",
+  "entries": {
+    "2026-12-28": {
+      "kind": "commemoration",
+      "commemoration": "adoration-of-the-magi",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/matthew/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://bible.usccb.org/bible/matthew/2"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-29": {
+      "kind": "commemoration",
+      "commemoration": "flight-into-egypt-children-of-bethlehem",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/matthew/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://bible.usccb.org/bible/matthew/2"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-30": {
+      "kind": "commemoration",
+      "commemoration": "return-from-egypt",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/matthew/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://bible.usccb.org/bible/matthew/2"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-31": {
+      "kind": "commemoration",
+      "commemoration": "return-to-nazareth",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/matthew/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://bible.usccb.org/bible/matthew/2"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2027-01-01": {
+      "kind": "commemoration",
+      "commemoration": "circumcision-of-the-lord-jesus",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/luke/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://bible.usccb.org/bible/luke/2"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2027-01-02": {
+      "kind": "saint",
+      "saint": "pope-st-silvester-i",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.newadvent.org/cathen/14370a.htm",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.newadvent.org/cathen/14370a.htm",
+        "https://www.oca.org/saints/all-lives/2026/01/02"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2027-01-03": {
+      "kind": "commemoration",
+      "commemoration": "finding-of-the-lord-in-the-temple",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/luke/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://bible.usccb.org/bible/luke/2",
+        "https://www.oca.org/saints/all-lives/2026/01/03"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2027-01-04": {
+      "kind": "saint",
+      "saint": "st-elizabeth-ann-seton",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.causesanti.va/it/santi-e-beati/elizabeth-ann-bayley-seton.html",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.causesanti.va/it/santi-e-beati/elizabeth-ann-bayley-seton.html",
+        "https://www.vaticannews.va/en/saints/01/04.html"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    }
+  }
+}

@@ -17,3 +17,7 @@ class AnswerFAQParity(unittest.TestCase):
             actual=[(q['name'],q['acceptedAnswer']['text']) for q in faqs[0]['mainEntity']]
             self.assertEqual(actual,faq_pairs(html),name)
             self.assertEqual(len(actual),5,name)
+
+
+if __name__ == '__main__':
+    unittest.main()

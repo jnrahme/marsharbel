@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Daily rosary registry",
+  "description": "Whole-file shape of content/rosary/daily.json: weekday mystery rotation, mystery set pages and recent daily-rosary episodes.",
+  "type": "object",
+  "required": ["schema", "timezone", "weekdaySets", "setPages", "episodes"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "type": "integer" },
+    "timezone": { "type": "string", "minLength": 1 },
+    "weekdaySets": {
+      "type": "object",
+      "required": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "additionalProperties": { "enum": ["joyful", "sorrowful", "glorious", "luminous"] },
+      "properties": {}
+    },
+    "setPages": {
+      "type": "object",
+      "required": ["joyful", "sorrowful", "glorious", "luminous"],
+      "additionalProperties": { "type": "string", "pattern": "^/" },
+      "properties": {}
+    },
+    "episodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["date", "locale", "mystery", "title", "youtubeId"],
+        "additionalProperties": false,
+        "properties": {
+          "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "locale": { "type": "string", "pattern": "^[a-z]{2}(-[A-Za-z]{2,5})?$" },
+          "mystery": { "enum": ["joyful", "sorrowful", "glorious", "luminous"] },
+          "title": { "type": "string", "minLength": 1 },
+          "youtubeId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{11}$" },
+          "saint": { "type": "string" }
+        }
+      }
+    }
+  }
+}

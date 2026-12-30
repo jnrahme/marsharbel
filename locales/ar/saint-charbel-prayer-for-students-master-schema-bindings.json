@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "bindings": [
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/name",
+      "source": "Saint Charbel Prayer for Students: Exams, Study & Vocation",
+      "translation": "صلاة القديس شربل من أجل الطلاب: امتحانات ودراسة ودعوة"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/description",
+      "source": "A prayer to Saint Charbel for students: exams, study, and finding your calling. Learn about his studies at Kfifan, then read the full prayer or short version.",
+      "translation": "صلاة إلى القديس شربل من أجل الطلاب: الامتحانات والدراسة واكتشاف الدعوة. تعرّف على دراسته في كفيفان، ثم اقرأ الصلاة كاملة أو بصيغتها المختصرة."
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/isPartOf/name",
+      "source": "Saint Charbel",
+      "translation": "القديس شربل"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/isPartOf/publisher/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/0/name",
+      "source": "Home",
+      "translation": "الرئيسية"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/1/name",
+      "source": "Prayer",
+      "translation": "الصلاة"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/2/name",
+      "source": "A Prayer to Saint Charbel for Students",
+      "translation": "صلاة إلى القديس شربل من أجل الطلاب"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/headline",
+      "source": "A Prayer to Saint Charbel for Students",
+      "translation": "صلاة إلى القديس شربل من أجل الطلاب"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/author/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/publisher/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/0/name",
+      "source": "Is there a Saint Charbel prayer for students?",
+      "translation": "هل توجد صلاة إلى القديس شربل من أجل الطلاب؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/0/acceptedAnswer/text",
+      "source": "There is no historic Saint Charbel prayer specifically for students presented here. He studied philosophy and theology at Kfifan under Saint Nimatullah al-Hardini. This page offers an original prayer for study, exams, and vocation.",
+      "translation": "لا توجد هنا صلاة تاريخية للقديس شربل مخصّصة للطلاب تحديدًا. فقد درس الفلسفة واللاهوت في كفيفان على يد القديس نعمة الله الحرديني. تقدّم هذه الصفحة صلاة أصلية من إعداد هذا الموقع من أجل الدراسة والامتحانات والدعوة."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/1/name",
+      "source": "What is a short prayer to Saint Charbel before an exam?",
+      "translation": "ما الصلاة القصيرة إلى القديس شربل قبل الامتحان؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/1/acceptedAnswer/text",
+      "source": "'Saint Charbel, pray for me as I study. Ask God to clear my mind, calm my heart, and help me recall what I have learned. Amen.'",
+      "translation": "'يا قدّيس شربل، صلِّ لأجلي وأنا أدرس. اسأل الله أن يصفّي ذهني، ويهدّئ قلبي، ويساعدني على استعادة ما تعلّمته. آمين.'"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/2/name",
+      "source": "Who is the patron saint for students in the Maronite tradition?",
+      "translation": "من هو شفيع الطلاب في التقليد الماروني؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/2/acceptedAnswer/text",
+      "source": "Maronite students may ask Saint Charbel to pray for them. He studied under Saint Nimatullah al-Hardini before his ordination.",
+      "translation": "يستطيع الطلاب الموارنة أن يطلبوا من القديس شربل أن يصلّي لأجلهم. فقد درس على يد القديس نعمة الله الحرديني قبل سيامته الكهنوتية."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/3/name",
+      "source": "Can prayer help with exam anxiety?",
+      "translation": "هل تساعد الصلاة على قلق الامتحانات؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/3/acceptedAnswer/text",
+      "source": "Prayer steadies: a short daily prayer lowers the noise and gives the work a frame. But it accompanies preparation, sleep, and honest study - it never replaces them. If anxiety becomes panic or despair, talk to someone and see a doctor.",
+      "translation": "الصلاة تُثبّت: صلاة قصيرة يومية تخفض الضجيج وتمنح العمل إطارًا. لكنها ترافق التحضير والنوم والدراسة الجادّة ولا تحلّ محلّها أبدًا. وإن صار القلق هلعًا أو يأسًا، فتحدّث مع أحد وراجع طبيبًا."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/4/name",
+      "source": "How do I pray to find my vocation as a student?",
+      "translation": "كيف أصلّي لأكتشف دعوتي وأنا طالب؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/4/acceptedAnswer/text",
+      "source": "Borrow his pattern: do the work in front of you, stay quiet enough to hear, and ask for light about the work you were made for. His own calling unfolded in stages - school, altar, mountain - not in a single answer.",
+      "translation": "اقتدِ بنمطه: اعمل العمل الذي أمامك، والزم الصمت بما يكفي لتسمع، واسأل نورًا عن العمل الذي خُلقت له. دعوته هو انكشفت على مراحل: المدرسة، المذبح، الجبل، لا في جواب واحد."
+    }
+  ]
+}

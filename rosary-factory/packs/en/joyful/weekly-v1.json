@@ -1,0 +1,33 @@
+{
+  "titles_yt": [
+    "Joyful Mysteries | Rosary with Scripture",
+    "The Joyful Mysteries | Weekly Rosary",
+    "Joyful Mysteries | Pray the Rosary"
+  ],
+  "tags": [
+    "rosary",
+    "joyful mysteries",
+    "prayer",
+    "Catholic",
+    "rosary with scripture",
+    "marsharbel"
+  ],
+  "thumb": {
+    "label": "JOYFUL MYSTERIES",
+    "colors": [
+      "#142C54",
+      "#ECBE6E"
+    ],
+    "promise": "Pray the Rosary with Scripture"
+  },
+  "art_set_id": "joyful-commons-2026-12-15",
+  "edition_profile": "weekly-v1",
+  "description_template_weekly": "description-template-weekly.txt",
+  "art_shas": {
+    "w1": "b408d2f54a12e5383eedd791cfcc6513c1f003968694e87ee3e5d772e8532bb9",
+    "w2": "78637ac0686255127a2684fc1dddc8c34909bf88100e2a628455c1eb421a9f94",
+    "w3": "734e0a77ec4667dc794ab01f92c0c6c34ff7b969f75ce621e6224b5accd136cc",
+    "w4": "47bcad4d90cefd062be16c707f5e9290edc8bb8921e0aecb8e71d4f47b0dcced",
+    "w5": "5021f76ffe7ac52a479fc099b92a1d3c3991678a7c0002a7bfe36ef4fdca64cd"
+  }
+}

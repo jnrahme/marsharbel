@@ -1,28 +1,34 @@
-(function () {
+(async function () {
   const form = document.getElementById('home-letter-form');
   if (!form) return;
   const draft = document.getElementById('home-letter-draft');
   const error = document.getElementById('home-letter-error');
-  try {
-    const saved = sessionStorage.getItem('saint_charbel_letter_draft');
-    if (saved && !draft.value) draft.value = saved.slice(0, 7000);
-  } catch { /* Still allow a fresh draft without browser storage. */ }
+  // A cached page can predate the editor script. Retry a failed first load once, too.
+  if (!form.letterDraft) {
+    draft.readOnly = true;
+    try { await import('/letter-draft.js'); } catch { /* Keep Continue disabled. */ }
+  }
+  const editor = form.letterDraft;
+  if (!editor) {
+    error.textContent = document.querySelector('script[src="/letter-draft.js"]')?.dataset.storageError || '';
+    error.hidden = false;
+    return;
+  }
   const grow = () => {
     draft.style.height = 'auto';
     draft.style.height = `${Math.max(draft.scrollHeight, 160)}px`;
   };
+  form.addEventListener('sc-letter-restored', () => {
+    error.hidden = true;
+    grow();
+  });
   form.querySelector('button[type=submit]').disabled = false;
   draft.addEventListener('input', grow);
   grow();
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    try {
-      sessionStorage.setItem('saint_charbel_letter_draft', draft.value);
-      window.location.assign('./submit-testimony');
-    } catch {
-      error.textContent = 'This browser could not carry your letter to the next page. Keep a copy before continuing.';
-      error.hidden = false;
-    }
+    if (editor.save()) window.location.assign(form.action);
+    else editor.warn();
   });
 })();

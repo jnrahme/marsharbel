@@ -1,0 +1,8 @@
+{
+  "copy": {
+    "portrait.alt": "Portrait de saint Charbel : un vieux moine à la barbe blanche, coiffé d'une capuche noire, les yeux baissés",
+    "portrait.caption": "Le portrait le plus connu de saint Charbel. On ne connaît aucune photographie prise de son vivant. Selon le monastère d'Annaya, ce portrait a été réalisé après sa mort, d'après une photo prise à son ermitage le 8 mai 1950, sur laquelle des moines qui l'avaient connu l'ont reconnu.",
+    "portrait.caption-short": "Le portrait le plus connu de saint Charbel. Il a été réalisé après sa mort. On ne connaît aucune photographie prise de son vivant.",
+    "portrait.credit": "Source de l'image : {commons}Wikimedia Commons{/commons}."
+  }
+}

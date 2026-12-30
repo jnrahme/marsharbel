@@ -1,0 +1,153 @@
+  <dialog class="sheet piece" id="store-piece" aria-labelledby="piece-name">
+    <div class="sheet-panel">
+      <div class="sheet-scroll">
+        <div class="stage">
+          <div class="stage-room" aria-hidden="true"></div>
+          <img class="stage-still" alt="" />
+          <canvas class="stage-canvas" role="img" aria-labelledby="piece-name piece-keys" tabindex="0" inert></canvas>
+          <p class="sr" id="piece-keys" hidden>Turn it with the arrow keys.</p>
+          <div class="stage-photos" hidden></div>
+          <p class="stage-hint" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 11c0-1.9 3.6-3.5 8-3.5s8 1.6 8 3.5-3.6 3.5-8 3.5M9 11.5l3 3-3 3" /></svg> Drag to turn</p>
+          <div class="stage-foot">
+            <div class="switch stage-sides">
+              <button type="button" data-side="front" aria-pressed="true">Front</button>
+              <button type="button" data-side="back" aria-pressed="false">Back</button>
+            </div>
+            <div class="switch stage-modes" hidden><button type="button"><span class="to-photos">Photographs</span><span class="to-piece">The piece</span></button></div>
+          </div>
+          <button type="button" class="stage-arrow is-previous" aria-label="Previous photograph" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg></button>
+          <button type="button" class="stage-arrow is-next" aria-label="Next photograph" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></button>
+        </div>
+        <div class="sheet-words">
+          <h2 class="piece-name" id="piece-name" tabindex="-1"></h2>
+          <p class="piece-about"></p>
+          <p class="piece-price"></p>
+          <div class="piece-picks"></div>
+          <p class="piece-measure"></p>
+          <div class="piece-many">
+            <span id="piece-many">How many</span>
+            <div class="count" role="group" aria-labelledby="piece-many">
+              <button type="button" data-step="-1" aria-label="One less">&minus;</button>
+              <output>1</output>
+              <button type="button" data-step="1" aria-label="One more">+</button>
+            </div>
+          </div>
+          <div class="buy">
+            <div class="note" role="status"></div>
+            <p class="buy-fact"></p>
+            <button type="button" class="step buy-add"><span class="ask">Place in tote</span><span class="told">In your tote</span><span class="cost"></span></button>
+            <button type="button" class="buy-tote" data-tote data-fill="0" aria-haspopup="dialog" aria-label="Your tote, empty"><svg class="tote" viewBox="0 0 72 92" aria-hidden="true" focusable="false"><use href="#tote-back" /><g class="tote-inside"><use href="#tote-inside" /></g><g class="tote-body"><use href="#tote-body" /></g><path class="tote-cross" d="M36 57v16M30.5 62.5h11" /><text class="tote-count" x="36" y="73" text-anchor="middle"></text></svg></button>
+          </div>
+          <h3 class="piece-made">What it is made of</h3>
+          <div class="piece-facts"></div>
+          <p class="piece-elsewhere" hidden><a class="quiet" rel="nofollow noopener">Read more about it at our shop page on Shopify</a></p>
+          <p class="piece-ships">Ships within the United States. Made for you, usually in 2 to 5 business days, and at your door 5 to 10 business days after you order.</p>
+          <p class="piece-share"><button type="button" class="quiet">Send it to a friend</button> <span role="status"></span></p>
+          <h3 class="piece-with-title">Goes well with</h3>
+          <ul class="piece-with"></ul>
+        </div>
+      </div>
+      <button type="button" class="sheet-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+    </div>
+  </dialog>
+
+  <dialog class="sheet bag" id="store-bag" aria-labelledby="bag-title">
+    <div class="sheet-panel">
+      <h2 class="bag-title" id="bag-title" tabindex="-1">Your tote</h2>
+      <div class="sheet-scroll">
+        <ul class="bag-lines"></ul>
+        <p class="bag-made" hidden>Made for you in 2 to 5 business days.</p>
+        <div class="bag-empty">
+          <svg class="tote" viewBox="0 0 72 92" aria-hidden="true" focusable="false"><use href="#tote-back" /><use href="#tote-body" /><path class="tote-cross" d="M36 57v16M30.5 62.5h11" /></svg>
+          <p>Your tote is empty.<br />Take your time.</p>
+          <p><button type="button" class="step bag-browse">See everything</button></p>
+        </div>
+      </div>
+      <div class="bag-foot" hidden>
+        <div class="bag-trouble" role="alert"></div>
+        <p class="bag-sum"><span>Subtotal</span> <strong></strong></p>
+        <p class="bag-ships">Ships within the United States. Shipping is calculated at checkout.</p>
+        <a class="step bag-checkout" id="store-checkout" href="#bag"><span class="ask">Go to checkout</span><span class="told">One moment</span></a>
+        <p class="bag-secure">Secure checkout with Shopify</p>
+      </div>
+      <button type="button" class="sheet-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      <p class="sr" role="status"></p>
+    </div>
+  </dialog>
+
+  <svg class="store-drawings" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="tote-cloth" x1="0" y1="0" x2="1" y2=".5"><stop offset="0" stop-color="#efe1c8" /><stop offset=".55" stop-color="#e0cdaa" /><stop offset="1" stop-color="#c9b08a" /></linearGradient>
+      <symbol id="tote-back" viewBox="0 0 72 92"><path d="M25.5 44V23c0-17 21-17 21 0v21" fill="none" stroke="#a08357" stroke-width="3.6" /><path d="M10 40h52v7H10z" fill="#5b4937" /></symbol>
+      <symbol id="tote-inside" viewBox="0 0 72 92"><path d="M17 46v-9c0-3.4 16-3.4 16 0v9z" fill="#fff7e3" stroke="#8f7254" stroke-width=".9" /><path d="M17.4 37c0 2.6 15.2 2.6 15.2 0" fill="none" stroke="#8f7254" stroke-width=".7" /><path d="M42 46l3-17 7.5 1.3L49.5 46z" fill="#f3ede3" stroke="#8f7254" stroke-width=".9" /></symbol>
+      <symbol id="tote-body" viewBox="0 0 72 92"><path d="M9 40.5h54l2.4 39L59.5 90h-47L6.6 79.5z" fill="url(#tote-cloth)" stroke="#8a6a3c" stroke-width="1.2" stroke-linejoin="round" /><path d="M9.3 45.8h53.4" fill="none" stroke="#a08357" stroke-width=".9" stroke-dasharray="2 1.6" /><path d="M21.5 54c1.5 9 0 20-3 30M50.5 54c-1.5 9 0 20 3 30M11 78c3-1 5 1 7 5" fill="none" stroke="#b0966c" stroke-width="1.1" stroke-linecap="round" opacity=".55" /><path d="M22 51.5V22.5c0-20 28-20 28 0v29" fill="none" stroke="#8a6a3c" stroke-width="5.6" /><path d="M22 51.5V22.5c0-20 28-20 28 0v29" fill="none" stroke="#e6d6b8" stroke-width="3.7" /></symbol>
+    </defs>
+  </svg>
+
+  <!-- What store.js copies: parts of the page, sentences with a place for a name or a number, true sizes and clean facts. -->
+  <template id="store-parts">
+    <a class="card-look"><span class="frame"></span><span class="card-name"></span></a>
+    <li class="card">
+      <div class="picks"></div>
+      <button type="button" class="card-add"><span class="ask">Place in tote</span><span class="told">In your tote</span><span class="sr"></span><span class="cost"></span></button>
+    </li>
+    <li class="card is-waiting"><span class="frame"></span><i></i><i></i></li>
+    <li class="bag-line">
+      <span class="frame"></span>
+      <p class="bag-name"></p>
+      <p class="bag-price"></p>
+      <div class="bag-tools">
+        <div class="count">
+          <button type="button" data-step="-1"><span aria-hidden="true">&minus;</span><span class="sr">One less</span> <span class="sr of"></span></button>
+          <output></output>
+          <button type="button" data-step="1"><span aria-hidden="true">+</span><span class="sr">One more</span> <span class="sr of"></span></button>
+        </div>
+        <button type="button" class="quiet">Remove <span class="sr of"></span></button>
+      </div>
+    </li>
+    <li class="bag-out"><span></span> <button type="button" class="quiet">Put it back</button></li>
+    <div class="note-line"><span></span> <button type="button">Open tote</button></div>
+    <div class="note-line is-trouble"><span></span> <button type="button">Try again</button></div>
+    <div class="switch light" role="group" aria-label="Light">
+      <button type="button" value="day">Morning</button>
+      <button type="button" value="vigil">Vigil</button>
+    </div>
+    <p data-word="list.soon">In preparation</p>
+    <p data-word="list.out">Sold out</p>
+    <p data-word="all.every">All</p>
+    <p data-word="all.found">{n} pieces</p>
+    <p data-word="all.found-one">1 piece</p>
+    <p data-word="all.wait">The pieces are on their way.</p>
+    <p data-word="sheet.add">Place in tote</p>
+    <p data-word="fact.mug-white">Safe in the dishwasher.</p>
+    <p data-word="fact.mug-black">Safe in the dishwasher.</p>
+    <p data-word="fact.tumbler">Hand-wash only. The lid does not close tightly.</p>
+    <p data-word="fact.poster">Comes without a frame.</p>
+    <p data-word="fact.arrives">At your door in the United States 5 to 10 business days after you order.</p>
+    <p data-word="sheet.photo">{name}, photograph {n} of {all}</p>
+    <p data-word="sheet.shared">The link is copied.</p>
+    <p data-word="tote.none">Your tote, empty</p>
+    <p data-word="tote.one">Your tote, 1 piece</p>
+    <p data-word="tote.many">Your tote, {n} pieces</p>
+    <p data-word="tote.in">{name} is in your tote.</p>
+    <p data-word="tote.removed">{name} is out of your tote.</p>
+    <p data-word="trouble.shop">We cannot reach the shop just now.</p>
+    <p data-word="trouble.tote">We cannot reach the shop just now. Your tote is safe on this device.</p>
+    <p data-word="trouble.gone">{name} is not available any more, so it is no longer in your tote.</p>
+    <p data-word="trouble.fewer">We can send {n} of {name} just now, so we changed the number.</p>
+    <p data-word="measure.mug-white.11-oz">3.8 in high, 3.2 in across (9.6 × 8.2 cm)</p>
+    <p data-word="measure.mug-white.15-oz">4.7 in high, 3.3 in across (11.9 × 8.5 cm)</p>
+    <p data-word="measure.mug-white.20-oz">4.3 in high, 3.7 in across (10.9 × 9.3 cm)</p>
+    <p data-word="measure.mug-black.11-oz">3.85 in high, 3.35 in across (9.8 × 8.5 cm)</p>
+    <p data-word="measure.mug-black.15-oz">4.7 in high, 3.35 in across (12 × 8.5 cm)</p>
+    <p data-word="measure.tote">16 × 14.5 × 5 in (40.6 × 36.8 × 12.7 cm)</p>
+    <p data-word="measure.tumbler">7.2 in high, 4 in across (18.2 × 10.1 cm)</p>
+    <p data-word="measure.any">{inches} in ({cm} cm)</p>
+    <ul data-facts="mug-white"><li>Glossy white ceramic</li><li>Safe in the dishwasher and the microwave</li><li>The plain mug comes from China. It is printed after you order.</li></ul>
+    <ul data-facts="mug-black"><li>Glossy black ceramic, free of lead and BPA</li><li>Safe in the dishwasher and the microwave</li></ul>
+    <ul data-facts="tote"><li>Certified organic cotton twill, 8 oz per square yard (272 g/m²)</li><li>Carries up to 30 lb (13.6 kg)</li><li>Two straps, 24.5 in (62.2 cm) long</li><li>The plain bag comes from India. It is printed after you order.</li></ul>
+    <ul data-facts="tumbler"><li>Stainless steel, 20 oz (600 ml), with lid and straw</li><li>Hand-wash only. Not for the dishwasher or the microwave</li><li>Not leak-proof. Keep it upright</li><li>The plain tumbler comes from China. It is printed in the United States.</li></ul>
+    <ul data-facts="poster"><li>Thick matte paper from Japan, 189 g/m²</li><li>Comes without a frame</li></ul>
+    <ul data-facts="sticker"><li>Durable white vinyl, cut to the shape of the print</li><li>Goes on without bubbles. Clean the surface first</li></ul>
+    <ul data-facts="gift-bag"><li>Sturdy white paper with a flat bottom</li><li>Twisted paper handles, except on the 6.25 × 12.5 in bag, which has none</li></ul>
+  </template>

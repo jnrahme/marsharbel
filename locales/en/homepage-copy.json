@@ -1,0 +1,9 @@
+{
+  "copy": {
+    "letter.storageError": "This browser could not carry your letter to the next page. Keep a copy before continuing.",
+    "face.alt": "Portrait of Saint Charbel: an old monk with a white beard and a black hood, his eyes lowered",
+    "face.caption": "The best-known portrait of Saint Charbel. It was made after his death: no photograph from his lifetime is known. Image source: Wikimedia Commons.",
+    "last-change.before": "Last updated: ",
+    "last-change.after": ". Built for marsharbel.com. Author: Please pray for the person who made this website."
+  }
+}

@@ -1,0 +1,96 @@
+[[about-label]]
+About Saint Charbel
+[[/]]
+[[gallery-photo]]
+<img src="./gallery/charbel-rendition-01-faithful.webp?v=20261002-dark-beard-3" alt="AI transformation, not a photograph: Saint Charbel in a black cap and heavy black robe, eyes lowered, dark beard with a grey center streak, against a plain stone-colored wall" width="1122" height="1402" loading="lazy" decoding="async" />
+[[/]]
+[[glance-photo]]
+      <article class="photo-card open-photo reveal">
+        <picture><source srcset="./media/optimized/saint-charbel-v1.avif" type="image/avif" /><img src="./media/optimized/saint-charbel-v1.webp" alt="Saint Charbel portrait" width="906" height="667" decoding="async" fetchpriority="high" /></picture>
+      </article>
+
+[[/]]
+[[glance-words]]
+        <h3>At a Glance</h3>
+        <div class="metric-grid">
+          <div class="metric">
+            <div class="num">1828</div>
+            <div class="label">Born in Bkaakafra, Lebanon (May 8, 1828)</div>
+          </div>
+          <div class="metric">
+            <div class="num">1898</div>
+            <div class="label">Died as a hermit monk (December 24, 1898)</div>
+          </div>
+          <div class="metric">
+            <div class="num">1977</div>
+            <div class="label">Canonized by Pope Paul VI (October 9, 1977)</div>
+          </div>
+        </div>
+        <p>
+          Saint Charbel is remembered for total surrender to prayer, Eucharistic devotion, fasting, humility,
+          and a hidden life of holiness that continues to inspire millions.
+        </p>
+
+[[/]]
+[[glance-history]]
+          <a class="btn primary" href="./history">Read Full History</a>
+
+[[/]]
+[[glance-links]]
+          <a class="btn subtle" href="./miracles/">Explore Miracles</a>
+          <a class="btn subtle" href="./rosary-visual-guide">Pray The Rosary</a>
+
+[[/]]
+[[explore]]
+      <h2 class="reveal">What You Can Explore</h2>
+      <p class="section-sub reveal">Built as a complete resource with depth, beauty, and clear sourcing.</p>
+      <div class="grid-2">
+        <article class="story explore-card explore-history reveal">
+          <span class="explore-icon" aria-hidden="true">✦</span>
+          <h3>Complete Biography</h3>
+          <p>
+            From his early years in the mountains of Lebanon to his monastic calling,
+            priesthood, eremitical life, and eventual canonization.
+          </p>
+        </article>
+        <article class="story explore-card explore-miracles reveal">
+          <span class="explore-icon" aria-hidden="true">✧</span>
+          <h3>Miracles & Discernment</h3>
+          <p>
+            Distinguishes between Church-recognized miracles in the canonization process and broader reported healings.
+            Includes current counts and a realistic interpretation of what is formally verified.
+          </p>
+        </article>
+        <article class="story explore-card explore-reports reveal">
+          <span class="explore-icon" aria-hidden="true">◌</span>
+          <h3>Recent Miracle Reports</h3>
+          <p>
+            Tracks recent public reports and shrine updates while clearly labeling what has official Vatican confirmation
+            and what remains devotional testimony.
+          </p>
+        </article>
+        <article class="story explore-card explore-practice reveal">
+          <span class="explore-icon" aria-hidden="true">✢</span>
+          <h3>Become Like Saint Charbel</h3>
+          <p>
+            A practical life-rule page with prayer rhythm, silence habits, fasting framework,
+            and concrete daily/weekly practices.
+          </p>
+        </article>
+        <article class="story explore-card explore-rosary reveal">
+          <span class="explore-icon" aria-hidden="true">•••</span>
+          <h3>Visual Rosary Guide</h3>
+          <p>
+            A complete step-by-step Rosary walkthrough with meditative visualization for each
+            Hail Mary so prayer becomes contemplative, focused, and transformative.
+          </p>
+        </article>
+      </div>
+
+[[/]]
+[[last-updated]]
+Last updated: March 2, 2026. Built for marsharbel.com. Author: Please pray for the person who made this website.
+[[/]]
+[[life-then]]
+Charbel was a farmer's son who lost his father at the age of three. He longed for the monastery and entered it at 23. He spent years at the Monastery of Saint Maron at Annaya, and from 1875 lived as a hermit in prayer, fasting and work. After his death, crowds came to his tomb. The full story, with the timeline, is on the <a href="./history">history page</a>.
+[[/]]

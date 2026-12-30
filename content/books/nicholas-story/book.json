@@ -1,0 +1,468 @@
+{
+  "schema": 1,
+  "id": "bk-nicholas",
+  "slug": "nicholas-story",
+  "legacyStoryId": "nicholas",
+  "pageUrl": "/nicholas-story",
+  "status": "private-review",
+  "access": "public",
+  "shelf": "centuries",
+  "order": 22,
+  "ageRange": "6-12",
+  "locales": [
+    "en"
+  ],
+  "cover": "bk-nicholas-img-01",
+  "voices": {
+    "en": [
+      {
+        "id": "kokoro-nicholas",
+        "label": "Story Voice",
+        "recommended": true,
+        "base": "media/storybook-nicholas/en"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "id": "bk-nicholas-p01",
+      "index": 1,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-nicholas-img-01",
+      "audio": {
+        "en": "bk-nicholas-aud-en-01"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "A mature Nicholas offers bread to adult neighbors in an imaginative scene of life at Myra. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "life",
+            "vatican"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-nicholas-p02",
+      "index": 2,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-nicholas-img-02",
+      "audio": {
+        "en": "bk-nicholas-aud-en-02"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Young adult Nicholas carries food and cloth toward adult neighbors in a scene of traditional generosity. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "life",
+            "vatican"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-nicholas-p03",
+      "index": 3,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-nicholas-img-03",
+      "audio": {
+        "en": "bk-nicholas-aud-en-03"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "A small bag flies through an open window while Nicholas stands outside, illustrating the secret-gift tradition. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "life",
+            "vatican"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-nicholas-p04",
+      "index": 4,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-nicholas-img-04",
+      "audio": {
+        "en": "bk-nicholas-aud-en-04"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Nicholas prays aboard a boat with adult sailors, an imaginative scene from the storm miracle tradition. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "life",
+            "vatican"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-nicholas-p05",
+      "index": 5,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-nicholas-img-05",
+      "audio": {
+        "en": "bk-nicholas-aud-en-05"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "A mature Nicholas listens to adult neighbors in Myra, an imaginative scene of pastoral care. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "life",
+            "vatican"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-nicholas-p06",
+      "index": 6,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-nicholas-img-06",
+      "audio": {
+        "en": "bk-nicholas-aud-en-06"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "A mature gray-haired Nicholas leaves a stone arch with an adult neighbor, illustrating the tradition of release from prison. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "life",
+            "vatican"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-nicholas-p07",
+      "index": 7,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-nicholas-img-07",
+      "audio": {
+        "en": "bk-nicholas-aud-en-07"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Basileos holds a golden cup beside his parents and Nicholas, illustrating a posthumous devotional miracle story, not a documented historical encounter. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "life",
+            "vatican",
+            "basileos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-nicholas-p08",
+      "index": 8,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-nicholas-img-08",
+      "audio": {
+        "en": "bk-nicholas-aud-en-08"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "An unoccupied stone memorial with a cross, an imaginative scene of remembrance, not a reconstruction of Nicholas's tomb. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "life",
+            "vatican"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-nicholas-p09",
+      "index": 9,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-nicholas-img-09",
+      "audio": {
+        "en": "bk-nicholas-aud-en-09"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "An imaginative Bari waterfront church, a boat, a shoe and a gift symbolize the spread of devotion, not a reconstruction of the 1087 transfer. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "life",
+            "vatican"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-nicholas-p10",
+      "index": 10,
+      "kind": "reflection",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-nicholas-img-10",
+      "audio": {
+        "en": "bk-nicholas-aud-en-10"
+      },
+      "evidence": [
+        {
+          "type": "pastoral",
+          "claim": "A present-day child and caregiver fold blankets together as a quiet act of kindness. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "scripture"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "life": {
+      "label": "Catholic Encyclopedia: Saint Nicholas",
+      "url": "https://www.newadvent.org/cathen/11063b.htm"
+    },
+    "scripture": {
+      "label": "Matthew 6:1-4",
+      "url": "https://bible.usccb.org/bible/matthew/6"
+    },
+    "vatican": {
+      "label": "Vatican News: Saint Nicholas of Bari, Bishop of Myra",
+      "url": "https://www.vaticannews.va/en/saints/12/06/saint-nicholas-of-bari--bishop-of-myra.html"
+    },
+    "basileos": {
+      "label": "Saint Nicholas Center: a posthumous miracle tradition",
+      "url": "https://www.stnicholascenter.org/who-is-st-nicholas"
+    }
+  },
+  "assets": [
+    {
+      "id": "bk-nicholas-img-01",
+      "kind": "image",
+      "path": "media/storybook-nicholas/images/page-01.webp",
+      "mime": "image/webp",
+      "bytes": 753468,
+      "sha256": "6de6adbf5f18ef508a811e4aea16b22284c66e317693efbd8eb9d336e117fabe",
+      "access": "public",
+      "width": 1672,
+      "height": 940
+    },
+    {
+      "id": "bk-nicholas-aud-en-01",
+      "kind": "audio",
+      "path": "media/storybook-nicholas/en/page-01.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 377901,
+      "sha256": "c648d764e9129a9bd5994d2380865c7be1c256555afc57ae6cbf98bf86582fc0",
+      "access": "public",
+      "durationMs": 23592
+    },
+    {
+      "id": "bk-nicholas-img-02",
+      "kind": "image",
+      "path": "media/storybook-nicholas/images/page-02.webp",
+      "mime": "image/webp",
+      "bytes": 808422,
+      "sha256": "5ca30b09400c49f0facce7cdbeda89e64cf111252e4ff263dcb8cdd28221159f",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-nicholas-aud-en-02",
+      "kind": "audio",
+      "path": "media/storybook-nicholas/en/page-02.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 422445,
+      "sha256": "f232877eeb3772eaf4f125c3aa3550414be9a809273b0bbd46aeeea7c606d354",
+      "access": "public",
+      "durationMs": 26376
+    },
+    {
+      "id": "bk-nicholas-img-03",
+      "kind": "image",
+      "path": "media/storybook-nicholas/images/page-03.webp",
+      "mime": "image/webp",
+      "bytes": 817180,
+      "sha256": "9bea7cca5eaeb177fc91655837f4056ab8a714418b6d8adbee8f0983e4f6f2b4",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-nicholas-aud-en-03",
+      "kind": "audio",
+      "path": "media/storybook-nicholas/en/page-03.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 548013,
+      "sha256": "7a6be0652d22630ba3a808d2983c3bad5c0066e039b102d63507205570d323b6",
+      "access": "public",
+      "durationMs": 34224
+    },
+    {
+      "id": "bk-nicholas-img-04",
+      "kind": "image",
+      "path": "media/storybook-nicholas/images/page-04.webp",
+      "mime": "image/webp",
+      "bytes": 825218,
+      "sha256": "f8a5c048067354d60f7c287472b7786b7c3af7a11e35f78b297c05e058269644",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-nicholas-aud-en-04",
+      "kind": "audio",
+      "path": "media/storybook-nicholas/en/page-04.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 453165,
+      "sha256": "65de4c9ad539e7d61a6dff560d0676fba8a8133c9bcc7f5003210fec3ed37628",
+      "access": "public",
+      "durationMs": 28296
+    },
+    {
+      "id": "bk-nicholas-img-05",
+      "kind": "image",
+      "path": "media/storybook-nicholas/images/page-05.webp",
+      "mime": "image/webp",
+      "bytes": 801104,
+      "sha256": "9e173107cf4708bc0800c60e8b3c5da1dbbb5664243f4c324eae431b7ec341f4",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-nicholas-aud-en-05",
+      "kind": "audio",
+      "path": "media/storybook-nicholas/en/page-05.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 293037,
+      "sha256": "0ab5d9f751fc58874786b1be75973708f548867331104366d51f7f95242dfda8",
+      "access": "public",
+      "durationMs": 18288
+    },
+    {
+      "id": "bk-nicholas-img-06",
+      "kind": "image",
+      "path": "media/storybook-nicholas/images/page-06.webp",
+      "mime": "image/webp",
+      "bytes": 667726,
+      "sha256": "a61ef02db6ff7d581a411814f0ce30b6474d8503a7a85bf5d2428eaf8ae7bd00",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-nicholas-aud-en-06",
+      "kind": "audio",
+      "path": "media/storybook-nicholas/en/page-06.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 397101,
+      "sha256": "f48af76eaa00eb0303cc21e2d2ac570833e77482bce42ff87e2674a4826b2611",
+      "access": "public",
+      "durationMs": 24792
+    },
+    {
+      "id": "bk-nicholas-img-07",
+      "kind": "image",
+      "path": "media/storybook-nicholas/images/page-07.webp",
+      "mime": "image/webp",
+      "bytes": 766188,
+      "sha256": "e036eb8ed4d45de4360a25b43c12bb1bb0a8dc639ecaf0b9ad6ca82dea6717e1",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-nicholas-aud-en-07",
+      "kind": "audio",
+      "path": "media/storybook-nicholas/en/page-07.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 482349,
+      "sha256": "9c4ad059af7f848a0db3750ee7bd108b45a1c2e3760b34d14377276c97e1cad2",
+      "access": "public",
+      "durationMs": 30120
+    },
+    {
+      "id": "bk-nicholas-img-08",
+      "kind": "image",
+      "path": "media/storybook-nicholas/images/page-08.webp",
+      "mime": "image/webp",
+      "bytes": 713064,
+      "sha256": "83e7481069c2756305c137634fe39ec4351b70b2bbf5aee4ad12235ba73e742a",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-nicholas-aud-en-08",
+      "kind": "audio",
+      "path": "media/storybook-nicholas/en/page-08.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 404013,
+      "sha256": "77afee89535454dea484c6f70fafd7883e203db966eab41f5602f27807855d81",
+      "access": "public",
+      "durationMs": 25224
+    },
+    {
+      "id": "bk-nicholas-img-09",
+      "kind": "image",
+      "path": "media/storybook-nicholas/images/page-09.webp",
+      "mime": "image/webp",
+      "bytes": 776476,
+      "sha256": "f86ca4cc5f5f60a5d0abe3d67fb09f5ab0cf9afc8bc814ff95c6bd9ccfa2cb72",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-nicholas-aud-en-09",
+      "kind": "audio",
+      "path": "media/storybook-nicholas/en/page-09.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 495405,
+      "sha256": "7333b0c0e853b1f6a0e1c6e9f49ddc7cf55df83886ca221de25e945a2591d808",
+      "access": "public",
+      "durationMs": 30936
+    },
+    {
+      "id": "bk-nicholas-img-10",
+      "kind": "image",
+      "path": "media/storybook-nicholas/images/page-10.webp",
+      "mime": "image/webp",
+      "bytes": 666532,
+      "sha256": "dc246d328411a45588c778ae5931c830b103542ca0acb943d77acaf97f738a66",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-nicholas-aud-en-10",
+      "kind": "audio",
+      "path": "media/storybook-nicholas/en/page-10.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 651309,
+      "sha256": "4311955993af37f2ea593b7fe665a48c06b3d75020c2c434bc780c7a722e5189",
+      "access": "public",
+      "durationMs": 40680
+    }
+  ]
+}

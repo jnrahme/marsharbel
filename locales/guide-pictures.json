@@ -1,0 +1,127 @@
+{
+  "_note": "The picture above each standalone guide (\"guides\", scripts/i18n/guide_nav.py) and in the head of other translated pages that had none (\"pages\", scripts/i18n/page_pictures.py). Its words are messages that are published in the language of the guide already: [file in locales/<language>/, message].",
+  "pictures": {
+    "annunciation": {
+      "src": "/media/mysteries/j1.webp",
+      "width": 1200,
+      "height": 1451,
+      "alt": [
+        "joyful-annunciation-master-copy.json",
+        "joyful-annunciation.the-annunciation-first-j.the-annunciation-first-joyful-mystery"
+      ],
+      "caption": [
+        "joyful-annunciation-master-copy.json",
+        "joyful-annunciation.about-this-story.painting-bartolom-esteban-murillo-annunciation-c-1660-public"
+      ]
+    },
+    "courtyard": {
+      "src": "/media/annaya/annaya-courtyard-dusk.webp",
+      "width": 1000,
+      "height": 667,
+      "alt": [
+        "annaya-master-copy.json",
+        "annaya.accessibility.the-monastery-courtyard-at-annaya-at-dusk-the-lit-arcades-pi"
+      ],
+      "caption": [
+        "annaya-master-copy.json",
+        "annaya.body.the-monastery-courtyard-at-annaya-at-dusk-the-courtyard-pilg"
+      ]
+    },
+    "monastery": {
+      "src": "/media/annaya/annaya-monastery-aerial-day.webp",
+      "width": 1080,
+      "height": 608,
+      "alt": [
+        "pilgrimage-master-copy.json",
+        "pilgrimage.accessibility.the-monastery-of-saint-maron-in-annaya-from-the-air-with-the"
+      ],
+      "caption": [
+        "pilgrimage-master-copy.json",
+        "pilgrimage.body.the-monastery-of-saint-maron-in-annaya-the-heart-of-every-pi"
+      ]
+    },
+    "portrait": {
+      "src": "/media/annaya/charbel-historic-photo.webp",
+      "width": 419,
+      "height": 595,
+      "alt": [
+        "portrait-copy.json",
+        "portrait.alt"
+      ],
+      "caption": [
+        "portrait-copy.json",
+        "portrait.caption-short"
+      ],
+      "credit": "portrait"
+    },
+    "tomb": {
+      "src": "/media/annaya/charbel-tomb-pilgrims.webp",
+      "width": 1000,
+      "height": 667,
+      "alt": [
+        "pilgrimage-master-copy.json",
+        "pilgrimage.accessibility.the-candlelit-tomb-chapel-of-saint-charbel-in-the-monastery"
+      ],
+      "caption": [
+        "pilgrimage-master-copy.json",
+        "pilgrimage.the-heart-of-it-annaya.saint-charbel-s-tomb-in-the-monastery-church-at-annaya-pilgr"
+      ]
+    },
+    "lamp": {
+      "src": "/media/annaya/charbel-oil-lamp-hermitage.webp",
+      "width": 1000,
+      "height": 667,
+      "alt": [
+        "all-saints-and-all-souls-master-copy.json",
+        "allsaints.accessibility.an-oil-lamp-burning-in-a-stone-niche-at-the-monastery-of-ann"
+      ],
+      "caption": [
+        "all-saints-and-all-souls-master-copy.json",
+        "allsaints.accessibility.an-oil-lamp-burning-in-a-stone-niche-at-the-monastery-of-ann"
+      ]
+    }
+  },
+  "guides": {
+    "/en/rosary": "annunciation",
+    "/ar/rosary-guide": "annunciation",
+    "/de/rosenkranz": "annunciation",
+    "/es/rosario": "annunciation",
+    "/fr/chapelet": "annunciation",
+    "/it/rosario": "annunciation",
+    "/pl/rozaniec": "annunciation",
+    "/pt/rosario": "annunciation",
+    "/en/annaya": "courtyard",
+    "/en/biography": "portrait",
+    "/en/novena": "monastery",
+    "/es/fiesta": "courtyard",
+    "/pt/festa": "courtyard"
+  },
+  "pages": {
+    "ar/22nd-of-the-month": "tomb",
+    "ar/encyclopedia": "monastery",
+    "ar/rosary": "annunciation",
+    "ar/saint-of-the-day": "lamp",
+    "de/der-22-des-monats": "tomb",
+    "de/saint-charbel-places-lebanon": "monastery",
+    "de/saint-of-the-day": "lamp",
+    "es/el-22-de-cada-mes": "tomb",
+    "es/saint-of-the-day": "lamp",
+    "fr/22-du-mois": "tomb",
+    "fr/saint-of-the-day": "lamp",
+    "hi/saint-of-the-day": "lamp",
+    "it/il-22-del-mese": "tomb",
+    "it/saint-of-the-day": "lamp",
+    "pl/22-dnia-miesiaca": "tomb",
+    "pl/saint-of-the-day": "lamp",
+    "pt/o-dia-22-do-mes": "tomb",
+    "pt/saint-of-the-day": "lamp",
+    "ru/22-chislo-mesyaca": "tomb",
+    "ru/saint-charbel-places-lebanon": "monastery",
+    "ru/saint-of-the-day": "tomb",
+    "th/saint-of-the-day": "lamp",
+    "zh-Hans/saint-charbel-places-lebanon": "monastery",
+    "zh-Hans/saint-of-the-day": "lamp",
+    "ar/feedback": "monastery",
+    "ar/submit-testimony": "monastery"
+  }
+}

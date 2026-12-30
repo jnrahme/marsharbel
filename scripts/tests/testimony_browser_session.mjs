@@ -8,8 +8,27 @@ function open(sessionStorage = makeStorage()) {
   const control = { checked: false, addEventListener: (_,fn) => { control.change = fn; } };
   let options;
   const window = { TESTIMONY_CONFIG: { supabaseUrl: 'https://test.supabase.co', supabaseAnonKey: 'public' }, supabase: { createClient: (_,__,opts) => { options = opts; return {}; } } };
-  vm.runInNewContext(source, { URL, window, localStorage, sessionStorage, document: { getElementById: () => control } });
+  vm.runInNewContext(source, { URL, window, localStorage, sessionStorage, document: { getElementById: id => id === 'admin-remember-browser' ? control : null } });
   return { control, options, sessionStorage, session: window.Testimony.adminSession };
+}
+for (const [form, accountsEnabled, needsSession] of [
+  ['testimony-form', true, false],
+  ['feedback-form', true, false],
+  ['subscribe-form', true, false],
+  ['account-login', false, false],
+  ['account-login', true, true],
+  ['testimony-list', false, true],
+]) {
+  let starts = 0;
+  const window = {
+    TESTIMONY_CONFIG: { supabaseUrl: 'https://test.supabase.co', supabaseAnonKey: 'public', accountsEnabled },
+    supabase: { createClient() { starts++; return {}; } },
+  };
+  vm.runInNewContext(source, { URL, window, document: { getElementById: id => id === form ? {} : null } });
+  assert.equal(window.Testimony.configured, true);
+  assert.equal(starts, Number(needsSession), form);
+  assert.equal(Boolean(window.Testimony.client), needsSession, form);
+  assert.equal(typeof window.Testimony.captcha, 'function');
 }
 const first = open();
 assert.equal(first.control.checked, false);

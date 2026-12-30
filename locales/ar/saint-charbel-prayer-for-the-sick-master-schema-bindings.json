@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "bindings": [
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/name",
+      "source": "Saint Charbel Prayer for the Sick | For Someone You Love",
+      "translation": "صلاة القديس شربل من أجل المرضى | من أجل شخص تحبه"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/description",
+      "source": "A Saint Charbel prayer for the sick: for someone you love, before surgery, and in chronic illness - how to pray for healing with honest hope.",
+      "translation": "صلاة إلى القديس شربل من أجل المرضى: من أجل شخص تحبه، وقبل الجراحة، وفي المرض المزمن، وكيف تصلّي من أجل الشفاء برجاء صادق."
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/isPartOf/name",
+      "source": "Saint Charbel",
+      "translation": "القديس شربل"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/isPartOf/publisher/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/0/name",
+      "source": "Home",
+      "translation": "الرئيسية"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/1/name",
+      "source": "Prayer",
+      "translation": "الصلاة"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/2/name",
+      "source": "Saint Charbel Prayer for the Sick",
+      "translation": "صلاة القديس شربل من أجل المرضى"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/headline",
+      "source": "Saint Charbel Prayer for the Sick",
+      "translation": "صلاة القديس شربل من أجل المرضى"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/author/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/publisher/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/0/name",
+      "source": "What prayer should I say for a sick person?",
+      "translation": "أي صلاة أقول من أجل مريض؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/0/acceptedAnswer/text",
+      "source": "Any honest one. This page offers original prayers for a sick loved one, for surgery, and for chronic illness; the traditional Annaya novena prayer is on the miracle-prayer page. Name the person, name the illness, ask plainly.",
+      "translation": "أي صلاة صادقة. تقدّم هذه الصفحة صلوات أصلية من أجل مريض عزيز، وقبل الجراحة، وفي المرض المزمن؛ وصلاة تساعية عنّايا التقليدية على صفحة صلاة الأعجوبة. اذكر الاسم، واذكر المرض، واسأل بوضوح."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/1/name",
+      "source": "Is praying for the sick different from the prayer for healing page?",
+      "translation": "هل تختلف الصلاة من أجل المرضى عن صفحة الصلاة من أجل الشفاء؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/1/acceptedAnswer/text",
+      "source": "They overlap, as love does. The healing page centers the prayer itself and the tradition's promises; this page is for specific situations - someone you love, surgery, chronic illness.",
+      "translation": "تتداخلان كما تتداخل المحبة. صفحة الشفاء تتمحور حول الصلاة نفسها ووعود التقليد؛ وهذه الصفحة لحالات محددة: شخص تحبه، جراحة، مرض مزمن."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/2/name",
+      "source": "Should the sick person pray too, or only others?",
+      "translation": "هل يصلّي المريض أيضًا، أم غيره فقط؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/2/acceptedAnswer/text",
+      "source": "Both. The prayer-for-healing page has a prayer written for the one who is sick themselves; this page arms the people who love them.",
+      "translation": "كلاهما. في صفحة الصلاة من أجل الشفاء صلاة مكتوبة لمن هو مريض بنفسه؛ وهذه الصفحة تسلّح من يحبونه."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/3/name",
+      "source": "Can I ask for a Mass to be offered for someone sick?",
+      "translation": "هل أستطيع أن أطلب قداسًا عن مريض؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/3/acceptedAnswer/text",
+      "source": "Yes - one of the Church's oldest customs. Ask any parish; a small offering is customary but never a condition.",
+      "translation": "نعم؛ من أقدم عادات الكنيسة. اسأل أي رعية؛ والتقدمة الصغيرة عادة لكنها ليست شرطًا أبدًا."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/4/name",
+      "source": "What if the person does not get better?",
+      "translation": "وماذا لو لم يتحسّن الشخص؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/4/acceptedAnswer/text",
+      "source": "Then you have not failed, and neither has the prayer. The tradition promises that prayer is heard, not that every illness ends in cure - the miracles page and the 'when the miracle does not come' section on the miracle-prayer page face that honestly.",
+      "translation": "إذن لم تفشل أنت، ولا فشلت الصلاة. التقليد يعد بأن الصلاة مسموعة، لا بأن كل مرض ينتهي بشفاء؛ صفحة العجائب وقسم «حين لا تأتي الأعجوبة» في صفحة صلاة الأعجوبة يواجهان ذلك بصدق."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+name: Hidden shop flag contract
+on:
+  pull_request:
+    branches: [stage]
+    paths:
+      - '.github/workflows/shop-link-contract.yml'
+      - '.github/**/*.yml'
+      - '.github/**/*.yaml'
+      - '.github/**/*.sh'
+      - 'scripts/build-pages.mjs'
+      - 'scripts/lib/**'
+      - 'scripts/i18n/**'
+      - 'scripts/inject-same-page-stdin.py'
+      - 'scripts/tests/shop_link.mjs'
+      - 'scripts/qa/test_hidden_store.py'
+      - 'scripts/qa/test_store_nav.py'
+      - 'scripts/qa/requirements.txt'
+      - 'scripts/**/*.yml'
+      - 'scripts/**/*.yaml'
+      - 'scripts/**/*.sh'
+      - 'partials/**'
+      - 'src/pages/**'
+      - 'locales/**/shop-link-copy.json'
+      - 'locales/en/*-copy.json'
+      - 'locales/en/nav-store.json'
+      - 'locales/en/video-playback.json'
+      - 'locales/rosary-videos.json'
+      - 'locales/travel-equivalence.json'
+      - 'locales/same-page-copy.json'
+      - 'locales/same-page-manifest.pending.json'
+      - 'locales/registry.json'
+      - 'store/**'
+      - 'store.html'
+      - 'store.js'
+      - 'shop.html'
+      - 'sitemap.xml'
+      - '**/*.html'
+      - 'package.json'
+      - 'package-lock.json'
+  merge_group:
+    types: [checks_requested]
+    branches: [stage]
+permissions:
+  contents: read
+concurrency:
+  group: shop-link-contract-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  disabled-byte-identity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SHOP_LINK_ENABLED: '0'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: pip install -r scripts/qa/requirements.txt
+      - run: npm run test:hidden-store
+      - name: Compare ordinary baseline and candidate builder bytes with flag OFF
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: |
+          set -euo pipefail
+          if [[ ! "${BASE_SHA}" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "shop-link contract requires the pull request or merge group base SHA" >&2
+            exit 1
+          fi
+          if ! git rev-parse --verify -q "${BASE_SHA}^{commit}" >/dev/null; then
+            git fetch --depth=1 -q origin "${BASE_SHA}" || true
+          fi
+          if ! git rev-parse --verify -q "${BASE_SHA}^{commit}" >/dev/null; then
+            echo "shop-link base ${BASE_SHA} is not in this checkout" >&2
+            exit 1
+          fi
+          git show "$BASE_SHA:scripts/build-pages.mjs" > scripts/.shop-base-build.mjs
+
+          contract_path() {
+            case "$1" in
+              .github/workflows/shop-link-contract.yml) return 0 ;;
+              scripts/build-pages.mjs) return 0 ;;
+              scripts/lib/*) return 0 ;;
+              scripts/i18n/*) return 0 ;;
+              scripts/inject-same-page-stdin.py) return 0 ;;
+              scripts/tests/shop_link.mjs) return 0 ;;
+              partials/*) return 0 ;;
+              locales/*/shop-link-copy.json) return 0 ;;
+              shop.html) return 0 ;;
+              src/pages/*) return 0 ;;
+              store/*|store.html|store.js) return 0 ;;
+              scripts/qa/test_hidden_store.py) return 0 ;;
+              package.json|package-lock.json) return 0 ;;
+              *) return 1 ;;
+            esac
+          }
+
+          # Depth-1 clones have no merge base, so three-dot diff fails until
+          # history is deepened. Any uncertainty keeps the double-build.
+          need_build=1
+          for _ in 1 2 3 4 5 6 7 8 9 10; do
+            if git merge-base "${BASE_SHA}" HEAD >/dev/null 2>&1; then
+              break
+            fi
+            git fetch --deepen=50 -q origin || true
+          done
+          if changed=$(git diff --name-only --no-renames "${BASE_SHA}...HEAD"); then
+            need_build=0
+            while IFS= read -r file; do
+              [[ -z "${file}" ]] && continue
+              if contract_path "${file}"; then
+                need_build=1
+                break
+              fi
+            done <<< "${changed}"
+          else
+            echo "shop-link diff against ${BASE_SHA} is uncertain; running the full byte-identity build"
+            need_build=1
+          fi
+          if [[ "${need_build}" -eq 0 ]]; then
+            echo "Skipping byte-identity double-build: no builder, partial, shop-link, or workflow files changed"
+            exit 0
+          fi
+
+          mv partials/fragments/shop-link.html /tmp/shop-link-fragment.html
+          node scripts/.shop-base-build.mjs
+          mv /tmp/shop-link-fragment.html partials/fragments/shop-link.html
+          python3 - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          files=subprocess.check_output(['git','ls-files','*.html'],text=True).splitlines()
+          Path('/tmp/shop-base-hashes.json').write_text(json.dumps({p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in files}))
+          PY
+          node scripts/build-pages.mjs
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          before=json.loads(Path('/tmp/shop-base-hashes.json').read_text())
+          changed=[p for p,digest in before.items() if hashlib.sha256(Path(p).read_bytes()).hexdigest()!=digest]
+          assert not changed, changed
+          print(f'PASS: {len(before)} HTML files byte-identical to ordinary baseline build, flag OFF')
+          PY

@@ -5,19 +5,7 @@
 <head>
   <meta charset="UTF-8" />
   <!-- Google tag (gtag.js) -->
-  <script>
-  (function () {
-    if (location.hostname !== 'marsharbel.com' && location.hostname !== 'www.marsharbel.com') return;
-    var tag = document.createElement('script');
-    tag.async = true;
-    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-CJX1M0VFKP';
-    document.head.appendChild(tag);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', 'G-CJX1M0VFKP');
-  })();
-</script>
+  <script defer src="/analytics-init.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>وادي قاديشا: الوادي المقدس وأديرته المارونية في لبنان</title>
   <meta name="description" content="تعرّف إلى وادي قاديشا وأديرته وحرش أرز الرب، وتاريخ الرهبنة المارونية وصلته بمسقط رأس مار شربل وكيفية زيارته." />
@@ -32,10 +20,14 @@
   <meta property="og:locale:alternate" content="en_US" />
 <meta property="og:locale:alternate" content="es_ES" />
 <meta property="og:locale:alternate" content="fr_FR" />
-<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
 <meta property="og:locale:alternate" content="it_IT" />
 <meta property="og:locale:alternate" content="de_DE" />
 <meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="zh_CN" />
   <meta property="og:image" content="https://marsharbel.com/media/annaya/qadisha-valley-aerial.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="وادي قاديشا: الوادي المقدس وأديرته المارونية في لبنان" />
@@ -52,7 +44,14 @@
   "isPartOf": {
     "@type": "WebSite",
     "name": "مار شربل",
-    "alternateName": ["Mar Charbel", "Saint Charbel Makhlouf", "Sharbel", "St Charbel", "Saint Sharbel", "Charbel Makhlouf"],
+    "alternateName": [
+      "Mar Charbel",
+      "Saint Charbel Makhlouf",
+      "Sharbel",
+      "St Charbel",
+      "Saint Sharbel",
+      "Charbel Makhlouf"
+    ],
     "url": "https://marsharbel.com/",
     "publisher": {
       "@type": "Organization",
@@ -67,11 +66,17 @@
         "@type": "ListItem",
         "position": 1,
         "name": "الرئيسية",
-        "item": "https://marsharbel.com/"
+        "item": "https://marsharbel.com/ar/"
       },
       {
         "@type": "ListItem",
         "position": 2,
+        "name": "السفر",
+        "item": "https://marsharbel.com/ar/travel"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
         "name": "وادي قاديشا: الوادي المقدس في لبنان",
         "item": "https://marsharbel.com/ar/qadisha-valley"
       }
@@ -170,86 +175,107 @@
   <link rel="preload" href="/media/fonts/cormorant-garamond-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/media/fonts/manrope-latin-v1.woff2" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/styles.css?v=20260922-1" />
-  <link rel="stylesheet" href="/travel.css?v=20261002-1" />
+  <link rel="stylesheet" href="/travel.css?v=20261002-3" />
   <style>html[lang="ar"][data-authored-mirror="qadisha"] body{line-height:1.8}html[lang="ar"][data-authored-mirror="qadisha"] h1,html[lang="ar"][data-authored-mirror="qadisha"] h2,html[lang="ar"][data-authored-mirror="qadisha"] h3{line-height:1.35}html[lang="ar"][data-authored-mirror="qadisha"] .hero h1{max-width:16ch}</style>
   <!-- hreflang:begin -->
-  <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/qadisha-valley" />
-  <link rel="alternate" hreflang="en" href="https://marsharbel.com/qadisha-valley" />
-  <link rel="alternate" hreflang="ar" href="https://marsharbel.com/ar/qadisha-valley" />
-  <link rel="alternate" hreflang="fr" href="https://marsharbel.com/fr/vallee-qadisha" />
-  <link rel="alternate" hreflang="es" href="https://marsharbel.com/es/valle-qadisha" />
   <!-- hreflang:end -->
+<link rel="alternate" hreflang="en" href="https://marsharbel.com/qadisha-valley" />
+<link rel="alternate" hreflang="ar" href="https://marsharbel.com/ar/qadisha-valley" />
+<link rel="alternate" hreflang="fr" href="https://marsharbel.com/fr/vallee-qadisha" />
+<link rel="alternate" hreflang="es" href="https://marsharbel.com/es/valle-qadisha" />
+<link rel="alternate" hreflang="de" href="https://marsharbel.com/de/qadisha-valley" />
+<link rel="alternate" hreflang="ru" href="https://marsharbel.com/ru/qadisha-valley" />
+<link rel="alternate" hreflang="zh-Hans" href="https://marsharbel.com/zh-Hans/qadisha-valley" />
+<link rel="alternate" hreflang="x-default" href="https://marsharbel.com/qadisha-valley" />
+<script id="sc-runtime-labels" type="application/json">{"language.label": "اللغة", "language.popular": "الأكثر استخدامًا", "language.all": "جميع اللغات (A-Z)", "install.label": "ثبّت التطبيق", "install.link": "اضغط هنا لتثبيت هذا التطبيق", "install.ios": "على iPhone في Safari: اضغط على \"مشاركة\"، ثم على \"إضافة إلى الشاشة الرئيسية\".", "install.browser": "إذا لم تظهر نافذة، افتح قائمة المتصفح واختر \"تثبيت التطبيق\" أو \"إضافة إلى الشاشة الرئيسية\".", "footer.privacy": "سياسة الخصوصية (بالإنكليزية)", "footer.terms": "شروط الاستخدام (بالإنكليزية)", "footer.accessibility": "إمكانية الوصول (بالإنكليزية)", "language.choose": "اختر اللغة", "nativeNames": {"en": "English", "ar": "العربية", "fr": "Français", "es": "Español", "pt": "Português", "it": "Italiano", "de": "Deutsch", "pl": "Polski", "ru": "Русский", "hi": "हिन्दी", "th": "ไทย", "zh-Hans": "简体中文"}}</script>
+<link id="sc-language-css" rel="stylesheet" href="/same-page-switcher.css" />
 </head>
 <body class="travel-page travel-destination">
   <header class="topbar">
     <div class="site-shell nav">
-      <a class='brand' href='/'><span class="brand-mark">✦</span><span>مار شربل</span></a>
+      <a class='brand' href='/ar/'><span class="brand-mark">✦</span><span>مار شربل</span></a>
       <nav class="links" aria-label="القائمة الرئيسية">
-        <a href="/">الرئيسية</a>
+        <a href="/ar/">الرئيسية</a>
         <div class="nav-group">
-        <a class="nav-parent" href="/stories" aria-haspopup="true" aria-expanded="false">القصة<span class="nav-chev" aria-hidden="true"></span></a>
+        <a class="nav-parent" href="/ar/encyclopedia" aria-haspopup="true" aria-expanded="false">الإرث الروحي<span class="nav-chev" aria-hidden="true"></span></a>
         <div class="nav-sub">
-        <a href="/stories">قصص القديسين</a>
+        <a href="/ar/encyclopedia">موسوعة مار شربل</a>
         <a href="/ar/biography">السيرة الكاملة</a>
         </div></div>
         <div class="nav-group">
         <a class="nav-parent" href="/ar/miracles/" aria-haspopup="true" aria-expanded="false">العجائب<span class="nav-chev" aria-hidden="true"></span></a>
         <div class="nav-sub">
         <a href="/ar/miracles/">العجائب والشهادات</a>
-        <a href="/miracles/eucharistic/">عجائب القربان المقدس</a>
-        <a href="/news">آخر الأخبار</a>
-        <a href="/testimonies">الرسائل</a>
-        <a href="/voice-testimony">شهادات صوتية</a>
+        <a href="/ar/miracles/eucharistic/">عجائب القربان المقدس</a>
+        <a href="/ar/testimonies">الرسائل</a>
+        <a href="/ar/voice-testimony">شهادات صوتية</a>
         </div></div>
-        <a href="/saints">القديسون</a>
         <div class="nav-group">
-        <a class="nav-parent" href="/prayer-library" aria-haspopup="true" aria-expanded="false">الصلاة<span class="nav-chev" aria-hidden="true"></span></a>
+        <a class="nav-parent" href="/ar/saints" aria-haspopup="true" aria-expanded="false">القديسون<span class="nav-chev" aria-hidden="true"></span></a>
         <div class="nav-sub">
-        <a href="/prayer-library">مكتبة الصلاة</a>
-        <a href="/prayer-library#find-a-prayer">ابحث عن صلاة بحسب النيّة</a>
-        <a href="/saint-charbel-prayer-for-the-sick">صلاة من أجل المرضى</a>
-        <a href="/saint-charbel-prayer-for-healing">صلاة من أجل الشفاء</a>
-        <a href="/saint-charbel-prayer-for-anxiety">صلاة عند القلق</a>
-        <a href="/saint-charbel-prayer-for-depression">صلاة عند الحزن</a>
-        <a href="/saint-charbel-prayer-for-students">صلاة للطلاب</a>
-        <a href="/saint-charbel-prayer-for-addiction">صلاة عند الإدمان</a>
-        <a href="/saint-charbel-prayer-for-family">صلاة للعائلة</a>
-        <a href="/saint-charbel-prayer-for-pregnancy">صلاة من أجل الحمل</a>
-        <a href="/saint-charbel-prayer-for-a-miracle">صلاة لطلب عجيبة</a>
+        <a href="/ar/saints">القديسون</a>
+        <a href="/ar/stories">كتب للأطفال</a>
+        </div></div>
+        <div class="nav-group">
+        <a class="nav-parent" href="/ar/prayer-library" aria-haspopup="true" aria-expanded="false">الصلاة<span class="nav-chev" aria-hidden="true"></span></a>
+        <div class="nav-sub">
+        <a href="/ar/prayer-library">مكتبة الصلاة</a>
+        <a href="/ar/prayer-library#find-a-prayer">ابحث عن صلاة بحسب النيّة</a>
+        <a href="/ar/saint-charbel-prayer-for-the-sick">صلاة من أجل المرضى</a>
+        <a href="/ar/saint-charbel-prayer-for-healing">صلاة من أجل الشفاء</a>
+        <a href="/ar/saint-charbel-prayer-for-anxiety">صلاة عند القلق</a>
+        <a href="/ar/saint-charbel-prayer-for-depression">صلاة عند الحزن</a>
+        <a href="/ar/saint-charbel-prayer-for-students">صلاة للطلاب</a>
+        <a href="/ar/saint-charbel-prayer-for-addiction">صلاة عند الإدمان</a>
+        <a href="/ar/saint-charbel-prayer-for-family">صلاة للعائلة</a>
+        <a href="/ar/saint-charbel-prayer-for-pregnancy">صلاة من أجل الحمل</a>
+        <a href="/ar/saint-charbel-prayer-for-a-miracle">صلاة لطلب عجيبة</a>
         <a href="/ar/prayers">صلوات مار شربل</a>
         <a href="/ar/novena">تساعية مار شربل</a>
         <a href="/ar/feast-day">عيد مار شربل</a>
-        <a href="/rosary-visual-guide">دليل المسبحة الوردية</a>
-        <a href="/rosary-minibook">كتيّب المسبحة</a>
-        <a href="/mystery-meditation">التأمل في الأسرار</a>
-        <a href="/become-like-charbel">الاقتداء به</a>
+        <a hreflang="en" aria-label="دليل المسبحة الوردية (بالإنجليزية)" href="/rosary-visual-guide">دليل المسبحة الوردية <span class="enc-language">(بالإنجليزية)</span></a>
+        <a hreflang="en" aria-label="كتيّب المسبحة (بالإنجليزية)" href="/rosary-minibook">كتيّب المسبحة <span class="enc-language">(بالإنجليزية)</span></a>
+        <a hreflang="en" aria-label="التأمل في الأسرار (بالإنجليزية)" href="/mystery-meditation">التأمل في الأسرار <span class="enc-language">(بالإنجليزية)</span></a>
+        <a hreflang="en" aria-label="الاقتداء به (بالإنجليزية)" href="/become-like-charbel">الاقتداء به <span class="enc-language">(بالإنجليزية)</span></a>
         </div></div>
         <div class="nav-group">
-        <a class="active nav-parent" href="/ar/annaya" aria-haspopup="true" aria-expanded="false">السفر مع مار شربل<span class="nav-chev" aria-hidden="true"></span></a>
+        <a class="active nav-parent" href="/ar/travel" aria-haspopup="true" aria-expanded="false">السفر<span class="nav-chev" aria-hidden="true"></span></a>
         <div class="nav-sub">
+        <a href="/ar/travel">السفر</a>
         <a href="/ar/annaya">زيارة عنايا</a>
-        <a href="/annaya-tour">جولة افتراضية في عنايا</a>
-        <a href="/bekaa-kafra">بقاعكفرا</a>
-        <a class="active" href="/ar/qadisha-valley" aria-current="page">وادي قاديشا</a>
+        <a hreflang="en" aria-label="جولة افتراضية في عنايا (بالإنجليزية)" href="/annaya-tour">جولة افتراضية في عنايا <span class="enc-language">(بالإنجليزية)</span></a>
+        <a hreflang="en" aria-label="بقاعكفرا (بالإنجليزية)" href="/bekaa-kafra">بقاعكفرا <span class="enc-language">(بالإنجليزية)</span></a>
+        <a class="active" aria-current="page" href="/ar/qadisha-valley">وادي قاديشا</a>
         <a href="/ar/qannoubine-monastery">دير قنوبين</a>
         <a href="/ar/qozhaya-monastery">دير قزحيا</a>
-        <a href="/saint-charbel-places-lebanon">لبنان مار شربل</a>
-        <a href="/saint-charbel-hermitage">المحبسة</a>
-        <a href="/saint-charbel-trail">درب مار شربل</a>
+        <a hreflang="en" aria-label="لبنان مار شربل (بالإنجليزية)" href="/saint-charbel-places-lebanon">لبنان مار شربل <span class="enc-language">(بالإنجليزية)</span></a>
+        <a hreflang="en" aria-label="المحبسة (بالإنجليزية)" href="/saint-charbel-hermitage">المحبسة <span class="enc-language">(بالإنجليزية)</span></a>
+        <a hreflang="en" aria-label="درب مار شربل (بالإنجليزية)" href="/saint-charbel-trail">درب مار شربل <span class="enc-language">(بالإنجليزية)</span></a>
         </div></div>
-        <a href="/gallery">معرض الصور</a>
+        <a href="/ar/news">الأخبار</a>
+<div class="nav-group">
+<a aria-expanded="false" aria-haspopup="true" class="nav-parent" href="/ar/music">وسائط<span aria-hidden="true" class="nav-chev"></span></a>
+<div class="nav-sub">
+<a href="/ar/music">موسيقى</a>
+<a href="/ar/videos">فيديو</a>
+<a href="/ar/gallery">معرض الصور</a>
+</div></div>
+
         </nav>
       <div class="lang-switcher-slot" aria-hidden="true"></div>
     </div>
   </header>
 
   <main id="main-content" class="site-shell" tabindex="-1">
+<!-- i18n-travel-frame:start -->
+<nav class="travel-breadcrumb" aria-label="في هذا الدليل"><a href="/ar/">الرئيسية</a><span aria-hidden="true">/</span><a href="/ar/travel">السفر</a><span aria-hidden="true">/</span><span aria-current="page">وادي قاديشا: الوادي المقدس في لبنان</span></nav>
+<!-- i18n-travel-frame:end -->
     <section class="travel-hero">
       <figure class="travel-hero-image"><img src="/media/annaya/qadisha-valley-aerial.webp" alt="منظر جوي لوادي قاديشا قرب قنوبين: منحدرات خضراء ودير مبني في الصخر. تصوير إيفان ويليامز، ويكيميديا كومنز" width="1200" height="899" fetchpriority="high" decoding="async" /><figcaption>وادي قاديشا من جهة قنوبين، وأديرته معلّقة بين الصخور. تصوير: إيفان ويليامز، ويكيميديا كومنز (CC BY-SA 4.0).</figcaption></figure>
       <div class="travel-hero-copy"><h1>وادي قاديشا: الوادي المقدس في لبنان</h1><p>وادي قاديشا - الوادي المقدس - هو الجرف العميق في شمال لبنان حيث ترسّخت الحياة الرهبانية المارونية: ألف عام من مغاور النساك والأديرة المنحوتة في الصخور، وهو اليوم موقع تراث عالمي لليونسكو مع أرز الرب عند منبعه.</p>
       <div class="cta-row"><a class="btn primary" href="#visiting">زيارة الوادي</a><a class="btn subtle" href="/ar/travel">السفر مع مار شربل</a></div></div>
     </section>
-    <div class="travel-intro"><p>في جبال شمال لبنان، تحت أعلى القمم، يمتدّ وادٍ عميق أخضر اسمه قاديشا، أي الوادي المقدس. احتمى في مغاوره وأديرته المشيّدة في الصخر رهبان ونسّاك وبطاركة موارنة على مدى قرون طويلة. أدرجت اليونسكو الوادي مع حرش أرز الرب القريب منه على قائمة التراث العالمي.</p><div class="cta-row"><a class="btn subtle" href="/saint-charbel-trail">اسلك درب مار شربل</a><a class="btn subtle" href="/bekaa-kafra">بقاعكفرا</a><a class="btn subtle" href="/ar/annaya">زُر عنايا</a></div></div>
+    <div class="travel-intro"><p>في جبال شمال لبنان، تحت أعلى القمم، يمتدّ وادٍ عميق أخضر اسمه قاديشا، أي الوادي المقدس. احتمى في مغاوره وأديرته المشيّدة في الصخر رهبان ونسّاك وبطاركة موارنة على مدى قرون طويلة. أدرجت اليونسكو الوادي مع حرش أرز الرب القريب منه على قائمة التراث العالمي.</p><div class="cta-row"><a class="btn subtle" href="/saint-charbel-trail" hreflang="en"><span class="enc-line">اسلك درب مار شربل <span class="enc-note">(بالإنجليزية)</span></span></a><a class="btn subtle" href="/bekaa-kafra" hreflang="en"><span class="enc-line">بقاعكفرا <span class="enc-note">(بالإنجليزية)</span></span></a><a class="btn subtle" href="/ar/annaya">زُر عنايا</a></div></div>
     <nav class="travel-chapters" aria-label="أماكن مار شربل"><a href="#meaning">لماذا يُسمّى الوادي المقدس؟</a><a href="#monasteries">أديرة الوادي</a><a href="#visiting">زيارة الوادي</a><a href="#faq">أسئلة شائعة</a></nav>
     <section class="section travel-section" id="meaning">
       <h2>لماذا يُسمّى الوادي المقدس؟</h2>
@@ -289,8 +315,8 @@
     <section class="section travel-section" id="charbel">
       <h2>مار شربل وقاديشا</h2>
       <div class="card story">
-        <p>وُلد مار شربل سنة ١٨٢٨ في <a href="/bekaa-kafra">بقاعكفرا</a>، عند أعالي الوادي قرب بشري، وترعرع في منطقة تشرف على فرع قنوبين. ثم تابع دعوته في دير سيدة ميفوق ودير مار مارون في عنايا، إلى الجنوب في قضاء جبيل. وتقع <a href="/saint-charbel-hermitage">محبسة القديسين بطرس وبولس</a>، حيث عاش لاحقًا، على تل فوق دير عنايا؛ وهي ليست داخل وادي قاديشا.</p>
-        <p>مار شربل ابن للتقليد النسكي الماروني الذي حافظت عليه مغاور الوادي ودياره. يربط <a href="/saint-charbel-trail">درب مار شربل</a> بعض الأماكن المرتبطة بحياته، ويمكن قراءة مراحل سيرته في <a href="/ar/biography">صفحة تاريخه</a>.</p>
+        <p>وُلد مار شربل سنة ١٨٢٨ في <a href="/bekaa-kafra" hreflang="en">بقاعكفرا<span class="enc-said"> (بالإنجليزية)</span></a><span aria-hidden="true" class="enc-sign"> EN</span>، عند أعالي الوادي قرب بشري، وترعرع في منطقة تشرف على فرع قنوبين. ثم تابع دعوته في دير سيدة ميفوق ودير مار مارون في عنايا، إلى الجنوب في قضاء جبيل. وتقع <a href="/saint-charbel-hermitage" hreflang="en">محبسة القديسين بطرس وبولس<span class="enc-said"> (بالإنجليزية)</span></a><span aria-hidden="true" class="enc-sign"> EN</span>، حيث عاش لاحقًا، على تل فوق دير عنايا؛ وهي ليست داخل وادي قاديشا.</p>
+        <p>مار شربل ابن للتقليد النسكي الماروني الذي حافظت عليه مغاور الوادي ودياره. يربط <a href="/saint-charbel-trail" hreflang="en">درب مار شربل<span class="enc-said"> (بالإنجليزية)</span></a><span aria-hidden="true" class="enc-sign"> EN</span> بعض الأماكن المرتبطة بحياته، ويمكن قراءة مراحل سيرته في <a href="/ar/biography">صفحة تاريخه</a>.</p>
       </div>
     </section>
 
@@ -298,7 +324,7 @@
       <h2>وادي قاديشا على قائمة التراث العالمي</h2>
       <div class="card story">
         <p>أدرجت اليونسكو الموقع سنة ١٩٩٨ باسم «وادي قاديشا (الوادي المقدس) وحرش أرز الرب» تحت الرقم ٨٥٠ وبحسب المعيارين الثقافيين (iii) و(iv). وتصفه بأنه من أهم مواقع التجمّعات الرهبانية المسيحية المبكرة، حيث تشهد المغاور والأديرة والمصاطب الزراعية على نمط عيش متواصل منذ القرون الأولى للمسيحية.</p>
-        <p>يجمع هذا الموقع وادي الأديرة أسفل الجبل وأرز الرب في أعاليه، وتجاوره <a href="/bekaa-kafra">مسقط رأس مار شربل</a> في بقاعكفرا. مسقط رأسه قريب في المنطقة الجبلية نفسها، لكنه ليس موقعًا ثالثًا مدرجًا ضمن هذا التسجيل في قائمة التراث العالمي. وتختلف مدة التنقل بحسب الطريق والظروف.</p>
+        <p>يجمع هذا الموقع وادي الأديرة أسفل الجبل وأرز الرب في أعاليه، وتجاوره <a href="/bekaa-kafra" hreflang="en">مسقط رأس مار شربل<span class="enc-said"> (بالإنجليزية)</span></a><span aria-hidden="true" class="enc-sign"> EN</span> في بقاعكفرا. مسقط رأسه قريب في المنطقة الجبلية نفسها، لكنه ليس موقعًا ثالثًا مدرجًا ضمن هذا التسجيل في قائمة التراث العالمي. وتختلف مدة التنقل بحسب الطريق والظروف.</p>
       </div>
     </section>
 
@@ -306,7 +332,7 @@
       <h2>زيارة الوادي</h2>
       <div class="card story">
         <p>بلدتان مناسبتان للانطلاق: <strong>بشري</strong> لجهة قنوبين، و<strong>إهدن</strong> لجهة قزحيا. تستغرق الرحلة بالسيارة من بيروت إلى الجبل عادةً نحو ساعتين، وقد تتغيّر المدة بحسب الطريق والطقس. يمكن الوصول بالسيارة إلى قزحيا، أما قنوبين فتتطلب النزول سيرًا في دروب شديدة الانحدار أو عبر الطريق الضيقة. يزهر الوادي في الربيع ويهدأ في الخريف، وقد تُغلق الثلوج الطرق المرتفعة شتاءً.</p>
-        <p>هذه أديرة مأهولة وليست متاحف: ارتدِ لباسًا مناسبًا، وخفّض صوتك، واتبع إرشادات القائمين عليها. يمكنك أن تجمع الوادي وأرز الرب وبقاعكفرا في يوم واحد إذا سمحت ظروف التنقل؛ وتخصّص يومًا آخر لزيارة <a href="/ar/annaya">عنايا وضريح مار شربل</a>. ولرؤية مواقع أخرى، راجع <a href="/saint-charbel-places-lebanon">دليل أماكن مار شربل في لبنان</a>.</p>
+        <p>هذه أديرة مأهولة وليست متاحف: ارتدِ لباسًا مناسبًا، وخفّض صوتك، واتبع إرشادات القائمين عليها. يمكنك أن تجمع الوادي وأرز الرب وبقاعكفرا في يوم واحد إذا سمحت ظروف التنقل؛ وتخصّص يومًا آخر لزيارة <a href="/ar/annaya">عنايا وضريح مار شربل</a>. ولرؤية مواقع أخرى، راجع <a href="/saint-charbel-places-lebanon" hreflang="en">دليل أماكن مار شربل في لبنان<span class="enc-said"> (بالإنجليزية)</span></a><span aria-hidden="true" class="enc-sign"> EN</span>.</p>
       </div>
     </section>
 
@@ -322,7 +348,7 @@
         <h3>هل قاديشا هي وادي قنوبين؟</h3>
         <p>قنوبين أحد الفرعين الرئيسيين لوادي قاديشا، وكان فيه مقر البطاركة بين سنتَي ١٤٤٠ و١٨٢٣. الفرع الآخر هو قزحيا تحت إهدن. ويشكّل الفرعان معًا الوادي المقدس.</p>
         <h3>ما صلة مار شربل بوادي قاديشا؟</h3>
-        <p>وُلد في بقاعكفرا قرب بشري على مشارف وادي قاديشا. أما محبسته اللاحقة في عنايا إلى الجنوب، وليست داخل الوادي. تأثّر بالتقليد النسكي الذي حفظه الوادي، ويربط <a href="/saint-charbel-trail">درب مار شربل</a> أماكن من حياته.</p>
+        <p>وُلد في بقاعكفرا قرب بشري على مشارف وادي قاديشا. أما محبسته اللاحقة في عنايا إلى الجنوب، وليست داخل الوادي. تأثّر بالتقليد النسكي الذي حفظه الوادي، ويربط <a href="/saint-charbel-trail" hreflang="en">درب مار شربل<span class="enc-said"> (بالإنجليزية)</span></a><span aria-hidden="true" class="enc-sign"> EN</span> أماكن من حياته.</p>
         <h3>كيف أصل إلى وادي قاديشا من بيروت؟</h3>
         <p>اذهب برًّا إلى بشري أو إهدن في شمال لبنان. تنحدر دروب من بشري إلى قنوبين، بينما يؤدي طريق من جهة إهدن إلى قزحيا. احسب وقتًا إضافيًا بحسب الطقس وحالة الطريق.</p>
       </div>
@@ -343,11 +369,21 @@
 
   <footer class="footer">
     <div class="site-shell">وادي قاديشا. الكاتب: الرجاء الصلاة من أجل الشخص الذي أنشأ هذا الموقع.</div>
+<!-- i18n-locale-nav:start -->
+<div class="site-shell">
+<nav aria-label="اختر اللغة" class="locale-nav locale-fallback" data-i18n-generated="" data-locale-fallback=""><a dir="ltr" href="https://marsharbel.com/qadisha-valley" hreflang="en" lang="en">English</a> <span aria-hidden="true">-</span> <a aria-current="page" dir="rtl" href="https://marsharbel.com/ar/qadisha-valley" hreflang="ar" lang="ar">العربية</a> <span aria-hidden="true">-</span> <a aria-disabled="true" dir="ltr" hreflang="fr" lang="fr" tabindex="-1">Français (قيد المراجعة)</a> <span aria-hidden="true">-</span> <a aria-disabled="true" dir="ltr" hreflang="es" lang="es" tabindex="-1">Español (قيد المراجعة)</a> <span aria-hidden="true">-</span> <a aria-disabled="true" dir="ltr" hreflang="pt" lang="pt" tabindex="-1">Português (قيد المراجعة)</a> <span aria-hidden="true">-</span> <a aria-disabled="true" dir="ltr" hreflang="it" lang="it" tabindex="-1">Italiano (قيد المراجعة)</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/de/qadisha-valley" hreflang="de" lang="de">Deutsch</a> <span aria-hidden="true">-</span> <a aria-disabled="true" dir="ltr" hreflang="pl" lang="pl" tabindex="-1">Polski (قيد المراجعة)</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/ru/qadisha-valley" hreflang="ru" lang="ru">Русский</a> <span aria-hidden="true">-</span> <a aria-disabled="true" dir="ltr" hreflang="hi" lang="hi" tabindex="-1">हिन्दी (قيد المراجعة)</a> <span aria-hidden="true">-</span> <a aria-disabled="true" dir="ltr" hreflang="th" lang="th" tabindex="-1">ไทย (قيد المراجعة)</a> <span aria-hidden="true">-</span> <a aria-disabled="true" dir="ltr" hreflang="zh-Hans" lang="zh-Hans" tabindex="-1">简体中文 (قيد المراجعة)</a>
+<span class="sc-language-helper">بعض ترجمات هذه الصفحة قيد المراجعة.</span></nav>
+</div>
+<!-- i18n-locale-nav:end -->
   </footer>
 
   <script defer src="/app.js"></script>
   <script defer src="/locale-routes.js"></script>
   <script defer src="/translate.js?v=20260922-1"></script>
   <script src="/nav.js?v=20260922-1" defer></script>
+<script defer src="/same-page-manifest.js"></script>
+<script defer src="/same-page-copy.js"></script>
+<script defer src="/same-page-resolver.js"></script>
+<script defer src="/same-page-switcher.js"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@ test('gallery historic photograph is credited, opens, and wraps to the first ima
   expect(captionBox.y + captionBox.height).toBeLessThanOrEqual(page.viewportSize().height);
   await expect(page.locator('#lightbox-image')).toHaveAttribute('src', /\/?media\/annaya\/charbel-historic-photo\.webp$/);
   await page.locator('#lightbox-next').click();
-  await expect(page.locator('#lightbox-caption')).toContainText('An artistic rendition of that moment - not a photograph');
+  await expect(page.locator('#lightbox-caption')).toContainText('This artistic rendition reflects his personal account, not independent verification or a photograph');
   await expect(page.locator('#lightbox-caption')).toContainText('AI transformation');
   await expect(page.locator('#lightbox-image')).toHaveAttribute('src', /gallery\/charbel-rendition-01-faithful\.webp\?v=20261002-dark-beard-3$/);
   await expect(page.locator('#gallery-lightbox')).toHaveCSS('background-color', 'rgb(4, 8, 12)');
@@ -26,6 +26,10 @@ test('gallery historic photograph is credited, opens, and wraps to the first ima
   await expect(page.locator('#lightbox-image')).toHaveAttribute('src', /gallery\/charbel-window-rendition\.webp\?v=20261002-dark-beard-3$/);
   await page.locator('#lightbox-next').click();
   await expect(page.locator('#lightbox-image')).toHaveAttribute('src', /\/?gallery\/user-link-1\.jpg$/);
+  // Every picture says what it is, in the large view too. The portrait is no photograph from his lifetime.
+  await expect(page.locator('#lightbox-caption')).toContainText('May 8, 1950');
+  await expect(page.locator('.gallery-card figcaption')).toHaveCount(9);
+  await expect(page.locator('main')).not.toContainText(/historic (photograph|image)|taken before 1898/i);
   await page.locator('#lightbox-prev').click();
   await expect(page.locator('#lightbox-image')).toHaveAttribute('src', /gallery\/charbel-window-rendition\.webp\?v=20261002-dark-beard-3$/);
   await page.keyboard.press('Escape');

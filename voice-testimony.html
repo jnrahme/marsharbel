@@ -3,19 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <!-- Google tag (gtag.js) -->
-  <script>
-  (function () {
-    if (location.hostname !== 'marsharbel.com' && location.hostname !== 'www.marsharbel.com') return;
-    var tag = document.createElement('script');
-    tag.async = true;
-    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-CJX1M0VFKP';
-    document.head.appendChild(tag);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', 'G-CJX1M0VFKP');
-  })();
-</script>
+  <script defer src="/analytics-init.js"></script>
   <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ar_AR" />
     <meta property="og:locale:alternate" content="es_ES" />
@@ -26,25 +14,25 @@
     <meta property="og:locale:alternate" content="pl_PL" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saint Charbel's Recorded Voice | Sacred Testimony</title>
-  <meta name="description" content="Submit a Saint Charbel voice testimony and share your story of prayer, healing, gratitude, and spiritual transformation." />
+  <meta name="description" content="Saint Charbel's recorded voice: listen to the recording, read the Arabic transcript and the English transcript, and follow the full capture with its times." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <link rel="canonical" href="https://marsharbel.com/voice-testimony" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Saint Charbel" />
   <meta property="og:title" content="Saint Charbel's Recorded Voice | Sacred Testimony" />
-  <meta property="og:description" content="Submit a Saint Charbel voice testimony and share your story of prayer, healing, gratitude, and spiritual transformation." />
+  <meta property="og:description" content="Saint Charbel's recorded voice: listen to the recording, read the Arabic transcript and the English transcript, and follow the full capture with its times." />
   <meta property="og:url" content="https://marsharbel.com/voice-testimony" />
   <meta property="og:image" content="https://marsharbel.com/saint-charbel.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Saint Charbel's Recorded Voice | Sacred Testimony" />
-  <meta name="twitter:description" content="Submit a Saint Charbel voice testimony and share your story of prayer, healing, gratitude, and spiritual transformation." />
+  <meta name="twitter:description" content="Saint Charbel's recorded voice: listen to the recording, read the Arabic transcript and the English transcript, and follow the full capture with its times." />
   <meta name="twitter:image" content="https://marsharbel.com/saint-charbel.jpg" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Saint Charbel's Recorded Voice | Sacred Testimony",
-  "description": "Submit a Saint Charbel voice testimony and share your story of prayer, healing, gratitude, and spiritual transformation.",
+  "description": "Saint Charbel's recorded voice: listen to the recording, read the Arabic transcript and the English transcript, and follow the full capture with its times.",
   "url": "https://marsharbel.com/voice-testimony",
   "isPartOf": {
     "@type": "WebSite",
@@ -96,7 +84,9 @@
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/voice-testimony" />
   <link rel="alternate" hreflang="en" href="https://marsharbel.com/voice-testimony" />
+  <link rel="alternate" hreflang="ar" href="https://marsharbel.com/ar/voice-testimony" />
   <!-- hreflang:end -->
+<link id="sc-language-css" rel="stylesheet" href="/same-page-switcher.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -109,9 +99,9 @@
       <nav class="links" aria-label="Primary">
         <a href="./">Home</a>
         <div class="nav-group">
-        <a class="nav-parent" href="./stories" aria-haspopup="true" aria-expanded="false">Story<span class="nav-chev" aria-hidden="true"></span></a>
+        <a class="nav-parent" href="./saint-charbel-encyclopedia" aria-haspopup="true" aria-expanded="false">Legacy<span class="nav-chev" aria-hidden="true"></span></a>
         <div class="nav-sub">
-        <a href="./stories">Saint Storybooks</a>
+        <a href="./saint-charbel-encyclopedia">Saint Charbel Encyclopedia</a>
         <a href="./history">Full History</a>
         </div></div>
         <div class="nav-group">
@@ -119,11 +109,15 @@
         <div class="nav-sub">
         <a href="./miracles/">Miracles & Reports</a>
         <a href="./miracles/eucharistic/">Eucharistic Miracles</a>
-        <a href="./news">Latest News</a>
         <a href="./testimonies">Letters</a>
         <a class="active" href="./voice-testimony" aria-current="page">Voice Testimony</a>
         </div></div>
+        <div class="nav-group">
+        <a class="nav-parent" href="./saints" aria-haspopup="true" aria-expanded="false">Saints<span class="nav-chev" aria-hidden="true"></span></a>
+        <div class="nav-sub">
         <a href="./saints">Saints</a>
+        <a href="./stories">Children's Books</a>
+        </div></div>
         <div class="nav-group">
         <a class="nav-parent" href="./prayer-library" aria-haspopup="true" aria-expanded="false">Prayer<span class="nav-chev" aria-hidden="true"></span></a>
         <div class="nav-sub">
@@ -147,8 +141,9 @@
         <a href="./become-like-charbel">Become Like Him</a>
         </div></div>
         <div class="nav-group">
-        <a class="nav-parent" href="./visit-annaya" aria-haspopup="true" aria-expanded="false">Travel<span class="nav-chev" aria-hidden="true"></span></a>
+        <a class="nav-parent" href="./travel" aria-haspopup="true" aria-expanded="false">Travel<span class="nav-chev" aria-hidden="true"></span></a>
         <div class="nav-sub">
+        <a href="./travel">Travel</a>
         <a href="./visit-annaya">Visiting Annaya</a>
         <a href="./annaya-tour">Annaya Online Tour</a>
         <a href="./bekaa-kafra">Bekaa Kafra</a>
@@ -162,12 +157,21 @@
         <a href="./saint-charbel-hermitage">The Hermitage</a>
         <a href="./saint-charbel-trail">Saint Charbel Trail</a>
         </div></div>
+        <a href="./news">News</a>
+        <div class="nav-group">
+        <a class="nav-parent" href="./music" aria-haspopup="true" aria-expanded="false">Media<span class="nav-chev" aria-hidden="true"></span></a>
+        <div class="nav-sub">
+        <a href="./music">Music</a>
+        <a href="./videos">Video</a>
         <a href="./gallery">Gallery</a>
+        </div></div>
+        <a href="./store">Store</a>
         </nav>
       <div class="lang-switcher-slot" aria-hidden="true"></div>
     </div>
   </header>
 
+  <noscript><nav class="sc-static-language" aria-label="Language"><a href="https://marsharbel.com/ar/voice-testimony" hreflang="ar" lang="ar" dir="rtl">العربية</a></nav></noscript>
   <main id="main-content" class="site-shell" tabindex="-1">
     <section class="hero">
       <span class="kicker">Sacred Testimony</span>
@@ -186,8 +190,8 @@
     <nav class="transcript-toc" aria-label="Page sections">
       <a href="voice-testimony#listen">Listen</a>
       <a href="voice-testimony#how-to-receive">How To Receive</a>
-      <a href="voice-testimony#transcript-publishing">Publishing Draft</a>
-      <a href="voice-testimony#transcript-raw">Full Capture (Raw)</a>
+      <a href="voice-testimony#transcript-publishing">Transcript</a>
+      <a href="voice-testimony#transcript-raw">Full Capture</a>
     </nav>
 
     <section id="listen" class="section">
@@ -201,7 +205,7 @@
           <p>Unable to play in this browser. <a class="btn subtle" href="media/charbel-voice.mp4" download>Download to listen (MP4)</a></p>
         </div>
         <p class="section-sub" style="margin-top:0.9rem;">
-          <a href="#transcript-publishing">Read the transcript of this recording</a> (no timed captions yet).
+          <a href="#transcript-publishing" style="color:var(--theme-ink-soft)">Read the transcript of this recording</a> (no timed captions yet).
         </p>
         <p class="section-sub" style="margin-top:0.9rem;">
           Suggested prayer use: listen slowly, pause after key lines, pray one Our Father, then one decade of the Rosary.
@@ -220,12 +224,12 @@
     </section>
 
     <section id="transcript-publishing" class="section">
-      <h2>Transcript (Publishing Draft)</h2>
-      <p class="section-sub">Conservative editorial pass: clear lines are preserved, uncertain audio is explicitly marked as <strong>[غير واضح]</strong> / <strong>[unclear]</strong>.</p>
+      <h2>Transcript</h2>
+      <p class="section-sub">Clear lines are preserved, and uncertain audio is explicitly marked as <strong>[غير واضح]</strong> / <strong>[unclear]</strong>.</p>
       <div class="grid-2">
         <article class="card transcript-card">
-          <h3>Arabic (Publishing Draft - Conservative)</h3>
-          <div id="transcript-ar" class="transcript-body" role="region" aria-label="Arabic transcript" tabindex="0">الله يبارككم ويقدّسكم.
+          <h3>Arabic</h3>
+          <div id="transcript-ar" class="transcript-body" role="region" aria-label="Arabic transcript" tabindex="0" lang="ar" dir="rtl">الله يبارككم ويقدّسكم.
 نعمة الله... نعمة الله... حياة لكم.
 
 [غير واضح: عبارة غير مكتملة عن القلوب/الرب]
@@ -273,8 +277,8 @@
           </div>
         </article>
         <article class="card transcript-card">
-          <h3>English (Faithful Draft - Conservative)</h3>
-          <div id="transcript-en" class="transcript-body" role="region" aria-label="English transcript" tabindex="0">May God bless you and sanctify you.
+          <h3>English</h3>
+          <div id="transcript-en" class="transcript-body" role="region" aria-label="English transcript" tabindex="0" lang="en" dir="ltr">May God bless you and sanctify you.
 God's grace... God's grace... life for you.
 
 [unclear: incomplete phrase about hearts/the Lord]
@@ -326,11 +330,11 @@ Our hearts are filled with God's grace.</div>
     </section>
 
     <section id="transcript-raw" class="section">
-      <h2>Full Capture (Raw, Timestamped)</h2>
-      <p class="section-sub">This section shows the complete automatic capture timeline from the recording without editorial trimming. It is intentionally raw.</p>
+      <h2>Full Capture (Timestamped)</h2>
+      <p class="section-sub">This section shows the complete automatic capture timeline from the recording without editorial trimming.</p>
       <article class="card transcript-card">
         <h3>Arabic Full Capture - All Recognized Segments</h3>
-        <div id="voice-full" class="transcript-body" role="region" aria-label="Full capture transcript" tabindex="0">Loading full capture transcript...</div>
+        <div id="voice-full" class="transcript-body" role="region" aria-label="Full capture transcript" tabindex="0" lang="ar" dir="rtl">Loading full capture transcript...</div>
         <div class="transcript-read-aloud-row">
           <button class="transcript-copy-btn" type="button" data-target="voice-full">Copy Transcript</button>
         </div>
@@ -339,7 +343,7 @@ Our hearts are filled with God's grace.</div>
   </main>
 
   <footer class="footer">
-    <div class="site-shell">Prepared with care from the recorded audio. Final ecclesial proofreading is recommended before print publication. Author: Please pray for the person who made this website.</div>
+    <div class="site-shell">Prepared with care from the recorded audio. Author: Please pray for the person who made this website.</div>
   </footer>
   <script>
     (() => {
@@ -353,8 +357,11 @@ Our hearts are filled with God's grace.</div>
     })();
   </script>
   <script>
-    fetch('./transcripts/charbel-testimony-ar-fullcapture-v3.txt')
-      .then(r => r.text())
+    fetch('/transcripts/charbel-testimony-ar-fullcapture-v3.txt')
+      .then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      })
       .then(t => {
         const el = document.getElementById('voice-full');
         if (!t || !t.trim()) {
@@ -524,19 +531,13 @@ Our hearts are filled with God's grace.</div>
         const targetId = btn.getAttribute('data-target');
         const el = document.getElementById(targetId);
         if (!el) return;
-        const text = el.textContent;
-        try {
-          await navigator.clipboard.writeText(text);
-          btn.textContent = 'Copied!';
-          btn.classList.add('is-copied');
-          setTimeout(() => {
-            btn.textContent = 'Copy Transcript';
-            btn.classList.remove('is-copied');
-          }, 2000);
-        } catch (_) {
-          btn.textContent = 'Copy failed';
-          setTimeout(() => { btn.textContent = 'Copy Transcript'; }, 2000);
-        }
+        // The Arabic page has the same script: the button keeps its own words and gets a sign.
+        const label = btn.dataset.label || (btn.dataset.label = btn.textContent);
+        const copied = await navigator.clipboard.writeText(el.textContent).then(() => true, () => false);
+        btn.textContent = `${label} ${copied ? '✓' : '✕'}`;
+        btn.classList.toggle('is-copied', copied);
+        clearTimeout(Number(btn.dataset.timer));
+        btn.dataset.timer = setTimeout(() => { btn.textContent = label; btn.classList.remove('is-copied'); }, 2000);
       });
     });
   </script>
@@ -544,5 +545,9 @@ Our hearts are filled with God's grace.</div>
   <script defer src="/locale-routes.js"></script>
   <script defer src="translate.js?v=20260922-1"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
+<script defer src="/same-page-manifest.js"></script>
+<script defer src="/same-page-copy.js"></script>
+<script defer src="/same-page-resolver.js"></script>
+<script defer src="/same-page-switcher.js"></script>
 </body>
 </html>

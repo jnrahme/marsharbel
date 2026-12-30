@@ -1,0 +1,57 @@
+{
+  "book": "nicholas",
+  "attempts": 13,
+  "status": "FINAL_ORIGINAL_ART_INDEPENDENT_PASS; READER_AND_USER_LISTEN_PENDING",
+  "plates": [
+    {
+      "page": 1,
+      "sha256": "eed843c9cbbc7eddf40ad0721ca552f723230b04e05430a3d5b1e844f856cef0",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    },
+    {
+      "page": 2,
+      "sha256": "749b681b4a8cffdbc3815aab74d1eee8fa002fa17a4aa3f22867f6cf37127fcf",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    },
+    {
+      "page": 3,
+      "sha256": "c603dfcb3e6775fdd71178ffabeb337a8925b2d61617e5dc16815e9762658c6a",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    },
+    {
+      "page": 4,
+      "sha256": "9e2849b8832a32fc3008241a470c7a1916731831e9339189d666800c625413ca",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    },
+    {
+      "page": 5,
+      "sha256": "90698c07b446604ce8b9b9fa335f774b79dce919f5257599290107eb8051d178",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    },
+    {
+      "page": 6,
+      "sha256": "25fe45cdd5d78c45979daafaddb2c12ba10ed073b7e6a09b0083d461f18fbf97",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    },
+    {
+      "page": 7,
+      "sha256": "ab4ff34e3ad6b9cd600c7e73659ed31f0f6c36a1a1b95d64ba1aed1775011668",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    },
+    {
+      "page": 8,
+      "sha256": "0be3c6af5001a56a42294f38a0a8eb1615cd86959cfbf5e9dbe4e2b3e3588dc3",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    },
+    {
+      "page": 9,
+      "sha256": "159e207fbc5336425e34022403b19ad4d1370d937c05fa414fda33869df3ea82",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    },
+    {
+      "page": 10,
+      "sha256": "d13e59974bce4fc6d1e9734e67ba7a3fbf0ee6965b01c7cf16b4e978fecbb581",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    }
+  ]
+}

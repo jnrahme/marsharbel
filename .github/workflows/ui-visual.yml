@@ -1,0 +1,82 @@
+name: UI visual diff (advisory)
+
+# The path filter is an in-job diff now. A path-skipped workflow never
+# reports, so the check would stay Pending if it were required. When no
+# visual file changed, the second checkout and the image are skipped and
+# this job exits 0.
+
+on:
+  pull_request:
+    branches: [stage]
+  merge_group:
+    types: [checks_requested]
+    branches:
+      - stage
+  workflow_dispatch:
+
+concurrency:
+  group: ui-visual-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  ui-visual:
+    name: UI visual diff (advisory)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      UI_PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+    steps:
+      - name: Checkout pull request head
+        continue-on-error: true
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          path: head
+          fetch-depth: 1
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Decide whether visual files changed
+        id: changes
+        continue-on-error: true
+        working-directory: head
+        env:
+          UI_WORKFLOW: ui-visual
+          UI_EVENT: ${{ github.event_name }}
+          UI_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: python3 scripts/ci/ui_changed_files.py
+
+      - name: Checkout pull request base
+        if: steps.changes.outcome != 'success' || steps.changes.outputs.relevant == 'true'
+        continue-on-error: true
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          path: base
+          fetch-depth: 1
+          ref: ${{ steps.changes.outputs.base_sha }}
+
+      - name: Compare head against base snapshots
+        id: compare
+        if: steps.changes.outcome != 'success' || steps.changes.outputs.relevant == 'true'
+        continue-on-error: true
+        run: bash head/scripts/ci/ui_visual_advisory.sh
+
+      - name: Upload expected, actual, and diff images
+        if: steps.compare.outcome == 'success' || steps.compare.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ui-visual-diff
+          if-no-files-found: ignore
+          path: |
+            head/tests-ui/visual.spec.js-snapshots/
+            head/test-results/**/*-actual.png
+            head/test-results/**/*-diff.png
+            head/output/ui-visual/
+
+      - name: Advisory result
+        if: always()
+        run: echo "UI visual diff is advisory; findings are warnings and this job exits 0."

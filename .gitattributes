@@ -1,0 +1,25 @@
+# Derived files written by .github/workflows/post-merge-regen.yml and the
+# generators it runs (sitemap_lastmod.py, build_feeds.py,
+# build-media-sitemaps.py, scripts/ci/regen_shared_derived.sh).
+# linguist-generated collapses them in pull request diffs.
+#
+# No merge driver. These are rewritten documents (XML sitemaps, one JSON
+# value, or a single JavaScript assignment). union merge is for append-only
+# lists and would corrupt them. HTML pages are not listed: build-same-page-control.py
+# injects the language control into source pages, and those pages are the content.
+# search-index/labels.json is hand-authored; the search-index builder checks it
+# and does not write it.
+
+sitemap.xml linguist-generated=true
+feed.xml linguist-generated=true
+sitemap-images.xml linguist-generated=true
+sitemap-video.xml linguist-generated=true
+same-page-manifest.js linguist-generated=true
+same-page-copy.js linguist-generated=true
+locales/en/saint-of-the-day-master-bindings.json linguist-generated=true
+locales/*/saint-of-the-day-master-copy.json linguist-generated=true
+locales/en/home-bindings.json linguist-generated=true
+locales/*/home-copy.json linguist-generated=true
+locales/en/saint-of-day-copy.json linguist-generated=true
+search-index/*.json linguist-generated=true
+search-index/labels.json linguist-generated=false

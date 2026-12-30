@@ -1,0 +1,14 @@
+{
+  "copy": {
+    "heading": "Unsere Sponsoren",
+    "role": "Hauptsponsor",
+    "footer": "Hauptsponsor: AISWARM.cloud",
+    "aiswarm.thanks": "Wir danken AISWARM.cloud, dem Hauptsponsor dieser Website.",
+    "aiswarm.description": "AISWARM entwickelt KI-Systeme für kleine und mittlere Unternehmen. Sie verbinden die bereits genutzten Programme, automatisieren Routineaufgaben und zeigen aktuelle Daten auf einer gemeinsamen Übersicht an.",
+    "aiswarm.visit": "AISWARM.cloud besuchen",
+    "contact": "Sponsoring für diese Website anfragen",
+    "photoAlt": "Das KI-Betriebssystem von AISWARM verbindet Vertrieb, Marketing, Finanzen und weitere Unternehmensbereiche.",
+    "logoAlt": "AISWARM.cloud",
+    "aiswarm.summary": "KI-Systeme für kleine und mittlere Unternehmen"
+  }
+}

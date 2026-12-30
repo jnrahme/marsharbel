@@ -1,0 +1,48 @@
+{
+  "silence": "Um momento de silêncio",
+  "stop": "Parar",
+  "done": "Terminou o tempo de silêncio.",
+  "amen": "Amém.",
+  "source": "Devoção original de marsharbel.com, um site independente. Esta oração não é oficial.",
+  "novena": "Rezar a novena de São Charbel",
+  "instruction": "Acenda. Escaneie. Reze.",
+  "minute": "1 min",
+  "three": "3 min",
+  "five": "5 min",
+  "language": "Idioma",
+  "charbel": {
+    "name": "São Charbel",
+    "line": "Na quietude",
+    "prayer": "São Charbel, rogai por mim. Quando os meus pensamentos se atropelam, ajudai-me a abrir espaço para a voz de Deus.",
+    "reflection": "O que posso deixar de lado por um instante?",
+    "alt": "Um eremita de costas, ajoelhado sob uma árvore"
+  },
+  "michael": {
+    "name": "São Miguel",
+    "line": "Coragem para ficar firme",
+    "prayer": "São Miguel, ficai ao meu lado quando eu sentir medo. Pedi a Deus que me dê coragem para defender quem está só.",
+    "reflection": "Quem precisa de mim ao seu lado hoje?",
+    "alt": "Miguel ajoelhado com a espada"
+  },
+  "mary": {
+    "name": "Nossa Senhora",
+    "line": "Perto de Jesus",
+    "prayer": "Maria, abraçastes Jesus junto ao peito. Rogai pela criança em quem penso e por quem cuida dela.",
+    "reflection": "Lembre-se de uma criança pelo nome.",
+    "alt": "Maria com o menino Jesus nos braços"
+  },
+  "joseph": {
+    "name": "São José",
+    "line": "Mãos fiéis",
+    "prayer": "São José, trabalhastes com as mãos. Rogai para que eu trabalhe com paciência e partilhe com generosidade os frutos do meu trabalho.",
+    "reflection": "O trabalho de quem tornou meu dia mais fácil?",
+    "alt": "José e Jesus na bancada de carpintaria"
+  },
+  "heart": {
+    "name": "Sagrado Coração",
+    "line": "Amor sem limites",
+    "prayer": "Jesus, manso de coração, ensinai-me a escutar sem me defender. Dai-me a graça de tomar a iniciativa de pedir perdão.",
+    "reflection": "Recorde uma conversa que precisa de um novo começo.",
+    "alt": "Jesus aponta para o seu Sagrado Coração"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "comment": "Seeded from an offline Lychee 0.24.2 scan of site HTML on 2026-12-15. Each entry is a fragment or resource that check_seo.py and check_travel_routes.py do not already fail. A new entry is a regression. An entry that no longer reproduces must be removed. The list only shrinks.",
+  "findings": [
+    {
+      "file": "ar/saints.html",
+      "path": "/magdalene-story",
+      "fragment": "about-the-saint",
+      "kind": "fragment"
+    },
+    {
+      "file": "ar/saints.html",
+      "path": "/peter-story",
+      "fragment": "about-the-saint",
+      "kind": "fragment"
+    },
+    {
+      "file": "saints.html",
+      "path": "/magdalene-story",
+      "fragment": "about-the-saint",
+      "kind": "fragment"
+    },
+    {
+      "file": "saints.html",
+      "path": "/peter-story",
+      "fragment": "about-the-saint",
+      "kind": "fragment"
+    }
+  ]
+}

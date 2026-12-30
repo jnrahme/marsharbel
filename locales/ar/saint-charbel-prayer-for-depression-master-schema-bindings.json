@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "bindings": [
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/name",
+      "source": "Saint Charbel Prayer for Depression & Heavy Seasons",
+      "translation": "صلاة القديس شربل من أجل الاكتئاب والأوقات العصيبة"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/description",
+      "source": "A gentle prayer to Saint Charbel for depression and heavy seasons: the full text, a short version, how to pray when prayer feels impossible.",
+      "translation": "صلاة رقيقة إلى القديس شربل من أجل الاكتئاب والأوقات العصيبة: النص الكامل، وصيغة قصيرة، وكيف تصلّي حين تبدو الصلاة مستحيلة."
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/isPartOf/name",
+      "source": "Saint Charbel",
+      "translation": "القديس شربل"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/isPartOf/publisher/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/0/name",
+      "source": "Home",
+      "translation": "الرئيسية"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/1/name",
+      "source": "Prayer",
+      "translation": "الصلاة"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/2/name",
+      "source": "A Prayer to Saint Charbel for Depression and Heavy Seasons",
+      "translation": "صلاة إلى القديس شربل من أجل الاكتئاب والأوقات العصيبة"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/headline",
+      "source": "A Prayer to Saint Charbel for Depression and Heavy Seasons",
+      "translation": "صلاة إلى القديس شربل من أجل الاكتئاب والأوقات العصيبة"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/author/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/publisher/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/0/name",
+      "source": "Is there a Saint Charbel prayer for depression?",
+      "translation": "هل توجد صلاة إلى القديس شربل من أجل الاكتئاب؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/0/acceptedAnswer/text",
+      "source": "No historic text addresses depression by name, but people pray to Saint Charbel in heavy seasons because his own life held long darkness - solitude, cold, silence - with a light kept burning in it. This page offers an original prayer in that spirit.",
+      "translation": "لا يوجد نص تاريخي يخاطب الاكتئاب باسمه، لكن الناس يصلّون إلى القديس شربل في الأوقات العصيبة لأن حياته نفسها حملت ظلمة طويلة، عزلة وبردًا وصمتًا، وفيها نور أُبقي مشتعلًا. تقدّم هذه الصفحة صلاة أصلية على تلك الروح."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/1/name",
+      "source": "How do you pray when you are too depressed to pray?",
+      "translation": "كيف تصلّي حين يمنعك الاكتئاب من الصلاة؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/1/acceptedAnswer/text",
+      "source": "Lower the bar: one line counts. Pray with your body - a decade of the Rosary on your fingers, a candle lit - and let intercession carry the rest. Asking a saint to pray for you when you cannot is not a lesser prayer; it is the definition of one.",
+      "translation": "اخفض السقف: سطر واحد يُحتسب. صلِّ بجسدك، بيتًا من الوردية على أصابعك وشمعة مضاءة، ودع الشفاعة تحمل الباقي. أن تطلب من قديس أن يصلّي عنك حين لا تستطيع ليست صلاة أدنى، بل هو تعريف الصلاة."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/2/name",
+      "source": "Is depression a sign of weak faith?",
+      "translation": "هل الاكتئاب علامة إيمان ضعيف؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/2/acceptedAnswer/text",
+      "source": "No. Depression is an illness, not a spiritual failure. Faithful people across history - including saints - have known dark seasons. Please do not let shame keep you from a doctor or counselor; prayer and treatment work together.",
+      "translation": "لا. الاكتئاب مرض وليس فشلًا روحيًا. المؤمنون عبر التاريخ، ومنهم قديسون، عرفوا مواسم مظلمة. لا تدع الخجل يمنعك من طبيب أو مرشد؛ فالصلاة والعلاج يعملان معًا."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/3/name",
+      "source": "What is a short Saint Charbel prayer for hard days?",
+      "translation": "ما الصلاة القصيرة إلى القديس شربل للأيام الصعبة؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/3/acceptedAnswer/text",
+      "source": "'Saint Charbel, I cannot feel God today. You tend the lamp for me. Hold me up until the light comes back. Amen.'",
+      "translation": "'يا قديس شربل، لا أشعر بالله اليوم. اعتنِ أنت بالمصباح عني. احملني حتى يعود النور. آمين.'"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/4/name",
+      "source": "Can prayer cure depression?",
+      "translation": "هل تشفي الصلاة من الاكتئاب؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/4/acceptedAnswer/text",
+      "source": "Prayer is a real help - comfort, rhythm, meaning, and community - but it is not a cure and this site promises no outcomes. If the heaviness persists, professional care is the other half of the answer. Both matter.",
+      "translation": "الصلاة عون حقيقي: عزاء وإيقاع ومعنى وجماعة، لكنها ليست علاجًا، وهذا الموقع لا يعد بأي نتائج. إن طال الثقل، فالرعاية المهنية هي النصف الآخر من الجواب. كلاهما مهم."
+    }
+  ]
+}

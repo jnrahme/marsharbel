@@ -1,0 +1,107 @@
+{
+  "subjects": [
+    {
+      "id": "jesus",
+      "title": "subject.jesus",
+      "keywords": "keywords.jesus"
+    },
+    {
+      "id": "mary",
+      "title": "subject.mary",
+      "keywords": "keywords.mary"
+    },
+    {
+      "id": "saint-charbel",
+      "title": "subject.saint-charbel",
+      "keywords": "keywords.saint-charbel"
+    },
+    {
+      "id": "saint-rafqa",
+      "title": "subject.saint-rafqa",
+      "keywords": "keywords.saint-rafqa"
+    },
+    {
+      "id": "saint-nimatullah",
+      "title": "subject.saint-nimatullah",
+      "keywords": "keywords.saint-nimatullah"
+    },
+    {
+      "id": "photos",
+      "title": "subject.photos",
+      "keywords": "keywords.photos"
+    },
+    {
+      "id": "portraits",
+      "title": "subject.portraits",
+      "keywords": "keywords.portraits"
+    },
+    {
+      "id": "saint-marina",
+      "title": "subject.saint-marina",
+      "keywords": "keywords.saint-marina"
+    },
+    {
+      "id": "saint-maron",
+      "title": "subject.saint-maron",
+      "keywords": "keywords.saint-maron"
+    },
+    {
+      "id": "saint-aquilina",
+      "title": "subject.saint-aquilina",
+      "keywords": "keywords.saint-aquilina"
+    },
+    {
+      "id": "saint-barbara",
+      "title": "subject.saint-barbara",
+      "keywords": "keywords.saint-barbara"
+    },
+    {
+      "id": "john-maron",
+      "title": "subject.john-maron",
+      "keywords": "keywords.john-maron"
+    },
+    {
+      "id": "massabki",
+      "title": "subject.massabki",
+      "keywords": "keywords.massabki"
+    },
+    {
+      "id": "maronite",
+      "title": "subject.maronite",
+      "keywords": "keywords.maronite"
+    },
+    {
+      "id": "saint-michael",
+      "title": "subject.saint-michael"
+    },
+    {
+      "id": "saint-joseph",
+      "title": "subject.saint-joseph"
+    },
+    {
+      "id": "holy-family",
+      "title": "subject.holy-family"
+    },
+    {
+      "id": "lebanese-saints",
+      "title": "subject.lebanese-saints",
+      "keywords": "keywords.lebanese-saints"
+    },
+    {
+      "id": "other-saints",
+      "title": "subject.other-saints"
+    },
+    {
+      "id": "angels",
+      "title": "subject.angels"
+    },
+    {
+      "id": "holy-spirit",
+      "title": "subject.holy-spirit"
+    }
+  ],
+  "catalogues": [
+    "sacred-art",
+    "lebanese-saints"
+  ]
+}

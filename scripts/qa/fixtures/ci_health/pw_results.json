@@ -1,0 +1,103 @@
+{
+  "9001": {
+    "suites": [
+      {
+        "title": "travel equivalence",
+        "file": "tests-ui/travel-equivalence.spec.js",
+        "specs": [
+          {
+            "title": "pilgrimage-master de retains reviewed choices",
+            "file": "tests-ui/travel-equivalence.spec.js",
+            "tests": [
+              {
+                "projectName": "small-phone",
+                "status": "flaky"
+              },
+              {
+                "projectName": "small-phone",
+                "status": "expected"
+              }
+            ]
+          },
+          {
+            "title": "stable",
+            "tests": [
+              {
+                "projectName": "phone",
+                "status": "unexpected"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "9002": {
+    "suites": [
+      {
+        "title": "",
+        "suites": [
+          {
+            "title": "travel equivalence",
+            "file": "tests-ui/travel-equivalence.spec.js",
+            "specs": [
+              {
+                "title": "pilgrimage-master de retains reviewed choices",
+                "file": "tests-ui/travel-equivalence.spec.js",
+                "tests": [
+                  {
+                    "projectName": "small-phone",
+                    "status": "flaky"
+                  },
+                  {
+                    "projectName": "small-phone",
+                    "status": "expected"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "9003": {
+    "suites": [
+      {
+        "title": "travel equivalence",
+        "file": "tests-ui/travel-equivalence.spec.js",
+        "specs": [
+          {
+            "title": "pilgrimage-master de retains reviewed choices",
+            "file": "tests-ui/travel-equivalence.spec.js",
+            "tests": [
+              {
+                "projectName": "small-phone",
+                "status": "flaky"
+              },
+              {
+                "projectName": "small-phone",
+                "status": "expected"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "lucy",
+        "file": "tests-ui/lucy-story.spec.js",
+        "specs": [
+          {
+            "title": "page eight Read Aloud plays the corrected v3 recording",
+            "tests": [
+              {
+                "projectName": "wide-desktop",
+                "status": "flaky"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

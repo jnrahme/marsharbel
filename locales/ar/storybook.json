@@ -4,5 +4,12 @@
   "evidence": "الأدلة لهذه الصفحة",
   "disclosure": "السرد الصوتي بصوت مولّد مرخّص ترخيصًا مفتوحًا. الرسوم مشاهد تخيلية مركّبة وليست لقطات تاريخية.",
   "settingsShort": "الإعدادات",
-  "allStories": "جميع كتب قصص القديسين"
+  "allStories": "جميع كتب قصص القديسين",
+  "resumePrompt": "أتُكمل من الصفحة {page}؟",
+  "pausedLabel": "متوقّف مؤقتًا",
+  "deviceVoice": "صوت الجهاز",
+  "evidenceTypes": {
+    "documented": "موثّق",
+    "pastoral": "رعوي"
+  }
 }

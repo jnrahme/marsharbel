@@ -1,0 +1,26 @@
+{
+  "titles_yt": [
+    "Glorious Mysteries | Rosary with Scripture",
+    "The Glorious Mysteries | Weekly Rosary",
+    "Glorious Mysteries | Pray the Rosary"
+  ],
+  "tags": [
+    "rosary",
+    "glorious mysteries",
+    "prayer",
+    "Catholic",
+    "rosary with scripture",
+    "marsharbel"
+  ],
+  "thumb": {
+    "label": "GLORIOUS MYSTERIES",
+    "colors": [
+      "#241854",
+      "#DEB25C"
+    ],
+    "promise": "Pray the Rosary with Scripture"
+  },
+  "art_set_id": "glorious-standing",
+  "edition_profile": "weekly-v1",
+  "description_template_weekly": "description-template-weekly.txt"
+}

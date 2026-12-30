@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <!-- Google tag (gtag.js) -->
+  {{> analytics}}
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{copy store title}}</title>
+  <meta name="description" content="{{copy store description}}" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://marsharbel.com/store" />
+  {{> head-social "website" "{{copy store title}}" "{{copy store description}}" "https://marsharbel.com/store" "https://marsharbel.com/store-social.jpg" "{{copy store title}}" "{{copy store description}}" "https://marsharbel.com/store-social.jpg"}}
+  {{> ld-webpage "{{copy store title}}" "{{copy store description}}" "https://marsharbel.com/store" "Home" "https://marsharbel.com/" "{{copy store crumb}}" "https://marsharbel.com/store"}}
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{{copy store morning.picture}}" />
+  <link rel="icon" href="./favicon.ico" />
+  <link rel="preconnect" href="https://aca2dx-ts.myshopify.com" crossorigin />
+  {{> head-font-preloads}}
+  <link rel="stylesheet" href="./styles.css?v=20260922-1" />
+  <link rel="stylesheet" href="./store-rail.css?v=3" />
+  <link rel="stylesheet" href="./store.css?v=20261228-3" />
+  <link rel="stylesheet" href="./store-candles.css" />
+  <!-- hreflang:begin -->
+  <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/store" />
+  <link rel="alternate" hreflang="en" href="https://marsharbel.com/store" />
+  <!-- hreflang:end -->
+</head>
+<body class="store-page">
+  {{> skip-link}}
+  {{> header-open-8}}{{> primary-nav}}{{> header-close-1}}
+
+  <nav class="strip" aria-label="{{copy store strip.label}}">
+    <div class="strip-rooms">
+      <a href="#morning">{{copy store strip.morning}}</a>
+      <a href="#candlelight">{{copy store strip.candle}}</a>
+      <a href="#bench">{{copy store strip.forge}}</a>
+      <a href="#everything">{{copy store strip.all}}</a>
+      <a href="/art">{{copy store strip.art}}</a>
+    </div>
+    <button type="button" class="strip-tote" id="store-tote" data-tote data-fill="0" aria-haspopup="dialog" aria-label="{{copy store tote.none}}"><svg class="tote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.6 8.4h12.8l1.1 11.9h-15z"/><path d="M8.7 11.2V7.1a3.3 3.3 0 0 1 6.6 0v4.1"/></svg><span class="tote-count"></span></button>
+  </nav>
+  <div class="note" id="store-note" role="status"></div>
+
+  <main id="main-content" class="store" tabindex="-1">
+    <section class="room room-morning" id="morning" data-room="morning" data-collection="saint-charbel" aria-labelledby="opening-title">
+      <div class="room-stage">
+        <div class="room-words">
+          <p class="room-kicker">{{copy store strip.store}}</p>
+          <h1 class="room-title" id="opening-title">{{copy store opening.title}}</h1>
+          <p class="room-line">{{copy store opening.line}}</p>
+          <p class="room-step"><a class="step" href="#everything">{{copy store opening.button}}</a></p>
+        </div>
+        <div class="room-view">
+          <picture>
+            <source media="(min-aspect-ratio: 1/1)" srcset="./media/store/rooms/morning-l.webp" width="1920" height="1080" />
+            <img src="./media/store/rooms/morning-p.webp" width="1080" height="1440" alt="{{copy store morning.picture}}" fetchpriority="high" decoding="async" />
+          </picture>
+        </div>
+      </div>
+      <div class="room-list">
+        <p class="room-kicker">{{copy store morning.collection}}</p>
+        <h2 class="list-title" id="morning-title">{{copy store strip.morning}}</h2>
+        <p class="room-line">{{copy store morning.line}}</p>
+        <ul class="lines">
+          <li class="line" data-handle="saint-charbel-prayer-mug" data-kind="mug-white">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/saint-charbel-prayer-mug" rel="nofollow noopener"><span class="line-name">{{copy store piece.saint-charbel-prayer-mug.name}}</span> <span class="line-about">{{copy store piece.saint-charbel-prayer-mug.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="saint-charbel-organic-tote-bag" data-kind="tote">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/saint-charbel-organic-tote-bag" rel="nofollow noopener"><span class="line-name">{{copy store piece.saint-charbel-organic-tote-bag.name}}</span> <span class="line-about">{{copy store piece.saint-charbel-organic-tote-bag.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="saint-charbel-winter-chapel-mug" data-kind="mug-white">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/saint-charbel-winter-chapel-mug" rel="nofollow noopener"><span class="line-name">{{copy store piece.saint-charbel-winter-chapel-mug.name}}</span> <span class="line-about">{{copy store piece.saint-charbel-winter-chapel-mug.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="saint-charbel-classic-t-shirt-coming-soon" data-kind="shirt">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/saint-charbel-classic-t-shirt-coming-soon" rel="nofollow noopener"><span class="line-name">{{copy store piece.saint-charbel-classic-t-shirt-coming-soon.name}}</span> <span class="line-about">{{copy store piece.saint-charbel-classic-t-shirt-coming-soon.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="vespers" data-front="{{copy store vespers.front}}" data-back="{{copy store vespers.back}}" data-sorry="{{copy store vespers.sorry}}" data-tones="{{copy store vespers.tones}}" aria-labelledby="vespers-title">
+      <header>
+        <p class="room-kicker">{{copy store vespers.label}}</p>
+        <h2 class="store-title" id="vespers-title">{{copy store vespers.title}}</h2>
+        <p>{{copy store vespers.story}}</p>
+      </header>
+      <a data-preview="saint-charbel-and-the-angels-oversized-hoodie">
+        <img loading="lazy" width="900" height="900" src="./media/store/vespers/CharbelH.webp" alt="{{copy store vespers.saintAlt}}" />
+        <span>{{copy store vespers.saint}}</span>
+        <small>{{copy store vespers.hood}}</small>
+      </a>
+      <a data-preview="iron-sharpens-iron-boxy-tee">
+        <img loading="lazy" width="900" height="900" src="./media/store/vespers/IronT.webp" alt="{{copy store vespers.ironAlt}}" />
+        <span>{{copy store vespers.iron}}</span>
+        <small>{{copy store vespers.tee}}</small>
+      </a>
+      <a data-preview="be-still-boxy-tee">
+        <img loading="lazy" width="900" height="900" src="./media/store/vespers/StillT.webp" alt="{{copy store vespers.stillAlt}}" />
+        <span>{{copy store vespers.still}}</span>
+        <small>{{copy store vespers.tee}}</small>
+      </a>
+      <div class="rail-ui">
+        <div class="rail" tabindex="0" role="group" aria-labelledby="vespers-title" aria-describedby="rail-help"></div>
+        <div class="rail-name"><a class="rail-link"></a><p class="rail-tones"></p><p class="rail-sorry" hidden></p><p class="rail-told sr" aria-live="polite"></p></div>
+        <input class="rail-pick" type="range" min="0" max="10" value="0" step="1" aria-label="{{copy store vespers.pick}}" />
+        <div class="rail-controls">
+          <button class="rail-prev" aria-label="{{copy store vespers.prev}}">←</button>
+          <button class="rail-flip">{{copy store vespers.front}}</button>
+          <button class="rail-next" aria-label="{{copy store vespers.next}}">→</button>
+        </div>
+        <p id="rail-help">{{copy store vespers.help}}</p>
+      </div>
+      <template>
+        <div class="hanger" aria-hidden="true">
+          <div class="pivot">
+            <svg class="cedar" viewBox="0 0 400 110" fill="none" stroke-linecap="round">
+              <path d="M187 23a13 13 0 1 1 20 10Q200 38 200 45V59" stroke="#83512c" stroke-width="6"/>
+              <path d="M186 22a13 13 0 1 1 20 10Q199 37 199 44V59" stroke="#ffdba0" stroke-width="2"/>
+              <path d="M124 112Q128 102 185 60Q200 51 215 60Q272 102 276 112" stroke="#794022" stroke-width="16"/>
+              <path d="M124 108Q128 98 185 56Q200 47 215 56Q272 98 276 108" stroke="#ce8952" stroke-width="9"/>
+            </svg>
+            <img loading="lazy" width="800" height="800" alt=""/>
+            <img loading="lazy" width="800" height="800" alt=""/>
+          </div>
+        </div>
+      </template>
+    </section>
+
+    <section class="room room-candle" id="candlelight" data-room="candle" data-collection="jesus-mary" aria-labelledby="candle-title">
+      <div class="room-stage">
+        <div class="room-words">
+          <p class="room-kicker">{{copy store candle.collection}}</p>
+          <h2 class="room-title" id="candle-title">{{copy store strip.candle}}</h2>
+          <p class="room-line">{{copy store candle.line}}</p>
+          <a href="#candles" class="candle-jump">{{copy store candles.link}}</a>
+        </div>
+        <div class="room-view">
+          <picture>
+            <source media="(min-aspect-ratio: 1/1)" srcset="./media/store/rooms/candle-l.webp" width="1920" height="1080" />
+            <img src="./media/store/rooms/candle-p.webp" width="1080" height="1440" alt="{{copy store candle.picture}}" loading="lazy" decoding="async" />
+          </picture>
+        </div>
+      </div>
+      <div class="room-list">
+        <ul class="lines">
+          <li class="line" data-handle="ave-maria-mug" data-kind="mug-black">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/ave-maria-mug" rel="nofollow noopener"><span class="line-name">{{copy store piece.ave-maria-mug.name}}</span> <span class="line-about">{{copy store piece.ave-maria-mug.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="jesus-saves-mug" data-kind="mug-black">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/jesus-saves-mug" rel="nofollow noopener"><span class="line-name">{{copy store piece.jesus-saves-mug.name}}</span> <span class="line-about">{{copy store piece.jesus-saves-mug.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="ave-maria-tote-bag" data-kind="tote">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/ave-maria-tote-bag" rel="nofollow noopener"><span class="line-name">{{copy store piece.ave-maria-tote-bag.name}}</span> <span class="line-about">{{copy store piece.ave-maria-tote-bag.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="jesus-saves-tote-bag" data-kind="tote">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/jesus-saves-tote-bag" rel="nofollow noopener"><span class="line-name">{{copy store piece.jesus-saves-tote-bag.name}}</span> <span class="line-about">{{copy store piece.jesus-saves-tote-bag.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="pray-for-us-tumbler" data-kind="tumbler">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/pray-for-us-tumbler" rel="nofollow noopener"><span class="line-name">{{copy store piece.pray-for-us-tumbler.name}}</span> <span class="line-about">{{copy store piece.pray-for-us-tumbler.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="candles" aria-labelledby="candles-title">
+      <div class="candle-shelf" role="radiogroup" aria-labelledby="candles-title" aria-describedby="candles-choose">
+        <div class="candle-intro">
+          <p class="room-kicker">{{copy store candles.status}}</p>
+          <h2 id="candles-title">{{copy store candles.title}}</h2>
+          <p class="candle-story">{{copy store candles.story}}</p>
+        </div>
+        <p id="candles-choose">{{copy store candles.choose}}</p>
+        {{> candle-designs}}
+        <p class="candle-note">{{copy store candles.note}}</p>
+      </div>
+    </section>
+
+    <section class="room room-forge" id="bench" data-room="forge" data-collection="iron-sharpens-iron" aria-labelledby="forge-title">
+      <div class="room-stage">
+        <div class="room-words">
+          <p class="room-kicker">{{copy store forge.collection}}</p>
+          <h2 class="room-title" id="forge-title">{{copy store strip.forge}}</h2>
+          <p class="room-line">{{copy store forge.line}}</p>
+        </div>
+        <div class="room-view">
+          <picture>
+            <source media="(min-aspect-ratio: 1/1)" srcset="./media/store/rooms/forge-l.webp" width="1920" height="1080" />
+            <img src="./media/store/rooms/forge-p.webp" width="1080" height="1440" alt="{{copy store forge.picture}}" loading="lazy" decoding="async" />
+          </picture>
+        </div>
+      </div>
+      <div class="room-list">
+        <ul class="lines">
+          <li class="line" data-handle="iron-sharpens-iron-mug-black" data-kind="mug-black">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/iron-sharpens-iron-mug-black" rel="nofollow noopener"><span class="line-name">{{copy store piece.iron-sharpens-iron-mug-black.name}}</span> <span class="line-about">{{copy store piece.iron-sharpens-iron-mug-black.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="iron-sharpens-iron-mug-white" data-kind="mug-white">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/iron-sharpens-iron-mug-white" rel="nofollow noopener"><span class="line-name">{{copy store piece.iron-sharpens-iron-mug-white.name}}</span> <span class="line-about">{{copy store piece.iron-sharpens-iron-mug-white.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="iron-sharpens-iron-poster" data-kind="poster">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/iron-sharpens-iron-poster" rel="nofollow noopener"><span class="line-name">{{copy store piece.iron-sharpens-iron-poster.name}}</span> <span class="line-about">{{copy store piece.iron-sharpens-iron-poster.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="iron-sharpens-iron-sticker" data-kind="sticker" data-shows="4″×4″">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/iron-sharpens-iron-sticker" rel="nofollow noopener"><span class="line-name">{{copy store piece.iron-sharpens-iron-sticker.name}}</span> <span class="line-about">{{copy store piece.iron-sharpens-iron-sticker.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="iron-sharpens-iron-gift-bag" data-kind="gift-bag" data-shows="8″×10.25″">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/iron-sharpens-iron-gift-bag" rel="nofollow noopener"><span class="line-name">{{copy store piece.iron-sharpens-iron-gift-bag.name}}</span> <span class="line-about">{{copy store piece.iron-sharpens-iron-gift-bag.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="art-invitation" aria-labelledby="art-invitation-title">
+      <div class="art-invitation-wall" aria-hidden="true">
+        <img src="/media/art/sacred-ic-12-our-lady-of-lebanon-400.webp" width="400" height="500" alt="" loading="lazy" decoding="async">
+        <img src="/media/annaya/charbel-historic-photo.webp" width="419" height="595" alt="" loading="lazy" decoding="async">
+        <img src="/media/art/sacred-ic-01-christ-400.webp" width="400" height="500" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="art-invitation-text">
+        <h2 class="store-title" id="art-invitation-title">{{copy store gallery.title}}</h2>
+        <p>{{copy store gallery.story}}</p>
+        <a class="art-enter" href="/art">{{copy store gallery.enter}}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <a class="art-originals" href="/art/lebanese-saints">{{copy store gallery.originals}}</a>
+      </div>
+    </section>
+
+    <section class="all" id="everything" aria-labelledby="all-title">
+      <div class="all-head">
+        <h2 class="store-title" id="all-title">{{copy store all.title}}</h2>
+        <p class="all-ships">{{copy store all.ships}}</p>
+      </div>
+      <div class="all-filters" id="store-filters" role="group" aria-label="{{copy store all.filter}}" hidden></div>
+      <div class="all-shut" id="store-shut" role="alert" hidden>
+        <p>{{copy store trouble.shop}}</p>
+        <p><button type="button" class="step" id="store-again">{{copy store trouble.again}}</button> <a class="quiet" href="https://aca2dx-ts.myshopify.com/collections/all" rel="nofollow noopener">{{copy store all.elsewhere}}</a></p>
+      </div>
+      <div class="all-plain" id="store-plain">
+        <p>{{copy store all.plain}}</p>
+        <p><a class="step" href="https://aca2dx-ts.myshopify.com/collections/all" rel="nofollow noopener">{{copy store all.elsewhere}}</a></p>
+      </div>
+      <p class="sr" id="store-found" role="status"></p>
+      <ul class="cards" id="store-grid" hidden></ul>
+    </section>
+
+    <section class="promises" aria-labelledby="promise-title">
+      <h2 class="store-title" id="promise-title">{{copy store promise.title}}</h2>
+      <div class="promise-row">
+        <div class="promise">
+          <h3>{{copy store promise.made.title}}</h3>
+          <p>{{copy store promise.made.text}}</p>
+        </div>
+        <div class="promise">
+          <h3>{{copy store promise.arrives.title}}</h3>
+          <p>{{copy store promise.arrives.text}}</p>
+        </div>
+        <div class="promise">
+          <h3>{{copy store promise.wrong.title}}</h3>
+          <p>{{copy store promise.wrong.text}}</p>
+        </div>
+      </div>
+      <p class="secure"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 10.5h11v9h-11zM8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14v2" /></svg> <span>{{copy store promise.secure}}</span></p>
+    </section>
+
+    <section class="policies" aria-labelledby="policies-title">
+      <h2 id="policies-title">{{copy store policies.title}}</h2>
+      <ul>
+        <li><a id="store-policy-refund" href="https://aca2dx-ts.myshopify.com/policies/refund-policy" rel="noopener">{{copy store policies.refund}}</a></li>
+        <li><a id="store-policy-shipping" href="https://aca2dx-ts.myshopify.com/policies/shipping-policy" rel="noopener">{{copy store policies.shipping}}</a></li>
+        <li><a id="store-policy-privacy" href="https://aca2dx-ts.myshopify.com/policies/privacy-policy" rel="noopener">{{copy store policies.privacy}}</a></li>
+        <li><a id="store-policy-terms" href="https://aca2dx-ts.myshopify.com/policies/terms-of-service" rel="noopener">{{copy store policies.terms}}</a></li>
+      </ul>
+    </section>
+  </main>
+
+{{> store-dialogs}}
+
+  {{> footer-credit-a "Built for marsharbel.com."}}
+
+  <script defer src="./app.js"></script>
+  <script defer src="./global-audio-player.js"></script>
+  <script defer src="/locale-routes.js"></script>
+  <script defer src="./translate.js?v=20260922-1"></script>
+  <script src="./nav.js?v=20260922-1" defer></script>
+  <script src="./store-rail.js?v=3" defer></script>
+  <script src="./store.js?v=20261228-2" defer></script>
+</body>
+</html>

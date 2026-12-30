@@ -4,7 +4,7 @@
   var canvas=root.querySelector('canvas');
   var panel=root.querySelector('[data-globe-panel]');
   var chips=root.querySelector('[data-globe-chips]');
-  var SPR='./media/letters/flags-sprite.webp?v=1',DATA='./media/letters/letters-countries.json?v=1',WORLD='./media/letters/world-110m.json?v=1';
+  var SPR='/media/letters/flags-sprite.webp?v=1',DATA='/media/letters/letters-countries.json?v=1',WORLD='/media/letters/world-110m.json?v=1';
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var conn=navigator.connection||{};
   var saver=conn.saveData===true||/^(slow-2g|2g)$/.test(conn.effectiveType||'');

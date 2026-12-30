@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "template": "story-page",
+  "slug": "nicholas-story",
+  "storyId": "nicholas",
+  "seoTitle": "Saint Nicholas Story for Kids | Illustrated Catholic Read-Aloud",
+  "seoDescription": "A family read-aloud about Nicholas of Myra, quiet generosity and devotional traditions, with a safe family reflection.",
+  "firstImage": "media/storybook-nicholas/images/page-01.webp",
+  "firstScene": "birth",
+  "ageMin": 6,
+  "ageMax": 12,
+  "h1": "The Story of Saint Nicholas",
+  "intro": "A family read-aloud about Nicholas of Myra, quiet generosity and devotional traditions, with a safe family reflection.",
+  "shortAnswer": "A family read-aloud about Nicholas of Myra, quiet generosity and devotional traditions, with a safe family reflection. Ten pages for ages 6 to 12, with narration and a family reflection.",
+  "summaryHtml": "<p>A family read-aloud about Nicholas of Myra, quiet generosity and devotional traditions, with a safe family reflection.</p>",
+  "familyReadingHtml": "<p>Read Matthew 6:1-4 with a parent or caregiver. The reflection paraphrases Scripture and invites a safe act of quiet kindness. Never hide a gift, worry or request from a trusted adult.</p>",
+  "aboutHtml": "<p>These illustrations are original imaginative composites, not eyewitness records or verified likenesses. Faces, casting ages, clothing colors and architectural details are design choices. The narration labels legendary and devotional accounts.</p><p>The Basileos reunion illustrates a posthumous devotional miracle story, not a documented historical encounter. The memorial and Bari church are not reconstructions of Nicholas's tomb or the 1087 transfer.</p><p>The last page shows a present-day child and caregiver.</p><h3>Sources</h3><p><a href=\"https://www.newadvent.org/cathen/11063b.htm\">Catholic Encyclopedia: Saint Nicholas</a></p><p><a href=\"https://bible.usccb.org/bible/matthew/6\">Matthew 6:1-4</a></p><p><a href=\"https://www.vaticannews.va/en/saints/12/06/saint-nicholas-of-bari--bishop-of-myra.html\">Vatican News: Saint Nicholas of Bari, Bishop of Myra</a></p><p><a href=\"https://www.stnicholascenter.org/who-is-st-nicholas\">Saint Nicholas Center: a posthumous miracle tradition</a></p>",
+  "faq": [
+    {
+      "q": "Who is this book for?",
+      "a": "Children ages 6 to 12, reading or listening with a parent or caregiver."
+    },
+    {
+      "q": "Are these historical illustrations?",
+      "a": "No. They are imaginative composites. The narration distinguishes traditions from secure history."
+    }
+  ],
+  "related": [
+    {
+      "href": "./stories",
+      "label": "All saint storybooks for children"
+    }
+  ],
+  "footerFragment": "footer-credit-b",
+  "footerCredit": "A storybook for children.",
+  "ogLocales": [
+    "en_US"
+  ],
+  "dataFile": "nicholas-story-data.js",
+  "reflectionPreLine": true,
+  "specificDisclosure": true,
+  "productionNote": "AI-generated narration. Original wood-engraving-style composite illustrations, not historical records. Read together with a trusted adult.",
+  "ogImage": "https://marsharbel.com/media/storybook-nicholas/images/page-01.webp",
+  "extraCss": []
+}

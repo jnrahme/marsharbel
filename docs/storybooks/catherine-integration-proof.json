@@ -1,0 +1,21 @@
+{
+  "book": "catherine",
+  "assetCount": 20,
+  "englishPages": 10,
+  "frozenSpokenTextExact": true,
+  "assetBytesAndHashesMatch": true,
+  "altCoverage": 10,
+  "locales": [
+    "en"
+  ],
+  "artIndependent": "20originalsPASSrelayedMain22:59:50",
+  "remaining": [
+    "integrate on shared Lucy reader, no parallel player",
+    "finite exact English-only registry continuation with negativecontrols",
+    "shelf,navcatalog,pagebindings,SEO,sitemap/API generation",
+    "desktop/phone reader interaction, listen/playeachpage and joins",
+    "fullsuite+alllanguagesmoke+greenCIbeforemerge",
+    "Joeyfinalaudioacceptance"
+  ],
+  "publication": "NOT_AUTHORIZED_BY_THIS_BUNDLE"
+}

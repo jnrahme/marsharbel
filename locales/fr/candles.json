@@ -1,0 +1,48 @@
+{
+  "silence": "Un moment de silence",
+  "stop": "Arrêter",
+  "done": "Le temps de silence est terminé.",
+  "amen": "Amen.",
+  "source": "Dévotion originale de marsharbel.com, site indépendant. Cette prière n’est pas officielle.",
+  "novena": "Prier la neuvaine à saint Charbel",
+  "instruction": "Allumez. Scannez. Priez.",
+  "minute": "1 min",
+  "three": "3 min",
+  "five": "5 min",
+  "language": "Langue",
+  "charbel": {
+    "name": "Saint Charbel",
+    "line": "Dans le silence",
+    "prayer": "Saint Charbel, prie pour moi. Quand mes pensées se bousculent, aide-moi à faire place à la voix de Dieu.",
+    "reflection": "Que puis-je laisser de côté un instant ?",
+    "alt": "Un ermite de dos, à genoux sous un arbre"
+  },
+  "michael": {
+    "name": "Saint Michel",
+    "line": "Le courage de tenir bon",
+    "prayer": "Saint Michel, reste à mes côtés quand j’ai peur. Demande à Dieu de me donner le courage de défendre une personne isolée.",
+    "reflection": "Qui a besoin de ma présence aujourd’hui ?",
+    "alt": "Michel agenouillé avec son épée"
+  },
+  "mary": {
+    "name": "Notre-Dame",
+    "line": "Près de Jésus",
+    "prayer": "Marie, tu as serré Jésus contre toi. Prie pour l’enfant auquel je pense et pour les personnes qui prennent soin de lui.",
+    "reflection": "Pense à un enfant et dis son prénom.",
+    "alt": "Marie berçant l’enfant Jésus"
+  },
+  "joseph": {
+    "name": "Saint Joseph",
+    "line": "Des mains fidèles",
+    "prayer": "Saint Joseph, tu as travaillé de tes mains. Prie pour que je travaille avec patience et que je partage généreusement le fruit de mon travail.",
+    "reflection": "Quel travail a rendu ma journée plus facile, et qui l’a fait ?",
+    "alt": "Joseph et Jésus à l’établi"
+  },
+  "heart": {
+    "name": "Sacré-Cœur",
+    "line": "Un amour sans limites",
+    "prayer": "Jésus, doux de cœur, apprends-moi à écouter sans me justifier. Accorde-moi la grâce de faire le premier pas pour demander pardon.",
+    "reflection": "Pense à une conversation à reprendre.",
+    "alt": "Jésus montrant son Sacré-Cœur"
+  }
+}

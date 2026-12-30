@@ -1,0 +1,468 @@
+{
+  "schema": 1,
+  "id": "bk-michael",
+  "slug": "michael-story",
+  "legacyStoryId": "michael",
+  "pageUrl": "/michael-story",
+  "status": "private-review",
+  "access": "public",
+  "shelf": "centuries",
+  "order": 23,
+  "ageRange": "6-12",
+  "locales": [
+    "en"
+  ],
+  "cover": "bk-michael-img-01",
+  "voices": {
+    "en": [
+      {
+        "id": "kokoro-michael",
+        "label": "Story Voice",
+        "recommended": true,
+        "base": "media/storybook-michael/en"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "id": "bk-michael-p01",
+      "index": 1,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-michael-img-01",
+      "audio": {
+        "en": "bk-michael-aud-en-01"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "The Church teaches that angels are real and are God's messengers, and the Bible names only a few of them, including Michael. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "catechism"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-michael-p02",
+      "index": 2,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-michael-img-02",
+      "audio": {
+        "en": "bk-michael-aud-en-02"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "The name Michael comes from Hebrew and asks the question: Who can compare with God?",
+          "sources": [
+            "revelation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-michael-p03",
+      "index": 3,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-michael-img-03",
+      "audio": {
+        "en": "bk-michael-aud-en-03"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Daniel 10 tells of a heavenly messenger delayed twenty-one days until Michael, one of the chief princes, came to help.",
+          "sources": [
+            "daniel10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-michael-p04",
+      "index": 4,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-michael-img-04",
+      "audio": {
+        "en": "bk-michael-aud-en-04"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Daniel calls Michael your prince and the great prince, the guardian of God's people in a time of great trouble.",
+          "sources": [
+            "daniel10",
+            "daniel12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-michael-p05",
+      "index": 5,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-michael-img-05",
+      "audio": {
+        "en": "bk-michael-aud-en-05"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Jude 1:9 says Michael argued with the devil yet answered only, May the Lord rebuke you; Jude points to an older account outside the Bible.",
+          "sources": [
+            "jude"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-michael-p06",
+      "index": 6,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-michael-img-06",
+      "audio": {
+        "en": "bk-michael-aud-en-06"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Revelation 12:7-9 describes the vision of war in heaven, Michael and his angels against the dragon; the narration calls it a picture-vision, not a literal depiction.",
+          "sources": [
+            "revelation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-michael-p07",
+      "index": 7,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-michael-img-07",
+      "audio": {
+        "en": "bk-michael-aud-en-07"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "The narration interprets the vision: the victory belongs to God, and Michael is the servant on His side.",
+          "sources": [
+            "revelation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-michael-p08",
+      "index": 8,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-michael-img-08",
+      "audio": {
+        "en": "bk-michael-aud-en-08"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Catechism 336 teaches that human life is surrounded by the angels' watchful care and intercession from its beginning until death.",
+          "sources": [
+            "catechism"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-michael-p09",
+      "index": 9,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-michael-img-09",
+      "audio": {
+        "en": "bk-michael-aud-en-09"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "The Maronite 2026 liturgical calendar lists the feast of Saint Michael the Archangel with readings from Hebrews and John.",
+          "sources": [
+            "calendar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-michael-p10",
+      "index": 10,
+      "kind": "reflection",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-michael-img-10",
+      "audio": {
+        "en": "bk-michael-aud-en-10"
+      },
+      "evidence": [
+        {
+          "type": "pastoral",
+          "claim": "A family reflection inviting courage, humility and trust in God's strength, in the pattern of Michael's name.",
+          "sources": [
+            "revelation",
+            "catechism"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "catechism": {
+      "label": "Catechism of the Catholic Church, 328-336",
+      "url": "https://www.usccb.org/sites/default/files/flipbooks/catechism/89/"
+    },
+    "daniel10": {
+      "label": "Daniel 10",
+      "url": "https://bible.usccb.org/bible/daniel/10"
+    },
+    "daniel12": {
+      "label": "Daniel 12",
+      "url": "https://bible.usccb.org/bible/daniel/12"
+    },
+    "jude": {
+      "label": "Jude 1:9",
+      "url": "https://bible.usccb.org/bible/jude/1"
+    },
+    "revelation": {
+      "label": "Revelation 12:7-9",
+      "url": "https://bible.usccb.org/bible/revelation/12"
+    },
+    "calendar": {
+      "label": "Maronite 2026 liturgical calendar (PDF)",
+      "url": "https://maronite.org.au/wp-content/uploads/2026/02/Final-Base-Maronite-2026-Calendar.pdf"
+    }
+  },
+  "assets": [
+    {
+      "id": "bk-michael-img-01",
+      "kind": "image",
+      "path": "media/storybook-michael/images/page-01.webp",
+      "mime": "image/webp",
+      "bytes": 812740,
+      "sha256": "863c96be82b6c5115c789bc939e3d2cef55fc28f642045adc3d454a7bc2d626b",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-michael-aud-en-01",
+      "kind": "audio",
+      "path": "media/storybook-michael/en/page-01.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 302637,
+      "sha256": "b5987d2c06855391a1f9e8a52434999d2134fd548161cb629f4dd76aaeba6c4e",
+      "access": "public",
+      "durationMs": 18825
+    },
+    {
+      "id": "bk-michael-img-02",
+      "kind": "image",
+      "path": "media/storybook-michael/images/page-02.webp",
+      "mime": "image/webp",
+      "bytes": 838028,
+      "sha256": "498c533a4ea27818eefa97cefcb66e028acd557feef38e6405bde5f341ac337b",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-michael-aud-en-02",
+      "kind": "audio",
+      "path": "media/storybook-michael/en/page-02.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 183597,
+      "sha256": "1ef55c832a4993ea670593d0678737bb97b883741eac528dbbabd19d99556315",
+      "access": "public",
+      "durationMs": 11400
+    },
+    {
+      "id": "bk-michael-img-03",
+      "kind": "image",
+      "path": "media/storybook-michael/images/page-03.webp",
+      "mime": "image/webp",
+      "bytes": 903738,
+      "sha256": "f7c75d100d54246432118526b3dbd40762e020b5ce2dbead7922b5ff761019c5",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-michael-aud-en-03",
+      "kind": "audio",
+      "path": "media/storybook-michael/en/page-03.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 322989,
+      "sha256": "5904ba9b9ab22ffd349a91004502cc34648fad846f2f98c46779b5ed53d150e1",
+      "access": "public",
+      "durationMs": 20100
+    },
+    {
+      "id": "bk-michael-img-04",
+      "kind": "image",
+      "path": "media/storybook-michael/images/page-04.webp",
+      "mime": "image/webp",
+      "bytes": 912120,
+      "sha256": "a88ea2fcb71f243accd685420d88438af708bf129ab1be81e1d66e00218c1353",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-michael-aud-en-04",
+      "kind": "audio",
+      "path": "media/storybook-michael/en/page-04.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 266925,
+      "sha256": "ad2e745b37f16e23dc54d94babcbb54e9191389a6589de74c251a7528304c73f",
+      "access": "public",
+      "durationMs": 16600
+    },
+    {
+      "id": "bk-michael-img-05",
+      "kind": "image",
+      "path": "media/storybook-michael/images/page-05.webp",
+      "mime": "image/webp",
+      "bytes": 810102,
+      "sha256": "18bb0c1f7908bcdfb0d24454df4e636d8539fa007b52c8bbcfc500b56ab0b6d6",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-michael-aud-en-05",
+      "kind": "audio",
+      "path": "media/storybook-michael/en/page-05.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 350253,
+      "sha256": "9fc906873823cd2b31db61b4766bd10a3d285a6357ac0d44b8b74e46dc6c02fb",
+      "access": "public",
+      "durationMs": 21800
+    },
+    {
+      "id": "bk-michael-img-06",
+      "kind": "image",
+      "path": "media/storybook-michael/images/page-06.webp",
+      "mime": "image/webp",
+      "bytes": 933626,
+      "sha256": "d9700c51d6ef9c86ebd0ea9295f18e7c175078e64cd02e52283cae3250caf718",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-michael-aud-en-06",
+      "kind": "audio",
+      "path": "media/storybook-michael/en/page-06.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 364845,
+      "sha256": "91a8d39ad415cb5fcbbbc1bfda39e92e9d260492c35d7e7c54f2f13827b7a66e",
+      "access": "public",
+      "durationMs": 22725
+    },
+    {
+      "id": "bk-michael-img-07",
+      "kind": "image",
+      "path": "media/storybook-michael/images/page-07.webp",
+      "mime": "image/webp",
+      "bytes": 818306,
+      "sha256": "030972f7ae634882b412fb55b3bb007e4d4a8003f9635687bc86e1d8c798ef17",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-michael-aud-en-07",
+      "kind": "audio",
+      "path": "media/storybook-michael/en/page-07.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 254637,
+      "sha256": "44f831466cdecb27b77f65e21ca0ceead05bb79ad9f9afb15aebb1b0194ce3e3",
+      "access": "public",
+      "durationMs": 15825
+    },
+    {
+      "id": "bk-michael-img-08",
+      "kind": "image",
+      "path": "media/storybook-michael/images/page-08.webp",
+      "mime": "image/webp",
+      "bytes": 898382,
+      "sha256": "17d17867190f661879796e375afcaf83dfbe574a1cc68e4b1fad346bb72bea2e",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-michael-aud-en-08",
+      "kind": "audio",
+      "path": "media/storybook-michael/en/page-08.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 301101,
+      "sha256": "915f611359185057bcac25ac95418adac2c7002e367b32393f7f18c9fe12ec75",
+      "access": "public",
+      "durationMs": 18725
+    },
+    {
+      "id": "bk-michael-img-09",
+      "kind": "image",
+      "path": "media/storybook-michael/images/page-09.webp",
+      "mime": "image/webp",
+      "bytes": 951588,
+      "sha256": "7c10aed85cdd55f35b8fda32feda2fc44dd0785696e93a3641953d54ffe79bf7",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-michael-aud-en-09",
+      "kind": "audio",
+      "path": "media/storybook-michael/en/page-09.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 340269,
+      "sha256": "7474f6f60fbde8ddcaf2ed26bdb434c79541f7b8cccbc189bade506562bcf646",
+      "access": "public",
+      "durationMs": 21175
+    },
+    {
+      "id": "bk-michael-img-10",
+      "kind": "image",
+      "path": "media/storybook-michael/images/page-10.webp",
+      "mime": "image/webp",
+      "bytes": 883060,
+      "sha256": "e0b7608e2e4c9080df7b589e46ffde164258ba5633fa0c08e6f8460108cf425e",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-michael-aud-en-10",
+      "kind": "audio",
+      "path": "media/storybook-michael/en/page-10.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 294957,
+      "sha256": "a947e80bceb8bd556ceeef543769731e9d5192ded3b18df50285a32be3bf74f9",
+      "access": "public",
+      "durationMs": 18350
+    }
+  ]
+}

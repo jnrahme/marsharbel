@@ -1,0 +1,115 @@
+name: Post-merge regeneration
+
+# Squash merges can leave committed generated files stale: a PR builds them
+# against its own branch history, then lands as one new commit on stage.
+# After every stage push, regenerate the deterministic derived files and, if
+# they drifted, open one reusable auto-merge PR with the corrected bytes.
+#
+# Termination: each generator is a pure function of committed content, so the
+# run after a regen merge finds no drift, opens nothing, and closes a stale
+# bot/post-merge-regen pull request if one is still open.
+
+on:
+  push:
+    branches:
+      - stage
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: post-merge-regen
+  cancel-in-progress: false
+
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    # One PR sync is about 20 minutes. A non-fast-forward push retries that
+    # sync once from the new tip, so a single PR can take two passes.
+    timeout-minutes: 90
+    steps:
+      - name: Checkout stage with full history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: stage
+          fetch-depth: 0
+
+      - name: Install Python dependencies (pip)
+        # build_feeds.py imports bs4 (scripts/qa/requirements.txt); the QA jobs
+        # install the same file, so versions stay pinned identically.
+        run: python3 -m pip install -r scripts/qa/requirements.txt
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 20
+
+      - name: Regenerate derived files
+        run: |
+          python3 scripts/sitemap_lastmod.py
+          python3 scripts/build_feeds.py
+          python3 scripts/build-media-sitemaps.py
+          # Shared files every one-page PR rewrites. regen_shared_derived.sh
+          # also refreshes sitemap lastmod, search indexes, the same-page
+          # manifest and saint-of-the-day bindings (revision preserved when
+          # the archive content did not change, so this job stays terminating).
+          bash scripts/ci/regen_shared_derived.sh
+
+      - name: Publish drift as an auto-merge PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- sitemap.xml feed.xml sitemap-images.xml sitemap-video.xml same-page-manifest.js locales/en/saint-of-the-day-master-bindings.json search-index/ar.json search-index/de.json search-index/en.json search-index/es.json search-index/fr.json search-index/hi.json search-index/it.json search-index/pl.json search-index/pt.json search-index/ru.json search-index/th.json search-index/zh-Hans.json; then
+            echo "Generated files already current; nothing to do."
+            # A later stage push can already contain these bytes. Close the
+            # reusable PR so it does not stay open after the drift is gone.
+            STALE=$(gh pr list --base stage --head bot/post-merge-regen --state open --json number --jq '.[0].number // empty')
+            if [ -n "$STALE" ]; then
+              gh pr close "$STALE" --comment 'stage already has no regeneration drift. Closing this stale bot/post-merge-regen pull request.'
+              echo "Closed stale regen PR #$STALE; stage already has no regeneration drift."
+            fi
+            exit 0
+          fi
+
+          BRANCH="bot/post-merge-regen"
+          git config user.name "marsharbel-bot"
+          git config user.email "bot@marsharbel.com"
+          git checkout -B "$BRANCH"
+          git add sitemap.xml feed.xml sitemap-images.xml sitemap-video.xml same-page-manifest.js locales/en/saint-of-the-day-master-bindings.json search-index/ar.json search-index/de.json search-index/en.json search-index/es.json search-index/fr.json search-index/hi.json search-index/it.json search-index/pl.json search-index/pt.json search-index/ru.json search-index/th.json search-index/zh-Hans.json
+          git commit -m "Regenerate derived files after stage push ${GITHUB_SHA:0:7}"
+          git push --force origin "$BRANCH"
+
+          OPEN=$(gh pr list --base stage --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$OPEN" ]; then
+            echo "Regen PR #$OPEN already open; branch updated."
+          else
+            gh pr create \
+              --base stage \
+              --head "$BRANCH" \
+              --title "Regenerate derived files after merge" \
+              --body "Automated post-merge regeneration of sitemap.xml, feed.xml, media sitemaps, search-index, same-page-manifest.js and saint-of-the-day bindings. One reusable PR; its branch is force-updated on each drift."
+          fi
+
+          # Token pushes start no pull_request runs, and autosync skips bot/.
+          # Dispatch qa.yml, quality.yml, and fast-gates.yml on this head.
+          # qa.yml's workflow_dispatch run includes the dead-code job. Do not
+          # dispatch dead-code-check.yml: GitHub reads workflow_dispatch from
+          # the default branch (main), whose copy has no such trigger (HTTP 422).
+          # fast-gates.yml declares workflow_dispatch, same as qa.yml and
+          # quality.yml. || true: a transient gh failure must not fail the publish.
+          gh workflow run qa.yml --ref bot/post-merge-regen || true
+          gh workflow run quality.yml --ref bot/post-merge-regen || true
+          gh workflow run fast-gates.yml --ref bot/post-merge-regen || true
+
+          gh pr merge --auto --squash "$BRANCH" || echo "Auto-merge unavailable; leaving PR open for review."
+
+      - name: Sync open PRs with stage
+        # Report behind PRs without pushing bot heads whose ordinary runs are
+        # held. The normal-author writer refreshes each feature and regenerates
+        # its derived files before ordinary pull_request checks.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: AUTOSYNC_DRY_RUN=1 bash scripts/ci/autosync_open_prs.sh | tee -a "$GITHUB_STEP_SUMMARY"

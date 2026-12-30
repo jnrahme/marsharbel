@@ -5,6 +5,35 @@
   const VOICE_PREF_KEY = 'rosary_audio_voice_pref';
   const STORY_PAGE = /\/story(\.html)?$/.test(window.location.pathname || '');
   const ROSARY_PAGE = /\/(mysteries\/|rosary-|mystery-meditation|saint-charbel-prayers)/.test(window.location.pathname || '');
+  // The pages of the Rosary have a dark room with the words and with buttons of its own. On a computer the corner
+  // beside the words is free for the player. In every smaller window, a phone on its side included, it is one low
+  // bar at every size of letters (em: large letters make a window small), and it stays low when a step is over: it never covers the words of the prayer.
+  const PRAYER_ROOM = Boolean(document.querySelector('.meditation-hero'));
+  const SMALL_ROOM = '(max-width:62.4em),(max-height:34.9em)';
+  const smallRoom = window.matchMedia(SMALL_ROOM);
+  const isLowBar = () => PRAYER_ROOM && smallRoom.matches;
+  const PRAYER_ROOM_CSS = `
+.low-player-on{--player:26rem;scroll-padding-bottom:var(--player)}
+.low-player .floating-audio-step-label{color:#ddd0bd}
+.low-player .floating-audio-close{border-color:rgba(211,178,110,.4);background:rgba(255,247,227,.08);color:#f3ede3}
+@media ${SMALL_ROOM}{
+.low-player-on{--player:88px}
+.low-player.floating-audio{box-sizing:border-box;left:auto;right:min(.7rem,2.9vmin);width:min(27rem,110vmin,100vw - 2*min(.7rem,2.9vmin));bottom:calc(min(.7rem,2.9vmin) + env(safe-area-inset-bottom));max-height:calc(100svh - 1.4rem);overflow-y:auto;cursor:default}
+.low-player .floating-audio-head{flex-wrap:wrap}
+.low-player .floating-audio-minimize{display:none}
+.low-player .floating-audio-mobile-toggle{display:block}
+.low-player.is-complete .floating-audio-mobile-toggle{display:none}
+.low-player.is-mobile-pill :is(.floating-audio-mode,.floating-audio-mystery-progress,.floating-audio-prayer-name,.floating-audio-title,.floating-audio-subtitle,.floating-audio-status,.floating-audio-step-progress,.floating-audio-step-label,.floating-audio-countdown,.floating-audio-progress,.floating-audio-voice-row,.floating-audio-actions,.floating-audio-auto-prayer-btn,.floating-audio-next){display:none}
+.low-player.floating-audio.is-mobile-pill{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 min(.5rem,2vmin);padding:min(.4rem,1.7vmin) min(.45rem,1.8vmin);border-radius:18px;overflow:visible}
+.low-player.is-mobile-pill .floating-audio-head{display:contents}
+.low-player.is-mobile-pill .floating-audio-close{grid-area:1/1/3/2;min-width:44px;min-height:44px;padding:0 min(.5rem,2vmin);font-size:min(.76rem,4.2vmin)}
+.low-player.is-mobile-pill .floating-audio-label{grid-area:1/2;font-size:min(.72rem,3.6vmin);text-align:center;line-height:1.25}
+.low-player.is-mobile-pill .floating-audio-elapsed{grid-area:2/2;margin:0;color:#ddd0bd;font-size:min(.76rem,4vmin);line-height:1.3}
+.low-player.is-mobile-pill :is(.floating-audio-mobile-toggle,.floating-audio-next){grid-area:1/3/3/4;width:auto;min-height:44px;padding:0 min(.7rem,2.6vmin);border-radius:12px;font-size:min(.86rem,4.2vmin)}
+.low-player.is-mobile-pill.is-complete .floating-audio-next{display:inline-flex;padding-inline:min(1.4rem,5.6vmin)}
+.low-player .floating-audio-next.is-countdown::before{content:none}
+}
+`;
   const VOICE_TESTIMONY_PAGE = /\/voice-testimony(\.html)?$/.test(window.location.pathname || '');
 
   const readJSON = key => {
@@ -54,6 +83,12 @@
 
   const root = document.createElement('aside');
   root.className = 'floating-audio';
+  if (PRAYER_ROOM) {
+    root.classList.add('low-player');
+    const look = document.createElement('style');
+    look.textContent = PRAYER_ROOM_CSS;
+    document.head.appendChild(look);
+  }
   root.setAttribute('aria-labelledby', 'floating-audio-label');
   root.innerHTML = `
     <div class="floating-audio-head">
@@ -155,6 +190,10 @@
     });
   };
   clearLegacySpeechMode();
+  // A recording ends with its page, so nothing sounds when a page begins. A step that was over on the page before came
+  // along and lay as a bar over the button that begins the prayer.
+  const left = readContext();
+  if (left.playing || left.paused || left.completed) writeContext({ playing: false, paused: false, completed: false });
 
   const readVoicePref = () => {
     try {
@@ -180,7 +219,7 @@
     ? '../rosary-visual-guide'
     : './rosary-visual-guide');
 
-  const isMobileViewport = () => window.innerWidth <= 680;
+  const isMobileViewport = () => window.innerWidth <= 680 || isLowBar();
   const isStoryPage = () => STORY_PAGE;
   const getPageUiProfile = context => {
     if (isStoryPage() || context?.source === 'storybook' || context?.stage === 'Storybook') {
@@ -213,6 +252,8 @@
 
   const setHidden = hidden => {
     root.classList.toggle('on', !hidden);
+    // What gets the focus while the player is open stops above it (scroll-padding).
+    document.documentElement.classList.toggle('low-player-on', PRAYER_ROOM && !hidden);
   };
 
   const setDockState = ({ paused, status }) => {
@@ -272,6 +313,7 @@
   };
 
   const applySavedPosition = () => {
+    if (isLowBar()) return;
     const pos = readDockPosition();
     if (typeof pos.left === 'number' && typeof pos.top === 'number') {
       setDockPosition({ left: pos.left, top: pos.top });
@@ -363,7 +405,7 @@
   const renderCompletion = completed => {
     root.classList.toggle('is-complete', completed);
     if (completed) {
-      if (isMobileViewport() && mobileCollapsed) {
+      if (isMobileViewport() && mobileCollapsed && !PRAYER_ROOM) {
         mobileCollapsed = false;
         writeDockState({ mobileCollapsed: false });
         renderMobilePill();
@@ -738,7 +780,7 @@
   nextEl.addEventListener('click', goNext);
 
   root.addEventListener('pointerdown', event => {
-    if (window.innerWidth <= 740) {
+    if (window.innerWidth <= 740 || isLowBar()) {
       return;
     }
     const target = event.target;
@@ -888,7 +930,7 @@
     };
   }
   window.addEventListener('resize', () => {
-    if (window.innerWidth <= 740) {
+    if (window.innerWidth <= 740 || isLowBar()) {
       root.style.left = '';
       root.style.top = '';
       root.style.right = '';

@@ -30,6 +30,11 @@ figcaption. New images: add a record here in the same batch.
   Rafqa, Jrabta, Lebanon. Author: unknown.
 - License: public domain (published before 1930; Lebanon Law 75/1999 expiry). Verified 2026-09-25.
 
+### st-sarkis-bakhos.webp (689x1000, 131KB)
+- Subject: Sts Sergius and Bacchus as mounted warrior saints, icon, Saint Catherine's Monastery, Mount Sinai, second half of the 13th century.
+- Source: Wikimedia Commons, File:Saint Sergius and Saint Bacchus, from Saint Catherine Monastery, Mount Sinai, second half of the 13th century.jpg. Author: 13th-century painter.
+- License: public domain (Commons: Public domain). Verified 2026-10-05.
+
 ### blessed-fulton-sheen.webp (873x693, 48KB)
 - Subject: Blessed Fulton Sheen at his desk, 1956 (real photograph).
 - Source: Wikimedia Commons, File:Bishop Fulton J. Sheen 1956.JPG
@@ -43,6 +48,12 @@ figcaption. New images: add a record here in the same batch.
 - Subject: Saint Charbel Makhlouf - the traditional hooded portrait.
 - Already in use sitewide (og:image default, canonization pages). Same
   caption reused on /saints.
+- Provenance unknown; first committed 2026-03-05 (initial commit f84b3573 holds
+  this 906x667 portrait at two paths, saint-charbel.jpg and
+  gallery/charbel-portrait.jpg - byte-identical files, no source recorded; this
+  WebP derivative added 2026-09-24 in fe086a68). Caption makes no license claim
+  (C-0080, 2026-10-10: removed the unsupported "public domain" clause from the
+  homepage caption (EN + 10 locales)).
 
 ## media/annaya/ (added 2026-09-25, photo pass batch 4 - prayer-intention pages)
 
@@ -129,23 +140,30 @@ figcaption. New images: add a record here in the same batch.
 
 ## Reused as /news card headers (2026-09-25 news restructure)
 
-### media/annaya/annaya-entrance-pilgrims.webp (1100x733) - byblos-annaya-prayer-walk card
+### media/annaya/annaya-entrance-pilgrims.webp (1100x733) - byblos-annaya-prayer-walk card - SUPERSEDED in those slots 2026-10-15
 - Source: Wikimedia Commons, File:St Charbel Makhlouf Annaya.jpg, author LLEW, CC BY-SA 4.0 (verified 2026-09-25 via Commons API, see bot-log 2026-09-25-photo-p1-b1).
+- 2026-10-15: replaced by the owner-granted media/annaya/annaya-church-dusk-entrance.webp on the byblos-annaya-prayer-walk card and the homepage Latest News trail row (Batch 1 owner-granted set below). Miracles hero and social meta swapped to the owner-granted set 2026-10-15 (Batch 1); no live references remain.
 
-### media/annaya/annaya-monastery.webp (1100x618) - new-miracles-reported card
+### media/annaya/annaya-monastery.webp (1100x618) - new-miracles-reported card - SUPERSEDED in that slot 2026-10-15
 - Source: Wikimedia Commons, File:Pan Annaya Church And Monastry.jpg, author Paul Saad, CC BY-SA 4.0 (verified 2026-09-25, bot-log photo-p1-b1).
+- 2026-10-15: replaced by the owner-granted media/annaya/annaya-monastery-aerial-day.webp on the new-miracles-reported card, and superseded in the Batch 1 body-figure swaps (relics, tomb, oil, how-did, prayer-for-healing, miracles-2026, all-saints, pilgrimage, history, prayer-library, novena, visit-annaya). Pilgrimage and history heroes/social meta swapped to the owner-granted set 2026-10-15 (Batch 1; a stale RU history exact-catalog attribute key was dropped the same day). Still held: the hermitage family (EN/de/ru/zh-Hans, scoped-variants-v1) and annaya-tour stop 1 (annaya-hero-v1) - both awaiting new independent-reviewer pins.
 
 ### media/annaya/charbel-historic-photo.webp (419x595) - revesby-feast card
-- Source: Wikimedia Commons, File:Charbel.jpg, author unknown (old photo), public domain (verified 2026-09-25, bot-log photo-p1-b2). Small source - only known historic photo of the saint.
+- Source: Wikimedia Commons, File:Charbel.jpg. Corrected 2026-12-26: this is no photograph of him, see "The best-known portrait" below.
 
-### media/annaya/charbel-tomb-vigil-lamp.webp (589x468) - cebu-relic-visit card
+### media/annaya/charbel-tomb-vigil-lamp.webp (589x468) - cebu-relic-visit card - SUPERSEDED in that slot 2026-10-15
 - Source: crop of Wikimedia Commons File:Charbel Makhlouf grave.JPG, author LLEW, CC BY-SA 4.0 (verified 2026-09-25, bot-log photo-p1-b2).
+- 2026-10-15: replaced by the owner-granted media/annaya/charbel-tomb-pilgrims.webp on the cebu-relic-visit card. Oil and all-saints heroes/social meta swapped to the owner-granted set 2026-10-15 (Batch 1). A legacy orphan copy at templates/masters/all-saints-and-all-souls.html (no build consumer) was realigned the same day.
 
 ### media/news/trail-pilgrimage-hero.webp (1200x675) - st-charbel-trail-pilgrimage card
 - Photo courtesy of Father Michael Sliney, LC (site-credited; in use on saint-charbel-trail).
+- 2026-10-15: the homepage trail row stopped using the courtesy 320px sibling media/news/trail-pilgrimage.webp (swapped to the LLEW Annaya derivative above). Remaining courtesy-credit placements, still under the isolated permission-record gap: saint-charbel-trail page hero (this asset) and miracles/raymond-nader EN+AR (320px sibling).
 
 ### media/news/pope-annaya-hero.webp (1200x791) - papal-visit-annaya card
-- Photo: Vatican Media / Vatican News (site-credited; in use on pope-leo-xiv-annaya-visit).
+- Photo: Vatican Media / Vatican News (site-credited; in use on pope-leo-xiv-annaya-visit and the homepage Latest News Gemelli row).
+
+### media/news/pope-annaya.webp (320x320) - pope home news rows / archive thumb
+- Photo: Vatican Media / Vatican News (site-credited; previously used on the December 2025 papal-visit home news row and the /news papal rows; now on the homepage Latest News Rosary row).
 
 ### media/news/movie-poster-hero.webp (686x386) - Charbel The Movie card
 - Official poster, "Charbel The Movie" (MTV/NMPRO) - production-company promotional poster, credited.
@@ -243,7 +261,7 @@ figcaption. New images: add a record here in the same batch.
 - Existing asset: media/annaya/charbel-historic-photo.webp (419x595), reused unchanged from the news page.
 - Source checked live: https://commons.wikimedia.org/wiki/File:Charbel.jpg
 - Creator: unknown. Commons describes the date as before 1898 and identifies the file as public domain in the United States (published before 1931). Its origin-country notice explains the author death date is unknown and expiration is an age-based assumption; it warns longer-term jurisdictions may differ. The gallery attributes the classification to Commons rather than promising universal reuse rights.
-- Caption: Saint Charbel Makhlouf (1828-1898) - the historic photograph kept of the saint. Photographer unknown. Wikimedia Commons identifies this photograph as public domain.
+- Caption: corrected 2026-12-26, see "The best-known portrait" below.
 - Added as fourth gallery image with full-screen navigation, without editing or regenerating the image.
 
 ## October 1 news preview image correction
@@ -260,6 +278,23 @@ Exact organizer anniversary image and parish/KTSM images were not reused: no ver
 
 ## October 2 Kfifan news
 media/news/kfifan-context.webp: Kfifane Convent, Lebanon, June 23, 2012, Evilscaught. Source https://commons.wikimedia.org/wiki/File:Kfifane_Convent_-_panoramio.jpg . Image https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Kfifane_Convent_-_panoramio.jpg/960px-Kfifane_Convent_-_panoramio.jpg . CC BY 3.0, verified on source page. Converted to WebP; venue-context caption, not reception photo. News publisher's event photo not reused without permission.
+
+## The best-known portrait (corrected 2026-12-26)
+
+media/annaya/charbel-historic-photo.webp, media/saint-charbel/charbel-portrait-before-1898.webp, media/news/saint-charbel-portrait.webp and saint-charbel.jpg show one picture: black hood, eyes lowered. The file names stay, because they are addresses.
+
+What is certain:
+- It is a close crop of the devotional portrait that carries the seal and signature of the Maronite Patriarch. Compared side by side, the lines of the forehead, the lids and the parting of the beard are the same.
+- No photograph from his lifetime is known. Father Louis Matar, who keeps the monastery at Annaya and its register, said on television that there is one picture only, the one of May 8, 1950, besides the portrait that the monastery made. An-Nahar says the same in its fact checks of 2020 and 2022, for which it asked him, and quotes the Lebanese Maronite Order (August 2016): no picture shows the details of his face. L'Osservatore Romano (July 2026), L'Orient-Le Jour (reader's article, March 9, 2022), Aleteia (July 24, 2025) and the National Catholic Register (November 28, 2025) agree.
+- "Before 1898" on Wikimedia Commons is an inference from the year of his death. The deletion requests of 2018 say so, and the page that Commons names as its source (st-charbel.fr/portrait1.php) says that nobody took a photograph or made a portrait of him while he lived.
+
+What is reported:
+- May 8, 1950: Brother Elias Nohra of the Lebanese Missionaries photographed visitors at the hermitage. A monk who did not belong to the group stood in the picture, and old monks who had known the saint recognized him. English sources name Father George Webby as the photographer and the wall of the monastery as the place; the witnesses name the hermitage. It is Image 1 of our gallery (gallery/user-link-1.jpg, the same picture as in Aleteia). Image 3 (user-link-4-lady.jpg) is the monk from it, enlarged and retouched. Image 2 carries the label "Blessed Father Charbel", so it was made after 1965.
+- The portrait: Father Matar said on television (transcript of May 5, 2017, web.archive.org/web/20201019085224/https://agoraleaks.com/?p=15243) that Father Paul Daher of the Order, inspired by the picture of 1950, laid the negatives of four monks over each other, his own face among them, and that the Patriarchate signed the result. Bishop Juan Habib Chamieh of Buenos Aires repeats it and gives the date of the approval, May 17, 1967.
+
+Rights: the public domain tags on Commons rest on the date that is not proven. The better basis is the permission of the Lebanese Maronite Order that the owner reports for this website (see the entries of 2026-10-14 and 2026-10-15). Captions therefore name Wikimedia Commons as the source of the image and make no license claim.
+
+Words: locales/<language>/portrait-copy.json, the same on every page. scripts/qa/test_portrait_words.py checks them.
 
 ## Gallery AI transformation series (2026-10-02)
 
@@ -306,3 +341,175 @@ Basis for the saintcharbel.com images: standing owner grant by Joey Rahme, 2026-
 
 ## 2026-10-02 - Letters page country flags (media/flags/*.svg)
 - 97 SVG flags (96 from the published list plus Canada, added at Joey request 2026-10-02) from the flag-icons project (github.com/lipis/flag-icons, 4x3 set), MIT License, Copyright (c) 2013 Panayiotis Lipiridis. Downloaded 2026-10-02 from raw.githubusercontent.com. England uses the gb-eng flag (matches the source list; gb.svg removed). The MIT LICENSE text ships as media/flags/LICENSE. Credit shown under the flag list on testimonies.html. Country list: the names published at saintcharbel.net.au/letters (99 distinct names); Yugoslavia, Zaire and Congo shown without a flag.
+
+## 2026-10-03 - /history rewrite (held, not integrated), media/history/
+
+### media/history/annaya-hermitage-exterior.webp (1280x852)
+- Subject: front of the Hermitage of Saints Peter and Paul above Annaya (stone facade with cross between two cedars). Real photograph.
+- Source: saintcharbel.com/wp-content/uploads/2025/12/hermitage-outside-003.jpg (page /the-hermitage, file name "hermitage-outside-003"). The small logo overlay at the bottom was left in, not cropped.
+- Credit on page: Photo: saintcharbel.com. (No permission from the rights holder is claimed.)
+- Basis: standing owner grant 2026-10-02 (Joey, relayed by the main agent: scrape-and-credit, no permission letters). Reviewer caveat stands: owner attestation, not an independent licence finding. Checked 2026-10-03: not a filtered image (the sibling hermitage-outside-silhouette-01 is a painterly filter and was rejected).
+
+### media/history/bekaa-kafra-winter.webp (500x375)
+- Subject: snow on the houses of Bekaa Kafra.
+- Source: Wikimedia Commons, File:Bekaa Kafra winter.jpg (https://commons.wikimedia.org/wiki/File:Bekaa_Kafra_winter.jpg). Author: Potatoes8895, 2012-02-20.
+- License: CC BY-SA 3.0. Verified via Commons API 2026-10-03. Shown at 500px (source resolution); do not upscale.
+
+### Reused on /history (already registered above)
+- media/annaya/annaya-monastery.webp (Paul Saad, CC BY-SA 4.0), media/annaya/charbel-tomb.webp (LLEW, CC BY-SA 4.0), media/annaya/charbel-historic-photo.webp (Commons File:Charbel.jpg, public domain tags PD-old-assumed and PD-1923, author unknown, source st-charbel.fr; Commons notes some countries may differ).
+- Grotto of Saint Charbel at Bekaa Kafra: no freely licensed photo found (Commons, Wikipedia en/fr image lists). Only Getty (paid), saintcharbel.net.au and commercial pages. Standing need.
+
+### Gap closed 2026-10-03: media/news/bekaa-kafra-winter.webp and bekaa-kafra-spring.webp (/bekaa-kafra)
+- Previously unregistered. Source: LebanonUntravelled.com (batch 18 bot-log docs/seo/bot-log/2026-09-25-batch-18-bekaa-guide-expansion.md: "2 real shots from LebanonUntravelled (cited source)"). Credit on page: "Photo courtesy of LebanonUntravelled.com".
+- Licence: NOT found. No Creative Commons or reuse statement was located for these two images, so there is no independent licence finding. They stand only on the standing owner rule of 2026-10-02 (source real material, show credit, no rights outreach), which post-dates their use. Risk: unlicensed third-party photos. Replace with a clean photo when one exists (the Commons Bekaa Kafra winter image is only 500px, too small for the hero).
+
+## 2026-10-03 - /bekaa-tour (Bekaa Kafra online tour), media/tour/
+
+### media/tour/bekaa-kafra-winter.webp (500x375)
+- Subject: snow on the houses of Bekaa Kafra. Real photograph. Same file as media/history/bekaa-kafra-winter.webp.
+- Source: Wikimedia Commons, File:Bekaa_Kafra_winter.jpg. Author: Potatoes8895, 2012-02-20. Licence CC BY-SA 3.0 (Commons API check 2026-10-03).
+- Credit on page: Photo: Potatoes8895, Wikimedia Commons, CC BY-SA 3.0 (resized).
+
+### Standing photo needs (shown on the page as visible "Photo needed" notes)
+- Stop 3: family home and baptism church of Bekaa Kafra. No freely usable real photo located yet.
+- Stop 4: the grotto. No freely usable real photo located yet.
+- The two LebanonUntravelled photos on /bekaa-kafra (see the gap entry above) are NOT reused on the tour.
+
+## October 6 Beirut altar-consecration news
+
+- media/news/beirut-st-george-cathedral.webp: Lebnen18, Saint George Maronite Cathedral and Mohammad Al-Amin Mosque, downtown Beirut, uploaded March 2009 (own work). Source: https://commons.wikimedia.org/wiki/File:Saint_George_Maronite_Cathedral_and_Mohammad_Al-Amin_Mosque_by_Lebnen18.jpg . Observed source file: https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Saint_George_Maronite_Cathedral_and_Mohammad_Al-Amin_Mosque_by_Lebnen18.jpg/960px-Saint_George_Maronite_Cathedral_and_Mohammad_Al-Amin_Mosque_by_Lebnen18.jpg . CC BY-SA 3.0 Unported (multi-licensed with GFDL and CC BY-SA 2.5/2.0/1.0), verified on the source file page. Converted to WebP, no content edits. Derivative under CC BY-SA 3.0. Caption explicitly says venue context, not the September 27, 2026 consecration Mass. Event photography from NNA/Annahar/L'Orient not reused: no verified license.
+
+## Film homepage contextual photo reuse (2026-10-10) - SUPERSEDED 2026-10-15
+
+- Superseded by the owner-granted swap below. The Paul Saad CC BY-SA 4.0 photo (media/annaya/annaya-monastery.webp, Commons File:Pan_Annaya_Church_And_Monastry.jpg, verified via Commons API 2026-10-10) no longer serves the home premiere card.
+
+## Film homepage premiere photo (swapped 2026-10-15, owner directive)
+
+- Asset: media/tour/annaya-night-aerial.webp (1060x596), the existing tour WebP reused as-is.
+- Subject: Saint Charbel's church and the monastery of Saint Maron at Annaya at dusk (aerial). Context photo, not the Beirut premiere venue, a film still, or premiere footage.
+- Source: saintcharbel.com (official Monastery of Saint Maron - Annaya site), annaya-monastery-top-view-01; original 1500x844 JPEG re-verified reachable 2026-10-15.
+- Rights basis: owner-reported blanket permission from the Lebanese Maronite Order for Saint Charbel and church-related material on this website - owner-reported 2026-10-14, restated verbatim 2026-10-15 (owner WhatsApp: "i told you you have permission to use any photos you need and you still kept this one", directing this exact swap). Website scope, not document-certified; recorded as reported, not upgraded (news-image-records status courtesy-permission-record-gap).
+- Treatment: no visible credit or license links. Rights basis: owner-reported reuse permission; attribution terms not independently documented; the home "Sources and photo credits" details entry for this item was dropped because the previously credited image is no longer used. Provenance lives here and in locales/en/news-image-records.json.
+- Prior registration for the same asset: Annaya tour entry (media/tour/annaya-night-aerial.webp, "used with owner permission").
+
+## Annaya Batch 1 owner-granted photo set (added 2026-10-15, owner directive)
+
+- Assets (WebP converted from owner-site originals, each visually inspected before commit): media/annaya/annaya-monastery-aerial-day.webp (1080x608, the floodlit monastery from above at night - the '-day' filename is kept as an identifier only; no rendered copy describes it as a day photo), annaya-church-dusk-entrance.webp (1000x838, church entrance at dusk), annaya-church-interior.webp (1500x661, church interior), annaya-courtyard-dusk.webp (1000x667, courtyard at dusk), annaya-church-snow.webp (1000x667, church in the snow), charbel-tomb-shrine.webp (1500x1063, tomb shrine), charbel-tomb-chapel.webp (1000x667, tomb chapel), charbel-tomb-pilgrims.webp (1000x667, the candlelit tomb chapel), charbel-oil-lamp-hermitage.webp (1000x667, oil lamp at the hermitage).
+- Source: saintcharbel.com (official Monastery of Saint Maron - Annaya site), media library originals retrieved 2026-10-15.
+- Rights basis: owner-reported blanket permission from the Lebanese Maronite Order for Saint Charbel and church-related material on this website - owner-reported 2026-10-14, restated verbatim 2026-10-15 (owner WhatsApp: "i told you you have permission to use any photos you need and you still kept this one"). Website scope, not document-certified; recorded as reported, not upgraded (news-image-records status courtesy-permission-record-gap where that file applies).
+- Treatment: no visible credits or license links on swapped placements. Rights basis: owner-reported reuse permission; attribution terms not independently documented; prior credits removed because the previously credited images are no longer used in those slots.
+- Placements swapped: relics, tomb, oil, how-did-saint-charbel-die, prayer-for-healing, miracles-2026 (commit 224e70af); all-saints-and-all-souls and pilgrimage families (commit 7fc5c8a1); history, prayer-library, novena, visit-annaya (commit 2dc61117); home trail row, home travel card, footer credit span, byblos-annaya-prayer-walk / cebu-relic-visit / new-miracles-reported news cards and the home credits details entries for swapped items (home/news-desk chunk).
+- Hero and social-meta images on the exact-master families (miracles-exact, all-saints, history-exact, pilgrimage, hermitage, oil) and the annaya-tour stops are scoped families with pinned review evidence; they are NOT part of this batch and are handled through the prepared-review repin flow.
+- media/tour/annaya-winter-panorama.webp (Paul Saad, CC BY-SA 4.0) no longer serves the home travel card (replaced by annaya-church-snow.webp); it remains in use on annaya-tour stop 1 pending the scoped tour swap.
+
+## Default Saint Charbel portrait (swapped 2026-10-13)
+
+### saint-charbel.jpg (1200x630), media/news/saint-charbel-portrait.webp (906x667), media/news/thumb/saint-charbel-portrait-128.webp (128x128)
+- Subject: Saint Charbel Makhlouf - the authentic early photograph (before 1898), eyes lowered.
+- Source: Wikimedia Commons, File:Charbel.jpg
+  (https://commons.wikimedia.org/wiki/File:Charbel.jpg), original source st-charbel.fr. Photographer: unknown.
+- License: Commons tags PD-old-assumed + PD-1923 (published/made before 1923, author unknown, subject died 1898). Verified 2026-10-13.
+- Derivative: the 419x595 original is placed on a sepia field built from a blurred, toned copy of itself; the face is scaled 1.06x (og) / 1.12x (news), never stretched. Thumb is a 128px square crop.
+- Replaces: a modern sepia digital painting (source and author unknown, rights unsourced). That file is kept unchanged at gallery/charbel-portrait.jpg and is still used by storybook.js as a scene fallback; any page that shows it must label it an artistic rendition.
+
+## Joyful Mysteries read-aloud book art and narration (books/joyful/, 2026-10-13)
+
+- books/joyful/art/p02-annunciation.webp, p03-visitation.webp, p04-nativity.webp, p05-presentation.webp, p06-finding.webp (1600w WebP): own AI-generated art from the marsharbel studio pipeline (generation allocation and director-pass inspection recorded in the studio art ledger, 2026-10-12). No third-party source imagery, no stock, no web scrape; character reference sheets were generated in the same pipeline. Cleared as own work.
+- books/joyful/audio/page-01.mp3 through page-06.mp3 and page-22.mp3: generated narration (text-to-speech synthesis of the book's own text). No recorded third-party voice or external audio.
+
+### media/news/gemelli-hospital-context.webp and gemelli-church-context.webp (added 2026-10-13)
+- media/news/gemelli-hospital-context.webp: Blackcat, "2013-06-18 Roma Policlinico Gemelli.jpg", CC BY-SA 3.0 it. Source: https://commons.wikimedia.org/wiki/File:2013-06-18_Roma_Policlinico_Gemelli.jpg . Resized to 960px wide WebP. Context photo for the October 13 Gemelli surgery item on the home news rows; not an event photo.
+- media/news/gemelli-church-context.webp: Pufui PcPifpef, "Roma, Policlinico Gemelli, chiesa centrale del Sacro Cuore - Interno.jpg", CC BY-SA 4.0. Source: https://commons.wikimedia.org/wiki/File:Roma,_Policlinico_Gemelli,_chiesa_centrale_del_Sacro_Cuore_-_Interno.jpg . Resized to 960px wide WebP. Context photo for the October 13 Rosary item; the caption says it is not the Rosary itself.
+
+## /saint-charbel profile page (added 2026-12-07)
+
+All three are Wikimedia Commons files, verified against the Commons API on 2026-12-07 (D6: Commons only). Credit lines are visible in each figcaption.
+
+### media/saint-charbel/annaya-church-monastery-2009.webp (1600x900) and annaya-church-monastery-og.jpg (1200x630)
+- Subject: the church and monastery at Annaya, July 2009. Hero image and og/twitter image of /saint-charbel.
+- Source: Wikimedia Commons, File:Pan Annaya Church And Monastry.jpg (https://commons.wikimedia.org/wiki/File:Pan_Annaya_Church_And_Monastry.jpg). Author: paul saad, own work, 2009-07-19 (4000x2250 original).
+- License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Verified 2026-12-07.
+- Changes made: resized to 1600 px wide and converted to WebP; the og file is a 1200x630 center crop as JPEG. Derivatives stay CC BY-SA 4.0. Not for merchandise or video without a separate check.
+
+### media/saint-charbel/annaya-in-winter-2012.webp (1600x611)
+- Subject: the church and monastery at Annaya in winter, January 2012. Strip in the From Annaya block.
+- Source: Wikimedia Commons, File:Pan Annaya in Winter.JPG (https://commons.wikimedia.org/wiki/File:Pan_Annaya_in_Winter.JPG). Author: paul saad, own work, 2012-01-29 (6736x2574 original).
+- License: CC BY-SA 4.0. Verified 2026-12-07.
+- Changes made: resized to 1600 px wide and converted to WebP.
+
+### media/saint-charbel/charbel-portrait-before-1898.webp (419x595)
+- Subject: Saint Charbel, undated photograph.
+- Source: Wikimedia Commons, File:Charbel.jpg (https://commons.wikimedia.org/wiki/File:Charbel.jpg), credit line on Commons: www.st-charbel.fr. Author: unknown (old photo), dated by Commons to before 1898.
+- License: public domain per Commons (not copyrighted). Verified 2026-12-07.
+- Changes made: converted to WebP, no resize or crop.
+
+## Lebanese and Maronite saints gallery (2026-12-28)
+
+The [archive](https://marsharbel.com/art/lebanese-saints) displays 40 images. The following records identify the files as published, including portraits, icons, historical illustrations and photographs. All 35 additional files live under `media/saints/`. The archive has no product handles, print variants or purchasing controls.
+
+### Lebanese Maronite Order
+
+The owner reported permission from the Lebanese Maronite Order for church-related material on this website on October 14 and 15, 2026. See the Annaya entries above. The permission is owner-reported. Its scope here is website display only. This record makes no claim of public domain status or permission to sell, print or sublicense these images. The Order publishes the pictures on the pages linked below. A calendar illustration may have a different creator. In particular, the portrait of Rafqa at sunset is credited to [Pierre Chedid](https://www.onefineart.com/articles/peinture-sainte-rafqa/en).
+
+The 25 calendar WebPs are byte-for-byte copies. The two portrait JPEGs from the Order’s saints directory were encoded as WebP at their original dimensions. Each image keeps its full composition.
+
+| Local file | Image at the Order | Source page |
+| --- | --- | --- |
+| olm-saint-nimatullah.webp | [Saint Nimatullah al-Hardini](https://olm.org.lb/storage/synaxarion/400ce056-5a43-432b-87f0-822643b0a0ea.webp) | [2026-12-14](https://olm.org.lb/en/liturgical-calendar/2026-12-14/synaxarion) |
+| olm-rafqa-portrait.webp | [Saint Rafqa at sunset](https://olm.org.lb/storage/synaxarion/091ddf4e-2485-4677-9b35-afe2207736c2.webp) | [2026-03-23](https://olm.org.lb/en/liturgical-calendar/2026-03-23/synaxarion) |
+| olm-charbel-july.webp | [Saint Charbel in the July calendar](https://olm.org.lb/storage/synaxarion/8b98439e-57f8-44d5-85ce-4225cd3ed319.webp) | [2026-07-23](https://olm.org.lb/en/liturgical-calendar/2026-07-23/synaxarion) |
+| olm-charbel-portrait.webp | [Saint Charbel in the black hood](https://olm.org.lb/assets/saints/charbel/portrait.jpg) | [Saints](https://olm.org.lb/en/saints) |
+| olm-saint-aquilina.webp | [Saint Aquilina of Byblos](https://olm.org.lb/storage/synaxarion/21944d51-c82e-43dd-ab11-de08324fce17.webp) | [2026-06-13](https://olm.org.lb/en/liturgical-calendar/2026-06-13/synaxarion) |
+| olm-saint-leontius.webp | [Saint Leontius of Tripoli](https://olm.org.lb/storage/synaxarion/3dccf313-7951-4bc9-8e24-588c4c8a8c3b.webp) | [2026-06-18](https://olm.org.lb/en/liturgical-calendar/2026-06-18/synaxarion) |
+| olm-saint-nohra.webp | [Saint Nohra](https://olm.org.lb/storage/synaxarion/7bcc0187-5849-46fb-8d9a-b5c20cb9bdd2.webp) | [2026-07-22](https://olm.org.lb/en/liturgical-calendar/2026-07-22/synaxarion) |
+| olm-saint-tala.webp | [Talaleus, disciple of Maron](https://olm.org.lb/storage/synaxarion/1cea22e6-b2a4-4918-9321-e57f8038f905.webp) | [2026-02-27](https://olm.org.lb/en/liturgical-calendar/2026-02-27/synaxarion) |
+| olm-saint-mark.webp | [Saint Mark and Byblos](https://olm.org.lb/storage/synaxarion/8921748c-fb23-4921-b9bd-f4239ff304ef.webp) | [2026-04-25](https://olm.org.lb/en/liturgical-calendar/2026-04-25/synaxarion) |
+| olm-saint-theodosia.webp | [Saint Theodosia of Tyre](https://olm.org.lb/storage/synaxarion/e70b454d-deff-48c5-8875-e5bc07265020.webp) | [2026-05-29](https://olm.org.lb/en/liturgical-calendar/2026-05-29/synaxarion) |
+| olm-saint-dorotheus.webp | [Saint Dorotheus of Tyre](https://olm.org.lb/storage/synaxarion/c6a40e50-f5f7-48d5-b2b8-c5aad79a9957.webp) | [2026-06-06](https://olm.org.lb/en/liturgical-calendar/2026-06-06/synaxarion) |
+| olm-saint-christina.webp | [Saint Christina of Tyre](https://olm.org.lb/storage/synaxarion/7a78302b-4aed-4e14-99f4-8f88fdeab1d4.webp) | [2026-07-24](https://olm.org.lb/en/liturgical-calendar/2026-07-24/synaxarion) |
+| olm-saint-theodorus.webp | [Theodorus of Pamphylia](https://olm.org.lb/storage/synaxarion/fbbe9404-822f-4c03-aaf0-334c05a17f92.webp) | [2026-09-21](https://olm.org.lb/en/liturgical-calendar/2026-09-21/synaxarion) |
+| olm-martyrs-tyre.webp | [The martyrs of Tyre](https://olm.org.lb/storage/synaxarion/081dd7d2-9128-4cb3-92cd-528dc69ca552.webp) | [2026-02-19](https://olm.org.lb/en/liturgical-calendar/2026-02-19/synaxarion) |
+| olm-saint-marina.webp | [Saint Marina of Qannoubine](https://olm.org.lb/storage/synaxarion/201de642-d238-4ad0-b231-8d2db6efcd46.webp) | [2026-07-17](https://olm.org.lb/en/liturgical-calendar/2026-07-17/synaxarion) |
+| olm-saint-barbara.webp | [Saint Barbara and the chalice](https://olm.org.lb/storage/synaxarion/8f75be37-4a13-4e6d-b92b-ba731b3d379a.webp) | [2026-12-04](https://olm.org.lb/en/liturgical-calendar/2026-12-04/synaxarion) |
+| olm-saint-sophronius.webp | [Saint Sophronius and Bsharri](https://olm.org.lb/storage/synaxarion/353e74a3-f520-4e0f-a485-a33665ea95c0.webp) | [2026-03-11](https://olm.org.lb/en/liturgical-calendar/2026-03-11/synaxarion) |
+| olm-saint-theodosius.webp | [Theodosius and Qannoubine](https://olm.org.lb/storage/synaxarion/b202d45c-aaed-463b-8466-b3b0fcaef7a9.webp) | [2026-01-11](https://olm.org.lb/en/liturgical-calendar/2026-01-11/synaxarion) |
+| olm-saint-erasmus.webp | [Saint Erasmus in the mountains](https://olm.org.lb/storage/synaxarion/43b22c84-daa1-403a-8163-a9811dc30fb3.webp) | [2026-06-04](https://olm.org.lb/en/liturgical-calendar/2026-06-04/synaxarion) |
+| olm-saint-rabbula.webp | [Saint Rabbula of Edessa](https://olm.org.lb/storage/synaxarion/54a3d6bd-9d6f-45f1-919a-3f91da0d5b15.webp) | [2026-08-08](https://olm.org.lb/en/liturgical-calendar/2026-08-08/synaxarion) |
+| olm-saint-nonnus.webp | [Saint Nonnus in Baalbek](https://olm.org.lb/storage/synaxarion/6d71aca8-7f68-4940-ad3e-38ad89c9692b.webp) | [2026-12-02](https://olm.org.lb/en/liturgical-calendar/2026-12-02/synaxarion) |
+| olm-saint-amphianus.webp | [Amphianus and Adesius](https://olm.org.lb/storage/synaxarion/b50db9a7-a910-43ea-911a-04b6f038905b.webp) | [2026-04-02](https://olm.org.lb/en/liturgical-calendar/2026-04-02/synaxarion) |
+| olm-saint-gregory.webp | [Gregory of Caesarea](https://olm.org.lb/storage/synaxarion/9daf0ec5-b2b8-4521-8305-15c49a109bb5.webp) | [2026-11-17](https://olm.org.lb/en/liturgical-calendar/2026-11-17/synaxarion) |
+| olm-john-maron.webp | [Saint John Maron](https://olm.org.lb/storage/synaxarion/a1e3b0f4-cb0f-4d4d-8149-2f7f7b889bef.webp) | [2026-03-02](https://olm.org.lb/en/liturgical-calendar/2026-03-02/synaxarion) |
+| olm-saint-maron.webp | [Saint Maron the hermit](https://olm.org.lb/storage/synaxarion/0cdae68a-5448-4909-8f8e-b9b98699a13a.webp) | [2026-02-09](https://olm.org.lb/en/liturgical-calendar/2026-02-09/synaxarion) |
+| olm-maron-hillside.webp | [Saint Maron on the hillside](https://olm.org.lb/storage/saints/portraits/maron.jpg) | [Saints](https://olm.org.lb/en/saints) |
+| olm-massabki.webp | [The Massabki brothers](https://olm.org.lb/storage/synaxarion/a010093b-63b8-4d2f-aa5d-e87dc5c49a82.webp) | [2026-07-10](https://olm.org.lb/en/liturgical-calendar/2026-07-10/synaxarion) |
+
+### Historical illustrations and photographs
+
+These eight Wikimedia Commons records identified the originals as public domain when checked on December 28, 2026. The gallery links to the individual file records, which include author and source information. The web versions preserve the original dimensions and framing. The illustrations of Frumentius, Thalelaeus and Matrona come from the Russian collection of saints’ lives published in 1903–1911.
+
+| Local file | Subject | Commons record |
+| --- | --- | --- |
+| archive-saint-frumentius.webp | Saint Frumentius of Tyre | [Жития Святых (1903-1911) - икона 03302 Фрументий.png](https://commons.wikimedia.org/?curid=83907112) |
+| archive-marina-manuscript.webp | Marina at the monastery gate | [Marina the monk.jpg](https://commons.wikimedia.org/?curid=1683914) |
+| archive-saint-eudocia.webp | Saint Eudocia of Heliopolis | [Eudokia of Heliopolis (19c., Russia, priv. coll).jpg](https://commons.wikimedia.org/?curid=30106495) |
+| archive-saint-thalelaeus.webp | Saint Thalelaeus the physician | [Жития Святых (1903-1911) - икона 09201 Фалалей.png](https://commons.wikimedia.org/?curid=78930658) |
+| archive-saint-pamphilus.webp | Saint Pamphilus of Caesarea | [Serbian Fresco of Saint Pamphilos of Caesarea.jpg](https://commons.wikimedia.org/?curid=172461525) |
+| archive-raphael-brooklyn.webp | Saint Raphael of Brooklyn | [Bishop of Brooklyn Raphael Hawaweeny.jpg](https://commons.wikimedia.org/?curid=42144223) |
+| archive-raphael-archdeacon.webp | Bishop Raphael and his archdeacon | [Raphael of Brooklyn with his Archdeacon Emmanuel Abo-Hatab in 1913.jpg](https://commons.wikimedia.org/?curid=47841153) |
+| archive-saint-matrona.webp | Saint Matrona of Pamphylia | [Жития Святых (1903-1911) - икона 03091 Матрона.png](https://commons.wikimedia.org/?curid=83907050) |
+
+### Five images already on the site
+
+- `media/annaya/charbel-historic-photo.webp` is a detail of a devotional portrait. The entry on the best-known portrait above explains why its filename is unreliable evidence for dating it.
+- `gallery/user-link-1.jpg` is the group photograph at Annaya on May 8, 1950, already published in the [photo gallery](https://marsharbel.com/gallery). The monastery’s account of recognition is attributed. Photographer credits differ between sources. The same owner-reported website permission applies.
+- `media/saints/st-rafqa.webp` and `media/saints/st-maroun.webp` have separate September 25 entries above. They show a photograph from Jrabta and a Russian icon respectively.
+- `media/saints/martyrs-of-damascus-1926.webp` shows the [official beatification image](https://commons.wikimedia.org/wiki/File:Martyrs_of_Damascus.jpg) published in 1926. See the [Massabki brothers record](bot-log/2026-09-30-massabki-brothers.md) and the existing page picture credit.
+
+### Separate contemporary works
+
+The twelve new pictures at [Sacred art](https://marsharbel.com/art) are AI-assisted devotional interpretations commissioned for that gallery. Each links to a related archive item. Their filenames begin with `media/art/sacred-` and their catalogue records carry a `study` field. They have no print proofs or products. No generated image serves as a historical document or a replacement for a missing portrait.
+
+### Sponsor acknowledgments
+- AISWARM wordmark, downloaded unchanged from https://aiswarm.cloud/images/brand/aiswarm-text.webp on 2026-12-27. Used locally for sponsor identification only. Rights remain with AISWARM, no general reuse license asserted.
+- AISWARM AI OS product graphic from https://aiswarm.cloud/services, downloaded unchanged from https://aiswarm.cloud/images/services/ai-os.webp on 2026-12-27. Used for the sponsor acknowledgment only. Rights remain with AISWARM, no general reuse license asserted.
+- AISWARM static orb symbol, downloaded unchanged from https://aiswarm.cloud/images/brand/aiswarm-ball.webp on 2026-12-27. The company uses this asset on its homepage and the same symbol in its app icon. Local use is for sponsor identification. Rights remain with AISWARM.
