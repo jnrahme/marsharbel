@@ -829,24 +829,107 @@ for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
   });
 }
 
-test('at rest the cuffs and trouser legs have their exact photographed proportions', async ({}, info) => {
-  const at = await open(info, WIDE, 'clothing', { before: atRest }), { section } = at;
-  for (const [piece, u, v] of [['denim', .897, .752], ['crew', .884, .783], ['pants', .699, .91]]) {
-    await section.locator('button[data-piece="' + piece + '"]').click();
-    await wears(at, piece + '/charbel');
-    const width = await section.evaluate(async (e, [u, v]) => {
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
-      const x = (u, v) => e.wardrobe.where(u, v)[0];
-      return (x(u, v) - x(1 - u, v)) / (x(.58, .31) - x(.42, .31)) * .08 / (u - .5);
-    }, [u, v]);
-    expect(width, piece).toBeCloseTo(1, 4);
-    if (piece === 'crew') {
-      const hem = await measurePrint(at, 'crew', 'charbel', 'front', [.434, .758, .566, .786]);
-      expect(hem.error).toBeLessThan(18);
-    }
-  }
-  await at.end();
-});
+const sleeves = {
+  denim: [[.729,.295], [.897,.756]],
+  crew: [[.749,.226], [.884,.783]],
+  'high-neck': [[.798,.23], [.895,.44]],
+  baby: [[.724,.115], [.796,.309]],
+  toddler: [[.777,.182], [.893,.42]]
+};
+
+// Phone and laptop checks use the original shoulder seam, middle of each cuff and
+// an independent rectangle inside the artwork on the source photograph.
+for (const [label, size] of [['phone',PHONE], ['laptop',WIDE]]) for (const hash of ['clothing','kids']) {
+  test('hanging sleeves, flat print and two clear neighbours in ' + hash + ' on ' + label, async ({}, info) => {
+    const at = await open(info, size, hash, { before:atRest }), { section } = at;
+    const kids = hash === 'kids';
+    try {
+      const list = kids ? ['baby','toddler'] : ['denim','crew','high-neck','pants','caps'];
+      for (const piece of list) {
+        await section.locator('button[data-piece="' + piece + '"]').evaluate(b => b.click());
+        await expect.poll(async () => (await seen(at)).filter(k => !kids || k.startsWith(piece+'/')).length).toBe(kids ? 7 : 5);
+        await wears(at, piece + (kids ? '/always' : '/charbel'));
+        const result = await section.evaluate(async (e, [points, spec, piece]) => {
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          const api = e.wardrobe;
+          const angles = points && [-1,1].map(sign => {
+            const [[x,y],[u,v]] = points.map(([x,y]) => api.where(.5 + sign*(x-.5), y));
+            return Math.atan2(Math.abs(u-x),v-y)*180/Math.PI;
+          });
+          const stage = e.querySelector('.collection-stage').getBoundingClientRect();
+          const [scale,top,bottom,drop,wide] = spec, high = (bottom-top)*scale;
+          const reserve = innerWidth < 600 && ['pants','toddler','crew','high-neck'].includes(piece);
+          const unit = scale / Math.max((high + (reserve ? drop + (e.id === 'kids' ? .118 : .082) : e.id === 'kids' ? .145 : .258))/(stage.height-(reserve ? 56 : 0)), wide/stage.width);
+          const [a,b] = api.where(.43,.31), [c,d] = api.where(.57,.31), [f,g] = api.where(.43,.48);
+          const error = Math.max(Math.abs(c-a-.14*unit),Math.abs(g-b-.17*unit),Math.abs(a-f),Math.abs(b-d));
+          return { angles, error };
+        }, [sleeves[piece], studies[piece], piece]);
+        const neighbours = await section.evaluate(visibleNeighbours);
+        console.log('cut',label,piece,JSON.stringify({ ...result, neighbours }));
+        if (result.angles) expect.soft(Math.max(...result.angles),piece).toBeLessThanOrEqual(10);
+        expect.soft(result.error, piece + ' projected print in CSS pixels').toBeLessThan(.08);
+        expect.soft(neighbours.map(n=>n.side),piece).toEqual([-1,1]);
+        for (const n of neighbours) {
+          expect.soft(n.angle,piece).toBeLessThanOrEqual(40);
+          expect.soft(n.free,piece).toBeGreaterThanOrEqual(1/3);
+        }
+      }
+    } finally { await at.end(); }
+  });
+}
+
+// Isolate each drawn silhouette in turn. Compare its unobscured area in the
+// real viewport with the same mesh projected into the middle at the same zoom.
+function visibleNeighbours(e) {
+  const canvas = e.querySelector('canvas'), r = canvas.getBoundingClientRect(), gl = canvas.getContext('webgl2');
+  const width = Math.round(r.width/2), height = Math.round(r.height/2);
+  const raster = document.createElement('canvas'); raster.width = width; raster.height = height;
+  const ctx = raster.getContext('2d', { willReadFrequently:true });
+  const draw = gl.drawElements, clear = gl.getParameter(gl.COLOR_CLEAR_VALUE), slots = new Map();
+  const boxes = [...e.querySelectorAll('.collection-heading,.collection-info,.collection-choices,.collection-stage button,.collection-figure figcaption')].map(x=>x.getBoundingClientRect());
+  const mask = (side, centre = false) => {
+    let first = true;
+    gl.drawElements = function(...args) {
+      if (gl.getParameter(gl.FRAMEBUFFER_BINDING)) return draw.apply(this,args);
+      if (first) {
+        gl.clearColor(0,1,0,1);
+        gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+        first = false;
+      }
+      const p = gl.getParameter(gl.CURRENT_PROGRAM), loc = name => gl.getUniformLocation(p,name);
+      if (!loc('uPeg')) return;
+      const read = name => gl.getUniform(p,loc(name));
+      const [x,,z] = read('uPeg'), yaw = read('uYaw');
+      slots.set(x, Math.acos(Math.abs(Math.cos(yaw)))*180/Math.PI);
+      if (Math.sign(x) !== side) return;
+      const lens = read('uLens');
+      if (centre) {
+        const shift = lens.slice();
+        shift[2] -= x * lens[0] / (read('uCam')[2]-z);
+        gl.uniform4fv(loc('uLens'),shift);
+      }
+      draw.apply(this,args);
+      if (centre) gl.uniform4fv(loc('uLens'),lens);
+    };
+    e.wardrobe.paint();
+    ctx.drawImage(canvas,0,0,width,height);
+    const pixels = ctx.getImageData(0,0,width,height).data;
+    return Uint8Array.from({length:width*height},(_,i)=>pixels[i*4+1]-Math.max(pixels[i*4],pixels[i*4+2]) < 128);
+  };
+  try {
+    const middle = mask(0);
+    return Array.from(slots).filter(([x])=>x).sort((a,b)=>a[0]-b[0]).map(([x,angle])=>{
+      const side = Math.sign(x), total = mask(side,true).reduce((a,b)=>a+b,0);
+      const free = mask(side).reduce((sum,v,i)=>{
+        if (!v || middle[i]) return sum;
+        const x = (i%width+.5)*r.width/width + r.left, y = (Math.floor(i/width)+.5)*r.height/height+r.top;
+        if (y<0 || y>innerHeight || boxes.some(b=>b.left<x && x<b.right && b.top<y && y<b.bottom)) return sum;
+        return sum+1;
+      },0);
+      return {side,angle:+angle.toFixed(2),free:+(free/total).toFixed(3)};
+    });
+  } finally { gl.drawElements=draw; gl.clearColor(...clear); e.wardrobe.paint(); }
+}
 
 test('a repeated frame timestamp never empties the jacket hook', async ({}, info) => {
   const at = await open(info, PHONE, 'clothing', { before: () => {
@@ -1895,7 +1978,7 @@ async function outlineContrast(el, screenshot) {
   const sheet = new Image();
   sheet.src = 'data:image/png;base64,' + screenshot;
   await sheet.decode();
-  const box = el.querySelector('canvas').getBoundingClientRect(), stage = el.querySelector('.collection-stage').getBoundingClientRect();
+  const box = el.querySelector('canvas').getBoundingClientRect();
   const h = sheet.height, w = sheet.width, q = w / innerWidth;
   const raster = document.createElement('canvas'); raster.width = w; raster.height = h;
   const pen = raster.getContext('2d', { willReadFrequently:true });
@@ -1911,19 +1994,38 @@ async function outlineContrast(el, screenshot) {
     for (let j=-1; j<=1; j++) for(let k=-1; k<=1; k++) l += light(pixels, 4*((j+Math.round(y))*w+k+Math.round(x)));
     return l/9;
   };
+  // Isolate the actual hanging mesh, including the dropped sleeves. Use a green
+  // matte only to find its perimeter. Contrast uses the original page screenshot.
+  const canvas = el.querySelector('canvas'), gl = canvas.getContext('webgl2');
+  const draw = gl.drawElements, clear = gl.getParameter(gl.COLOR_CLEAR_VALUE);
+  let first = true;
+  gl.drawElements = function (...args) {
+    if (gl.getParameter(gl.FRAMEBUFFER_BINDING)) return draw.apply(this, args);
+    if (first) {
+      gl.clearColor(0, 1, 0, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      first = false;
+    }
+    const p = gl.getParameter(gl.CURRENT_PROGRAM), peg = gl.getUniformLocation(p, 'uPeg');
+    if (peg && gl.getUniform(p, peg)[3] === 1) return draw.apply(this, args);
+  };
   const source = el.querySelector('.collection-stage img');
-  await source.decode();
-  const high = (.832-.170)*.94;
-  const reserve = innerWidth < 600 ? 56 : 0;
-  const unit = q / Math.max((high+(reserve ? .167 : .258))/(stage.height-reserve), 1.24/stage.width);
-  const cx = q*(stage.left + stage.width/2 + (innerWidth>860 ? box.width*.028 : 0));
-  const inset = reserve ? (.082 + .085)/2 : .034;
-  const cy = q*(stage.top + (stage.height-reserve)/2) + unit*(inset - high/2 - .17*.94);
-  pen.clearRect(0,0,w,h);
-  pen.drawImage(source, cx - .47*unit, cy, unit*.94, unit*.94);
-  const mask = read(), inside = (x,y) => mask[4*(y*w+x)+3] >= 128;
+  try {
+    el.wardrobe.paint();
+    pen.fillStyle = '#00ff00';
+    pen.fillRect(0,0,w,h);
+    pen.drawImage(canvas, box.left*q, box.top*q, box.width*q, box.height*q);
+  } finally {
+    gl.drawElements = draw;
+    gl.clearColor(...clear);
+    el.wardrobe.paint();
+  }
+  const mask = read(), inside = (x,y) => {
+    const i = 4 * (y*w+x);
+    return mask[i+1] - Math.max(mask[i], mask[i+2]) < 128;
+  };
   const ratios = [];
-  // Follow every pixel on the photographed perimeter, including the neck and underarms.
+  // Follow the perimeter of the hanging garment, including the neck and underarms.
   // Compare 3 by 3 patches four CSS pixels inward and outward along the local normal.
   const r = Math.round(4*q);
   for(let y=1; y<h-1; y++) for(let x=1; x<w-1; x++) {
@@ -1975,3 +2077,155 @@ for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
     } finally {await at.end();}
   });
 }
+// Track two cross-sections of the same garment through one pull. Colours are
+// measured from the live buffer at the same unprinted patch as it travels.
+for (const hash of ['kids','clothing']) {
+  test('a single pull leads the hem without changing the dye in ' + hash, async ({}, info) => {
+    const at = await open(info, PHONE, hash, { before:steadyClock });
+    const kids = hash === 'kids';
+    try {
+      await expect.poll(async () => (await seen(at)).length, {timeout:12000}).toBe(kids ? 7 : 5);
+      const traces = await at.section.evaluate(async (e,kids) => {
+        const api = e.wardrobe, canvas = e.querySelector('canvas'), select = e.querySelector('select');
+        const frame = () => new Promise(requestAnimationFrame);
+        const raster = document.createElement('canvas');
+        raster.width = raster.height = 7;
+        const ctx = raster.getContext('2d',{willReadFrequently:true});
+        const rgb = () => {
+          const data = ctx.getImageData(0,0,7,7).data;
+          return [0,1,2].map(k => Math.round(data.reduce((sum,x,i)=>sum+(i%4===k?x:0),0)/49));
+        };
+        // Read the actual mesh uploaded to WebGL. A slanted neighbour in a
+        // perspective camera can look several degrees tilted before the pull.
+        const gl = canvas.getContext('webgl2'), send = gl.texSubImage2D, rows = new Map();
+        gl.texSubImage2D = function (...args) {
+          const width=args[4], height=args[5], net=args.at(-1);
+          if (net instanceof Float32Array && height > 15) {
+            const column = width >> 1;
+            const angle = fraction => {
+              const j = 2 + Math.round((height-5)*fraction);
+              const a = (j*width+column-1)*4, b = a+8;
+              return Math.atan2(net[b+1]-net[a+1], Math.hypot(net[b]-net[a],net[b+2]-net[a+2]))*180/Math.PI;
+            };
+            if (!rows.has(net)) rows.set(net,{ samples:[] });
+            const trace = rows.get(net);
+            trace.x = Math.abs(net[((height>>1)*width+column)*4]);
+            trace.samples.push([angle(kids ? .305 : .18),angle(.934)]);
+          }
+          return send.apply(this,args);
+        };
+        const traces = [];
+        for (const id of kids ? ['love','always'] : ['crew','denim']) {
+          for (let i = 0; i < 125 && api.state.awake > 0; i++) await frame();
+          const want = id === 'always' || id === 'denim' ? -1 : 1;
+          if (kids) { select.value = id; select.dispatchEvent(new Event('change')); }
+          else e.querySelector('button[data-piece="'+id+'"]').click();
+          rows.clear();
+          const colours = [], v = id === 'denim' ? .643 : .612;
+          for (let i = 0; i < 110; i++) {
+            await frame();
+            if (i >= 10 && i%5 === 0) {
+              api.paint();
+              const q = canvas.width / canvas.getBoundingClientRect().width;
+              const [x,y] = api.where(.5,v);
+              ctx.drawImage(canvas,x*q-3.5,y*q-3.5,7,7,0,0,7,7);
+              colours.push(rgb());
+            }
+          }
+          const photo = e.querySelector('.collection-stage img');
+          await photo.decode();
+          const size = photo.naturalWidth, span = .02*size;
+          ctx.drawImage(photo,.5*size-span/2,v*size-span/2,span,span,0,0,7,7);
+          const source = rgb(), norm = ([r,g,b]) => [r/g,b/g];
+          const deviation = base => Math.max(...colours.flatMap(c=>norm(c).map((ratio,i)=>Math.abs(ratio/norm(base)[i]-1))));
+          // Compare each cross-section to its own sewn line once it is at rest.
+          const cloth = [...rows.values()].sort((a,b)=>a.x-b.x)[0].samples;
+          const base = cloth.at(-1).slice();
+          for (const pair of cloth) { pair[0] = (pair[0]-base[0])*want; pair[1] = (pair[1]-base[1])*want; }
+          const peak = k => Math.max(...cloth.map(z=>z[k]));
+          const beat = k => cloth.findIndex(z=>z[k]>=peak(k)*.92);
+          const amp = Math.max(...cloth.map(([a,b])=>a-b));
+          const settled = cloth.slice(46).reduce((m,[a,b])=>Math.max(m,Math.abs(a),Math.abs(b)),0);
+          traces.push({id, frames:cloth.length, amp, delay:32*(beat(1)-beat(0)), peak:peak(1), low:Math.min(...cloth.map(z=>z[1])),
+            settled, source, moving:colours[2], last:colours.at(-1), drift:deviation(colours.at(-1)), tint:deviation(source)});
+        }
+        gl.texSubImage2D = send;
+        return traces;
+      }, kids);
+      for (const t of traces) {
+        console.log('swing',JSON.stringify(t));
+        expect.soft(t.frames,t.id).toBeGreaterThan(90);
+        expect.soft(t.amp,t.id).toBeGreaterThan(2.5);
+        expect.soft(t.amp,t.id).toBeLessThan(5.5);
+        expect.soft(t.delay,t.id).toBeGreaterThan(80);
+        expect.soft(t.delay,t.id).toBeLessThan(300);
+        expect.soft(t.peak,t.id).toBeGreaterThan(4);
+        expect.soft(t.low,t.id).toBeGreaterThan(-1);
+        expect.soft(t.settled,t.id).toBeLessThan(.65);
+        expect.soft(t.tint,t.id).toBeLessThan(.04);
+        expect.soft(t.drift,t.id).toBeLessThan(.025);
+      }
+    } finally { await at.end(); }
+  });
+}
+
+test('the pink one-piece keeps both shoulders in the jaws and its full snap tab through the turn', async ({}, info) => {
+  const at = await open(info, PHONE, 'kids', { before:steadyClock });
+  try {
+    await expect.poll(async () => (await seen(at)).length, { timeout:10000 }).toBe(7);
+    await at.section.locator('select').selectOption('love');
+    await wears(at,'baby/love');
+    const result = await at.section.evaluate(async e => {
+      const api = e.wardrobe, frame = () => new Promise(requestAnimationFrame);
+      for (let i = 0; i < 120 && api.state.awake > 0; i++) await frame();
+      const canvas = e.querySelector('canvas'), r = canvas.getBoundingClientRect();
+      const gl = canvas.getContext('webgl2'), draw = gl.drawElements;
+      let anchor, yaw, width;
+      // Read the centre pair of pegs from the solid pass independently of the fabric.
+      gl.drawElements = function (...args) {
+        if (!gl.getParameter(gl.FRAMEBUFFER_BINDING)) {
+          const p = gl.getParameter(gl.CURRENT_PROGRAM), loc = name => gl.getUniformLocation(p,name);
+          if (loc('uAt')) {
+            const [x,y,z,a] = gl.getUniform(p,loc('uAt'));
+            if (Math.abs(x) < .001 && y > 0) {
+              const [sx,sy,cx,cy] = gl.getUniform(p,loc('uLens'));
+              const [ex,ey,ez] = gl.getUniform(p,loc('uCam'));
+              yaw = a; width = sx*r.width*.5/(ez-z);
+              anchor = d => {
+                const depth = ez-z + d*Math.sin(a);
+                return [(1+cx+(x+d*Math.cos(a)-ex)*sx/depth)*r.width/2,
+                  (1-cy-(y-ey)*sy/depth)*r.height/2];
+              };
+            }
+          }
+        }
+        return draw.apply(this,args);
+      };
+      let gap = 0, tab = 0, reverse = 0, frames = 0;
+      try {
+        e.querySelector('.collection-flip').click();
+        for (let i = 0; i < 54; i++) {
+          await frame(); anchor = null;
+          api.paint();
+          if (!anchor) throw new Error('Missing middle pair of pegs');
+          for (const sign of [-1,1]) {
+            const [x,y] = anchor(.128*sign), [a,b] = api.where(.5+.16*sign,.084);
+            gap = Math.max(gap,Math.hypot(x-a,y-b)/width);
+          }
+          const [left] = api.where(.449,.91), [right] = api.where(.551,.91);
+          const span = (right-left)/(.102*.8*width);
+          tab = Math.max(tab,Math.abs(span-Math.cos(yaw)));
+          if (yaw>.1 && yaw<3.04) frames++;
+          if (yaw>3.10) reverse = Math.max(reverse,-span);
+        }
+      } finally { gl.drawElements = draw; }
+      return {gap,tab,reverse,frames};
+    });
+    console.log('turning fastenings',JSON.stringify(result));
+    expect(result.frames).toBeGreaterThan(18);
+    expect(result.gap).toBeLessThan(.018);
+    expect(result.tab).toBeLessThan(.12);
+    expect(result.reverse).toBeGreaterThan(.96);
+    await expect(at.section.locator('.collection-stage img')).toHaveAttribute('data-view','back');
+  } finally { await at.end(); }
+});
