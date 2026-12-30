@@ -20,7 +20,7 @@ const pairs = snapshot.products.filter(p => snapshot.previews.includes(p.handle)
   return { piece, design, product, section: children(piece) ? '#kids' : '#clothing' };
 });
 // Shown now and sold in one of the next releases. This list and data-previews in src/pages/store.html get shorter together.
-const LATER = ['high-neck', 'pants', 'baby', 'toddler'];
+const LATER = ['baby', 'toddler'];
 const sample = (style, pattern) => pairs.find(({ piece, design }) => piece === style && design === pattern);
 const options = variant => Object.fromEntries(variant.selectedOptions.map(o => [o.name, o.value]));
 const prices = p => p.variants.nodes.filter(v => v.availableForSale).map(v => Number(v.price.amount));
@@ -82,7 +82,7 @@ test('off the floor are exactly the six unpublished joggers and the pieces of a 
   expect(pairs.flatMap(e => e.product.variants.nodes)).toHaveLength(192);
   const sold = previews.filter(h => available.some(p => p.handle === h) && !LATER.includes(pairs.find(e => e.product.handle === h).piece));
   const remaining = previews.filter(h => !sold.includes(h));
-  expect(sold).toHaveLength(18);
+  expect(sold).toHaveLength(44 - pairs.filter(e => LATER.includes(e.piece)).length);
   for (const file of ['src/pages/store.html', 'store.html']) {
     const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
     expect(html.match(/data-previews="([^"]+)"/)[1].split(' '), file).toEqual(remaining);
@@ -117,8 +117,8 @@ test('the grid, both clothing filters, original rail and sale list use the whole
 });
 
 test('a piece of a later release is shown and announced, and there is no way to buy it', async ({ page }) => {
+  test.skip(!LATER.length, 'everything is on sale');
   const s = await replay(page, null, 17, true), later = pairs.filter(e => LATER.includes(e.piece)), sold = pairs.filter(e => !LATER.includes(e.piece));
-  expect(later).toHaveLength(26);
   await page.goto('/store#' + later[0].product.handle);
   await ready(page);
   await expect(sheet(page), 'its address opens nothing').toBeHidden();
@@ -127,8 +127,9 @@ test('a piece of a later release is shown and announced, and there is no way to 
   const all = await known(), rail = snapshot.groups.find(g => g.handle === 'vespers').products.nodes.map(p => p.handle);
   for (const { product: p } of later) expect(all).not.toContain(p.handle);
   await expect(page.locator('#store-filters button').filter({ hasText: 'Kids' })).toHaveCount(0);
-  await page.locator('#store-filters button').filter({ hasText: 'Adults' + (sold.length + rail.length) }).click();
-  expect(await known()).toEqual([...sold.map(e => e.product.handle), ...rail].sort());
+  const adults = sold.filter(e => !children(e.piece)).map(e => e.product.handle);
+  await page.locator('#store-filters button').filter({ hasText: 'Adults' + (adults.length + rail.length) }).click();
+  expect(await known()).toEqual([...adults, ...rail].sort());
   await expect(page.locator('#clothing .room-kicker')).toHaveText('Adults');
   await expect(page.locator('#kids .room-kicker')).toHaveText('Kids · Baby and toddler · Coming soon');
   for (const piece of LATER) for (const design of ['charbel', later.filter(e => e.piece === piece).at(-1).design]) await test.step(piece + ' ' + design, async () => {
@@ -150,11 +151,12 @@ test('a piece of a later release is shown and announced, and there is no way to 
 });
 
 test('when the shop does not answer, a piece of a later release still says so and the others are not announced', async ({ page }) => {
+  test.skip(!LATER.length, 'everything is on sale');
   const s = await replay(page, null, 100, true);
   s.down = true;
   await page.goto('/store#clothing');
   await expect(page.locator('#store-shut')).toBeVisible({ timeout: 20000 });
-  const held = await choose(page, sample('high-neck', 'still'));
+  const held = await choose(page, sample(LATER.at(-1), 'charbel'));
   await expect(held.locator('.collection-offer strong')).toHaveText('Coming soon');
   await expect(held.locator('.collection-offer button')).toBeHidden();
   const other = await choose(page, sample('crew', 'still'));
