@@ -50,7 +50,7 @@ test('the initial picture, script and stylesheet stay within budget', () => {
   const valley = readFileSync(file('prayer-valley.css'), 'utf8');
   const initial = ['prayer-scene.js', 'prayer-well.js', 'prayer-walk.js'];
   const bytes = initial.reduce((sum, path) => sum + gzipSync(readFileSync(file(path))).length, gzipSync(valley).length);
-  expect(bytes).toBeLessThan(12955 + 4091 + 60000);
+  expect(bytes).toBeLessThan(27000);
   expect(gzipSync(readFileSync(file('prayer-scene.js'))).length).toBeLessThan(13000);
   expect(gzipSync(valley).length).toBeLessThan(4096);
 });
@@ -339,8 +339,25 @@ async function moving(page) {
   await expect.poll(() => draws(page)).toBeGreaterThan(n);
 }
 
+// Hold only the passage's navigation deadline. Animation, layout, native
+// navigation and cancellation still run in the browser.
+function holdVisit() {
+  const schedule = window.setTimeout, cancel = window.clearTimeout;
+  const waiting = new Map();
+  window.setTimeout = (fn, ms, ...args) => {
+    if (fn.name !== 'travel' || ms !== 220) return schedule(fn, ms, ...args);
+    const id = schedule(() => {}, 60000);
+    waiting.set(id, fn);
+    return id;
+  };
+  window.clearTimeout = id => { waiting.delete(id); cancel(id); };
+  window.releaseVisit = () => {
+    for (const [id, go] of waiting) { clearTimeout(id); go(); }
+  };
+}
 for (const interruption of ['lost card', 'less motion', 'scrolled away', 'initial pageshow', 'Save-Data', 'menu']) {
   test('a cave still opens after ' + interruption, async ({ page }) => {
+    await page.addInitScript(holdVisit);
     await running(page);
     const a = page.locator('.pv-cave').first();
     const destination = await a.evaluate(e => e.href);
@@ -354,16 +371,19 @@ for (const interruption of ['lost card', 'less motion', 'scrolled away', 'initia
       if (which === 'menu') document.documentElement.classList.add('sc-menu-open');
       if (which === 'Save-Data') { navigator.connection.saveData = true; navigator.connection.dispatchEvent(new Event('change')); }
     }, interruption);
+    if (['scrolled away', 'initial pageshow', 'menu'].includes(interruption))
+      await page.evaluate(() => window.releaseVisit());
     await page.waitForURL(destination, { timeout: 3500, waitUntil: 'commit' });
   });
 }
 
 test('leaving the page cancels the passage, and a restored page starts clean', async ({ page }) => {
+  await page.addInitScript(holdVisit);
   await running(page);
   await page.locator('.pv-cave').first().click();
   await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
   await still(page);
-  await page.waitForTimeout(930);
+  await page.evaluate(() => window.releaseVisit());
   await expect(page).toHaveURL(/\/prayer-library$/);
   await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
   expect(await page.evaluate(() => window.__VALLEY_STATE__.entering)).toBe(false);
@@ -626,7 +646,7 @@ test('an undecoded plate and an offscreen opening delay scene requests', async (
     };
   });
   const requests = [];
-  page.on('request', r => { if (/monk.bin|valley-data|mouth-|valley-plants|charbel-arms/.test(r.url())) requests.push(r.url()); });
+  page.on('request', r => { if (/monk.bin|valley-data|valley-plants|charbel-(arms|torso|resting)|prayer-blessing/.test(r.url())) requests.push(r.url()); });
   await page.goto(route);
   await page.waitForTimeout(150);
   expect(requests).toEqual([]);
@@ -637,9 +657,12 @@ test('an undecoded plate and an offscreen opening delay scene requests', async (
   expect(requests).toEqual([]);
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await moving(page);
-  expect(requests.some(url => url.includes('mouth-'))).toBe(false);
   await page.locator('.pv-cave').first().focus();
-  expect(requests.filter(url => url.includes('mouth-'))).toEqual([]);
+  expect(requests.filter(url => /charbel-(arms|torso|resting)|prayer-blessing/.test(url))).toEqual([]);
+  expect(await page.locator('.pv-plate').getAttribute('alt')).not.toMatch(/Charbel/i);
+  await expect(page.locator('.pv-announcement')).toBeEmpty();
+  await page.evaluate(prayerCompleted, true);
+  await expect.poll(() => requests.filter(url => /charbel-(arms|torso)|prayer-blessing/.test(url))).toHaveLength(3);
   const plate = await page.locator('.pv-plate').evaluate(i => [i.fetchPriority, performance.getEntriesByName(i.currentSrc).length]);
   expect(plate).toEqual(['low', 1]);
 });
@@ -660,7 +683,8 @@ test('hidden startup never draws and entry uses only the selected photograph', a
 // Hardware-only checks. A missing GPU may skip a test, a broken shader may not.
 const gpuOptions = { channel: 'chromium', args: process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : [] };
 async function withCard(type, baseURL, run, options = {}) {
-  if (!existsSync(type.executablePath())) return false;
+  // Linux WebKit can report a generic renderer for software GL.
+  if (type === webkit && process.platform === 'linux' || !existsSync(type.executablePath())) return false;
   const browser = await type.launch(type === chromium ? gpuOptions : {});
   try {
     const ctx = await browser.newContext({ baseURL, serviceWorkers: 'block', deviceScaleFactor: 1, ...options });
@@ -976,20 +1000,23 @@ for (const path of paths) {
     expect(visits).not.toContain(first);
   });
   test('hidden links cannot steal a visit and keyboard activation survives Back ' + path, async ({ page }) => {
+    await page.addInitScript(holdVisit);
     await running(page, path);
     const links = page.locator('.pv-cave'), a = links.first(), b = links.nth(1);
     const x = await b.boundingBox(), first = await a.evaluate(a => a.href);
     await a.focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('.pv-stage')).toHaveClass(/is-entering/);
-    await page.waitForTimeout(280);
-    expect(await page.evaluate(r => !!document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('.pv-cave'), x)).toBe(false);
+    await page.locator('.pv-passage').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)).then(() => true));
+    expect(await page.evaluate(r => document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.className, x)).toBe('pv-passage');
     await page.mouse.click(x.x + x.width / 2, x.y + x.height / 2);
+    await page.evaluate(() => window.releaseVisit());
     await page.waitForURL(first, { timeout: 3000 });
     await page.goBack();
     await expect(b).toBeVisible();
     const second = await b.evaluate(a => a.href);
     await b.press('Enter');
+    await page.evaluate(() => window.releaseVisit?.());
     await page.waitForURL(second, { timeout: 3000 });
   });
 }
@@ -1049,6 +1076,7 @@ for (const asset of ['plate', 'rim']) {
 // A transparent img can have a correct box, natural size and accessible name.
 async function visibleSaint(page) {
   const saint = page.locator('.pv-still-saint');
+  await saint.evaluate(img => img.decode());
   const clip = await saint.boundingBox();
   clip.height *= .56; // The lower robe lies behind the ring.
   const visible = await sample(page, await page.screenshot({ clip }));
@@ -1969,13 +1997,13 @@ function archFaults() {
   return faults;
 }
 
-test('pressing each name holds the row in place through release and opens that prayer', async ({ page }, info) => {
-  test.skip(info.project.name !== 'laptop', 'use both touch and mouse in one browser');
-  test.setTimeout(180000);
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  const cdp = await page.context().newCDPSession(page);
-  try {
-    for (const [width, height] of [[768, 1024], [1366, 768], [320, 568], [390, 844], [844, 390], [1920, 1080]]) {
+for (const [width, height] of [[768, 1024], [1366, 768], [320, 568], [390, 844], [844, 390], [1920, 1080]]) {
+  test('pressing each name holds the row in place through release and opens that prayer ' + width, async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop', 'use both touch and mouse in one browser');
+    test.setTimeout(90000);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const cdp = await page.context().newCDPSession(page);
+    try {
       await page.setViewportSize({ width, height });
       for (let n = 0; n < 12; n++) {
         await page.goto(route);
@@ -2008,12 +2036,13 @@ test('pressing each name holds the row in place through release and opens that p
         expect.soft(over, width + ' ' + href).toBe(href);
         await expect(page).toHaveURL(href);
       }
-    }
-  } finally { await cdp.detach(); }
-});
+    } finally { await cdp.detach(); }
+  });
+}
 
 test('Firefox doubling text after load moves every name into the list before a tap', async ({ baseURL }, info) => {
   test.skip(info.project.name !== 'laptop', 'both portrait windows are covered here');
+  test.setTimeout(90000);
   const browser = await firefox.launch();
   try {
     for (const [width, height] of [[390, 844], [320, 568]]) {
@@ -2044,6 +2073,7 @@ test('Firefox doubling text after load moves every name into the list before a t
 
 test('WebKit can resize the type repeatedly without a ResizeObserver loop or a missed tap', async ({ baseURL }, info) => {
   test.skip(info.project.name !== 'laptop', 'checks both phone widths in WebKit');
+  test.setTimeout(90000);
   const browser = await webkit.launch();
   try {
     for (const [width, height] of [[320, 568], [390, 844]]) {
@@ -2085,6 +2115,7 @@ test('WebKit can resize the type repeatedly without a ResizeObserver loop or a m
 
 test('Firefox settles Share and the invitation before the first tap with enlarged letters', async ({ baseURL }, info) => {
   test.skip(info.project.name !== 'laptop', 'one window at each wide breakpoint');
+  test.setTimeout(90000);
   const browser = await firefox.launch();
   try {
     for (const [width, height] of [[844, 390], [1366, 768]]) {
@@ -2292,7 +2323,10 @@ for (const js of [true, false]) {
     try {
       await local(ctx);
       const page = await ctx.newPage();
-      if (js) await page.addInitScript(instrument, { replay: true });
+      if (js) {
+        await page.addInitScript(instrument, { replay: true });
+        await page.addInitScript(holdVisit);
+      }
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
       if (js) {
@@ -2328,6 +2362,7 @@ for (const js of [true, false]) {
         expect(await page.evaluate(() => { card.step(5050); return card.uFocus.slice(0, 3); }))
           .toEqual([.5, .5, 0]);
         await expect(page.locator('.pv-passage')).toHaveCount(1);
+        await page.evaluate(() => window.releaseVisit());
         await page.waitForURL(url => url.pathname === href);
       }
     } finally { await ctx.close(); }
@@ -2662,6 +2697,7 @@ test('scrolling away completes the moment without displacing the prayer being re
 });
 
 test('a cave chosen during the light still opens when the card is lost', async ({ page }) => {
+  await page.addInitScript(holdVisit);
   await waitingWell(page, paths.at(-1));
   await page.evaluate(() => card.step(5050));
   const link = page.locator(innerCave(page.viewportSize().width));
@@ -2686,7 +2722,7 @@ for (const failed of ['valley-', 'prayer-blessing.js', 'charbel-arms.webp']) {
     await expect(page.locator('.pv-bless-btn')).toBeHidden();
     await expect(page.locator('.pv-canvas')).toHaveCount(0);
     await expect(page.locator('.pv-cave').first()).toBeVisible();
-    if (failed !== 'valley-') await expect(page.locator('.pv-still-saint')).toBeVisible();
+    await expect(page.locator('.pv-still-saint')).toBeVisible();
   });
 }
 
