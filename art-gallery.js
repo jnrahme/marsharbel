@@ -596,6 +596,7 @@ function mount(rooms, resume) {
           sheetPicture = false;
           align();
         });
+        return true;
       }
     },
     end() {
@@ -644,8 +645,9 @@ function signature(state) {
 function follow(event) {
   clearTimeout(pending);
   const state = event.detail;
-  if (signature(state) === shown) tour?.focus(state.picture);
-  else if (state.typing && state.rooms.length)
+  if (signature(state) === shown) {
+    if (tour?.focus(state.picture)) event.preventDefault();
+  } else if (state.typing && state.rooms.length)
     pending = setTimeout(() => render(art.state()), 220);
   else render(state);
 }
