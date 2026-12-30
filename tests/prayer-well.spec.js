@@ -101,12 +101,12 @@ test('the already-open mountain hears Amen locally, including from a novena day'
   await page.goto('/prayer-library');
   const tab = await context.newPage();
   try {
-    await tab.goto('/ar/novena');
-    await amen(tab, '/ar', 5);
+    await tab.goto('/saint-charbel-novena');
+    await amen(tab, '', 5);
     await page.bringToFront();
     await expect(page.locator('.pv-still-saint')).toBeVisible();
     await expect(page.locator('.pv-verse')).toBeVisible();
-    expect((await record(page)).page).toBe('/ar/novena#day-6');
+    expect((await record(page)).page).toBe('/saint-charbel-novena#day-6');
   } finally { await tab.close(); }
 });
 
@@ -124,7 +124,7 @@ test('blocked storage or a bare fragment cannot make a figure appear', async ({ 
 });
 
 for (const type of [chromium, firefox, webkit]) {
-  test(type.name() + ' follows the ending, return and still blessing in both directions', async ({ baseURL }, info) => {
+  test(type.name() + ' follows the ending, return and still blessing', async ({ baseURL }, info) => {
     test.skip(info.project.name !== 'laptop', 'each engine varies the screen itself');
     test.setTimeout(160000);
     const browser = await type.launch();
@@ -227,4 +227,49 @@ test('without WebGL the painted figure loads only after a real Amen', async ({ p
   await page.locator('.pv-still-saint').evaluate(el => el.decode());
   await expect(page.locator('.pv-bless-btn')).toBeHidden();
   expect(files).toEqual(['/media/prayer/charbel-resting.webp']);
+});
+
+test('the reviewed Arabic library and the German and Arabic prayers do not offer an absent well', async ({ page }) => {
+  test.setTimeout(90000);
+  const touched = [];
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname;
+    if (/\/(prayer-(amen|well|scene)\.|valley-)/.test(path)) touched.push(path);
+  });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const routes = ['/ar/prayer-library', '/ar/prayers', '/de/gebete', '/de/novene', '/de/der-22-des-monats',
+    ...prayers.map(slug => slug.endsWith('novena') ? '/ar/novena' : '/ar' + slug)];
+  for (const route of routes) {
+    await page.goto(route);
+    await expect(page.locator('html')).toHaveAttribute('lang', route.split('/')[1]);
+    await expect(page.locator('main h1').first()).toBeVisible();
+    await expect(page.locator('.prayer-valley, .prayer-amen, a[href*="prayer-library#blessing"]'), route).toHaveCount(0);
+  }
+  expect(touched).toEqual([]);
+});
+
+test('the language selector switches between the old library and the English mountain', async ({ page, baseURL }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/ar/prayer-library');
+  for (const [lang, path] of [['en', '/prayer-library'], ['ar', '/ar/prayer-library']]) {
+    const selector = page.locator('#sc-language-select');
+    await expect(selector).toHaveCount(1);
+    await expect(selector.locator('option[value=' + lang + ']')).toBeEnabled();
+    await selector.selectOption(lang);
+    await expect(page).toHaveURL(baseURL + path);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('.prayer-valley')).toHaveCount(lang === 'en' ? 1 : 0);
+    await expect(page.locator('main h1')).toHaveCount(1);
+  }
+});
+
+test('an earlier loader cannot activate a new prayer ending in Arabic or German', async ({ page }) => {
+  const requests = [];
+  page.on('request', r => { if (/prayer-(well\.json|amen\.css)/.test(r.url())) requests.push(r.url()); });
+  for (const route of ['/ar/novena', '/de/novene']) {
+    await page.goto(route);
+    await page.addScriptTag({ url: '/prayer-amen.js' });
+    await expect(page.locator('.prayer-amen, link[href*="prayer-amen.css"]')).toHaveCount(0);
+  }
+  expect(requests).toEqual([]);
 });

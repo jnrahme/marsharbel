@@ -2,6 +2,7 @@
    A page with several intentions has one conclusion. Each novena day has its own. */
 (async () => {
   const lang = document.documentElement.lang;
+  if (lang !== 'en') return; // Also guard a tab that loaded an earlier app.js.
   const style = document.createElement('link');
   style.rel = 'stylesheet'; style.href = '/prayer-amen.css';
   const loaded = new Promise(resolve => { style.onload = style.onerror = resolve; });
@@ -34,7 +35,7 @@
         local.postMessage(value); local.close();
       } catch {}
       const link = document.createElement('a');
-      link.href = (lang === 'ar' ? '/ar' : '') + '/prayer-library#blessing';
+      link.href = '/prayer-library#blessing';
       link.textContent = words['well.return'];
       result.replaceChildren(link);
       if (navigator.connection?.saveData || window.scMotion?.().matches ||

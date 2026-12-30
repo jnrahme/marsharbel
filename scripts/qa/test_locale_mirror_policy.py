@@ -83,9 +83,57 @@ class LocaleMirrorPolicy(unittest.TestCase):
             from i18n.dec22_christmas_strip import strip as _dec22_strip
             from i18n.en_healing_snippet import strip as _healing_strip
             master_bytes=_healing_strip(entry['master'],(ROOT/entry['master']).read_bytes())
+            from i18n.prayer_valley_section import strip as library_before_valley
+            master_bytes=library_before_valley(ROOT,entry['master'],master_bytes)
             if entry['master']==_home:master_bytes=_home_shared(master_bytes).encode()
             differences=check_pair(_dec22_strip(entry['master'],_tar_strip(entry['master'],_hws_strip(entry['master'],_am_strip(entry['master'],master_bytes)))).decode(),(ROOT/path).read_text(),entry['masterRoute'],entry['route'],normalizers,context)
             self.assertEqual(differences,[],f'{path}: divergence from {entry["master"]}')
+
+    def test_only_the_english_library_uses_each_mountain_message_once(self):
+        from collections import Counter
+        from tempfile import TemporaryDirectory
+        from check_i18n_policy import extract_html, prayer_valley_wording
+        library = 'prayer-library.html'
+        catalog = Path('locales/en/prayer-valley-copy.json')
+        source = Path('src/pages') / library
+        words = json.loads((ROOT / catalog).read_text())['copy']
+        verse = 'prayer-library.valley.verse-text'
+        words[verse] = f'"{words[verse]}"'
+        credited = prayer_valley_wording(ROOT, library)
+        self.assertEqual(credited, Counter(words.values()))
+        self.assertFalse(credited - extract_html((ROOT / library).read_text()))
+        self.assertFalse(prayer_valley_wording(ROOT, 'ar/' + library))
+        self.assertFalse(prayer_valley_wording(ROOT, 'prayers.html'))
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            for path in (catalog, source):
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / catalog).write_bytes((ROOT / catalog).read_bytes())
+            template = (ROOT / source).read_text()
+            token = '{{copy prayer-valley prayer-library.valley.plate-alt}}'
+            self.assertIn(token, template)
+            for replacement in ('', token * 2, token.replace('plate-alt', 'unknown')):
+                (root / source).write_text(template.replace(token, replacement))
+                with self.subTest(replacement=replacement), self.assertRaises(ValueError):
+                    prayer_valley_wording(root, library)
+
+    def test_prayer_library_waits_for_native_review_as_one_unit(self):
+        from i18n.prayer_valley_section import PATH as library, strip
+        english = (ROOT / library).read_bytes()
+        original = strip(ROOT, library, english)
+        self.assertEqual(hashlib.sha256(original).hexdigest(),
+                         '7d254097441b64f766487589681e774fae5ca76238dec06775e7564785261f40')
+        self.assertEqual(hashlib.sha256((ROOT / 'ar' / library).read_bytes()).hexdigest(),
+                         'e57ba4996ebc42f43ff9c8fed25a1ca8ebf304c37ccb77cea3a2d14db00015de')
+        self.assertEqual(strip(ROOT, library, original), original)
+        self.assertEqual(strip(ROOT, 'other.html', english), english)
+        for needle in (b'prayer-valley-title', b'valley-first-tall', b'data-search="students"', b'prayer-well.js',
+                       b'prayer-scene.js', b'prayer-finder.js', b'1886.pdf', b'<span hidden>'):
+            self.assertIn(needle, english)
+            for replacement in (b'', needle * 2):
+                with self.subTest(needle=needle, replacement=replacement):
+                    with self.assertRaises(ValueError):
+                        strip(ROOT, library, english.replace(needle, replacement, 1))
 
     def test_healing_english_snippet_preserves_reviewed_arabic_preimage(self):
         import hashlib

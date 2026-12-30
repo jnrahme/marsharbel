@@ -79,6 +79,9 @@ def apply_keyed_master(root, family, lang, catalog=None):
     from i18n.taratil_section import strip as _tar_strip  # EN-only taratil section: pins stay on the pre-section bytes
     original = _tar_strip(contract['master'], original)
     current = _tar_strip(contract['master'], current)
+    from i18n.prayer_valley_section import strip as library_before_valley
+    original = library_before_valley(root, contract['master'], original)
+    current = library_before_valley(root, contract['master'], current)
     if family == 'movie-master' and contract['master'] == 'saint-charbel-movie.html':
         from i18n.christmas_movie_continuation import preimage as movie_preimage
         original, current = movie_preimage(root, original, current)

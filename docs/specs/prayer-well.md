@@ -2,6 +2,10 @@
 
 The mountain illustrates the owner's dream. A visitor first sees water, low light, the rim and an invitation. The figure at the well appears after the visitor chooses Amen at the end of a prayer. The illustration makes no claim about the effect of praying.
 
+## Release while translation review is pending
+
+Only the English library and its prayers currently use the mountain and the well. The Arabic library keeps the earlier page and opens in the prayer room. German has no mountain. The bilingual behavior below describes the candidate restored by reverting the translation hold. The prayer ending checks both the page language and the path, including a visit from a tab with an earlier loader.
+
 ## The first view
 
 Only the English and Arabic libraries ask for the mountain through their response headers. The tall and wide AVIFs show the same empty mountainside and crop as the fine WebP. The still picture is independent of WebGL. The camera and the weather come to rest by the fifth second. Flames and walkers keep their own clocks.

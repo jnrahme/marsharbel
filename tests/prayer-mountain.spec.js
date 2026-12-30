@@ -458,7 +458,13 @@ for (const asset of ['mask', 'depth']) {
 for (const parallel of [false, true]) {
   test('shader work waits for ' + (parallel ? 'parallel compilation' : 'a GPU fence') + ' and checks one program per task', async ({ page }) => {
     await page.addInitScript(instrument, { held: true, parallel });
-    await page.goto('/ar' + route);
+    // Keep the winding check in RTL even while the reviewed Arabic library uses the room.
+    await page.route(url => url.pathname === route, async request => {
+      const response = await request.fetch();
+      const html = (await response.text()).replace(/<html[^>]*>/, '<html lang="en" dir="rtl">');
+      await request.fulfill({ response, body: html });
+    });
+    await page.goto(route);
     await expect.poll(() => page.evaluate(() => card.links)).toBe(5);
     await still(page);
     expect(await page.evaluate(() => [card.queries.length, card.draws, card.fence || 0])).toEqual([0, 0, parallel ? 0 : 5]);
@@ -2156,11 +2162,11 @@ for (const failed of ['valley-', 'prayer-blessing.js', 'charbel-arms.webp']) {
   });
 }
 
-test('well startup waits for layout and a late Arabic font cannot move its controls', async ({ page }) => {
+test('well startup waits for layout', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => {
     window.earlyReads = [];
-    // Synchronous header measurement here laid out the entire Arabic library.
+    // Synchronous header measurement here laid out the entire library.
     for (const [owner, key] of [[HTMLElement.prototype, 'offsetHeight'], [window, 'scrollY']]) {
       const descriptor = Object.getOwnPropertyDescriptor(owner, key);
       Object.defineProperty(owner, key, { ...descriptor, get() {
@@ -2170,24 +2176,9 @@ test('well startup waits for layout and a late Arabic font cannot move its contr
       } });
     }
   });
-  let release;
-  const waiting = new Promise(resolve => { release = resolve; });
-  const font = '**/noto-sans-arabic-arabic-v3.woff2';
-  await page.route(font, async request => { await waiting; await request.continue(); });
-  const pending = page.waitForRequest(font);
-  const geometry = () => page.locator('.pv-cave:visible span, .pv-invitation, .pv-blessing')
-    .evaluateAll(nodes => nodes.map(el => el.getBoundingClientRect().toJSON()));
-  try {
-    await page.goto('/ar' + route, { waitUntil: 'domcontentloaded' });
-    await pending;
-    await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', /wide|tall/);
-    const before = await geometry();
-    expect(before.length).toBeGreaterThan(5);
-    release();
-    await page.evaluate(() => document.fonts.ready);
-    expect.soft(await page.evaluate(() => earlyReads)).toEqual([]);
-    expect(await geometry()).toEqual(before);
-  } finally { release(); }
+  await page.goto(route);
+  await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', /wide|tall/);
+  expect(await page.evaluate(() => earlyReads)).toEqual([]);
 });
 
 test('the selected arch grows to cover the window without moving the camera', async ({ page }, info) => {
