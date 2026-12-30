@@ -473,6 +473,8 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .bag-trouble:not(:empty) { flex: none; padding: .8rem var(--edge); line-height: 1.5; background: var(--ivory); }
 .bag-trouble > .note-line { border-radius: 14px; background: #f4e9d8; }
 .bag-trouble .note-line button { flex: 0 1 auto; max-width: 100%; }
+/* On a 320 px phone the words and the button stood one or two points too wide for one row in Linux browsers. */
+.bag-ships > .note-line { column-gap: .6rem; }
 .bag-checkout[aria-disabled="true"] { background: var(--wash); color: var(--ink); box-shadow: none; }
 
 @media (min-width: 821px) {
