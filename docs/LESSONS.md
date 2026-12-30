@@ -662,3 +662,10 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - "The words never stand on him" was checked in the usual windows only. On a small phone on its side the panel covered 44 percent of the foot, on a square window 56. Lay the panel over the mask of the picture and count, in every shape of window.
 - On a slow line all files share the capacity, whatever their priority says. What the first words do not need is asked for after the stylesheet, and the first picture stays below 16 KB.
 - A prayer that names its source agrees with it letter by letter, also in a comma, in "satana" and in "Ámen". A correction is named on the page.
+
+## Arabic letters that nobody sees at home (2026-12-30)
+
+- The Arabic letter files of the live site (`-v3`) are not in this repository. On every local server Arabic titles therefore stand in the letters of the computer, on the old page and on the new one alike. The prayer rooms named only Latin fonts for their titles, and 20 Arabic titles would have gone live in Times New Roman. No picture and no test showed it.
+- Rule: before you look at an Arabic page or measure it, answer `-v3` with the file `-v2`; they are the same, byte for byte (`arabicLetters` in `tests/prayer-room.spec.js`). Then ask the browser which letters it really draws (`CSS.getPlatformFontsForNode`), not which ones the stylesheet names.
+- Rule: a new `font-family` for a heading names the letters of every script that can stand there. Arabic also needs its own columns and lines (1.2 and more), and no letter spacing.
+- When `nav.js` is lost, the plain links return in the ink of a bright page. A dark opening has to give them light ink, but only where the header has no ground of its own.

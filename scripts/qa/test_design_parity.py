@@ -4,6 +4,7 @@ The comparison with the live version belongs to the release of this design alone
 Otherwise the next ordinary edit of nav.js or styles.css would be refused. The lasting rules are always checked.
 """
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -51,12 +52,46 @@ class LastingRulesTest(unittest.TestCase):
     def test_the_room_may_shine_and_its_words_stay(self):
         for rule in ('main p { color: #12ab34; }', 'main p { color: red; }', '> h1 { color: hsl(20 50% 50%); }', '> h1 { opacity: .4; }', '> h1, > .prayer-room { opacity: 0; }', '> h1 { visibility: hidden; }', '> p { display: none; }', '> p { display: none !important; }',
                      '> p { font-size: 0; }', '> p { max-height: 0; }', '> p { clip-path: inset(50%); }', '> h1 { direction: rtl; }', '> h1 { font: 700 1px \'Room Title\'; }', '> h1 { font-family: Arial; }', '> p { text-transform: none; }', '> p { letter-spacing: .045em; }', '> .kicker { letter-spacing: .2em; }',
-                     '> h1::after { content: "a"; }', '> h1::after { content: "b"; visibility: hidden; }', '> h1 { transition: opacity .9s; }', '> .prayer-room { transition: opacity 4s; }', '> .prayer-room { animation: a 1s infinite; }', '> .prayer-room, > h1 { transition: opacity .9s; }',
+                     '> h1::after { content: "a"; }', '> h1::after { content: "b"; visibility: hidden; }', '> h1::after { content: "a"; visibility: hidden; } main { > h1::after { content: "a"; } }',
+                     '> p { filter: blur(8px); }', '> p { transform: translateY(-300vh); }', '> p { translate: -300vw; }', '> p { text-indent: -999px; }', '> p { content-visibility: hidden; }', '> p { mask: linear-gradient(transparent, #000); }', '> h1 { &:hover { color: #fff7e3; } color: red; }',
+                     'main h2.vg-lit { opacity: 0; }', ':root:lang(ar) & > h1 { font-family: \'Cormorant Garamond\', serif; }', '> h1 { word-spacing: 1em; }', '> h1 { text-overflow: ellipsis; }', '> h1 { -webkit-line-clamp: 2; }', '> h1 { background-clip: text; }', '> h1 { order: 2; }', '> h1 { mix-blend-mode: difference; }', '> h1 { writing-mode: vertical-rl; }',
+                     '&::after { background: image-set("https://x.example/a.webp" type("image/webp")); }', '&::after { background: URL(https://x.example/a.webp); }', "@font-face { font-family: 'Room Naskh'; src: local('Arial'), url(/a.woff2); }", '> h1 { transition: opacity .9s; }', '> .prayer-room { transition: opacity 4s; }', '> .prayer-room { animation: a 1s infinite; }', '> .prayer-room, > h1 { transition: opacity .9s; }',
                      '&::after { background: url(https://x.example/a.webp); }', '&::after { background: url(/media/news/a.webp); }', '&::after { background: url(/media/sky/a.gif); }', "@font-face { font-family: 'Room Title'; src: url(/fonts/a.woff2); }", "@font-face { font-family: 'Other'; src: local('Arial'); }", '@import "a.css";'):
             self.assertTrue(guard.room_look_problems(rule), rule)
         for rule in ('> .prayer-room { opacity: 0; transition: opacity .9s; }', '> .living-sky.is-lit { opacity: 1; }', '> h1::after { content: "a"; position: absolute; visibility: hidden; font: 700 1px \'Room Title\'; }', '> .kicker { letter-spacing: .045em; color: #e6c98d; }',
-                     '&::after { --first: url(/media/prayer/first-tall.webp); }', "@font-face { font-family: 'Room Label Android'; font-weight: 100 900; src: local('Roboto-Bold'), local('Roboto'); }", '&::before { backdrop-filter: blur(16px) saturate(1.25); }'):
+                     '&::after { --first: url(/media/prayer/first-tall.webp); }', "@font-face { font-family: 'Room Label Android'; font-weight: 100 900; src: local('Roboto-Bold'), local('Roboto'); }", '&::before { backdrop-filter: blur(16px) saturate(1.25); }',
+                     '&:hover { filter: brightness(1.12); }', '> .cta-row { transform: translateY(min(14px, .875rem)); }', ":root:lang(ar) & > h1 { font-family: 'Noto Naskh Arabic', 'Room Naskh', 'Room Naskh Apple', serif; }", ":root:lang(ar) & > h1::after { font-family: 'Room Naskh'; }"):
             self.assertEqual(guard.room_look_problems(rule), [], rule)
+
+    def test_the_whole_guard_asks_these_rules(self):
+        """Each break stands in a copy of the real stylesheet; everything else is the real folder."""
+        css, sky = (ROOT / 'styles.css').read_text(), 'media/sky/heaven-wide.webp'
+        breaks = {
+            'a word hidden in the room': ('/* room:end */', 'main > .hero > h1 { visibility: hidden; }\n/* room:end */'), 'a color behind a nested block': ("@media (width >= 22.1em) { --fit: 8.51; }", "@media (width >= 22.1em) { --fit: 8.51; } color: black;"),
+            'a word hidden on paper': ('/* paper:end */', '@media print { main p { display: none; } }\n/* paper:end */'), 'a lost mark': ('/* room:end */\n', ''), 'a lost paper mark': ('/* paper:start */\n', ''),
+            'a missing picture': ('--first: url(/media/prayer/first-tall.webp);', '--first: url(/media/prayer/first-gone.webp);'), 'Latin fonts for Arabic titles': ("font-family: 'Noto Naskh Arabic', 'Room Naskh', 'Room Naskh Apple', serif; ", ''), 'a second room': ('/* heaven:end */', '/* room:start */\nmain p { opacity: 0; }\n/* room:end */\n/* heaven:end */'),
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            copy = Path(folder)
+            for one in ROOT.iterdir():
+                if one.name not in ('styles.css', 'media'):
+                    os.symlink(one, copy / one.name)
+            for name in {'prayer', 'sky', 'menu'}:
+                shutil.copytree(ROOT / 'media' / name, copy / 'media' / name)
+            (copy / 'styles.css').write_text(css)
+            self.assertEqual(guard.lasting(copy), [])
+            for name, (old, new) in breaks.items():
+                self.assertEqual(css.count(old), 1, name)
+                (copy / 'styles.css').write_text(css.replace(old, new))
+                self.assertTrue(guard.lasting(copy), name)
+            (copy / 'styles.css').write_text(css)
+            still = (copy / sky).read_bytes()
+            (copy / sky).write_bytes(still[:12] + b'VP8X' + bytes(600) + b'ANIM' + still[12:])
+            self.assertTrue(guard.lasting(copy), 'a moving picture, its mark behind a color profile')
+
+    def test_a_keyframe_that_browsers_ignore_opens_nothing(self):
+        menu = guard.MENU.findall((ROOT / 'styles.css').read_text())[0]
+        self.assertTrue(guard.opening_problems(re.sub(r'(@keyframes sc-menu-late \{ to \{[^}]*visibility: visible)', r'\1 !important', menu)))
 
     def test_the_colors_and_pictures_of_the_room_stay_in_the_room(self):
         for rule in ('main p { color: #e6c98d; }', 'main { background: url(/media/prayer/first-tall.webp); }', 'main > .prayer-room { transition: opacity .9s; }'):
@@ -123,7 +158,8 @@ class DesignParityTest(unittest.TestCase):
         run = lambda *a: subprocess.run(['git', '-C', str(cls.copy), *a], check=True, capture_output=True)
         run('sparse-checkout', 'set', '--no-cone', '/*.html', '/nav.js', '/styles.css', '/home.css', '/ar/', '/locales/*/common.json', '/scripts/', '/tests/', '/sitemap.xml')
         run('checkout', '-q', guard.BASELINE)
-        for name in guard.ADDED | guard.CHANGED | guard.MENU_FILES | {'nav.js'}:
+        pictures = set(re.findall(r'url\(/(media/(?:prayer|sky)/[^)]*)\)', (ROOT / 'styles.css').read_text()))
+        for name in guard.ADDED | guard.CHANGED | guard.MENU_FILES | {'nav.js'} | pictures:
             (cls.copy / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / name, cls.copy / name)
 
