@@ -283,7 +283,7 @@
         }
         .pv-blessing {
           margin-block: -26px 0; padding: 0 8px;
-          background: radial-gradient(ellipse at 45% 0, #ffcf7633, transparent 70%) 0 0 / 100% var(--echo, 0%) no-repeat #17161c;
+          background: radial-gradient(50% 100% at 45% var(--echo, -100%), #ffcf7633, transparent) #17161c;
           box-shadow: 0 -4px 6px #17161c;
         }
         .pv-head {

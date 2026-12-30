@@ -279,6 +279,8 @@ Keep all twelve cave links, their painted doorways and the text of the verse usa
 
 Check the position of every name between pointer down and release, then verify the destination. Double the type after load with reduced motion. Repeat a return from Amen with the mountain stylesheet, detailed photograph and rim each missing in turn. The twelve links must remain reachable and the finished prayer must still reveal the painted figure.
 
+Turn the device with a missing photograph or rim both during the blessing and after it ends. Check the well across local midnight with drawing suspended and with a replacement image still pending. The invitation must never share the screen with yesterday's painted figure. Hold back Share without the mountain stylesheet and verify that a press still opens the intended prayer at both text sizes.
+
 ## Gallery files and navigation
 
 On the gallery, check each filename in Image Sources against the full-size link in the same position. A smaller thumbnail may use its own file. Keep source links and permissions separate from filename changes.

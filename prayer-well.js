@@ -217,8 +217,8 @@ window.scPrayerWell = (stage, wake) => {
       // The light comes to rest where the verse will appear. Keep the
       // finished verse and its keyboard focus steady during a replay.
       if (stage.dataset.well === 'waiting' && time < 8.15) {
-        const glow = Math.sin(Math.PI * time / 8.15) ** 2;
-        band.style.setProperty('--echo', Math.round(119 * glow) + '%');
+        const glow = Math.cbrt(Math.sin(Math.PI * time / 8.15));
+        band.style.setProperty('--echo', Math.round(100 * (glow - 1)) + '%');
       }
       if (time >= 8.15) {
         if (stage.dataset.well !== 'peace') words();

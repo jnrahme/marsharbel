@@ -2327,13 +2327,16 @@ async function crest(page, path) {
   const clipped = red.filter((r, i) => r > 248 && rgb[i * 3 + 1] > 243).length / red.length;
   expect.soft(clipped, path + ' clipped path').toBeLessThan(.25);
   expect.soft(Math.max(...red) - Math.min(...red), path + ' relief').toBeGreaterThan(28);
-  if (await page.evaluate(() => innerWidth === 390)) {
-    const art = await page.locator('.pv-art').boundingBox();
-    const band = await read({ x: x - 30, y: Math.round(art.y + art.height + 6), width: 60, height: 10 });
-    const warmth = band.reduce((sum, v, i) => sum + (i % 3 === 0 ? v - band[i + 2] : 0), 0) * 3 / band.length;
-    expect.soft(warmth, path + ' reflected light below the rim').toBeGreaterThan(5);
-    expect.soft(warmth, path + ' faint reflection').toBeLessThan(32);
-  }
+}
+
+async function reflection(page, path, early) {
+  const pool = await page.locator('.pv-pool').boundingBox();
+  const art = await page.locator('.pv-art').boundingBox();
+  const clip = { x: Math.round(pool.x + pool.width / 2) - 30, y: Math.round(art.y + art.height) + (early ? 32 : 6), width: 60, height: 10 };
+  const band = await sample(page, await page.screenshot({ clip, scale: 'css' }));
+  const warmth = band.reduce((sum, v, i) => sum + (i % 3 === 0 ? v - band[i + 2] : 0), 0) * 3 / band.length;
+  expect.soft(warmth, path + (early ? ' light reaches into the verse space' : ' reflection below the rim')).toBeGreaterThan(early ? 0 : 5);
+  expect.soft(warmth, path + ' faint reflection').toBeLessThan(32);
 }
 
 for (const type of [chromium, firefox, webkit]) {
@@ -2397,6 +2400,7 @@ for (const type of [chromium, firefox, webkit]) {
             await page.mouse.move(0, 0);
           }
           if (t === 4950) await crest(page, path);
+          if (width === 390 && (t === 1400 || t === 4950)) await reflection(page, path, t === 1400);
           if (t === 5930) expect(state.litCaves).toBe(width === 390 ? 14 : 18);
           if (t === 7960) expect(state.blessing).toBe(1);
           if (t < 8150) await expect(page.locator('.pv-verse')).toBeHidden();
