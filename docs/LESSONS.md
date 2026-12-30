@@ -628,6 +628,7 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - Firefox asks for no second face while the first is on its way. An unseen letter in the stand-in face (`h1::after`) makes it ask early. Known and left: on the very first page after its start Firefox looks through the names of all faces of the computer; about 1.1 seconds later it lays the title out once more, in plain Times, until the real letters are there. Compare a freshly started browser with a warm one before you blame a rule of the page.
 - The page grows no wider than 1180 px, however large the letters are. A column in per cent of it becomes the edge again on wide screens with letters of 20 px. There, too, the title gives way (`--wall`).
 - After a resize in one page wait for two animation frames before measuring: Chromium counts the rules of the new width only from the next picture on.
+- Chromium on GitHub's Linux rounds every letter to whole pixels. The titles passed on the Mac and failed there, although no phone rounds. A test of line breaks starts its browser with `--font-render-hinting=none`.
 
 ## New looks need their own marked part in styles.css (2026-12-30)
 
