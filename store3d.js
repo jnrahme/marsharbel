@@ -609,10 +609,12 @@ void main(){
     rooms.forEach(room => {
       const { classList } = room.el, late = !!vigil[room.name] && lamps.has(room.engine), mine = asked.has(room.name);
       classList.toggle('is-chosen', mine);
-      if (late === classList.contains('is-vigil')) return;
+      if (late === classList.contains('is-vigil') && !(room.turn && calm.matches)) return;
       classList.toggle('is-vigil', late);
       clearTimeout(room.turn);
-      room.turn = setTimeout(() => { classList.toggle('is-late', late); dusk(); }, calm.matches ? 0 : mine ? 260 : 1500);
+      const words = () => { room.turn = 0; classList.toggle('is-late', late); dusk(); };
+      if (calm.matches) words(); // The picture stands in its new light at once, so its words do too.
+      else room.turn = setTimeout(words, mine ? 260 : 1500);
     });
   }
 

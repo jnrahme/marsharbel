@@ -884,6 +884,26 @@ test('with less movement the evening is simply there, words and ground together'
   await expect(page.locator('#morning .room-title')).toHaveCSS('color', 'rgb(255, 247, 227)');
 });
 
+test('a stop in the middle of the evening turns the words with the picture', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await page.addInitScript(() => {
+    window.night = true; window.seen = {};
+    const note = name => { window.seen[name] ??= performance.now(); };
+    new MutationObserver(() => {
+      const room = document.querySelector('#morning'); if (!room) return;
+      if (room.matches('.is-late')) note('late');
+      if (room.matches('.is-vigil') && !window.seen.vigil) { note('vigil'); setTimeout(() => { note('stop'); document.querySelector('.sc-motion').click(); note('done'); window.seen.act = document.documentElement.dataset.act; }, 300); }
+    }).observe(document, { attributes: true, attributeFilter: ['class'], subtree: true });
+  });
+  await engine(page); await shop(page); await visit(page);
+  await expect(page.locator('#morning')).toHaveClass(/is-late/, { timeout: 10000 });
+  const seen = await page.evaluate(() => window.seen);
+  expect(seen.stop - seen.vigil, 'the light was still turning').toBeLessThan(1400);
+  expect(seen.late - seen.stop, 'the words wait for nothing').toBeLessThan(100);
+  await expect(page.locator('html')).toHaveAttribute('data-act', 'night');
+  await expect(page.locator('#morning .room-title')).toHaveCSS('color', 'rgb(255, 247, 227)');
+});
+
 test('the golden points breathe once, name their piece, and let the light answer', async ({ page }, info) => {
   only(info, 'phone', 'laptop');
   await engine(page);

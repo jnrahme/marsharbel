@@ -2,7 +2,7 @@
 // choice before it knows whether a graphics card is available.
 window.scMotion = (function () {
   var motion, button, ready, stopped = false, late = false, sawStop = false;
-  var root = document.documentElement, key = 'scStill', system, colors, supportsMenu;
+  var root = document.documentElement, key = 'scStill', system, colors, news, supportsMenu;
   function required() {
     return !supportsMenu || late || document.body.classList.contains('sc-plain') ||
       system.matches || colors.matches || !!(navigator.connection && navigator.connection.saveData);
@@ -72,8 +72,10 @@ window.scMotion = (function () {
       return still;
     } });
     read();
-    listen(system);
-    listen(colors);
+    // Chromium says nothing to a list that somebody has read between the change and its news, and the scenes read `system` in every
+    // frame. So the news comes to lists that nobody reads.
+    news = ['(prefers-reduced-motion:reduce)', '(forced-colors:active)'].map(function (q) { return matchMedia(q); });
+    news.forEach(listen);
     listen(navigator.connection);
     addEventListener('storage', function (e) { if (e.key === key || e.key === null) read(); });
     addEventListener('pageshow', function (e) { if (e.persisted) read(); });

@@ -122,6 +122,38 @@ test('a stop survives reload, page and language changes, and the system always w
   await expect(page.locator(button)).toBeHidden();
   await expect(page.locator('html')).toHaveAttribute('data-sc-still', '');
 });
+test('the wish of the system arrives also while the scenes keep asking for it', async ({ page }) => {
+  await open(page, '/saint-charbel-novena-day-9');
+  await expect(page.locator(button)).toBeVisible();
+  // Chromium says nothing to a list that somebody has read between the change and its news. Read it all the time.
+  await page.evaluate(() => {
+    const { port1, port2 } = new MessageChannel();
+    window.heard = [];
+    window.scMotion().addEventListener('change', () => window.heard.push(window.scMotion().matches));
+    port1.onmessage = () => { void window.scMotion().matches; port2.postMessage(0); };
+    port2.postMessage(0);
+  });
+  for (const still of [true, false, true, false]) {
+    await page.emulateMedia({ reducedMotion: still ? 'reduce' : 'no-preference' });
+    await expect(page.locator(button)).toBeVisible({ visible: !still, timeout: 2000 });
+    await expect(page.locator('html[data-sc-still]')).toHaveCount(still ? 1 : 0, { timeout: 2000 });
+  }
+  expect(await page.evaluate(() => window.heard)).toEqual([true, false, true, false]);
+});
+test('a printed candle hears a stop that is pressed in another window', async ({ page, context }) => {
+  for (const name of ['charbel', 'heart', 'joseph', 'mary', 'michael']) {
+    await page.goto('/light/' + name);
+    const flame = page.locator('.flame');
+    await expect(flame).not.toHaveCSS('animation-name', 'none');
+    const other = await context.newPage();
+    await other.goto('/robots.txt');
+    await other.evaluate(() => localStorage.setItem('scStill', '1'));
+    await expect(flame, name).toHaveCSS('animation-name', 'none', { timeout: 2000 });
+    await other.evaluate(() => localStorage.removeItem('scStill'));
+    await other.close();
+    await expect(flame, 'and it does not begin anew').toHaveCSS('animation-name', 'none');
+  }
+});
 test('the angel lands at once when stopped and skips the journey on a return visit', async ({ page }) => {
   const view = page.locator('.angel-view');
   const state = () => view.locator('canvas').evaluate(el => el.scene.state);

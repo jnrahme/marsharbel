@@ -115,7 +115,10 @@ footer { margin:.6rem auto 0; font: .87rem/1.6 system-ui; color:#cfbda9; max-wid
 <script type="application/json" id="translations">{{messages}}</script>
 <script>
 const find = selector => document.querySelector(selector);
-try { if (localStorage.getItem('scStill') === '1') find('.flame').style.animation = 'none'; } catch {}
+// A stop pressed anywhere on the site holds here too, also while the flame still plays. It never begins anew.
+const still = () => { try { if (localStorage.getItem('scStill') === '1') find('.flame').style.animation = 'none'; } catch {} };
+still();
+for (const news of ['storage', 'pageshow']) window.addEventListener(news, still);
 const language = find('select');
 const translations = JSON.parse(find('#translations').textContent);
 const portrait = find('img');

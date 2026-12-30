@@ -592,6 +592,7 @@
     });
     watch(views, { threshold: .5 }, (view, on) => { if (on) view.classList.add('is-seen'); });
     wide.addEventListener('change', () => { if (map) points(); rooms.forEach(room => { rest(room); if (room.near) wake(room); }); });
+    calm.addEventListener('change', show);
   }
   let meant = '';
   const mean = e => {

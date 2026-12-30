@@ -49,6 +49,18 @@ test.describe('scripts and styles in the service worker', () => {
     return [...live.sent];
   };
 
+  const renew = async page => {
+    live.changed.set('/service-worker.js', '\n// Simulate an update\n');
+    await page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.ready;
+      const active = new Promise(done => navigator.serviceWorker.addEventListener('controllerchange', () => done(), { once: true }));
+      await registration.update();
+      await active;
+    });
+    // controllerchange can precede completion of the activate event's cleanup.
+    await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
+  };
+
   // Cache.match ignores fragments. Inspect the full stored addresses too.
   const savedURLs = page => page.evaluate(async () => {
     const name = (await caches.keys()).find(k => k.startsWith('st-charbel-pwa-'));
@@ -85,15 +97,7 @@ test.describe('scripts and styles in the service worker', () => {
       for (const address of entries) await cache.put(address, new Response('legacy'));
     }, entries);
     expect(await savedURLs(page)).toContain(base + entries.at(-1));
-    live.changed.set('/service-worker.js', '\n// Simulate an update\n');
-    await page.evaluate(async () => {
-      const registration = await navigator.serviceWorker.ready;
-      const active = new Promise(done => navigator.serviceWorker.addEventListener('controllerchange', () => done(), { once: true }));
-      await registration.update();
-      await active;
-    });
-    // controllerchange can precede completion of the activate event's cleanup.
-    await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
+    await renew(page);
     const results = await page.evaluate(async paths => Promise.all(paths.map(async p => !!(await caches.match(p)))), [...entries, '/history']);
     expect(results).toEqual([...entries.map(() => false), true]);
     expect((await savedURLs(page)).filter(url => url.includes('?check='))).toEqual([]);
@@ -118,8 +122,8 @@ test.describe('scripts and styles in the service worker', () => {
     expect(results).toEqual(scripts.map(() => ''));
   });
 
-  test('a missing home stylesheet prevents takeover', async ({ page }) => {
-    live.link.unavailable = ['/home.css'];
+  for (const missing of ['/home.css', '/letters-globe.js']) test(`without ${missing} the earlier worker stays in charge`, async ({ page }) => {
+    live.link.unavailable = [missing];
     await page.goto(base + '/menu-words.js');
     const state = await page.evaluate(async () => {
       const reg = await navigator.serviceWorker.register('/service-worker.js');
@@ -133,16 +137,22 @@ test.describe('scripts and styles in the service worker', () => {
     expect(state).toBe('redundant');
   });
 
-  test('the earlier letters globe stays available offline until its replacement arrives', async ({ page }) => {
+  test('after the update Letters keep a globe without a network, and no saved scene moves past a stop', async ({ page }) => {
     await open(page, '/history');
-    const old = '/letters-globe.js?v=2';
-    await page.evaluate(async old => {
+    // What earlier releases saved. The first ones move without asking whether the reader has stopped the movement.
+    const deaf = ['/letters-globe.js?v=2', '/media-motion.js', '/angel-start.js', '/angel-scene.js', '/art-gallery.js?v=20261228-3', '/store.js?v=20261230-2', '/store3d.js?v=4', '/store-rail.js?v=4'];
+    const kept = ['/read-aloud.js', '/store-rack.js?v=3', '/prayer-finder.js?v=20260925-1'];
+    await page.evaluate(async urls => {
       const cache = await caches.open((await caches.keys()).find(k => k.startsWith('st-charbel-pwa-')));
-      for (const req of await cache.keys()) if (new URL(req.url).pathname === '/letters-globe.js') await cache.delete(req);
-      await cache.put(old,new Response('old globe',{headers:{'Content-Type':'application/javascript'}}));
-    },old);
+      for (const url of urls) await cache.put(url, new Response('window.earlier = true;', { headers: { 'Content-Type': 'application/javascript' } }));
+    }, [...deaf, ...kept]);
+    await renew(page);
     live.link.down = true;
-    expect(await page.evaluate(async old => (await fetch(old)).text(),old)).toBe('old globe');
+    const read = urls => page.evaluate(urls => Promise.all(urls.map(url => fetch(url).then(r => r.text(), () => 'nothing'))), urls);
+    const [globe, ...others] = await read(deaf);
+    expect(globe, 'the globe of this release').toContain('scMotion');
+    expect(others).toEqual(others.map(() => 'nothing'));
+    expect(await read(kept)).toEqual(kept.map(() => 'window.earlier = true;'));
   });
 
   test('returning readers use the new motion scripts and styles even with obsolete offline copies', async ({ page }) => {

@@ -3,6 +3,7 @@ const OFFLINE_URL = '/';  // Not /index.html: that answer was redirected, and br
 const PRECACHE_URLS = [
   '/styles.css?v=20261230-4',
   '/menu-words.js?v=20261230-4',
+  '/letters-globe.js?v=20261230-4', // Letters that were saved with the version before ask for this one.
   '/media/fonts/cormorant-garamond-latin-v1.woff2',
   '/media/fonts/manrope-latin-v1.woff2',
   '/manifest.webmanifest',
@@ -65,12 +66,17 @@ const privateAddress = url => {
   return /\/(?:account|submit-testimony|testimony-review|feedback|feedback-review|daily-prayer|daily-prayer-admin|daily-prayer-result|404)(?:\.html)?\/?$/i.test(path);
 };
 
+// Copies from before the stop button move without asking whether the reader wants it. They are not kept: without a network such a
+// scene stands still until its new script has come once.
+const deaf = url => /^\/(?:letters-globe|media-motion|angel-(?:start|scene)|art-gallery|store(?:3d|-rail)?)\.js$/.test(url.pathname) &&
+  url.search !== '?v=20261230-4';
+
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const older = (await caches.keys()).filter(key => key.startsWith('st-charbel-pwa-') && key !== CACHE_NAME);
     await Promise.all(older.map(key => caches.delete(key)));
     const cache = await caches.open(CACHE_NAME);
-    const stale = (await cache.keys()).filter(req => privateAddress(new URL(req.url)));
+    const stale = (await cache.keys()).filter(req => { const url = new URL(req.url); return privateAddress(url) || deaf(url); });
     await Promise.all(stale.map(req => cache.delete(req)));
     await self.clients.claim();
   })());
