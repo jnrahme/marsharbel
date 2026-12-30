@@ -69,7 +69,6 @@ test('the way waits for the picture and the saved choice, without moving a word'
   let release;
   const gate = new Promise(resolve => { release=resolve; });
   await page.addInitScript(() => localStorage.setItem('scStill','1'));
-  await page.addInitScript(() => { window.jumps = []; new PerformanceObserver(list => list.getEntries().forEach(e => window.jumps.push([e.value, e.sources?.map(s => s.node?.getAttribute?.('class') || s.node?.nodeName).join()]))).observe({ type: 'layout-shift', buffered: true }); });
   await page.route('**/way.js', async r => { await gate; await r.continue(); });
   const asked=page.waitForRequest('**/way.js',{timeout:9000});
   await page.goto('/travel');
@@ -84,10 +83,6 @@ test('the way waits for the picture and the saved choice, without moving a word'
   release();
   await expect(page.locator('.way-lamp > g[opacity="1"]')).toHaveCount(17);
   expect(await boxes()).toEqual(before);
-  // Nor does the browser count a jump, on the way down to the valley either.
-  await reach(page, scene);
-  await page.waitForTimeout(300);
-  expect((await page.evaluate(() => window.jumps)).filter(([, who]) => /way-/.test(who))).toEqual([]);
   await expect(page.locator('.sc-motion')).toHaveCount(1);
   await expect(page.locator('.way-walker')).toHaveAttribute('opacity','0');
   expect(await page.evaluate(()=> {
@@ -171,6 +166,19 @@ test('way.js is made from its source and from the path of the pictures', () => {
   expect(run.stderr + run.stdout).toContain('The way matches its source');
   // Browsers that do not know the newest unit still know a height.
   expect(readFileSync(at('travel.css'), 'utf8').replace(/@supports\(height:1svh\)\{[^}]*\}\}/g, '')).not.toMatch(/\d(svh|dvh|lvh)/);
+});
+
+test('the browser counts no jump of the page, from the first frame to the valley', async ({ page }) => {
+  await page.addInitScript(() => { window.jumps = []; new PerformanceObserver(list => list.getEntries().forEach(e => window.jumps.push([e.value, e.sources?.map(s => s.node?.getAttribute?.('class') || s.node?.nodeName).join()]))).observe({ type: 'layout-shift', buffered: true }); });
+  for (const route of ['/travel', '/saint-charbel-trail', '/visit-annaya']) {
+    await page.goto(route);
+    await expect(page.locator('.way-path')).toBeAttached({ timeout: 9000 });
+    await page.waitForTimeout(400);
+    await arrive(page);
+    await page.waitForTimeout(400);
+    // The page's own letters and photographs are not looked at here.
+    expect((await page.evaluate(() => window.jumps)).filter(([, who]) => /way-/.test(who)), route).toEqual([]);
+  }
 });
 
 test('nothing of the valley is asked for before the reader comes near, then one picture and one file of fields', async ({ page }, info) => {

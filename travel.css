@@ -134,6 +134,8 @@
 /* The last line above and the first one below would cut the cloud. */
 .travel-page main :is(.travel-section,.travel-directory):last-of-type,.travel-page .footer.footer{border-color:transparent}
 @media screen{
+ /* A very wide window cuts the still above and below. */
+ .travel-page main::after{-webkit-mask-image:linear-gradient(#0000,#000 9%,#000 95%,#0000);mask-image:linear-gradient(#0000,#000 9%,#000 95%,#0000)}
  .travel-page main.way-drawn::after{background:none}
  .travel-page main.way-live :is(.travel-directory,.section,.travel-chapters,.travel-intro)::before{content:none}
 }
