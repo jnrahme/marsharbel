@@ -206,6 +206,9 @@ window.scPrayerWell = (stage, wake) => {
     stop() {
       stopped = true;
       available = false;
+      // Check the date before showing the still. A long timer can be late
+      // in Firefox, especially when the last draw stopped during a turn.
+      if (prayer) refresh();
       finish();
     },
     leave() { if (origin != null) finish(); },

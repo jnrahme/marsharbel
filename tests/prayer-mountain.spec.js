@@ -2464,7 +2464,8 @@ test('a turn during the blessing with a missing image reveals the painted figure
 test('midnight clears the painted frame even before the next draw or the next photograph', async ({ context }, info) => {
   test.skip(info.project.name !== 'laptop', 'sets its own portrait and landscape windows');
   test.setTimeout(90000);
-  const cases = ['live', 'hidden', 'back-forward cache', 'lost card', 'less motion', 'Save-Data', 'missing rim', 'slow plate', 'slow depth'];
+  const cases = ['live', 'hidden', 'back-forward cache', 'lost card', 'less motion', 'Save-Data',
+    'missing rim', 'slow plate', 'slow depth', 'delayed timer'];
   await context.clock.install();
   for (const [day, reason] of cases.entries()) await test.step(reason, async () => {
     const page = await context.newPage();
@@ -2504,7 +2505,12 @@ test('midnight clears the painted frame even before the next draw or the next ph
         if (reason.startsWith('slow')) await expect(stage).toHaveClass(/is-held/);
       }
       await expect(page.locator('.pv-still-saint')).toBeAttached();
-      await context.clock.fastForward(125000);
+      if (reason === 'delayed timer') {
+        // Let the wall clock pass midnight without delivering the timer.
+        // A renderer stopping now must not restore yesterday's portrait.
+        await context.clock.setSystemTime(await page.evaluate(() => Date.now() + 125000));
+        await page.locator('.pv-canvas').dispatchEvent('webglcontextlost');
+      } else await context.clock.fastForward(125000);
       if (reason === 'back-forward cache')
         await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
       // The drawing callback is still parked. The previous pixels must be
