@@ -140,6 +140,20 @@ test('the wish of the system arrives also while the scenes keep asking for it', 
   }
   expect(await page.evaluate(() => window.heard)).toEqual([true, false, true, false]);
 });
+test('the button is gone with the wish of the system itself, not only when the script has heard of it', async ({ page }) => {
+  await page.goto('/');
+  const button = page.locator('.sc-motion');
+  await expect(button).toBeVisible();
+  await button.focus();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  // As in the one frame before the news reaches the script.
+  await button.evaluate(el => { el.hidden = false; });
+  await expect(button).toBeHidden();
+  expect(await button.evaluate(el => { el.focus(); return document.activeElement === el; })).toBe(false);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(button).toBeVisible();
+});
+
 test('a saved stop also holds where no scene asks for it', async ({ page }) => {
   await page.goto('/robots.txt');
   await page.evaluate(() => localStorage.setItem('scStill', '1'));

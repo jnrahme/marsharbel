@@ -54,6 +54,15 @@ class LastingRulesTest(unittest.TestCase):
         self.assertTrue(guard.css_problems('main { --c1: red; }'))
         self.assertTrue(guard.script_problems('el.animate([], 100)'))
 
+    def test_the_stop_button_goes_only_when_the_device_asks_for_less_motion(self):
+        rule = '#sc-bar#sc-bar#sc-bar .sc-motion.sc-motion { display: none; }'
+        self.assertEqual(guard.STOP_BUTTON_AWAY, '@media (prefers-reduced-motion: reduce) { ' + rule + ' }')
+        self.assertEqual(guard.menu_look_problems(guard.STOP_BUTTON_AWAY), [])
+        for other in (rule, '@media (prefers-reduced-motion: no-preference) { ' + rule + ' }', '@media (max-width: 400px) { ' + rule + ' }',
+                      guard.STOP_BUTTON_AWAY.replace('motion.sc-motion', 'menu-place'), guard.STOP_BUTTON_AWAY.replace(' {', ', #sc-bar .sc-menu-btn {', 1).replace('reduce), ', 'reduce) ').replace('.sc-motion.sc-motion', '.sc-motion.sc-motion, #sc-bar .sc-menu-btn'),
+                      guard.STOP_BUTTON_AWAY + ' ' + guard.STOP_BUTTON_AWAY):
+            self.assertTrue(guard.menu_look_problems(other), other)
+
     def test_the_menu_may_close_its_header_and_nothing_else(self):
         for rule in ('main p { display: none; }', 'main p { color: #231d16; }', '.footer a { visibility: hidden; }', '.topbar a, main a { display: none; }', '.topbar a { content: "Menu"; }',
                      '.topbar a { text-transform: uppercase; }', '.topbar a { letter-spacing: 1px; }', '.topbar a { order: 2; }', '.topbar a { color: #7c3aed; }', '.topbar a { color: red; }',

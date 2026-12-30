@@ -444,6 +444,9 @@ HIDDEN_IN_LINE = (
     (r'\.sc-menu-(tiles|face|view)', 'the form for the other size of window'),
     (r'\.enc-language|\.launch-english-qualifier', 'said again beside it, and kept for those who listen'),
 )
+# The button that stops the scenes goes the moment the device asks for less motion: there is nothing left to stop.
+# Only this one rule, word for word. Hiding the button for anybody else, or anything else with it, is still found.
+STOP_BUTTON_AWAY = '@media (prefers-reduced-motion: reduce) { #sc-bar#sc-bar#sc-bar .sc-motion.sc-motion { display: none; } }'
 # Nobody can press a menu on paper. There the header shows the name of the site alone.
 NAME_ON_PAPER = '.topbar > .nav > :not(.brand, :has(.brand))'
 # The rules that open what is closed. Without one of them the links would be lost.
@@ -494,6 +497,7 @@ def menu_look_problems(part):
 def hidden_problems(part):
     """Whatever the closed line hides must be named above with the place where it is found, and paper hides only what the menu added."""
     found, paper = [], ''.join(re.findall(r'@media print \{(?:[^{}]|\{[^{}]*\})*\}', part))
+    part = part.replace(STOP_BUTTON_AWAY, '', 1)
     for selector, prop, value in rules(part.replace(paper, '') if paper else part):
         if not re.fullmatch(r'display: none.*|visibility: (hidden|collapse).*|opacity: 0(\.\d+)?|clip-path: (?!none).*|(font-size|max-height): 0\D*', f'{prop}: {value}') or selector in ('from', 'to'):
             continue

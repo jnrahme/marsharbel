@@ -149,6 +149,42 @@ find('header').hidden = false;
 const choices = find('#choices'), running = find('#running'), done = find('[data-message=done]');
 const stop = running.querySelector('button'), clock = find('time'), bar = find('.track span');
 choices.hidden = false;
+// Ask the browser to keep the screen on. A late grant is given back, a refused one may be asked for again.
+function hold() {
+  let request, lock;
+  return on => {
+    if (!on) {
+      request = null;
+      if (lock) lock.release().catch(() => {});
+      lock = null;
+    } else if (navigator.wakeLock && !request) try {
+      const pending = request = navigator.wakeLock.request('screen');
+      pending.then(grant => {
+        if (request === pending) lock = grant;
+        else grant.release().catch(() => {});
+      }, () => { if (request === pending) request = null; });
+    } catch {}
+  };
+}
+// While the prayer is in view, ten minutes at most. Who leaves and returns begins anew.
+const lit = hold();
+let seen, away, over, limit;
+function reading() {
+  if (!seen || away || document.hidden) {
+    clearTimeout(limit);
+    limit = over = false;
+    lit(false);
+  } else if (!over) {
+    lit(true);
+    limit = limit || setTimeout(() => { over = true; lit(false); }, 600000);
+  }
+}
+if (window.IntersectionObserver) {
+  new IntersectionObserver(list => { seen = list[list.length - 1].isIntersecting; reading(); }).observe(find('.prayer'));
+  for (const news of ['pagehide', 'pageshow']) window.addEventListener(news, () => { away = news === 'pagehide'; reading(); });
+  document.addEventListener('visibilitychange', reading);
+  document.addEventListener('click', reading); // Some phones want a touch first.
+}
 for (const button of choices.children) button.onclick = () => {
   if (!running.hidden) return;
   const duration = Number(button.dataset.min) * 60;
@@ -156,25 +192,7 @@ for (const button of choices.children) button.onclick = () => {
   choices.hidden = done.hidden = true;
   running.hidden = false;
   stop.focus({preventScroll:true});
-  // These printed candles are self-contained. Hold the screen only for
-  // the chosen silence and release a late grant even after a new start.
-  let request, lock;
-  function rest() {
-    request = null;
-    if (lock) lock.release().catch(() => {});
-    lock = null;
-  }
-  function awake() {
-    if (document.hidden || Date.now() >= end) return rest();
-    if (!navigator.wakeLock || request) return;
-    try {
-      const pending = request = navigator.wakeLock.request('screen');
-      pending.then(grant => {
-        if (request === pending) lock = grant;
-        else grant.release().catch(() => {});
-      }, () => {});
-    } catch {}
-  }
+  const quiet = hold(), rest = () => quiet(false), awake = () => quiet(!document.hidden && Date.now() < end);
   function finish(completed) {
     rest();
     document.removeEventListener('visibilitychange', awake);

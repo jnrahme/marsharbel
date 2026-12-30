@@ -232,24 +232,54 @@ test('the five printed candles finish their flicker within five seconds and resp
   }
 });
 
-test('a candle stays awake only during visible silence, even on late grants', async ({page}) => {
+test('a candle keeps the screen on while its prayer is in view, ten minutes at most, and for the whole chosen silence', async ({page}) => {
   await page.goto('/light/charbel');
-  await check(page,[]);
+  await expect(page.locator('.prayer')).toBeInViewport();
+  await check(page,['screen']);
+  await page.evaluate(() => window.deadline());
+  await check(page,['screen','off']);
+  // The silence asks for itself, also after the ten minutes of the prayer.
+  await page.evaluate(() => { window.events = []; });
   await page.locator('[data-min="5"]').click();
   await check(page,['screen']);
   await page.evaluate(() => window.visible(false));
   await check(page,['screen','off']);
   await page.evaluate(() => window.visible(true));
-  await check(page,['screen','off','screen']);
+  await check(page,['screen','off','screen','screen']); // The prayer and the silence, each for itself.
   await page.evaluate(() => { const t = Date.now(); Date.now = () => t+301000; });
   await expect(page.locator('#running')).toBeHidden();
-  await check(page,['screen','off','screen','off']);
+  await check(page,['screen','off','screen','screen','off']);
+  await page.evaluate(() => window.deadline());
+  await check(page,['screen','off','screen','screen','off','off']);
+  // A late grant is given back.
   await page.evaluate(() => { window.events = []; window.mode = 'wait'; });
   await page.locator('[data-min="1"]').click();
   await check(page,['screen']);
   await page.locator('#running button').click();
   await page.evaluate(() => window.pending.pop()());
   await check(page,['screen','off']);
+});
+
+test('a candle asks again with the first touch when a phone wants one, and rests out of sight', async ({page}) => {
+  await page.addInitScript(() => { window.mode = 'refuse'; });
+  await page.goto('/light/heart');
+  await check(page,['screen']);
+  await page.evaluate(() => { window.mode = ''; });
+  await page.locator('h1').click();
+  await check(page,['screen','screen']);
+  await page.locator('h1').click();
+  await page.waitForTimeout(200);
+  await check(page,['screen','screen']);
+  await page.setViewportSize({ width: 390, height: 240 });
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  await expect(page.locator('.prayer')).not.toBeInViewport();
+  await check(page,['screen','screen','off']);
+  await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+  await see(page,'.prayer');
+  await page.waitForTimeout(200);
+  await check(page,['screen','screen','off']);
+  await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+  await check(page,['screen','screen','off','screen']);
 });
 
 test('the accessibility statement explains the button and the lit screen', async ({ page }) => {
