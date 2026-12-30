@@ -82,7 +82,20 @@ window.scPrayerWell = (stage, wake) => {
     if (time < 10) show(band, 1150);
     announce.textContent = verse.textContent;
   }
+  let late;
+  function cancelWait() {
+    clearTimeout(late);
+    late = null;
+  }
+  function limitWait() {
+    if (!inView || time !== 0 || available || stopped || document.hidden) return cancelWait();
+    if (!late) late = setTimeout(() => {
+      stage.classList.remove('is-live', 'is-held');
+      finish();
+    }, 8000);
+  }
   function finish() {
+    cancelWait();
     if (!prayer) return;
     fade?.cancel();
     remember();
@@ -98,6 +111,7 @@ window.scPrayerWell = (stage, wake) => {
     const cave = today(value);
     pending = null;
     if (!cave) {
+      cancelWait();
       fade?.cancel();
       save(null);
       // A suspended tab or an unfinished rotation can keep the last painted
@@ -141,6 +155,7 @@ window.scPrayerWell = (stage, wake) => {
     showVerse(true);
     verse.style.visibility = 'hidden';
     if (stopped || prayer.seen) finish();
+    limitWait();
     wake();
   }
   function refresh() {
@@ -191,6 +206,7 @@ window.scPrayerWell = (stage, wake) => {
       }
       if (inView && pending) receive(pending, true);
       if (!inView && origin != null) finish();
+      limitWait();
       wake();
     }, { rootMargin: [-height, 0, 0].map(n => n + 'px').join(' '), threshold: .3 });
     observer.observe(pool);
@@ -202,11 +218,16 @@ window.scPrayerWell = (stage, wake) => {
   }
   addEventListener('pagehide', () => {
     arrival = false;
+    inView = false;
+    cancelWait();
     if (origin != null) finish();
     channel?.close(); top.disconnect(); observer?.disconnect(); clearTimeout(midnight);
   });
   addEventListener('pageshow', e => { if (e.persisted) connect(); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refresh();
+    limitWait();
+  });
   queueMicrotask(connect);
 
   return {
@@ -233,6 +254,7 @@ window.scPrayerWell = (stage, wake) => {
     start() { stopped = false; },
     ready() {
       available = true;
+      cancelWait();
       if (time >= 10) {
         again.hidden = false;
         again.style.visibility = '';

@@ -3127,3 +3127,53 @@ test('lamps keep burning until the blessing can start', async ({ page }) => {
   expect(await page.evaluate(() => window.__VALLEY_STATE__.well)).toBe(0);
   expect(await lit()).toBeGreaterThan(0);
 });
+
+for (const delay of ['window load', 'a second tab', 'the ring entering view']) {
+  test('eight seconds in view bound the wait for ' + delay, async ({ page }) => {
+    await page.clock.install();
+    const outside = delay.startsWith('the ring'), loading = delay === 'window load';
+    await page.setViewportSize({ width: 1366, height: outside ? 590 : 850 });
+    await page.addInitScript(instrument);
+    if (loading) await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => { new Image().src = '/wait-for-load.png'; });
+    });
+    if (delay !== 'a second tab') await page.addInitScript(prayerCompleted, true);
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    const url = loading ? '**/wait-for-load.png' : '**/prayer-blessing.js*';
+    await page.route(url, async r => { await gate; await (loading ? r.abort() : r.continue()); });
+    const request = page.waitForRequest(url);
+    const stage = page.locator('.pv-stage'), ring = page.locator('.pv-pool');
+    try {
+      await page.goto(route, { waitUntil: loading ? 'domcontentloaded' : 'load' });
+      if (delay === 'a second tab') {
+        await expect(stage).toHaveClass(/is-live/);
+        await page.evaluate(() => {
+          const channel = new BroadcastChannel('scPrayerWell');
+          channel.postMessage({ date: new Date().toDateString(), page: '/saint-charbel-prayer-for-anxiety' });
+          channel.close();
+        });
+      }
+      await request;
+      await expect(stage).toHaveAttribute('data-well', 'waiting');
+      if (outside) {
+        await expect(ring).not.toBeInViewport();
+        await page.clock.fastForward(10000);
+        await expect(stage).toHaveAttribute('data-well', 'waiting');
+        await page.evaluate(() => scrollTo(0, 220));
+      }
+      await expect(ring).toBeInViewport({ ratio: .5 });
+      await page.waitForTimeout(80);
+      await page.clock.fastForward(6900);
+      await expect(stage).toHaveAttribute('data-well', 'waiting');
+      await page.clock.fastForward(1200);
+      await expect(stage).toHaveAttribute('data-well', 'peace', { timeout: 500 });
+      await expect(stage).not.toHaveClass(/is-live|is-held/);
+      await expect(page.locator('.pv-verse')).toBeVisible();
+      await page.locator('.pv-still-saint').evaluate(img => img.decode());
+    } finally { release(); }
+    await expect(page.locator('.pv-bless-btn')).toBeVisible();
+    await expect(stage).toHaveClass(/is-live/);
+    expect(await page.evaluate(() => window.__VALLEY_STATE__.well)).toBeGreaterThanOrEqual(10);
+  });
+}
