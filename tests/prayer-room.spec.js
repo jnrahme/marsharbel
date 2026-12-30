@@ -702,25 +702,46 @@ test('the room is light to carry', () => {
   expect(size('monk.webp') + size('green.webp')).toBeLessThanOrEqual(115 * 1024);
 });
 
-// While the letters of a title or of the small line above it are still on their way, others stand in for them. They must take the same number of lines,
-// or the prayer would move under the reader's eyes. The titles stand in columns that were chosen for this (`--column` in styles.css); a new title may need another look.
+// While the letters of a title or of the small line above it are still on their way, others stand in for them. They must take the same number of lines, or the prayer would move
+// under the reader's eyes. styles.css lets both stand only in columns of fixed widths, measured in their own letters. So two checks are enough for every window and every size of letters:
+// no title takes another number of lines in any of these columns, and the window never narrows a column.
+const ROOM_STYLES = (css => css.slice(css.indexOf('Prayer pages open inside a cave of prayer'), css.indexOf('@media (min-width: 61.25em)', css.indexOf('Prayer pages open inside a cave of prayer'))).replace(/^.*:lang\(ar\).*$/gm, ''))(readFileSync(at('styles.css'), 'utf8'));
+const every = (text, pattern) => [...new Set([...text.matchAll(pattern)].map(m => +m[1]))].sort((a, b) => a - b), LINES = ROOM_STYLES.slice(ROOM_STYLES.indexOf('> .kicker { letter-spacing'));
+const COLUMNS = { h1: every(ROOM_STYLES, /--fit: ([\d.]+)/g), '.kicker': every(LINES.slice(0, LINES.indexOf('> h1')), /max-inline-size: ([\d.]+)em/g) };
 const LATE = ROUTES.filter(route => !/^\/(ar|hi|th|zh-Hans)\//.test(route)), PARTS = 4;
 for (let part = 0; part < PARTS; part++) test(`no title and no small line has another number of lines while its letters are on their way: part ${part + 1}`, async ({ page }, info) => {
-  test.skip(info.project.name !== 'laptop', 'sets its own windows'); test.setTimeout(120_000); const bad = []; let seen = 0;
-  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname) || /\.(mp4|webm|mp3)$/.test(url.pathname), r => r.abort()); await page.emulateMedia({ reducedMotion: 'reduce' });
+  test.skip(info.project.name !== 'phone', 'the small line has its narrow letters there'); test.setTimeout(120_000); const bad = []; let seen = 0; expect(COLUMNS.h1.length).toBeGreaterThan(6); expect(COLUMNS['.kicker'].length).toBeGreaterThan(5);
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname) || /\.(mp4|webm|mp3|js)$/.test(url.pathname), r => r.abort()); await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const route of LATE.filter((_, i) => i % PARTS === part)) {
-    await page.setViewportSize({ width: 390, height: 844 }); await page.goto(route, { waitUntil: 'domcontentloaded' }); await page.evaluate(() => document.fonts.ready);
-    const stands = await page.evaluate(async () => { // Is there a face on this computer that can stand in?
-      const w = f => { const e = document.createElement('span'); e.textContent = 'Saint Charbel Novena'; e.style.cssText = `position:absolute;white-space:nowrap;font:700 40px ${f}`; document.body.append(e); const n = e.getBoundingClientRect().width; e.remove(); return n; };
-      await Promise.all([document.fonts.load("700 40px 'Room Title'"), document.fonts.load("700 13px 'Room Label'")]); const s = document.createElement('style'); s.media = 'not all'; s.id = 'late'; s.textContent = "main > .hero > h1 { font-family: 'Room Title', monospace !important; } main > .hero > .kicker { font-family: 'Room Label', monospace !important; }"; document.head.append(s);
-      return w("'Room Title', monospace") !== w('monospace') && w("'Room Label', monospace") !== w('monospace');
-    });
-    test.skip(!stands, 'no Times or Arial of any kind on this computer');
-    for (const width of [320, 344, 360, 375, 390, 412, 430, 600, 768, 1024, 1366]) {
-      await page.setViewportSize({ width, height: 844 }); await page.evaluate(() => new Promise(r => { requestAnimationFrame(() => requestAnimationFrame(r)); })); // The rules for the new width count from the next picture on.
-      const [real, late] = await page.evaluate(() => { const s = document.getElementById('late'), get = () => ['.kicker', 'h1'].map(q => { const e = document.querySelector('main > .hero > ' + q); return e ? Math.round(e.getBoundingClientRect().height) : 0; }); s.media = 'not all'; const a = get(); s.media = 'all'; const b = get(); s.media = 'not all'; return [a, b]; }); seen++;
-      if (real.some((h, i) => Math.abs(h - late[i]) > 3)) bad.push(`${route}, ${width} px: ${late} instead of ${real}`);
+    await page.goto(route, { waitUntil: 'domcontentloaded' }); await page.evaluate(() => document.fonts.ready);
+    const found = await page.evaluate(async columns => {
+      const wide = f => { const e = document.createElement('span'); e.textContent = 'Saint Charbel Novena'; e.style.cssText = `position:absolute;white-space:nowrap;font:700 40px ${f}`; document.body.append(e); const n = e.getBoundingClientRect().width; e.remove(); return n; };
+      await Promise.all(["700 40px 'Room Title'", "700 13px 'Room Label'", "700 40px 'Cormorant Garamond'", '700 13px Manrope'].map(f => document.fonts.load(f)));
+      if (wide("'Room Title', monospace") === wide('monospace') || wide("'Room Label', monospace") === wide('monospace')) return null; // Is there a face on this computer that can stand in?
+      const all = [];
+      for (const [what, late] of [['h1', 'Room Title'], ['.kicker', 'Room Label']]) {
+        const e = document.querySelector('main > .hero > ' + what); if (!e) continue; const own = getComputedStyle(e).fontFamily; e.style.cssText += ';box-sizing:content-box;padding-inline:0;justify-self:start;transition:none';
+        for (const column of columns[what]) for (const c of [column - .008, column, column + .008]) { // A little room to both sides: browsers round.
+          e.style.setProperty(what === 'h1' ? 'inline-size' : 'max-inline-size', c + 'em'); const lines = [own, `'${late}', monospace`].map(f => { e.style.fontFamily = f; return Math.round(e.getBoundingClientRect().height); }); all.push([what, c, ...lines]);
+        }
+      }
+      return all;
+    }, COLUMNS);
+    test.skip(!found, 'no Times or Arial of any kind on this computer'); seen += found.length;
+    for (const [what, column, real, late] of found) if (Math.abs(real - late) > 3) bad.push(`${route} ${what}, ${column.toFixed(3)}em: ${late} instead of ${real}`);
+  }
+  expect(seen).toBeGreaterThan(500); expect(bad).toEqual([]);
+});
+test('a window only decides which column a title takes, and never narrows it', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sets its own windows'); test.setTimeout(90_000); await page.emulateMedia({ reducedMotion: 'reduce' }); const bad = [];
+  for (const route of ['/saint-charbel-novena-day-4', '/de/novene']) {
+    await page.goto(route, { waitUntil: 'domcontentloaded' }); await page.evaluate(() => document.fonts.ready);
+    // A small window with usual letters is laid out like a large one with large letters: 160 points stand for a phone of 320 with letters of 200 %.
+    for (let width = 150; width < 1400; width += width < 600 ? 7 : 61) for (const height of width < 600 ? [width * 2, Math.round(width * .56)] : [900]) {
+      await page.setViewportSize({ width, height }); await page.evaluate(() => new Promise(r => { requestAnimationFrame(() => requestAnimationFrame(r)); }));
+      const [title, label, room] = await page.evaluate(() => { const h = document.querySelector('main > .hero > h1'), k = document.querySelector('main > .hero > .kicker'), s = getComputedStyle(h), l = getComputedStyle(k), em = parseFloat(s.fontSize); return [(h.clientWidth - parseFloat(s.paddingInlineEnd) - parseFloat(s.paddingInlineStart)) / em, l.maxInlineSize === 'none' ? null : parseFloat(l.maxInlineSize) / parseFloat(l.fontSize), h.getBoundingClientRect().width / parseFloat(l.fontSize)]; });
+      if (!COLUMNS.h1.some(c => Math.abs(c - title) < 1.2 / 30)) bad.push(`${route} ${width}x${height}: title ${title.toFixed(3)}em`); if (label ? label > room + .1 : room < 24.95) bad.push(`${route} ${width}x${height}: small line ${label}em in ${room.toFixed(2)}em`);
     }
   }
-  expect(seen).toBeGreaterThan(150); expect(bad).toEqual([]);
+  expect(bad).toEqual([]);
 });

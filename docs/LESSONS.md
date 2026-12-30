@@ -616,8 +616,10 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 
 ## Titles whose letters come late (2026-12-30)
 
-- Mistake: I tried to stop a jumping title by making the stand-in letters as wide as the real ones, measured one phrase, and declared it closed. Two checks in a row found other pages. Rule: widths of two fonts differ by up to 2 % from word to word, so some title on some screen always sits on the edge. Measure all pages at once before calling it done.
-- Rule: a title stands in a column in which it has the same number of lines in both fonts (`--column` in `styles.css`). The columns were searched over all 88 prayer pages in Latin and Cyrillic letters; `tests/prayer-room.spec.js` compares both fonts on every page at eleven widths in eleven seconds. A new page of prayer with a new title runs through it by itself.
-- Rule: name the bold cut of a stand-in face (`local('Times New Roman Bold')`). Chromium takes the regular cut and thickens it, WebKit takes the bold one, and the widths differ by 6 %.
-- Rule: Firefox asks for no second font while the first is on its way. An unseen letter in the stand-in face (`h1::after`) makes it ask early.
-- On the site as it was, the words of 11 of these 88 pages moved by a line at every width when the fonts came late.
+- Mistake: I tried to stop a jumping title by making the stand-in letters as wide as the real ones, measured some pages at some widths, and declared it closed. Three independent checks each found another page, another window or another size of letters. Widths of two faces differ by up to 2 % from word to word, so with a free edge some title always sits on it.
+- Rule: a title and its small line stand only in columns of fixed widths, measured in their own letters (`--fit` and `max-inline-size` in the prayer rooms of `styles.css`). In each of these columns every title has the same number of lines in both faces. The window only decides which column fits and is never itself the edge. Then a finite check covers every window and every size of letters: all titles in all columns (`tests/prayer-room.spec.js`).
+- Rule: measure in `em`, never in `ch` (the 0 of the arriving face has another width) and never in per cent of the window.
+- A new title that fails there needs another column: `node scripts/title-columns.mjs <port>` prints the safe ranges for all pages. Take the middle of a wide one.
+- Name the bold cut of a stand-in face (`local('Times New Roman Bold')`). Chromium takes the plain cut and thickens it, WebKit takes the bold one, and the widths differ by 6 %. Android has neither Times nor Arial: Noto Serif and Roboto stand in there. At 8.51 em three titles (German and Italian prayers, Mary Who Goes Ahead in French) still gain a line in Noto Serif.
+- Firefox asks for no second face while the first is on its way. An unseen letter in the stand-in face (`h1::after`) makes it ask early.
+- After a resize in one page wait for two animation frames before measuring: Chromium counts the rules of the new width only from the next picture on.
