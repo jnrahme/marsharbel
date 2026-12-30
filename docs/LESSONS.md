@@ -589,6 +589,14 @@ The first promotion compared against an October 2 base, so 16 pages already live
 
 Git quoted an accented filename, so its reported name ended with a quote and the new-page check missed the HTML suffix. Use NUL-delimited names and test real additions and renames with Git quoting enabled.
 
+## 2026-12-28 — Gallery files and navigation
+
+- Replacing the gallery's second portrait left its removed filename in the English and Arabic source lists. Check all nine filenames against the full-size links. Scope the historical reversal to the displayed code element so it cannot rewrite the working image address.
+- The general permission entry left the first three gallery copies ambiguous. The owner confirmed all three on December 28. Tie that confirmation to the actual files, including the separate portrait thumbnail, so a later replacement is visible.
+- Back from a search result skipped the photo because a fresh history visit used the reload shortcut. Check the type of navigation first. A shared link can clear focus on either side of the history event. Check that closing the photo restores a visible card after the browser finishes visiting the fragment.
+- At 200% text a long caption left a two-pixel photo on a small phone. Keep room for the image and controls, allow the caption to scroll by keyboard and touch, and reset its position when the photo changes.
+- A delayed scroll to a shared photo moved the grid between pressing and releasing a different photo. Arabic also lacked fragment IDs because the sharing script returned before assigning them. Resolve gallery links as soon as the cards are ready, even without sharing labels. Hold a real pointer down across the former delay in both languages.
+
 ## 2026-12-29 — Check an installed reader during a cache upgrade
 
 An update using the same cache name passed the reading test, but changing the name would have discarded saved public pages. Seed the previous cache in a browser, install the new worker and open a saved page offline. Verify that the upgrade makes no new request for that page, keeps the newly installed scripts and discards private links, obsolete form scripts and verification pages.
