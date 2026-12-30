@@ -646,3 +646,10 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - Mistake: I opened the veil behind the header for that light and measured the words at 1366 px. In narrower windows the search icon then stood on white light, 1.4 to 1. Rule: measure the tools of the header too, in every width from 821 px on. A narrow gap in the veil is no way out: above the shoulders it looks like a neck.
 - Rule: a page that appears in all languages at once meets three lists that no single check names together: `check_new_page_locales.py`, the families of Hindi and Thai in `test_limited_launch.py`, and the published twins in `test_static_language_fallback.py`. Run these three before the full static gate, which finds them after half an hour.
 - Mistake: letters were hidden for the contrast check while a color transition was running, so the check read black instead of white. Rule: switch transitions off for the whole page before a test reads computed colors.
+
+## New looks need their own marked part in styles.css (2026-12-30)
+
+- Mistake: the styles of the prayer rooms and of the living sky stood in the design block, and their paper rules in the menu block. Both blocks have strict rules of their own. `scripts/qa/test_design_parity.py` refused it, but GitHub does not run that test, so it came up only in the last check by hand.
+- Rule: after every change to `styles.css` run `python3 -m unittest test_design_parity` in `scripts/qa`. It takes a second.
+- Rule: a new scene gets its own marked part (`room:start` to `room:end`, `paper:start` to `paper:end`) with its own colors, functions and pictures in `check_design_parity.py`, and a test that breaks each rule on purpose. Do not widen the rules of the block that happens to be nearby.
+- `!important` counted as another value and slipped through the rule about hidden links. The guard now reads values without it.
