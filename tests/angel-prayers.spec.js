@@ -56,6 +56,18 @@ test('the first words wait neither for the scene nor for a large picture', async
   expect(scene).toBeGreaterThanOrEqual(styles); expect(await page.evaluate(() => performance.getEntriesByType('resource').map(e => e.name.split('/').pop()).find(n => /^angel-(earth|whole)/.test(n))), 'the first picture').toBe('angel-earth-720.avif');
 });
 
+test('the scene is asked for when the first picture is on the screen, and it also comes where no browser can tell', async ({ page }, info) => {
+  only(info); await page.addInitScript(() => { window.painted = 0; if (PerformanceObserver.supportedEntryTypes.includes('largest-contentful-paint')) new PerformanceObserver(l => l.getEntries().forEach(e => { if (e.element?.matches('.angel-view img')) window.painted = e.startTime; })).observe({ type: 'largest-contentful-paint', buffered: true }); });
+  const visit = async (width, height) => {
+    await page.setViewportSize({ width, height }); await page.goto(ROUTE); const asked = () => page.evaluate(() => performance.getEntriesByType('resource').find(e => /angel-scene\.js/.test(e.name))?.startTime ?? 0); await expect.poll(asked, { timeout: 8000 }).toBeGreaterThan(0);
+    return page.evaluate(() => ({ painted, asked: performance.getEntriesByType('resource').find(e => /angel-scene\.js/.test(e.name)).startTime, loaded: performance.getEntriesByType('navigation')[0].loadEventStart, times: document.querySelectorAll('script[src*="angel-scene"]').length }));
+  };
+  for (const [width, height] of [[390, 844], [1366, 768]]) { const s = await visit(width, height); expect(s.painted, `${width}x${height}`).toBeGreaterThan(0); expect(s.asked, `${width}x${height}: the picture goes first`).toBeGreaterThanOrEqual(s.painted); }
+  let s = await visit(768, 768); expect(s.painted, 'a picture that fills the window is never named').toBe(0); expect(s.asked - s.loaded).toBeGreaterThan(1400);
+  await page.addInitScript(() => Object.defineProperty(PerformanceObserver, 'supportedEntryTypes', { get: () => ['paint', 'resource'] })); s = await visit(390, 844); expect(s.asked - s.loaded, 'a browser that cannot tell').toBeGreaterThan(280);
+  await page.waitForTimeout(1600); expect(await page.evaluate(() => document.querySelectorAll('script[src*="angel-scene"]').length), 'once').toBe(1);
+});
+
 // The free room beside him or below him is worked out in angel-scene.css, and where he stands in fit() of angel-scene.js. Here both are laid on each other.
 const WINDOWS = [[320, 568], [360, 640], [390, 664], [412, 915], [568, 320], [667, 375], [844, 390], [604, 640], [700, 600], [768, 768], [820, 1180], [725, 500], [800, 640], [883, 640], [1000, 800], [1000, 900], [1024, 768], [1180, 745], [1366, 768], [1920, 1080]];
 const laid = async (page, width, height) => { await page.setViewportSize({ width, height }); await expect.poll(async () => (await state(page)).side).toBe(width / height >= 1.25 ? 'wide' : 'tall'); await page.evaluate(() => new Promise(go => requestAnimationFrame(() => requestAnimationFrame(go)))); return onHim(page); };

@@ -233,17 +233,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     return { left: (back ? 1 - r : l) * view.clientWidth, right: (back ? 1 - l : r) * view.clientWidth, top: (f.arch - y) / h * view.clientHeight, sole: (f.sole - y) / h * view.clientHeight };
   };
   canvas.scene = { hold(p, t) { held = true; shown = p; time = t; draw(); }, step(dt) { held = true; step(dt); }, free() { held = false; wake(); }, end, where, get state() { return { ready, drawing: !!raf, shown, time, fine, W, H, side, over, way: WAY_IN, fit: lie, foot: side && W ? foot() : null }; } };
+  // angel-start.js asks for this file when the first picture is on the screen. What else the page loads still goes first.
   const begin = () => first.decode().catch(() => {}).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { shownFirst = true; wake(); })));
-  const loaded = go => { if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); }; loaded(begin);
-
-  // The same prayer stays before the reader, on a turned phone and on a page opened again.
-  let place = null, wide = innerWidth, quiet = 0, own = false;
-  const spot = () => { const mid = innerHeight / 2, i = words.findIndex(el => el.getBoundingClientRect().bottom > mid); if (i < 0 || scrollY < 40) return [0, 0]; const r = words[i].getBoundingClientRect(); return [i, clamp((mid - r.top) / r.height, -.5, 1)]; };
-  const back = () => { if (own || !place || !(place[0] || place[1])) return; const now = spot(); if (now[0] === place[0] && abs(now[1] - place[1]) < .1) return; const r = words[place[0]].getBoundingClientRect(); scrollTo({ top: scrollY + r.top + r.height * place[1] - innerHeight / 2, behavior: 'instant' }); };
-  addEventListener('scroll', () => { if (innerWidth === wide && performance.now() > quiet) place = spot(); }, { passive: true });
-  addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; own = false; quiet = performance.now() + 700; setTimeout(back, 120); setTimeout(back, 600); }, { passive: true });
-  for (const t of ['wheel', 'touchmove', 'keydown']) addEventListener(t, () => { own = true; quiet = 0; }, { passive: true }); // Whoever moves on is not taken back.
-  let paper = 0; addEventListener('beforeprint', () => { paper = scrollY; }); addEventListener('afterprint', () => { setTimeout(() => scrollTo({ top: paper, behavior: 'instant' }), 120); }); // The sheet is shorter than the page.
-  addEventListener('pagehide', () => { try { history.replaceState({ ...history.state, angel: [...spot(), innerWidth] }, ''); } catch { /* the browser's own memory is enough */ } });
-  if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward' && history.state?.angel) loaded(() => document.fonts.ready.then(() => setTimeout(() => { if (scrollY < 40 || history.state.angel[2] !== innerWidth) { place = history.state.angel; back(); } }, 120)));
+  if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
 })();

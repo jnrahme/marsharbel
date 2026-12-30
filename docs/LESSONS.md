@@ -698,3 +698,10 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - `document.fonts.load()` rejects when a face has only `local()` sources and the computer has none of them. GitHub's Linux has neither Times, Arial nor Geeza Pro, so five parts of the browser check failed within seconds, although the pages were right. Catch it, and try such a test at home once with a name in `local()` that nobody has.
 - A script can be lost in a low window as well: below 520 points the plain header is `static`, and the dark of the title lay over its links.
 - When `nav.js` is lost, the plain links return in the ink of a bright page. A dark opening has to give them light ink, but only where the header has no ground of its own.
+
+## The first picture goes before the scene (2026-12-30)
+
+- `load`, `decode()` and two animation frames do not mean that a picture is on the screen. On slow cores the scene of the angel page took the card before Safari's engine had painted the still picture, and the picture came more than a second later. GitHub's slow WebKit found it; a fast Mac never shows it.
+- Ask for the scene when `largest-contentful-paint` names the picture. Give it a limit: a picture that fills the whole window is never named, and Safari before 26.2 names nothing.
+- To see such an order at home, run the browser on the slow cores (`taskpolicy -b node ...`) and hold the page still for a second inside `getContext`.
+- A time limit in a test counts only on a real graphics card. WebKit on Linux hides that it has none, so test the order there, not the time.
