@@ -5,8 +5,11 @@ window.scPrayerWell = (stage, wake) => {
   const verse = stage.querySelector('.pv-verse'), again = stage.querySelector('.pv-bless-btn');
   let prayer, channel, midnight, still, origin, available = false, stopped = false;
   let inView = false, time = -1, door;
+  const slug = path => path.replace(/^\/(ar\/)?/, '').replace(/(?:\.html)?\/?(?:#day-[1-9])?$/, '')
+    .replace(/^novena$/, 'saint-charbel-novena');
   const today = value => value && typeof value.page === 'string' &&
-    new Date(value.date).toDateString() === new Date().toDateString();
+    value.date === new Date().toDateString() &&
+    [...stage.querySelectorAll('.pv-cave')].find(a => slug(a.pathname) === slug(value.page));
   function save(value) {
     try {
       if (value) sessionStorage.setItem(key, JSON.stringify(value));
@@ -31,48 +34,88 @@ window.scPrayerWell = (stage, wake) => {
   announce.className = 'pv-announcement';
   announce.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';
   announce.setAttribute('role', 'status');
-  verse.after(announce);
-  function words() {
-    if (stage.dataset.well === 'peace') return;
+  announce.setAttribute('aria-live', 'polite');
+  stage.append(announce);
+  // A return from a second tab may find the visitor reading below the well.
+  // Let the browser anchor the line first, then correct any remaining shift.
+  function place(change) {
+    if (scrollY < 2) return change();
     const caption = stage.nextElementSibling;
     const y = caption.getBoundingClientRect().top;
-    again.hidden = !available || stopped;
-    stage.dataset.well = 'peace';
-    if (y < 100) scrollBy({ top: caption.getBoundingClientRect().top - y, behavior: 'instant' });
+    change();
+    const delta = caption.getBoundingClientRect().top - y;
+    if (delta) scrollBy({ top: delta, behavior: 'instant' });
+  }
+  // Only these two labels cross the brightest shaft in the two photographs.
+  // Keep the whole anchor active. Ink takes over as the usual dark shade lifts.
+  const names = {
+    wide: stage.querySelector('[data-wide=W05] span'),
+    tall: stage.querySelector('[data-tall=T11] span')
+  };
+  let bright;
+  function letters(age) {
+    const label = age > 3.2 && age < 7.4 && names[stage.dataset.frame];
+    const next = label && getComputedStyle(label.parentElement).position === 'absolute' && label;
+    if (bright && bright !== next) {
+      bright.style.removeProperty('--shade');
+      bright.style.color = bright.style.textShadow = '';
+    }
+    bright = next;
+    if (!bright) return;
+    const shade = Math.max(0, 1 - Math.min(age - 3.2, 7.4 - age) / .82);
+    bright.style.setProperty('--shade', shade.toFixed(2));
+    bright.style.color = shade < .42 ? '#241608' : '';
+    bright.style.textShadow = shade < .42 ? '0 0 1px #fff9de,0 0 3px #fff9de,0 0 5px #fff9de' : '';
+  }
+  function words() {
+    if (stage.dataset.well === 'peace') return;
+    place(() => {
+      again.hidden = !available || stopped;
+      again.style.visibility = time < 10 ? 'hidden' : '';
+      stage.dataset.well = 'peace';
+    });
     announce.textContent = verse.textContent;
   }
   function finish() {
     if (!prayer) return;
     remember();
+    letters(0);
     time = 11;
     origin = null;
     words();
-    if (stopped) stillFigure();
+    stillFigure();
     again.hidden = !available || stopped;
+    again.style.visibility = '';
   }
-  function receive(value) {
+  function receive(value, fromTab = false) {
     clearTimeout(midnight);
-    if (!today(value)) {
+    const cave = today(value);
+    if (!cave) {
       save(null);
       prayer = null;
+      letters(0);
       time = -1;
       origin = null;
       still?.remove(); still = null;
-      delete stage.dataset.well;
+      place(() => { delete stage.dataset.well; });
       announce.textContent = '';
       again.hidden = true;
+      wake();
       return;
     }
     const next = new Date();
     next.setHours(24, 0, 0, 0);
     midnight = setTimeout(refresh, next.getTime() - Date.now() + 10);
-    if (prayer?.date === value.date) return;
+    if (!fromTab && prayer?.date === value.date && prayer.page === value.page && prayer.seen === value.seen) return;
+    letters(0);
     prayer = value;
-    const slug = path => path.split('#')[0].replace(/\.html$/, '').split('/').at(-1).replace(/^novena$/, 'saint-charbel-novena');
-    door = [...stage.querySelectorAll('.pv-cave')].find(a => slug(a.pathname) === slug(value.page));
+    door = cave;
+    still?.remove(); still = null;
+    announce.textContent = '';
+    again.hidden = true;
     origin = null;
     time = 0;
-    stage.dataset.well = 'waiting';
+    place(() => { stage.dataset.well = 'waiting'; });
     if (stopped || prayer.seen) finish();
     wake();
   }
@@ -87,7 +130,7 @@ window.scPrayerWell = (stage, wake) => {
       channel.onmessage = e => {
         if (!today(e.data)) return;
         save(e.data);
-        receive(e.data);
+        receive(e.data, true);
       };
     } catch {}
   }
@@ -99,11 +142,12 @@ window.scPrayerWell = (stage, wake) => {
     if (!inView) pool.scrollIntoView({ block: 'center', behavior: 'instant' });
     wake();
   });
+  const header = Math.ceil(document.querySelector('.topbar')?.offsetHeight || 60);
   const observer = new IntersectionObserver(entries => {
-    inView = entries.at(-1).isIntersecting;
+    inView = entries.at(-1).intersectionRatio >= .3;
     if (!inView && origin != null) finish();
-    if (inView) wake();
-  }, { rootMargin: '-60px 0px 0px', threshold: .3 });
+    wake();
+  }, { rootMargin: [-header, 0, 0].map(n => n + 'px').join(' '), threshold: .3 });
   function connect() {
     observer.observe(pool);
     listen();
@@ -122,6 +166,7 @@ window.scPrayerWell = (stage, wake) => {
     get source() { return door?.dataset[stage.dataset.frame]; },
     get time() { return time; },
     get visible() { return inView; },
+    start() { stopped = false; },
     ready() {
       available = true;
       if (time >= 10) again.hidden = false;
@@ -136,11 +181,16 @@ window.scPrayerWell = (stage, wake) => {
       if (!prayer || !available || !inView || time >= 10) return;
       if (origin == null) { origin = now; remember(); }
       time = (now - origin) / 1000;
+      letters(time);
       if (time >= 8.15) {
         if (stage.dataset.well !== 'peace') words();
         else if (!announce.textContent) announce.textContent = verse.textContent;
       }
-      if (time >= 10) finish();
+      if (time >= 10) {
+        const first = again.style.visibility === 'hidden';
+        finish();
+        if (first) again.animate?.([{ opacity: 0 }, { opacity: 1 }], 850);
+      }
     }
   };
 };

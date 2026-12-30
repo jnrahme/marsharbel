@@ -13,11 +13,10 @@
   const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 
   const art = stage.querySelector('.pv-art');
-  const well = window.scPrayerWell(stage, wake);
+  let scene, enterCave;
+  const well = window.scPrayerWell(stage, () => scene?.wake());
   let plate = art.querySelector('.pv-plate'), rim = art.querySelector('.pv-still-rim>img');
   if (!plate || !rim) return;
-  const end = new AbortController(), { signal } = end;
-  const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
   const media = matchMedia(plate.previousElementSibling.media);
   const shape = () => media.matches ? 'tall' : 'wide';
   const sources = [plate, rim].map(img => {
@@ -80,43 +79,13 @@
       images.every((img, i) => fits(img, next, i)) ? images : null, () => null);
     request.then(photos => {
       if (pair !== request) return;
+      if (!photos && !shown) scene?.stop();
       if (!photos && !keepLayout) stage.classList.add('is-waiting');
-      else if (!ready || signal.aborted) display(next, photos);
-      wake();
+      else if (!scene?.ready) display(next, photos);
+      scene?.wake();
     });
-    if (shown) wake();
+    if (shown) scene?.wake();
   }
-  let trip, native = false;
-  function reset() {
-    clearTimeout(trip);
-    enterCave = null; enterHref = ''; state.entering = false;
-    stage.classList.remove('is-entering');
-  }
-  function travel() {
-    const href = enterHref;
-    enterHref = '';
-    if (href) {
-      trip = setTimeout(reset, 2500);
-      location.assign(href);
-    }
-  }
-  on(document, 'click', e => {
-    const a = e.target.closest('a[href]');
-    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
-        a.hasAttribute('download') || a.target && a.target !== '_self') return;
-    // Keep subsequent visits native.
-    const first = !native;
-    native = true;
-    reset();
-    if (!first || !state.live || !showing() || !a.matches('.pv-cave')) return;
-    const cave = mode.caves.find(c => c.id === a.dataset[modeName]);
-    if (!cave) return;
-    e.preventDefault();
-    enterCave = cave; enterHref = a.href; enterStart = performance.now();
-    stage.classList.add('is-entering');
-    state.entering = true; trip = setTimeout(travel, 600);
-  });
-
   const state = { live: false, mode: '', resScale: 1, fps: 0, frameMs: 0, monkCount: 0, litCaves: 0, blessing: 0, entering: false, lost: false, hasGodRays: true, foliageCount: 0 };
   Object.defineProperty(window, '__VALLEY_STATE__', { get: () => ({ ...state }), configurable: true });
 
@@ -248,386 +217,439 @@ void main(){
 }`
   ];
 
-  let gl, canvas, raf = 0, visible = false, lastT = 0, started = false, ready = false, away = false;
-  let generation = 0, asked;
-  const objects = [], pictures = new Set();
-  function track(obj, dispose) {
-    if (!obj) throw Error();
-    objects.push(() => dispose.call(gl, obj));
-    return obj;
-  }
-  let data = null, modeName = '', mode = null, P = {}, T = {}, VAO = {}, monkMesh = null;
-  let quality = 0, frames = 0, total = 0, before = 0, steady = 0, quiet = 0, delay = 15000, raised = -5000;
-  let elapsed = 0, ptrX = 0, ptrY = 0, ptrTX = 0, ptrTY = 0;
-  let pathTime = 0, moment, loading, enterCave = null, enterHref = '', enterStart = 0, caveStates = [];
-
-  async function get(url, kind) {
-    const r = await fetch(url, { signal });
-    if (!r.ok) throw Error(url);
-    return r[kind]();
-  }
-  async function picture(url, transparent = false) {
-    const b = await createImageBitmap(await get(url, 'blob'), { premultiplyAlpha: transparent ? 'premultiply' : 'none' });
-    if (signal.aborted) b.close(); else pictures.add(b);
-    return b;
-  }
-  function release(b) { if (pictures.delete(b)) b.close(); }
-  const yieldTask = ms => new Promise(go => setTimeout(go, ms));
-  async function programs(sources) {
-    const ext = gl.getExtension('KHR_parallel_shader_compile');
-    const all = [];
-    for (const [name, src] of Object.entries(sources)) {
-      const p = P[name] = track(gl.createProgram(), gl.deleteProgram);
-      src.forEach((text, i) => {
-        const shader = gl.createShader(i ? gl.FRAGMENT_SHADER : gl.VERTEX_SHADER);
-        gl.shaderSource(shader, text); gl.compileShader(shader); gl.attachShader(p, shader); gl.deleteShader(shader);
-      });
-      gl.linkProgram(p); all.push(p);
-    }
-    const fence = ext ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-    gl.flush();
-    try {
-      for (let i = 0; ; i++) {
-        await yieldTask(16);
-        if (signal.aborted) return;
-        if (i > 600 || gl.isContextLost()) throw Error();
-        if (ext ? all.every(p => gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR)) :
-          gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.SIGNALED) break;
-      }
-    } finally { if (fence) gl.deleteSync(fence); }
-    for (const p of all) {
-      await yieldTask(0);
-      if (signal.aborted) return;
-      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
-      p.u = {};
-      for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) {
-        const key = gl.getActiveUniform(p, i).name.replace('[0]', '');
-        p.u[key] = gl.getUniformLocation(p, key);
-      }
+  // A stop disposes one renderer completely. Photo selection and the
+  // prayer receipt outlive it, including when the visitor chooses Play.
+  function sync() {
+    if (isCalm() || saveData()) {
+      scene?.stop();
+      scene = null;
+      well.stop();
+    } else if (!scene) {
+      well.start();
+      scene = renderer();
     }
   }
-  const makeTex = (unit, img, mips = false) => {
-    const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
-    if (!t) throw Error();
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
-    if (mips) gl.generateMipmap(gl.TEXTURE_2D);
-    release(img); return t;
-  };
-  function parseMonk(buf) {
-    const dv = new DataView(buf), vc = dv.getUint16(0, true), ic = dv.getUint16(2, true), { v, i } = data.feet;
-    const verts = new Float32Array(vc * 7 + v.length), idx = new Uint16Array(ic + i.length);
-    verts.set(v, vc * 7); idx.set(i.map(n => n + vc), ic);
-    for (let i = 0; i < vc; i++) {
-      const o = 4 + i * 10;
-      verts[i * 7] = dv.getInt16(o, true) / 1e4; verts[i * 7 + 1] = dv.getInt16(o + 2, true) / 1e4; verts[i * 7 + 2] = dv.getInt16(o + 4, true) / 1e4;
-      verts[i * 7 + 3] = dv.getInt8(o + 6) / 127; verts[i * 7 + 4] = dv.getInt8(o + 7) / 127; verts[i * 7 + 5] = dv.getInt8(o + 8) / 127; verts[i * 7 + 6] = dv.getUint8(o + 9) / 255;
-    }
-    for (let i = 0, ib = 4 + vc * 10; i < ic; i++) idx[i] = dv.getUint16(ib + i * 2, true);
-    return { verts, idx, iCount: idx.length };
-  }
-  async function loadMode(next) {
-    const mine = ++generation, m = data[next], images = [];
-    asked = next;
-    if (next === modeName) {
-      stage.classList.remove('is-waiting');
-      state.live = true; wake(); return;
-    }
-    state.live = false; pause();
-    if (stage.classList.contains('is-live')) {
-      stage.style.setProperty('--ratio', canvas.width / canvas.height);
-      stage.classList.add('is-held');
-    }
-    stage.classList.remove('is-live', 'is-entering');
-    const stale = () => signal.aborted || mine !== generation || next !== shape();
-    try {
-      const [photos, depth, mask] = await Promise.all([pair, ...[m.depth, m.mask].map(async url => {
-        const b = await picture(url);
-        if (stale()) release(b); else images.push(b);
-        return b;
-      })]);
-      if (stale() || !photos) return;
-      if (!fits(depth, next) || !fits(mask, next)) return stop();
-      display(next, photos);
-      for (const k of ['plate', 'depth', 'mask']) if (T[k]) gl.deleteTexture(T[k]);
-      T.plate = makeTex(0, plate, true); T.depth = makeTex(1, depth); T.mask = makeTex(2, mask);
-      caveStates = m.caves.map((c, i) => {
-        const seed = i * .618 % 1, height = .87 * c.h;
-        const door = stage.querySelector('[data-' + next + '="' + c.id + '"] i');
-        return { c, seed, height, door, duration: c.length / (height * (.39 + .1 * seed)) };
-      });
-      [...caveStates].sort((a, b) => b.c.y - a.c.y).forEach((s, i) => s.order = i / (caveStates.length - 1));
-      const foliage = m.foliage || [], buf = new Float32Array(foliage.length * 8);
-      foliage.forEach((f, i) => buf.set([f[0], f[1], f[2], f[4], f[3], f[5], m.ar, f[6] || 1], i * 8));
-      gl.bindBuffer(gl.ARRAY_BUFFER, VAO.folInst); gl.bufferData(gl.ARRAY_BUFFER, buf, gl.STATIC_DRAW);
-      state.foliageCount = foliage.length; mode = m; modeName = state.mode = next;
-      state.live = true; wake();
-    } catch { if (!stale()) stop(); }
-    finally { images.forEach(release); }
-  }
-  function setupGL() {
-    const attr = (i, n, s, o, d = 0) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, s, o); if (d) gl.vertexAttribDivisor(i, d); };
-    const mkBuf = (d, t = gl.ARRAY_BUFFER, u = gl.STATIC_DRAW) => { const b = track(gl.createBuffer(), gl.deleteBuffer); gl.bindBuffer(t, b); gl.bufferData(t, d, u); return b; };
-    VAO.quad = track(gl.createVertexArray(), gl.deleteVertexArray); gl.bindVertexArray(VAO.quad);
-    const qb = mkBuf(new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1])); attr(0, 2, 0, 0);
-    VAO.unit = track(gl.createVertexArray(), gl.deleteVertexArray); gl.bindVertexArray(VAO.unit);
-    mkBuf(new Float32Array([0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1])); attr(0, 2, 0, 0);
-    VAO.shad = track(gl.createVertexArray(), gl.deleteVertexArray); gl.bindVertexArray(VAO.shad);
-    gl.bindBuffer(gl.ARRAY_BUFFER, qb); attr(0, 2, 0, 0);
-    VAO.shadInst = mkBuf(18 * 32, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW); attr(1, 4, 32, 0, 1); attr(2, 4, 32, 16, 1);
-    VAO.monk = track(gl.createVertexArray(), gl.deleteVertexArray); gl.bindVertexArray(VAO.monk);
-    mkBuf(monkMesh.verts); mkBuf(monkMesh.idx, gl.ELEMENT_ARRAY_BUFFER);
-    attr(0, 3, 28, 0); attr(1, 3, 28, 12); attr(2, 1, 28, 24);
-    VAO.monkInst = mkBuf(18 * 48, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW); attr(3, 4, 48, 0, 1); attr(4, 4, 48, 16, 1); attr(5, 4, 48, 32, 1);
-    VAO.fol = track(gl.createVertexArray(), gl.deleteVertexArray); gl.bindVertexArray(VAO.fol);
-    mkBuf(new Float32Array([-.68, 0, .68, 0, -.68, 1, -.68, 1, .68, 0, .68, 1])); attr(0, 2, 0, 0);
-    VAO.folInst = track(gl.createBuffer(), gl.deleteBuffer); gl.bindBuffer(gl.ARRAY_BUFFER, VAO.folInst); attr(1, 4, 32, 0, 1); attr(2, 4, 32, 16, 1);
-    gl.bindVertexArray(null);
-  }
-  function stepSim(dt) {
-    elapsed += dt;
-    ptrX += (ptrTX - ptrX) * (1 - exp(-5 * dt)); ptrY += (ptrTY - ptrY) * (1 - exp(-5 * dt));
-    const age = state.well = well.time;
-    const turn = state.turn = smooth(1.28, 2.94, age) - smooth(9, 11, age);
-    state.blessing = age >= 7 && age <= 9.75 ? 1 : 0;
-    pathTime += dt * (1 - turn);
-    state.litCaves = 0;
-    const period = caveStates.length * 3.6;
-    for (const s of caveStates) {
-      const at = .9 + s.c.slot * 3.6, age = (pathTime - at + period) % period;
-      const end = min(period - s.duration - 5, 29 + 7 * s.seed);
-      s.lamp = at - pathTime > 0 && at < period - 13 ? 0 : smooth(0, 2.1, age) * (1 - smooth(end - 3, end, age));
-      if (well.active) {
-        const wave = well.time - (2.84 + 2.51 * s.order);
-        const first = s.c.id === well.source && well.time < 2;
-        s.lamp = mix(first ? 3.35 * smooth(0, .33, well.time) * smooth(1.93, .46, well.time) : 0,
-          1.32 + 1.71 * exp(-7 * (wave - .44) ** 2), smooth(0, .46, wave));
-      }
-      if (s.lamp > .08) state.litCaves++;
-      s.left = period - age - 3.7;
-    }
-  }
-  const setCommon = (p, cover, cam, focus, sun) => {
-    gl.useProgram(p);
-    gl.uniform4fv(p.u.uCover, cover); gl.uniform4fv(p.u.uCam, cam); gl.uniform4fv(p.u.uFocus, focus);
-    if (sun) gl.uniform4fv(p.u.uSun, sun);
-    const r = mode.ring, a = well.time;
-    if (p.u.uBasin) gl.uniform4f(p.u.uBasin, r.cx, r.cy, r.w, r.h);
-    if (p.u.uRing) gl.uniform4f(p.u.uRing, r.cx, r.frontY - r.h * .14, r.w, mode.ar);
-    if (p.u.uRite) gl.uniform4f(p.u.uRite, a, smooth(0, 1.92, a), smooth(2.88, 4.97, a) - smooth(5.61, 7.72, a), a < 7.28 ? -1 : (a - 7.28) * .515);
-  };
-  function render() {
-    const rect = art.getBoundingClientRect();
-    const dpr = min(devicePixelRatio || 1, modeName === 'tall' ? 1.35 : 1.75, Math.sqrt(2.6e6 / max(1, rect.width * rect.height))) * state.resScale;
-    const cw = max(2, Math.round(rect.width * dpr)), ch = max(2, Math.round(rect.height * dpr));
-    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
-    gl.viewport(0, 0, cw, ch);
-
-    const W = max(1, rect.width), H = max(1, rect.height), ar = mode.ar, ay = modeName === 'tall' ? .86 : 1;
-    const rw = max(W, H * ar), rh = max(H, W / ar), cover = [W / rw, H / rh, .5 * (1 - W / rw), ay * (1 - H / rh)];
-    const flip = rtl() ? 1 : 0, scr = clamp(scrollY / H, -.5, 1);
-    let enterT = 0, fx = .5, fy = .5;
-    if (enterCave) {
-      enterT = smooth(70, 600, performance.now() - enterStart);
-      fx = enterCave.x; fy = enterCave.y - enterCave.h * .48;
-    }
-    const breath = smooth(.5, 3, elapsed), drift = breath * (1 - enterT);
-    const cam = [(.014 * sin(elapsed * .28 + .35) + ptrX * .013) * drift,
-      (.012 * cos(elapsed * .22) - .004 + ptrY * .008 + scr * .014) * drift,
-      mix(1 + .045 * breath, 1.23, enterT), flip];
-    const focus = [fx, fy, enterT, elapsed];
-    const sun = [mode.sun[0], mode.sun[1], mode.skySide === 'left' ? -1 : (mode.skySide === 'right' ? 1 : 0), mode.ring.d];
-
-    gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
-    const bg = well.time > 0 && T.torso ? P.night : P.bg;
-    setCommon(bg, cover, cam, focus, sun);
-    const lData = new Float32Array(72), lN = min(18, caveStates.length);
-    for (let i = 0; i < lN; i++) {
-      const { c, seed, lamp, door } = caveStates[i];
-      if (door && !frozen) {
-        const z = cam[2], delta = (p, i) => (p - mix(.5, focus[i], enterT)) * (z - 1) + cam[i] * (c.d - .36) * z;
-        door.style.setProperty('--drift', `matrix(${z},0,0,${z},${delta(c.x, 0) * rw * (flip ? -1 : 1)},${delta(c.y - .8 * c.h, 1) * rh})`);
-      }
-      const fuel = lamp * (.86 + seed * .49 + .04 * sin(elapsed * 4 + i));
-      lData.set([c.x + c.w * (.15 - seed * .34), c.y - c.h * (.25 + .17 * seed),
-        c.h * (.37 + seed * .21), fuel + (c === enterCave ? 1.15 + enterT * 1.65 : 0)], i * 4);
-    }
-    gl.uniform1i(bg.u.uLampCount, lN); gl.uniform4fv(bg.u.uLamps, lData);
-    [T.plate, T.depth, T.mask].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
-    gl.uniform1i(bg.u.uPlate, 0); gl.uniform1i(bg.u.uDepth, 1); gl.uniform1i(bg.u.uMask, 2);
-    gl.bindVertexArray(VAO.quad); gl.drawArrays(gl.TRIANGLES, 0, 6);
-
-    const walkers = [];
-    for (const s of caveStates) {
-      const { c, left, duration, height } = s;
-      const start = duration - left;
-      if (start < -1.57 || left < -2.75) continue;
-      const t = clamp(1 - left / duration), last = c.path.length - 1;
-      const f = t * last, i = min(floor(f), last - 1), a = c.path[i], b = c.path[i + 1];
-      const dx = (b[0] - a[0]) * ar, dy = b[1] - a[1], len = hypot(dx, dy);
-      const walk = smooth(0, .48, min(left, start)), bow = smooth(0, .85, -min(left, start));
-      const door = smooth(0, 1.57, max(-start, -left - 1.18)), size = height * mix(c.start || 1, 1, min(t * 2.5, 1));
-      const yaw = PI - atan2(dx, abs(dy) + len * .38) * smooth(0, 1.4, left);
-      const x = mix(a[0], b[0], f-i), face = atan2((mode.ring.cx - x) * ar, max(.06, mode.ring.cy - a[1]));
-      walkers.push([x, mix(a[1], b[1], f-i) - door * size * .19,
-        c.d, size, yaw + atan2(sin(face - yaw), cos(face - yaw)) * state.turn, t * c.length / (height * .56), 1 - door, ar, dy / len, bow, walk * (1 - state.turn), dx / len]);
-    }
-    state.monkCount = walkers.length;
-    walkers.sort((a, b) => a[2] - b[2]);
-    if (walkers.length) {
-      const n = walkers.length, sD = new Float32Array(n * 8), mD = new Float32Array(n * 12);
-      for (let i = 0; i < n; i++) { sD.set(walkers[i].slice(0, 8), i * 8); mD.set(walkers[i], i * 12); }
-      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-      setCommon(P.shad, cover, cam, focus);
-      gl.bindBuffer(gl.ARRAY_BUFFER, VAO.shadInst); gl.bufferSubData(gl.ARRAY_BUFFER, 0, sD);
-      gl.bindVertexArray(VAO.shad); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, n);
-      gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); gl.frontFace(flip ? gl.CW : gl.CCW); gl.enable(gl.CULL_FACE);
-      setCommon(P.monk, cover, cam, focus, sun);
-      gl.bindBuffer(gl.ARRAY_BUFFER, VAO.monkInst); gl.bufferSubData(gl.ARRAY_BUFFER, 0, mD);
-      gl.bindVertexArray(VAO.monk); gl.drawElementsInstanced(gl.TRIANGLES, monkMesh.iCount, gl.UNSIGNED_SHORT, 0, n);
-      gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
-    }
-
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-    gl.bindVertexArray(VAO.quad);
-    setCommon(P.motes, cover, cam, focus, sun);
-    gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 32);
-    if (T.torso && well.time >= 0 && well.time < 3) {
-      setCommon(P.stream, cover, cam, focus, sun);
-      gl.uniform1i(P.stream.u.uDepth, 1);
-      gl.uniform2fv(P.stream.u.uSteps, moment.trail(mode, well.source));
-      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 200);
-    }
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    if (T.torso && well.time > 2.72 && well.time < 9.1) {
-      setCommon(P.flowers, cover, cam, focus, sun);
-      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 284);
-    }
-    if (well.time > 5.03 && T.torso) {
-      moment.draw({ gl, P, VAO, T, setCommon, cover, cam, focus, sun, mode, data, elapsed, well, smooth, clamp });
-    }
-
-    if (state.foliageCount > 0 && T.plants) {
-      setCommon(P.fol, cover, cam, focus, sun);
-      gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, T.plants);
-      gl.uniform1i(P.fol.u.uDepth, 1); gl.uniform1i(P.fol.u.uPlants, 5);
-      gl.bindVertexArray(VAO.fol); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, state.foliageCount);
-    }
-    gl.bindVertexArray(null);
-  }
-  function loop(now) {
-    raf = 0;
-    if (!showing() || !state.live) return pause();
-    if (gl.isContextLost()) return stop(true);
-    if (shape() !== asked) return wake();
-    const ms = lastT ? now - lastT : 16.67; lastT = now;
-    total += min(ms, 200);
-    if (++frames === 12) {
-      const avg = total / frames;
-      state.frameMs = Math.round(avg * 10) / 10; state.fps = Math.round(1000 / avg);
-      steady = avg < 22 ? steady + total : 0;
-      frames = total = 0;
-      // A system frame cap is unchanged by a smaller canvas.
-      if (before) {
-        if (avg >= before * .9) { quality--; quiet = now + (delay *= 2); }
-        before = 0;
-      } else if (now >= quiet && quality < 2 && avg > (quality ? 35 : 28)) {
-        if (now - raised < 3000) raised = now + 30000;
-        quality++; before = avg;
-      } else if (quality && steady >= 5000 && now >= raised) {
-        quality--; steady = 0; raised = now;
-      }
-      state.resScale = [1, .7, .5][quality];
-    }
-    well.tick(now); stepSim(min(ms / 1000, .05)); render();
-    if (!stage.classList.contains('is-live')) {
-      stage.classList.add('is-live'); stage.classList.remove('is-held');
-    }
-    raf = requestAnimationFrame(loop);
-  }
-
-  const print = matchMedia('print');
-  const showing = () => !signal.aborted && visible && !away && !document.hidden && !print.matches && !root.classList.contains('sc-menu-open');
-  function pause() { cancelAnimationFrame(raf); raf = lastT = steady = frames = total = 0; }
-  function wake() {
-    if (signal.aborted) return;
-    if (isCalm() || saveData()) return stop();
-    if (!shown || !showing() || document.readyState !== 'complete') { well.leave(); return pause(); }
-    if (!started) { started = true; boot().catch(() => stop()); }
-    if (!ready) return;
-    const want = shape();
-    if (want !== asked && want === requested) return loadMode(want);
-    if (well.active && !loading) loading = prepare().catch(() => stop());
-    if (state.live && !raf) raf = requestAnimationFrame(loop);
-  }
-  function stop(lost = false) {
-    if (signal.aborted) return;
-    end.abort(); pause(); well.stop();
-    eyes.disconnect(); size.disconnect(); menu.disconnect();
-    state.live = false; state.lost = lost; state.mode = '';
-    stage.classList.remove('is-live', 'is-held');
-    travel(); reset();
-    const next = shape();
-    pair?.then(photos => display(next, photos));
-    stage.style.removeProperty('--ratio');
-    canvas?.remove(); pictures.forEach(release);
-    if (gl) {
-      for (const t of Object.values(T)) if (t) gl.deleteTexture(t);
-      for (const dispose of objects) dispose();
-      if (!gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
-    }
-  }
-  async function boot() {
-    canvas = document.createElement('canvas'); canvas.className = 'pv-canvas'; canvas.setAttribute('aria-hidden', 'true');
-    art.insertBefore(canvas, art.querySelector('.pv-veil'));
-    gl = canvas.getContext('webgl2', { alpha: false, antialias: true, failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' });
-    if (!gl || gl.isContextLost()) return stop();
-    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
-    if (SOFT.test(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return stop();
-    on(canvas, 'webglcontextlost', () => stop(true));
-    const [json, monk, plants] = await Promise.all([
-      get(stage.dataset.valleyData + '?v=6', 'json'), get('/media/prayer/monk.bin', 'arrayBuffer'),
-      picture('/media/prayer/valley-plants.webp', true),
-      programs({ bg: BG, shad: SHAD, monk: MONK, fol: FOL, motes: window.scWellMotes(HEAD, COVER) })
-    ]);
-    if (signal.aborted) return;
-    data = json; monkMesh = parseMonk(monk); setupGL();
-    T.plants = makeTex(5, plants, true);
-    ready = true; wake();
-  }
-  async function prepare() {
-    moment = await import('/prayer-blessing.js?v=20261229-7');
-    if (signal.aborted) return;
-    const [torso, arms] = await Promise.all([
-      picture('/media/prayer/charbel-torso.webp', true),
-      picture('/media/prayer/charbel-arms.webp', true),
-      programs({ night: [BG[0], BG[1].replace('/* evening */', moment.light)],
-        charbel: moment.figure(HEAD, COVER), stream: moment.stream(HEAD, COVER), flowers: moment.blossoms(HEAD, COVER) })
-    ]);
-    if (signal.aborted) return;
-    T.torso = makeTex(3, torso, true); T.arms = makeTex(4, arms, true);
-    well.ready(); wake();
-  }
-
-  const eyes = new IntersectionObserver(entries => { visible = entries.at(-1).isIntersecting; wake(); });
-  const size = new ResizeObserver(wake), menu = new MutationObserver(wake);
   media.onchange = selectPair;
   selectPair();
-  if (isCalm() || saveData()) { end.abort(); well.stop(); return; }
-  eyes.observe(art); size.observe(art); menu.observe(root, { attributes: true, attributeFilter: ['class'] });
-  for (const m of [print, forcedMQ, reducedMQ, shared, navigator.connection]) if (m?.addEventListener) on(m, 'change', wake);
-  on(window, 'load', wake);
-  on(document, 'visibilitychange', wake);
-  on(window, 'pagehide', e => { away = true; reset(); if (e.persisted) pause(); else stop(); });
-  on(window, 'pageshow', e => { if (e.persisted) { away = native = false; reset(); wake(); } });
-  on(art, 'pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    const r = art.getBoundingClientRect();
-    ptrTX = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1);
-    ptrTY = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1);
-  });
+  for (const m of [forcedMQ, reducedMQ, shared, navigator.connection]) m?.addEventListener?.('change', sync);
+  sync();
+
+  function renderer() {
+    const end = new AbortController(), { signal } = end;
+    const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
+    let trip, native = false;
+    function reset() {
+      clearTimeout(trip);
+      enterCave = null; enterHref = ''; state.entering = false;
+      stage.classList.remove('is-entering');
+    }
+    function travel() {
+      const href = enterHref;
+      enterHref = '';
+      if (href) {
+        trip = setTimeout(reset, 2500);
+        location.assign(href);
+      }
+    }
+    on(document, 'click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
+          a.hasAttribute('download') || a.target && a.target !== '_self') return;
+      // Keep subsequent visits native.
+      const first = !native;
+      native = true;
+      reset();
+      if (!first || !state.live || !showing() || !a.matches('.pv-cave')) return;
+      const cave = mode.caves.find(c => c.id === a.dataset[modeName]);
+      if (!cave) return;
+      e.preventDefault();
+      enterCave = cave; enterHref = a.href; enterStart = performance.now();
+      stage.classList.add('is-entering');
+      state.entering = true; trip = setTimeout(travel, 600);
+    });
+
+    let gl, canvas, raf = 0, visible = false, lastT = 0, started = false, ready = false, away = false;
+    let generation = 0, asked;
+    const objects = [], pictures = new Set();
+    function track(obj, dispose) {
+      if (!obj) throw Error();
+      objects.push(() => dispose.call(gl, obj));
+      return obj;
+    }
+    let data = null, modeName = '', mode = null, P = {}, T = {}, VAO = {}, monkMesh = null;
+    let quality = 0, frames = 0, total = 0, before = 0, steady = 0, quiet = 0, delay = 15000, raised = -5000;
+    let elapsed = 0, ptrX = 0, ptrY = 0, ptrTX = 0, ptrTY = 0;
+    let pathTime = 0, moment, loading, enterHref = '', enterStart = 0, caveStates = [];
+
+    async function get(url, kind) {
+      const r = await fetch(url, { signal });
+      if (!r.ok) throw Error(url);
+      return r[kind]();
+    }
+    async function picture(url, transparent = false) {
+      const b = await createImageBitmap(await get(url, 'blob'), { premultiplyAlpha: transparent ? 'premultiply' : 'none' });
+      if (signal.aborted) b.close(); else pictures.add(b);
+      return b;
+    }
+    function release(b) { if (pictures.delete(b)) b.close(); }
+    const yieldTask = ms => new Promise(go => setTimeout(go, ms));
+    async function programs(sources) {
+      const ext = gl.getExtension('KHR_parallel_shader_compile');
+      const all = [];
+      for (const [name, src] of Object.entries(sources)) {
+        const p = P[name] = track(gl.createProgram(), gl.deleteProgram);
+        src.forEach((text, i) => {
+          const shader = gl.createShader(i ? gl.FRAGMENT_SHADER : gl.VERTEX_SHADER);
+          gl.shaderSource(shader, text); gl.compileShader(shader); gl.attachShader(p, shader); gl.deleteShader(shader);
+        });
+        gl.linkProgram(p); all.push(p);
+      }
+      const fence = ext ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      gl.flush();
+      try {
+        for (let i = 0; ; i++) {
+          await yieldTask(16);
+          if (signal.aborted) return;
+          if (i > 600 || gl.isContextLost()) throw Error();
+          if (ext ? all.every(p => gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR)) :
+            gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.SIGNALED) break;
+        }
+      } finally { if (fence) gl.deleteSync(fence); }
+      for (const p of all) {
+        await yieldTask(0);
+        if (signal.aborted) return;
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+        p.u = {};
+        for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) {
+          const key = gl.getActiveUniform(p, i).name.replace('[0]', '');
+          p.u[key] = gl.getUniformLocation(p, key);
+        }
+      }
+    }
+    const makeTex = (unit, img, mips = false) => {
+      const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+      if (!t) throw Error();
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+      if (mips) gl.generateMipmap(gl.TEXTURE_2D);
+      release(img); return t;
+    };
+    function parseMonk(buf) {
+      const dv = new DataView(buf), vc = dv.getUint16(0, true), ic = dv.getUint16(2, true), { v, i } = data.feet;
+      const verts = new Float32Array(vc * 7 + v.length), idx = new Uint16Array(ic + i.length);
+      verts.set(v, vc * 7); idx.set(i.map(n => n + vc), ic);
+      for (let i = 0; i < vc; i++) {
+        const o = 4 + i * 10;
+        verts[i * 7] = dv.getInt16(o, true) / 1e4; verts[i * 7 + 1] = dv.getInt16(o + 2, true) / 1e4; verts[i * 7 + 2] = dv.getInt16(o + 4, true) / 1e4;
+        verts[i * 7 + 3] = dv.getInt8(o + 6) / 127; verts[i * 7 + 4] = dv.getInt8(o + 7) / 127; verts[i * 7 + 5] = dv.getInt8(o + 8) / 127; verts[i * 7 + 6] = dv.getUint8(o + 9) / 255;
+      }
+      for (let i = 0, ib = 4 + vc * 10; i < ic; i++) idx[i] = dv.getUint16(ib + i * 2, true);
+      return { verts, idx, iCount: idx.length };
+    }
+    async function loadMode(next) {
+      const mine = ++generation, m = data[next], images = [];
+      asked = next;
+      if (next === modeName) {
+        stage.classList.remove('is-waiting');
+        state.live = true; wake(); return;
+      }
+      state.live = false; pause();
+      if (stage.classList.contains('is-live')) {
+        stage.style.setProperty('--ratio', canvas.width / canvas.height);
+        stage.classList.add('is-held');
+      }
+      stage.classList.remove('is-live', 'is-entering');
+      const stale = () => signal.aborted || mine !== generation || next !== shape();
+      try {
+        const [photos, depth, mask] = await Promise.all([pair, ...[m.depth, m.mask].map(async url => {
+          const b = await picture(url);
+          if (stale()) release(b); else images.push(b);
+          return b;
+        })]);
+        if (stale() || !photos) return;
+        if (!fits(depth, next) || !fits(mask, next)) return stop();
+        display(next, photos);
+        for (const k of ['plate', 'depth', 'mask']) if (T[k]) gl.deleteTexture(T[k]);
+        T.plate = makeTex(0, plate, true); T.depth = makeTex(1, depth); T.mask = makeTex(2, mask);
+        caveStates = m.caves.map((c, i) => {
+          const seed = i * .618 % 1, height = .87 * c.h;
+          const door = stage.querySelector('[data-' + next + '="' + c.id + '"] i');
+          return { c, seed, height, door, duration: c.length / (height * (.39 + .1 * seed)) };
+        });
+        [...caveStates].sort((a, b) => b.c.y - a.c.y).forEach((s, i) => s.order = i / (caveStates.length - 1));
+        const foliage = m.foliage || [], buf = new Float32Array(foliage.length * 8);
+        foliage.forEach((f, i) => buf.set([f[0], f[1], f[2], f[4], f[3], f[5], m.ar, f[6] || 1], i * 8));
+        gl.bindBuffer(gl.ARRAY_BUFFER, VAO.folInst); gl.bufferData(gl.ARRAY_BUFFER, buf, gl.STATIC_DRAW);
+        state.foliageCount = foliage.length; mode = m; modeName = state.mode = next;
+        state.live = true; wake();
+      } catch { if (!stale()) stop(); }
+      finally { images.forEach(release); }
+    }
+    function setupGL() {
+      const attr = (i, n, s, o, d = 0) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, s, o); if (d) gl.vertexAttribDivisor(i, d); };
+      const mkBuf = (d, t = gl.ARRAY_BUFFER, u = gl.STATIC_DRAW) => { const b = track(gl.createBuffer(), gl.deleteBuffer); gl.bindBuffer(t, b); gl.bufferData(t, d, u); return b; };
+      VAO.quad = track(gl.createVertexArray(), gl.deleteVertexArray); gl.bindVertexArray(VAO.quad);
+      const qb = mkBuf(new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1])); attr(0, 2, 0, 0);
+      VAO.unit = track(gl.createVertexArray(), gl.deleteVertexArray); gl.bindVertexArray(VAO.unit);
+      mkBuf(new Float32Array([0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1])); attr(0, 2, 0, 0);
+      VAO.shad = track(gl.createVertexArray(), gl.deleteVertexArray); gl.bindVertexArray(VAO.shad);
+      gl.bindBuffer(gl.ARRAY_BUFFER, qb); attr(0, 2, 0, 0);
+      VAO.shadInst = mkBuf(18 * 32, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW); attr(1, 4, 32, 0, 1); attr(2, 4, 32, 16, 1);
+      VAO.monk = track(gl.createVertexArray(), gl.deleteVertexArray); gl.bindVertexArray(VAO.monk);
+      mkBuf(monkMesh.verts); mkBuf(monkMesh.idx, gl.ELEMENT_ARRAY_BUFFER);
+      attr(0, 3, 28, 0); attr(1, 3, 28, 12); attr(2, 1, 28, 24);
+      VAO.monkInst = mkBuf(18 * 48, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW); attr(3, 4, 48, 0, 1); attr(4, 4, 48, 16, 1); attr(5, 4, 48, 32, 1);
+      VAO.fol = track(gl.createVertexArray(), gl.deleteVertexArray); gl.bindVertexArray(VAO.fol);
+      mkBuf(new Float32Array([-.68, 0, .68, 0, -.68, 1, -.68, 1, .68, 0, .68, 1])); attr(0, 2, 0, 0);
+      VAO.folInst = track(gl.createBuffer(), gl.deleteBuffer); gl.bindBuffer(gl.ARRAY_BUFFER, VAO.folInst); attr(1, 4, 32, 0, 1); attr(2, 4, 32, 16, 1);
+      gl.bindVertexArray(null);
+    }
+    function stepSim(dt) {
+      elapsed += dt;
+      ptrX += (ptrTX - ptrX) * (1 - exp(-5 * dt)); ptrY += (ptrTY - ptrY) * (1 - exp(-5 * dt));
+      const age = state.well = well.time;
+      const turn = state.turn = smooth(1.28, 2.94, age) - smooth(9, 11, age);
+      state.blessing = age >= 7 && age <= 9.75 ? 1 : 0;
+      pathTime += dt * (1 - turn);
+      state.litCaves = 0;
+      const period = caveStates.length * 3.6;
+      for (const s of caveStates) {
+        const at = .9 + s.c.slot * 3.6, age = (pathTime - at + period) % period;
+        const end = min(period - s.duration - 5, 29 + 7 * s.seed);
+        s.lamp = at - pathTime > 0 && at < period - 13 ? 0 : smooth(0, 2.1, age) * (1 - smooth(end - 3, end, age));
+        if (well.active) {
+          const wave = well.time - (2.84 + 2.51 * s.order);
+          const first = s.c.id === well.source && well.time < 2;
+          s.lamp = mix(first ? 3.35 * smooth(0, .33, well.time) * smooth(1.93, .46, well.time) : 0,
+            1.32 + 1.71 * exp(-7 * (wave - .44) ** 2), smooth(0, .46, wave));
+        }
+        if (s.lamp > .08) state.litCaves++;
+        s.left = period - age - 3.7;
+      }
+    }
+    const setCommon = (p, cover, cam, focus, sun) => {
+      gl.useProgram(p);
+      gl.uniform4fv(p.u.uCover, cover); gl.uniform4fv(p.u.uCam, cam); gl.uniform4fv(p.u.uFocus, focus);
+      if (sun) gl.uniform4fv(p.u.uSun, sun);
+      const r = mode.ring, a = well.time;
+      if (p.u.uBasin) gl.uniform4f(p.u.uBasin, r.cx, r.cy, r.w, r.h);
+      if (p.u.uRing) gl.uniform4f(p.u.uRing, r.cx, r.frontY - r.h * .14, r.w, mode.ar);
+      if (p.u.uRite) gl.uniform4f(p.u.uRite, a, smooth(0, 1.92, a), smooth(2.88, 4.97, a) - smooth(5.61, 7.72, a), a < 7.28 ? -1 : (a - 7.28) * .515);
+    };
+    function render() {
+      const rect = art.getBoundingClientRect();
+      const dpr = min(devicePixelRatio || 1, modeName === 'tall' ? 1.35 : 1.75, Math.sqrt(2.6e6 / max(1, rect.width * rect.height))) * state.resScale;
+      const cw = max(2, Math.round(rect.width * dpr)), ch = max(2, Math.round(rect.height * dpr));
+      if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+      gl.viewport(0, 0, cw, ch);
+
+      const W = max(1, rect.width), H = max(1, rect.height), ar = mode.ar, ay = modeName === 'tall' ? .86 : 1;
+      const rw = max(W, H * ar), rh = max(H, W / ar), cover = [W / rw, H / rh, .5 * (1 - W / rw), ay * (1 - H / rh)];
+      const flip = rtl() ? 1 : 0, scr = clamp(scrollY / H, -.5, 1);
+      let enterT = 0, fx = .5, fy = .5;
+      if (enterCave) {
+        enterT = smooth(70, 600, performance.now() - enterStart);
+        fx = enterCave.x; fy = enterCave.y - enterCave.h * .48;
+      }
+      const breath = smooth(.5, 3, elapsed), drift = breath * (1 - enterT);
+      const cam = [(.014 * sin(elapsed * .28 + .35) + ptrX * .013) * drift,
+        (.012 * cos(elapsed * .22) - .004 + ptrY * .008 + scr * .014) * drift,
+        mix(1 + .045 * breath, 1.23, enterT), flip];
+      const focus = [fx, fy, enterT, elapsed];
+      const sun = [mode.sun[0], mode.sun[1], mode.skySide === 'left' ? -1 : (mode.skySide === 'right' ? 1 : 0), mode.ring.d];
+
+      gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
+      const bg = well.time > 0 && T.torso ? P.night : P.bg;
+      setCommon(bg, cover, cam, focus, sun);
+      const lData = new Float32Array(72), lN = min(18, caveStates.length);
+      for (let i = 0; i < lN; i++) {
+        const { c, seed, lamp, door } = caveStates[i];
+        if (door && !frozen) {
+          const z = cam[2], delta = (p, i) => (p - mix(.5, focus[i], enterT)) * (z - 1) + cam[i] * (c.d - .36) * z;
+          door.style.setProperty('--drift', `matrix(${z},0,0,${z},${delta(c.x, 0) * rw * (flip ? -1 : 1)},${delta(c.y - .8 * c.h, 1) * rh})`);
+        }
+        const fuel = lamp * (.86 + seed * .49 + .04 * sin(elapsed * 4 + i));
+        lData.set([c.x + c.w * (.15 - seed * .34), c.y - c.h * (.25 + .17 * seed),
+          c.h * (.37 + seed * .21), fuel + (c === enterCave ? 1.15 + enterT * 1.65 : 0)], i * 4);
+      }
+      gl.uniform1i(bg.u.uLampCount, lN); gl.uniform4fv(bg.u.uLamps, lData);
+      [T.plate, T.depth, T.mask].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
+      gl.uniform1i(bg.u.uPlate, 0); gl.uniform1i(bg.u.uDepth, 1); gl.uniform1i(bg.u.uMask, 2);
+      gl.bindVertexArray(VAO.quad); gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+      const walkers = [];
+      for (const s of caveStates) {
+        const { c, left, duration, height } = s;
+        const start = duration - left;
+        if (start < -1.57 || left < -2.75) continue;
+        const t = clamp(1 - left / duration), last = c.path.length - 1;
+        const f = t * last, i = min(floor(f), last - 1), a = c.path[i], b = c.path[i + 1];
+        const dx = (b[0] - a[0]) * ar, dy = b[1] - a[1], len = hypot(dx, dy);
+        const walk = smooth(0, .48, min(left, start)), bow = smooth(0, .85, -min(left, start));
+        const door = smooth(0, 1.57, max(-start, -left - 1.18)), size = height * mix(c.start || 1, 1, min(t * 2.5, 1));
+        const yaw = PI - atan2(dx, abs(dy) + len * .38) * smooth(0, 1.4, left);
+        const x = mix(a[0], b[0], f-i), face = atan2((mode.ring.cx - x) * ar, max(.06, mode.ring.cy - a[1]));
+        walkers.push([x, mix(a[1], b[1], f-i) - door * size * .19,
+          c.d, size, yaw + atan2(sin(face - yaw), cos(face - yaw)) * state.turn, t * c.length / (height * .56), 1 - door, ar, dy / len, bow, walk * (1 - state.turn), dx / len]);
+      }
+      state.monkCount = walkers.length;
+      walkers.sort((a, b) => a[2] - b[2]);
+      if (walkers.length) {
+        const n = walkers.length, sD = new Float32Array(n * 8), mD = new Float32Array(n * 12);
+        for (let i = 0; i < n; i++) { sD.set(walkers[i].slice(0, 8), i * 8); mD.set(walkers[i], i * 12); }
+        gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        setCommon(P.shad, cover, cam, focus);
+        gl.bindBuffer(gl.ARRAY_BUFFER, VAO.shadInst); gl.bufferSubData(gl.ARRAY_BUFFER, 0, sD);
+        gl.bindVertexArray(VAO.shad); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, n);
+        gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); gl.frontFace(flip ? gl.CW : gl.CCW); gl.enable(gl.CULL_FACE);
+        setCommon(P.monk, cover, cam, focus, sun);
+        gl.bindBuffer(gl.ARRAY_BUFFER, VAO.monkInst); gl.bufferSubData(gl.ARRAY_BUFFER, 0, mD);
+        gl.bindVertexArray(VAO.monk); gl.drawElementsInstanced(gl.TRIANGLES, monkMesh.iCount, gl.UNSIGNED_SHORT, 0, n);
+        gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+      }
+
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      gl.bindVertexArray(VAO.quad);
+      setCommon(P.motes, cover, cam, focus, sun);
+      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 32);
+      if (T.torso && well.time >= 0 && well.time < 3) {
+        setCommon(P.stream, cover, cam, focus, sun);
+        gl.uniform1i(P.stream.u.uDepth, 1);
+        gl.uniform2fv(P.stream.u.uSteps, moment.trail(mode, well.source));
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 200);
+      }
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      if (T.torso && well.time > 2.72 && well.time < 9.1) {
+        setCommon(P.flowers, cover, cam, focus, sun);
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 284);
+      }
+      if (well.time > 5.33 && T.torso) {
+        moment.draw({ gl, P, VAO, T, setCommon, cover, cam, focus, sun, mode, data, elapsed, well, smooth, clamp });
+      }
+
+      if (state.foliageCount > 0 && T.plants) {
+        setCommon(P.fol, cover, cam, focus, sun);
+        gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, T.plants);
+        gl.uniform1i(P.fol.u.uDepth, 1); gl.uniform1i(P.fol.u.uPlants, 5);
+        gl.bindVertexArray(VAO.fol); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, state.foliageCount);
+      }
+      gl.bindVertexArray(null);
+    }
+    function loop(now) {
+      raf = 0;
+      if (!showing() || !state.live) return pause();
+      if (gl.isContextLost()) return stop(true);
+      if (well.time >= 10 && (!well.visible || !T.torso)) return pause();
+      if (shape() !== asked) return wake();
+      const ms = lastT ? now - lastT : 16.67; lastT = now;
+      total += min(ms, 200);
+      if (++frames === 12) {
+        const avg = total / frames;
+        state.frameMs = Math.round(avg * 10) / 10; state.fps = Math.round(1000 / avg);
+        steady = avg < 22 ? steady + total : 0;
+        frames = total = 0;
+        // A system frame cap is unchanged by a smaller canvas.
+        if (before) {
+          if (avg >= before * .9) { quality--; quiet = now + (delay *= 2); }
+          before = 0;
+        } else if (now >= quiet && quality < 2 && avg > (quality ? 35 : 28)) {
+          if (now - raised < 3000) raised = now + 30000;
+          quality++; before = avg;
+        } else if (quality && steady >= 5000 && now >= raised) {
+          quality--; steady = 0; raised = now;
+        }
+        state.resScale = [1, .7, .5][quality];
+      }
+      well.tick(now); stepSim(min(ms / 1000, .05)); render();
+      if (!stage.classList.contains('is-live')) {
+        stage.classList.add('is-live'); stage.classList.remove('is-held');
+      }
+      raf = requestAnimationFrame(loop);
+    }
+
+    const print = matchMedia('print');
+    const showing = () => !signal.aborted && visible && !away && !document.hidden && !print.matches && !root.classList.contains('sc-menu-open');
+    function pause() { cancelAnimationFrame(raf); raf = lastT = steady = frames = total = 0; }
+    function wake() {
+      if (signal.aborted) return;
+      if (isCalm() || saveData()) return stop();
+      if (!shown || !showing() || document.readyState !== 'complete') { well.leave(); return pause(); }
+      if (!started) { started = true; boot().catch(() => stop()); }
+      if (!ready) return;
+      const want = shape();
+      if (want !== asked && want === requested) return loadMode(want);
+      if (well.active && !loading) loading = prepare().catch(() => stop());
+      if (well.time >= 10 && (!T.torso || !well.visible)) return pause();
+      if (state.live && !raf) raf = requestAnimationFrame(loop);
+    }
+    function stop(lost = false) {
+      if (signal.aborted) return;
+      end.abort(); pause(); if (!away) well.stop();
+      eyes.disconnect(); size.disconnect(); menu.disconnect();
+      state.live = false; state.lost = lost; state.mode = '';
+      stage.classList.remove('is-live', 'is-held');
+      travel(); reset();
+      const next = shape();
+      pair?.then(photos => display(next, photos));
+      stage.style.removeProperty('--ratio');
+      canvas?.remove(); pictures.forEach(release);
+      if (gl) {
+        for (const t of Object.values(T)) if (t) gl.deleteTexture(t);
+        for (const dispose of objects) dispose();
+        if (!gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
+      }
+    }
+    async function boot() {
+      canvas = document.createElement('canvas'); canvas.className = 'pv-canvas'; canvas.setAttribute('aria-hidden', 'true');
+      art.insertBefore(canvas, art.querySelector('.pv-veil'));
+      gl = canvas.getContext('webgl2', { alpha: false, antialias: true, failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' });
+      if (!gl || gl.isContextLost()) return stop();
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      if (SOFT.test(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return stop();
+      on(canvas, 'webglcontextlost', () => stop(true));
+      const [json, monk, plants] = await Promise.all([
+        get(stage.dataset.valleyData + '?v=6', 'json'), get('/media/prayer/monk.bin', 'arrayBuffer'),
+        picture('/media/prayer/valley-plants.webp', true),
+        programs({ bg: BG, shad: SHAD, monk: MONK, fol: FOL, motes: window.scWellMotes(HEAD, COVER) })
+      ]);
+      if (signal.aborted) return;
+      data = json; monkMesh = parseMonk(monk); setupGL();
+      T.plants = makeTex(5, plants, true);
+      ready = true; wake();
+    }
+    async function prepare() {
+      await import('/prayer-blessing.js?v=20261229-7');
+      moment = window.scPrayerWell.painting;
+      if (signal.aborted) return;
+      const [torso, arms] = await Promise.all([
+        picture('/media/prayer/charbel-torso.webp', true),
+        picture('/media/prayer/charbel-arms.webp', true),
+        programs({ night: [BG[0], BG[1].replace('/* evening */', moment.light)],
+          charbel: moment.figure(HEAD, COVER), stream: moment.stream(HEAD, COVER), flowers: moment.blossoms(HEAD, COVER) })
+      ]);
+      if (signal.aborted) return;
+      T.torso = makeTex(3, torso, true); T.arms = makeTex(4, arms, true);
+      well.ready(); wake();
+    }
+
+    const eyes = new IntersectionObserver(entries => { visible = entries.at(-1).isIntersecting; wake(); });
+    const size = new ResizeObserver(wake), menu = new MutationObserver(wake);
+    eyes.observe(art); size.observe(art); menu.observe(root, { attributes: true, attributeFilter: ['class'] });
+    on(print, 'change', wake);
+    on(window, 'load', wake);
+    on(document, 'visibilitychange', wake);
+    on(window, 'pagehide', e => { away = true; reset(); if (e.persisted) pause(); else stop(); });
+    on(window, 'pageshow', e => { if (e.persisted) { away = native = false; reset(); wake(); } });
+    on(art, 'pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = art.getBoundingClientRect();
+      ptrTX = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1);
+      ptrTY = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1);
+    });
+    return { wake, stop, get ready() { return ready && !signal.aborted; } };
+  }
 })();

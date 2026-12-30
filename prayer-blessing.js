@@ -1,6 +1,6 @@
 /* Loaded only after Amen. All distances below are in the coordinate system of
    the original photograph, before camera movement or right-to-left reflection. */
-export const light = `
+const light = `
   float age=uRite.x,night=uRite.y,beam=uRite.z;
   vec2 scale=vec2(uRing.w,1.);
   float width=uBasin.z*uRing.w;
@@ -79,15 +79,15 @@ export const light = `
     vec3 pearl=vec3(1.,.962,.85);
     col=mix(col,pearl,clamp(strength,0.,.97));
     col+=ivory*beam*reach*sky*(.16*spill+.05*shafts);
-    // The same opaque light is in front of the seated figure until the hood
-    // resolves. No part of the valley shows through the habit.
-    float veil=rise(4.4,5.03,age)*rise(6.4,5.14,age);
-    float hood=rise(.46,.28,abs(local.x))*rise(.98,.70,altitude)*rise(-.17,-.06,altitude);
-    col=mix(col,pearl,veil*hood);
+    // At the crest, the pool of light settles towards the foot of the stones.
+    // It is behind the figure. No white layer passes over his clothes.
+    float ebb=rise(5.18,6.58,age);
+    float pool=exp(-84.*pow(abs(altitude-.32+.34*ebb),2.)-5.*local.x*local.x);
+    col=mix(col,pearl,pool*rise(4.42,5.18,age)*(1.-ebb));
   }
 `;
 
-export function blossoms(HEAD, COVER) {
+function blossoms(HEAD, COVER) {
   return [HEAD + COVER + `layout(location=0)in vec2 q;
 uniform vec4 uBasin,uSun,uRing,uRite;
 out vec2 vQ;out vec4 vSpark;
@@ -131,7 +131,7 @@ void main(){
 }`];
 }
 
-export const figure = (HEAD, COVER) => [
+const figure = (HEAD, COVER) => [
     HEAD + COVER + `layout(location=0)in vec2 q;uniform vec4 uRect,uAnim,uPivot,uSun;out vec2 vT,vPl;out float vY;
 void main(){
   float t=uFocus.w,rx=mix(uRect.x,1.-uRect.x,uCam.w);
@@ -171,14 +171,12 @@ void main(){
   }else if(uCam.w>.5)col*=1.-.6*rise(.32,.4,vY)*rise(.56,.4,vT.x);
   float reveal=rise(6.13,7.32,uRite.x);
   col=mix(vec3(.045,.029,.022),col*vec3(1.23,1.19,1.16)+vec3(.044,.025,.012),reveal);
-  col+=vec3(.24,.14,.064)*uRite.z*l;
-  vec3 ivory=vec3(1.,.962,.85);
-  float emerge=rise(4.77,5.65,uRite.x-vY*.9);
-  o=vec4(mix(ivory,clamp(col,0.,1.),emerge),a);
+  col+=vec3(.18,.105,.036)*uRite.z*l*reveal;
+  o=vec4(clamp(col,0.,1.),a);
 }`
   ];
 
-export function draw({ gl, P, VAO, T, setCommon, cover, cam, focus, sun, mode, data, elapsed, well, smooth, clamp }) {
+function draw({ gl, P, VAO, T, setCommon, cover, cam, focus, sun, mode, data, elapsed, well, smooth, clamp }) {
     const { PI, sin } = Math;
     setCommon(P.charbel, cover, cam, focus, sun);
     const r = mode.ring, cH = r.charbelH, cW = cH * data.charbelAspect / mode.ar, br = sin(elapsed * 1.35) * .5 + .5;
@@ -237,7 +235,7 @@ const trails = {
   }
 };
 let pathFor, photo, cached;
-export function trail(mode, id) {
+function trail(mode, id) {
   if (pathFor === id && photo === mode) return cached;
   pathFor = id; photo = mode;
   const { size: [w,h], roads } = trails[mode.ar < 1 ? 'tall' : 'wide'];
@@ -267,7 +265,7 @@ export function trail(mode, id) {
   return knots;
 }
 
-export function stream(HEAD, COVER) {
+function stream(HEAD, COVER) {
   return [HEAD + COVER + `layout(location=0)in vec2 q;
 uniform vec4 uRite,uRing; uniform vec2 uSteps[48]; uniform sampler2D uDepth;
 out vec2 vQ;out float vFlow;
@@ -291,3 +289,7 @@ void main(){
   o=vec4(vec3(.13,.07,.025)*exp(-5.*r)+vec3(.88,.71,.42)*exp(-63.*r),vFlow);
 }`];
 }
+
+// The page's script scanner accepts classic syntax. Dynamic import still gives
+// this file private scope and loads it just once, across stops and restarts.
+window.scPrayerWell.painting = { light, blossoms, figure, draw, trail, stream };

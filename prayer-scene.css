@@ -81,13 +81,13 @@
     transition: opacity .18s ease-out, visibility 0s .18s;
   }
 
-  .pv-still-saint, .pv-still-rim { position: absolute; pointer-events: none; user-select: none; }
-  .pv-still-saint {
-    z-index: 1;
-    height: calc(var(--ch) * var(--h));
-    width: auto;
+  .pv-pool, .pv-still-saint, .pv-still-rim { position: absolute; pointer-events: none; user-select: none; }
+  .pv-pool, .pv-still-saint {
     inset-inline-start: calc(50cqw + (var(--rx) - .5) * var(--w));
     top: calc(100cqh * var(--ay) + (var(--rfy) - var(--ay)) * var(--h));
+  }
+  .pv-still-saint {
+    z-index: 1; width: auto; height: calc(var(--ch) * var(--h));
     transform: translate(-47.5%, -55.5%);
   }
   [dir="rtl"] .pv-still-saint { filter: url(#pv-evening); transform: translate(52.5%, -55.5%); }
@@ -167,11 +167,8 @@
   }
 
   .pv-pool {
-    position: absolute; pointer-events: none;
     width: calc(var(--rimw) * var(--w) * .80);
     height: calc(var(--rimh) * var(--h) * .55);
-    inset-inline-start: calc(50cqw + (var(--rx) - .5) * var(--w));
-    top: calc(100cqh * var(--ay) + (var(--rfy) - var(--ay)) * var(--h));
     translate: -50% -96%;
     background: radial-gradient(ellipse, #fff4be 3%, #ffcf76dd 32%, #ffae41a6 55%, transparent 72%);
     mix-blend-mode: screen;
@@ -187,26 +184,24 @@
   .pv-verse { font: 600 1rem/1.4 "Cormorant Garamond", serif; }
   .pv-verse cite { display: block; margin-top: 6px; font: .8125rem/1.4 system-ui; }
   @media (scripting: enabled) {
-    .pv-stage:not([data-well]) .pv-verse, .pv-stage[data-well] .pv-invitation { display: none; }
-    [data-well=waiting] .pv-blessing { display: none; }
+    .pv-stage:not([data-well]) .pv-verse, [data-well] .pv-invitation, [data-well=waiting] .pv-blessing { display: none; }
     .is-live .pv-blessing {
       transition: opacity 1.15s;
       @starting-style { opacity: 0; }
     }
   }
   .pv-bless-btn {
-    min-height: 44px; padding: 6px 0; margin-top: 4px;
-    font: 600 .875rem/1.35 system-ui; border: none; background: none;
+    min-height: 44px; padding: 4px;
+    font: 600 .875rem/1.4 system-ui; border: none; background: none;
     color: inherit; text-decoration: underline; text-underline-offset: .3em; cursor: pointer;
   }
   .pv-bless-btn:focus-visible { outline: 2px solid currentColor; }
-  @media (scripting: none) { .pv-verse { margin-top: 12px; } }
 
   .pv-caption {
     width: min(1180px, 100% - 32px); margin: 16px auto 0; padding: 16px 24px;
     border-radius: 24px; font-size: .875rem; line-height: 1.55;
     background: #f4ede1; color: #231d16;
-    border: 1px solid #8f725452; box-shadow: inset 0 1px #fffb, 0 8px 24px #231d1614;
+    border: 1px solid #8f725452;
   }
 
   @media (min-height: 560px) {
@@ -237,7 +232,7 @@
         .pv-cave span::before {
           content: ""; position: absolute; pointer-events: none; z-index: -1;
           inset: -1.25em -2em;
-          background: #130e09;
+          background: #130e09; opacity: var(--shade, 1);
           mask-image: radial-gradient(ellipse, #000b 12%, #0009 37%, transparent 72%);
         }
       }
@@ -324,7 +319,6 @@
     main:has(> .prayer-valley) .prayer-grid > .prayer-card { min-inline-size: 0; }
     .prayer-valley { margin-bottom: 8px; }
     .pv-caption { width: calc(100% - 12px); padding: 7px 8px; margin-top: 6px; font-size: .8125rem; line-height: 1.35; border-radius: 16px; }
-    .pv-verse { margin-top: 6px; line-height: 1.35; }
     #main-content > #find-a-prayer > h2 { font-size: 1.45rem; line-height: 1.08; }
     #main-content #find-a-prayer .coach-grid { margin-bottom: 6px; gap: 4px; }
     #main-content #prayer-finder-grid .prayer-finder-card { padding-block: 10px; }
@@ -333,5 +327,4 @@
     #main-content > #find-a-prayer > .section-sub { margin-block: 4px 6px; line-height: 1.25; font-size: .875rem; }
     #main-content #prayer-finder-q { min-height: 46px; padding-block: 8px; }
   }
-  @media (prefers-reduced-motion: reduce) { .pv-canvas, .pv-cave, .pv-bless-btn { transition: none; } }
 }

@@ -2,17 +2,19 @@
    A page with several intentions has one conclusion. Each novena day has its own. */
 (async () => {
   const lang = document.documentElement.lang;
+  const style = document.createElement('link');
+  style.rel = 'stylesheet'; style.href = '/prayer-amen.css';
+  const loaded = new Promise(resolve => { style.onload = style.onerror = resolve; });
+  document.head.append(style);
   const catalog = await fetch('/locales/' + lang + '/prayer-well.json');
   if (!catalog.ok) return;
   const words = await catalog.json();
   if (!words['well.amen'] || !words['well.return']) return;
-  const style = document.createElement('link');
-  style.rel = 'stylesheet'; style.href = '/prayer-amen.css';
-  document.head.append(style);
+  await loaded;
   const days = document.querySelectorAll('main .prayer-card[id^="day-"]');
   const last = selector => [...document.querySelectorAll(selector)].at(-1);
   const endings = days.length ? [...days].map(day => day.querySelector('p:last-of-type')) :
-    [last('#the-litany .card p') || last('main .prayer-grid .prayer-card p') || last('main .card.story p:has(> em:only-child)')];
+    [last('#the-litany .card p') || last('main .prayer-grid .prayer-card > p') || last('main .card.story p:has(> em:only-child)')];
   for (const end of endings) {
     if (!end || end.nextElementSibling?.classList.contains('prayer-amen')) continue;
     const wrap = document.createElement('div'), button = document.createElement('button');
@@ -24,7 +26,7 @@
     end.after(wrap);
     button.addEventListener('click', () => {
       const day = end.closest('[id^="day-"]')?.id;
-      const value = { date: Date.now(), page: location.pathname + (day ? '#' + day : '') };
+      const value = { date: new Date().toDateString(), page: location.pathname + (day ? '#' + day : '') };
       const key = 'scPrayerWell';
       try { sessionStorage.setItem(key, JSON.stringify(value)); } catch {}
       try {

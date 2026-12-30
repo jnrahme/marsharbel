@@ -9,6 +9,7 @@
   }
   .prayer-amen button {
     min-height: 46px;
+    min-width: max(44px, 6rem);
     padding: .5rem 2rem;
     border-radius: 2rem;
     border: 1px solid #795634;
