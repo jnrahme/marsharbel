@@ -44,8 +44,11 @@ async function paper(page) {
       if (kind !== 'webgl2' || !this.matches('.way-view')) return real.call(this, kind, ...rest);
       const canvas = this;
       return canvas.card ??= new Proxy({}, { get: (_, k) => (...a) => {
-        if (/^uniform\df/.test(k)) say[a[0].name] = a.length > 2 ? a.slice(1) : a[1];
-        if (k === 'drawArrays' && !say.uPack) window.shown.push({ t: performance.now(), age: canvas.hasAttribute('data-arrived'), points: canvas.width * canvas.height, lost: window.lost, ...structuredClone(say) });
+        if (k === 'uniform4fv') { // One list for everything, in the order of build-way.mjs.
+          const n = Array.from(a[1]);
+          Object.assign(say, { uFit: n.slice(0, 4), uLens: n.slice(4, 8), uLamp: n.slice(8, 12), uGlow: n.slice(12, 15), uGo: n[15], uT: n[16], uMix: n[17], uFar: n[18], uOpen: n[20], uPack: n[21], uBox: n.slice(22, 24) });
+        }
+        if (k === 'drawArrays' && !say.uPack) window.shown.push({ t: performance.now(), age: canvas.hasAttribute('data-arrived'), points: canvas.width * canvas.height, ...structuredClone(say) });
         if (/^delete/.test(k)) { if (a[0] !== null && typeof a[0] !== 'object') throw new TypeError(k + ' takes no ' + typeof a[0]); window.alive.delete(a[0]); }
         if (/^create/.test(k)) { const thing = { k }; if (k === 'createTexture') window.alive.add(thing); return thing; }
         return { getExtension: null, getSyncParameter: 37145, getParameter: 'Paper card', getProgramParameter: true, getUniformLocation: { name: a[1] }, isContextLost: false }[k];
@@ -315,7 +318,7 @@ test('a turned window gets its own picture, and the chapel, the path and the rid
     await page.setViewportSize({ width, height });
     await arrive(page);
     await expect(view).toHaveAttribute('data-shape', shape);
-    await expect.poll(async () => { const f = await latest(page); return f && Math.round(f.uBox[0]); }).toBe(width);
+    await expect.poll(async () => { const f = await latest(page); return f && [Math.round(f.uBox[0]), f.uLens[0]]; }).toEqual([width, shape === 'wide' ? 1920 : 1000]);
     const f = await latest(page), [x, y, a, b] = f.uFit, spot = ([px, py]) => [(px / 1000 - x) / a, (py / 1000 - y) / b];
     // Never higher than the window, and large enough to be a moment.
     expect(f.uBox[1]).toBeLessThanOrEqual(height + 1);

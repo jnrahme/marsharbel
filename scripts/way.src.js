@@ -128,16 +128,16 @@
 
   // THE ARRIVAL. Size of the pictures, their lens (half a width over the tangent), and where the horizon lies.
   const LENS = { wide:[1920, 860, 1.3737, .585], tall:[1000, 1180, 2.1657, .5] };
-  // Mist in the gorge, the cloud beside the valley, the cloud beside the page; how much mist, lantern light and stars.
+  // Mist in the gorge and how much of it; cloud beside the valley, and the light of the lanterns; cloud beside the page, and stars.
   const HOURS = {
-    dawn:['#f0c79a', '#dda983', '#f3d9b6', .8, 1.1, 0],
-    day:['#dfe6ea', '#c6d1d9', '#f1ebe0', .62, .8, 0],
-    evening:['#a99bb4', '#a68fa6', '#ecc8b2', .7, 1.5, 0],
-    night:['#5f7396', '#5d6788', '#c3a7a4', .6, 1.7, 1]
+    dawn:['#f0c79a', .75, '#dda983', .8, '#f3d9b6', 0],
+    day:['#dfe6ea', .45, '#c6d1d9', .7, '#f1ebe0', 0],
+    evening:['#a99bb4', .7, '#a68fa6', .9, '#ecc8b2', 0],
+    night:['#5f7396', .6, '#56617f', 1, '#b8a3a5', 1]
   };
   for (const name in HOURS) HOURS[name] = HOURS[name].flatMap(v => v.length ? [1,3,5].map(i => (parseInt(v.slice(i, i + 2), 16) / 255) ** 2.2) : v);
   // Seconds: down through the cloud, up the path, and until the chapel is bright.
-  const FLY = 2.1, CLIMB = 4.4, GLOW = 1.2, END = FLY + CLIMB + GLOW;
+  const FLY = 2.3, CLIMB = 4.2, GLOW = 1.1, END = FLY + CLIMB + GLOW;
   const clock = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Beirut', hourCycle:'h23', hour:'2-digit' });
   function hour() {
     const h = Number(clock.format(new Date()));
@@ -148,71 +148,88 @@
 precision highp float;precision highp int;precision highp sampler2D;
 in vec2 s;out vec4 o;
 uniform sampler2D uA,uB,uD,uN;
-uniform vec4 uFit,uLens,uLamp;
-uniform vec3 uTint[3],uMuch,uGlow;
-uniform vec2 uBox;
-uniform float uT,uGo,uMix,uFar,uLod,uOpen,uPack;
+uniform vec4 uAll[9]; // Everything the script tells. build-way.mjs knows the names: uFit, uLens, uLamp, uGlow and so on.
 float rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}
-vec4 grain(vec2 p){vec2 i=floor(p),f=p-i;return textureLod(uN,(i+f*f*(3.-2.*f)+.5)/64.,0.);}
-float cloud(vec2 p){float a=.5,v=0.;for(int i=0;i<6;i++){v+=a*grain(p).r;p=mat2(1.6,1.2,-1.2,1.6)*p+7.;a*=.53;}return v/1.04;}
+// uN: two cloud fields without any direction, and white grain.
+vec2 soft(vec2 p){return textureLod(uN,p,0.).rg-.5;}
+vec2 white(vec2 p){return texelFetch(uN,ivec2(p)&255,0).ba;}
+float cloud(vec2 p){return soft(p*.2).r+.3*soft(p*.83).g+.13*soft(p*2.9).r;}
 float strip(float k){return textureLod(uD,vec2(s.x,(clamp(s.y,.003,.997)+k)/3.),0.).r;}
 vec3 photo(vec2 u,float lod){return pow(mix(textureLod(uA,u,lod).rgb,textureLod(uB,u,lod).rgb,uMix),vec3(2.2));}
 vec3 fire(float l){return 1.-exp(-l*vec3(1.,.41,.11));}
 void main(){
   vec2 v=vec2(s.x,1.-s.y),p=v*uBox,u=uFit.xy+v*uFit.zw;
-  // uD: distance, light, light by order, order. Far things follow the page more slowly than the hill in front.
+  // uD: distance, light, light by turn, turn (upper half; 0 = not the hill). Far things follow the page more slowly than the hill,
+  // but nothing of the hill may be seen twice.
   vec4 D=textureLod(uD,u,0.);
-  float near=rise(.33,.27,D.r);
+  float near=rise(.33,.27,D.r),turn=2.*D.a/max(near,.3)-1.;
   vec2 q=u-vec2(0.,uFar*rise(.3,.9,D.r));
+  if(textureLod(uD,q,1.6).a>.01)q=u;
   float e=textureLod(uD,q,0.).r;
-  if(e<.3){q=u;e=D.r;}
   vec3 c=mix(photo(q,uLod),photo(u,uLod),near),blur=photo(u,6.5);
   float far=80.*pow(500.,mix(e,D.r,near));
   // Stars, each in its own cell of the sky.
   vec2 g=p/13.,i=floor(g);
-  vec4 r=grain(i*1.37+3.);
+  vec4 r=vec4(white(i),white(i+77.));
   vec2 z=g-i-.5-(r.xy-.5)*.7;
-  c+=uMuch.z*step(.985,e)*pow(r.z,8.)*5.*exp(-dot(z,z)*220.)*(.6+.6*sin(uT*(2.+5.*r.w)+r.x*40.))*vec3(.8,.9,1.);
+  c+=uStars*step(.985,e)*pow(r.z,16.)*4.*exp(-dot(z,z)*260.)*(.6+.6*sin(uT*(2.+5.*r.w)+r.x*40.))*vec3(.8,.9,1.);
   // Mist on three planes in the gorge, each in front of whatever is farther. In metres, so it lies as deep as it is far.
   vec2 ray=vec2(u.x-.5,(uLens.w-u.y)*uLens.y/uLens.x)/uLens.z;
-  vec3 air=mix(blur,uTint[0],.62);
+  vec3 air=mix(blur,uAir,.62);
   for(int n=0;n<3;n++){
     float d=n==0?5200.:n==1?2600.:1150.,k=n==0?640.:n==1?330.:150.,top=n==0?210.:n==1?60.:-8.;
     vec2 m=ray*d,w=vec2(m.x+uT*d*(.009+.002*float(n)),m.y*2.3)/k+float(n)*9.3;
-    w+=(grain(w*.8+uT*.07).xy-.5)*.7;
-    float f=cloud(w+vec2(0.,uT*.05));
-    c=mix(c,air*(.86+.5*(f-.4)),uMuch.x*rise(.36,.78,f+.32*rise(top,top-k*.55,m.y))*rise(top+k*.35,top-k*.35,m.y)*rise(d*.8,d*1.3,far));
+    w+=soft(w*.16+uT*.012)*.8;
+    w.y+=uT*.05;
+    float f=soft(w*.2).r+.27*soft(w*.71).g;
+    c=mix(c,air*(.9+.5*f),uMist*rise(-.14,.3,f+.32*rise(top,top-k*.55,m.y))*rise(top+k*.35,top-k*.35,m.y)*rise(d*.8,d*1.3,far));
   }
   // The light of a lantern lies on stones and grass when its turn has come, and glows in the air around it.
-  float wide=mix(.16,.03,rise(0.,.45,D.g)),l=D.g*D.g*rise(D.a-wide*.3,D.a+wide,uGo)*(.93+.14*grain(vec2(D.a*60.,uT*2.2)).g);
+  float wide=mix(.16,.03,rise(0.,.45,D.g)),l=D.g*D.g*(.6+1.6*pow(D.g,6.))*rise(turn-wide*.3,turn+wide,uGo)*(1.+.3*soft(vec2(turn*9.,uT*.3)).r);
   vec4 b=textureLod(uD,u,1.6),h=vec4(0.);
   for(int n=0;n<4;n++)h+=.25*textureLod(uD,u+(vec2(n&1,n>>1)-.5)*16./uLens.xy,3.);
-  l+=b.g*b.g*.5*rise(-.01,.03,uGo-b.b/max(b.g,.004))+h.g*h.g*.8*rise(-.01,.03,uGo-h.b/max(h.g,.004));
-  c+=fire(l*uMuch.y)*(1.-c);
+  l+=b.g*b.g*.35*rise(-.01,.03,uGo-b.b/max(b.g,.004))+h.g*h.g*.45*rise(-.01,.03,uGo-h.b/max(h.g,.004));
+  c+=fire(l*uLight)*(1.-c);
   // The walking lamp and the ground under it. uGlow: strength, ring of the margin, ground.
   vec2 d=p-uLamp.xy,t=d*vec2(1.,2.7)/uLamp.z;
   float a=length(d),x=a/uLamp.z,y=a/uLamp.w;
   c+=fire(uGlow.x*(1.-uGlow.y)*(1.1*exp(-x*x/9.)+.2*exp(-y*y/1.6)+.8*near*uGlow.z*exp(-dot(t,t)/60.)))*(1.-c);
   // The page above ends as a bank of cloud, the page below begins as low mist. k: 0 = open air, 1 and more = paper.
-  float R=min(uBox.x*.62,uBox.y*.55),low=rise(.4,.6,v.y);
-  t=mix(vec2(p.x+uT*10.,p.y*1.3),vec2(p.x*.6-uT*6.,p.y*1.7),low)/R*1.7;
-  t+=(grain(t*.6+uT*.02).xy-.5)*.4;
-  float f=cloud(t),shade=1.+(f-cloud(t+vec2(.02,-.09)))*1.2;
-  float k=mix((.235-v.y)/.13+(f-.5)*2.1*rise(0.,.08,v.y),(v.y-.88)/.073+(f-.5)*1.6*rise(1.,.94,v.y)-min(l,1.)*rise(.97,.91,v.y),low)+uOpen*(8.+(f-.5)*9.);
-  c=mix(c,mix(mix(blur,uTint[1],.65),uTint[2],rise(.2,.9,k))*shade,rise(-.25,.6,k));
-  float A=1.-rise(.5,1.6,k);
-  o=vec4((pow(clamp(c,0.,1.),vec3(1./2.2))+(grain(gl_FragCoord.xy*1.7).b-.5)/255.)*A,A);
+  float R=min(uBox.x*.62,uBox.y*.55),low=step(.5,v.y);
+  t=mix(vec2(p.x+uT*10.,p.y*1.3),vec2(p.x*.5-uT*6.,p.y*1.5),low)/R*1.7;
+  t+=soft(t*.12+uT*.004)*.6;
+  float f=cloud(t),shade=1.+(f-cloud(t+vec2(.02,-.12)))*.9;
+  float k=mix((.235-v.y)/.13+f*2.2*rise(0.,.17,v.y)*rise(.5,.3,v.y),(v.y-.9)/.052+f*2.4*rise(.99,.92,v.y)-h.g*h.g*.4,low);
+  k=max(k,-2.)+uOpen*(8.+9.*soft(p/R*.25).r); // While it opens, the cloud parts in many places.
+  // What hangs low has the light of the valley, what is high the light of the page.
+  float page=max(max(rise(.28,.09,v.y),rise(.9,.96,v.y)),rise(.05,.4,uOpen));
+  c=mix(c,mix(mix(blur,uBank,.65),uPage,rise(.2,.9,k)*mix(.45,1.,page))*shade+fire(h.g*h.g*uLight*1.4)*rise(-.01,.03,uGo-h.b/max(h.g,.004)),rise(-.25,.6,k));
+  float A=1.-rise(.5,1.6,k)*page;
+  o=vec4((pow(clamp(c,0.,1.),vec3(1./2.2))+(white(gl_FragCoord.xy).x-.5)/255.)*A,A);
   // The lamp over everything. Over cloud and paper its halo is amber, as in the margin.
   vec4 L=vec4(mix(vec3(1.,.988,.79),mix(vec3(1.,.75,.15),vec3(.95,.6,.06),rise(.23,1.,y)),rise(0.,.23,y)),clamp(y<.23?1.-.43*y:.9-1.17*(y-.23),0.,1.)*max(uGlow.y,rise(.3,.8,k)));
   L=mix(L,vec4(.76,.46,.04,1.),rise(1.25,1.12,x)*uGlow.y);
   L=mix(L,vec4(1.,.985,.88,1.),rise(1.06,.72,x));
   L.a*=uGlow.x;
   o=vec4(L.rgb*L.a+o.rgb*(1.-L.a),L.a+o.a*(1.-L.a));
-  // Once, before the first picture: the three grey fields become uD.
-  float light=strip(1.),turn=strip(2.);
-  o=uPack>.5?vec4(strip(0.),light,light*turn,turn):o;
+  // Once, before the first picture. 1: the three grey fields become uD. 2: four hundred waves become clouds.
+  if(uPack>0.){
+    float deep=strip(0.),hill=step(deep,.31),light=strip(1.)*hill,turn=strip(2.); // Lanterns do not reach the valley.
+    o=vec4(deep,light,light*turn,hill*(.5+turn*.5));
+    if(uPack>1.){
+      vec2 m=vec2(0.);
+      for(int n=0;n<400;n++){
+        vec4 r=texelFetch(uN,ivec2(n&63,n>>6),0);
+        float k=exp2(1.+5.6*r.x),a=6.2832*r.y;
+        a=6.2832*(dot(round(k*vec2(cos(a),sin(a))),s)+r.z);
+        m+=vec2(cos(a),sin(a))/k;
+      }
+      o=vec4(.5+m*.055,texelFetch(uN,ivec2(gl_FragCoord.xy)&63,0).zw);
+    }
+  }
 }`;
 
+  const all = new Float32Array(36);
   let card, shape, phase, before, wanted, turn = 0, way = [], first = 0, fit;
   // The finished still picture of the style sheet: without a graphics card, with Save-Data, in the colors of the system.
   function plain() {
@@ -235,6 +252,25 @@ void main(){
     gl.generateMipmap(gl.TEXTURE_2D);
     return made;
   }
+  // Draws one of the two lasting textures in place of the raw one.
+  function into(kind, slot, wrap, w, h, raw) {
+    const { gl } = card, room = gl.createFramebuffer(), made = texture(4, wrap, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, room);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, made, 0);
+    gl.viewport(0, 0, w, h);
+    all[21] = kind;
+    gl.uniform4fv(card.all, all);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    all[21] = 0;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.deleteFramebuffer(room);
+    gl.deleteTexture(raw);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.bindTexture(gl.TEXTURE_2D, null);
+    gl.activeTexture(gl.TEXTURE0 + slot);
+    gl.bindTexture(gl.TEXTURE_2D, made);
+    return made;
+  }
   const pause = ms => new Promise(go => setTimeout(go, ms));
   async function begin() {
     if (card) return;
@@ -246,7 +282,7 @@ void main(){
       if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return plain();
     } catch { return plain(); }
     // Ask for the extension before the first program, and never for an answer that is not ready.
-    const mine = card = { gl, at:{} }, ext = gl.getExtension('KHR_parallel_shader_compile'), program = mine.program = gl.createProgram();
+    const mine = card = { gl }, ext = gl.getExtension('KHR_parallel_shader_compile'), program = gl.createProgram();
     for (const [type, text] of [[gl.VERTEX_SHADER, `#version 300 es
 out vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Position=vec4(s*2.-1.,0,1);}`], [gl.FRAGMENT_SHADER, SCENE]]) {
       const shader = gl.createShader(type);
@@ -269,8 +305,10 @@ out vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Posi
     }
     gl.useProgram(program);
     ['uA','uB','uD','uN'].forEach((name, i) => gl.uniform1i(gl.getUniformLocation(program, name), i));
+    mine.all = gl.getUniformLocation(program, 'uAll');
     let seed = 1830;
-    texture(3, gl.REPEAT, gl.RGBA, 64, 64, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(16384).map(() => (seed = seed * 16807 % 2147483647) >> 9));
+    const grain = texture(3, gl.REPEAT, gl.RGBA, 64, 64, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(16384).map(() => (seed = seed * 16807 % 2147483647) >> 9));
+    into(2, 3, gl.REPEAT, 256, 256, grain);
     mine.ready = true;
     update();
   }
@@ -319,7 +357,7 @@ out vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Posi
     // The lamp comes to the path where it leaves the low mist.
     for (first = 0; first < .8; first += .005) {
       const [, x, y] = walk(first);
-      if (y < height * .93 && x > 0 && x < width) break;
+      if (y < height * .91 && x > 0 && x < width) break;
     }
   }
   function walk(q) {
@@ -331,7 +369,7 @@ out vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Posi
     if (t < FLY) {
       const from = rtl ? width - side(length) : side(length), [, x, y, core] = walk(first), a = ease(clamp(t / FLY)), b = 1 - a;
       const arc = (p, q, r, s) => b*b*b*p + 3*b*b*a*q + 3*b*a*a*r + a*a*a*s;
-      return [arc(from, from, x + width * (x > from ? -.32 : .19), x), arc(0, height * .6, height * .93, y), 4.6 + (core - 4.6) * a, glare + (core * 5 - glare) * a + 8 * sin(a * PI), 1, clamp(1 - a * 4), a ** 6, (first + .04) * a ** 8 - .04];
+      return [arc(from, from, x + width * (x > from ? -.24 : .16), x), arc(0, height * .5, y - height * .16, y), 4.6 + (core - 4.6) * a, glare + (core * 5 - glare) * a + 14 * sin(a * PI), 1, clamp(1 - a * 4), a ** 6, (first + .04) * a ** 8 - .04];
     }
     const u = clamp((t - FLY) / CLIMB), glow = clamp((t - FLY - CLIMB) / GLOW), q = first + (1 - first) * (u - .038 * sin(2 * PI * u)), [, x, y, core, sight] = walk(q);
     return [x, y, core, core * 5, sight * (1 - glow), 0, 1, q + glow * .09];
@@ -340,37 +378,21 @@ out vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Posi
   let frame = 0, last = 0, age = 0, time = 0, pace = 0, idle = 0, fade = 0, open = 1, far = 0, timer = 0;
   let changed = true, close = false, seen = false, fine = 1, spare, gaps = [], old = 0;
   function draw(sharp) {
-    const { gl, at, strips } = card, lens = LENS[shape];
-    const u = (name, ...v) => gl[`uniform${v.length}f`](at[name] ??= gl.getUniformLocation(card.program, name), ...v);
+    const { gl, strips } = card, lens = LENS[shape];
     // No more points than the picture has, and never more than two for a point of the page.
     const points = min(devicePixelRatio, 2, max(1, 1.1 * lens[0] * fit[2] / width)) * (sharp ? 1 : fine), w = round(width * points), h = round(height * points);
     if (view.width !== w || view.height !== h) { view.width = w; view.height = h; }
-    const mix = ease(fade), was = HOURS[fade ? before : phase], tint = HOURS[phase].map((v, i) => was[i] + (v - was[i]) * mix), lamp = spot(age);
-    gl.uniform3fv(at.uTint ??= gl.getUniformLocation(card.program, 'uTint'), tint.slice(0, 9));
-    u('uMuch', ...tint.slice(9));
-    u('uFit', ...fit); u('uLens', ...lens); u('uBox', width, height);
-    u('uLamp', ...lamp.slice(0, 4)); u('uGlow', head < length ? 0 : lamp[4], lamp[5], lamp[6]); u('uGo', lamp[7]);
-    u('uT', time); u('uMix', mix); u('uFar', far * .03); u('uOpen', 1 - ease(open));
-    u('uLod', max(0, Math.log2(lens[0] * fit[2] / w) - .2));
+    const mix = ease(fade), was = HOURS[fade ? before : phase];
+    all.set([...fit, ...lens, ...spot(age), time, mix, (far - .68) * .03, max(0, Math.log2(lens[0] * fit[2] / w) - .2), (1 - open) ** 2, 0, width, height,
+      ...HOURS[phase].map((v, i) => was[i] + (v - was[i]) * mix)]);
+    if (head < length) all[12] = 0;
     if (strips) {
-      const W = strips.width, H = strips.height / 3, raw = texture(2, gl.CLAMP_TO_EDGE, gl.R8, gl.RED, gl.UNSIGNED_BYTE, strips), room = gl.createFramebuffer();
       gl.deleteTexture(card.fields || null);
-      card.fields = texture(4, gl.CLAMP_TO_EDGE, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, room);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, card.fields, 0);
-      gl.viewport(0, 0, W, H);
-      u('uPack', 1);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      u('uPack', 0);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      gl.generateMipmap(gl.TEXTURE_2D);
-      gl.activeTexture(gl.TEXTURE2);
-      gl.bindTexture(gl.TEXTURE_2D, card.fields);
-      gl.deleteFramebuffer(room);
-      gl.deleteTexture(raw);
+      card.fields = into(1, 2, gl.CLAMP_TO_EDGE, strips.width, strips.height / 3, texture(2, gl.CLAMP_TO_EDGE, gl.R8, gl.RED, gl.UNSIGNED_BYTE, strips));
       card.strips = null;
     }
     gl.viewport(0, 0, w, h);
+    gl.uniform4fv(card.all, all);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     view.toggleAttribute('data-arrived', age === END);
     if (!view.hasAttribute('data-drawn')) {
@@ -395,7 +417,7 @@ out vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Posi
     pace += (speed - pace) * (1 - exp(-dt / 300));
     if (!speed && pace < .02) pace = 0;
     time += dt / 1000 * pace;
-    const goal = calm ? .5 : clamp(1 - (top + height * .5) / (innerHeight + height * .5));
+    const goal = calm ? .68 : clamp(1 - (top + height * .5) / (innerHeight + height * .5));
     far = calm || !view.hasAttribute('data-drawn') ? goal : far + (goal - far) * (1 - exp(-dt / 90));
     if (abs(goal - far) < .002) far = goal;
     if (fade && (fade += dt / 2600) >= 1) {
