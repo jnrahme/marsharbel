@@ -57,14 +57,15 @@
       <div class="sheet-scroll">
         <ul class="bag-lines"></ul>
         <p class="bag-made" hidden>{{copy store tote.made}}</p>
+        <p class="bag-made bag-unsafe" hidden>{{copy store tote.unsafe}}</p>
         <div class="bag-empty">
           <svg class="tote" viewBox="0 0 72 92" aria-hidden="true" focusable="false"><use href="#tote-back" /><use href="#tote-body" /><path class="tote-cross" d="M36 57v16M30.5 62.5h11" /></svg>
           <p>{{copy store tote.empty}}<br />{{copy store tote.empty-line}}</p>
           <p><button type="button" class="step bag-browse">{{copy store opening.button}}</button></p>
         </div>
       </div>
+      <div class="bag-trouble" role="alert"></div>
       <div class="bag-foot" hidden>
-        <div class="bag-trouble" role="alert"></div>
         <p class="bag-sum"><span>{{copy store tote.subtotal}}</span> <strong></strong></p>
         <p class="bag-ships">{{copy store tote.shipping}}</p>
         <a class="step bag-checkout" id="store-checkout" href="#bag"><span class="ask">{{copy store tote.checkout}}</span><span class="told">{{copy store tote.leaving}}</span></a>
@@ -131,6 +132,8 @@
     <p data-word="tote.many">{{copy store tote.many}}</p>
     <p data-word="tote.in">{{copy store tote.in}}</p>
     <p data-word="tote.removed">{{copy store tote.removed}}</p>
+    <p data-word="tote.reviewed">{{copy store tote.reviewed}}</p>
+    <p data-word="photo.none">{{copy store photo.none}}</p>
     <p data-word="trouble.shop">{{copy store trouble.shop}}</p>
     <p data-word="trouble.tote">{{copy store trouble.tote}}</p>
     <p data-word="trouble.gone">{{copy store trouble.gone}}</p>

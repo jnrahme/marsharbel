@@ -1,6 +1,6 @@
 /* Without scripts: three pieces of the collection side by side. */
 #vespers {
-  position: relative; scroll-margin-block-start: -76px !important; display: grid; grid-template-columns: 1.1fr repeat(3,minmax(0,1fr)); gap: clamp(1rem,2vw,2rem);
+  position: relative; scroll-margin-block-start: -100px !important; display: grid; grid-template-columns: 1.1fr repeat(3,minmax(0,1fr)); gap: clamp(1rem,2vw,2rem);
   align-items: center; background: #201e1b; color: #fff5e0; padding: clamp(2rem,5vw,5rem) calc((100% - var(--wrap))/2);
 }
 #vespers .room-kicker { color: #ffa66a; }
@@ -19,7 +19,6 @@
   #vespers { grid-template-columns: repeat(2,minmax(0,1fr)); padding-top: 5rem; }
   #vespers a:first-of-type { grid-column: 1/-1; }
 }
-@media (max-width: 820px) { #vespers { scroll-margin-block-start: -64px !important; } }
 
 /* With them: the rail. */
 #vespers .rail-ui, #vespers.rail-ready > a, #vespers.rail-ready header p:last-child { display:none }
@@ -70,7 +69,7 @@
 #vespers .hood svg { transform:scaleX(.7) }
 
 /* The drawn rack: one canvas behind the words, the rail itself is only the scroller. */
-#vespers.rail-drawn { --unit:min(76vw,44svh,540px); position:relative; isolation:isolate; padding:clamp(1.6rem,3.4svh,3.4rem) 0 1.6rem; background:radial-gradient(ellipse at 50% 45%,#7a5136 0,#4d3527 30%,#2b201b 61%,#191412 92%) }
+#vespers.rail-drawn { --unit:min(76vw,44svh,540px); position:relative; isolation:isolate; padding:4.125rem 0 1.6rem; background:radial-gradient(ellipse at 50% 45%,#7a5136 0,#4d3527 30%,#2b201b 61%,#191412 92%) }
 .rail-canvas { position:absolute; inset:0; z-index:-1; width:100%; height:100%; opacity:0; transition:opacity .7s }
 .rail-live .rail-canvas { opacity:1 }
 .rail-drawn .rail-ui::before,.rail-drawn .hanger > * { display:none }
@@ -82,6 +81,12 @@
 #vespers :focus-visible { outline:2px solid #ffcf94; outline-offset:2px }
 #vespers .rail:focus-visible { outline-offset:-6px; border-radius:12px }
 
+/* Start the fade under the floating header, clear of the previous product. */
+@media screen { .store-page #vespers { padding-block-start: calc(4rem + 40px); } }
+@media screen and (max-width: 600px) {
+  .store-page #vespers { padding-block-start: 4rem; scroll-margin-block-start: -86px !important; }
+  .store-page #vespers:target { padding-block-start: calc(4rem + 24px); }
+}
 #vespers header { position:relative; z-index:1 }
 #vespers.rail-ready::before { z-index:0; top:-2px; height:calc(3.2rem + 2px) } /* Over the seam: half pixels would leave a dark line there. */
 

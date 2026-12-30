@@ -19,8 +19,9 @@
   <link rel="preconnect" href="https://aca2dx-ts.myshopify.com" crossorigin />
   {{> head-font-preloads}}
   <link rel="stylesheet" href="./styles.css?v=20260922-1" />
-  <link rel="stylesheet" href="./store-rail.css?v=3" />
-  <link rel="stylesheet" href="./store.css?v=20261228-3" />
+  <link rel="stylesheet" href="./store-rail.css?v=4" />
+  <link rel="stylesheet" href="./store.css?v=20261229-3" />
+  <link rel="stylesheet" href="./store-collection.css" />
   <link rel="stylesheet" href="./store-candles.css" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/store" />
@@ -34,9 +35,11 @@
   <nav class="strip" aria-label="{{copy store strip.label}}">
     <div class="strip-rooms">
       <a href="#morning">{{copy store strip.morning}}</a>
+      <a href="#vespers">{{copy store strip.adults}}</a>
+      <a href="#kids">{{copy store strip.kids}}</a>
       <a href="#candlelight">{{copy store strip.candle}}</a>
       <a href="#bench">{{copy store strip.forge}}</a>
-      <a href="#everything">{{copy store strip.all}}</a>
+      <a href="#everything" aria-label="{{copy store strip.catalog}}">{{copy store strip.all}}</a>
       <a href="/art">{{copy store strip.art}}</a>
     </div>
     <button type="button" class="strip-tote" id="store-tote" data-tote data-fill="0" aria-haspopup="dialog" aria-label="{{copy store tote.none}}"><svg class="tote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.6 8.4h12.8l1.1 11.9h-15z"/><path d="M8.7 11.2V7.1a3.3 3.3 0 0 1 6.6 0v4.1"/></svg><span class="tote-count"></span></button>
@@ -61,7 +64,7 @@
       </div>
       <div class="room-list">
         <p class="room-kicker">{{copy store morning.collection}}</p>
-        <h2 class="list-title" id="morning-title">{{copy store strip.morning}}</h2>
+        <h2 class="list-title" id="morning-title">{{copy store morning.title}}</h2>
         <p class="room-line">{{copy store morning.line}}</p>
         <ul class="lines">
           <li class="line" data-handle="saint-charbel-prayer-mug" data-kind="mug-white">
@@ -136,11 +139,189 @@
       </template>
     </section>
 
+    <template id="garment-facts">
+      <ul id="facts-917"><li>{{copy store facts.apparel.917.cloth}}</li><li>{{copy store facts.apparel.917.fit}}</li></ul>
+      <ul id="facts-892"><li>{{copy store facts.apparel.892.cloth}}</li><li>{{copy store facts.apparel.892.fit}}</li></ul>
+    </template>
+
+    <section class="collection" id="clothing" data-tab="vespers" aria-labelledby="clothing-title">
+      <div class="collection-inner">
+        <div class="collection-targets" aria-hidden="true"><span id="denim-jacket" data-piece="denim"></span><span id="crewneck" data-piece="crew"></span><span id="high-neck-tee" data-piece="high-neck"></span><span id="joggers" data-piece="pants"></span><span id="trucker-cap" data-piece="caps"></span></div>
+        <header class="collection-heading">
+          <p class="room-kicker">{{copy store preview.clothing.status}}</p>
+          <h2 class="store-title" id="clothing-title">{{copy store preview.clothing.title}}</h2>
+          <p>{{copy store preview.clothing.story}}</p>
+        </header>
+        <figure class="collection-figure">
+          <div class="collection-stage">
+            <img data-piece="denim" data-pattern="charbel" data-view="back" src="./media/store/collection/denim-charbel-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.denim.charbel.back.alt}}" />
+            <p class="collection-loading" hidden>{{copy store preview.loading}}</p>
+            <p class="collection-error" hidden>{{copy store preview.missing}}</p>
+            <button class="collection-zoom" type="button" aria-label="{{copy store preview.zoom}}" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7 10h6"/><path class="collection-plus" d="M10 7v6"/></svg></button>
+          </div>
+          <figcaption><span>{{copy store preview.adultNote}}</span><button class="collection-flip" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9c3-6 12-6 16 0M15 9h5V4M20 15c-3 6-12 6-16 0M9 15H4v5"/></svg><span data-show="front" hidden>{{copy store preview.front}}</span><span data-show="model" hidden>{{copy store preview.model}}</span><span data-show="back">{{copy store preview.back}}</span></button></figcaption>
+        </figure>
+        <div class="collection-choices" hidden>
+          <div class="collection-pieces" role="group" aria-label="{{copy store preview.clothing.picker}}">
+            <button type="button" data-piece="denim" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 9 10 5l6-2 6 2 6 4 3 17-5 1-3-12v14H9V15L6 27l-5-1zM10 5l3 6 3-3 3 3 3-6M16 8v21M9 14h14M11 17h3v3h-3zM18 17h3v3h-3zM9 26h14"/></svg>{{copy store preview.denim.label}}</button>
+            <button type="button" data-piece="crew" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M11 4c2 2 8 2 10 0l7 4 3 17-5 1-3-12v14H9V14L6 26l-5-1L4 8zM11 4c0 6 10 6 10 0M9 25h14M2 22l5 1M25 23l5-1"/></svg>{{copy store preview.crew.label}}</button>
+            <button type="button" data-piece="high-neck" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M10 6V3l6 1 6-1v3l9 6-4 7-4-2v12H9V17l-4 2-4-7zM10 6c2 2 10 2 12 0M9 26h14M4 10l-1 2M22 8l1 9M10 8 9 17"/></svg>{{copy store preview.high-neck.label}}</button>
+            <button type="button" data-piece="pants" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M8 3h16l2 9-2 18h-6l-2-16-2 16H8L6 12zM8 6h16M7 14l5-5M25 14l-5-5M14 10l2-4 2 5M8 27h6M18 27h6"/></svg>{{copy store preview.pants.label}}</button>
+            <button type="button" data-piece="caps" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M2 19C2 10 7 6 14 6c8 0 12 6 12 13l5 5c-5 2-11-1-17-3H4zM2 19h24M15 6c-4 3-6 7-6 13M15 6c3 2 6 8 6 13M13 5h3"/></svg>{{copy store preview.caps.label}}</button>
+          </div>
+          <label class="collection-pattern"><span>{{copy store preview.design}}</span>
+            <span class="collection-select"><span aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              <select>
+                <option value="charbel">{{copy store vespers.saint}}</option>
+                <option value="michael">{{copy store preview.michael.title}}</option>
+                <option value="found">{{copy store preview.found.title}}</option>
+                <option value="iron">{{copy store vespers.iron}}</option>
+                <option value="still">{{copy store vespers.still}}</option>
+                <option value="crown">{{copy store preview.crown.title}}</option>
+              </select>
+            </span>
+          </label>
+        </div>
+        <div class="collection-info">
+            <div data-piece="denim"><h3>{{copy store preview.denim.name}}</h3><p>{{copy store preview.denim.text}}</p><p class="collection-sizes">{{copy store preview.denim.sizes}}</p></div>
+            <div data-piece="crew" hidden><h3>{{copy store preview.crew.name}}</h3><p>{{copy store preview.crew.text}}</p><p class="collection-sizes">{{copy store preview.crew.sizes}}</p></div>
+            <div data-piece="high-neck" hidden><h3>{{copy store preview.high-neck.name}}</h3><p>{{copy store preview.high-neck.text}}</p><p class="collection-sizes">{{copy store preview.high-neck.sizes}}</p></div>
+            <div data-piece="pants" hidden><h3>{{copy store preview.pants.name}}</h3><p>{{copy store preview.pants.text}}</p><p class="collection-sizes">{{copy store preview.pants.sizes}}</p></div>
+            <div data-piece="caps" hidden><h3>{{copy store preview.caps.name}}</h3><p>{{copy store preview.caps.text}}</p><p class="collection-sizes">{{copy store preview.caps.sizes}}</p></div>
+          <p class="sr" role="status"></p>
+        </div>
+        <template>
+          <img data-piece="crew" data-pattern="charbel" data-view="front" src="./media/store/collection/crew-charbel-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.crew.charbel.front.alt}}" />
+          <img data-piece="crew" data-pattern="michael" data-view="front" src="./media/store/collection/crew-michael-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.crew.michael.front.alt}}" />
+          <img data-piece="crew" data-pattern="found" data-view="front" src="./media/store/collection/crew-found-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.crew.found.front.alt}}" />
+          <img data-piece="crew" data-pattern="iron" data-view="front" src="./media/store/collection/crew-iron-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.crew.iron.front.alt}}" />
+          <img data-piece="crew" data-pattern="still" data-view="front" src="./media/store/collection/crew-still-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.crew.still.front.alt}}" />
+          <img data-piece="crew" data-pattern="crown" data-view="front" src="./media/store/collection/crew-crown-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.crew.crown.front.alt}}" />
+          <img data-piece="high-neck" data-pattern="charbel" data-view="back" src="./media/store/collection/high-neck-charbel-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.high-neck.charbel.back.alt}}" />
+          <img data-piece="high-neck" data-pattern="michael" data-view="back" src="./media/store/collection/high-neck-michael-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.high-neck.michael.back.alt}}" />
+          <img data-piece="high-neck" data-pattern="found" data-view="back" src="./media/store/collection/high-neck-found-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.high-neck.found.back.alt}}" />
+          <img data-piece="high-neck" data-pattern="iron" data-view="back" src="./media/store/collection/high-neck-iron-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.high-neck.iron.back.alt}}" />
+          <img data-piece="high-neck" data-pattern="still" data-view="back" src="./media/store/collection/high-neck-still-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.high-neck.still.back.alt}}" />
+          <img data-piece="high-neck" data-pattern="crown" data-view="back" src="./media/store/collection/high-neck-crown-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.high-neck.crown.back.alt}}" />
+          <img data-piece="caps" data-pattern="charbel" data-view="front" src="./media/store/collection/caps-charbel-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.caps.charbel.front.alt}}" />
+          <img data-piece="caps" data-pattern="michael" data-view="front" src="./media/store/collection/caps-michael-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.caps.michael.front.alt}}" />
+          <img data-piece="caps" data-pattern="found" data-view="front" src="./media/store/collection/caps-found-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.caps.found.front.alt}}" />
+          <img data-piece="caps" data-pattern="iron" data-view="front" src="./media/store/collection/caps-iron-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.caps.iron.front.alt}}" />
+          <img data-piece="caps" data-pattern="still" data-view="front" src="./media/store/collection/caps-still-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.caps.still.front.alt}}" />
+          <img data-piece="caps" data-pattern="crown" data-view="front" src="./media/store/collection/caps-crown-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.caps.crown.front.alt}}" />
+          <img data-piece="pants" data-pattern="still" data-view="front" src="./media/store/collection/pants-still-front.webp" width="800" height="800" loading="lazy" decoding="async" alt="{{copy store preview.pants.still.front.alt}}" />
+          <img data-piece="pants" data-pattern="michael" data-view="front" src="./media/store/collection/pants-michael-front.webp" width="800" height="800" loading="lazy" decoding="async" alt="{{copy store preview.pants.michael.front.alt}}" />
+          <img data-piece="pants" data-pattern="iron" data-view="front" src="./media/store/collection/pants-iron-front.webp" width="800" height="800" loading="lazy" decoding="async" alt="{{copy store preview.pants.iron.front.alt}}" />
+          <img data-piece="pants" data-pattern="found" data-view="front" src="./media/store/collection/pants-found-front.webp" width="800" height="800" loading="lazy" decoding="async" alt="{{copy store preview.pants.found.front.alt}}" />
+          <img data-piece="pants" data-pattern="crown" data-view="front" src="./media/store/collection/pants-crown-front.webp" width="800" height="800" loading="lazy" decoding="async" alt="{{copy store preview.pants.crown.front.alt}}" />
+          <img data-piece="pants" data-pattern="charbel" data-view="front" src="./media/store/collection/pants-charbel-front.webp" width="800" height="800" loading="lazy" decoding="async" alt="{{copy store preview.pants.charbel.front.alt}}" />
+          <img data-piece="denim" data-pattern="michael" data-view="back" src="./media/store/collection/denim-michael-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.denim.michael.back.alt}}" />
+          <img data-piece="denim" data-pattern="found" data-view="back" src="./media/store/collection/denim-found-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.denim.found.back.alt}}" />
+          <img data-piece="denim" data-pattern="iron" data-view="back" src="./media/store/collection/denim-iron-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.denim.iron.back.alt}}" />
+          <img data-piece="denim" data-pattern="still" data-view="back" src="./media/store/collection/denim-still-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.denim.still.back.alt}}" />
+          <img data-piece="denim" data-pattern="crown" data-view="back" src="./media/store/collection/denim-crown-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.denim.crown.back.alt}}" />
+          <img data-piece="high-neck" data-pattern="charbel" data-view="front" src="./media/store/collection/high-neck-charbel-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.high-neck.charbel.front.alt}}" />
+          <img data-piece="high-neck" data-pattern="michael" data-view="front" src="./media/store/collection/high-neck-michael-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.high-neck.michael.front.alt}}" />
+          <img data-piece="high-neck" data-pattern="found" data-view="front" src="./media/store/collection/high-neck-found-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.high-neck.found.front.alt}}" />
+          <img data-piece="high-neck" data-pattern="iron" data-view="front" src="./media/store/collection/high-neck-iron-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.high-neck.iron.front.alt}}" />
+          <img data-piece="high-neck" data-pattern="still" data-view="front" src="./media/store/collection/high-neck-still-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.high-neck.still.front.alt}}" />
+          <img data-piece="high-neck" data-pattern="crown" data-view="front" src="./media/store/collection/high-neck-crown-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.high-neck.crown.front.alt}}" />
+          <img data-piece="pants" data-pattern="still" data-view="model" src="./media/store/collection/pants-still-model.webp" width="800" height="800" loading="lazy" decoding="async" alt="{{copy store preview.pants.still.model.alt}}" />
+          <img data-piece="pants" data-pattern="still" data-view="back" src="./media/store/collection/pants-still-back.webp" width="800" height="800" loading="lazy" decoding="async" alt="{{copy store preview.pants.still.back.alt}}" />
+          <img data-piece="pants" data-pattern="michael" data-view="model" src="./media/store/collection/pants-michael-model.webp" width="800" height="800" loading="lazy" decoding="async" alt="{{copy store preview.pants.michael.model.alt}}" />
+          <img data-piece="pants" data-pattern="michael" data-view="back" src="./media/store/collection/pants-michael-back.webp" width="800" height="800" loading="lazy" decoding="async" alt="{{copy store preview.pants.michael.back.alt}}" />
+          <img data-piece="pants" data-pattern="iron" data-view="model" src="./media/store/collection/pants-iron-model.webp" width="800" height="800" loading="lazy" decoding="async" alt="{{copy store preview.pants.iron.model.alt}}" />
+          <img data-piece="pants" data-pattern="iron" data-view="back" src="./media/store/collection/pants-iron-back.webp" width="800" height="800" loading="lazy" decoding="async" alt="{{copy store preview.pants.iron.back.alt}}" />
+          <img data-piece="pants" data-pattern="found" data-view="model" src="./media/store/collection/pants-found-model.webp" width="800" height="800" loading="lazy" decoding="async" alt="{{copy store preview.pants.found.model.alt}}" />
+          <img data-piece="pants" data-pattern="found" data-view="back" src="./media/store/collection/pants-found-back.webp" width="800" height="800" loading="lazy" decoding="async" alt="{{copy store preview.pants.found.back.alt}}" />
+          <img data-piece="pants" data-pattern="crown" data-view="model" src="./media/store/collection/pants-crown-model.webp" width="800" height="800" loading="lazy" decoding="async" alt="{{copy store preview.pants.crown.model.alt}}" />
+          <img data-piece="pants" data-pattern="crown" data-view="back" src="./media/store/collection/pants-crown-back.webp" width="800" height="800" loading="lazy" decoding="async" alt="{{copy store preview.pants.crown.back.alt}}" />
+          <img data-piece="pants" data-pattern="charbel" data-view="model" src="./media/store/collection/pants-charbel-model.webp" width="800" height="800" loading="lazy" decoding="async" alt="{{copy store preview.pants.charbel.model.alt}}" />
+          <img data-piece="pants" data-pattern="charbel" data-view="back" src="./media/store/collection/pants-charbel-back.webp" width="800" height="800" loading="lazy" decoding="async" alt="{{copy store preview.pants.charbel.back.alt}}" />
+        </template>
+      </div>
+    </section>
+
+    <section class="collection" id="kids" aria-labelledby="kids-title">
+      <div class="collection-inner">
+        <div class="collection-targets" aria-hidden="true"><span id="baby-one-piece" data-piece="baby"></span><span id="toddler-tee" data-piece="toddler"></span></div>
+        <header class="collection-heading">
+          <p class="room-kicker">{{copy store preview.kids.status}}</p>
+          <h2 class="store-title" id="kids-title">{{copy store preview.kids.title}}</h2>
+          <p>{{copy store preview.kids.story}}</p>
+        </header>
+        <figure class="collection-figure">
+          <div class="collection-stage">
+            <img data-piece="baby" data-pattern="always" data-view="front" src="./media/store/collection/baby-always-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.baby.always.front.alt}}" />
+            <p class="collection-loading" hidden>{{copy store preview.loading}}</p>
+            <p class="collection-error" hidden>{{copy store preview.missing}}</p>
+            <button class="collection-zoom" type="button" aria-label="{{copy store preview.zoom}}" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7 10h6"/><path class="collection-plus" d="M10 7v6"/></svg></button>
+          </div>
+          <figcaption><span>{{copy store preview.note}}</span><button class="collection-flip" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9c3-6 12-6 16 0M15 9h5V4M20 15c-3 6-12 6-16 0M9 15H4v5"/></svg><span data-show="front" hidden>{{copy store preview.front}}</span><span data-show="back">{{copy store preview.back}}</span></button></figcaption>
+        </figure>
+        <div class="collection-choices" hidden>
+          <div class="collection-pieces" role="group" aria-label="{{copy store preview.kids.picker}}">
+            <button type="button" data-piece="baby" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M11 4h10l9 6-4 6-4-2v8c-2 1-4 4-4 7h-4c0-3-2-6-4-7v-8l-4 2-4-6zM11 4c2 7 8 7 10 0M10 22c4 0 6 2 6 6 0-4 2-6 6-6M7 7l5 2M25 7l-5 2"/></svg>{{copy store preview.baby.label}}</button>
+            <button type="button" data-piece="toddler" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M11 5c4 2 6 2 10 0l9 6-4 6-4-2v12H10V15l-4 2-4-6zM11 5c1 6 9 6 10 0M10 24h12"/></svg>{{copy store preview.toddler.label}}</button>
+          </div>
+          <label class="collection-pattern"><span>{{copy store preview.design}}</span>
+            <span class="collection-select"><span aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              <select>
+                <option value="always">{{copy store preview.always.title}}</option>
+                <option value="love">{{copy store preview.love.title}}</option>
+                <option value="charbel">{{copy store vespers.saint}}</option>
+                <option value="michael">{{copy store preview.michael.title}}</option>
+                <option value="found">{{copy store preview.found.title}}</option>
+                <option value="iron">{{copy store vespers.iron}}</option>
+                <option value="still">{{copy store vespers.still}}</option>
+              </select>
+            </span>
+          </label>
+        </div>
+        <div class="collection-info">
+            <div data-piece="baby"><h3>{{copy store preview.baby.name}}</h3><p>{{copy store preview.baby.text}}</p><p class="collection-sizes">{{copy store preview.baby.sizes}}</p></div>
+            <div data-piece="toddler" hidden><h3>{{copy store preview.toddler.name}}</h3><p>{{copy store preview.toddler.text}}</p><p class="collection-sizes">{{copy store preview.toddler.sizes}}</p></div>
+            <p data-pattern="always">{{copy store preview.always.story}}</p>
+            <p data-pattern="love" hidden>{{copy store preview.love.story}}</p>
+          <p class="sr" role="status"></p>
+        </div>
+        <template>
+          <img data-piece="baby" data-pattern="charbel" data-view="front" src="./media/store/collection/baby-charbel-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.baby.charbel.front.alt}}" />
+          <img data-piece="baby" data-pattern="michael" data-view="front" src="./media/store/collection/baby-michael-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.baby.michael.front.alt}}" />
+          <img data-piece="baby" data-pattern="found" data-view="front" src="./media/store/collection/baby-found-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.baby.found.front.alt}}" />
+          <img data-piece="baby" data-pattern="iron" data-view="front" src="./media/store/collection/baby-iron-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.baby.iron.front.alt}}" />
+          <img data-piece="baby" data-pattern="still" data-view="front" src="./media/store/collection/baby-still-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.baby.still.front.alt}}" />
+          <img data-piece="baby" data-pattern="love" data-view="front" src="./media/store/collection/baby-love-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.baby.love.front.alt}}" />
+          <img data-piece="toddler" data-pattern="charbel" data-view="back" src="./media/store/collection/toddler-charbel-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.toddler.charbel.back.alt}}" />
+          <img data-piece="toddler" data-pattern="michael" data-view="back" src="./media/store/collection/toddler-michael-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.toddler.michael.back.alt}}" />
+          <img data-piece="toddler" data-pattern="found" data-view="back" src="./media/store/collection/toddler-found-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.toddler.found.back.alt}}" />
+          <img data-piece="toddler" data-pattern="iron" data-view="back" src="./media/store/collection/toddler-iron-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.toddler.iron.back.alt}}" />
+          <img data-piece="toddler" data-pattern="still" data-view="back" src="./media/store/collection/toddler-still-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.toddler.still.back.alt}}" />
+          <img data-piece="toddler" data-pattern="always" data-view="front" src="./media/store/collection/toddler-always-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.toddler.always.front.alt}}" />
+          <img data-piece="toddler" data-pattern="love" data-view="front" src="./media/store/collection/toddler-love-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.toddler.love.front.alt}}" />
+          <img data-piece="baby" data-pattern="charbel" data-view="back" src="./media/store/collection/baby-charbel-back.webp" width="2700" height="2700" loading="lazy" decoding="async" alt="{{copy store preview.baby.charbel.back.alt}}" />
+          <img data-piece="baby" data-pattern="michael" data-view="back" src="./media/store/collection/baby-michael-back.webp" width="2700" height="2700" loading="lazy" decoding="async" alt="{{copy store preview.baby.michael.back.alt}}" />
+          <img data-piece="baby" data-pattern="found" data-view="back" src="./media/store/collection/baby-found-back.webp" width="2700" height="2700" loading="lazy" decoding="async" alt="{{copy store preview.baby.found.back.alt}}" />
+          <img data-piece="baby" data-pattern="iron" data-view="back" src="./media/store/collection/baby-iron-back.webp" width="2700" height="2700" loading="lazy" decoding="async" alt="{{copy store preview.baby.iron.back.alt}}" />
+          <img data-piece="baby" data-pattern="still" data-view="back" src="./media/store/collection/baby-still-back.webp" width="2700" height="2700" loading="lazy" decoding="async" alt="{{copy store preview.baby.still.back.alt}}" />
+          <img data-piece="baby" data-pattern="always" data-view="back" src="./media/store/collection/baby-always-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.baby.always.back.alt}}" />
+          <img data-piece="baby" data-pattern="love" data-view="back" src="./media/store/collection/baby-love-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.baby.love.back.alt}}" />
+          <img data-piece="toddler" data-pattern="charbel" data-view="front" src="./media/store/collection/toddler-charbel-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.toddler.charbel.front.alt}}" />
+          <img data-piece="toddler" data-pattern="michael" data-view="front" src="./media/store/collection/toddler-michael-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.toddler.michael.front.alt}}" />
+          <img data-piece="toddler" data-pattern="found" data-view="front" src="./media/store/collection/toddler-found-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.toddler.found.front.alt}}" />
+          <img data-piece="toddler" data-pattern="iron" data-view="front" src="./media/store/collection/toddler-iron-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.toddler.iron.front.alt}}" />
+          <img data-piece="toddler" data-pattern="still" data-view="front" src="./media/store/collection/toddler-still-front.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.toddler.still.front.alt}}" />
+          <img data-piece="toddler" data-pattern="always" data-view="back" src="./media/store/collection/toddler-always-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.toddler.always.back.alt}}" />
+          <img data-piece="toddler" data-pattern="love" data-view="back" src="./media/store/collection/toddler-love-back.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="{{copy store preview.toddler.love.back.alt}}" />
+        </template>
+      </div>
+    </section>
+
     <section class="room room-candle" id="candlelight" data-room="candle" data-collection="jesus-mary" aria-labelledby="candle-title">
       <div class="room-stage">
         <div class="room-words">
           <p class="room-kicker">{{copy store candle.collection}}</p>
-          <h2 class="room-title" id="candle-title">{{copy store strip.candle}}</h2>
+          <h2 class="room-title" id="candle-title">{{copy store candle.title}}</h2>
           <p class="room-line">{{copy store candle.line}}</p>
           <a href="#candles" class="candle-jump">{{copy store candles.link}}</a>
         </div>
@@ -182,7 +363,7 @@
       </div>
     </section>
 
-    <section id="candles" aria-labelledby="candles-title">
+    <section id="candles" data-tab="candlelight" aria-labelledby="candles-title">
       <div class="candle-shelf" role="radiogroup" aria-labelledby="candles-title" aria-describedby="candles-choose">
         <div class="candle-intro">
           <p class="room-kicker">{{copy store candles.status}}</p>
@@ -199,7 +380,7 @@
       <div class="room-stage">
         <div class="room-words">
           <p class="room-kicker">{{copy store forge.collection}}</p>
-          <h2 class="room-title" id="forge-title">{{copy store strip.forge}}</h2>
+          <h2 class="room-title" id="forge-title">{{copy store forge.title}}</h2>
           <p class="room-line">{{copy store forge.line}}</p>
         </div>
         <div class="room-view">
@@ -259,6 +440,7 @@
         <h2 class="store-title" id="all-title">{{copy store all.title}}</h2>
         <p class="all-ships">{{copy store all.ships}}</p>
       </div>
+      <p class="collection-links"><span>{{copy store preview.jump}}</span><a href="#clothing">{{copy store preview.adults}}</a><a href="#kids">{{copy store preview.kids}}</a></p>
       <div class="all-filters" id="store-filters" role="group" aria-label="{{copy store all.filter}}" hidden></div>
       <div class="all-shut" id="store-shut" role="alert" hidden>
         <p>{{copy store trouble.shop}}</p>
@@ -269,7 +451,7 @@
         <p><a class="step" href="https://aca2dx-ts.myshopify.com/collections/all" rel="nofollow noopener">{{copy store all.elsewhere}}</a></p>
       </div>
       <p class="sr" id="store-found" role="status"></p>
-      <ul class="cards" id="store-grid" hidden></ul>
+      <ul class="cards" id="store-grid" data-missing="{{copy store list.missing}}" data-photo="{{copy store list.noPhoto}}" data-review="{{copy store tote.review}}" data-code="{{copy store tote.code}}" data-previews="be-still-baby-one-piece be-still-embroidered-joggers be-still-gildan-18000-crewneck be-still-mens-denim-jacket be-still-mens-printed-joggers be-still-oversized-high-neck-tee be-still-retro-trucker-cap be-still-toddler-tee found-baby-one-piece found-embroidered-joggers found-gildan-18000-crewneck found-mens-denim-jacket found-mens-printed-joggers found-oversized-high-neck-tee found-retro-trucker-cap found-toddler-tee i-am-with-you-always-baby-one-piece i-am-with-you-always-toddler-tee iron-sharpens-iron-baby-one-piece iron-sharpens-iron-embroidered-joggers iron-sharpens-iron-gildan-18000-crewneck iron-sharpens-iron-mens-denim-jacket iron-sharpens-iron-mens-printed-joggers iron-sharpens-iron-oversized-high-neck-tee iron-sharpens-iron-retro-trucker-cap iron-sharpens-iron-toddler-tee it-is-finished-embroidered-joggers it-is-finished-gildan-18000-crewneck it-is-finished-mens-denim-jacket it-is-finished-mens-printed-joggers it-is-finished-oversized-high-neck-tee it-is-finished-retro-trucker-cap remain-in-my-love-baby-one-piece remain-in-my-love-toddler-tee saint-charbel-and-the-angels-baby-one-piece saint-charbel-and-the-angels-embroidered-joggers saint-charbel-and-the-angels-gildan-18000-crewneck saint-charbel-and-the-angels-mens-denim-jacket saint-charbel-and-the-angels-mens-printed-joggers saint-charbel-and-the-angels-oversized-high-neck-tee saint-charbel-and-the-angels-retro-trucker-cap saint-charbel-and-the-angels-toddler-tee saint-michael-baby-one-piece saint-michael-embroidered-joggers saint-michael-gildan-18000-crewneck saint-michael-mens-denim-jacket saint-michael-mens-printed-joggers saint-michael-oversized-high-neck-tee saint-michael-retro-trucker-cap saint-michael-toddler-tee" hidden></ul>
     </section>
 
     <section class="promises" aria-labelledby="promise-title">
@@ -311,7 +493,9 @@
   <script defer src="/locale-routes.js"></script>
   <script defer src="./translate.js?v=20260922-1"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
-  <script src="./store-rail.js?v=3" defer></script>
-  <script src="./store.js?v=20261228-2" defer></script>
+  <script src="./store-collection.js?v=2" defer></script>
+  <script src="./store-rail.js?v=4" defer></script>
+  <script src="./store-tote.js?v=20261229-4" defer></script>
+  <script src="./store.js?v=20261229-4" defer></script>
 </body>
 </html>
