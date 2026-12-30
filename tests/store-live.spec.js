@@ -1524,3 +1524,95 @@ for (const engine of [chromium, firefox, webkit]) test('a ready photo stays visi
     }
   });
 });
+
+// Simulate WebKit returning transparent data for every draw in one task.
+// Record the bad thumbnail too. Reusing it for a texture gives a valid mesh
+// carrying no print, even when the next read of the original is good.
+function emptyForOneFrame() {
+  const ctx = CanvasRenderingContext2D.prototype, draw = ctx.drawImage, read = ctx.getImageData;
+  const gl = WebGL2RenderingContext.prototype, upload = gl.texImage2D;
+  const inputs = new WeakMap(), empty = new WeakSet(), uploaded = new WeakSet();
+  window.arm = size => { window.probe = { size, missing:0, next:false, recovered:0, bad:0 }; };
+  ctx.drawImage = function (img) { inputs.set(this,img); return draw.apply(this, arguments); };
+  ctx.getImageData = function (x,y,w,h) {
+    const pixels = read.apply(this, arguments), p = window.probe;
+    if (p && w === p.size && h === w) {
+      const img = inputs.get(this);
+      if (!p.next) {
+        if (!p.missing++) requestAnimationFrame(() => { p.next = true; });
+        if (img instanceof ImageBitmap) {
+          if (uploaded.has(img)) p.bad++;
+          empty.add(img);
+        }
+        pixels.data.fill(0);
+      } else if (w !== 128 || img instanceof HTMLImageElement) {
+        let n = 0;
+        for (let i=3; i<pixels.data.length; i+=4) if (pixels.data[i] > 120) n++;
+        p.recovered = Math.max(p.recovered,n);
+      }
+    }
+    return pixels;
+  };
+  gl.texImage2D = function (...args) {
+    const image = args.at(-1);
+    if (image instanceof ImageBitmap) uploaded.add(image);
+    if (empty.has(image)) window.probe.bad++;
+    return upload.apply(this,args);
+  };
+}
+
+test('an empty frame after Adults recovers the baby and a later toddler in WebKit', async ({}, info) => {
+  test.skip(!fs.existsSync(webkit.executablePath()), 'browser unavailable');
+  test.setTimeout(60000);
+  await withBrowser(webkit, async by => {
+    const at = await open(info, { ...PHONE, viewport:{width:320,height:480} }, 'joggers', { by, before:emptyForOneFrame });
+    try {
+      const { section, page } = at;
+      const kids = page.locator('#kids');
+      await page.keyboard.press('Shift');
+      await wears(at,'pants/charbel');
+      await section.locator('.collection-zoom').tap();
+      await section.locator('select').selectOption('iron');
+      await wears(at,'pants/iron');
+      await section.locator('.collection-zoom').tap();
+      await page.evaluate(() => scrollBy({ top:155,behavior:'instant' }));
+      await page.waitForTimeout(400);
+      for (let i=0; i<5; i++) {
+        await page.evaluate(() => scrollBy({ top:-30,behavior:'instant' }));
+        await page.waitForTimeout(110);
+      }
+      await expect(kids.locator('canvas')).toHaveCount(0);
+      for (const piece of ['baby','toddler']) {
+        await page.evaluate(() => window.arm(128));
+        if (piece === 'baby') await page.locator('.strip a[href="#kids"]').tap();
+        else await kids.locator('button[data-piece=toddler]').tap();
+        await expect.poll(() => page.evaluate(() => window.probe.missing)).toBeGreaterThan(0);
+        await expect(kids).toHaveClass(/is-live/, { timeout:10000 });
+        await expect.poll(() => kids.evaluate(e => e.wardrobe?.front.key)).toBe(piece + '/always');
+        await expect.poll(() => kids.evaluate(e => e.wardrobe?.front.aligned)).toBe(true);
+        const result = await page.evaluate(() => window.probe);
+        console.log(piece, result);
+        expect(result.recovered).toBeGreaterThan(3000);
+        expect(result.bad).toBe(0);
+      }
+      await kids.locator('select').selectOption('found');
+      await expect.poll(() => kids.evaluate(e => e.wardrobe?.front.key)).toBe('toddler/found');
+      await expect(kids).toHaveClass(/is-live/);
+    } finally { await at.end(); }
+  });
+});
+
+test('a fresh design retries a blank texture even when its cut is cached', async ({}, info) => {
+  const at = await open(info, PHONE, 'denim-jacket', { before:emptyForOneFrame });
+  try {
+    await expect.poll(async () => (await seen(at)).length).toBe(5);
+    await at.page.evaluate(() => window.arm(32));
+    await at.section.locator('select').selectOption('iron');
+    await wears(at,'denim/iron');
+    const result = await at.page.evaluate(() => window.probe);
+    console.log('denim',result);
+    expect(result.missing).toBeGreaterThan(0);
+    expect(result.bad).toBe(0);
+    expect(result.recovered).toBeGreaterThan(100);
+  } finally { await at.end(); }
+});

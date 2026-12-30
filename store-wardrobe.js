@@ -1,15 +1,11 @@
-/* The live clothes of "Vespers in layers" and "Little blessings".
-   Every garment is real cloth, cut by its own photograph: a small net of points that is pulled, swings, turns and relaxes around the hanger, so its print is exact.
-   #clothing: a turning stand of cedar in the evening light. #kids: a little merry-go-round in the morning garden.
-   The photographs, buttons and words of the page stay as they are; this file only watches them. Without WebGL2 nothing changes. */
+/* WebGL2 clothes cut from the page's photographs. The page owns selection and fallback. */
 (() => {
   const { PI, sin, cos, exp, abs, min, max, round, floor, sqrt, sign, hypot, atan2 } = Math;
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), paper = matchMedia('print,(forced-colors:active)'), SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
   const clamp = (v, a, b) => max(a, min(b, v)), mix = (a, b, k) => a + (b - a) * k, ease = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
   const unit = v => { const l = hypot(...v) || 1; return v.map(x => x / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
-  /* What hangs how. top: where the photograph's cloth begins. wide: half the hanger, in photographs. size: against the others on the stand.
-     thick: half its depth. thin: how much sun comes through. zoom: how near and how high the eye goes. */
+  // All lengths in photograph widths. Thin is translucency, zoom is magnification and aim.
   const KINDS = {
     denim: { top: .202, low: .797, wide: .2, slope: .30, drop: .085, size: 1, shoulder: [.245, .295, .30], thick: 0.024, thin: .02, heavy: .8, zoom: [2.3, .42] },
     crew: { top: .166, low: .834, wide: .2, slope: .34, drop: .085, size: 1, shoulder: [.26, .235, .22], thick: 0.022, thin: .03, heavy: .7, zoom: [2.3, .45] },
@@ -22,9 +18,14 @@
 
   // ---- The net of one kind of garment, cut from the outline of its photograph.
   const FINE = 128;
-  function outline(img) { // How far each place is from the edge of the cloth, 0 outside.
-    const c = document.createElement('canvas'), pen = c.getContext('2d', { willReadFrequently: true }); c.width = c.height = FINE;
-    pen.drawImage(img, 0, 0, FINE, FINE); const px = pen.getImageData(0, 0, FINE, FINE).data, d = new Float32Array(FINE * FINE), F = FINE;
+  function pixels(img, n) {
+    const c = document.createElement('canvas'), pen = c.getContext('2d', { willReadFrequently: true });
+    c.width = c.height = n;
+    pen.drawImage(img, 0, 0, n, n);
+    return pen.getImageData(0, 0, n, n).data;
+  }
+  function outline(img) {
+    const px = pixels(img, FINE), d = new Float32Array(FINE * FINE), F = FINE;
     for (let i = 0; i < F * F; i++) d[i] = px[i * 4 + 3] > 120 ? 99 : 0;
     const via = (i, j, w) => { if (d[j] + w < d[i]) d[i] = d[j] + w; };
     for (let y = 1; y < F - 1; y++) for (let x = 1; x < F - 1; x++) { const i = y * F + x; via(i, i - 1, 1); via(i, i - F, 1); via(i, i - F - 1, 1.414); via(i, i - F + 1, 1.414); }
@@ -395,8 +396,8 @@ vec4 g=seen(p);a=(.5+.5*sin(uTime*(.7+seed.z)+seed.w*50.))*rise(-1.5,-1.1,p.y)*r
 in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-dot(c,c));o=vec4(uSun*r*r*a*.55,0.);}`];
 
     let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, cast, box = null, frame_ = { x: 0, y: 0, w: 300, h: 300 }, keep = [0, 1e5, 1e5, 1], words = { left: 0, right: 1e5, top: 0 }, fine = 1, busy = false, tick = 0, was = 0, time = 0, awake = 0, gust = -9, blow = .6;
-    const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }; let detail, near = 0, F = 1000, fresh = 0, far_ = EYE, turnAt = 0, turnV = 0, want = 0, waits = true, dragging = false, apart = 0;
-    const items = Array.from({ length: N }, (_, i) => ({ i, kind: null, key: '', art: [null, null], net: null, yaw: 0, yawV: 0, spin: 0, spinV: 0, lean: 0, leanV: 0, face: 0, swap: 0, lift: 0, sleep: 0, hx: 0, hy: 0, hz: 0, dip: 0, dipV: 0, fade: 0, seed: i * 2.399 }));
+    const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }; let detail, near = 0, F = 1000, fresh = 0, far_ = EYE, turnAt = 0, turnV = 0, want = 0, waits = true, apart = 0;
+    const items = Array.from({ length: N }, (_, i) => ({ i, kind: null, key: '', art: [null, null], net: null, yaw: 0, spin: 0, spinV: 0, lean: 0, leanV: 0, face: 0, swap: 0, lift: 0, hx: 0, hy: 0, hz: 0, dip: 0, dipV: 0, fade: 0, seed: i * 2.399 }));
 
     const ahead = () => ((round(want) % N) + N) % N;
 
@@ -577,7 +578,13 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     }
     function wear(g, kind, photos, { key, twirl, single, source }) { // photos: [seen from the front of the stand, seen from behind] as bitmaps; either may be missing.
       const old = g.kind && !g.gone && (g.kind === kind || kind !== 'caps' && g.kind !== 'caps') && g.art.some(Boolean), main = photos.find(Boolean);
-      if (!main) return;
+      const bare = tone(main, kind === 'caps');
+      if (!bare) return false;
+      if (kind !== 'caps' && !nets[kind]) {
+        const net = cut(kind, source || main);
+        if (!net) return false;
+        nets[kind] = net;
+      }
       const slot = g.next || g;
       if (slot.key === key && !g.gone) {
         photos.forEach((img, j) => { if (img) { slot.art[j] ||= texture(0, img); img.close?.(); } });
@@ -585,20 +592,22 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       }
       g.gone = false;
       if (g.next) { scrap(g.next); g.next = null; } // Chosen again before the last one came round.
-      if (kind !== 'caps' && !nets[kind]) {
-        // An empty bitmap readback has no anchors. Retry the decoded photograph
-        // before caching a shape for every garment of this kind.
-        const net = cut(kind, main) || cut(kind, source || main);
-        if (!net) { main.close?.(); return api.destroy(); }
-        nets[kind] = net;
-      }
-      const next = { kind, key, single, art: photos.map(img => img && texture(0, img)), bare: tone(main, kind === 'caps') };
+      const next = { kind, key, single, art: photos.map(img => img && texture(0, img)), bare };
       if (!old || !twirl || still()) { scrap(g); Object.assign(g, next); fit(g); g.lift = still() ? 1 : 0; }
       else { g.next = next; g.swap = .001; }
       photos.forEach(img => img?.close?.()); wake(1.5);
     }
     const scrap = o => o.art.forEach(t => t && gl.deleteTexture(t));
-    function tone(img, cap) { const c = document.createElement('canvas'), pen = c.getContext('2d', { willReadFrequently: true }); c.width = c.height = 32; pen.drawImage(img, 0, 0, 32, 32); let s = [0, 0, 0], n = 0; const d = pen.getImageData(0, 0, 32, 32).data; for (let y = cap ? 14 : 21; y < (cap ? 19 : 25); y++) for (let x = cap ? 29 : 13; x < (cap ? 30 : 19); x++) { const i = (y * 32 + x) * 4; if (d[i + 3] > 250) { s = s.map((v, k) => v + d[i + k]); n++; } } return s.map(v => v / 255 / max(1, n)); }
+    function tone(img, cap) {
+      const d = pixels(img, 32);
+      if (!d.some((v, i) => i % 4 === 3 && v > 120)) return null;
+      let s = [0, 0, 0], n = 0;
+      for (let y = cap ? 14 : 21; y < (cap ? 19 : 25); y++) for (let x = cap ? 29 : 13; x < (cap ? 30 : 19); x++) {
+        const i = (y * 32 + x) * 4;
+        if (d[i + 3] > 250) { s = s.map((v, k) => v + d[i + k]); n++; }
+      }
+      return s.map(v => v / 255 / max(1, n));
+    }
     function fit(g) {
       const n = g.net = g.kind === 'caps' ? null : nets[g.kind]; if (!n) return;
       g.p = new Float32Array(n.n * 4); g.o = new Float32Array(n.n * 3); if (g.tex) gl.deleteTexture(g.tex); g.tex = texture(5, g.p, { inner: gl.RGBA32F, form: gl.RGBA, type: gl.FLOAT, w: n.nx, h: n.ny, mips: false, near: true });
@@ -650,7 +659,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       time += dt;
       const quiet = still();
       if (quiet) { turnAt = want; turnV = 0; apart = near ? 1 : 0; Object.assign(cam, go, { vx: 0, vy: 0, vz: 0 }); items.forEach(g => { if (g.next) change(g); Object.assign(g, { spin: g.goal ?? g.face * PI, spinV: 0, lean: 0, leanV: 0, lift: 1, swap: 0, fade: g.gone || near && g.i !== ahead() ? 1 : 0 }); hang(g); settle(g); }); return; }
-      { const w = 2 * PI * (garden ? .65 : .55), d = .92; if (!dragging) { turnV += (w * w * (want - turnAt) - 2 * d * w * turnV) * dt; turnAt += turnV * dt; } }
+      { const w = 2 * PI * (garden ? .65 : .55), d = .92; turnV += (w * w * (want - turnAt) - 2 * d * w * turnV) * dt; turnAt += turnV * dt; }
       for (const a of ['x', 'y', 'z']) spring(cam, a, 'v' + a, go[a], .85, 1, dt);
       blow -= dt; if (blow < 0) { gust = time; blow = 3 + 2 * Math.random(); }
       apart += ((near ? 1 : 0) - apart) * (1 - exp(-dt * 7));
@@ -788,8 +797,8 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     }
     const api = {
       size(b, f, w) { const first = !box; box = b; frame_ = f; words = w; aim(); if (first || still()) Object.assign(cam, go); wake(.5); if (ready) paint(); },
-      wear: (i, ...a) => { wear(items[i], ...a); aim(); if (waits) Object.assign(cam, go); },
-      choose(i, near_) { near = 0; want += bent(i - want); aim(); wake(2); },
+      wear: (i, ...a) => { if (wear(items[i], ...a) === false) return false; aim(); if (waits) Object.assign(cam, go); },
+      choose(i) { near = 0; want += bent(i - want); aim(); wake(2); },
       face(i, back) { const g = items[i]; const to = back ? 1 : 0; if (g.face === to) return; g.face = to; if (!g.art.every(Boolean)) { g.spin = to * PI; g.spinV = 0; g.goal = undefined; hang(g); settle(g); } else if (g.goal !== undefined) g.goal += PI; else { g.goal = round(g.spin / PI) * PI + PI; } wake(2); },
       near(z, img, side) {
         if (detail && (!z || detail.img !== img)) { gl.deleteTexture(detail.tex); detail = null; }
@@ -875,11 +884,22 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     function dress(i, piece, pattern, round) {
       const pair = views(piece, pattern), slot = jobs[i] ||= [];
       async function load(src, j) {
-        let photo, source;
-        try { source = await picture(src); photo = await small(source); } catch { slot[j] = null; return; }
-        if (round !== asked) { photo.close?.(); return; }
-        api.wear(i, piece, j ? [null, photo] : [photo, null], { key: piece + '/' + pattern, twirl: true, single: pair.length === 1, source });
-        if (now().piece === piece && now().pattern === pattern) { greet(); close(); }
+        // WebKit may return transparent pixels for a whole task. Rebuild from
+        // the decoded original once on the next frame, even for a cached cut.
+        let source;
+        for (let retry = 0; retry < 2; retry++) {
+          if (retry) await new Promise(requestAnimationFrame);
+          if (round !== asked) return;
+          let img;
+          try { source ||= await picture(src); img = await small(source); } catch { slot[j] = null; return; }
+          if (round !== asked) { img.close?.(); return; }
+          if (api.wear(i, piece, j ? [null, img] : [img, null], { key: piece + '/' + pattern, twirl: true, single: pair.length === 1, source: retry && source }) !== false) {
+            if (now().piece === piece && now().pattern === pattern) { greet(); close(); }
+            return;
+          }
+          img.close?.();
+        }
+        plain();
       }
       return Promise.all(pair.map(({ src }, j) => slot[j] ||= load(src, j)));
     }
