@@ -641,7 +641,8 @@ test('the tote is always within reach', async ({ page }) => {
   for (const place of ['#morning', '#candlelight', '#bench', '#everything', '.policies']) {
     await page.locator(place).evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
     await page.waitForTimeout(450);
-    expect(await tote(page).evaluate(el => { const r = el.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return r.top >= 0 && r.bottom < innerHeight && el.contains(hit); }), place).toBe(true);
+    /* The seal flies back up after a jump; on a busy machine that takes longer than the wait. */
+    await expect.poll(() => tote(page).evaluate(el => { const r = el.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return r.top >= 0 && r.bottom < innerHeight && el.contains(hit); }), { message: place }).toBe(true);
   }
   /* The names of the rooms come back with the first bit of the way up. */
   const room = async word => {

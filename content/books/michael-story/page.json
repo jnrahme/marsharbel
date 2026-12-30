@@ -29,6 +29,10 @@
     {
       "href": "./stories",
       "label": "All saint storybooks for children"
+    },
+    {
+      "href": "./angel-prayers",
+      "label": "Praying with the angels, in the words of the Psalms"
     }
   ],
   "footerFragment": "footer-credit-b",

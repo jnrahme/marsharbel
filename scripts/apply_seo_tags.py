@@ -17,6 +17,8 @@ SPONSOR_COPY = json.loads((ROOT / "locales/en/sponsors-copy.json").read_text(enc
 # Text-led editorial pages whose social image is the established site image;
 # an incidental archive photo is not the feature's social image.
 TEXT_LED_PAGES = ("news.html", "saint-charbel-movie.html", "charbel-film-premiere.html", "saint-of-the-day.html")
+# The featured picture of these pages is a live scene, not a hero <img>; src/pages names its still.
+SCENE_PAGES = ("angel-prayers.html",)
 # The site publishes under its own name; no personal or organizational credentials are claimed.
 PUBLISHER = {"@type": "Organization", "name": "marsharbel.com", "url": f"{SITE}/"}
 CHARBEL_ALIASES = ["Mar Charbel", "Saint Charbel Makhlouf", "Sharbel", "St Charbel", "Saint Sharbel", "Charbel Makhlouf"]
@@ -39,6 +41,7 @@ NOINDEX = {
 }
 
 DESCRIPTIONS = {
+    "angel-prayers.html": json.loads((ROOT / "locales/en/angel-prayers-copy.json").read_text(encoding="utf-8"))["copy"]["description"],
     "sponsors.html": SPONSOR_COPY["aiswarm.thanks"],
     "art/lebanese-saints.html": ART_COPY["originals.description"],
     "art.html": ART_COPY["description"],
@@ -140,6 +143,7 @@ BREADCRUMBS = {
     'mary-who-goes-ahead-prayer.html': ("prayer", 'Mary Who Goes Ahead'),
     'lebanese-mountain-prayers.html': ("prayer", 'Prayers from the Lebanese Mountains'),
     'terco-da-batalha.html': ("prayer", 'Terço da Batalha (Rosary of Battle)'),
+    "angel-prayers.html": ("prayer", "Praying with the Angels"),
     "saint-charbel-prayers.html": ("prayer", "Saint Charbel Prayers"),
     "saint-charbel-novena.html": ("prayer", "Saint Charbel Novena"),
     "saint-charbel-chaplet.html": ("prayer", "Saint Charbel Chaplet"),
@@ -459,7 +463,7 @@ def article_schema(path: Path, html: str) -> dict | None:
     authored = composed_social_image(path)
     if path.relative_to(ROOT).as_posix() in TEXT_LED_PAGES:
         image = authored or DEFAULT_IMAGE
-    elif hero:
+    elif hero or path.relative_to(ROOT).as_posix() in SCENE_PAGES:
         image = authored or hero
     else:
         image = None
