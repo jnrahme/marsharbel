@@ -1835,9 +1835,12 @@ for (const engine of [chromium, webkit]) for (const js of [true, false]) {
               }
               return [y - scrollY, before !== scrollY];
             }, y);
-            // macOS WebKit's temporary left scrollbar intercepts the outer
-            // stone at x=15 in Arabic immediately after a programmatic scroll.
-            if (scrolled && engine === webkit) await page.waitForTimeout(1850);
+            // Allow the browser to update touch targets after the test moves
+            // the page. WebKit's temporary left scrollbar also covers x=15 in
+            // Arabic. Page animation callbacks are disabled in the no-JS run.
+            if (scrolled) await page.waitForTimeout(engine === webkit ? 1850 : 180);
+            const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('a')?.pathname, [x, screenY]);
+            expect(hit, [prefix, width, id, i, x, screenY].join(' ')).toBe(href);
             const [request] = await Promise.all([
               page.waitForRequest(r => r.isNavigationRequest(), { timeout: 2200 }).catch(() => null),
               page.touchscreen.tap(x, screenY)
