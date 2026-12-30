@@ -559,6 +559,6 @@ OpenAI ImageGen made the empty limestone wall in `media/store/garden/stone.webp`
 
 `media/travel/qadisha-*.webp` and `way-still.webp` come out of one 3D scene that was built for this site in Blender. They are not photographs, and no picture generator made them.
 
-- True: the form of the valley of Qadisha and of the ridge of Qornet es-Sawda (height measurements of the Shuttle Radar Topography Mission, courtesy of the U.S. Geological Survey, public domain, read from https://registry.opendata.aws/terrain-tiles/), the places of the villages, the directions of sun and moon.
+- True: the form of the valley of Qadisha and of the snow ridge above the Cedars of God, seen toward the east (height measurements of the Shuttle Radar Topography Mission, courtesy of the U.S. Geological Survey, public domain, read from https://registry.opendata.aws/terrain-tiles/), the places of the villages, the directions of sun and moon.
 - Invented: the near hillside with its path and lanterns, the cedars on it and the chapel. It is not the picture of a certain chapel.
 - Stone, ground, plants and wood: scans of Poly Haven (https://polyhaven.com, CC0).
