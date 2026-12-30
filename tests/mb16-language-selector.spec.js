@@ -16,11 +16,12 @@ for(const [code,home] of homes){
 }
 for(const source of ['/saint-charbel-movie','/saint-charbel-oil'])for(const [code,home] of homes.filter(([c])=>c!=='en')){
   const movie=source==='/saint-charbel-movie';
-  const destination=movie?(code==='ar'?'the reviewed Arabic twin':'stays English: unavailable movie twin'):'published home';
+  const unavailable=!movie||code!=='ar';
+   const destination=unavailable?'stays English: unavailable twin':'the reviewed Arabic twin';
  test(`MB16 ${source} ${code} navigates to ${destination}`,async({page})=>{
   await page.goto(source);
-  if(movie&&code!=='ar'){
-   // Missing movie twins are disabled and can never select or navigate; the page stays English.
+  if(unavailable){
+   // Missing movie and oil twins are disabled and can never select or navigate; the page stays English.
    const option=page.locator(`#sc-language-select option[value="${code}"]`);
    await expect(option).toBeDisabled();
    await expect(option).toContainText('under review');
@@ -36,18 +37,15 @@ for(const source of ['/saint-charbel-movie','/saint-charbel-oil'])for(const [cod
    return;
   }
   await expect(page.locator(`#sc-language-select option[value="${code}"]`)).toBeEnabled();
-  // The reviewed Arabic movie twin supersedes the legacy home fallback only here.
-    const expected=movie?'/ar/saint-charbel-movie':home;
-    const expectedLang=movie?'ar':code;
+  // Only the reviewed Arabic movie twin reaches this point.
+  const expected='/ar/saint-charbel-movie';
   await page.selectOption('#sc-language-select',code);
   await expect(page).toHaveURL(url=>url.pathname===expected);
-    if(movie&&code==='ar'){
-   await page.selectOption('#sc-language-select','en');
-   await expect(page).toHaveURL(url=>url.pathname===source);
-   await page.selectOption('#sc-language-select','ar');
-   await expect(page).toHaveURL(url=>url.pathname===expected);
-  }
-    await expect(page.locator('html')).toHaveAttribute('lang',expectedLang);
+  await page.selectOption('#sc-language-select','en');
+  await expect(page).toHaveURL(url=>url.pathname===source);
+  await page.selectOption('#sc-language-select','ar');
+  await expect(page).toHaveURL(url=>url.pathname===expected);
+  await expect(page.locator('html')).toHaveAttribute('lang','ar');
  });
 }
 for(const route of ['/saint-charbel-prayers','/fr/prieres','/es/oraciones','/ru/molitvy','/ar/prayers']){

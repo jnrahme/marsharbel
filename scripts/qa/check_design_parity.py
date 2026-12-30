@@ -148,7 +148,7 @@ def css_problems(text):
     for value in re.findall(r'rgba?\(([^)]*)\)', bare):
         if not re.fullmatch(r'\s*\d+\s*,\s*\d+\s*,\s*\d+\s*(,\s*[\d.]+\s*)?', value):
             found.append(f'writes a color as rgb({value.strip()}), which this guard cannot read')
-    for prop, value in re.findall(r'[{;]\s*([\w-]+)\s*:([^;{}]*)', bare):
+    for prop, value in re.findall(r'[{;}]\s*([\w-]+)\s*:([^;{}]*)(?=[;}])', bare): # Behind a nested block, too.
         words = set(re.findall(r'(?<![-\w#])[a-z]+(?![-\w(])', value))
         if prop not in ('transition', 'animation', 'grid-area', 'will-change') and words & COLOR_NAMES:
             found.append(f'uses the named color {sorted(words & COLOR_NAMES)[0]}')
@@ -156,7 +156,8 @@ def css_problems(text):
 
 
 def rules(text, *, parents=False):
-    """Every (selector, property, value) in a stylesheet, in lower case, without vendor prefixes and "!important", at any depth."""
+    """Every (selector, property, value) in a stylesheet, in lower case, without vendor prefixes and "!important", at any depth.
+    In a keyframe the mark stays: browsers ignore a declaration there that carries it."""
     bare = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
     stack, start, found = [], 0, []
     for at, sign in enumerate(bare):
@@ -166,7 +167,10 @@ def rules(text, *, parents=False):
         elif sign in ';}':
             name, colon, value = bare[start:at].partition(':')
             if colon and stack:
-                record = (stack[-1].lower(), re.sub(r'^-(webkit|moz|ms|o)-', '', name.strip().lower()), re.sub(r'\s*!important$', '', value.strip().lower()))
+                value = value.strip().lower()
+                if not re.fullmatch(r'from|to|[\d.]+%', stack[-1].lower()):
+                    value = re.sub(r'\s*!important$', '', value)
+                record = (stack[-1].lower(), re.sub(r'^-(webkit|moz|ms|o)-', '', name.strip().lower()), value)
                 found.append((tuple(stack[:-1]), *record) if parents else record)
             start = at + 1
             if sign == '}' and stack:
@@ -230,8 +234,10 @@ ROOM_FUNCTIONS = {'blur', 'saturate', 'translatey', 'where', 'selector', 'local'
 ROOM_PICTURE = re.compile(r'"a"|/media/(?:prayer|sky)/[a-z-]+\.(?:webp|avif)')
 # The layers that prayer-room.js and living-sky.js add behind the words. They hold no words, so they may come up softly.
 SCENE = re.compile(r'(?:^|[ >])\.(?:prayer-room|living-sky)(?:\.is-lit)?$')
+PAINTED = re.compile(r'::(before|after)$|\[data-sc-vigil\]$|^(from|to|[\d.]+%)$') # Without .vg-: some of those marks stand on headings and cards.
 ROOM_FONTS = r"'cormorant garamond'(?:, 'room title', 'room title android')?, serif|manrope, 'room label', 'room label android', \"segoe ui\", sans-serif"
-ROOM_FACE = {'font-family': r"'room (title|label)( android)?'", 'font-weight': '100 900', 'src': r"local\('[^']+'\)(, local\('[^']+'\))*", 'size-adjust': r'\d+(\.\d+)?%'}
+ARABIC_FONTS = {'> h1': "'noto naskh arabic', 'room naskh', 'room naskh apple', serif", '> .kicker': "'noto sans arabic', manrope, 'room arabic', 'room arabic apple', sans-serif"}
+ROOM_FACE = {'font-family': r"'room (?:(?:title|label)(?: android)?|(?:naskh|arabic)(?: apple)?)'", 'font-weight': '100 900', 'src': r"local\('[^']+'\)(, local\('[^']+'\))*", 'size-adjust': r'\d+(\.\d+)?%'}
 
 
 def room_look_problems(part):
@@ -241,7 +247,9 @@ def room_look_problems(part):
     bare = re.sub(r'/\*.*?\*/', '', part, flags=re.S)
     if re.search(r'word-spacing|background-clip\s*:\s*text|text-transform|text-overflow|line-clamp|(?<![-\w])order\s*:|(?:row|column)-reverse|mix-blend|@import|@view-transition', bare):
         found.append('cuts or reorders words, changes their form or loads something')
-    found += [f'loads something else than its own still pictures: {one}' for one in re.findall(r'url\(([^)]*)\)', bare) if not ROOM_PICTURE.fullmatch(one)]
+    found += [f'loads something else than its own still pictures: {one}' for one in re.findall(r'url\(([^)]*)\)', bare, flags=re.I) if not ROOM_PICTURE.fullmatch(one)]
+    if re.search(r'image-set\((?:[^()]|\([^()]*\))*["\']', re.sub(r'type\([^)]*\)|url\([^)]*\)', '', bare, flags=re.I), re.I):
+        found.append('names a picture without url(), where nobody checks it')
     have = rules(part)
     for selector, prop, value in have:
         where = f'{prop}: {value} on {selector[-60:]}'
@@ -250,20 +258,25 @@ def room_look_problems(part):
                 found.append(f'a stand-in face loads something or is not named: {where}')
             continue
         parts = [p.strip() for p in re.split(r',(?![^()]*\))', selector)]
-        scene, painted = all(SCENE.search(p) for p in parts), all(SCENE.search(p) or DECORATION.search(p) for p in parts)
+        scene, painted = all(SCENE.search(p) for p in parts), all(SCENE.search(p) or PAINTED.search(p) for p in parts)
         if prop == 'display' and value.startswith('none') or not painted and (prop == 'visibility' or prop == 'opacity' and value != '1' or prop in ('clip', 'clip-path') and value != 'none'):
             found.append(f'hides or fades words: {where}')
+        # The light on a button may grow, and one row of buttons waits a hair lower. Nothing else is blurred, masked, moved or switched off.
+        if not painted and (prop == 'content-visibility' or prop.startswith('mask') or prop == 'filter' and not re.fullmatch(r'brightness\(1\.\d+\)', value)
+                            or prop in ('transform', 'translate', 'scale', 'rotate', 'text-indent') and value != 'translatey(min(14px, .875rem))'):
+            found.append(f'blurs, masks, moves or switches off words: {where}')
         if re.fullmatch(r'(font-size|(max-)?(height|width|block-size|inline-size)): 0(?![.\d])\D*', f'{prop}: {value}') and not painted:
             found.append(f'makes words vanish: {where}')
         if prop in ('direction', 'unicode-bidi', 'writing-mode') or prop == 'font' and not (painted and re.fullmatch(r"700 1px 'room (title|label)'", value)):
             found.append(f'changes how words run: {where}')
-        # The small line stands closer on phones than anywhere else on the site; no other letters are moved.
-        if prop == 'letter-spacing' and not (value == '.045em' and all(p.endswith('.kicker') for p in parts)):
+        # The small line stands closer on phones than anywhere else on the site, and Arabic letters stay joined; no other letters are moved.
+        if prop == 'letter-spacing' and value != 'normal' and not (value == '.045em' and all(p.endswith('.kicker') for p in parts)):
             found.append(f'moves letters apart: {where}')
-        if prop == 'font-family' and not re.fullmatch(ROOM_FONTS, value):
+        arabic = [value == fonts for end, fonts in ARABIC_FONTS.items() if ':lang(ar)' in selector and selector.endswith(end)]
+        if prop == 'font-family' and not (any(arabic) or painted and value in ("'room naskh'", "'room arabic'") or not arabic and re.fullmatch(ROOM_FONTS, value)):
             found.append(f'uses a font other than the two of the site: {where}')
         # One unseen letter asks early for the stand-in face. It is never shown.
-        if prop == 'content' and value != '""' and not (value == '"a"' and painted and (selector, 'visibility', 'hidden') in have):
+        if prop == 'content' and value != '""' and not (value == '"a"' and painted and have.count((selector, prop, value)) <= have.count((selector, 'visibility', 'hidden'))):
             found.append(f'adds words through content: {where}')
         if prop.startswith(('animation', 'transition')) and value != 'none' and not (scene and (prop, value) == ('transition', 'opacity .9s')):
             found.append(f'moves something else than the picture behind the words: {where}')
@@ -396,7 +409,7 @@ ON_PAPER = re.compile(r'background: none|color: #000|(text|box)-shadow: none|dis
 def paper_look_problems(part):
     found = [] if re.fullmatch(r'\s*@media print\s*\{(?:[^{}]|\{[^{}]*\})*\}\s*', re.sub(r'/\*.*?\*/', '', part, flags=re.S)) else ['reaches more than paper']
     for selector, prop, value in rules(part):
-        gone = prop == 'display' and value == 'none' and all(DECORATION.search(p.strip()) for p in re.split(r',(?![^()]*\))', selector))
+        gone = prop == 'display' and value == 'none' and all(PAINTED.search(p.strip()) for p in re.split(r',(?![^()]*\))', selector))
         if not gone and not ON_PAPER.fullmatch(f'{prop}: {value}'):
             found.append(f'does more than make a sheet plain: {prop}: {value} on {selector[-60:]}')
     return found
@@ -633,9 +646,13 @@ def lasting(root):
     problems += [f'prayer-well.js: {why}' for why in valley_fade_problems(well.read_text() if well.is_file() else '')]
     problems += [f'styles.css room block: {why}' for part in room for why in room_look_problems(part)]
     problems += [f'styles.css paper block: {why}' for part in paper for why in paper_look_problems(part)]
+    # The rooms name fonts for their titles. The Arabic pages keep their own letters, and the lists for them must be there.
+    for end, fonts in ARABIC_FONTS.items():
+        if room and not any(':lang(ar)' in s and s.endswith(end) and (p, v) == ('font-family', fonts) for s, p, v in rules(room[0])):
+            problems.append(f'styles.css room block: the Arabic letters of the site are missing on {end}')
     for picture in sorted(set(re.findall(r'url\((/media/[^)]*)\)', ''.join(room)))):
         data = (root / picture[1:]).read_bytes() if (root / picture[1:]).is_file() else b''
-        if data[8:12] != b'WEBP' and data[4:12] != b'ftypavif' or b'ANIM' in data[:64]:
+        if data[8:12] != b'WEBP' and data[4:12] != b'ftypavif' or b'ANIM' in data: # A color profile may stand before the mark of a moving picture.
             problems.append(f'styles.css room block: {picture} is not a still picture')
     problems += [f'styles.css menu block: {why}' for part in menu for why in menu_look_problems(part)]
     problems += [f'styles.css menu block: {why}' for part in menu for why in opening_problems(part)]

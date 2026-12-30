@@ -79,10 +79,11 @@ class LocaleMirrorPolicy(unittest.TestCase):
             from i18n.annaya_mass_dated import strip as _am_strip
             from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note is not a locale message
             from i18n.taratil_section import strip as _tar_strip  # EN-only taratil section is not a locale message
+            from i18n.angel_library_section import strip as _angel_strip  # the Arabic library waits for a native reader
             from i18n.home_order import PATH as _home, shared as _home_shared  # the homepage without its English-only parts
             from i18n.dec22_christmas_strip import strip as _dec22_strip
             from i18n.en_healing_snippet import strip as _healing_strip
-            master_bytes=_healing_strip(entry['master'],(ROOT/entry['master']).read_bytes())
+            master_bytes=_angel_strip(entry['master'],_healing_strip(entry['master'],(ROOT/entry['master']).read_bytes()))
             from i18n.prayer_valley_section import strip as library_before_valley
             master_bytes=library_before_valley(ROOT,entry['master'],master_bytes)
             if entry['master']==_home:master_bytes=_home_shared(master_bytes).encode()
@@ -118,8 +119,9 @@ class LocaleMirrorPolicy(unittest.TestCase):
                     prayer_valley_wording(root, library)
 
     def test_prayer_library_waits_for_native_review_as_one_unit(self):
+        from i18n.angel_library_section import strip as angel_strip  # the angel prayers in the library wait as a unit of their own
         from i18n.prayer_valley_section import PATH as library, strip
-        english = (ROOT / library).read_bytes()
+        english = angel_strip(library, (ROOT / library).read_bytes())
         original = strip(ROOT, library, english)
         self.assertEqual(hashlib.sha256(original).hexdigest(),
                          '7d254097441b64f766487589681e774fae5ca76238dec06775e7564785261f40')

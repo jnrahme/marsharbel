@@ -728,7 +728,7 @@ test('the room is light to carry', () => {
 // While the letters of a title or of the small line above it are still on their way, others stand in for them. They must take the same number of lines, or the prayer would move
 // under the reader's eyes. styles.css lets both stand only in columns of fixed widths, measured in their own letters. So two checks are enough for every window and every size of letters:
 // no title takes another number of lines in any of these columns, and the window never narrows a column.
-const ROOM_STYLES = (css => css.slice(css.indexOf('Prayer pages open inside a cave of prayer'), css.indexOf('@media (min-width: 61.25em)', css.indexOf('Prayer pages open inside a cave of prayer'))).replace(/^.*:lang\(ar\).*$/gm, ''))(readFileSync(at('styles.css'), 'utf8'));
+const ROOM_STYLES = (css => css.slice(css.indexOf('Prayer pages open inside a cave of prayer'), css.indexOf('@media (min-width: 61.25em)', css.indexOf('Prayer pages open inside a cave of prayer'))).replace(/^.*:lang\((ar|hi)\).*$/gm, ''))(readFileSync(at('styles.css'), 'utf8'));
 const every = (text, pattern) => [...new Set([...text.matchAll(pattern)].map(m => +m[1]))].sort((a, b) => a - b), LINES = ROOM_STYLES.slice(ROOM_STYLES.indexOf('> .kicker { letter-spacing'));
 const COLUMNS = { h1: every(ROOM_STYLES, /--fit: ([\d.]+)/g), '.kicker': every(LINES.slice(0, LINES.indexOf('> h1')), /max-inline-size: ([\d.]+)em/g) };
 const LATE = ROUTES.filter(route => !/^\/(ar|hi|th|zh-Hans)\//.test(route)), PARTS = 4;
@@ -760,6 +760,70 @@ for (let part = 0; part < PARTS; part++) test(`no title and no small line has an
     for (const [what, column, real, late] of found) if (Math.abs(real - late) > 3) bad.push(`${route} ${what}, ${column.toFixed(3)}em: ${late} instead of ${real}`);
   }
   await browser.close(); expect(seen).toBeGreaterThan(500); expect(bad).toEqual([]);
+});
+// The Arabic letters of the live site (-v3) are not in this repository, so that the host cannot serve them in an old state. The files of the version before (-v2) are the same, byte for byte.
+const arabicLetters = page => page.route(/\/media\/fonts\/noto-(naskh|sans)-arabic-arabic-v3\.woff2/, r => r.fulfill({ contentType: 'font/woff2', body: readFileSync(at('media/fonts', path.basename(new URL(r.request().url()).pathname).replace('-v3', '-v2'))) }));
+const ARABIC = ROUTES.filter(route => route.startsWith('/ar/'));
+test('when a script of the menu is lost, its plain links can be read on the dark rock', async ({ page }, info) => {
+  test.skip(!['phone', 'laptop'].includes(info.project.name), 'phone and laptop cover it');
+  test.setTimeout(90_000); const usual = page.viewportSize();
+  for (const lost of [/\/nav\.js/, /\/menu-words\.js/]) for (const size of [usual, { width: 568, height: 320 }, { width: 844, height: 390 }]) { // In a low window the header stands free.
+    await page.setViewportSize(size); await page.route(lost, r => r.abort()); await page.goto('/saint-charbel-prayer-for-healing'); await expect(page.locator('.topbar .links > a').first()).toBeVisible({ timeout: 7000 }); await page.waitForTimeout(300);
+    const all = await letters(page, '.topbar :is(.links > a, .nav-parent)'); expect(all.length, String(lost)).toBeGreaterThan(5); expect(letters.bad(all), `${lost} lost, ${size.width}x${size.height}`).toEqual([]); await page.unroute(lost);
+  }
+});
+test('Arabic titles and small lines stand in the Arabic letters of the site, not in those of the device', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'the letters are the same everywhere'); test.setTimeout(90_000); await arabicLetters(page); await page.emulateMedia({ reducedMotion: 'reduce' }); const cdp = await page.context().newCDPSession(page), bad = [];
+  expect(ARABIC.length).toBeGreaterThan(15); await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
+  for (const route of ARABIC) {
+    await page.goto(route, { waitUntil: 'domcontentloaded' }); await page.evaluate(() => document.fonts.ready); const { root } = await cdp.send('DOM.getDocument');
+    for (const [what, name] of [['h1', 'Noto Naskh Arabic'], ['.kicker', 'Noto Sans Arabic']]) {
+      const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: 'main > .hero > ' + what }), { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId }), most = fonts.sort((a, b) => b.glyphCount - a.glyphCount)[0];
+      if (!most?.isCustomFont || !most.familyName.startsWith(name)) bad.push(`${route} ${what}: ${fonts.map(f => f.familyName + (f.isCustomFont ? ' (of the site)' : ' (of the device)')).join(', ')}`);
+    }
+    if (await page.locator('main > .hero > h1').evaluate(e => parseFloat(getComputedStyle(e).lineHeight) / parseFloat(getComputedStyle(e).fontSize) < 1.19)) bad.push(`${route}: the lines of the title touch each other`);
+  }
+  expect(bad).toEqual([]);
+});
+// Phones, tablets, laptops, on their side and upright, with usual letters, with letters of 32 points by the setting of the browser, and with a style that doubles them.
+const SCREENS = [[320, 568], [360, 640], [390, 664], [430, 932], [480, 320], [510, 320], [568, 320], [600, 480], [640, 360], [768, 600], [768, 1024], [820, 1180], [844, 390], [844, 480], [844, 481], [932, 430], [960, 540], [979, 520], [1000, 500], [1024, 768], [1112, 834], [1366, 768], [1920, 1080]];
+for (const letterSize of ['usual', 'large by the setting', 'doubled by a style']) for (const half of [0, 1]) test(`Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters ${letterSize}, half ${half + 1}`, async ({}, info) => {
+  test.skip(info.project.name !== 'laptop', 'sets its own windows'); test.setTimeout(150_000); const bad = []; let seen = 0;
+  const { baseURL } = info.project.use, browser = await chromium.launch({ args: ['--font-render-hinting=none'] }), page = await browser.newPage({ baseURL: baseURL || process.env.BASE_URL, serviceWorkers: 'block' });
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname) || /\.(mp4|webm|mp3|js|webp|avif|jpg|png)$/.test(url.pathname) && !url.pathname.endsWith('/monk.webp'), r => r.abort()); await arabicLetters(page); await page.emulateMedia({ reducedMotion: 'reduce' });
+  if (letterSize === 'large by the setting') await (await page.context().newCDPSession(page)).send('Page.setFontSizes', { fontSizes: { standard: 32, fixed: 26 } });
+  for (const route of ARABIC.filter((_, i) => i % 2 === half)) {
+    await page.goto(route, { waitUntil: 'domcontentloaded' }); if (letterSize === 'doubled by a style') await page.addStyleTag({ content: 'html { font-size: 200% !important; }' }); await page.evaluate(() => document.fonts.ready);
+    const here = await page.evaluate(async () => {
+      // The room as prayer-room.js builds it, without its picture, and the outline of the one who prays.
+      const room = document.createElement('div'); room.className = 'prayer-room'; room.innerHTML = '<i></i>'; document.querySelector('main > .hero').append(room);
+      const img = await createImageBitmap(await (await fetch('/media/prayer/monk.webp')).blob()), g = new OffscreenCanvas(img.width, img.height).getContext('2d'); g.drawImage(img, 0, 0); window.monk = { w: img.width, h: img.height, data: g.getImageData(0, 0, img.width, img.height).data };
+      const wide = f => { const e = document.createElement('span'); e.textContent = 'مار شربل'; e.style.cssText = `position:absolute;white-space:nowrap;font:700 40px ${f}`; document.body.append(e); const n = e.getBoundingClientRect().width; e.remove(); return n; };
+      await Promise.all(["'Noto Naskh Arabic'", "'Noto Sans Arabic'", 'Manrope', "'Room Naskh'", "'Room Naskh Apple'", "'Room Arabic'", "'Room Arabic Apple'"].map(f => document.fonts.load(`700 40px ${f}`, 'مار')));
+      return ["'Room Naskh'", "'Room Naskh Apple'", "Manrope, 'Room Arabic'", "Manrope, 'Room Arabic Apple'"].filter(f => Math.abs(wide(`${f}, monospace`) - wide('monospace')) > .5);
+    });
+    for (const [width, height] of SCREENS) {
+      await page.setViewportSize({ width, height });
+      const found = await page.evaluate(async ([here, width]) => {
+        const hero = document.querySelector('main > .hero'), h = hero.querySelector('h1'), plate = hero.querySelector('.prayer-room > i'), box = e => e.getBoundingClientRect(), frame = () => new Promise(go => requestAnimationFrame(() => requestAnimationFrame(go)));
+        for (let k = 0, same = 0, was = ''; k < 40 && same < 2; k++) { await frame(); const now = JSON.stringify([innerWidth, box(h), box(plate)]); same = now === was && innerWidth === width ? same + 1 : 0; was = now; }
+        const out = [], lines = (e, f) => { e.style.fontFamily = f; const n = Math.round(box(e).height / parseFloat(getComputedStyle(e).lineHeight) * 2) / 2; e.style.fontFamily = ''; return n; };
+        for (const what of ['h1', '.kicker']) { const e = hero.querySelector(':scope > ' + what); if (!e) continue; e.style.transition = 'none'; const real = lines(e, ''); for (const f of here.filter(f => f.startsWith('Manrope') === (what !== 'h1'))) out.push([what, f, real, lines(e, f + ', serif')]); }
+        // Where he kneels and where the cross stands in the two pictures, mirrored for Arabic. All in parts of the picture.
+        const p = box(plate), tall = getComputedStyle(hero).getPropertyValue('--room-shape').trim() === 'tall', left = document.documentElement.clientWidth - p.right, [at, foot, high] = tall ? [.285, .886, .31] : [.496, .954, .548];
+        const mh = high * p.height, mw = mh * monk.w / monk.h, mx = left + (1 - at) * p.width - .54 * mw, my = p.top + p.height * (foot - high), cross = tall ? [[.265, .51, .342, .852], [.177, .571, .415, .627]] : [[.25, .164, .303, .87], [.196, .304, .358, .408]];
+        const on = (x, y) => { const u = 1 - (x - mx) / mw, v = (y - my) / mh, a = (x - left) / p.width, b = (y - p.top) / p.height; return u >= 0 && u < 1 && v >= 0 && v < 1 && monk.data[(Math.floor(v * monk.h) * monk.w + Math.floor(u * monk.w)) * 4 + 3] > 127 || cross.some(([l, t, r, d]) => a >= l && a <= r && b >= t && b <= d); };
+        const range = document.createRange(), walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let touch = 0;
+        while (walk.nextNode()) for (const word of walk.currentNode.data.matchAll(/\S+/g)) { range.setStart(walk.currentNode, word.index); range.setEnd(walk.currentNode, word.index + word[0].length); for (const r of range.getClientRects()) for (let x = r.left + 2; x < r.right - 1; x += 3) for (let y = r.top + r.height * .28; y < r.bottom - r.height * .22; y += 3) if (on(x, y)) touch++; }
+        return { out, touch, size: parseFloat(getComputedStyle(h).fontSize), over: document.documentElement.scrollWidth - innerWidth };
+      }, [here, width]);
+      seen += found.out.length; const where = `${route} ${width}x${height}`;
+      for (const [what, f, real, late] of found.out) if (real !== late) bad.push(`${where} ${what}: ${late} lines in ${f} instead of ${real}`);
+      if (found.touch > 2) bad.push(`${where}: the title lies on him or on the cross (${found.touch} points)`);
+      if (found.size < 26 || found.over > 0) bad.push(`${where}: letters of ${found.size} points, ${found.over} points too wide`);
+    }
+  }
+  await browser.close(); expect(bad).toEqual([]); test.skip(!seen, 'no Arabic Times, Arial or Geeza Pro on this computer');
 });
 test('a window only decides which column a title takes, and never narrows it', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop', 'sets its own windows'); test.setTimeout(90_000); await page.emulateMedia({ reducedMotion: 'reduce' }); const bad = [];

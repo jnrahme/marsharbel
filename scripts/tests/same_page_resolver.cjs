@@ -52,23 +52,17 @@ console.log('English escape reviewed anchors preserved; unknown/malformed/pendin
   const page={sourcePath,variants:{en:{path:'/'+sourcePath.replace('.html',''),status:'pending'}}};
   entry.pages.only=page;
   const result=resolve(entry,'https://marsharbel.com'+page.variants.en.path+'?lang=en&campaign=entry#x','fr','en');
-  if(sourcePath==='saint-charbel-movie.html'){
-    assert.equal(result.available,false);
-    assert.equal(result.reason,'translation-unavailable');
-    assert.equal(result.href,'https://marsharbel.com/saint-charbel-movie?lang=en&campaign=entry#x');
-    assert.equal(result.contentLanguage,'en');
-  }else{
-    assert.equal(result.available,true);
-    assert.equal(result.reason,'published-home-fallback');
-    assert.equal(result.href,'https://marsharbel.com/fr/?campaign=entry');
-  }
+  assert.equal(result.available,false);
+  assert.equal(result.reason,'translation-unavailable');
+  assert.equal(result.href,'https://marsharbel.com/'+sourcePath.replace('.html','')+'?lang=en&campaign=entry#x');
+  assert.equal(result.contentLanguage,'en');
   page.sourceSha256=hash;page.sourceRevision=revision;page.variants.en=variant(page.variants.en.path);page.variants.fr=variant('/fr/verified-'+sourcePath.replace('.html',''));
   const reviewed=resolve(entry,'https://marsharbel.com'+page.variants.en.path,'fr','en');assert.equal(reviewed.reason,'verified-twin');assert.equal(new URL(reviewed.href).pathname,page.variants.fr.path);
   delete page.variants.fr;
   assert.equal(resolve(entry,'https://marsharbel.com'+page.variants.en.path,'xx','en').available,false);
  }
  entry.pages.only.sourcePath='other.html';assert.equal(resolve(entry,'https://marsharbel.com/saint-charbel-oil','fr','en').available,false);
- console.log('Chinese real-home routing, movie opt-out and finite oil locale-home fallback PASS');
+ console.log('Chinese real-home routing, movie and oil home-fallback opt-outs PASS');
 }
 
 // Film premiere pages exist for every published language but are not same-page twins.
@@ -135,6 +129,25 @@ console.log('English escape reviewed anchors preserved; unknown/malformed/pendin
  assert.equal(new URL(crossed.href).pathname,'/ar/stories');
  assert.equal(resolve(manifest,'https://marsharbel.com/stories','en','en').reason,'same-language');
  console.log('Story shelf switcher opens each language shelf PASS');
+}
+
+// The angel prayers have an address of their own in every language of their registry. The others have no such page (Arabic and German wait for a native reader).
+{
+ const fs=require('fs'),vm=require('vm');
+ const ctx={};ctx.window=ctx;vm.createContext(ctx);
+ vm.runInContext(fs.readFileSync('same-page-manifest.js','utf8'),ctx);
+ const manifest=ctx.SC_SAME_PAGE_MANIFEST;
+ const {english,routes}=require('../../locales/registry.json').pageMirrors['angel-prayers-master'];
+ const all={en:english,...routes};
+ for(const [from,start] of Object.entries(all))for(const [to,goal] of Object.entries(all)){
+  const r=resolve(manifest,'https://marsharbel.com'+start,to,from);
+  assert.equal(r.available,true,from+' to '+to);assert.equal(new URL(r.href).pathname,goal);assert.equal(r.contentLanguage,to);
+  assert.equal(r.reason,from===to?'same-language':to==='en'?'english-source':'angel-prayers-locale');
+ }
+ const missing=manifest.languages.filter(code=>!all[code]);
+ assert.ok(missing.includes('ru'));
+ for(const code of missing)assert.equal(resolve(manifest,'https://marsharbel.com'+english,code,'en').available,false,code);
+ console.log('Language selector opens the angel prayers in every language that has them PASS');
 }
 
 {

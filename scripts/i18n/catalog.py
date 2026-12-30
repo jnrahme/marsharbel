@@ -369,6 +369,7 @@ def validate_mirror_capabilities(root, registry):
                 # PR3: the marked generated locale-nav is a post-pin control
                 # artifact; master pins always compare stripped bytes.
                 from i18n.keyed_master import strip_generated_locale_nav
+                from i18n.angel_library_section import strip as angel_strip
                 from i18n.prayer_valley_section import strip as library_before_valley
                 from i18n.mb16_home_continuation import build_preimage as home_preimage
                 from i18n.qadisha_kadisha_meta import preimage_text as kadisha_preimage
@@ -392,8 +393,9 @@ def validate_mirror_capabilities(root, registry):
                     strip_generated_locale_nav(__import__('i18n.annaya_mass_dated', fromlist=['strip']).strip(pinned_source, raw_master)),
                     # finite EN daily-prayer title, description and H1; pins stay on the original bytes
                     strip_generated_locale_nav(__import__('i18n.daily_prayer_snippet', fromlist=['restore']).restore(pinned_source, raw_master)),
+                    # the mountain and the angel prayers in the English library; Arabic waits for a native reader
+                    strip_generated_locale_nav(library_before_valley(root, pinned_source, angel_strip(pinned_source, raw_master))),
                     # EN-only taratil section; pins stay on the pre-section bytes
-                    strip_generated_locale_nav(library_before_valley(root, pinned_source, raw_master)),
                     strip_generated_locale_nav(__import__('i18n.taratil_section', fromlist=['strip']).strip(pinned_source, raw_master)),
                 )
                 for stripped_master in stripped_forms:
