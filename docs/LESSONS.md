@@ -588,3 +588,7 @@ The first correction still missed labels that the clothing rail reads from data 
 The first promotion compared against an October 2 base, so 16 pages already live before the October 7 rule appeared new. The owner approved those exact paths on December 29. Reproduce their scope from Git, compare both committed and working files to the reviewed publication, and test a new page, an edit and a reused URL. A matching filename alone proves nothing about the current words.
 
 Git quoted an accented filename, so its reported name ended with a quote and the new-page check missed the HTML suffix. Use NUL-delimited names and test real additions and renames with Git quoting enabled.
+
+## 2026-12-30 — Returning from a clothing sheet
+
+On a direct link to a clothing section, Chromium focused the original button when the sheet closed, then moved focus to the page and scrolled back to the section heading. Returning to a garment link could also replace a later selection. Check the focused control, scroll position, piece, design and side after fragment navigation finishes. Exercise both Escape and Back, including with reduced motion.

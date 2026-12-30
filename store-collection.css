@@ -80,7 +80,7 @@
 .collection-pieces button[aria-pressed="true"] { box-shadow: inset 0 -3px currentColor; background: var(--tab); }
 .collection-pattern { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; margin-top: 1rem; font-weight: 650; }
 .collection-select { display: flex; align-items: center; justify-content: space-between; gap: .6rem; position: relative; min-height: 48px; padding: .6rem .8rem; color: var(--ink); background: var(--tab); border: 1px solid var(--rule); border-radius: 4px; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
-.collection-select select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font: inherit; font-size: 1rem; }
+.collection-select select { position: absolute; contain: paint; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font: inherit; font-size: 1rem; }
 .collection-select:focus-within { outline: 2px solid var(--gold); outline-offset: 3px; }
 .collection-info { grid-area: caption; padding-top: 1.25rem; }
 .collection-info h3 { font-variant-numeric: lining-nums; font-family: var(--serif); font-size: clamp(1.6rem, 2.1vw, 2rem); line-height: 1.1; margin: 0 0 .28em; }

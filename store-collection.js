@@ -88,7 +88,16 @@ window.storeGlide = (from, place, bag, still) => {
   const handle = (piece, design) => designs[design] + '-' + styles[piece];
   const copy = document.getElementById('garment-facts')?.dataset;
   const available = product => product.variants.filter(v => v.open);
-  let catalog, money, open;
+  let catalog, money, open, back;
+  // Fragment navigation can move focus again after the store closes its dialog.
+  addEventListener('close', () => requestAnimationFrame(() => {
+    if (!back || document.querySelector('dialog[open]')) return;
+    if (location.hash === back.hash && [document.body, back.action].includes(document.activeElement)) {
+      scrollTo({ top: back.y, behavior: 'instant' });
+      back.action.focus({ preventScroll: true });
+    }
+    back = null;
+  }), true);
 
   // Each of these designs has one color. Other views are safe only while every size shares the same picture.
   function photographs(product, variant) {
@@ -139,7 +148,11 @@ window.storeGlide = (from, place, bag, still) => {
         const prices = choices.map(v => v.price), low = Math.min(...prices), cost = money(low, choices[0].currency);
         price.textContent = low === Math.max(...prices) ? cost : copy.from.replace('{price}', cost);
         action.textContent = piece === 'caps' ? copy.add : copy.choose;
-        action.onclick = () => open(product.handle);
+        action.onclick = () => {
+          action.focus({ preventScroll: true });
+          back = { action, hash: location.hash, y: scrollY };
+          open(product.handle);
+        };
       }
       status.textContent = [product.name, price.textContent, ...values].join(', ');
     }
@@ -203,6 +216,7 @@ window.storeGlide = (from, place, bag, still) => {
       if (e.key === 'Escape' && !e.defaultPrevented) enlarge(false);
     });
     function followLink() {
+      if (back?.hash === location.hash) return;
       const link = Array.from(section.querySelectorAll('.collection-targets span')).find(el => '#' + el.id === location.hash);
       if (link) {
         piece = link.dataset.piece;
