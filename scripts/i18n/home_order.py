@@ -27,7 +27,7 @@ from i18n import last_change
 
 PATH = 'index.html'
 PLANS = Path(__file__).with_name('home_plans')
-FILES = ('scripts/i18n/home_order.py', 'scripts/i18n/last_change.py', *(f'scripts/i18n/home_plans/{name}.txt' for name in ('before', 'order', 'left')))
+FILES = ('scripts/i18n/home_order.py', 'scripts/i18n/last_change.py', 'scripts/i18n/film_card_recheck.py', *(f'scripts/i18n/home_plans/{name}.txt' for name in ('before', 'order', 'left')))
 MARK = 'id="why-people-pray"'  # An address that only today's order has.
 NAME = re.compile(r'\[\[([a-z0-9-]+)\]\]')
 LEFT = re.compile(r'\[\[([a-z0-9-]+)\]\]\n(.*?)\n\[\[/\]\]\n', re.S)
