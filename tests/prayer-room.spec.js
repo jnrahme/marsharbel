@@ -753,9 +753,10 @@ const arabicLetters = page => page.route(/\/media\/fonts\/noto-(naskh|sans)-arab
 const ARABIC = ROUTES.filter(route => route.startsWith('/ar/'));
 test('when a script of the menu is lost, its plain links can be read on the dark rock', async ({ page }, info) => {
   test.skip(!['phone', 'laptop'].includes(info.project.name), 'phone and laptop cover it');
-  for (const lost of [/\/nav\.js/, /\/menu-words\.js/]) {
-    await page.route(lost, r => r.abort()); await page.goto('/saint-charbel-prayer-for-healing'); await expect(page.locator('.topbar .links > a').first()).toBeVisible({ timeout: 7000 }); await page.waitForTimeout(300);
-    const all = await letters(page, '.topbar :is(.links > a, .nav-parent)'); expect(all.length, String(lost)).toBeGreaterThan(5); expect(letters.bad(all), String(lost)).toEqual([]); await page.unroute(lost);
+  test.setTimeout(90_000); const usual = page.viewportSize();
+  for (const lost of [/\/nav\.js/, /\/menu-words\.js/]) for (const size of [usual, { width: 568, height: 320 }, { width: 844, height: 390 }]) { // In a low window the header stands free.
+    await page.setViewportSize(size); await page.route(lost, r => r.abort()); await page.goto('/saint-charbel-prayer-for-healing'); await expect(page.locator('.topbar .links > a').first()).toBeVisible({ timeout: 7000 }); await page.waitForTimeout(300);
+    const all = await letters(page, '.topbar :is(.links > a, .nav-parent)'); expect(all.length, String(lost)).toBeGreaterThan(5); expect(letters.bad(all), `${lost} lost, ${size.width}x${size.height}`).toEqual([]); await page.unroute(lost);
   }
 });
 test('Arabic titles and small lines stand in the Arabic letters of the site, not in those of the device', async ({ page }, info) => {
@@ -771,25 +772,33 @@ test('Arabic titles and small lines stand in the Arabic letters of the site, not
   }
   expect(bad).toEqual([]);
 });
-test('no Arabic title and no Arabic small line has another number of lines while its letters are on their way', async ({}, info) => {
-  test.skip(info.project.name !== 'phone', 'the columns are the same everywhere'); test.setTimeout(120_000); const css = readFileSync(at('styles.css'), 'utf8'), bad = []; let seen = 0;
-  const columns = [...new Set([...css.matchAll(/:root:lang\(ar\) & > h1 \{[^}]*--fit: ([\d.]+)/g)].map(m => +m[1]))], small = [10.345, +/:root:lang\(ar\) & \{ max-inline-size: ([\d.]+)em/.exec(css)[1]]; expect(columns).toHaveLength(3);
-  const { viewport, deviceScaleFactor, isMobile, hasTouch, userAgent, baseURL } = info.project.use, browser = await chromium.launch({ args: ['--font-render-hinting=none'] }), page = await browser.newPage({ viewport, deviceScaleFactor, isMobile, hasTouch, userAgent, baseURL: baseURL || process.env.BASE_URL, serviceWorkers: 'block' });
-  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname) || /\.(mp4|webm|mp3|js)$/.test(url.pathname), r => r.abort()); await arabicLetters(page); await page.emulateMedia({ reducedMotion: 'reduce' });
+// Phones, tablets, laptops, on their side and upright, with usual letters, with letters of 32 points by the setting of the browser, and with a style that doubles them.
+const SCREENS = [[320, 568], [360, 640], [390, 844], [430, 932], [568, 320], [640, 360], [844, 390], [932, 430], [768, 1024], [820, 1180], [1024, 768], [1366, 768], [1920, 1080]];
+for (const letterSize of ['usual', 'large by the setting', 'doubled by a style']) test(`no Arabic title and no Arabic small line changes its lines while its letters are on their way, and the title leaves the one who prays free: ${letterSize}`, async ({}, info) => {
+  test.skip(info.project.name !== 'laptop', 'sets its own windows'); test.setTimeout(150_000); const bad = []; let seen = 0;
+  const { baseURL } = info.project.use, browser = await chromium.launch({ args: ['--font-render-hinting=none'] }), page = await browser.newPage({ baseURL: baseURL || process.env.BASE_URL, serviceWorkers: 'block' });
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname) || /\.(mp4|webm|mp3|js|webp|avif|jpg|png)$/.test(url.pathname), r => r.abort()); await arabicLetters(page); await page.emulateMedia({ reducedMotion: 'reduce' });
+  if (letterSize === 'large by the setting') await (await page.context().newCDPSession(page)).send('Page.setFontSizes', { fontSizes: { standard: 32, fixed: 26 } });
   for (const route of ARABIC) {
-    await page.goto(route, { waitUntil: 'domcontentloaded' }); await page.evaluate(() => document.fonts.ready);
-    const found = await page.evaluate(async ([columns, small]) => {
-      const out = [], wide = f => { const e = document.createElement('span'); e.textContent = 'مار شربل'; e.style.cssText = `position:absolute;white-space:nowrap;font:700 40px ${f}`; document.body.append(e); const n = e.getBoundingClientRect().width; e.remove(); return n; };
-      for (const [what, own, stand] of [['h1', "'Noto Naskh Arabic'", ["'Room Naskh'", "'Room Naskh Apple'"]], ['.kicker', "'Noto Sans Arabic', Manrope", ["Manrope, 'Room Arabic'", "Manrope, 'Room Arabic Apple'"]]]) {
-        const e = document.querySelector('main > .hero > ' + what); if (!e) continue; await Promise.all([own, ...stand].flatMap(f => f.split(', ')).map(f => document.fonts.load(`700 40px ${f}`, 'مار')));
-        const here = stand.filter(f => Math.abs(wide(`${f}, monospace`) - wide('monospace')) > .5); e.style.cssText += ';box-sizing:content-box;padding-inline:0;justify-self:start;transition:none';
-        for (const column of what === 'h1' ? columns : small) for (const c of [column - .02, column, column + .02]) { e.style.setProperty(what === 'h1' ? 'inline-size' : 'max-inline-size', c + 'em'); const height = f => { e.style.fontFamily = f; return Math.round(e.getBoundingClientRect().height); }, real = height(`${own}, 'Room Naskh', serif`); for (const f of here) out.push([what, c, f, real, height(`${f}, serif`)]); }
-      }
-      return out;
-    }, [columns, small]);
-    seen += found.length; for (const [what, c, f, real, late] of found) if (Math.abs(real - late) > 6) bad.push(`${route} ${what}, ${c.toFixed(2)}em, ${f}: ${late} instead of ${real}`);
+    await page.goto(route, { waitUntil: 'domcontentloaded' }); if (letterSize === 'doubled by a style') await page.addStyleTag({ content: 'html { font-size: 200% !important; }' }); await page.evaluate(() => document.fonts.ready);
+    const here = await page.evaluate(async () => {
+      const wide = f => { const e = document.createElement('span'); e.textContent = 'مار شربل'; e.style.cssText = `position:absolute;white-space:nowrap;font:700 40px ${f}`; document.body.append(e); const n = e.getBoundingClientRect().width; e.remove(); return n; };
+      await Promise.all(["'Noto Naskh Arabic'", "'Noto Sans Arabic'", 'Manrope', "'Room Naskh'", "'Room Naskh Apple'", "'Room Arabic'", "'Room Arabic Apple'"].map(f => document.fonts.load(`700 40px ${f}`, 'مار')));
+      return ["'Room Naskh'", "'Room Naskh Apple'", "Manrope, 'Room Arabic'", "Manrope, 'Room Arabic Apple'"].filter(f => Math.abs(wide(`${f}, monospace`) - wide('monospace')) > .5);
+    });
+    for (const [width, height] of SCREENS) {
+      await page.setViewportSize({ width, height });
+      const found = await page.evaluate(async here => {
+        await new Promise(go => requestAnimationFrame(() => requestAnimationFrame(go))); const out = [], lines = (e, f) => { e.style.fontFamily = f; const n = Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight) * 2) / 2; e.style.fontFamily = ''; return n; };
+        for (const what of ['h1', '.kicker']) { const e = document.querySelector('main > .hero > ' + what); if (!e) continue; e.style.transition = 'none'; const real = lines(e, ''); for (const f of here.filter(f => f.startsWith('Manrope') === (what !== 'h1'))) out.push([what, f, real, lines(e, f + ', serif')]); }
+        const h = document.querySelector('main > .hero > h1'), r = document.createRange(); r.selectNodeContents(h); const text = [...r.getClientRects()].filter(q => q.width > 2); return { out, share: (Math.max(...text.map(q => q.right)) - Math.min(...text.map(q => q.left))) / h.parentElement.getBoundingClientRect().width, size: parseFloat(getComputedStyle(h).fontSize), over: document.documentElement.scrollWidth - innerWidth };
+      }, here);
+      seen += found.out.length; const at = `${route} ${width}x${height}`; for (const [what, f, real, late] of found.out) if (real !== late) bad.push(`${at} ${what}: ${late} lines in ${f} instead of ${real}`);
+      const beside = width / (letterSize === 'large by the setting' ? 32 : 16) >= 31.85, free = !beside ? 1 : width >= 1200 ? .405 : width > height && height <= 480 ? .475 : .645; // In a small window with large letters the picture stands below the title. if (found.share > free) bad.push(`${at}: the title takes ${Math.round(found.share * 100)} % of the page`);
+      if (found.size < 26 || found.over > 0) bad.push(`${at}: letters of ${found.size} points, ${found.over} points too wide`);
+    }
   }
-  await browser.close(); test.skip(!seen, 'no Arabic Times, Arial or Geeza Pro on this computer'); expect(bad).toEqual([]);
+  await browser.close(); expect(bad).toEqual([]); test.skip(!seen, 'no Arabic Times, Arial or Geeza Pro on this computer');
 });
 test('a window only decides which column a title takes, and never narrows it', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop', 'sets its own windows'); test.setTimeout(90_000); await page.emulateMedia({ reducedMotion: 'reduce' }); const bad = [];

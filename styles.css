@@ -3722,6 +3722,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 @media (forced-colors: none) {
   :root:not(:has(> body > main > .prayer-valley)):is(:has(> body > main.prayer-page > .hero), :has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"]))):not(.sc-menu-afloat, .sc-menu-open) > body:not(#_#_) > .topbar { --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important;
     @media (scripting: enabled) { :root:not(.sc-menu) body:not(.sc-plain) > & :is(.links > a, .nav-parent) { color: #fff7e3; } } /* If nav.js never comes, the plain links return: on this dark rock they are light. */
+    @media (max-height: 520px) { :root:not(.sc-menu) & { position: relative; } } /* A low window sets the plain header free; the dark of the title would lie on it. */
   }
   :is(main.prayer-page, :root:has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"])) main.site-shell):not(#_#_, :has(> .prayer-valley)) > .hero {
     --theme-button: #7d5c2f; --theme-button-end: #5c411d; --theme-button-ink: #fff7e3; /* The first button is bronze on the page and gold on the glass: grey looked switched off. */
@@ -3772,8 +3773,8 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
       > .kicker { letter-spacing: .045em; text-wrap: balance;
         @media (width < 22.75em) { max-inline-size: 24.56em; } @media (width < 22.4em) { max-inline-size: 23.33em; } @media (width < 21.4em) { max-inline-size: 21.85em; } @media (width < 20.2em) { max-inline-size: 20.5em; } @media (width < 19.1em) { max-inline-size: 18.8em; } @media (width < 17.7em) { max-inline-size: 16.7em; }
         @media (width < 16em) { max-inline-size: 14.7em; } @media (width < 14.4em) { max-inline-size: 10.345em; } @media (width < 10.85em) { max-inline-size: 8em; }
-        @media (width < 10.85em) { :root:lang(ar) & { max-inline-size: 7.32em; } }
       }
+      :root:lang(ar) & > .kicker { max-inline-size: 10.345em; font-size: min(.8125rem, (100vw - 2.4rem) / 10.345); } /* One line in every window. */
     }
     > h1::before { content: ""; position: absolute; z-index: -1; inset: -14rem calc(50% - 50vw) -3.5rem; background: linear-gradient(rgba(13, 10, 8, .76) calc(100% - 3.5rem), rgba(13, 10, 8, 0)); pointer-events: none; } /* The dark above the lamp. It ends with the title, however long that is: every letter can be read whatever the light does. */
     > .hero-figure { position: static; max-inline-size: 44rem; margin-block: 0 1rem; }
@@ -3787,7 +3788,11 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
     > .cta-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, 47%)), 1fr)); }
     @media (width < 61.25em) { /* The words of a prayer come first. The page's own picture stands small beside its caption. */
       @media (width >= 37.5em), (width >= 31.85em) and (min-aspect-ratio: 1/1) { > h1 { padding-inline-end: max(36%, 100% - var(--fit) * 1em); } } /* The column is narrower than that. Only where somebody makes the letters larger by a style of their own the cross needs its room. */
-      @media (max-height: 25em) and (min-aspect-ratio: 1/1) { :root:lang(ar) & > h1 { padding-inline-end: max(48%, 100% - var(--fit) * 1em); font-size: min(clamp(2.5rem, 4.6vw, 4rem), .52 * min(1180px, 100vw - 2.4rem) / var(--fit)); } } /* On a phone on its side the Arabic title stays beside the monk. */
+      /* The Arabic title gets its column whole: its letters give way to the part of the page (--part) that is free beside the cross, beside the monk on a phone on its side, and on a wide screen with large letters. */
+      @media (width >= 37.5em), (width >= 31.85em) and (min-aspect-ratio: 1/1) { :root:lang(ar) & > h1 { --part: .64; padding-inline-end: calc(100% - var(--fit) * 1em); font-size: min(clamp(2.5rem, 4.6vw, 4rem), var(--part) * min(1180px, 100vw - 2.4rem) / var(--fit)); } }
+      @media (max-height: 25em) and (min-aspect-ratio: 1/1), (max-height: 480px) and (min-aspect-ratio: 1/1) { :root:lang(ar) & > h1 { --part: .47; } }
+      @media (width < 45em) and (max-height: 480px) and (min-aspect-ratio: 1/1) { :root:lang(ar) & > h1 { --fit: 7.33; } }
+      @media (min-width: 1200px) { :root:lang(ar) & > h1 { --part: .4; --fit: 6.78; } }
       > .cta-row.reveal-pending:not(.on):has(+ .hero-figure) { transform: translateY(min(14px, .875rem)); }
       > .hero-figure:has(> figcaption) { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
       > .hero-figure:has(> figcaption) > :first-child { flex: 0 0 30%; min-inline-size: 0; }
