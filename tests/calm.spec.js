@@ -140,6 +140,36 @@ test('the wish of the system arrives also while the scenes keep asking for it', 
   }
   expect(await page.evaluate(() => window.heard)).toEqual([true, false, true, false]);
 });
+test('a saved stop also holds where no scene asks for it', async ({ page }) => {
+  await page.goto('/robots.txt');
+  await page.evaluate(() => localStorage.setItem('scStill', '1'));
+  // As without a network after an update: the scene and the script of the cards are missing, the style sheet is there.
+  await page.route(/\/(living-sky|media-motion|prayer-room|letters-globe)\.js/, route => route.abort());
+  for (const [path, card] of [['/gallery', '.gallery-page figure'], ['/videos', '.media-hub .grid-2 > .card'], ['/music', '.media-hub .song-links li'], ['/stories', '.promo-card.reveal']]) {
+    await page.goto(path);
+    await expect(page.locator('html'), path).toHaveAttribute('data-sc-still', '');
+    await expect(page.locator(button), 'nothing here can be started').toBeHidden();
+    const seen = await page.locator(card).evaluateAll(async all => {
+      const el = all.find(e => e.getBoundingClientRect().top > innerHeight + 40) || all.at(-1), steps = [];
+      scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight, behavior: 'instant' });
+      for (let i = 0; i < 6; i++) { scrollBy({ top: 24, behavior: 'instant' }); await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))); const style = getComputedStyle(el); steps.push([style.opacity, style.translate, style.scale]); }
+      return [...new Set(steps.map(String))];
+    });
+    expect(seen, path + ': it is simply there').toHaveLength(1);
+    expect(seen[0].split(',')[0], path).toBe('1');
+  }
+});
+test('after the colors of the system there is no button until a scene can run again', async ({ page }) => {
+  await open(page, '/saint-charbel-novena-day-9');
+  await expect(page.locator(button)).toBeVisible();
+  await page.emulateMedia({ forcedColors: 'active' });
+  await expect(page.locator(button)).toBeHidden();
+  await page.emulateMedia({ forcedColors: 'none' });
+  await expect(page.locator('html')).toHaveAttribute('data-sc-still', '');
+  await expect(page.locator(button)).toBeHidden();
+  await page.reload();
+  await expect(page.locator(button)).toHaveAccessibleName(labels['motion.stop']);
+});
 test('a printed candle hears a stop that is pressed in another window', async ({ page, context }) => {
   for (const name of ['charbel', 'heart', 'joseph', 'mary', 'michael']) {
     await page.goto('/light/' + name);

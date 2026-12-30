@@ -1,11 +1,13 @@
 // Scenes share one media-query-like signal. The angel can read the saved
 // choice before it knows whether a graphics card is available.
 window.scMotion = (function () {
-  var motion, button, ready, stopped = false, late = false, sawStop = false;
+  var motion, button, ready, stopped = false, late = false, sawStop = false, plain = false;
   var root = document.documentElement, key = 'scStill', system, colors, news, supportsMenu;
   function required() {
-    return !supportsMenu || late || document.body.classList.contains('sc-plain') ||
-      system.matches || colors.matches || !!(navigator.connection && navigator.connection.saveData);
+    // Scenes that gave way to the colors of the system come back with the next page. Until then there is nothing to start.
+    plain = plain || colors.matches;
+    return !supportsMenu || late || plain || document.body.classList.contains('sc-plain') ||
+      system.matches || !!(navigator.connection && navigator.connection.saveData);
   }
   function label() {
     if (!button) return;
@@ -95,6 +97,18 @@ window.scMotion = (function () {
     }
     return motion;
   };
+})();
+
+// A saved stop also holds where no scene asks for it, because its script is missing or the page has none: the cards of such a page
+// still come in with a movement of the style sheet.
+(function () {
+  function hold() {
+    try { if (localStorage.getItem('scStill') === '1') window.scMotion('read'); } catch (_) { /* Storage is optional. */ }
+  }
+  if (document.body) hold();
+  else document.addEventListener('DOMContentLoaded', hold);
+  window.addEventListener('storage', hold);
+  window.addEventListener('pageshow', hold);
 })();
 
 // Travel and the shelf share this deferred script, including their translated

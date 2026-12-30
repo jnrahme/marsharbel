@@ -516,7 +516,7 @@
     show();
   }
   function show() {
-    window.scStore3D.lightRooms?.(rooms, { vigil, lamps, asked, calm, dusk });
+    window.scStore3D?.lightRooms?.(rooms, { vigil, lamps, asked, calm, dusk });
     $$('.light').forEach(el => press($$('button', el), b => (b.value === 'vigil') === !!vigil[el.dataset.room]));
   }
   function lamp(name, box) {
