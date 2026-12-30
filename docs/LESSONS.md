@@ -589,6 +589,10 @@ The first promotion compared against an October 2 base, so 16 pages already live
 
 Git quoted an accented filename, so its reported name ended with a quote and the new-page check missed the HTML suffix. Use NUL-delimited names and test real additions and renames with Git quoting enabled.
 
+## 2026-12-30 — Returning from a clothing sheet
+
+On a direct link to a clothing section, Chromium focused the original button when the sheet closed, then moved focus to the page and scrolled back to the section heading. Returning to a garment link could also replace a later selection. Check the focused control, scroll position, piece, design and side after fragment navigation finishes. Exercise both Escape and Back, including with reduced motion.
+
 ## Living scenes (2026-12-29)
 
 - Firefox drew no stand under the clothes and thin lines around the plants, while Chromium and WebKit were right. Its card leaves a shader early for good: a picture that is asked for after a `discard` or an early `return` has no size, and a program whose shadow pass left early drew nothing. Ask for every picture first, and give a shader one way through.
@@ -625,6 +629,7 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - The page grows no wider than 1180 px, however large the letters are. A column in per cent of it becomes the edge again on wide screens with letters of 20 px. There, too, the title gives way (`--wall`).
 - After a resize in one page wait for two animation frames before measuring: Chromium counts the rules of the new width only from the next picture on.
 - Chromium on GitHub's Linux rounds every letter to whole pixels. The titles passed on the Mac and failed there, although no phone rounds. A test of line breaks starts its browser with `--font-render-hinting=none`.
+- The same rounding pushed the button "Try again" below its words in the tote at 320 px; two pixels were left. To find such a place at home, add `* { letter-spacing: .4px !important }` to the page: about what the rounding adds. If the layout breaks, give it more room; do not loosen the test.
 
 
 ## The angel page in eleven languages (2026-12-29)

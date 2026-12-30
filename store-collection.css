@@ -1,7 +1,5 @@
-/* Keep the chosen garment legible beside the price on small screens. */
 .piece:has([data-option="Color"]) .buy-fact { font-size: .9375rem; font-weight: 700; }
 
-/* Garment previews */
 .store-page .collection, .store-page .collection-targets span { scroll-margin-block-start: -86px !important; }
 .collection {
   --entry: 6rem;
@@ -13,10 +11,8 @@
   --ink: #462f28; --soft: #684c3b; --gold: #84452b; --rule: #b9a68f;
   --paper: #f9eddd; --cloth: #e9d4ba; --tab: #fffbf1;
 }
-/* Leave the last caption above the viewport when arriving directly at the next collection. */
 @media screen { .store-page #vespers { padding-block-end: 4rem; } }
 @media (max-width: 600px) {
-  /* Keep natural scrolling compact. A direct link also has to clear the returning strip. */
   .collection { --entry: 4rem; }
   .collection:is(:target, :has(.collection-targets :target)) { --entry: calc(4rem + 24px); }
   .store-page #vespers, .collection { padding-block-end: 2.5rem; }
@@ -84,13 +80,15 @@
 .collection-pieces button[aria-pressed="true"] { box-shadow: inset 0 -3px currentColor; background: var(--tab); }
 .collection-pattern { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; margin-top: 1rem; font-weight: 650; }
 .collection-select { display: flex; align-items: center; justify-content: space-between; gap: .6rem; position: relative; min-height: 48px; padding: .6rem .8rem; color: var(--ink); background: var(--tab); border: 1px solid var(--rule); border-radius: 4px; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
-.collection-select select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font: inherit; font-size: 1rem; }
+.collection-select select { position: absolute; contain: paint; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font: inherit; font-size: 1rem; }
 .collection-select:focus-within { outline: 2px solid var(--gold); outline-offset: 3px; }
 .collection-info { grid-area: caption; padding-top: 1.25rem; }
 .collection-info h3 { font-variant-numeric: lining-nums; font-family: var(--serif); font-size: clamp(1.6rem, 2.1vw, 2rem); line-height: 1.1; margin: 0 0 .28em; }
 .collection-info p { font-size: .9375rem; }
 .collection-info .collection-sizes { margin-top: .35em; font-weight: 600; }
 .collection-info > p[data-pattern] { margin-top: .55em; }
+.collection-offer { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1rem; }
+.collection-offer strong { font-size: 1.4rem; }
 .collection-links { display: flex; flex-wrap: wrap; gap: 0 1.1rem; align-items: center; font-size: .9375rem; margin-top: .75rem; line-height: 1.4; }
 .collection-links span { color: var(--soft); }
 .collection-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); font-weight: 650; }
@@ -139,6 +137,6 @@
 @media print {
   .collection { break-inside: avoid; padding-block: 1rem; }
   .collection-figure { max-width: 17rem; }
-  .collection-choices, .collection-flip, .collection-zoom, .collection-links { display: none; }
+  .collection-choices, .collection-flip, .collection-zoom, .collection-offer, .collection-links { display: none; }
   .collection-stage img { transform: none !important; }
 }
