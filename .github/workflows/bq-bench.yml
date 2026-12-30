@@ -15,6 +15,10 @@ name: Browser quality bench
 # playwright.config.cjs stays 2; PW_WORKERS is set only on these jobs.
 
 on:
+  # TEMPORARY, side branch bench/bq-workers-20261230 only. Never merge.
+  push:
+    branches:
+      - bench/bq-workers-20261230
   workflow_dispatch:
     inputs:
       workers:
@@ -60,10 +64,10 @@ jobs:
       - name: Build the bench matrix
         id: plan
         env:
-          WORKERS: ${{ inputs.workers }}
-          RUNNERS: ${{ inputs.runners }}
-          SHARDS: ${{ inputs.shards }}
-          REPEATS: ${{ inputs.repeats }}
+          WORKERS: ${{ inputs.workers || '2,3,4' }}
+          RUNNERS: ${{ inputs.runners || 'ubuntu-24.04' }}
+          SHARDS: ${{ inputs.shards || '1,2' }}
+          REPEATS: ${{ inputs.repeats || '1,2,3' }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
