@@ -39,6 +39,8 @@ def strip(path, data):
     from i18n.christmas_saint_return import strip as _christmas_saint_strip
     from i18n.page_pictures import take  # Every gate comes through here: the picture that a page got after its seal comes off first.
     data = take(data)
+    from i18n.film_card_recheck import strip as _film_card  # the pins keep the earlier check date
+    data = _film_card(path, data)
     binary = isinstance(data, bytes)
     data = _christmas_saint_strip(path, data if binary else data.encode())
     if not binary:

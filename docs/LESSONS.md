@@ -568,9 +568,12 @@ Append new rows at the bottom. Dates are ET.
 - Checking whether a verification widget ran missed the account client starting before the paused sign-in check. The same initialization read account storage on three public forms. Check client creation and account-storage access separately from the widget and the public submission endpoints.
 - I accepted a feedback dropdown based on scroll measurements. The push check flagged the ellipsis and Firefox still clipped the selection without it. Shorten the English labels, measure the text with space for the arrow and inspect every option at 320 pixels. Run the design parity test early.
 - The feedback test assumed the full referring path reached a local page. WebKit supplied only the origin for that cross-origin visit. Check the actual referrer, exercise the full address separately through the page parameter and test both native selectors in the layout job.
+
 - Adding disclosure tests to the existing analytics check changed the command that CI runs. The shard inventory still contained the old command and failed its consistency check. Update the matching row and verify that every step still runs exactly once.
 - The privacy draft treated the account check as active on every visit. The account page stops before loading Turnstile when sign-in is paused. Verify both states and keep the provider list consistent with the disclosure.
 - The approved Terms moved the domain into the introduction. I checked the pages visually and missed a browser test that still looked for the domain in the heading. It failed on all five devices. Check the current headings and the domain in each introduction before measuring their line breaks and distance from the photograph.
+- The old store clears every trace away after a purchase. I took "no list, no cart, no checkout" for "nothing to ask" and so offered a paid piece again when the new store had been closed meanwhile. No trace is no proof. Who does not know asks, and only the window that saw it happen may skip the question. The stories by chance had never closed all new windows at once; the most ordinary case was missing.
+- A line of words that fits to the pixel on one machine does not fit on another: Linux and fallback fonts set letters wider. Test narrow lines once with a wide font.
 
 ## 2026-12-29 — Catalog checks across releases
 
