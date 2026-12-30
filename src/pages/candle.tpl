@@ -57,7 +57,7 @@ time { font:1.35rem system-ui; font-variant-numeric:tabular-nums; min-width:4.1e
 .track { flex-basis:70%; height:3px; background:#59432c; overflow:hidden; border-radius:1rem }
 .track span { display:block; height:100%; background:#f4c882; transform-origin:left }
 [dir=rtl] .track span { transform-origin:right }
-[data-key=done] { display:block; margin-top:.7rem; color:#f4d6a7 }
+[data-message=done] { display:block; margin-top:.7rem; color:#f4d6a7 }
 a { color:#f0c994; text-underline-offset:.3rem; display:inline-block; min-height:44px; padding:.65rem .15rem; font-size:1.06rem }
 footer { margin:.6rem auto 0; font: .87rem/1.6 system-ui; color:#cfbda9; max-width:26rem; text-wrap:balance }
 @media (min-width:58rem) {
@@ -90,26 +90,26 @@ footer { margin:.6rem auto 0; font: .87rem/1.6 system-ui; color:#cfbda9; max-wid
 </svg>
 </figure>
 <article>
-<h1 data-key="name">{{name}}</h1>
-<p class="prayer" data-key="prayer">{{prayer}}</p>
-<p class="amen" data-key="amen">{{amen}}</p>
+<h1 data-message="name">{{name}}</h1>
+<p class="prayer" data-message="prayer">{{prayer}}</p>
+<p class="amen" data-message="amen">{{amen}}</p>
 <section aria-labelledby="quiet">
-<h2 id="quiet" data-key="silence">{{silence}}</h2>
-<p class="reflect" data-key="reflection">{{reflection}}</p>
+<h2 id="quiet" data-message="silence">{{silence}}</h2>
+<p class="reflect" data-message="reflection">{{reflection}}</p>
 <div id="choices" hidden>
-<button data-min="1" data-key="minute">{{minute}}</button>
-<button data-min="3" data-key="three">{{three}}</button>
-<button data-min="5" data-key="five">{{five}}</button>
+<button data-min="1" data-message="minute">{{minute}}</button>
+<button data-min="3" data-message="three">{{three}}</button>
+<button data-min="5" data-message="five">{{five}}</button>
 </div>
 <div id="running" hidden>
 <time dir="ltr" role="timer" aria-labelledby="quiet"></time>
-<button data-key="stop">{{stop}}</button>
+<button data-message="stop">{{stop}}</button>
 <div class="track" aria-hidden="true"><span></span></div>
 </div>
-<div role="status"><span hidden data-key="done">{{done}}</span></div>
+<div role="status"><span hidden data-message="done">{{done}}</span></div>
 </section>
-<a href="{{href}}" data-key="novena">{{novena}}</a>
-<footer data-key="source">{{source}}</footer>
+<a href="{{href}}" data-message="novena">{{novena}}</a>
+<footer data-message="source">{{source}}</footer>
 </article>
 </main>
 <script type="application/json" id="translations">{{messages}}</script>
@@ -122,7 +122,7 @@ const portrait = find('img');
 function describePortrait() {
   if (portrait.hidden) return;
   const description = document.createElement('p');
-  description.dataset.key = 'alt';
+  description.dataset.message = 'alt';
   description.textContent = portrait.alt;
   portrait.hidden = true;
   portrait.after(description);
@@ -138,12 +138,12 @@ function translate() {
   find('img').alt = copy.alt;
   find('a').href = copy.href;
   language.setAttribute('aria-label', copy.language);
-  for (const node of document.querySelectorAll('[data-key]')) node.textContent = copy[node.dataset.key];
+  for (const node of document.querySelectorAll('[data-message]')) node.textContent = copy[node.dataset.message];
 }
 language.addEventListener('change', translate);
 window.addEventListener('pageshow', translate);
 find('header').hidden = false;
-const choices = find('#choices'), running = find('#running'), done = find('[data-key=done]');
+const choices = find('#choices'), running = find('#running'), done = find('[data-message=done]');
 const stop = running.querySelector('button'), clock = find('time'), bar = find('.track span');
 choices.hidden = false;
 for (const button of choices.children) button.onclick = () => {
