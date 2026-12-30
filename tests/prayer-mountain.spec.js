@@ -1545,7 +1545,7 @@ for (const [mode, width, height] of [['tall', 390, 844], ['wide', 1366, 768]]) {
   });
 }
 for (const prefix of prefixes) for (const failure of ['script', 'photograph']) {
-  test('a sideways phone has a heading and a prayer before a missing ' + failure + ' ' + prefix, async ({ page }) => {
+  test(('a sideways phone has a heading and a prayer before a missing ' + failure + ' ' + prefix).trim(), async ({ page }) => {
     await page.setViewportSize({ width: 844, height: 390 });
     let resume;
     const held = new Promise(resolve => { resume = resolve; });
@@ -1862,7 +1862,7 @@ for (const engine of [chromium, webkit]) for (const js of [true, false]) {
 }
 
 for (const prefix of prefixes) {
-  test('each target follows its own moving arch, including drift ' + prefix, async ({ page }, info) => {
+  test(('each target follows its own moving arch, including drift ' + prefix).trim(), async ({ page }, info) => {
     test.skip(info.project.name !== 'laptop', 'all viewport sizes are exercised together');
     await page.addInitScript(instrument, { replay: true });
     await page.goto(prefix + route);

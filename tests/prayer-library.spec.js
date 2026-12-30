@@ -131,7 +131,7 @@ for (const prefix of prefixes) {
 }
 
 for (const prefix of prefixes) {
-  test('the mountain is disclosed as a personal dream in the visible caption ' + prefix, async ({ page }) => {
+  test(`the mountain is disclosed as a personal dream in the visible caption ${prefix}`.trim(), async ({ page }) => {
     await page.goto(prefix + '/prayer-library');
     const caption = page.locator('#prayer-valley figcaption');
     await expect(caption).toBeVisible();
@@ -140,7 +140,7 @@ for (const prefix of prefixes) {
       : 'This is an artistic scene of a personal dream, not a historical record.');
   });
 
-  test('the St Michael source identifies the 1886 addition ' + prefix, async ({ page }) => {
+  test(('the St Michael source identifies the 1886 addition ' + prefix).trim(), async ({ page }) => {
     await page.goto(prefix + '/prayer-library');
     const source = page.locator('#p-st-michael dd').nth(3);
     await expect(source).toHaveText(prefix
@@ -150,7 +150,7 @@ for (const prefix of prefixes) {
     await expect(source.locator('a')).toHaveAttribute('href', 'https://archivum.pecsiegyhazmegye.hu/images/PEL.I.1.f.1_1886.pdf#page=56');
   });
 
-  test('suggested words still work with the finder catalog offline ' + prefix, async ({ page }) => {
+  test(('suggested words still work with the finder catalog offline ' + prefix).trim(), async ({ page }) => {
     await page.route('**/prayer-finder.json', r => r.abort());
     await page.goto(prefix + '/prayer-library');
     const examples = prefix
@@ -164,7 +164,7 @@ for (const prefix of prefixes) {
 }
 
 for (const prefix of prefixes) {
-  test('copy shares the current language without obscuring the mountain ' + prefix, async ({ page }, info) => {
+  test(('copy shares the current language without obscuring the mountain ' + prefix).trim(), async ({ page }, info) => {
     test.setTimeout(60000);
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'clipboard', { value: { writeText: async url => { window.copied = url; } } });
