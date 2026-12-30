@@ -284,6 +284,10 @@ jobs:
         self.assertIn("name: fast-gates\n", text)
         # The pin is read from the workflow, so an update to it needs no hand edit here.
         self.assertRegex(text, r"uses: actions/checkout@[0-9a-f]{40} # v\d")
+        quality = (workflows / "quality.yml").read_text(encoding="utf-8")
+        checkouts = [line.strip().removeprefix("- ") for line in text.splitlines() if "uses: actions/checkout@" in line]
+        for line in checkouts:
+            self.assertIn(line, quality)
         self.assertEqual(facts.unpinned, [])
         self.assertIn("persist-credentials: false", text)
         self.assertIn("cancel-in-progress: ${{ github.event_name == 'pull_request' }}", text)
