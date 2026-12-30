@@ -62,6 +62,40 @@ test('the words stand below the picture, never on it', async ({ page }) => {
 });
 
 for (const route of ['/gallery', '/ar/gallery']) {
+  test('a shared link finds the right photo without interrupting the next click on ' + route, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.clock.install({ time: new Date('2026-12-30T12:00:00Z') });
+    await page.clock.pauseAt(new Date('2026-12-30T12:00:15Z'));
+    await page.goto(route + '#gallery-image-3');
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('#gallery-image-3')).toBeInViewport();
+    const cards = page.locator('.gallery-card');
+    const ids = await cards.evaluateAll(items => items.map(item => item.id));
+    expect(ids).toEqual(ids.map((_, index) => 'gallery-image-' + (index + 1)));
+    if (route === '/gallery') {
+      await expect(cards.locator('.share-trigger')).toHaveCount(ids.length);
+    } else if (!await page.locator('#sc-share-labels').count()) {
+      await expect(cards.locator('.share-trigger')).toHaveCount(0);
+    }
+
+    // Hold the pointer across the old 150 ms scroll delay.
+    const fifth = page.locator('.gallery-item').nth(4);
+    await fifth.evaluate(link => link.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.clock.runFor(34);
+    const box = await fifth.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.clock.runFor(380);
+    await page.mouse.up();
+    await page.clock.runFor(32);
+    await expect(page.locator('#gallery-lightbox')).toBeVisible();
+    await expect(page.locator('#lightbox-image')).toHaveAttribute('src', await fifth.getAttribute('href'));
+    await page.keyboard.press('Escape');
+    await page.clock.runFor(300);
+    await expect(page.locator('#gallery-lightbox')).toBeHidden();
+    await expect(fifth).toBeFocused();
+  });
+
   test('Back from another document returns to the open photo on ' + route, async ({ page }) => {
     const address = route + '#gallery-image-3';
     await page.goto('/travel');

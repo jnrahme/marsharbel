@@ -9,3 +9,5 @@ The owner separately confirmed permission for the group photograph, the sepia po
 Back closes the selected photo. Forward returns to it. Check both languages with the site search open, and verify that the caption stays below the image on narrow screens.
 
 Returning from a search result now restores the open photo. Reloading it returns to the grid. A long caption scrolls separately at larger text sizes so the photo and controls stay visible. Check shared links and keyboard focus on the card after closing the photo.
+
+Shared links now reach the selected photo in either language. Opening another photo immediately after arriving no longer triggers a second scroll to the first one.

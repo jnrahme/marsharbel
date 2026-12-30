@@ -269,3 +269,5 @@ Test shared gallery links with a fresh document on Back, a reload and Forward. O
 Record permission for specific gallery copies against the files actually displayed, including any separate thumbnails. Recheck the permission record when a copy changes.
 
 For nested dialogs, test Tab, arrows and Escape with the site search open above the original dialog. Only the active dialog handles keys. Check Back and Forward while both are open.
+
+Keep gallery photo IDs available even when the page has no translated sharing controls. Check a press and release on another photo immediately after following a shared link in each language.
