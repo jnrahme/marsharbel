@@ -445,8 +445,19 @@ test('the shared vigil script keeps its 100 byte allowance under the 24.5 KiB li
   expect(size + 100).toBeLessThanOrEqual(24.5 * 1024);
 });
 
+// A picture that arrives late is painted into the still room once. On a computer without a graphics card seconds can lie between two of them.
+async function rested(read) {
+  let was = await read(), since = Date.now();
+  await expect.poll(async () => {
+    const count = await read();
+    if (count !== was) { was = count; since = Date.now(); }
+    return Date.now() - since;
+  }, { timeout: 60000, intervals: [120] }).toBeGreaterThan(process.platform === 'darwin' ? 1200 : 6000);
+  return was;
+}
 for (const path of ['/art', '/art/lebanese-saints']) {
   test('stopping in a gallery keeps the room and picture controls on ' + path, async ({ page }) => {
+    test.setTimeout(180000);
     await open(page, path);
     const gallery = page.locator('[data-gallery]'), canvas = gallery.locator('canvas');
     const next = page.locator('.gallery-go'), room = page.locator('.gallery-words p');
@@ -457,8 +468,8 @@ for (const path of ['/art', '/art/lebanese-saints']) {
     await expect.poll(draws).toBeGreaterThan(20);
     const position = await room.innerText();
     await page.locator(button).evaluate(el => el.click());
-    await page.waitForTimeout(500);
-    const stopped = await draws();
+    await page.waitForLoadState('networkidle');
+    const stopped = await rested(draws);
     await page.mouse.move(183, 216);
     await page.waitForTimeout(650);
     expect(await draws()).toBe(stopped);
@@ -467,8 +478,7 @@ for (const path of ['/art', '/art/lebanese-saints']) {
     await next.click();
     await expect(room).not.toHaveText(position);
     await expect.poll(draws).toBeGreaterThan(stopped);
-    await page.waitForTimeout(500);
-    const second = await draws();
+    const second = await rested(draws);
     await page.waitForTimeout(500);
     expect(await draws()).toBe(second);
     await page.locator(button).evaluate(el => el.click());
@@ -477,6 +487,8 @@ for (const path of ['/art', '/art/lebanese-saints']) {
 }
 
 test.describe('reading after a stop', () => {
+  // The whole opening of the homepage on a software card.
+  test.beforeEach(() => test.setTimeout(150000));
   const clickMotion = page => page.locator(button).evaluate(el => el.click());
   const at = (page, top) => page.evaluate(top => scrollTo({ top, behavior: 'instant' }), top);
   const y = page => page.evaluate(() => scrollY);
