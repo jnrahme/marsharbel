@@ -339,3 +339,34 @@ test('the shared vigil script keeps its 100 byte allowance under the 24.5 KiB li
   const size = require('node:zlib').gzipSync(code, { level: 9 }).length;
   expect(size + 100).toBeLessThanOrEqual(24.5 * 1024);
 });
+
+for (const path of ['/art', '/art/lebanese-saints']) {
+  test('stopping in a gallery keeps the room and picture controls on ' + path, async ({ page }) => {
+    await open(page, path);
+    const gallery = page.locator('[data-gallery]'), canvas = gallery.locator('canvas');
+    const next = page.locator('.gallery-go'), room = page.locator('.gallery-words p');
+    const draws = () => page.evaluate(() => window.draws['gallery-scene'] || 0);
+    await expect(canvas).toBeVisible({ timeout: 20000 });
+    await next.click();
+    await expect(gallery).toHaveClass(/is-inside/);
+    await expect.poll(draws).toBeGreaterThan(20);
+    const position = await room.innerText();
+    await page.locator(button).evaluate(el => el.click());
+    await page.waitForTimeout(500);
+    const stopped = await draws();
+    await page.mouse.move(183, 216);
+    await page.waitForTimeout(650);
+    expect(await draws()).toBe(stopped);
+    await expect(canvas).toBeInViewport();
+    await expect(room).toHaveText(position);
+    await next.click();
+    await expect(room).not.toHaveText(position);
+    await expect.poll(draws).toBeGreaterThan(stopped);
+    await page.waitForTimeout(500);
+    const second = await draws();
+    await page.waitForTimeout(500);
+    expect(await draws()).toBe(second);
+    await page.locator(button).evaluate(el => el.click());
+    await expect.poll(draws).toBeGreaterThan(second + 100);
+  });
+}
