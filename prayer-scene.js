@@ -13,6 +13,15 @@
   const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 
   const art = stage.querySelector('.pv-art');
+  // A plain header is already above the image. Older engines also need the
+  // photograph's origin when they cannot resolve a CSS anchor.
+  if (!matchMedia('(scripting: enabled)').matches)
+    stage.closest('.prayer-valley').style.setProperty('--sc-top', '28px');
+  if (!CSS.supports('top: anchor(--plate top)')) {
+    const placement = new ResizeObserver(() => stage.style.setProperty('--art-top', art.offsetTop + 'px'));
+    placement.observe(stage);
+    placement.observe(art);
+  }
   let scene, passage;
   const well = window.scPrayerWell(stage, () => scene?.wake());
   let plate = art.querySelector('.pv-plate'), rim = art.querySelector('.pv-still-rim>img');
@@ -41,10 +50,16 @@
   // target is visible. Only move for keyboard focus, never under a finger.
   stage.addEventListener('focusin', ({ target }) => {
     if (frozen || !target.matches('.pv-cave:focus-visible')) return;
-    const box = target.getBoundingClientRect();
-    const header = document.querySelector('.topbar')?.getBoundingClientRect().bottom || 0;
-    if (box.top < max(0, header) || box.bottom > innerHeight)
-      target.scrollIntoView({ block: 'center', behavior: 'instant' });
+    function reveal() {
+      if (document.activeElement !== target || frozen) return;
+      const box = target.getBoundingClientRect();
+      const header = document.querySelector('.topbar')?.getBoundingClientRect().bottom || 0;
+      if (box.top < max(0, header) || box.bottom > innerHeight)
+        target.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+    reveal();
+    // Enlarging the letters can reflow the header on the following frame.
+    requestAnimationFrame(() => requestAnimationFrame(reveal));
   });
   stage.addEventListener('pointerdown', e => {
     if (!e.isPrimary) return;

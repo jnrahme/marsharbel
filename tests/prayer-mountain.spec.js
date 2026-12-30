@@ -1854,6 +1854,32 @@ function archFaults() {
   return faults;
 }
 
+test('the painted entrances stay aligned without CSS anchors after rotation', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'rotate a single window through all three sizes');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => {
+    const supports = CSS.supports.bind(CSS);
+    CSS.supports = (...args) => !args.join(' ').includes('anchor(') && supports(...args);
+  });
+  await page.route('**/prayer-valley.css*', async request => {
+    const response = await request.fetch();
+    await request.fulfill({ response, body: (await response.text()).replace(/anchor\([^)]+\)/g, 'auto') });
+  });
+  await page.goto(route);
+  for (const [width, height] of [[390, 844], [844, 390], [1366, 768]]) {
+    await page.setViewportSize({ width, height });
+    const photo = projection(width, height);
+    await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', photo.mode);
+    await expect.poll(async () => {
+      const doors = (await page.evaluate(doorways, photo)).filter(d => d.href);
+      return page.evaluate(({ mode, doors }) => doors.filter(({ id, centre: [x, y] }) => {
+        const rect = document.querySelector('.pv-cave[data-' + mode + '="' + id + '"] i').getBoundingClientRect();
+        return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+      }).length, { mode: photo.mode, doors });
+    }, { message: 'Opening centres at ' + width }).toBe(12);
+  }
+});
+
 for (const engine of [chromium, firefox, webkit]) for (const js of [true, false]) {
   test(engine.name() + ' touches the centre and stones of each named arch ' + (js ? 'still' : 'without script'), async ({ baseURL }, info) => {
     test.skip(info.project.name !== 'laptop', 'each run exercises both overlays and the flowing layout');

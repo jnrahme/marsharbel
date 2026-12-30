@@ -38,7 +38,13 @@ window.scPrayerWell = (stage, wake) => {
   stage.append(announce);
   // The verse and replay control take their final space together, while the
   // reader is at the top. Keep the current page intact if another tab prays.
-  const band = verse.parentElement;
+  const band = verse.parentElement, invitation = band.querySelector('.pv-invitation');
+  // The media query can prevent a flash, but older browsers with scripting
+  // still need the same choice between the invitation and the verse.
+  function showVerse(active) {
+    verse.hidden = !active;
+    invitation.hidden = active;
+  }
   let pending;
   addEventListener('scroll', () => {
     if ((pending || band.style.minHeight) && scrollY < 2) {
@@ -99,6 +105,7 @@ window.scPrayerWell = (stage, wake) => {
       if (stage.dataset.well && observer && scrollY >= 2)
         band.style.minHeight = band.getBoundingClientRect().height + 'px';
       delete stage.dataset.well;
+      showVerse(false);
       band.style.visibility = '';
       announce.textContent = '';
       again.hidden = true;
@@ -123,6 +130,7 @@ window.scPrayerWell = (stage, wake) => {
     origin = null;
     time = 0;
     stage.dataset.well = 'waiting';
+    showVerse(true);
     band.style.visibility = 'hidden';
     if (stopped || prayer.seen) finish();
     wake();

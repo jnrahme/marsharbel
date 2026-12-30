@@ -148,7 +148,7 @@
     --x: var(--wx); --y: var(--wy); --width: var(--ww); --height: var(--wh);
     position: fixed;
     inset-inline-start: calc(50% + (var(--x) - .5) * var(--W));
-    top: calc(anchor(--plate top, 0px) + max(var(--min, 44px) / 2, var(--crop) + var(--y) * var(--H)));
+    top: calc(var(--art-top, anchor(--plate top)) + max(var(--min, 44px) / 2, var(--crop) + var(--y) * var(--H)));
     width: max(44px, var(--width) * var(--W));
     height: max(var(--min, 44px), var(--height) * var(--H));
     translate: -50% -50%;
@@ -200,7 +200,7 @@
     width: min(1180px, 100% - 32px); margin: 16px auto 0; padding: 16px 24px;
     border-radius: 24px; font-size: .875rem; line-height: 1.55;
     background: #f4ede1; color: #231d16;
-    border: 1px solid #8f725452;
+    border: 1px solid #d3b26e8c;
   }
 
   @media (min-height: 560px) {

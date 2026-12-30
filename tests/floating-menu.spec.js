@@ -961,6 +961,11 @@ test('a browser that cannot tell whether scripting is on keeps the plain header 
     await page.goto(route, { waitUntil: 'load' });
     await page.waitForTimeout(250);
     await expect(page.locator('.sc-menu-btn'), route).toHaveCount(0);
+    if (route === '/prayer-library') {
+      await expect(page.locator('.pv-cave:visible')).toHaveCount(12);
+      await expect(page.locator('.pv-invitation')).toBeVisible();
+      await expect(page.locator('.pv-verse')).toBeHidden();
+    }
     const { high, links } = await page.locator('.topbar').evaluate(e => ({ high: e.getBoundingClientRect().height, links: [...e.querySelectorAll('.links > a, .nav-parent')].filter(a => a.checkVisibility()).length }));
     expect(high, route + ': the header').toBeLessThan(230);
     expect(links, route + ': its links').toBeGreaterThan(4);
