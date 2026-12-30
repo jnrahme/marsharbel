@@ -1131,7 +1131,7 @@ test('on a small screen the printed preview address clears the no-script header'
   } finally { await page.close(); }
 });
 
-/* The lookbook is an illustrated preview, separate from garments for sale. */
+/* The stands still work when the catalog has no matching garments. */
 test('deep links stay on their heading after late styles and leave the visitor free to move', async ({ page }, info) => {
   only(info, 'phone', 'laptop');
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -1604,11 +1604,10 @@ test('preview handles stay off the sales floor even in a mixed Shopify result', 
   only(info, 'laptop', 'phone');
   const source = fs.readFileSync(path.join(ROOT, 'store.html'), 'utf8');
   const blocked = source.match(/data-previews="([^"]+)"/)[1].split(' ');
-  expect(new Set(blocked).size).toBe(50);
+  expect(new Set(blocked).size).toBe(6);
   const retired = blocked.filter(h => h.endsWith('-embroidered-joggers'));
   expect(retired).toHaveLength(6);
-  for (const h of retired) expect(blocked).toContain(h.replace('-embroidered-joggers', '-mens-printed-joggers'));
-  expect(blocked).toContain('i-am-with-you-always-baby-one-piece');
+  for (const h of retired) expect(blocked).not.toContain(h.replace('-embroidered-joggers', '-mens-printed-joggers'));
   const extra = [...blocked, 'ms-art-ic-01-christ', 'ms-candle-mary'].map(handle => [handle, handle, { 'S / White': 49 }, ['MS-design-tone_white-front.png', 'MS-design-tone_white-back.png'], ['vespers']]);
   const store = await shop(page, { rows: [...extra, ...CATALOG], page: 13 });
   store.collections = [...COLLECTIONS, ['vespers', 'Vespers']];
@@ -1734,7 +1733,7 @@ test('what a visitor downloads stays small', async ({}, info) => {
   expect(size('store.css')).toBeLessThanOrEqual(12 * 1024);
   expect(size('store-candles.css')).toBeLessThanOrEqual(3 * 1024);
   expect(size('store-collection.css')).toBeLessThanOrEqual(3 * 1024);
-  expect(size('store-collection.js')).toBeLessThanOrEqual(3 * 1024);
+  expect(size('store-collection.js'), 'two more KiB for both live panels, clothing filters, photos and structured data').toBeLessThanOrEqual(5 * 1024);
   expect(size('store-rail.css')).toBeLessThanOrEqual(4 * 1024);
   expect(size('store-rail.js')).toBeLessThanOrEqual(6 * 1024);
   expect(size('store-rack.js'), 'fetched only when the clothes come near').toBeLessThanOrEqual(13 * 1024);

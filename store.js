@@ -47,6 +47,7 @@
     return piece.pictures.filter(url => url.includes(tag));
   };
   function photographs(piece, variant) {
+    if (piece.garment) return piece.garment(variant);
     if (variant.picks.Color) return window.storeColors(piece, variant.picks.Color);
     const mine = sizes(variant).map(sign), others = piece.variants.flatMap(v => sizes(v).map(sign)).filter(s => !mine.includes(s));
     const order = url => (/handle-on-left/.test(url) ? 0 : /-(wo)?man-/.test(url) ? 2 : 1), fit = piece.pictures.filter(url => !others.some(s => url.includes(`-${s}-`)));
@@ -72,7 +73,7 @@
     shows: el.dataset.shows, shot: `/media/store/shots/${el.dataset.handle}.webp`, variants: [], pictures: [], options: []
   }]));
   let pieces = new Map(), collections = [], chosen = '', failed = false;
-  const pieceOf = handle => pieces.get(handle) || (art || !pieces.size) && known.get(handle), handlesOf = name => collections.find(c => c.handle === name)?.handles;
+  const pieceOf = handle => failed && pieces.get(handle)?.garment ? null : pieces.get(handle) || (art || !pieces.size) && known.get(handle), handlesOf = name => collections.find(c => c.handle === name)?.handles;
 
   async function ask(query, variables = {}) {
     for (let round = 0; ; round++) {
@@ -96,13 +97,13 @@
     collections(first: 30) { nodes { handle title products(first: 100) { nodes { handle } } } }
     products(first: 100, after: $after, query: "-tag:marsharbel-art") {
       pageInfo { hasNextPage endCursor }
-      nodes { handle title onlineStoreUrl availableForSale images(first: 40) { nodes { url } } variants(first: 100) { nodes { id sku availableForSale price { amount currencyCode } selectedOptions { name value } } } }
+      nodes { handle title onlineStoreUrl availableForSale images(first: 40) { nodes { url } } variants(first: 100) { nodes { id sku availableForSale image { url } price { amount currencyCode } selectedOptions { name value } } } }
     }
   }`;
   const codes = new Map(), identified = v => !!v.id && codes.get(v.sku) === v.id;
   const amount = m => (/^\d{1,9}(\.\d\d?0*)?$/.test(m?.amount) ? +m.amount : NaN);
   const option = v => ({
-    id: v.id, sku: v.sku, open: v.availableForSale === true && identified(v) && amount(v.price) >= 0, price: amount(v.price), currency: v.price?.currencyCode,
+    id: v.id, sku: v.sku, image: v.image?.url, open: v.availableForSale === true && identified(v) && amount(v.price) >= 0, price: amount(v.price), currency: v.price?.currencyCode,
     picks: Object.fromEntries(v.selectedOptions.filter(o => o.value !== 'Default Title').map(o => [o.name, o.value]))
   });
   function read(product) {
@@ -122,7 +123,7 @@
   const count = window.storeCount || (() => {});
   const counted = (piece, variant, quantity = 1) => ({ name: piece.name, price: variant.price, currency: variant.currency, quantity });
 
-  /* The tote itself is store-tote.js. Here it is shown. Every press on the checkout asks for a new cart of just these lines and compares. */
+  /* store-tote.js owns the tote. */
   const ORDER = `mutation($input: CartInput) { change: cartCreate(input: $input) { cart { id checkoutUrl cost { subtotalAmount { amount currencyCode } } lines(first: 250) { pageInfo { hasNextPage } nodes { quantity merchandise { ... on ProductVariant { id sku availableForSale price { amount currencyCode } selectedOptions { name value } product { handle } } } } } } userErrors { message } } }`;
   const kept = window.storeTote, choice = kept.choice, full = l => [l.name, l.size].filter(Boolean).join(', '), cents = n => Math.round(n * 100);
   const bare = at => at.split('?')[0]; // A cart's name, and its address, without the key.
@@ -130,7 +131,7 @@
   const seen = () => kept.lines().filter(l => l.quantity); // The tote as it stands there now.
   const mark = () => JSON.stringify(seen().map(l => [l.key, l.name, l.size, l.price, l.cost, l.currency, l.quantity, l.asks && kept.named(l)]).sort());
   function load() { // As another window may have left it.
-    check(); // The shop is no other window.
+    check();
     const before = mark();
     kept.load();
     check();
@@ -380,7 +381,7 @@
     $$('.room').forEach(room => {
       const box = $('.lines', room);
       $$('.is-new', box).forEach(el => el.remove());
-      (handlesOf(room.dataset.collection) || []).filter(h => !known.has(h)).forEach(h => {
+      (handlesOf(room.dataset.collection) || []).filter(h => !known.has(h) && !pieces.get(h).garment).forEach(h => {
         const el = lines[0].cloneNode(true);
         el.classList.add('is-new');
         el.hidden = false;
@@ -459,6 +460,7 @@
         if (piece) piece.last = piece.variants.find(v => Object.keys({ ...picks, ...v.picks }).every(k => v.picks[k] === picks[k])) || { picks };
       });
       collections = data.collections.nodes.filter(c => !/^(frontpage|home-gifts)$/.test(c.handle)).map(c => ({ ...c, handles: c.products.nodes.map(p => p.handle).filter(h => pieces.has(h)) })).filter(c => c.handles.length);
+      window.storeCollection?.(pieces, collections, money, go);
       window.storeRail?.((handlesOf('vespers') || []).map(h => pieces.get(h)), cdn);
       cards.clear();
       drawLists();
@@ -467,10 +469,11 @@
       names();
       load();
       check(true);
-      draw(); // The lines of the tote get their photographs.
+      draw();
       watch([grid], {}, (el, on) => { if (on) listed(); });
     } catch {
       failed = true;
+      window.storeCollection?.();
       grid.hidden = true;
       grid.replaceChildren();
       $('#store-shut').hidden = false;
