@@ -68,8 +68,8 @@ html:not(.sc-menu) .strip { padding-inline-end: 46px; }
   .strip-rooms a { padding-inline: .16rem; font-size: clamp(.7rem, 3.1vw, .875rem); }
 }
 @media (max-width: 559px), (max-height: 500px) {
-  .sc-menu-afloat .strip::after { content: ""; position: absolute; z-index: -2; inset: -12px 0 3px; background: #fff7e3eb; -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
-  [data-act="night"] .strip::after { background: #17120deb; }
+  .sc-menu-afloat .strip::after { content: ""; position: absolute; z-index: -2; inset: -12px 0 3px; background: #fff7e3fc; -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
+  [data-act="night"] .strip::after { background: #17120dfc; }
 }
 @media (max-width: 369px) {
   .sc-menu .strip { width: calc(100% - 2px); padding-inline: 1px; }

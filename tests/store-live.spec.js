@@ -1323,7 +1323,7 @@ for (const engine of [firefox, chromium]) test('returning phone strip hides real
           }, photos);
           console.log(width, mode, difference);
           if (mode === 'uncovered') expect(difference).toBeGreaterThan(120);
-          else expect.soft(difference, width + ' ' + mode).toBeLessThan(21);
+          else expect.soft(difference, width + ' ' + mode).toBeLessThan(6);
         }
       } finally { await at.end(); }
     }
