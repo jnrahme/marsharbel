@@ -39,6 +39,9 @@ MENU_PHOTOS = {f'media/menu/{place}{form}.webp': most for place in ('prayer', 'm
 MENU_FILES = {'menu-words.js', 'scripts/i18n/menu_words.py', 'tests/floating-menu.spec.js'} | set(MENU_PHOTOS)
 # The menu keeps to its own marked parts in nav.js, styles.css and vigil.css.
 MENU = re.compile(r'[ \t]*/\* menu:start \*/\n.*?/\* menu:end \*/\n?', re.S)
+# The prayer rooms and the living sky (29 December 2026: the pages of prayer and of light may live, too) and their plain form on paper.
+ROOM = re.compile(r'[ \t]*/\* room:start \*/\n.*?/\* room:end \*/\n?', re.S)
+PAPER = re.compile(r'[ \t]*/\* paper:start \*/\n.*?/\* paper:end \*/\n?', re.S)
 # The approved loader, byte for byte. Only the documented switch may read true or false.
 BLOCK = '''
 /* Vigil: decorative light. Set VIGIL_ON to false to switch it off everywhere.
@@ -116,7 +119,7 @@ def colors(text):
 
 # Fail closed: anything not listed here is refused, whatever its spelling.
 CSS_FUNCTIONS = set('''rgba rgb var calc min max clamp minmax repeat linear-gradient radial-gradient repeating-conic-gradient cubic-bezier sepia
-    perspective translate3d rotatex rotatey scale scalex brightness drop-shadow is not has lang nth-child nth-of-type media supports and or attr type'''.split())
+    perspective translate3d rotatex rotatey scale scalex brightness drop-shadow is not has lang nth-child nth-last-child nth-of-type media supports and or attr type'''.split())
 COLOR_NAMES = set('''aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue
     chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki
     darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise
@@ -152,7 +155,7 @@ def css_problems(text):
 
 
 def rules(text):
-    """Every (selector, property, value) in a stylesheet, in lower case and without vendor prefixes, at any depth."""
+    """Every (selector, property, value) in a stylesheet, in lower case, without vendor prefixes and "!important", at any depth."""
     bare = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
     stack, start, found = [], 0, []
     for at, sign in enumerate(bare):
@@ -162,7 +165,7 @@ def rules(text):
         elif sign in ';}':
             name, colon, value = bare[start:at].partition(':')
             if colon and stack:
-                found.append((stack[-1].lower(), re.sub(r'^-(webkit|moz|ms|o)-', '', name.strip().lower()), value.strip().lower()))
+                found.append((stack[-1].lower(), re.sub(r'^-(webkit|moz|ms|o)-', '', name.strip().lower()), re.sub(r'\s*!important$', '', value.strip().lower())))
             start = at + 1
             if sign == '}' and stack:
                 stack.pop()
@@ -209,6 +212,75 @@ def look_problems(look):
     return found
 
 
+# The colors of the painted cave, of the glass that stands in it and of the clouds. They belong to the room alone.
+ROOM_PALETTE = PALETTE | {
+    # The dark of the rock and of the glass on wide screens.
+    '0a0806', '0d0a08', '110d0a', '1e1711', '2e2116',
+    # Bronze: the first button, and the shadow under the light glass.
+    '3c2a16', '5c411d', '7d5c2f',
+    # Gold of the lamp: the button on the glass, the small line, the edges of the glass.
+    'cba75f', 'e6c98d', 'ecd29a', 'ffce84', 'ffd696', 'ffe2aa', 'ffecc8', 'fff0d2',
+    # Ivory: the light glass, the words on the dark one, the clouds and the chapel wall.
+    'ece0cd', 'f3e7d6', 'f6eade', 'f7eee1', 'f7efe2', 'faf3e7', 'fef2dc', 'fef5e7', 'fffaee', 'fffaf0',
+}
+ROOM_FUNCTIONS = {'blur', 'saturate', 'translatey', 'where', 'selector', 'local', 'url', 'image-set'}
+# The still pictures of the two scenes. The first word is what @supports asks with; it loads nothing.
+ROOM_PICTURE = re.compile(r'"a"|/media/(?:prayer|sky)/[a-z-]+\.(?:webp|avif)')
+# The layers that prayer-room.js and living-sky.js add behind the words. They hold no words, so they may come up softly.
+SCENE = re.compile(r'(?:^|[ >])\.(?:prayer-room|living-sky)(?:\.is-lit)?$')
+ROOM_FONTS = r"'cormorant garamond'(?:, 'room title', 'room title android')?, serif|manrope, 'room label', 'room label android', \"segoe ui\", sans-serif"
+ROOM_FACE = {'font-family': r"'room (title|label)( android)?'", 'font-weight': '100 900', 'src': r"local\('[^']+'\)(, local\('[^']+'\))*", 'size-adjust': r'\d+(\.\d+)?%'}
+
+
+def room_look_problems(part):
+    """The room block of styles.css. The picture behind the words may shine and come up softly. The words stay what, where and as they are."""
+    found = [f'color #{v} is not one of the room' for v in sorted(colors(part) - ROOM_PALETTE)]
+    found += [why for why in css_problems(part) if not any(f'uses {name}()' in why for name in ROOM_FUNCTIONS)]
+    bare = re.sub(r'/\*.*?\*/', '', part, flags=re.S)
+    if re.search(r'word-spacing|background-clip\s*:\s*text|text-transform|text-overflow|line-clamp|(?<![-\w])order\s*:|(?:row|column)-reverse|mix-blend|@import|@view-transition', bare):
+        found.append('cuts or reorders words, changes their form or loads something')
+    found += [f'loads something else than its own still pictures: {one}' for one in re.findall(r'url\(([^)]*)\)', bare) if not ROOM_PICTURE.fullmatch(one)]
+    have = rules(part)
+    for selector, prop, value in have:
+        where = f'{prop}: {value} on {selector[-60:]}'
+        if selector == '@font-face': # The faces that hold the place of a title come from the visitor's own computer.
+            if not re.fullmatch(ROOM_FACE.get(prop, '(?!)'), value):
+                found.append(f'a stand-in face loads something or is not named: {where}')
+            continue
+        parts = [p.strip() for p in re.split(r',(?![^()]*\))', selector)]
+        scene, painted = all(SCENE.search(p) for p in parts), all(SCENE.search(p) or DECORATION.search(p) for p in parts)
+        if prop == 'display' and value.startswith('none') or not painted and (prop == 'visibility' or prop == 'opacity' and value != '1' or prop in ('clip', 'clip-path') and value != 'none'):
+            found.append(f'hides or fades words: {where}')
+        if re.fullmatch(r'(font-size|(max-)?(height|width|block-size|inline-size)): 0(?![.\d])\D*', f'{prop}: {value}') and not painted:
+            found.append(f'makes words vanish: {where}')
+        if prop in ('direction', 'unicode-bidi', 'writing-mode') or prop == 'font' and not (painted and re.fullmatch(r"700 1px 'room (title|label)'", value)):
+            found.append(f'changes how words run: {where}')
+        # The small line stands closer on phones than anywhere else on the site; no other letters are moved.
+        if prop == 'letter-spacing' and not (value == '.045em' and all(p.endswith('.kicker') for p in parts)):
+            found.append(f'moves letters apart: {where}')
+        if prop == 'font-family' and not re.fullmatch(ROOM_FONTS, value):
+            found.append(f'uses a font other than the two of the site: {where}')
+        # One unseen letter asks early for the stand-in face. It is never shown.
+        if prop == 'content' and value != '""' and not (value == '"a"' and painted and (selector, 'visibility', 'hidden') in have):
+            found.append(f'adds words through content: {where}')
+        if prop.startswith(('animation', 'transition')) and value != 'none' and not (scene and (prop, value) == ('transition', 'opacity .9s')):
+            found.append(f'moves something else than the picture behind the words: {where}')
+    return found
+
+
+# On paper the scenes are gone and the words are black on white. Nothing else may be said about paper there.
+ON_PAPER = re.compile(r'background: none|color: #000|(text|box)-shadow: none|display: block|overflow: visible|min-height: 0|margin-block: [.\d]+rem [.\d]+rem|padding: 0')
+
+
+def paper_look_problems(part):
+    found = [] if re.fullmatch(r'\s*@media print\s*\{(?:[^{}]|\{[^{}]*\})*\}\s*', re.sub(r'/\*.*?\*/', '', part, flags=re.S)) else ['reaches more than paper']
+    for selector, prop, value in rules(part):
+        gone = prop == 'display' and value == 'none' and all(DECORATION.search(p.strip()) for p in re.split(r',(?![^()]*\))', selector))
+        if not gone and not ON_PAPER.fullmatch(f'{prop}: {value}'):
+            found.append(f'does more than make a sheet plain: {prop}: {value} on {selector[-60:]}')
+    return found
+
+
 # What the menu may do besides the rules for everybody: glass, and the safe edges of a telephone.
 MENU_FUNCTIONS = {'blur', 'saturate', 'env', 'inset', 'rotate', 'fit-content'}
 # nav.js gives the header the name sc-bar. The marks on <html> alone may not restyle a page.
@@ -229,6 +301,8 @@ HIDDEN_IN_LINE = (
     (r'\.sc-menu-(tiles|face|view)', 'the form for the other size of window'),
     (r'\.enc-language|\.launch-english-qualifier', 'said again beside it, and kept for those who listen'),
 )
+# Nobody can press a menu on paper. There the header shows the name of the site alone.
+NAME_ON_PAPER = '.topbar > .nav > :not(.brand, :has(.brand))'
 # The rules that open what is closed. Without one of them the links would be lost.
 MUST_OPEN = (
     (r'^\.sc-menu-open #sc-bar\S* \.sc-menu-sheet$', 'visibility', 'visible'),
@@ -287,7 +361,7 @@ def hidden_problems(part):
                 if not any(re.search(rf'(^|[ >*]|(?<=\w))({name})$', whole) for name, _ in HIDDEN_IN_LINE):
                     found.append(f'hides something that no list names: {prop}: {value} on {whole[-70:]}')
     for selector, prop, value in rules(paper):
-        if prop == 'display' and value == 'none' and not all(re.fullmatch(r'\.sc-menu-\w+', s.strip()) for s in re.sub(r'^\.topbar :is\((.*)\)$', r'\1', selector).split(',')):
+        if prop == 'display' and value == 'none' and selector != NAME_ON_PAPER and not all(re.fullmatch(r'\.sc-menu-\w+', s.strip()) for s in re.sub(r'^\.topbar :is\((.*)\)$', r'\1', selector).split(',')):
             found.append(f'hides more than the menu on paper: {selector[:60]}')
     return found
 
@@ -418,7 +492,16 @@ def lasting(root):
     menu = MENU.findall(look)
     if len(menu) != 1 or look.count('menu:start') != 1:
         problems.append('styles.css: the menu block is missing or not alone')
-    problems += [f'styles.css design block: {why}' for why in look_problems(MENU.sub('', look))]
+    room, paper = ROOM.findall(look), PAPER.findall(look)
+    if len(room) != 1 or look.count('room:start') != 1 or len(paper) != 1 or look.count('paper:start') != 1:
+        problems.append('styles.css: the room block or the paper block is missing or not alone')
+    problems += [f'styles.css design block: {why}' for why in look_problems(PAPER.sub('', ROOM.sub('', MENU.sub('', look))))]
+    problems += [f'styles.css room block: {why}' for part in room for why in room_look_problems(part)]
+    problems += [f'styles.css paper block: {why}' for part in paper for why in paper_look_problems(part)]
+    for picture in sorted(set(re.findall(r'url\((/media/[^)]*)\)', ''.join(room)))):
+        data = (root / picture[1:]).read_bytes() if (root / picture[1:]).is_file() else b''
+        if data[8:12] != b'WEBP' and data[4:12] != b'ftypavif' or b'ANIM' in data[:64]:
+            problems.append(f'styles.css room block: {picture} is not a still picture')
     problems += [f'styles.css menu block: {why}' for part in menu for why in menu_look_problems(part)]
     problems += [f'styles.css menu block: {why}' for part in menu for why in opening_problems(part)]
     problems += [f'nav.js menu: {why}' for part in MENU.findall(nav) for why in script_problems(part)]

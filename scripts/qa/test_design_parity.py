@@ -48,6 +48,31 @@ class LastingRulesTest(unittest.TestCase):
                      'body > nav.cta-row { position: relative; z-index: 1; }', '.floating-audio { max-block-size: calc(100dvh - 92px); overflow: hidden auto; overscroll-behavior: contain; }'):
             self.assertEqual(guard.menu_look_problems(rule), [], rule)
 
+    def test_the_room_may_shine_and_its_words_stay(self):
+        for rule in ('main p { color: #12ab34; }', 'main p { color: red; }', '> h1 { color: hsl(20 50% 50%); }', '> h1 { opacity: .4; }', '> h1, > .prayer-room { opacity: 0; }', '> h1 { visibility: hidden; }', '> p { display: none; }', '> p { display: none !important; }',
+                     '> p { font-size: 0; }', '> p { max-height: 0; }', '> p { clip-path: inset(50%); }', '> h1 { direction: rtl; }', '> h1 { font: 700 1px \'Room Title\'; }', '> h1 { font-family: Arial; }', '> p { text-transform: none; }', '> p { letter-spacing: .045em; }', '> .kicker { letter-spacing: .2em; }',
+                     '> h1::after { content: "a"; }', '> h1::after { content: "b"; visibility: hidden; }', '> h1 { transition: opacity .9s; }', '> .prayer-room { transition: opacity 4s; }', '> .prayer-room { animation: a 1s infinite; }', '> .prayer-room, > h1 { transition: opacity .9s; }',
+                     '&::after { background: url(https://x.example/a.webp); }', '&::after { background: url(/media/news/a.webp); }', '&::after { background: url(/media/sky/a.gif); }', "@font-face { font-family: 'Room Title'; src: url(/fonts/a.woff2); }", "@font-face { font-family: 'Other'; src: local('Arial'); }", '@import "a.css";'):
+            self.assertTrue(guard.room_look_problems(rule), rule)
+        for rule in ('> .prayer-room { opacity: 0; transition: opacity .9s; }', '> .living-sky.is-lit { opacity: 1; }', '> h1::after { content: "a"; position: absolute; visibility: hidden; font: 700 1px \'Room Title\'; }', '> .kicker { letter-spacing: .045em; color: #e6c98d; }',
+                     '&::after { --first: url(/media/prayer/first-tall.webp); }', "@font-face { font-family: 'Room Label Android'; font-weight: 100 900; src: local('Roboto-Bold'), local('Roboto'); }", '&::before { backdrop-filter: blur(16px) saturate(1.25); }'):
+            self.assertEqual(guard.room_look_problems(rule), [], rule)
+
+    def test_the_colors_and_pictures_of_the_room_stay_in_the_room(self):
+        for rule in ('main p { color: #e6c98d; }', 'main { background: url(/media/prayer/first-tall.webp); }', 'main > .prayer-room { transition: opacity .9s; }'):
+            self.assertTrue(guard.look_problems(rule), rule)
+        look = (ROOT / 'styles.css').read_text()
+        for name in ('room', 'paper'):
+            for mark in ('start', 'end'):
+                self.assertEqual(look.count(f'/* {name}:{mark} */\n'), 1, f'{name}:{mark}')
+
+    def test_paper_is_only_made_plain(self):
+        for rule in ('main p { color: #000; }', '@media screen { main p { color: #000; } }', '@media print { main p { display: none; } }', '@media print { main p { display: none !important; } }', '@media print { main p { color: #fff7e3; } }', '@media print { main p { font-size: 1px; } }', '@media print { main p { color: #000; } } main p { color: #000; }'):
+            self.assertTrue(guard.paper_look_problems(rule), rule)
+        self.assertEqual(guard.paper_look_problems('@media print { main > .hero::after, main > .hero > [data-sc-vigil] { display: none !important; } main p { color: #000 !important; background: none !important; } }'), [])
+        self.assertTrue(guard.menu_look_problems('@media print { .topbar .links { display: none !important; } }'))
+        self.assertEqual(guard.menu_look_problems('@media print { ' + guard.NAME_ON_PAPER + ' { display: none !important; } }'), [])
+
     def test_what_the_closed_line_hides_must_open_again(self):
         menu = guard.MENU.findall((ROOT / 'styles.css').read_text())[0]
         self.assertEqual(guard.opening_problems(menu), [])

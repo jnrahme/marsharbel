@@ -3702,6 +3702,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 html[dir="rtl"] > body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero { --sun-x: 18%; --beam: 248deg; }
 /* Each family has its own sky. Prayer: one still shaft from above that falls on the words. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(.prayer-page, :has(> .section > .prayer-grid)) > .hero { --light: linear-gradient(90deg, rgba(255, 247, 227, 0) 22%, rgba(255, 247, 227, .5) 40%, rgba(255, 247, 227, .85) 50%, rgba(255, 247, 227, .5) 60%, rgba(255, 247, 227, 0) 78%), radial-gradient(calc(var(--sun) * 44) calc(var(--sun) * 26) at 50% -6%, #fff7e3 20%, rgba(255, 247, 227, .7) 44%, rgba(255, 247, 227, 0) 80%); }
+/* room:start */
 /* Until the letters of the title and of the small line above it have come, others of the same width stand in for them: Times and Arial, on Android Noto Serif and Roboto.
    The bold cuts by name: browsers do not agree on what to make of the plain ones. The sizes belong to the columns of the prayer rooms below. */
 @font-face { font-family: 'Room Title'; font-weight: 100 900; src: local('TimesNewRomanPS-BoldMT'), local('Times New Roman Bold'), local('LiberationSerif-Bold'), local('Liberation Serif Bold'), local('Tinos Bold'), local('Times New Roman'), local('Liberation Serif'); size-adjust: 91%; }
@@ -3908,6 +3909,7 @@ main :is(.mini-section, .mini-item, .mini-item > *) { min-inline-size: 0; overfl
   }
 }
 }
+/* room:end */
 /* The saints: wide rings of light, as around an icon. */
 body:is(.is-saints-shelf, .is-saint-page, :has(> main.portrait-cards)):not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero { --light: radial-gradient(circle at var(--sun-x) 0%, #fff7e3 calc(var(--sun) * 5), rgba(255, 247, 227, .7) calc(var(--sun) * 11), rgba(255, 247, 227, .3) calc(var(--sun) * 19), rgba(255, 247, 227, .85) calc(var(--sun) * 19.5) calc(var(--sun) * 19.8), rgba(255, 247, 227, .25) calc(var(--sun) * 20.6), rgba(255, 247, 227, .1) calc(var(--sun) * 31), rgba(255, 247, 227, .7) calc(var(--sun) * 31.6) calc(var(--sun) * 31.8), rgba(255, 247, 227, 0) calc(var(--sun) * 34)); }
 /* History: broad slanting beams, as through a chapel window. */
@@ -4708,15 +4710,19 @@ html > body.is-story-page .footer a { color: #d4b58e; }
 @media print {
   .topbar { position: static !important; transform: none !important; transition: none !important; } /* A header that floats would lie on the words of the sheet where the reader stopped. */
   .topbar > .nav > :not(.brand, :has(.brand)) { display: none !important; } /* Nobody can press a menu on paper, and on a phone it filled the first sheet. */
+  .topbar :is(.sc-menu-btn, .sc-menu-begin, .sc-menu-tote, .sc-menu-tiles, .sc-menu-view, .sc-menu-go, .sc-menu-face, .sc-menu-tongue, .sc-menu-short, .sc-menu-icon) { display: none; }
+  .topbar :is(.sc-menu-tools, .sc-menu-sheet, .sc-menu-end) { display: contents; }
+}
+/* menu:end */
+/* paper:start */
+@media print {
   /* The scene stays on the screen. On paper these pages are plain: black words on white, and the opening may go on over a sheet's end. The home page and the store have their own paper. */
   html:has(> body:not(.layout-open, .store-page) > main.site-shell), html:has(> body:not(.layout-open, .store-page) > main.site-shell) :not(img, svg, svg *) { background: none !important; color: #000 !important; text-shadow: none !important; box-shadow: none !important; }
   body:not(.layout-open, .store-page) > main.site-shell > .hero { display: block !important; overflow: visible !important; min-height: 0 !important; }
   body:not(.layout-open, .store-page) > main.site-shell > .hero::before, body:not(.layout-open, .store-page) > main.site-shell > .hero::after, main > .hero > [data-sc-vigil] { display: none !important; }
   body:not(.layout-open, .store-page) > main.site-shell > .hero > h1 { margin-block: .5rem 1rem !important; padding: 0 !important; }
-  .topbar :is(.sc-menu-btn, .sc-menu-begin, .sc-menu-tote, .sc-menu-tiles, .sc-menu-view, .sc-menu-go, .sc-menu-face, .sc-menu-tongue, .sc-menu-short, .sc-menu-icon) { display: none; }
-  .topbar :is(.sc-menu-tools, .sc-menu-sheet, .sc-menu-end) { display: contents; }
 }
-/* menu:end */
+/* paper:end */
 @media screen {
 /* The online tour of Annaya opens in the same light. Its five large photographs keep their dark frames. */
 body:has(> main.site-shell > .annaya-tour-hero) > main.site-shell { overflow: visible; }

@@ -624,3 +624,10 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - Firefox asks for no second face while the first is on its way. An unseen letter in the stand-in face (`h1::after`) makes it ask early. Known and left: on the very first page after its start Firefox looks through the names of all faces of the computer; about 1.1 seconds later it lays the title out once more, in plain Times, until the real letters are there. Compare a freshly started browser with a warm one before you blame a rule of the page.
 - The page grows no wider than 1180 px, however large the letters are. A column in per cent of it becomes the edge again on wide screens with letters of 20 px. There, too, the title gives way (`--wall`).
 - After a resize in one page wait for two animation frames before measuring: Chromium counts the rules of the new width only from the next picture on.
+
+## New looks need their own marked part in styles.css (2026-12-30)
+
+- Mistake: the styles of the prayer rooms and of the living sky stood in the design block, and their paper rules in the menu block. Both blocks have strict rules of their own. `scripts/qa/test_design_parity.py` refused it, but GitHub does not run that test, so it came up only in the last check by hand.
+- Rule: after every change to `styles.css` run `python3 -m unittest test_design_parity` in `scripts/qa`. It takes a second.
+- Rule: a new scene gets its own marked part (`room:start` to `room:end`, `paper:start` to `paper:end`) with its own colors, functions and pictures in `check_design_parity.py`, and a test that breaks each rule on purpose. Do not widen the rules of the block that happens to be nearby.
+- `!important` counted as another value and slipped through the rule about hidden links. The guard now reads values without it.
