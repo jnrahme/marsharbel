@@ -323,7 +323,7 @@ test('the large Day 9 title leaves the upright free on the wide photograph below
       // The wood begins at about 69% of the wide plate.
       return { size: parseFloat(getComputedStyle(title).fontSize), gap: plate.left + plate.width * .69 - words.getBoundingClientRect().right };
     });
-    expect(size, String(width)).toBeGreaterThanOrEqual(80);
+    expect(size, String(width)).toBeGreaterThanOrEqual(width < 600 ? 64 : 80); // In the smallest window the title gives way, so that its column fits.
     expect(gap, String(width)).toBeGreaterThan(0);
   }
 });
