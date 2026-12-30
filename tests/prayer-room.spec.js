@@ -773,7 +773,7 @@ test('Arabic titles and small lines stand in the Arabic letters of the site, not
 });
 test('no Arabic title and no Arabic small line has another number of lines while its letters are on their way', async ({}, info) => {
   test.skip(info.project.name !== 'phone', 'the columns are the same everywhere'); test.setTimeout(120_000); const css = readFileSync(at('styles.css'), 'utf8'), bad = []; let seen = 0;
-  const columns = [...new Set([...css.matchAll(/:root:lang\(ar\) & > h1 \{[^}]*--fit: ([\d.]+)/g)].map(m => +m[1]))], small = [10.345, +/:root:lang\(ar\) & \{ max-inline-size: ([\d.]+)em/.exec(css)[1]]; expect(columns).toHaveLength(2);
+  const columns = [...new Set([...css.matchAll(/:root:lang\(ar\) & > h1 \{[^}]*--fit: ([\d.]+)/g)].map(m => +m[1]))], small = [10.345, +/:root:lang\(ar\) & \{ max-inline-size: ([\d.]+)em/.exec(css)[1]]; expect(columns).toHaveLength(3);
   const { viewport, deviceScaleFactor, isMobile, hasTouch, userAgent, baseURL } = info.project.use, browser = await chromium.launch({ args: ['--font-render-hinting=none'] }), page = await browser.newPage({ viewport, deviceScaleFactor, isMobile, hasTouch, userAgent, baseURL: baseURL || process.env.BASE_URL, serviceWorkers: 'block' });
   await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname) || /\.(mp4|webm|mp3|js)$/.test(url.pathname), r => r.abort()); await arabicLetters(page); await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const route of ARABIC) {

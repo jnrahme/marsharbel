@@ -3806,6 +3806,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
       > .hero-figure:has(+ .cta-row) { margin-block-end: .5rem; }
     }
     @media (width < 31.85em) and (min-aspect-ratio: 1 / 1) { --see: 43vw; @media (width < 25em) { --see: 54vw; } } /* A small window on its side, or large letters: the picture stands below the title, not beside it. */
+    @media (width < 22.1em) { :root:lang(ar) & > h1 { --fit: 7.33; } }
     @media (width < 19.83em), (width < 21.25em) and (min-aspect-ratio: 1 / 1) { > h1 { --fit: 6.594; } :root:lang(de) & > h1 { --fit: 7.035; } /* German words are longer. */
       :root:lang(ar) & > h1 { --fit: 6.78; }
     }
