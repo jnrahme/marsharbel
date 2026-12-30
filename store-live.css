@@ -38,10 +38,10 @@
   .candle-niche { animation: candle-struck 1.7s ease-out; }
   .candle-jar { animation: candle-turn 1.25s cubic-bezier(.2, .75, .25, 1), candle-breath 5.3s ease-in-out 1.25s infinite; }
   .candle-shelf figcaption { animation: candle-words .9s ease-out .15s backwards; }
-  /* The pieces arrive with the page. */
+  /* The pieces arrive with the page. Far from them the shirt rack keeps its very pixels. */
   @supports (animation-timeline: view()) {
-    .cards > .card { animation: card-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-    .cards .frame img:not(.other) { animation: card-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+    .is-near > .card { animation: card-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .is-near .frame img:not(.other) { animation: card-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
   }
 }
 @property --ray { syntax: '<angle>'; inherits: false; initial-value: -1deg; }

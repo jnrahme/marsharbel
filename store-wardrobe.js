@@ -867,20 +867,23 @@ void main(){
         if (!offered) return;
         const g = items[i];
         if (g.next?.key === offered) change(g);
-        if (zoomed) { Object.assign(cam, go, { vx: 0, vy: 0, vz: 0 }); apart = 0; }
+        // From the small cap to a larger piece the eye steps back first, a little too far, and comes near again.
+        const far = by && go.z > cam.z * 1.08;
+        if (zoomed || far) { Object.assign(cam, go, { z: go.z * (far ? 1.05 : 1), vx: 0, vy: 0, vz: 0 }); apart = 0; }
         if (by || abs(turnAt - want) > .29) {
           turnAt = want - sign(by || want - turnAt) * .29; turnV = 0;
           for (const item of items) if (item.net) { hang(item); pose(item); }
         }
         g.fade = 0;
       },
-      face(i, back) {
+      face(i, back, unseen) { // Behind the photo of the model a piece turns at once.
         const g = items[i], to = back ? 1 : 0;
-        if (g.face === to) return;
+        if (g.face === to && !unseen) return;
         g.face = to;
-        if (!g.art.every(Boolean)) {
+        if (unseen || !g.art.every(Boolean)) {
           g.spin = to * PI; g.spinV = 0; g.goal = undefined;
           if (g.kind) { hang(g); settle(g); }
+          if (unseen) { gust = time; pull = 0; }
         } else {
           g.from = g.spin; g.start = time;
           g.goal = (g.goal ?? round(g.spin / PI) * PI) + PI;
@@ -1004,13 +1007,13 @@ void main(){
     }
     async function follow() {
       const { piece, pattern, view } = now(), here = garden ? designs.indexOf(pattern) : kinds.indexOf(piece), fresh = garden ? piece !== was.piece : pattern !== was.pattern, first = !was.piece;
-      if (was.view === 'model' && view !== 'model') photo();
+      const unseen = was.view === 'model' && view !== 'model';
       const key = offer && !offer.hidden ? piece + '/' + pattern : null;
       const changed = piece !== was.piece || pattern !== was.pattern || key !== was.key;
       was = { piece, pattern, view, key };
       api.choose(here, key);
       section.classList.toggle('is-photo', view === 'model' && !calm.matches && !paper.matches);
-      api.face(here, view !== 'model' && !!side(piece, pattern, view)); close();
+      api.face(here, view !== 'model' && !!side(piece, pattern, view), unseen); close();
       // Never present the old canvas beside a new price. Until its texture is
       // decoded the selected source photo covers the empty central position.
       if (key && changed && !first) api.paint();
@@ -1093,6 +1096,7 @@ void main(){
   }
   if (navigator.connection?.saveData) return;
   const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=5' });
+  if (catalog) new IntersectionObserver(l => catalog.classList.toggle('is-near', l.at(-1).isIntersecting), { rootMargin: '1500px' }).observe(catalog);
   sheet.onload = () => document.querySelectorAll('.store-page .collection').forEach(section => {
     const pending = new AbortController();
     let close = section.contains(document.querySelector(':target'));
