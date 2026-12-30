@@ -71,6 +71,12 @@
       const outside = tip + fall * dy + .009 * reach;
       loose = ease(-.018, .022, x - seam) * ease(-.035, .08, v - pivot);
       w = mix(body, inside + (outside - inside) * max(0, x - seam) / width, loose);
+      // A short, loose sleeve falls over the side seam, closing the deep notch
+      // in the flat cut. Keep the tucked edge clear of the printed chest.
+      if (under < .5) {
+        const tuck = bell((v - under - .035) / .063) * ease(pit - .064, pit, x);
+        w += tuck * (.016 - .039 * loose * (1 - arm));
+      }
       const a = Math.atan(slope) - Math.atan(fall);
       const sleeve = ease(pit - .046, pit + .02, x) * ease(pivot - .04, pivot + .09, v);
       const end = 1 - ease(under + .033, under + .145, v) * (1 - ease(pit + .006, pit + .040, x));
@@ -261,7 +267,7 @@ vec3 turn(vec3 a){
 void main(){
   kind=m;local=p;vp=turn(p)*uBend.y+uAt.xyz;vn=turn(n);
   if(m==6.){
-    vec3 end=uAt.xyz+turn(vec3(0.,-.073,-.021));
+    vec3 end=uAt.xyz+turn(vec3(0.,-.073,-.021))*uBend.y;
     vp=mix(vec3(uAt.x,-.05,-.087),end,p.y)+vec3(p.x,0.,p.z);
     kind=1.;
   }
@@ -346,8 +352,8 @@ void main(){
 }`];
 
     let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, cast, box = null, frame_ = { x: 0, y: 0, w: 300, h: 300 }, keep = [0, 1e5, 1e5, 1], words = { left: 0, right: 1e5, top: 0 }, fine = 1, busy = false, tick = 0, was = 0, time = 0, awake = 0, gust = -9, wave = 0, span = 1;
-    const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }; let detail, near = 0, F = 1000, spacing = .527, turnAt = 0, turnV = 0, want = 0, waits = true, apart = 0;
-    const items = Array.from({ length: N }, (_, i) => ({ i, kind: null, key: '', art: [null, null], net: null, yaw: 0, spin: 0, spinV: 0, lean: 0, leanV: 0, face: 0, swap: 0, lift: 0, hx: 0, hy: 0, hz: 0, flat: 1, scale: 1, fade: 0, seed: i * 2.399 }));
+    const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }; let detail, near = 0, F = 1000, spacing = .527, turnAt = 0, turnV = 0, want = 0, pull = 0, waits = true, apart = 0;
+    const items = Array.from({ length: N }, (_, i) => ({ i, kind: null, key: '', art: [null, null], net: null, yaw: 0, spin: 0, spinV: 0, lean: 0, tail: 0, twist: 0, tug: 0, leanV: 0, face: 0, swap: 0, lift: 0, hx: 0, hy: 0, hz: 0, flat: 1, scale: 1, fade: 0, seed: i * 2.399 }));
 
     const ahead = () => ((round(want) % N) + N) % N;
 
@@ -489,7 +495,7 @@ void main(){
               { m: 2, path: [[x, -.112, .031, .004, 4], [x, -.12, .031, .004, 4]] }];
           })
         ]);
-        M.caps = tubes([{ m: 1, path: [[0, -.058, -.015, .006], [0, -.15, -.015, .007], [0, -.161, 0, .008], [0, -.148, .032, .008], [0, -.137, .033, .012], [0, -.133, .033, 0]] }]);
+        M.caps = tubes([{ m: 1, path: [[0, -.058, -.015, .006], [0, -.138, -.019, .007], [0, -.151, -.008, .008], [0, -.135, -.004, .008], [0, -.129, -.005, .009], [0, -.126, -.005, 0]] }]);
       }
       T.grain = texture(3, cloud(192), { inner: gl.R8, form: gl.RED, w: 192, h: 192, wrap: gl.REPEAT });
       T.leaf = texture(7, garden ? leaves() : new Uint8Array(4), { w: 1, h: 1 });
@@ -544,65 +550,104 @@ void main(){
     }
     function fit(g) {
       const n = g.net = nets[g.kind]; if (!n) return;
-      g.p = new Float32Array(n.n * 4); g.o = new Float32Array(n.n * 3); if (g.tex) gl.deleteTexture(g.tex); g.tex = texture(5, g.p, { inner: gl.RGBA32F, form: gl.RGBA, type: gl.FLOAT, w: n.nx, h: n.ny, mips: false, near: true });
+      g.body = new Float32Array(n.n * 4); g.p = new Float32Array(n.n * 4); g.o = new Float32Array(n.n * 3); if (g.tex) gl.deleteTexture(g.tex); g.tex = texture(5, g.p, { inner: gl.RGBA32F, form: gl.RGBA, type: gl.FLOAT, w: n.nx, h: n.ny, mips: false, near: true });
       hang(g); settle(g);
     }
     const spring = (o, x, v, to, hz, damp, dt) => { const w = 2 * PI * hz; o[v] += (w * w * (to - o[x]) - 2 * damp * w * o[v]) * dt; o[x] += o[v] * dt; };
     const bent = d => ((d % N) + N * 1.5) % N - N / 2; // The shorter way round.
+    const lineY = x => .056 * x * x + wave * (1 - x * x) * cos(3 * x);
     function hang(g) {
       const d = bent(g.i - turnAt), far = abs(d), edge = ease(0, 1, far);
       const change = .51 * sin(PI * g.swap) ** 2 * (1 - edge);
-      if (garden) {
-        const step = min(spacing, span - .074);
-        g.hx = step * d; g.hz = -.081 * edge;
-        const x = clamp(g.hx / span, -1, 1);
-        g.hy = .056 * x * x + wave * (1 - x * x) * cos(3 * x);
-        g.scale = 1 - .355 * edge;
-        g.yaw = g.spin + change + .10 * clamp(d, -1, 1);
-      } else {
-        // The selected hanger comes forward. The others bunch up edge-on behind it.
-        g.hx = sign(d) * (spacing * min(1, far) + .135 * max(0, far - 1));
-        g.hz = -.225 * edge - .052 * max(0, far - 1); g.hy = 0;
-        g.yaw = g.spin + change + sign(d) * (g.kind === 'caps' ? .72 : g.kind === 'pants' ? .94 : 1.125) * edge;
-      }
       g.edge = edge;
-      g.visible = garden ? ease(1.57, 1.03, far) : ease(N / 2, N / 2 - .46, far);
+      // The next hanger enters from beyond the frame, never through another garment.
+      g.visible = ease(1.49, 1.04, far);
+      if (garden) {
+        g.hx = min(spacing, span - .074) * d;
+        g.scale = 1 - .355 * edge;
+        g.yaw = g.spin + change;
+        // Use the chord between the actual two bites of the pegs, even on the reverse.
+        const x = clamp(g.hx / span, -1, 1), k = KINDS[g.kind];
+        const r = k.peg * k.size * g.scale, step = r * cos(g.yaw) / span;
+        const a = lineY(x - step), b = lineY(x + step);
+        g.hy = lineY(x);
+        g.rise = (a + b) / 2 - g.hy;
+        g.tilt = Math.atan((b - a) / (2 * r));
+      } else {
+        g.hx = spacing * d;
+        g.hz = -.165 * edge;
+        g.scale = 1 - .307 * edge;
+        g.yaw = g.spin + change - sign(d) * .59 * edge;
+      }
     }
 
-    function settle(g) {
-      const n = g.net; if (!n) return; const c = cos(g.yaw), s = sin(g.yaw), la = cos(g.lean), lb = sin(g.lean);
-      for (let i = 0; i < n.n; i++) { const X = n.rest[i * 2], Y = n.rest[i * 2 + 1], x = X * la - Y * lb, y = X * lb * (garden ? ease(.026, .23, -Y) : 1) + Y * la; g.p[i * 4] = g.o[i * 3] = g.hx + x * c + n.depth[i] * s; g.p[i * 4 + 1] = g.o[i * 3 + 1] = g.hy + y; g.p[i * 4 + 2] = g.o[i * 3 + 2] = g.hz - x * s + n.depth[i] * c; }
+    // The solver works in the moving frame of the fastening. Transport the two
+    // plies together before projecting them so a fast turn cannot twist the snaps
+    // into a point. Bending and torsion travel from the shoulders down each row.
+    function pose(g) {
+      const n = g.net, p = g.p, body = g.body;
+      for (let j = 0; j < n.ny; j++) {
+        const row = j * n.nx, t = n.low[row + (n.nx >> 1)];
+        const free = ease(.075, .99, t);
+        const roll = mix(g.lean, g.tail, free), yaw = g.yaw - g.twist * free;
+        const a = garden ? mix(g.tilt, roll, ease(.048, .34, t)) : roll;
+        const c = cos(yaw), s = sin(yaw), ca = cos(a), sa = sin(a);
+        const lift = garden ? g.rise / g.scale * (1 - ease(.052, .22, t)) : 0;
+        for (let i = row; i < row + n.nx; i++) {
+          const b = i * 4, X = body[b], Y = body[b + 1], Z = body[b + 2];
+          const x = X * ca - Y * sa;
+          p[b] = g.hx + x * c + Z * s;
+          p[b + 1] = g.hy + lift + X * sa + Y * ca;
+          p[b + 2] = g.hz - x * s + Z * c;
+        }
+      }
       g.fresh = true;
     }
-    function swing(g, dt, times, dx, dz) {
-      // Carry most of the turn with the hook. Only the residual motion loads the hem.
-      const n = g.net, k = KINDS[g.kind], p = g.p, o = g.o, c = cos(g.yaw), s = sin(g.yaw), la = cos(g.lean), lb = sin(g.lean), keep = exp(-dt * (6.7 + sin(g.seed))), carry = .79 + .12 * k.heavy, hem = 40 + 47 * k.heavy + 8 * cos(g.seed), d2 = dt * dt, G = 8.6;
-      const air = 3.1 * (1.15 - k.heavy), wind = g.wind, wx = wind * (.7 + .4 * sin(time * 1.7 + g.seed)), wz = wind * (garden ? -(1.5 + 1.1 * sin(time * 2.3 + g.seed)) : .9 * sin(time * 1.1 + g.seed * 2) + .5);
+    function settle(g) {
+      const n = g.net;
+      if (!n) return;
       for (let i = 0; i < n.n; i++) {
-        if (!n.live[i]) continue; const a = i * 4, b = i * 3, X = n.rest[i * 2], Y = n.rest[i * 2 + 1], x = X * la - Y * lb, y = X * lb * (garden ? ease(.026, .23, -Y) : 1) + Y * la, tx = g.hx + x * c + n.depth[i] * s, ty = g.hy + y, tz = g.hz - x * s + n.depth[i] * c;
-        if (n.held[i]) { o[b] = p[a]; o[b + 1] = p[a + 1]; o[b + 2] = p[a + 2]; p[a] = tx; p[a + 1] = ty; p[a + 2] = tz; continue; }
-        const vx = (p[a] - o[b]) * keep, vy = (p[a + 1] - o[b + 1]) * keep, vz = (p[a + 2] - o[b + 2]) * keep, l = n.low[i], pull = mix(530, hem, max(n.free[i] * .82, ease(.22, .90, l)));
-        const ripple = sin(X * 9 + Y * 7 + time * 4.3 + g.seed) * wind * (garden ? 2.6 : 1.1) * l, fx = wx * l * .8 + (ripple * s), fz = wz * l + ripple * c, vn = (vx * s + vz * c) / dt; // Air holds what moves broadside.
-        p[a] += dx * carry; p[a + 2] += dz * carry;
+        g.body[i * 4] = g.o[i * 3] = n.rest[i * 2];
+        g.body[i * 4 + 1] = g.o[i * 3 + 1] = n.rest[i * 2 + 1];
+        g.body[i * 4 + 2] = g.o[i * 3 + 2] = n.depth[i];
+      }
+      pose(g);
+    }
+    function swing(g, dt, times) {
+      const n = g.net, k = KINDS[g.kind], p = g.body, o = g.o;
+      const keep = exp(-dt * (13.2 + k.heavy)), d2 = dt * dt;
+      const c = cos(g.yaw), s = sin(g.yaw);
+      for (let i = 0; i < n.n; i++) {
+        if (!n.live[i] || n.held[i]) continue;
+        const a = i * 4, b = i * 3, X = n.rest[i * 2], Y = n.rest[i * 2 + 1];
+        const vx = (p[a] - o[b]) * keep, vy = (p[a + 1] - o[b + 1]) * keep, vz = (p[a + 2] - o[b + 2]) * keep;
+        const l = n.low[i], pull = mix(490, 96 + 63 * k.heavy, max(n.free[i], ease(.22, .91, l)));
+        const wind = g.wind * l * (1.28 - k.heavy);
+        const ripple = sin(X * 12 + Y * 6 + time * 3.8 + g.seed) * wind;
         o[b] = p[a]; o[b + 1] = p[a + 1]; o[b + 2] = p[a + 2];
         const h = g.hand;
         if (h) {
-          const dx = p[a] - h.x, dy = p[a + 1] - h.y, push = exp(-(dx * dx + dy * dy) / .018) * l * d2;
-          p[a] += h.fx * push; p[a + 1] -= h.fy * push; p[a + 2] -= h.fz * push;
+          const dx = g.p[a] - h.x, dy = g.p[a + 1] - h.y, push = exp(-(dx * dx + dy * dy) / .018) * l * d2;
+          p[a] += (h.fx * c + h.fz * s) * push; p[a + 1] -= h.fy * push; p[a + 2] += (h.fx * s - h.fz * c) * push;
         }
-        p[a] += vx + ((tx - p[a]) * pull + fx - air * vn * s * .35) * d2; p[a + 1] += vy + ((ty - p[a + 1]) * pull * .8 - G * .12) * d2; p[a + 2] += vz + ((tz - p[a + 2]) * pull + fz - air * vn * c * .35) * d2;
+        p[a] += vx + ((X - p[a]) * pull + .6 * wind) * d2;
+        p[a + 1] += vy + ((Y - p[a + 1]) * pull - abs(wind) * .24) * d2;
+        p[a + 2] += vz + ((n.depth[i] - p[a + 2]) * pull + 2.4 * ripple - wind) * d2;
       }
       const { A, B, L: len, WA, WB, T: all } = n;
       for (let r = 0; r < times; r++) for (let t = 0; t < all; t++) {
         const a = A[t] * 4, b = B[t] * 4, x = p[b] - p[a], y = p[b + 1] - p[a + 1], z = p[b + 2] - p[a + 2], q = len[t], f = q / (x * x + y * y + z * z + q) - .5, u = f * WA[t], v = f * WB[t];
         p[a] -= x * u; p[a + 1] -= y * u; p[a + 2] -= z * u; p[b] += x * v; p[b + 1] += y * v; p[b + 2] += z * v;
       }
-      g.fresh = true;
+      pose(g);
     }
     function ghosts(g) {
       const h = g.net.ghosts, p = g.p;
       for (let i = 0; i < h.length; i += 7) { const me = h[i + 6] * 4; for (let c = 0; c < 3; c++) { let v = 0; for (let k = 0; k < 6; k += 2) v += 2 * p[h[i + k] * 4 + c] - p[h[i + k + 1] * 4 + c]; p[me + c] = v / 3; } }
     }
+    // One loading and release. A 180 ms delay at the hem gives roughly four
+    // degrees of lag at peak velocity and a quiet end after 1.4 seconds.
+    const pulse = t => ease(0, .38, t) * (1 - ease(.315, 1.215, t));
     function step(dt) {
       time += dt;
       const quiet = still() || !awake;
@@ -610,15 +655,15 @@ void main(){
         turnAt = want; turnV = wave = 0; apart = near ? 1 : 0;
         Object.assign(cam, go, { vx: 0, vy: 0, vz: 0 });
       } else {
-        const w = 2 * PI * (garden ? .82 : 1.02), d = garden ? .81 : .73;
+        const w = 2 * PI * (garden ? 1.07 : 1.26), d = .986;
         turnV += (w * w * (want - turnAt) - 2 * d * w * turnV) * dt; turnAt += turnV * dt;
         for (const a of ['x', 'y', 'z']) spring(cam, a, 'v' + a, go[a], .95, 1, dt);
         apart += ((near ? 1 : 0) - apart) * (1 - exp(-dt * 7));
         const t = time - gust;
-        wave = garden ? .018 * sin(t * 3.24) * exp(-.67 * t) * ease(4.46, 3.28, t) + .003 * clamp(turnV, -2, 2) : 0;
+        wave = garden ? .015 * pulse(t - (pull ? .04 : .47)) + .002 * clamp(turnV, -2, 2) : 0;
       }
       const piece = items[ahead()].kind;
-      const gap = garden ? (piece === 'toddler' ? .615 : .528) : piece === 'caps' ? .347 : piece === 'pants' ? .409 : piece === 'high-neck' ? .595 : .53;
+      const gap = garden ? (piece === 'toddler' ? .615 : .528) : piece === 'caps' ? .418 : piece === 'pants' ? .525 : .594;
       spacing = quiet ? gap : mix(spacing, gap, 1 - exp(-6 * dt));
       const middle = frame_.x + frame_.w / 2;
       span = max(.38, (min(middle, box.width - middle, words.right - middle) - (phone ? 17 : 28)) * cam.z / F);
@@ -626,30 +671,39 @@ void main(){
         if (!g.kind) return;
         if (quiet) {
           if (g.next) change(g);
-          Object.assign(g, { spin: g.face * PI, spinV: 0, goal: undefined, lean: 0, leanV: 0, lift: 1, swap: 0, flat: g.i === ahead() ? 1 : 0, fade: g.gone || (g.i === ahead() ? covered?.() : near) ? 1 : 0 });
+          Object.assign(g, { spin: g.face * PI, spinV: 0, goal: undefined, lean: 0, tail: 0, twist: 0, tug: 0, leanV: 0, lift: 1, swap: 0, flat: g.i === ahead() ? 1 : 0, fade: g.gone || (g.i === ahead() ? covered?.() : near) ? 1 : 0 });
           hang(g); settle(g); return;
         }
-        const goal = g.goal ?? g.face * PI; spring(g, 'spin', 'spinV', goal, .79, .82, dt);
+        if (g.goal !== undefined) {
+          const phase = ease(0, 1.08, time - g.start), next = mix(g.from, g.goal, phase);
+          g.spinV = (next - g.spin) / dt;
+          g.spin = next;
+          if (phase === 1) { g.goal = undefined; g.spin = g.face * PI; g.spinV = 0; }
+        }
         if (g.swap) {
           g.swap += dt / .74;
           if (g.next && g.swap >= .5) change(g);
           if (g.swap >= 1) g.swap = 0;
         }
-        if (g.goal !== undefined && abs(g.spin - g.goal) < .01 && abs(g.spinV) < .05) { g.goal = undefined; g.spin = g.face * PI; }
-        const front = g.i === ahead(), x = g.hx, z = g.hz;
+        const front = g.i === ahead();
         hang(g);
-        const t = (time - gust - 1.04 - .73 * g.hx + .055 * sin(g.seed)) / .53;
-        g.wind = garden ? 2.17 * exp(-t * t) * (1 - apart) : 0;
-        const pull = clamp(turnV, -4, 4) * (garden ? -.032 : -.053) * (1 - .53 * g.edge);
-        spring(g, 'lean', 'leanV', pull + g.wind * .065, (garden ? .83 : 1) + .10 * sin(g.seed), garden ? .35 : .32, dt);
-        const moving = max(abs(turnV), abs(g.spinV), abs(g.leanV), abs(g.lean) * 4, g.wind, g.swap, g.hand ? 1 : 0);
+        const delay = garden && !pull ? .67 + .64 * g.hx : .035;
+        const t = time - gust - delay;
+        const drive = (pull || 1) * (1 - apart) * (1 - .38 * g.edge);
+        const angle = drive * (garden ? .109 : .101) * cos(g.spin);
+        spring(g, 'tug', 'leanV', 0, 1.18, 1, dt);
+        g.wind = drive * pulse(t) * (garden ? 1.42 : .86);
+        g.lean = g.tug + angle * pulse(t);
+        g.tail = g.kind === 'caps' ? g.lean : g.tug + angle * pulse(t - .18);
+        g.twist = clamp(.016 * g.spinV, -.07, .07);
+        const moving = max(abs(turnV), abs(g.spinV), abs(g.leanV), abs(g.tail) * 4, g.wind, g.swap, g.hand ? 1 : 0);
         const flat = front ? ease(.096, .003, moving) * (1 - g.edge) : 0;
         g.flat += (flat - g.flat) * (1 - exp(-dt * (g.flat > flat ? 13 : 5)));
         g.fade += ((g.gone || front && covered?.() ? 1 : !front ? apart : 0) - g.fade) * (1 - exp(-dt * 12));
         g.lift += (1 - g.lift) * (1 - exp(-5 * dt));
         if (g.net && !g.gone && g.fade < .97) {
-          if (g.kind === 'caps' || !front && (busy || g.visible < .1 || abs(g.hx - x) > .4)) settle(g);
-          else swing(g, dt, front ? (busy ? 2 : 5) : 1, g.hx - x, g.hz - z);
+          if (g.kind === 'caps' || !front && (busy || g.visible < .1)) settle(g);
+          else swing(g, dt, front ? (busy ? 2 : 5) : 1);
         }
       });
     }
@@ -678,12 +732,12 @@ void main(){
         if (!shown(g) || !g.visible) continue;
         const alpha = (1 - g.fade) * g.visible;
         // A wooden hanger sits inside the shirt on either face.
-        const hanger = !M[g.kind], back = hanger ? .058 * min(0, cos(g.yaw)) : 0;
+        const hanger = !M[g.kind], back = hanger ? .058 * g.scale * min(0, cos(g.yaw)) : 0;
         if (!garden) {
           place(M.hook, g.hx, 0, 0, 0, 0, 1, alpha);
-          place(M.stem, g.hx, 0, g.hz + back, g.yaw, g.lean, 1, alpha);
+          place(M.stem, g.hx, 0, g.hz + back, g.yaw, g.lean, g.scale, alpha);
         }
-        place(hanger ? M.hanger : M[g.kind], g.hx, g.hy, g.hz + back, g.yaw, garden ? .105 * clamp(g.hx / span, -1, 1) : g.lean, g.scale, alpha);
+        place(hanger ? M.hanger : M[g.kind], g.hx, g.hy + (g.rise || 0), g.hz + back, g.yaw, garden ? g.tilt : g.lean, g.scale, alpha);
       }
     }
     function cloths(cast_, fringe) {
@@ -787,8 +841,25 @@ void main(){
     const api = {
       size(b, f, w) { const first = !box; box = b; frame_ = f; words = w; aim(); if (first || still()) Object.assign(cam, go); wake(.5); if (ready) paint(); },
       wear: (i, ...a) => { if (wear(items[i], ...a) === false) return false; aim(); if (waits) Object.assign(cam, go); },
-      choose(i) { near = 0; const by = bent(i - want); want += by; aim(); if (by) wake(3.35); },
-      face(i, back) { const g = items[i]; const to = back ? 1 : 0; if (g.face === to) return; g.face = to; if (!g.art.every(Boolean)) { g.spin = to * PI; g.spinV = 0; g.goal = undefined; hang(g); settle(g); } else if (g.goal !== undefined) g.goal += PI; else { g.goal = round(g.spin / PI) * PI + PI; } wake(3.35); },
+      choose(i) {
+        near = 0;
+        const by = bent(i - want);
+        want += by; aim();
+        if (by) { pull = sign(by); gust = time; wake(3.35); }
+      },
+      face(i, back) {
+        const g = items[i], to = back ? 1 : 0;
+        if (g.face === to) return;
+        g.face = to;
+        if (!g.art.every(Boolean)) {
+          g.spin = to * PI; g.spinV = 0; g.goal = undefined;
+          if (g.kind) { hang(g); settle(g); }
+        } else {
+          g.from = g.spin; g.start = time;
+          g.goal = (g.goal ?? round(g.spin / PI) * PI) + PI;
+        }
+        wake(3.35);
+      },
       near(z, img, side) {
         if (detail && (!z || detail.img !== img)) { gl.deleteTexture(detail.tex); detail = null; }
         if (z && !detail && img.complete && img.naturalWidth > MAX) {
@@ -806,7 +877,7 @@ void main(){
         }
         const changed = !!near !== !!z; near = z; aim(); wake(changed ? 2.35 : 0);
       },
-      enter() { if (!waits) return; waits = false; if (!still()) { turnAt = want - (garden ? 0 : .73); gust = time; items.forEach(g => { if (g.kind) { hang(g); settle(g); g.lift = 1; } }); } wake(garden ? 4.63 : 3.9); },
+      enter() { if (!waits) return; waits = false; if (!still()) { turnAt = want - (garden ? 0 : .73); gust = time; pull = 0; items.forEach(g => { if (g.kind) { hang(g); settle(g); g.lift = 1; } }); } wake(3.35); },
       where(u, v) { // Where a place of the cloth in front is seen now.
         const g = items[ahead()], k = KINDS[g.kind], { p, net: { nx, ny, area: [a, b, w, h] } } = items[ahead()], x = (u - a) / w * (nx - 1), y = (v - b) / h * (ny - 1), i = floor(x), j = floor(y), q = (k, l, c) => p[((j + l) * nx + i + k) * 4 + c], real = c => mix(mix(q(0, 0, c), q(1, 0, c), x - i), mix(q(0, 1, c), q(1, 1, c), x - i), y - j);
         const X = (u - .5) * k.size, flat = [g.hx + X * cos(g.yaw), g.hy - k.drop - (v - k.top) * k.size, g.hz - X * sin(g.yaw)];
@@ -926,7 +997,7 @@ void main(){
       const high = r.height;
       canvas.style.height = high + 'px';
       api.size({ width: r.width, height: high }, { x: s.left - r.left + (side && !garden ? r.width * .028 : 0), y: s.top - r.top, w: s.width, h: s.height }, {
-        left: side && !garden ? head.right - r.left - 8 : -200, right: side && garden ? head.left - r.left - 5 : r.width + 200,
+        left: side && !garden ? head.right - r.left + 4 : -200, right: side && garden ? head.left - r.left - 5 : r.width + 200,
         top: side ? -200 : head.bottom - r.top - 16, bottom: head.bottom - r.top - 8
       });
     }
