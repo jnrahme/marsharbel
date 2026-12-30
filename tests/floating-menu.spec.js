@@ -1,8 +1,11 @@
 // The menu: a quiet line at the top of a page, a slim glass bar once it is scrolled, and one page with every place.
 // It rearranges the header that is in the page, so every link of that header must stay within reach.
 const { test, expect } = require('@playwright/test');
+const arabicLetters = require('./helpers/arabic-letters');
 const { default: AxeBuilder } = require('@axe-core/playwright');
 const fs = require('node:fs');
+
+test.beforeEach(({ context }) => arabicLetters(context));
 
 const REGISTRY = require('../locales/registry.json').locales;
 const LANGUAGES = Object.keys(REGISTRY);

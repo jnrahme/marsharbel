@@ -1,5 +1,4 @@
-/* The living picture behind the angel prayers: docs/angel-scene.md. We are drawn away from the Earth, a beam carries us to the Moon, and we land before one foot.
-   He is so large that nothing about him is quick: the folds open and close where they hang, light goes down the silk, his foot sends light out over the ground, and everything sparkles a little. */
+/* The journey to the Moon and the light on the robe. See docs/angel-scene.md. */
 (() => {
   const view = document.querySelector('.angel-view'), canvas = view?.querySelector('canvas'), first = view?.querySelector('img'); if (!canvas) return;
   const { min, max, round, sin, exp, abs } = Math, clamp = (v, a, b) => max(a, min(b, v)), smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };

@@ -17,6 +17,8 @@ const PRECACHE_URLS = [
 // Leave other query strings alone, including versions from a later release.
 const sharedCode = new Map([
   ['/app.js', ['']],
+  ['/menu-words.js', ['']],
+  ['/angel-scene.js', ['']],
   ['/translate.js', ['20260922-1', '20261002-share-2']],
   ['/nav.js', ['20260922-1', '20261002-share-2']],
   ['/letters-globe.js', ['2']],
@@ -25,9 +27,10 @@ const sharedCode = new Map([
     '20261003-1', '20261008-1', '20261013-art-1', '20261013-face-crop-1', '20261013-movie-1', '20261209-heading']]
 ]);
 const codeAddress = url => {
+  if (url.pathname === '/vigil.js' && url.search === '?v=1') return url.origin + '/vigil.js?v=2';
   const versions = sharedCode.get(url.pathname);
-  if (versions?.some(v => url.search === (v ? '?v=' + v : ''))) url.search = '?v=20261230-1';
-  return url.href;
+  return versions?.some(v => url.search === (v ? '?v=' + v : ''))
+    ? url.origin + url.pathname + '?v=20261230-1' : url.href;
 };
 
 // The styles and scripts of the homepage are read from the homepage. A list by hand named an older version of them, and without
@@ -133,7 +136,8 @@ self.addEventListener('fetch', event => {
 
   if (isVersionSensitiveAsset) {
     const isCode = url.pathname.endsWith('.js') || url.pathname.endsWith('.css');
-    const asset = isCode && codeAddress(url) !== req.url ? new Request(url, req) : req;
+    const address = isCode ? codeAddress(url) : req.url;
+    const asset = address === req.url ? req : new Request(address, req);
     event.respondWith(
       (isCode ? currentCopy(asset).catch(() => null) : Promise.resolve(null))
         .then(copy => copy || fetch(asset))

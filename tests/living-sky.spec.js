@@ -1,5 +1,6 @@
 // The living sky of the pages of light. Contract: docs/specs/vigil-visual-revamp.md, Part 7.
 const { test, expect, chromium, firefox, webkit } = require('@playwright/test');
+const arabicLetters = require('./helpers/arabic-letters');
 const { existsSync, readFileSync, readdirSync, statSync } = require('node:fs');
 const { gzipSync } = require('node:zlib');
 const path = require('node:path');
@@ -16,8 +17,13 @@ const OTHERS = ['/', '/ar/', '/travel', '/visit-annaya', '/qadisha-valley', '/st
 const LANGUAGES = ['', 'ar', 'de', 'es', 'fr', 'hi', 'it', 'pl', 'pt', 'ru', 'th', 'zh-Hans'];
 const PAGES = LANGUAGES.flatMap(lang => (existsSync(at(lang)) ? readdirSync(at(lang)) : []).filter(f => f.endsWith('.html')).map(f => ({ route: [lang && `/${lang}`, f.slice(0, -5)].join('/').replace(/^(?!\/)/, '/'), html: readFileSync(at(lang, f), 'utf8') }))).filter(p => /<main[^>]*site-shell/.test(p.html) && /<section class="hero[" ]/.test(p.html) && !/http-equiv="refresh"|<meta name="robots" content="[^"]*noindex/i.test(p.html)).map(({ route, html }) => ({ route, twin: /<link[^>]*hreflang="en"[^>]*>/.exec(html)?.[0].match(/href="https:\/\/marsharbel\.com([^"]*)"/)?.[1] || route }));
 const box = page => page.locator('main > .hero > .living-sky');
-const local = context => context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
-test.beforeEach(({ context }) => local(context));
+const local = async context => {
+  await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+  await arabicLetters(context);
+};
+// Tests that compare two engines create and isolate their own contexts below.
+// Set up the default context only in tests that use it, so no third browser starts.
+test.use({ context: async ({ context }, use) => { await local(context); await use(context); } });
 
 // A card made of paper says yes to everything and writes down what is asked of it. See prayer-room.spec.js.
 const paper = page => page.addInitScript(() => {

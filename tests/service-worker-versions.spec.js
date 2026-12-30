@@ -136,7 +136,11 @@ test.describe('scripts and styles in the service worker', () => {
       const name = path.split('?')[0];
       expect(urls, name).toContain(base + name + '?v=' + (name === '/vigil.js' ? '2' : '20261230-1'));
     }
+    // A tab opened before the worker took over can still ask for the earlier addresses.
     live.link.down = true;
+    const legacy = await page.evaluate(async paths => Promise.all(paths.map(async path =>
+      (await (await fetch(path)).text()).includes('window.obsolete'))), old);
+    expect(legacy).toEqual(old.map(() => false));
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-sc-still', '');
     await expect(page.locator('.sc-motion')).toHaveAccessibleName(require('../locales/en/common.json')['motion.play']);

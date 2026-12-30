@@ -1,18 +1,20 @@
 // The control lives in the same header on very different pages. Everything stays local.
 const { test, expect } = require('@playwright/test');
+const arabicLetters = require('./helpers/arabic-letters');
 const labels = require('../locales/en/common.json');
 const urls = ['/', '/ar/', '/saint-charbel-novena-day-9', '/ar/novena', '/history', '/saints', '/news', '/ar/news',
   '/angel-prayers', '/store', '/rosary-minibook', '/testimonies'];
 const button = '.sc-motion';
-test.use({ serviceWorkers: 'block', launchOptions: { args: process.platform === 'darwin'
-  ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } });
+test.use({ serviceWorkers: 'block', launchOptions: async ({ browserName }, use) => {
+  if (browserName !== 'chromium') return use({});
+  await use({ args: process.platform === 'darwin'
+    ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+} });
 test.beforeEach(async ({ page, baseURL }, info) => {
-  test.skip(info.project.name !== 'laptop', 'This suite sets its own viewport and type size.');
+  test.skip(!['phone', 'laptop'].includes(info.project.name), 'The tests also check four widths and two text sizes.');
   test.setTimeout(60000);
   await page.context().route(u => /^https?:/.test(u.protocol) && u.origin !== new URL(baseURL).origin, route => route.abort());
-  await page.route(/\/media\/fonts\/noto-(naskh|sans)-arabic-arabic-v3\.woff2/, r => r.fulfill({
-    path: new URL(r.request().url()).pathname.slice(1).replace('-v3', '-v2'), contentType: 'font/woff2'
-  }));
+  await arabicLetters(page);
   await page.addInitScript(() => {
     window.__MARSHARBEL_QA__ = { runner: 'look' };
     window.draws = {};
@@ -135,6 +137,28 @@ test('the angel lands at once when stopped and skips the journey on a return vis
   const moving = await state();
   expect(moving.time).toBeGreaterThanOrEqual(moving.way);
   await expect.poll(async () => (await state()).time).toBeGreaterThan(moving.time + .3);
+});
+
+test('a late translation script cannot start a sky before the remembered stop', async ({ page }) => {
+  // On All Saints the deferred navigation script precedes the translation script.
+  await page.addInitScript(() => localStorage.setItem('scStill', '1'));
+  let release;
+  const gate = new Promise(done => { release = done; });
+  await page.route('**/translate.js*', async r => { await gate; await r.continue(); });
+  try {
+    await page.goto('/all-saints-and-all-souls', { waitUntil: 'commit' });
+    await expect(page.locator('html')).toHaveClass(/sc-vigil/);
+    await page.waitForTimeout(500);
+    await expect(page.locator('.living-sky')).toHaveCount(0);
+  } finally {
+    release();
+  }
+  await expect(page.locator(button)).toHaveAccessibleName(labels['motion.play']);
+  await expect(page.locator('.living-sky')).toHaveClass(/is-lit/, { timeout: 15000 });
+  await page.waitForTimeout(500);
+  const still = await page.evaluate(() => window.draws);
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => window.draws)).toEqual(still);
 });
 
 test('the choice works with storage closed', async ({ page }) => {

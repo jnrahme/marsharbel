@@ -41,6 +41,14 @@
     script.onerror = function () { done(false); };
     document.head.appendChild(script);
   }
+  /* On some pages nav.js precedes the deferred translation script.
+     Read the saved choice before the scene creates its first picture. */
+  function scene(name) {
+    if (frugal || !window.WebGL2RenderingContext) return;
+    function begin() { if (!gone) load(name, function () {}); }
+    if (window.scMotion || document.readyState === 'complete') begin();
+    else addEventListener('load', begin, { once: true });
+  }
   /* In a free moment of the page. */
   function free(f) { if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 400 }); else setTimeout(f, 60); }
 
@@ -245,10 +253,10 @@
       if (hero && !frugal && !calm.matches && window.WebGL2RenderingContext) heavens(hero); else root.setAttribute('data-vg-still', '');
     } else {
       var place = document.querySelector('main:not(.media-hub):not(.gallery-page)'), head = place && place.querySelector('.hero'); /* Those two have their own halo. */
-      if (head && getComputedStyle(head).getPropertyValue('--room')) { if (!frugal && window.WebGL2RenderingContext) load('prayer-room', function () {}); }
+      if (head && getComputedStyle(head).getPropertyValue('--room')) scene('prayer-room');
       else {
         var open = document.querySelector('main > .hero');
-        if (open && getComputedStyle(open).getPropertyValue('--sky')) { if (!frugal && window.WebGL2RenderingContext) load('living-sky', function () {}); }
+        if (open && getComputedStyle(open).getPropertyValue('--sky')) scene('living-sky');
         else if (head && !body.classList.contains('travel-page')) glory(head);
       }
     }

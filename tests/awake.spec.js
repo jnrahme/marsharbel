@@ -1,9 +1,12 @@
 // Use real page markup and visibility, a silent speech engine and a controllable screen lock.
 const { test, expect } = require('@playwright/test');
-test.use({ serviceWorkers: 'block', viewport: { width: 390, height: 664 } });
+const arabicLetters = require('./helpers/arabic-letters');
+test.use({ serviceWorkers: 'block' });
 test.beforeEach(async ({ page, baseURL }, info) => {
-  test.skip(info.project.name !== 'laptop', 'This suite supplies its own phone window.');
+  test.skip(!['phone', 'laptop'].includes(info.project.name), 'One phone and one laptop.');
+  if (info.project.name === 'phone') await page.setViewportSize({ width: 390, height: 664 });
   await page.context().route(u => /^https?:/.test(u.protocol) && u.origin !== new URL(baseURL).origin, r => r.abort());
+  await arabicLetters(page);
   await page.addInitScript(() => {
     window.__MARSHARBEL_QA__ = { runner: 'look' };
     window.events = [];

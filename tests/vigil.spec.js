@@ -1,5 +1,6 @@
 // The Vigil light must never cost a visitor the page. Contract: docs/specs/vigil-visual-revamp.md
 const { test, expect } = require('@playwright/test');
+const arabicLetters = require('./helpers/arabic-letters');
 // The site's service worker would answer for a file that a test blocks or replaces.
 test.use({ serviceWorkers: 'block' });
 // The scenes swallow their errors, so that a visitor keeps the page. Here every catch of vigil*.js says what it caught, and a test fails on an error that it did not cause on purpose.
@@ -9,6 +10,7 @@ const loud = name => require('fs').readFileSync(require('path').join(__dirname, 
 let heard, meant;
 const onPurpose = (...errors) => meant.push(...errors);
 test.beforeEach(async ({ context }) => {
+  await arabicLetters(context);
   heard = []; meant = [];
   context.on('console', m => { if (m.text().startsWith('SWALLOWED')) heard.push(m.text()); });
   context.on('weberror', e => heard.push(`UNCAUGHT ${e.error().stack || e.error()}`));
