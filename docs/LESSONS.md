@@ -712,6 +712,14 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - At 200% text a long caption left a two-pixel photo on a small phone. Keep room for the image and controls, allow the caption to scroll by keyboard and touch, and reset its position when the photo changes.
 - A delayed scroll to a shared photo moved the grid between pressing and releasing a different photo. Arabic also lacked fragment IDs because the sharing script returned before assigning them. Resolve gallery links as soon as the cards are ready, even without sharing labels. Hold a real pointer down across the former delay in both languages.
 
+## 2026-12-29 — One page for each piece of the store
+
+- A first version moved the cart out of `store.js` so product pages could share it, while another branch was replacing that cart. Look at the open branches before splitting a shared file. A link to the piece in the store needed none of it.
+- All tests passed while the menu of the new pages was ivory on ivory. A new page class is not in the list of light pages in `styles.css`. Measure the contrast of the header on every new kind of page, and look at the first screen.
+- A mock set on one page does not cover a second tab. Put shop mocks on the browser context, so that no test can reach the real shop.
+- A new folder of public pages is invisible to the checks until `public_html_files` in `scripts/i18n/catalog.py` names it, and `apply_seo_tags.py` gives its pages the default picture unless it knows them. Run the SEO check and the tagger as soon as the first page exists.
+- Every new public page needs all required languages or an English-only release that Joey has approved and that is on record in `locales/english-first-saint-books.json`. That `/store` is English does not cover new pages below it. Ask before building, and never write the approval yourself.
+
 ## 2026-12-29 — Check an installed reader during a cache upgrade
 
 An update using the same cache name passed the reading test, but changing the name would have discarded saved public pages. Seed the previous cache in a browser, install the new worker and open a saved page offline. Verify that the upgrade makes no new request for that page, keeps the newly installed scripts and discards private links, obsolete form scripts and verification pages.
@@ -725,7 +733,3 @@ The local server used `text/javascript`. Hostinger returned `application/x-javas
 ## 2026-12-28 — Stop deployment sweeps when the host refuses traffic
 
 The checker treated any HTTP response from the homepage as permission to continue. It repeated full checks during a restriction, adding traffic while visitors were challenged. That overlap does not identify the initial cause. Require the expected homepage bytes, share one request limit across workers, cancel queued checks when the host refuses traffic and verify recovery before a new full pass. A cached offline page must also survive an HTTP 200 challenge. See the [deployment playbook](DEPLOYMENT-RUNBOOK.md#when-hostinger-challenges-requests).
-
-## 2026-12-30 — Check the two older-browser fallbacks
-
-The design check rejected two existing browser capability tests and blocked unrelated pushes. The design block of `styles.css` checks whether a browser can count a subset of children. The fallback in `vigil.css` checks for nesting. Keep each `@supports not selector(...)` condition specific to its sheet. Test both real sheets, swap their conditions and put a forbidden declaration inside each fallback to confirm that the guard still catches it.

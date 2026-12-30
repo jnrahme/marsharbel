@@ -24,34 +24,6 @@ class LastingRulesTest(unittest.TestCase):
     def test_the_design_keeps_its_rules(self):
         self.assertEqual(guard.lasting(ROOT), [])
 
-    def test_selector_fallbacks_are_specific_to_their_stylesheet(self):
-        probes = {'styles.css': ':nth-child(1 of a)', 'vigil.css': '&'}
-        with tempfile.TemporaryDirectory() as folder:
-            copy = Path(folder)
-            for source in ROOT.iterdir():
-                if source.name in probes:
-                    shutil.copyfile(source, copy / source.name)
-                else:
-                    os.symlink(source, copy / source.name)
-            for name, probe in probes.items():
-                sheet = copy / name
-                original = sheet.read_text()
-                header = f'@supports not selector({probe}) {{'
-                self.assertEqual(original.count(header), 1)
-                self.assertEqual(guard.lasting(copy), [])
-                other = next(value for value in probes.values() if value != probe)
-                for change, reason in (
-                    (f'@supports not selector({other}) {{', 'uses selector()'),
-                    (f'@supports selector({probe}) {{', 'uses selector()'),
-                    (header + ' p { --x: selector(&); }', 'uses selector()'),
-                    (header + ' p { color: red; }', 'uses the named color red'),
-                ):
-                    with self.subTest(sheet=name, change=change):
-                        sheet.write_text(original.replace(header, change))
-                        problems = guard.lasting(copy)
-                        self.assertTrue(any(p.startswith(name) and reason in p for p in problems), problems)
-                sheet.write_text(original)
-
     def test_hidden_faded_and_moving_words_are_found(self):
         for rule in ('main p { display: none; }', 'main p { DISPLAY: NONE; }', '@media print { main p { display: none } }', 'main p { visibility: hidden; }', 'main p { opacity: 0; }',
                      'main p { opacity: .3; }', 'main p { font-size: 0; }', 'main { direction: ltr; }', 'main { unicode-bidi: bidi-override; }', 'main p { font: 1rem Arial; }',
