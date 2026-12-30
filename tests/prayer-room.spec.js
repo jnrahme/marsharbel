@@ -43,13 +43,26 @@ const paper = page => page.addInitScript(() => {
 const room = page => page.locator('main > .hero > .prayer-room');
 const drawing = page => page.evaluate(async () => { const a = window.drawn; await new Promise(go => setTimeout(go, 400)); return window.drawn - a; });
 
-test('88 pages open in the room, no page outside prayer does, and the server names the picture of just these', () => {
-  expect(ROUTES.length).toBe(88);
+test('every room and mountain has just its own first picture, with or without .html', () => {
+  const { paths: libraries } = require('./helpers/prayer-valley');
+  expect(ROUTES.length).toBe(88 - libraries.length);
   const rules = [...readFileSync(at('.htaccess'), 'utf8').matchAll(/SetEnvIf Request_URI "([^"]+)" (!?)prayer_room/g)].map(m => [new RegExp(m[1]), !m[2]]);
   expect(rules.length).toBe(2);
   const named = route => rules.reduce((on, [rule, yes]) => rule.test(route) ? yes : on, false);
-  expect(PAGES.filter(p => named(p.route) !== p.room).map(p => p.route)).toEqual([]);
-  expect(PAGES.filter(p => named(p.route + '.html') !== p.room).map(p => p.route)).toEqual([]);
+  const config = readFileSync(at('.htaccess'), 'utf8');
+  const mountain = [...config.matchAll(/SetEnvIf Request_URI "([^"]+)" (!?)prayer_mountain/g)];
+  for (const suffix of ['', '.html']) {
+    const hinted = p => mountain.reduce((on, [, pattern, off]) =>
+      new RegExp(pattern).test(p.route + suffix) ? !off : on, false);
+    expect(PAGES.filter(p => named(p.route + suffix) !== p.room).map(p => p.route)).toEqual([]);
+    expect(PAGES.filter(hinted).map(p => p.route).sort()).toEqual([...libraries].sort());
+    expect(PAGES.filter(p => hinted(p) && named(p.route + suffix))).toEqual([]);
+  }
+  for (const [scene, image] of [['room', 'first-'], ['mountain', 'valley-first-']]) {
+    const paths = [...config.matchAll(/Header add Link "<([^>]+)>; rel=preload; as=image; .*" env=prayer_(room|mountain)/g)]
+      .filter(([, , group]) => group === scene).map(([, path]) => path).sort();
+    expect(paths).toEqual(['tall', 'wide'].map(shape => '/media/prayer/' + image + shape + '.avif'));
+  }
 });
 
 async function settled(row) {
@@ -756,11 +769,11 @@ for (let part = 0; part < PARTS; part++) test(`no title and no small line has an
   await browser.close(); expect(seen).toBeGreaterThan(500); expect(bad).toEqual([]);
 });
 const ARABIC = ROUTES.filter(route => route.startsWith('/ar/'));
-test('when a script of the menu is lost, its plain links can be read on the dark rock', async ({ page }, info) => {
+for (const path of ['/saint-charbel-prayer-for-healing', '/prayer-library']) test('when a script of the menu is lost, its plain links can be read on the dark rock ' + path, async ({ page }, info) => {
   test.skip(!['phone', 'laptop'].includes(info.project.name), 'phone and laptop cover it');
   test.setTimeout(90_000); const usual = page.viewportSize();
   for (const lost of [/\/nav\.js/, /\/menu-words\.js/]) for (const size of [usual, { width: 568, height: 320 }, { width: 844, height: 390 }]) { // In a low window the header stands free.
-    await page.setViewportSize(size); await page.route(lost, r => r.abort()); await page.goto('/saint-charbel-prayer-for-healing'); await expect(page.locator('.topbar .links > a').first()).toBeVisible({ timeout: 15_000 }); await page.waitForTimeout(300);
+    await page.setViewportSize(size); await page.route(lost, r => r.abort()); await page.goto(path); await expect(page.locator('.topbar .links > a').first()).toBeVisible({ timeout: 15_000 }); await page.waitForTimeout(300);
     const all = await letters(page, '.topbar :is(.links > a, .nav-parent)'); expect(all.length, String(lost)).toBeGreaterThan(5); expect(letters.bad(all), `${lost} lost, ${size.width}x${size.height}`).toEqual([]); await page.unroute(lost);
   }
 });

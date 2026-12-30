@@ -191,6 +191,28 @@ def snapshot(root=ROOT):
     return result
 
 
+def prayer_valley_wording(root, file):
+    """Only the English library binds these words while the Arabic master stays pinned."""
+    catalog = root / 'locales/en/prayer-valley-copy.json'
+    if file != 'prayer-library.html' or not catalog.is_file():
+        return Counter()
+    copy = read_json(catalog)['copy']
+    source = (root / 'src/pages' / file).read_text()
+    # An arch echoes its one adjacent name visually, even without script.
+    # Only the identical binding on the decorative <i> may repeat.
+    source, echoes = re.subn(
+        r'(<span>(\{\{copy prayer-valley prayer-library\.valley\.cave-[\w-]+\}\})</span>)'
+        r'<i aria-hidden="true" data-name="\2"></i>', r'\1', source)
+    if echoes != 12:
+        raise ValueError('Each doorway must echo its own prayer name')
+    keys = re.findall(r'\{\{copy prayer-valley ([\w.-]+)\}\}', source)
+    if Counter(keys) != Counter(copy.keys()):
+        raise ValueError('Each English mountain message must be bound exactly once in the library')
+    # The verse has literal quotation marks in its text node. Attribute delimiters are not text.
+    quoted = set(re.findall(r'>"\{\{copy prayer-valley ([\w.-]+)\}\}"<', source))
+    return Counter(f'"{value}"' if key in quoted else value for key, value in copy.items())
+
+
 def miracles_prayer_guide_wording(root, file, values):
     if file != 'miracles/index.html':
         return Counter()
@@ -544,6 +566,7 @@ def check(root=ROOT):
         # the frozen legacy baseline. The per-file counts prevent a second
         # unreviewed occurrence from being silently accepted.
         additions -= master_catalogs.get(lfile, Counter())
+        additions -= prayer_valley_wording(root, lfile)
         additions -= Counter(maroun_catalog.get(lfile, {}))
         additions -= Counter(augustine_catalog.get(lfile, {}))
         additions -= Counter(marina_catalog.get(lfile, {}))

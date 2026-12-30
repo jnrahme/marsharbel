@@ -101,6 +101,13 @@ class RosaryGeneratedExemptionTests(unittest.TestCase):
             self.assertEqual(rosary_generated_names(root), ())
 
 
+def copy_library_template(root):
+    # The English-only wording check reads the bindings alongside the generated master.
+    source = Path('src/pages/prayer-library.html')
+    (root / source).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / source, root / source)
+
+
 class CatalogTests(unittest.TestCase):
     def test_english_monasteries_share_navigation_renderer(self):
         import re
@@ -120,6 +127,7 @@ class CatalogTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         shutil.copytree(ROOT/'locales', self.root/'locales')
+        copy_library_template(self.root)
         # Minimal policy fixture tests unrelated hardcoded strings, not full mirror rendering.
         registry=json.loads((self.root/'locales/registry.json').read_text())
         registry['exactMirrors']={}
@@ -753,6 +761,7 @@ class StorybookRosaryStatusCatalogTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         shutil.copytree(ROOT / 'locales', self.root / 'locales')
+        copy_library_template(self.root)
         # Match the existing joyful catalog fixture: test the real copy policy
         # without rebuilding every exact mirror or invoking the separate film gate.
         registry_file = self.root / 'locales/registry.json'
