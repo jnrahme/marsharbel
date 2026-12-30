@@ -3193,3 +3193,83 @@ test('low split windows keep the names above the picture up to the portrait boun
     })).toBe(height < 440 ? 'first' : 'overlay');
   }
 });
+
+for (const t of [4200, 10500]) {
+  test('an upright blessing draws the new landscape immediately at ' + t, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await waitingWell(page);
+    await page.evaluate(t => card.step(t), t);
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect(page.locator('.pv-pool')).not.toBeInViewport();
+    await page.waitForFunction(() => window.__VALLEY_STATE__.mode === 'wide');
+    const before = await draws(page);
+    await page.evaluate(t => card.step(t + 350), t);
+    expect(await draws(page)).toBeGreaterThan(before);
+    await expect(page.locator('.pv-stage')).not.toHaveClass(/is-held/);
+    const state = await page.evaluate(() => [window.__VALLEY_STATE__.well, card.photo, document.querySelector('.pv-canvas').width]);
+    expect(state[0]).toBeCloseTo(t > 10000 ? 11 : (t + 350 - 100) / 1000, 1);
+    await page.evaluate(() => card.step(12050));
+    await expect(page.locator('.pv-verse')).toBeVisible();
+  });
+}
+test('a finger held over the mountain cannot undo the verse or replay', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await waitingWell(page);
+  await page.mouse.move(205, 325);
+  for (const t of [8200, 10000]) {
+    await page.evaluate(t => card.step(t), t);
+    await page.mouse.down();
+    await page.evaluate(t => card.step(t + 350), t);
+    await page.mouse.up();
+    await page.waitForFunction(() => !document.querySelector('.pv-stage').style.width);
+    expect.soft(await page.locator('.pv-verse').evaluate(e => e.style.visibility)).toBe('');
+    expect.soft(await page.locator('.pv-blessing').evaluate(e => e.style.getPropertyValue('--echo'))).toBe('');
+  }
+  await expect(page.locator('.pv-bless-btn')).toBeVisible({ timeout: 500 });
+});
+
+test('a hidden turn back retries a discarded first photograph', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(instrument);
+  await page.addInitScript(() => {
+    const close = ImageBitmap.prototype.close;
+    window.released = 0;
+    ImageBitmap.prototype.close = function () { released++; close.call(this); };
+  });
+  let release;
+  const gate = new Promise(done => { release = done; });
+  let calls = 0;
+  await page.route('**/valley-tall-depth.webp', async r => {
+    if (++calls === 1) await gate;
+    await r.continue();
+  });
+  await page.goto(route);
+  await expect.poll(() => calls).toBe(1);
+  const stage = page.locator('.pv-stage');
+  try {
+    await page.evaluate(() => document.documentElement.classList.add('sc-menu-open'));
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect(stage).toHaveClass(/is-waiting/);
+  } finally { release(); }
+  await page.waitForFunction(() => released >= 3); // plants, discarded depth and mask
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(stage).not.toHaveClass(/is-waiting/);
+  await page.evaluate(() => document.documentElement.classList.remove('sc-menu-open'));
+  await expect(stage).toHaveClass(/is-live/, { timeout: 2000 });
+  expect(await page.evaluate(() => card.textures.length)).toBe(5);
+});
+
+test('an interrupted boot can restart from the page cache', async ({ page }) => {
+  await page.addInitScript(instrument);
+  let release;
+  const gate = new Promise(done => { release = done; });
+  await page.route('**/valley-plants.webp', async r => { await gate; await r.abort(); }, { times: 1 });
+  const began = page.waitForRequest('**/valley-plants.webp');
+  await page.goto(route);
+  await began;
+  await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+  release();
+  await expect(page.locator('.pv-canvas')).toHaveCount(0);
+  await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+  await expect(page.locator('.pv-stage')).toHaveClass(/is-live/, { timeout: 2000 });
+});

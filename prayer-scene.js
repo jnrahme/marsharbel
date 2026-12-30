@@ -42,10 +42,13 @@
     return { tall: source.srcset, wide: img.src };
   });
   let shown, pair, requested, frozen, thaw, pressed;
+  const props = ['display', 'position', 'order', 'top', 'right', 'bottom', 'left', 'width', 'height',
+    'margin', 'padding', 'transform', 'font-size', 'grid-template-columns', 'grid-area', 'gap', 'align-items', 'justify-self'];
   function releaseLayout() {
     clearTimeout(thaw);
     pressed?.classList.remove('lit');
-    frozen?.forEach(([el, style]) => el.style.cssText = style);
+    // The blessing or the picture can change while a finger is down.
+    frozen?.forEach(([el]) => props.forEach(k => el.style.removeProperty(k)));
     frozen = null;
   }
   // Reveal the whole focused label, never move it under a finger.
@@ -67,14 +70,12 @@
     releaseLayout();
     pressed = e.target.closest('.pv-cave');
     pressed?.classList.add('lit');
-    const props = ['display', 'position', 'order', 'top', 'right', 'bottom', 'left', 'width', 'height',
-      'margin', 'padding', 'transform', 'font-size', 'grid-template-columns', 'grid-area', 'gap', 'align-items', 'justify-self'];
     frozen = [stage, ...stage.querySelectorAll(':scope > *, .pv-head *, .pv-cave, i, .pv-blessing *')].map(el => {
       const css = getComputedStyle(el);
-      return [el, el.style.cssText, props.map(k => k + ':' + css.getPropertyValue(k)).join(';')];
+      return [el, props.map(k => k + ':' + css.getPropertyValue(k)).join(';')];
     });
-    frozen.forEach(([el, style, box]) => {
-      el.style.cssText = style + ';' + box;
+    frozen.forEach(([el, box]) => {
+      el.style.cssText += ';' + box;
       // Centered links and rows can report zero margins.
       if (el.matches('.pv-caves,.pv-cave,.pv-blessing')) {
         el.style.removeProperty('margin-left');
@@ -230,6 +231,14 @@ void main(){
   media.onchange = selectPair;
   selectPair();
   for (const m of [forcedMQ, reducedMQ, shared, navigator.connection]) m?.addEventListener?.('change', sync);
+  window.addEventListener('pageshow', e => {
+    // Navigating away can cancel an outstanding photograph or program.
+    if (e.persisted && scene?.signal.aborted) {
+      scene = null;
+      selectPair();
+      sync();
+    }
+  });
   sync();
 
   function renderer() {
@@ -393,7 +402,10 @@ void main(){
         state.foliageCount = foliage.length; mode = m; modeName = state.mode = next;
         state.live = true; wake();
       } catch { if (!stale()) stop(); }
-      finally { images.forEach(release); }
+      finally {
+        images.forEach(release);
+        if (mine === generation) asked = modeName;
+      }
     }
     function setupGL() {
       const attr = (i, n, s, o, d = 0) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, s, o); if (d) gl.vertexAttribDivisor(i, d); };
@@ -541,7 +553,7 @@ void main(){
       raf = 0;
       if (!showing() || !state.live) return pause();
       if (gl.isContextLost()) return stop(true);
-      if (well.time >= 10 && (!well.visible || !T.torso)) return pause();
+      if (well.time >= 10 && !T.torso) return pause();
       if (shape() !== asked) return wake();
       const ms = lastT ? now - lastT : 16.67; lastT = now;
       total += min(ms, 200);
@@ -581,12 +593,12 @@ void main(){
       const want = shape();
       if (want !== asked && want === requested) return loadMode(want);
       if (well.active && !loading) loading = prepare().catch(() => stop());
-      if (well.time >= 10 && (!T.torso || !well.visible)) return pause();
+      if (well.time >= 10 && !T.torso) return pause();
       if (state.live && !raf) raf = requestAnimationFrame(loop);
     }
     function stop(lost = false) {
       if (signal.aborted) return;
-      end.abort(); pause(); if (!away) well.stop();
+      end.abort(); pause(); well.stop();
       eyes.disconnect(); size.disconnect(); menu.disconnect();
       state.live = false; state.lost = lost; state.mode = '';
       stage.classList.remove('is-live', 'is-held');
@@ -652,6 +664,6 @@ void main(){
       ptrTX = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1);
       ptrTY = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1);
     });
-    return { wake, stop, get ready() { return ready && !signal.aborted; } };
+    return { wake, stop, signal, get ready() { return ready && !signal.aborted; } };
   }
 })();

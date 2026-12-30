@@ -205,7 +205,6 @@ window.scPrayerWell = (stage, wake) => {
         if (scrollY < 2) reveal();
       }
       if (inView && pending) receive(pending, true);
-      if (!inView && origin != null) finish();
       limitWait();
       wake();
     }, { rootMargin: [-height, 0, 0].map(n => n + 'px').join(' '), threshold: .3 });
@@ -250,7 +249,6 @@ window.scPrayerWell = (stage, wake) => {
     get active() { return !!prayer; },
     get source() { return door?.dataset[stage.dataset.frame]; },
     get time() { return time; },
-    get visible() { return inView; },
     start() { stopped = false; },
     ready() {
       available = true;
@@ -270,7 +268,7 @@ window.scPrayerWell = (stage, wake) => {
     },
     leave() { if (origin != null) finish(); },
     tick(now) {
-      if (!prayer || !available || !inView || time >= 10) return;
+      if (!prayer || !available || (!inView && origin == null) || time >= 10) return;
       if (origin == null) { origin = now; remember(); }
       time = (now - origin) / 1000;
       letters(time);
