@@ -4,6 +4,8 @@
   // Browser translation can change the document language after app.js
   // checked the published route. Localized editions still wait for review.
   if (/^\/[a-z]{2}(?:-[A-Za-z]+)?\//.test(location.pathname)) return;
+  const main = document.querySelector('main');
+  if (!main) return;
   const style = document.createElement('link');
   style.rel = 'stylesheet'; style.href = '/prayer-amen.css';
   const loaded = new Promise(resolve => { style.onload = style.onerror = resolve; });
@@ -29,12 +31,12 @@
   }
   addEventListener('pagehide', () => replies?.close());
   addEventListener('pageshow', e => { if (e.persisted && replies) answer(); });
-  const days = [...document.querySelectorAll('main .prayer-card[id^="day-"]')];
-  const litany = [...document.querySelectorAll('#the-litany .card p')].at(-1);
-  const grid = [...document.querySelectorAll('main .prayer-grid .prayer-card')];
+  const days = [...main.querySelectorAll('.prayer-card[id^="day-"]')];
+  const litany = [...main.querySelectorAll('#the-litany .card p')].at(-1);
+  const grid = [...main.querySelectorAll('.prayer-grid > .prayer-card')];
   const endings = days.length ? days.map(day => day.querySelector('p:last-of-type')) :
     litany ? [litany] : grid.length ? grid.map(card => card.querySelector(':scope > p:last-of-type')) :
-    [...document.querySelectorAll('main .card.story')].map(card =>
+    [...main.querySelectorAll('.card.story')].map(card =>
       [...card.querySelectorAll('p > em:only-child')].at(-1)?.parentElement);
   for (const end of endings) {
     if (!end || end.nextElementSibling?.classList.contains('prayer-amen')) continue;
