@@ -189,6 +189,10 @@ for (const type of [chromium, firefox, webkit]) {
           await expect(page.locator('.pv-still-saint')).toBeVisible();
           await page.evaluate(() => document.fonts.ready);
           await page.waitForTimeout(300);
+          // A further WebKit layout can reinstate the fragment's original
+          // position. Check the view after the browser has painted it.
+          await page.screenshot({ scale: 'css' });
+          await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
           expect.soft(await page.evaluate(() => {
             const { top, bottom } = document.querySelector('.pv-still-rim').getBoundingClientRect();
             return top > document.querySelector('.topbar').offsetHeight && bottom <= innerHeight - 14 &&
