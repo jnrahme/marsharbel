@@ -784,7 +784,7 @@
     if ((art || name !== 'bag') && !pieceOf(name)) name = '';
     if (name === now()) { if (fresh && sheet.open) showPiece(name, true); return; }
     const next = name === 'bag' ? bag : name ? sheet : null;
-    art?.change(name);
+    if (art?.change(name)) from.y = undefined;
     note('');
     [sheet, bag].forEach(d => { if (d.open && d !== next) shut(d, !next); });
     if (!next) return requestAnimationFrame(stay);
