@@ -166,7 +166,10 @@ window.storeGlide = (from, place, bag, still) => {
     for (const event of ['pageshow', 'popstate', 'hashchange']) addEventListener(event, () => restore());
   }
   const sections = document.querySelectorAll('.store-page .collection');
-  sections.forEach(prepare);
+  const bar = new IntersectionObserver(list => {
+    for (const e of list) e.target.toggleAttribute('data-under-strip', e.isIntersecting);
+  }, { rootMargin: '-6% 0px -93%' });
+  sections.forEach(el => { prepare(el); bar.observe(el); });
   const fragment = location.hash, target = document.getElementById(fragment.slice(1));
   if (!navigator.connection?.saveData) {
     const load = () => {

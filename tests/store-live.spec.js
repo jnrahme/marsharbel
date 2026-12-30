@@ -1325,6 +1325,12 @@ for (const engine of [firefox, chromium]) test('returning phone strip hides real
           if (mode === 'uncovered') expect(difference).toBeGreaterThan(120);
           else expect.soft(difference, width + ' ' + mode).toBeLessThan(6);
         }
+        // Adults in the strip also leads to the original Vespers rack.
+        // Its returning bar must stay exactly as it was before the new stands.
+        await strip.evaluate(e => e.style.removeProperty('opacity'));
+        await page.locator('#vespers').evaluate(e => e.scrollIntoView({behavior:'instant',block:'start'}));
+        await expect(strip).toBeVisible();
+        await expect.poll(() => strip.evaluate(e => getComputedStyle(e,'::after').content)).toBe('none');
       } finally { await at.end(); }
     }
   });
