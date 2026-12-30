@@ -69,6 +69,7 @@ test('the way waits for the picture and the saved choice, without moving a word'
   let release;
   const gate = new Promise(resolve => { release=resolve; });
   await page.addInitScript(() => localStorage.setItem('scStill','1'));
+  await page.addInitScript(() => { window.jumps = []; new PerformanceObserver(list => list.getEntries().forEach(e => window.jumps.push([e.value, e.sources?.map(s => s.node?.getAttribute?.('class') || s.node?.nodeName).join()]))).observe({ type: 'layout-shift', buffered: true }); });
   await page.route('**/way.js', async r => { await gate; await r.continue(); });
   const asked=page.waitForRequest('**/way.js',{timeout:9000});
   await page.goto('/travel');
@@ -83,6 +84,10 @@ test('the way waits for the picture and the saved choice, without moving a word'
   release();
   await expect(page.locator('.way-lamp > g[opacity="1"]')).toHaveCount(17);
   expect(await boxes()).toEqual(before);
+  // Nor does the browser count a jump, on the way down to the valley either.
+  await reach(page, scene);
+  await page.waitForTimeout(300);
+  expect((await page.evaluate(() => window.jumps)).filter(([, who]) => /way-/.test(who))).toEqual([]);
   await expect(page.locator('.sc-motion')).toHaveCount(1);
   await expect(page.locator('.way-walker')).toHaveAttribute('opacity','0');
   expect(await page.evaluate(()=> {
@@ -164,6 +169,8 @@ test('each stop keeps its light and the original photo card still takes a tap', 
 test('way.js is made from its source and from the path of the pictures', () => {
   const run = spawnSync(process.execPath, [at('scripts/build-way.mjs'), '--check'], { encoding: 'utf8' });
   expect(run.stderr + run.stdout).toContain('The way matches its source');
+  // Browsers that do not know the newest unit still know a height.
+  expect(readFileSync(at('travel.css'), 'utf8').replace(/@supports\(height:1svh\)\{[^}]*\}\}/g, '')).not.toMatch(/\d(svh|dvh|lvh)/);
 });
 
 test('nothing of the valley is asked for before the reader comes near, then one picture and one file of fields', async ({ page }, info) => {
@@ -243,6 +250,31 @@ test('the lamp waits at the edge of the window until the reader comes along', as
   await arrive(page);
   await expect(page.locator(scene)).toHaveAttribute('data-arrived', '', { timeout: 20_000 });
 });
+
+for (const [name, delay, kept] of [
+  // Milliseconds for one frame, by the share of the points that are drawn.
+  ['a slow card gets fewer points until everything rests', part => Math.max(17, 70 * part), true],
+  ['a phone that saves its battery keeps all its points', () => 60, false]
+]) {
+  test(name, async ({ page }, info) => {
+    test.skip(info.project.name !== 'phone', 'One made-up phone');
+    await paper(page);
+    await page.addInitScript(source => {
+      const cost = eval(source), first = {};
+      window.requestAnimationFrame = f => setTimeout(() => f(performance.now()), cost(((v) => { const n = v ? v.width * v.height : 0; if (n > 1e5) first.n = Math.max(first.n || 0, n); return first.n ? n / first.n : 1; })(document.querySelector('.way-view'))));
+      window.cancelAnimationFrame = clearTimeout;
+    }, `(${delay})`);
+    await open(page);
+    await arrive(page);
+    await expect(page.locator(scene)).toHaveAttribute('data-arrived', '', { timeout: 25_000 });
+    const points = await page.evaluate(() => window.shown.map(f => f.points)), full = Math.max(...points);
+    expect(Math.min(...points)).toBeLessThan(full * .55); // It tries fewer points once in any case.
+    if (kept) expect(points.at(-1)).toBeLessThan(full * .55);
+    else expect(points.at(-1)).toBe(full);
+    await expect.poll(() => still(page, 700), { timeout: 15_000 }).toBe(true);
+    expect((await latest(page)).points).toBe(full);
+  });
+}
 
 test('the stop button and the wish for less motion end the climb at once, with every lamp lit', async ({ page }) => {
   await paper(page);

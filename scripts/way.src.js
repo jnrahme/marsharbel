@@ -20,8 +20,8 @@
   for (const el of [rail, view]) {
     el.setAttribute('aria-hidden', 'true');
     el.setAttribute('class', 'way-art ' + (el === rail ? 'way-path' : 'way-view'));
-    main.append(el);
   }
+  main.append(view);
   function svg(parent, tag, attrs) {
     const node = document.createElementNS(rail.namespaceURI, tag);
     for (const key in attrs) node.setAttribute(key, attrs[key]);
@@ -61,6 +61,8 @@
     rail.style.top = (top - frame.top) + 'px';
     rail.setAttribute('height', length);
     rail.replaceChildren();
+    // It joins the page where it belongs. An element that is moved later counts as a page that jumps.
+    if (!rail.parentNode) view.before(rail);
     lamps = [];
     forks = [];
     const defs = svg(rail, 'defs', {});

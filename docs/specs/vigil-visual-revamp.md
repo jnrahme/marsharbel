@@ -758,4 +758,6 @@ The golden line beside the travel pages stays as it was. What it leads to is no 
 | R243 | No edge: the first and last three rows of points are the color of the page; the cloud is no straight gradient; every lantern is brighter and warmer than in the dark picture | `tests/places.spec.js`, on the software card of the build server |
 | R244 | The chapel, the upper half of the path and the ridge stay inside at 320, 390, 768, 820, 1024, 1366, 1440, 1920 and 844 x 390 | `tests/places.spec.js` |
 | R245 | Without a card, with a software card, with Save-Data, in forced colors, without scripts, with a lost script or a lost card: the finished still picture and nothing else | `tests/places.spec.js` |
+| R247 | The browser counts no layout shift for the line or for the valley, from the first frame to the end of the page | `tests/places.spec.js` |
+| R248 | A slow card gets fewer points, a phone that saves its battery keeps them, and the picture at rest has all of them | `tests/places.spec.js` on made-up phones |
 | R246 | `way.js` below 8 KiB, `travel.css` below 4 KiB, `way-still.webp` below 92,000 bytes | `tests/places.spec.js` |
