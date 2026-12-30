@@ -393,6 +393,8 @@ def validate_mirror_capabilities(root, registry):
                     strip_generated_locale_nav(__import__('i18n.daily_prayer_snippet', fromlist=['restore']).restore(pinned_source, raw_master)),
                     # EN-only taratil section; pins stay on the pre-section bytes
                     strip_generated_locale_nav(__import__('i18n.taratil_section', fromlist=['strip']).strip(pinned_source, raw_master)),
+                    # the angel prayers in the English library; Arabic waits for a native reader
+                    strip_generated_locale_nav(__import__('i18n.angel_library_section', fromlist=['strip']).strip(pinned_source, raw_master)),
                 )
                 for stripped_master in stripped_forms:
                     if b'i18n-locale-nav:start' in stripped_master or b'i18n-locale-nav:end' in stripped_master:

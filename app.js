@@ -1,6 +1,6 @@
 // Saint of the Day: today first (the date of New York, like the card on the homepage), then the days
 // to come, then the days gone by, newest first. Without this the page opens at its oldest day.
-const saintDays = document.querySelector('.news-list:has(> li > [id^="saint-day-"])');
+const saintDays = document.querySelector('.news-list > li > [id^="saint-day-"]')?.closest('.news-list'); // Firefox knows :has() only from 121 on
 if (saintDays) {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const dayOf = row => row.querySelector('[id^="saint-day-"]').id.slice(-10);
