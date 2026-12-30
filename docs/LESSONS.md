@@ -727,3 +727,11 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - Back from a search result skipped the photo because a fresh history visit used the reload shortcut. Check the type of navigation first. A shared link can clear focus on either side of the history event. Check that closing the photo restores a visible card after the browser finishes visiting the fragment.
 - At 200% text a long caption left a two-pixel photo on a small phone. Keep room for the image and controls, allow the caption to scroll by keyboard and touch, and reset its position when the photo changes.
 - A delayed scroll to a shared photo moved the grid between pressing and releasing a different photo. Arabic also lacked fragment IDs because the sharing script returned before assigning them. Resolve gallery links as soon as the cards are ready, even without sharing labels. Hold a real pointer down across the former delay in both languages.
+
+## 2026-12-29 — One page for each piece of the store
+
+- A first version moved the cart out of `store.js` so product pages could share it, while another branch was replacing that cart. Look at the open branches before splitting a shared file. A link to the piece in the store needed none of it.
+- All tests passed while the menu of the new pages was ivory on ivory. A new page class is not in the list of light pages in `styles.css`. Measure the contrast of the header on every new kind of page, and look at the first screen.
+- A mock set on one page does not cover a second tab. Put shop mocks on the browser context, so that no test can reach the real shop.
+- A new folder of public pages is invisible to the checks until `public_html_files` in `scripts/i18n/catalog.py` names it, and `apply_seo_tags.py` gives its pages the default picture unless it knows them. Run the SEO check and the tagger as soon as the first page exists.
+- Every new public page needs all required languages or an English-only release that Joey has approved and that is on record in `locales/english-first-saint-books.json`. That `/store` is English does not cover new pages below it. Ask before building, and never write the approval yourself.

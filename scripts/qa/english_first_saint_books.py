@@ -30,6 +30,14 @@ ALL_PAGES = {**PAGES, **EXPANSION_PAGES, **PAGE_EXT_PAGES}
 
 ART_APPROVAL = "Joey, 2026-12-27, /art — It's okay you to do it for English for now."
 ART_REASON = 'store section, English only like /store, translations to follow'
+# One page for each piece of the store. The words are Joey's; the list is exact, a new piece needs a new approval.
+STORE_APPROVAL = "Joey, 2026-12-30, the 13 product pages under /store — For English-only for the 13 product pages for now: yes, but we also want everything done internationally."
+STORE_PAGES = {f'store/{handle}.html': None for handle in (
+    'ave-maria-mug', 'ave-maria-tote-bag', 'iron-sharpens-iron-gift-bag',
+    'iron-sharpens-iron-mug-black', 'iron-sharpens-iron-mug-white', 'iron-sharpens-iron-poster',
+    'iron-sharpens-iron-sticker', 'jesus-saves-mug', 'jesus-saves-tote-bag',
+    'pray-for-us-tumbler', 'saint-charbel-organic-tote-bag', 'saint-charbel-prayer-mug',
+    'saint-charbel-winter-chapel-mug')}
 
 
 def load(root):
@@ -50,6 +58,10 @@ def load(root):
     expected = {**ALL_PAGES, 'art.html': None} if art else ALL_PAGES
     if art and 'art/lebanese-saints.html' in data['pages']:
         expected['art/lebanese-saints.html'] = None
+    if any(page.startswith('store/') for page in data.get('pages', {})):
+        if data.get('storeProductsApproval') != STORE_APPROVAL:
+            raise ValueError('store/: English-only release approval missing or mismatched')
+        expected = {**expected, **STORE_PAGES}
     page_extended = (base_ok and data.get('pages') == expected
                 and data.get('expansionApprovalMessageId') == EXPANSION_APPROVAL
                 and data.get('pageExtensionApprovalMessageId') == PAGE_EXT_APPROVAL

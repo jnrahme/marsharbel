@@ -70,7 +70,7 @@
 
   const lines = $$('.line'), known = new Map(lines.map(el => [el.dataset.handle, {
     handle: el.dataset.handle, kind: el.dataset.kind, room: el.closest('.room').dataset.room, name: $('.line-name', el).textContent, about: $('.line-about', el).textContent,
-    shows: el.dataset.shows, shot: `/media/store/shots/${el.dataset.handle}.webp`, variants: [], pictures: [], options: []
+    page: $('.line-look', el).getAttribute('href'), shows: el.dataset.shows, shot: `/media/store/shots/${el.dataset.handle}.webp`, variants: [], pictures: [], options: []
   }]));
   let pieces = new Map(), collections = [], chosen = '', failed = false;
   const pieceOf = handle => failed && pieces.get(handle)?.garment ? null : pieces.get(handle) || (art || !pieces.size) && known.get(handle), handlesOf = name => collections.find(c => c.handle === name)?.handles;
@@ -357,6 +357,7 @@
     return sets;
   }
 
+  const way = p => (/^\/store/.test(p.page) ? p.page : `#${p.handle}`);
   function offer(button, piece, variant, quantity) {
     button.disabled = !(piece.open && variant.open);
     button.classList.remove('is-done');
@@ -372,7 +373,7 @@
     const v = piece.last || first(piece), add = $('.line-add', el), look = $('.line-look', el), cost = $('.line-price', el);
     el.dataset.handle = piece.handle;
     $('.line-name', el).textContent = piece.name;
-    look.href = `#${piece.handle}`;
+    look.href = way(piece);
     look.removeAttribute('rel');
     cost.replaceChildren(piece.open ? price(piece, v) : make('small', '', closed(piece)));
     if (piece.open && piece.options.length) cost.append(make('small', '', choice(v)));
@@ -398,7 +399,7 @@
   }
   function tile(piece, width) {
     const a = part('.card-look');
-    a.href = `#${piece.handle}`;
+    a.href = way(piece);
     $('.frame', a).replaceWith(picture(piece, piece.last || first(piece), width));
     $('.card-name', a).textContent = piece.name.replace(/ (?=\w{1,2}\b)/g, '\u00a0');
     if (piece.shot) window.storeHover?.(a, piece.shot);
@@ -755,7 +756,7 @@
     if (!art && el?.matches('.stage-arrow')) photos.scrollBy({ left: (el.matches('.is-next') ? 1 : -1) * photos.clientWidth, behavior: calm.matches ? 'instant' : 'smooth' });
   });
   $('.piece-share button', sheet).addEventListener('click', async () => {
-    const url = art ? art.share() : `https://marsharbel.com/store#${sheet.dataset.handle}`, native = !!navigator.share;
+    const url = art ? art.share() : new URL(way(hold.piece), 'https://marsharbel.com/store').href, native = !!navigator.share;
     try {
       if (native) await navigator.share({ title: hold.piece.name, url }); else await navigator.clipboard.writeText(url);
       if (!native) $('.piece-share span', sheet).textContent = say('sheet.shared');
@@ -828,7 +829,7 @@
     dialog.addEventListener('click', e => { if (e.target === dialog || e.target.closest('.sheet-close')) go(''); });
   });
   document.addEventListener('click', e => {
-    const name = e.target.closest('a[href^="#"]')?.hash.slice(1) || e.target.closest('.thing')?.dataset.handle || e.target.closest('[data-tote]') && 'bag', wish = e.target.closest('.light button');
+    const a = e.target.closest('a[href^="#"], a[href^="/store/"]'), name = a?.hash.slice(1) || a?.pathname.slice(7) || e.target.closest('.thing')?.dataset.handle || e.target.closest('[data-tote]') && 'bag', wish = e.target.closest('.light button');
     if (wish) {
       const { room } = wish.parentElement.dataset;
       vigil[room] = wish.value === 'vigil';
