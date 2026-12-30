@@ -794,10 +794,17 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       near(z, img, side) {
         if (detail && (!z || detail.img !== img)) { gl.deleteTexture(detail.tex); detail = null; }
         if (z && !detail && img.complete && img.naturalWidth > MAX) {
-          const { piece, pattern } = img.dataset;
-          gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-          detail = { img, key: `${piece}/${pattern}`, side, tex: texture(0, img) };
-          gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+          // WebKit may fire load before the photo can be uploaded. Keep the
+          // ordinary texture until this exact close-up is ready to replace it.
+          const request = detail = { img, tex: null };
+          img.decode().then(() => {
+            if (dead || request !== detail) return;
+            const { piece, pattern } = img.dataset;
+            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+            detail = { img, key: `${piece}/${pattern}`, side, tex: texture(0, img) };
+            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+            wake();
+          }, () => { if (request === detail) detail = null; });
         }
         near = z; aim(); wake(1.5);
       },

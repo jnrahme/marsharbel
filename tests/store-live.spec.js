@@ -1415,3 +1415,42 @@ test('two empty outline readbacks leave the page photograph usable', async ({}, 
     await expect(at.section.locator('.collection-stage')).toHaveClass(/is-enlarged/);
   } finally { await at.end(); }
 });
+
+// On WebKit an image can be complete at the load event while its pixels
+// cannot yet be uploaded. A correct name and a ready side can still paint black.
+for (const late of ['front','back']) test('WebKit renders the enlarged Iron print with a delayed ' + late, async ({}, info) => {
+  test.skip(!fs.existsSync(webkit.executablePath()), 'browser unavailable');
+  await withBrowser(webkit, async by => {
+    let release;
+    const held = new Promise(resolve => { release = resolve; });
+    const at = await open(info, PHONE, 'high-neck-tee', { by, routes: {
+      ['**/high-neck-iron-' + late + '.webp']: async route => { await held; await route.continue(); }
+    } });
+    try {
+      const { page, section } = at;
+      await wears(at, 'high-neck/charbel');
+      await page.keyboard.press('Shift');
+      await section.evaluate(e => {
+        e.querySelector('.collection-stage').scrollIntoView({ block:'center', behavior:'instant' });
+        const choice = e.querySelector('select');
+        choice.value = 'iron';
+        choice.dispatchEvent(new Event('change'));
+        e.querySelector('.collection-zoom').click();
+      });
+      if (late === 'back') {
+        await expect(section.locator('.collection-loading')).toBeVisible();
+        release();
+      }
+      await wears(at,'high-neck/iron');
+      await expect(section).toHaveClass(/is-live/);
+      await expect(section.locator('canvas')).toHaveCSS('opacity','1');
+      await expect.poll(async () => Math.abs((await at.state()).cam.vz)).toBeLessThan(.01);
+      if (late === 'front') expect((await at.front()).sides).toEqual([true,false]);
+      const result = await measurePrint(at, 'high-neck', 'iron', 'back', [.394,.259,.606,.538], 0, true);
+      console.log(late, result);
+      expect.soft(result.error).toBeLessThan(22);
+      expect.soft(result.correlation).toBeGreaterThan(.7);
+      expect(await section.evaluate(e => e.querySelector('canvas').getContext('webgl2').getError())).toBe(0);
+    } finally { release(); await at.end(); }
+  });
+});
