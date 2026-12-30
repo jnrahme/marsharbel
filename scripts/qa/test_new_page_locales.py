@@ -6,7 +6,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
-from check_new_page_locales import check, required_locales, public_page
+from check_new_page_locales import added_paths, check, required_locales, public_page
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'scripts'))
@@ -42,6 +42,35 @@ class NewPageLocales(unittest.TestCase):
         from check_new_page_locales import sponsor_errors
         registry = json.loads((ROOT / 'locales/registry.json').read_text())
         self.assertEqual(sponsor_errors(ROOT, registry, registry), [])
+
+    def test_russian_sponsors_require_one_owner_and_the_full_sponsor_check(self):
+        from unittest.mock import patch
+        page = 'ru/sponsors.html'
+        route = '/ru/sponsors'
+        old = {'locales': dict(self.registry['locales'])}
+        self.registry['locales']['ru'] = {'home': '/ru/'}
+        self.registry.update(homePublicationLocales=['en', 'ru'],
+                             sponsorRoutes={'en': '/sponsors', 'ru': route})
+        self.write('locales/registry.json', self.registry)
+        (self.root / 'ru').mkdir()
+        html = '<html lang="ru"><link rel="canonical" href="https://marsharbel.com/ru/sponsors"></html>'
+        (self.root / page).write_text(html)
+        (self.root / 'sponsors.html').write_text('<html lang="en"></html>')
+        for paths in ([page], [page, 'sponsors.html'], ['sponsors.html', page]):
+            with self.subTest(paths=paths), patch('check_new_page_locales.sponsor_errors',
+                                                   return_value=['catalog drift']) as validate:
+                self.assertEqual(self.errors(paths, old), ['catalog drift'])
+                validate.assert_called_once_with(self.root, self.registry, old)
+        for bad in (html.replace('lang="ru"', 'lang="en"'), html.replace(route, '/ru/other'),
+                    html.replace('</html>', '<link rel="canonical" href="https://marsharbel.com/ru/sponsors"></html>')):
+            (self.root / page).write_text(bad)
+            self.assertIn('expected a published Russian route', self.errors([page], old)[0])
+        (self.root / page).write_text(html)
+        for fields in ({'sponsorRoutes': None}, {'sponsorRoutes': {'en': '/sponsors', 'ru': '/ru/other'}},
+                       {'homePublicationLocales': ['en']},
+                       {'pageMirrors': {'other': {'routes': {'ru': route}, 'renderLocales': ['ru']}}}):
+            self.write('locales/registry.json', dict(self.registry, **fields))
+            self.assertIn('expected a published Russian route', self.errors([page], old)[0])
 
     def test_sponsor_pages_require_complete_routes_and_keyed_copy(self):
         from i18n.sponsors import sponsor_copy
@@ -400,6 +429,31 @@ class NewPageLocales(unittest.TestCase):
         (self.root/'ar/new-page.html').write_text('<html lang=ar></html>')
         self.assertEqual(self.errors(['ar/new-page.html']), [])
 
+    def test_russian_slice_when_base_predates_the_language(self):
+        base = {'locales': self.registry['locales'].copy()}
+        self.registry['site'] = 'https://marsharbel.com'
+        self.registry['locales']['ru'] = {'home': '/ru/'}
+        self.registry['homePublicationLocales'] = ['en', 'ru']
+        family = self.registry['pageMirrors']['fixture']
+        family.update(routes={'ru': '/ru/biography'}, renderLocales=['ru'])
+        self.write('locales/registry.json', self.registry)
+        (self.root / 'ru').mkdir()
+        def russian(file, route, lang='ru'):
+            html = f'<html lang="{lang}"><link rel="canonical" href="https://marsharbel.com{route}"></html>'
+            (self.root / file).write_text(html)
+            return self.errors([file], base)
+        self.assertEqual(russian('ru/index.html', '/ru/'), [])
+        self.assertEqual(russian('ru/biography.html', '/ru/biography'), [])
+        self.assertTrue(russian('ru/other.html', '/ru/other'))
+        self.assertTrue(russian('ru/biography.html', '/ru/other'))
+        self.assertTrue(russian('ru/biography.html', '/ru/biography', 'en'))
+        family['renderLocales'] = []
+        self.registry['homePublicationLocales'].remove('ru')
+        self.write('locales/registry.json', self.registry)
+        self.assertTrue(russian('ru/biography.html', '/ru/biography'))
+        self.assertTrue(russian('ru/index.html', '/ru/'))
+        self.assertNotIn('ru', required_locales(self.registry))
+
     def test_unregistered_utility_page_is_not_exempt(self):
         (self.root/'utility.html').write_text('<html lang=en></html>')
         self.assertIn('register exactly one', self.errors(['utility.html'])[0])
@@ -413,9 +467,325 @@ class NewPageLocales(unittest.TestCase):
         base=git('rev-parse','HEAD')
         git('mv','new-page.html','renamed.html')
         git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','rename')
-        added=git('diff','--no-renames','--diff-filter=A','--name-only',base,'HEAD').splitlines()
+        added = added_paths(self.root, base)
         self.assertEqual(added,['renamed.html'])
         self.assertIn('register exactly one', self.errors(added)[0])
+
+
+class PromotionCoverage(unittest.TestCase):
+    """Small independent history, including the base and the rule's parent."""
+
+    def setUp(self):
+        import os
+        from unittest.mock import patch
+        import new_page_promotion as promo
+
+        self.promo = promo
+        safe = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+        self.enterContext(patch.dict(os.environ, safe, clear=True))
+        self.root = Path(self.enterContext(TemporaryDirectory()))
+        self.git('init', '-q')
+        self.git('config', 'user.name', 'Fixture')
+        self.git('config', 'user.email', 'fixture@example.invalid')
+        self.git('config', 'commit.gpgsign', 'false')
+        self.registry = {'locales': {'en': {}, 'ar': {}}, 'pageMirrors': {}}
+        self.write('locales/registry.json', json.dumps(self.registry))
+        self.main = self.commit('old main')
+        self.scope = set(promo.PAGES)
+        self.assertEqual(len(self.scope), 16)
+        self.assertEqual(len([p for p in self.scope if p.endswith('-story.html')]), 4)
+        self.story = 'marina-story.html'
+        self.page = 'bekaa-tour.html'
+        for page in self.scope:
+            for path in promo.inputs(page):
+                self.write(path, '<html lang="en"><title>Published</title><p>Original</p></html>')
+        self.registry['pageMirrors'][promo.FAMILY] = dict(promo.ARABIC)
+        self.write('locales/registry.json', json.dumps(self.registry))
+        self.published = self.commit('public before the rule')
+        self.rule = self.commit('new pages need catalogs')
+        self.write(self.page, '<html lang="en"><title>Current</title><p>Current</p></html>')
+        self.verified = self.commit('verified public version')
+        for name, revision in [('MAIN', self.main), ('RULE', self.rule), ('REVIEWED', self.verified)]:
+            self.enterContext(patch.object(promo, name, revision))
+
+    def git(self, *args):
+        return subprocess.check_output(['git', *args], cwd=self.root, text=True).strip()
+
+    def write(self, path, text):
+        dest = self.root / path
+        dest.parent.mkdir(exist_ok=True, parents=True)
+        dest.write_text(text)
+
+    def commit(self, message):
+        self.git('add', '--', '.')
+        self.git('commit', '-qm', message, '--allow-empty')
+        return self.git('rev-parse', 'HEAD')
+
+    def approved(self):
+        return self.promo.unchanged(self.root, self.main, self.scope, self.registry)
+
+    def test_only_the_approved_promotion_runs_the_history_check(self):
+        self.assertEqual(self.approved(), self.scope)
+        for base in (None, self.rule, self.published, self.verified):
+            self.assertEqual(self.promo.unchanged(self.root, base, self.scope, self.registry), set())
+
+    def test_a_new_url_and_a_changed_page_still_need_full_keys(self):
+        from unittest.mock import patch
+        self.write('different.html', (self.root / self.page).read_text())
+        self.write(self.page, '<html lang="en"><title>Changed</title><p>Current</p></html>')
+        self.commit('change metadata and add a page')
+        with patch('check_new_page_locales.check_family', return_value=[]) as family:
+            _, errors = check(self.root, sorted(self.scope | {'different.html'}),
+                              self.registry, base=self.main)
+            family.assert_called_once_with(self.root, self.promo.ENCYCLOPEDIA, self.promo.FAMILY, {'ar'})
+        self.assertEqual({e.split(':')[0] for e in errors}, {self.page, 'different.html'})
+        self.assertTrue(all('register exactly one' in e for e in errors))
+
+    def test_git_quoted_names_still_get_checked(self):
+        self.git('config', 'core.quotePath', 'true')
+        added = {'prière.html', 'a "quoted" page.html'}
+        for path in added:
+            self.write(path, '<html lang="en"><p>New page</p></html>')
+        self.commit('new pages')
+        names = added_paths(self.root, self.verified)
+        self.assertEqual(set(names), added)
+        checked, errors = check(self.root, names, self.registry, base=self.verified)
+        self.assertEqual(set(checked), added)
+        self.assertEqual({e.split(':')[0] for e in errors}, added)
+
+    def test_reader_text_and_story_data_must_match_in_both_sources(self):
+        for path in (self.story, 'src/pages/' + self.story, 'marina-story-data.js'):
+            with self.subTest(path=path):
+                original = (self.root / path).read_text()
+                self.write(path, original.replace('Original', 'Changed'))
+                self.assertEqual(self.approved(), self.scope - {self.story})
+                self.write(path, original)
+        self.write('marina-story-data.js', 'different words')
+        self.commit('different story')
+        self.write('marina-story-data.js', original)
+        self.assertNotIn(self.story, self.approved())
+
+    def test_changed_arabic_contract_or_missing_family_loses_special_treatment(self):
+        name = self.promo.ENCYCLOPEDIA
+        self.write('ar/encyclopedia.html', 'different words')
+        self.assertNotIn(name, self.approved())
+        self.git('restore', '--', 'ar/encyclopedia.html')
+        self.registry['pageMirrors'][self.promo.FAMILY]['renderLocales'] = []
+        self.assertNotIn(name, self.approved())
+        self.registry['pageMirrors'].clear()
+        self.assertNotIn(name, self.approved())
+
+    def test_deleting_then_reusing_the_url_does_not_restore_approval(self):
+        body = (self.root / self.page).read_text()
+        (self.root / self.page).unlink()
+        self.commit('remove url')
+        self.write(self.page, body)
+        self.commit('restore same bytes')
+        self.assertEqual(self.approved(), self.scope - {self.page})
+
+    def test_false_history_or_a_larger_scope_fails_closed(self):
+        from unittest.mock import patch
+        with patch.object(self.promo, 'RULE', self.published):
+            with self.assertRaises(ValueError):
+                self.approved()
+        with patch.object(self.promo, 'PAGES', self.scope | {'one-more.html'}):
+            with self.assertRaises(ValueError):
+                self.approved()
+        with self.assertRaises(ValueError):
+            self.promo.unchanged(self.root, self.main, self.scope - {self.page}, self.registry)
+
+
+class SharedMasterCoverage(unittest.TestCase):
+    def test_picture_cannot_hide_words_or_an_extra_figure(self):
+        from check_new_page_locales import check_page
+        from unittest.mock import patch
+        from i18n.page_pictures import FIGURE
+        registry = json.loads((ROOT / 'locales/registry.json').read_text())
+        page = 'daily-prayer.html'
+        file = ROOT / page
+        source = ROOT / 'src/pages' / page
+        text = file.read_text()
+        figure = FIGURE.search(text)[0]
+        extra = '<p aria-label="Unkeyed">More words</p>'
+        read = Path.read_bytes
+        original = Path.read_text
+        def errors(changed, template=None):
+            def html(p, *args, **kwargs):
+                if p == file:
+                    return changed
+                if p == source and template is not None:
+                    return template
+                return original(p, *args, **kwargs)
+            with patch.object(Path, 'read_bytes', lambda p: changed.encode() if p == file else read(p)), \
+                    patch.object(Path, 'read_text', html):
+                return check_page(ROOT, page, registry, set())
+        self.assertEqual(errors(text), [])
+        changed = text.replace('</figcaption>', extra + '</figcaption>', 1)
+        self.assertTrue(errors(changed))
+        self.assertTrue(errors(changed, source.read_text().replace('</figcaption>', extra + '</figcaption>', 1)))
+        self.assertTrue(errors(text.replace('</main>', figure + '</main>')))
+        self.assertTrue(errors(text.replace(figure, '')))
+        self.assertTrue(errors(text.replace('annaya-in-winter-2012.webp', 'other.webp')))
+
+    def test_encyclopedia_brand_mark_is_an_exact_header_occurrence(self):
+        from bs4 import BeautifulSoup
+        from new_page_components import encyclopedia_mark
+        text = (ROOT / 'saint-charbel-encyclopedia.html').read_text()
+        soup = BeautifulSoup(text, 'html.parser')
+        mark = soup.select_one('header .brand-mark')
+        self.assertEqual(encyclopedia_mark(ROOT, soup), ('text', id(mark.string)))
+        for changed in ('', str(mark) * 2, 'Other'):
+            with self.assertRaisesRegex(ValueError, 'encyclopedia brand mark'):
+                encyclopedia_mark(ROOT, BeautifulSoup(text.replace(str(mark), changed), 'html.parser'))
+
+    def test_english_store_requires_exact_source_catalog_and_rendered_page(self):
+        from bs4 import BeautifulSoup
+        from new_page_components import store_errors
+        from unittest.mock import patch
+        from shutil import copyfile
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name in ['store.html', 'src/pages/store.html', 'src/components/store-dialogs.html',
+                         'locales/en/store-copy.json']:
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                copyfile(ROOT / name, root / name)
+            def errors():
+                return store_errors(root, {}, BeautifulSoup((root / 'store.html').read_text(), 'html.parser'))
+            with patch('subprocess.run') as render:
+                self.assertEqual(errors(), [])
+                render.assert_called_once_with(['node', 'scripts/build-pages.mjs', '--check', '--pages=store.html'],
+                                               cwd=root, check=True)
+            template = root / 'src/pages/store.html'
+            source = template.read_text()
+            self.assertIn('{{copy store tote.none}}', source)
+            for changed in ['{{copy store not-a-key}}', 'Hardcoded']:
+                template.write_text(source.replace('{{copy store tote.none}}', changed, 1))
+                self.assertTrue(errors())
+            cases = [('{{copy store morning.picture}}', 'New alt'),
+                     ('"website" "{{copy store title}}"', '"website" "Changed"'),
+                     ('Built for marsharbel.com.', 'Changed'),
+                     ('{{> skip-link}}', '{{> unknown}}'),
+                     ('<head>', '<head><meta name="twitter:title" content="Extra title" />'),
+                     ('<head>', '<head><meta property="og:description" content="Extra description" />')]
+            for key in ('front', 'back', 'sorry', 'tones'):
+                cases.append(('data-' + key + '="{{copy store vespers.' + key + '}}"',
+                              'data-' + key + '="Outside the catalog"'))
+            for before, after in cases:
+                with self.subTest(before=before, after=after), patch('subprocess.run'):
+                    self.assertIn(before, source)
+                    template.write_text(source.replace(before, after, 1))
+                    self.assertTrue(errors())
+            template.write_text(source)
+            catalog = root / 'locales/en/store-copy.json'
+            data = json.loads(catalog.read_text())
+            data['copy']['title'] = ' '
+            catalog.write_text(json.dumps(data))
+            self.assertTrue(errors())
+            copyfile(ROOT / 'locales/en/store-copy.json', catalog)
+            page = root / 'store.html'
+            with patch('subprocess.run'):
+                original = page.read_text()
+                page.write_text(original.replace('<head>', '<head><meta name="twitter:description" content="Extra" />'))
+                self.assertTrue(errors())
+                page.write_text(original)
+            page.write_text(page.read_text().replace('hreflang="en"', 'hreflang="de"'))
+            self.assertTrue(errors())
+            copyfile(ROOT / 'store.html', page)
+            (root / 'locales/de').mkdir()
+            copyfile(catalog, root / 'locales/de/store-copy.json')
+            self.assertTrue(errors())
+
+    def test_christmas_prayer_link_needs_one_matching_target_and_label(self):
+        from bs4 import BeautifulSoup
+        from new_page_components import christmas_prayer_link
+        name = 'saint-charbel-christmas-week.html'
+        html = (ROOT / name).read_text()
+        self.assertIn('{{copy saint-pillars christmas.askForPrayers}}', (ROOT / 'src/pages' / name).read_text())
+        soup = BeautifulSoup(html, 'html.parser')
+        link = soup.select_one('main .cta-row > a[href="saint-charbel-prayer-request"]')
+        self.assertEqual(christmas_prayer_link(ROOT, soup), ('text', id(link.string)))
+        for replacement in ('', str(link) * 2, str(link).replace(str(link.string), 'Changed')):
+            with self.assertRaisesRegex(ValueError, 'Christmas prayer request'):
+                christmas_prayer_link(ROOT, BeautifulSoup(html.replace(str(link), replacement), 'html.parser'))
+
+    def test_only_form_media_links_match_the_shared_labels(self):
+        from bs4 import BeautifulSoup
+        from new_page_components import shared_form_labels
+        soup = BeautifulSoup((ROOT / 'daily-prayer.html').read_text(), 'html.parser')
+        link = soup.select_one('header nav.links a[href="./videos"]')
+        outside = soup.new_tag('p')
+        outside.string = link.string
+        soup.main.append(outside)
+        def covered(page='daily-prayer.html', root=ROOT):
+            return shared_form_labels(root, page, 'daily-prayer', soup, {'ar', 'de'})
+        self.assertEqual(covered('other.html'), set())
+        self.assertEqual(len(covered()), 4)
+        self.assertNotIn(('text', id(outside.string)), covered())
+        with TemporaryDirectory() as folder:
+            with self.assertRaises(FileNotFoundError):
+                covered(root=Path(folder))
+        link.string = 'Other text'
+        with self.assertRaisesRegex(ValueError, 'navigation.video'):
+            covered()
+        link['href'] = './other'
+        with self.assertRaisesRegex(ValueError, 'shared Media menu'):
+            covered()
+
+    def test_feedback_checks_both_owners_and_rejects_a_third(self):
+        from check_new_page_locales import check_page, REQUIRED
+        from unittest.mock import patch
+        from i18n.keyed_master import apply_keyed_master
+        registry = json.loads((ROOT / 'locales/registry.json').read_text())
+        families = registry['pageMirrors']
+        def errors():
+            return check_page(ROOT, 'feedback.html', registry, REQUIRED)
+        with patch('i18n.keyed_master.apply_keyed_master', wraps=apply_keyed_master) as render:
+            self.assertEqual(errors(), [])
+            self.assertEqual({call.args[1:] for call in render.call_args_list},
+                             {('feedback', code) for code in REQUIRED | {'en'}}
+                             | {('feedback-master', 'en'), ('feedback-master', 'ar')})
+        families['extra'] = families['feedback']
+        self.assertTrue(errors())
+        del families['extra']
+        families['feedback-master']['renderLocales'] = []
+        self.assertTrue(errors())
+        del families['feedback-master']
+        self.assertTrue(errors())
+
+    def test_generated_block_must_rebuild_exactly(self):
+        from new_page_components import verify_shared_controls
+        served = (ROOT / 'glorious-ascension.html').read_bytes()
+        marker = b'<!-- i18n-locale-nav:start -->'
+        self.assertEqual(served.count(marker), 1)
+        verify_shared_controls(ROOT, served)
+        for extra in (b'<span>Outside the catalog</span>', b'<i aria-label="Unbound"></i>'):
+            with self.assertRaisesRegex(ValueError, 'generated language control'):
+                verify_shared_controls(ROOT, served.replace(marker, marker + extra))
+
+    def test_store_link_requires_its_exact_owner(self):
+        from new_page_components import verify_shared_controls
+        served = (ROOT / 'catherine-story.html').read_bytes()
+        link = b'<a href="./store">Store</a>'
+        self.assertEqual(served.count(link), 1)
+        verify_shared_controls(ROOT, served)
+        for changed in (link + link, link + b'\n        ' + link, link.replace(b'Store', b'Other')):
+            with self.assertRaisesRegex(ValueError, 'Store navigation link'):
+                verify_shared_controls(ROOT, served.replace(link, changed))
+        with TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(ValueError, 'Store navigation link'):
+                verify_shared_controls(Path(folder), served)
+
+    def test_film_schema_body_must_match_the_visible_parts(self):
+        from new_page_components import verify_film_body
+        catalogs = list((ROOT / 'locales').glob('*/film-premiere-master-copy.json'))
+        self.assertEqual(len(catalogs), 12)
+        for path in catalogs:
+            copy = json.loads(path.read_text())
+            verify_film_body(copy)
+            for key in ('body', 'bodyLead', 'saintName', 'bodyRest'):
+                with self.subTest(code=path.parent.name, field=key):
+                    with self.assertRaisesRegex(ValueError, 'film schema paragraph'):
+                        verify_film_body({**copy, 'premiere.' + key: 'Other text'})
 
 
 class FilmExactShellCoverage(unittest.TestCase):
