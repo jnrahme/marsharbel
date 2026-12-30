@@ -717,6 +717,12 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - To see such an order at home, run the browser on the slow cores (`taskpolicy -b node ...`) and hold the page still for a second inside `getContext`.
 - A time limit in a test counts only on a real graphics card. WebKit on Linux hides that it has none, so test the order there, not the time.
 
+## 2026-12-30 — Prayer library doorways
+
+- Chromium can report a zero computed margin on a centered grid item or an absolutely positioned link. Copying that value into an inline declaration during pointer down moved the destination under the finger. Preserve automatic margins and check real clicks and taps in both old and current engines.
+- Firefox can keep the previous result of an em query when the reader enlarges the type. Observe the size of a line of text even when motion is off. Keep the rules for portrait doorways independent of CSS nesting, and give the words their own dark background where masks are unsupported.
+- A detailed landscape and its rim have to arrive together. If either fails, leave the small landscape and its matching links visible. A finished prayer can still show the painted figure when the renderer or its stylesheet is missing.
+
 ## 2026-12-28 — Gallery files and navigation
 
 - Replacing the gallery's second portrait left its removed filename in the English and Arabic source lists. Check all nine filenames against the full-size links. Scope the historical reversal to the displayed code element so it cannot rewrite the working image address.

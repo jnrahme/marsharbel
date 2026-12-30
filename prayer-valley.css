@@ -12,7 +12,7 @@
     margin-block: calc(-1 * var(--sc-top, 0px)) 24px;
     padding: 0;
   }
-  .pv-figure { container-type: inline-size; }
+  .pv-figure { container-name: placed; }
   .pv-stage {
     padding-top: var(--sc-top, 60px);
     --ar: 1.77683; --ay: 1;
@@ -222,7 +222,7 @@
     }
     @media (min-width: 1088px), (min-width: 896px) and (orientation: landscape) {
       @container valley (min-width: 31em) {
-        .pv-figure { container-name: placed; }
+        .pv-figure { container-type: inline-size; }
         .pv-stage {
           --slack: calc(7.65vw - var(--sc-top, 60px) - 2px);
           --art-height: max(50vw, 56.28vw - max(0px, var(--slack)));
@@ -272,7 +272,7 @@
     @container valley (min-width: 31em) { .pv-cave { font-size: 1rem; } }
     @media (min-height: 560px) {
       @container valley (min-width: 18.5em) {
-        .pv-figure { container-name: placed; }
+        .pv-figure { container-type: inline-size; }
         .pv-stage { --art-height: min(177.68vw, max(154vw, 136.6vw + 1.17 * var(--sc-top, 60px) + 40px)); }
       }
       @container placed (min-width: 0px) {
@@ -282,7 +282,8 @@
         }
         .pv-blessing {
           margin-block: -26px 0; padding: 0 8px;
-          background: #17161c; box-shadow: 0 -4px 6px #17161c;
+          background: radial-gradient(ellipse at 45% 0, #ffcf7633, transparent 70%) 0 0 / 100% var(--echo, 0%) no-repeat #17161c;
+          box-shadow: 0 -4px 6px #17161c;
         }
         .pv-head {
           top: var(--sc-top, 60px); width: 44vw;

@@ -1,5 +1,5 @@
 // The photograph and all links must work independently of the enhanced WebGL scene.
-const { test, expect, chromium, firefox, webkit } = require('@playwright/test');
+const { test: base, expect, chromium, firefox, webkit } = require('@playwright/test');
 const { readFileSync, statSync, existsSync } = require('node:fs');
 const { gzipSync } = require('node:zlib');
 const { join } = require('node:path');
@@ -9,13 +9,15 @@ const { prefixes, paths, languages } = require('./helpers/prayer-valley');
 const sizes = [[320, 568], [360, 740], [390, 664], [390, 844], [430, 932], [480, 860], [481, 860], [680, 960],
   [681, 960], [600, 960], [768, 1024], [820, 1180], [834, 1194], [912, 1368], [1024, 1366],
   [844, 390], [768, 600], [900, 600], [1024, 768], [1100, 620], [1366, 768], [1920, 1080]];
-test.use({ serviceWorkers: 'block' });
-
 async function local(context) {
   await context.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'look' }; });
   await context.route(url => url.hostname !== '127.0.0.1', r => r.abort());
 }
-test.beforeEach(async ({ context }) => local(context));
+// Do not launch a second browser for suites that drive their own engine.
+const test = base.extend({
+  context: async ({ context }, use) => { await local(context); await use(context); }
+});
+test.use({ serviceWorkers: 'block' });
 
 test('the initial picture, script and stylesheet stay within budget', () => {
   expect(statSync(file('media/prayer/valley-wide.webp')).size).toBeLessThan(195000);
@@ -1947,16 +1949,15 @@ test('pressing each name holds the row in place through release and opens that p
   } finally { await cdp.detach(); }
 });
 
-test.describe('Firefox text resizing', () => {
-  test.use({ context: async ({ baseURL }, use) => {
-    const browser = await firefox.launch();
-    try { await use(await browser.newContext({ baseURL, serviceWorkers: 'block', reducedMotion: 'reduce', hasTouch: true })); }
-    finally { await browser.close(); }
-  } });
-  test('doubling text after load moves every name into the list before a tap', async ({ page }, info) => {
-    test.skip(info.project.name !== 'laptop', 'both portrait windows are covered here');
+test('Firefox doubling text after load moves every name into the list before a tap', async ({ baseURL }, info) => {
+  test.skip(info.project.name !== 'laptop', 'both portrait windows are covered here');
+  const browser = await firefox.launch();
+  try {
     for (const [width, height] of [[390, 844], [320, 568]]) {
-      await page.setViewportSize({ width, height });
+      const ctx = await browser.newContext({ baseURL, viewport: { width, height },
+        serviceWorkers: 'block', reducedMotion: 'reduce', hasTouch: true });
+      await local(ctx);
+      const page = await ctx.newPage();
       await page.goto(route);
       await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', 'tall');
       await page.evaluate(() => document.fonts.ready);
@@ -1973,8 +1974,9 @@ test.describe('Firefox text resizing', () => {
       const anxiety = page.locator('[data-wide=W03] span');
       await anxiety.tap();
       await expect(page).toHaveURL(/for-anxiety$/);
+      await ctx.close();
     }
-  });
+  } finally { await browser.close(); }
 });
 
 test('portrait doors follow the photograph when the browser ignores nested CSS rules', async ({ page }) => {
@@ -2204,6 +2206,26 @@ function stageClock() {
 }
 const chapter = (page, t) => page.evaluate(t => { paintWell(1000 + t); return window.__VALLEY_STATE__; }, t);
 
+// Measure the photographed path above the water, away from the bright rim.
+// At its peak the shaft should still transmit the mountain's contours.
+async function crest(page, path) {
+  const pool = await page.locator('.pv-pool').boundingBox();
+  const x = Math.round(pool.x + pool.width / 2);
+  const read = async clip => sample(page, await page.screenshot({ clip, scale: 'css' }));
+  const rgb = await read({ x: x - 25, y: Math.round(pool.y + pool.height - 205), width: 50, height: 120 });
+  const red = rgb.filter((_, i) => i % 3 === 0);
+  const clipped = red.filter((r, i) => r > 248 && rgb[i * 3 + 1] > 243).length / red.length;
+  expect.soft(clipped, path + ' clipped path').toBeLessThan(.25);
+  expect.soft(Math.max(...red) - Math.min(...red), path + ' relief').toBeGreaterThan(28);
+  if (await page.evaluate(() => innerWidth === 390)) {
+    const art = await page.locator('.pv-art').boundingBox();
+    const band = await read({ x: x - 30, y: Math.round(art.y + art.height + 6), width: 60, height: 10 });
+    const warmth = band.reduce((sum, v, i) => sum + (i % 3 === 0 ? v - band[i + 2] : 0), 0) * 3 / band.length;
+    expect.soft(warmth, path + ' reflected light below the rim').toBeGreaterThan(5);
+    expect.soft(warmth, path + ' faint reflection').toBeLessThan(32);
+  }
+}
+
 for (const type of [chromium, firefox, webkit]) {
   test(type.name() + ' paints the journey from one lamp to the blessing on both pictures', async ({ baseURL }, info) => {
     test.skip(info.project.name !== 'laptop', 'both sizes and directions are covered here');
@@ -2264,6 +2286,7 @@ for (const type of [chromium, firefox, webkit]) {
             await label.click({ trial: true });
             await page.mouse.move(0, 0);
           }
+          if (t === 4950) await crest(page, path);
           if (t === 5930) expect(state.litCaves).toBe(width === 390 ? 14 : 18);
           if (t === 7960) expect(state.blessing).toBe(1);
           if (t < 8150) await expect(page.locator('.pv-verse')).toBeHidden();

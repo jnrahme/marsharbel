@@ -75,7 +75,8 @@ window.scPrayerWell = (stage, wake) => {
   function words() {
     if (stage.dataset.well === 'peace') return;
     stage.dataset.well = 'peace';
-    band.style.visibility = '';
+    band.style.removeProperty('--echo');
+    verse.style.visibility = '';
     if (time < 10) show(band, 1150);
     announce.textContent = verse.textContent;
   }
@@ -106,7 +107,8 @@ window.scPrayerWell = (stage, wake) => {
         band.style.minHeight = band.getBoundingClientRect().height + 'px';
       delete stage.dataset.well;
       showVerse(false);
-      band.style.visibility = '';
+      band.style.removeProperty('--echo');
+      verse.style.visibility = '';
       announce.textContent = '';
       again.hidden = true;
       wake();
@@ -131,7 +133,7 @@ window.scPrayerWell = (stage, wake) => {
     time = 0;
     stage.dataset.well = 'waiting';
     showVerse(true);
-    band.style.visibility = 'hidden';
+    verse.style.visibility = 'hidden';
     if (stopped || prayer.seen) finish();
     wake();
   }
@@ -209,6 +211,12 @@ window.scPrayerWell = (stage, wake) => {
       if (origin == null) { origin = now; remember(); }
       time = (now - origin) / 1000;
       letters(time);
+      // The light comes to rest where the verse will appear. Keep the
+      // finished verse and its keyboard focus steady during a replay.
+      if (stage.dataset.well === 'waiting' && time < 8.15) {
+        const glow = Math.sin(Math.PI * time / 8.15) ** 2;
+        band.style.setProperty('--echo', Math.round(119 * glow) + '%');
+      }
       if (time >= 8.15) {
         if (stage.dataset.well !== 'peace') words();
         else if (!announce.textContent) announce.textContent = verse.textContent;

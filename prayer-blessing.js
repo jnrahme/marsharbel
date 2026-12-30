@@ -98,8 +98,9 @@ const light = `
     float shafts=.77+.142*vn(vec2(5.2*lane,t*.1))+.105*vn(vec2(15.*lane,t*.16));
     float strength=beam*shaft(local,age)*shafts;
     vec3 pearl=vec3(1.,.954,.823);
-    col=mix(col,pearl,min(.965,strength));
-    col+=ivory*.165*strength;
+    // Roll off the core of the beam so that the path still shows through.
+    float veil=.80*(1.-exp(-1.45*strength));
+    col=mix(col,pearl,veil)+ivory*.095*veil;
     // At the crest, the pool of light settles towards the foot of the stones.
     // It is behind the figure. No white layer passes over his clothes.
     float ebb=rise(5.18,6.58,age);

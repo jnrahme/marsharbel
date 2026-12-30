@@ -277,6 +277,8 @@ When extending a command in `scripts/qa/run_full_qa.sh`, update the correspondin
 
 Keep all twelve cave links, their painted doorways and the text of the verse usable without WebGL or script. The painted figure waits for a completed prayer. Count keyboard stops at each layout and tap the projected doorways on both sides of a rotation, including Firefox. Test a cave press interrupted by a lost context, a preference change and an offscreen pause. Check both sides of the picture breakpoint with a late response and with a failed one.
 
+Check the position of every name between pointer down and release, then verify the destination. Double the type after load with reduced motion. Repeat a return from Amen with the mountain stylesheet, detailed photograph and rim each missing in turn. The twelve links must remain reachable and the finished prayer must still reveal the painted figure.
+
 ## Gallery files and navigation
 
 On the gallery, check each filename in Image Sources against the full-size link in the same position. A smaller thumbnail may use its own file. Keep source links and permissions separate from filename changes.

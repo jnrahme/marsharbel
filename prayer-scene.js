@@ -30,7 +30,7 @@
   function place() {
     const width = figure.clientWidth, em = parseFloat(getComputedStyle(figure).fontSize);
     const room = innerHeight >= 560 && width >= (media.matches ? 18.5 * em : max(896, 31 * em));
-    figure.style.containerName = room && !stage.classList.contains('is-waiting') ? 'placed' : 'none';
+    figure.style.containerType = room && !stage.classList.contains('is-waiting') ? 'inline-size' : 'normal';
     if (!anchored) stage.style.setProperty('--art-top', art.offsetTop + 'px');
   }
   const placement = new ResizeObserver(place);
@@ -78,7 +78,10 @@
     frozen.forEach(([el, style, box]) => {
       el.style.cssText = style + ';' + box;
       // Centered links and rows can report zero margins.
-      if (el.matches('.pv-caves,.pv-cave,.pv-blessing')) el.style.removeProperty('margin');
+      if (el.matches('.pv-caves,.pv-cave,.pv-blessing')) {
+        el.style.removeProperty('margin-left');
+        el.style.removeProperty('margin-right');
+      }
     });
     stage.style.marginRight = 'auto';
   });
@@ -621,7 +624,7 @@ void main(){
       ready = true; wake();
     }
     async function prepare() {
-      await import('/prayer-blessing.js?v=20261230-10');
+      await import('/prayer-blessing.js?v=20261230-11');
       moment = window.scPrayerWell.painting;
       if (signal.aborted) return;
       const [torso, arms] = await Promise.all([
