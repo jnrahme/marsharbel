@@ -97,8 +97,7 @@ window.storeGlide = (from, place, bag, still) => {
 
   function prepare(section) {
     const find = selector => section.querySelector(selector);
-    const stage = find('.collection-stage');
-    const buttons = section.querySelectorAll('.collection-pieces button');
+    const stage = find('.collection-stage'), buttons = section.querySelectorAll('.collection-pieces button');
     const captions = section.querySelectorAll('.collection-info [data-piece]');
     const notes = section.querySelectorAll('.collection-info [data-pattern]');
     const pattern = find('select'), chosen = find('.collection-select span');
@@ -106,13 +105,11 @@ window.storeGlide = (from, place, bag, still) => {
     const error = find('.collection-error'), loading = find('.collection-loading'), status = find('[role="status"]');
     let image = find('img');
     const views = section.collectionViews = [image, ...find('template').content.querySelectorAll('img')];
-    const links = [...section.querySelectorAll('.collection-targets span')];
+    const links = [...section.querySelectorAll('.collection-targets span')], link = () => links.find(el => '#' + el.id === location.hash);
     const src = el => el.getAttribute('src');
-    const link = () => links.find(el => '#' + el.id === location.hash);
     let piece;
     const kicker = find('.room-kicker'), preview = kicker.textContent, offer = find('.collection-offer');
-    const handles = [];
-    const descriptions = new Map();
+    const handles = [], descriptions = new Map();
     for (const el of captions) {
       const title = el.querySelector('h3'), sizes = el.querySelector('.collection-sizes');
       const slug = o => o.dataset.slug + '-' + el.dataset.slug;
@@ -123,11 +120,9 @@ window.storeGlide = (from, place, bag, still) => {
     function panel() {
       if (!offer || !catalog) return;
       const { title, sizes, name, range, slug } = descriptions.get(piece);
-      const product = catalog.get(slug(pattern.selectedOptions[0]));
-      const price = offer.querySelector('strong'), action = offer.querySelector('button');
+      const product = catalog.get(slug(pattern.selectedOptions[0])), price = offer.querySelector('strong'), action = offer.querySelector('button');
       title.textContent = product?.name || name;
-      const choices = product?.open ? available(product) : [];
-      const values = [...new Set(choices.map(v => v.picks.Size))];
+      const choices = product?.open ? available(product) : [], values = [...new Set(choices.map(v => v.picks.Size))];
       sizes.hidden = !!product && !product.open;
       sizes.textContent = product?.open ? piece === 'caps' ? values[0] : copy.sizes.replace('{sizes}', values.join(' · ')) : range;
       offer.hidden = !product;
@@ -152,26 +147,24 @@ window.storeGlide = (from, place, bag, still) => {
     }
 
     function enlarge(pressed) {
-      zoom.setAttribute('aria-pressed', String(pressed));
+      zoom.setAttribute('aria-pressed', pressed);
       stage.classList.toggle('is-enlarged', pressed);
     }
     async function readImage() {
       if (this !== image) return;
       let missing = image.complete && !image.naturalWidth;
       if (image.dataset.view === 'model' && !missing) {
-        image.hidden = zoom.hidden = true;
+        image.hidden = zoom.hidden = error.hidden = true;
         loading.hidden = false;
-        error.hidden = true;
-        stage.setAttribute('aria-busy', 'true');
+        stage.setAttribute('aria-busy', true);
         if (!image.complete) return;
         try { await image.decode(); } catch { missing = true; }
         if (this !== image) return;
       }
-      image.hidden = missing;
+      image.hidden = zoom.hidden = missing;
       loading.hidden = image.complete;
       error.hidden = !missing;
-      stage.setAttribute('aria-busy', String(!image.complete));
-      zoom.hidden = missing;
+      stage.setAttribute('aria-busy', !image.complete);
       if (image.complete && !missing) image.setAttribute('data-lit', '');
       if (missing) {
         enlarge(false);
@@ -185,7 +178,7 @@ window.storeGlide = (from, place, bag, still) => {
       if (!choice) return;
       const next = options[(options.indexOf(choice) + 1) % options.length].dataset.view;
       chosen.textContent = pattern.selectedOptions[0].textContent;
-      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.piece === piece)));
+      buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.piece === piece));
       captions.forEach(el => {
         el.hidden = el.dataset.piece !== piece;
         el.id = el.hidden ? '' : section.id + '-selection';
@@ -224,9 +217,12 @@ window.storeGlide = (from, place, bag, still) => {
     section.addEventListener('keydown', e => {
       if (e.key === 'Escape' && !e.defaultPrevented) enlarge(false);
     });
+    // For Safari.
+    section.addEventListener('focusin', ({ target }) => requestAnimationFrame(() => {
+      if (target.matches(':focus-visible')) target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }));
     function restore(initial = false) {
-      const saved = history.state?.[section.id];
-      const choice = views.find(el => src(el) === saved) || image;
+      const choice = views.find(el => src(el) === history.state?.[section.id]) || image;
       piece = link()?.dataset.piece || choice.dataset.piece;
       pattern.value = choice.dataset.pattern;
       if (initial || piece !== image.dataset.piece || src(choice) !== src(image)) {
@@ -253,8 +249,7 @@ window.storeGlide = (from, place, bag, still) => {
       panel();
     };
   }
-  const sections = document.querySelectorAll('.store-page .collection');
-  const bar = new IntersectionObserver(list => {
+  const sections = document.querySelectorAll('.store-page .collection'), bar = new IntersectionObserver(list => {
     for (const e of list) e.target.toggleAttribute('data-under-strip', e.isIntersecting);
   }, { rootMargin: '-6% 0px -93%' });
   const stands = Array.from(sections, prepare);
@@ -293,8 +288,7 @@ window.storeGlide = (from, place, bag, still) => {
 
   if (!target?.matches('.collection, .collection-targets span, #candlelight, #candles, #bench, #everything') ||
       performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return;
-  const guard = new AbortController();
-  const stop = () => guard.abort();
+  const guard = new AbortController(), stop = () => guard.abort();
   for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'popstate', 'hashchange', 'pagehide']) {
     addEventListener(type, stop, { capture: true, passive: true, signal: guard.signal });
   }
@@ -303,9 +297,7 @@ window.storeGlide = (from, place, bag, still) => {
     const above = target.getBoundingClientRect().top < 0;
     target.scrollIntoView({ block: 'start', behavior: 'instant' });
     if (above || document.documentElement.classList.contains('is-up')) {
-      const title = target.closest('section').querySelector('.room-kicker, h2');
-      const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-      const gap = title.getBoundingClientRect().top - inset;
+      const gap = target.closest('section').querySelector('.room-kicker, h2').getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
       if (gap < 0) scrollBy({ top: gap, behavior: 'instant' });
     }
   }

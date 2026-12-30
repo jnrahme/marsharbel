@@ -742,10 +742,6 @@
   scroll.addEventListener('focusin', ({ target }) => {
     if (target.closest('.piece-picks,.piece-many')) target.scrollIntoView({ block: 'nearest' });
   });
-  // Safari does not follow the keyboard on an enlarged page, and undoes a scroll in the same frame.
-  document.addEventListener('focusin', ({ target }) => requestAnimationFrame(() => {
-    if (target.matches('.collection :focus-visible')) target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-  }));
   buy.onclick = () => place(hold.piece, hold.variant, hold.quantity, buy);
   counter(sheet, by => { hold.quantity = within(hold.quantity + by, 1, 20); showSize(); });
   function turned(name) {
