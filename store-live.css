@@ -9,6 +9,7 @@
 #kids.is-live + .room-candle::before { background: linear-gradient(#3b3526, #231a12b8 52%, #17120d00); }
 .is-live .collection-stage { background: none; overflow: visible; touch-action: pan-y; cursor: grab; }
 .is-live .collection-stage img { opacity: 0; pointer-events: none; }
+.is-changing .collection-stage img[data-lit] { opacity: 1; }
 .is-live .collection-zoom { inset: auto 0 0 auto; width: 48px; height: 48px; }
 .is-live .collection-inner::before {
   content: ""; z-index: -1; grid-row: select-start / caption-end; grid-column: select;

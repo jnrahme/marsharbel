@@ -360,6 +360,7 @@ void main(){
     const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }; let detail, near = 0, F = 1000, spacing = .527, turnAt = 0, turnV = 0, want = 0, pull = 0, waits = true, apart = 0;
     const items = Array.from({ length: N }, (_, i) => ({ i, kind: null, key: '', art: [null, null], net: null, yaw: 0, spin: 0, spinV: 0, lean: 0, tail: 0, twist: 0, tug: 0, leanV: 0, face: 0, swap: 0, lift: 0, hx: 0, hy: 0, hz: 0, flat: 1, scale: 1, fade: 0, seed: i * 2.399 }));
 
+    let offered;
     const ahead = () => ((round(want) % N) + N) % N;
 
     // ---- Small helpers for the card
@@ -538,7 +539,10 @@ void main(){
       g.gone = false;
       if (g.next) { scrap(g.next); g.next = null; } // Chosen again before the last one came round.
       const next = { kind, key, single, art: photos.map(img => img && texture(0, img)), bare };
-      if (!old || !twirl || still() || g.i !== ahead()) { scrap(g); Object.assign(g, next); fit(g); g.lift = old || still() ? 1 : 0; }
+      if (!old || !twirl || still() || g.i !== ahead() || offered) {
+        scrap(g); Object.assign(g, next); fit(g); g.lift = old || still() ? 1 : 0;
+        if (old && offered === key && !still()) { g.swap = .001; wake(1.2); }
+      }
       else { g.next = next; g.swap = .001; }
       photos.forEach(img => img?.close?.()); wake(g.next ? 2.65 : .5);
     }
@@ -723,7 +727,8 @@ void main(){
     const X_ = unit(cross([0, 1, 0], L)), Y_ = cross(L, X_), HALF = garden ? [1.45, 1.15, 2.6] : [1.35, 1.05, 2.4], MID = [0, -.35, -.12];
     const lightRows = { uLx: [...X_.map(v => v / HALF[0]), -dot(X_, MID) / HALF[0]], uLy: [...Y_.map(v => v / HALF[1]), -dot(Y_, MID) / HALF[1]], uLz: [...L.map(v => -v / HALF[2]), dot(L, MID) / HALF[2]] };
     const eye = cast_ => ({ ...lightRows, uCam: [cam.x, cam.y, cam.z, apart], uLens: [2 * F / box.width, 2 * F / box.height, 2 * (frame_.x + frame_.w / 2) / box.width - 1, 1 - 2 * (frame_.y + frame_.h / 2) / box.height], uL: L, uCast: cast_ ? 1 : 0, uDay: garden ? 1 : 0, uWave: wave, uSun: SUN, uSky: SKY, uGround: GROUND, uKeep: keep, uTitle: canvas.height * (1 - words.bottom / box.height) });
-    const shown = g => g.kind && g.art[g.face] && (g.single || g.i === ahead() || g.art.every(Boolean)) && g.lift > .02 && g.fade < .97;
+    const current = g => !offered || g.i !== ahead() || g.key === offered;
+    const shown = g => current(g) && g.kind && g.art[g.face] && (g.single || g.i === ahead() || g.art.every(Boolean)) && g.lift > .02 && g.fade < .97;
     function solids() {
       const place = (mesh, x, y, z, yaw = 0, lean = 0, scale = 1, opacity = 1, inset = 0) => {
         put(P.solid, { uAt: [x, y, z, yaw], uBend: [lean, scale, opacity], uInset: inset }); draw(mesh);
@@ -850,11 +855,24 @@ void main(){
     const api = {
       size(b, f, w) { const first = !box; box = b; frame_ = f; words = w; aim(); if (first || still()) Object.assign(cam, go); wake(.5); if (ready) paint(); },
       wear: (i, ...a) => { if (wear(items[i], ...a) === false) return false; aim(); if (waits) Object.assign(cam, go); },
-      choose(i) {
+      choose(i, key) {
+        const zoomed = near;
+        offered = key;
         near = 0;
         const by = bent(i - want);
         want += by; aim();
         if (by) { pull = sign(by); gust = time; wake(3.35); }
+        // The purchase action changes in the same task. Keep its hanger nearest
+        // the center even on a long skip, then let the spring finish the slide.
+        if (!offered) return;
+        const g = items[i];
+        if (g.next?.key === offered) change(g);
+        if (zoomed) { Object.assign(cam, go, { vx: 0, vy: 0, vz: 0 }); apart = 0; }
+        if (by || abs(turnAt - want) > .29) {
+          turnAt = want - sign(by || want - turnAt) * .29; turnV = 0;
+          for (const item of items) if (item.net) { hang(item); pose(item); }
+        }
+        g.fade = 0;
       },
       face(i, back) {
         const g = items[i], to = back ? 1 : 0;
@@ -886,7 +904,7 @@ void main(){
         }
         const changed = !!near !== !!z; near = z; aim(); wake(changed ? 2.35 : 0);
       },
-      enter() { if (!waits) return; waits = false; if (!still()) { turnAt = want - (garden ? 0 : .73); gust = time; pull = 0; items.forEach(g => { if (g.kind) { hang(g); settle(g); g.lift = 1; } }); } wake(3.35); },
+      enter() { if (!waits) return; waits = false; if (!still()) { turnAt = want - (garden ? 0 : offered ? .29 : .73); gust = time; pull = 0; items.forEach(g => { if (g.kind) { hang(g); settle(g); g.lift = 1; } }); } wake(3.35); },
       where(u, v) { // Where a place of the cloth in front is seen now.
         const g = items[ahead()], k = KINDS[g.kind], { p, net: { nx, ny, area: [a, b, w, h] } } = items[ahead()], x = (u - a) / w * (nx - 1), y = (v - b) / h * (ny - 1), i = floor(x), j = floor(y), q = (k, l, c) => p[((j + l) * nx + i + k) * 4 + c], real = c => mix(mix(q(0, 0, c), q(1, 0, c), x - i), mix(q(0, 1, c), q(1, 1, c), x - i), y - j);
         const X = (u - .5) * k.size, flat = [g.hx + X * cos(g.yaw), g.hy - k.drop - (v - k.top) * k.size, g.hz - X * sin(g.yaw)];
@@ -911,7 +929,7 @@ void main(){
       redraw() { wake(); }, paint, ready: null,
       destroy() { if (dead) return; dead = true; cancelAnimationFrame(raf); gl.getExtension('WEBGL_lose_context')?.loseContext(); onLost?.(); },
       missing(keys) { items.forEach((g, i) => { g.gone = !!g.kind && (g.next ?? g).key !== keys[i]; }); wake(1); }, // What was not chosen does not stay on the rail when its picture is late.
-      get front() { const g = items[ahead()]; return { key: g.art[g.face] ? g.key : '', sides: g.art.map(Boolean), stands: !g.next && !!shown(g), aligned: abs(turnAt - want) < .1 && cos(g.spin - g.face * PI) > .98 && g.fade < .1 && !g.swap }; },
+      get front() { const g = items[ahead()]; return { key: current(g) && g.art[g.face] ? g.key : '', sides: g.art.map(Boolean), stands: !g.next && !!shown(g), aligned: abs(turnAt - want) < .1 && cos(g.spin - g.face * PI) > .98 && g.fade < .1 && !g.swap }; },
       get state() { return { ready, awake, flat: items[ahead()].flat, fine, busy, turnAt, want, cam: { ...cam }, items: items.map(g => [g.kind, g.key, g.spin, g.lift, !!g.net, g.fade, g.art.map(Boolean), !!shown(g), g.yaw]) }; }
     };
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead) { dead = true; cancelAnimationFrame(raf); onLost?.(); } });
@@ -922,6 +940,7 @@ void main(){
   // ---- Follow the page selection
   function live(section) {
     const stage = section.querySelector('.collection-stage'), garden = section.id === 'kids', select = section.querySelector('select'), flip = section.querySelector('.collection-flip'), buttons = [...section.querySelectorAll('.collection-pieces button')];
+    const offer = section.querySelector('.collection-offer');
     const all = section.collectionViews.map(i => ({ ...i.dataset, src: i.getAttribute('src') })); // The page keeps the whole list; the picture in the stage changes.
     const views = (piece, pattern) => all.filter(v => v.piece === piece && v.pattern === pattern && v.view !== 'model');
     const kinds = buttons.map(b => b.dataset.piece), designs = [...select.options].map(o => o.value), now = () => stage.querySelector('img').dataset;
@@ -933,7 +952,7 @@ void main(){
     if (!api) { canvas.remove(); return; }
     function plain() {
       if (end.signal.aborted) return;
-      end.abort(); cancelAnimationFrame(resize); shown = false; asked++; clearTimeout(late); clearTimeout(gaps); watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo'); canvas.remove(); delete section.wardrobe; api?.destroy();
+      end.abort(); cancelAnimationFrame(resize); shown = false; asked++; clearTimeout(late); clearTimeout(gaps); watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo', 'is-changing'); canvas.remove(); delete section.wardrobe; api?.destroy();
     }
     const side = (piece, pattern, view) => Number(views(piece, pattern)[1]?.view === view);
     // Only the entrance fades. A photo stays opaque until its garment is facing us.
@@ -948,7 +967,9 @@ void main(){
       if (!shown) return;
       // A frame can observe the new preference before the media change is delivered.
       if (paper.matches || calm.matches || navigator.connection?.saveData) return watch();
-      if (right()) { clearTimeout(late); late = 0; returning = false; section.classList.add('is-live'); }
+      const ready = right();
+      section.classList.toggle('is-changing', !ready && !!offer && !offer.hidden);
+      if (ready) { clearTimeout(late); late = 0; returning = false; section.classList.add('is-live'); }
       else if (section.classList.contains('is-live')) late ||= setTimeout(() => { late = 0; if (shown && !right()) photo(); }, 700);
     }
     const greet = () => { if (shown && inside && !met && was.piece) { met = true; api.enter(); } };
@@ -979,8 +1000,16 @@ void main(){
     async function follow() {
       const { piece, pattern, view } = now(), here = garden ? designs.indexOf(pattern) : kinds.indexOf(piece), fresh = garden ? piece !== was.piece : pattern !== was.pattern, first = !was.piece;
       if (was.view === 'model' && view !== 'model') photo();
-      was = { piece, pattern, view }; api.choose(here); section.classList.toggle('is-photo', view === 'model' && !calm.matches && !paper.matches);
-      api.face(here, view !== 'model' && !!side(piece, pattern, view)); close(); check();
+      const key = offer && !offer.hidden ? piece + '/' + pattern : null;
+      const changed = piece !== was.piece || pattern !== was.pattern || key !== was.key;
+      was = { piece, pattern, view, key };
+      api.choose(here, key);
+      section.classList.toggle('is-photo', view === 'model' && !calm.matches && !paper.matches);
+      api.face(here, view !== 'model' && !!side(piece, pattern, view)); close();
+      // Never present the old canvas beside a new price. Until its texture is
+      // decoded the selected source photo covers the empty central position.
+      if (key && changed && !first) api.paint();
+      check();
       if (fresh) {
         asked++; jobs = []; clearTimeout(gaps);
         if (!first) gaps = setTimeout(() => api.missing((garden ? designs : kinds).map(x => garden ? piece + '/' + x : x + '/' + pattern)), 900);
@@ -999,7 +1028,12 @@ void main(){
       api.near((/always|love/.test(pattern) && (view === 'back' || piece === 'toddler') && k.medal) || k[view] || k.zoom, stage.querySelector('img'), side(piece, pattern, view));
     }
     stage.addEventListener('load', close, { capture: true, signal: end.signal });
-    const seen = new MutationObserver(l => { if (l.some(m => m.type === 'childList' && [...m.addedNodes].some(n => n.tagName === 'IMG'))) follow(); else close(); }); seen.observe(stage, { childList: true, attributes: true, attributeFilter: ['class'] });
+    const seen = new MutationObserver(list => {
+      if (list.some(m => m.target === offer || [...m.addedNodes].some(n => n.tagName === 'IMG'))) follow();
+      else close();
+    });
+    seen.observe(stage, { childList: true, attributes: true, attributeFilter: ['class'] });
+    if (offer) seen.observe(offer, { attributes: true, attributeFilter: ['hidden'] });
     function fit() {
       const r = section.getBoundingClientRect(), s = stage.getBoundingClientRect();
       const head = section.querySelector('.collection-heading').getBoundingClientRect(), side = head.right <= s.left || head.left >= s.right;
@@ -1014,7 +1048,7 @@ void main(){
     function watch() {
       if (navigator.connection?.saveData) return plain();
       const photo = calm.matches || paper.matches;
-      if (photo) section.classList.remove('is-live', 'is-photo');
+      if (photo) section.classList.remove('is-live', 'is-photo', 'is-changing');
       else section.classList.toggle('is-photo', now().view === 'model');
       api.look(!photo && visible && !document.hidden && !document.documentElement.classList.contains('sc-menu-open'));
     }
@@ -1052,7 +1086,7 @@ void main(){
     section.wardrobe = api;
   }
   if (navigator.connection?.saveData) return;
-  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=4' });
+  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=5' });
   sheet.onload = () => document.querySelectorAll('.store-page .collection').forEach(section => {
     const pending = new AbortController();
     let close = section.contains(document.querySelector(':target'));
