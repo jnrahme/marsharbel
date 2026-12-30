@@ -377,8 +377,41 @@ test('under the plain header of older browsers his foot, the title and the first
     const context = await browser.newContext({ viewport: { width, height }, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }), page = await context.newPage();
     await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort()); await context.route(/\.css(\?|$)/, async r => { const a = await r.fetch(); await r.fulfill({ response: a, body: plain(await a.text()) }); });
     await page.addInitScript(() => { const real = window.matchMedia; window.matchMedia = q => real.call(window, String(q).replace(/\(\s*scripting\s*(:[^)]*)?\)/g, '(not-known)')); });
-    await paper(page); await page.goto(ROUTE); await live(page); const { sole } = await foot(page), at = await page.evaluate(() => { const box = s => document.querySelector(s).getBoundingClientRect(); return { header: box('.topbar').height, view: box('.angel-view').top, glass: box('.angel-open .angel-glass').top, line: box('.angel-open p').bottom }; });
-    expect(at.header, 'the plain header').toBeGreaterThan(90); expect(at.line, `${width}x${height}: the first line`).toBeLessThanOrEqual(height); if (width < height * 1.25) expect(sole + at.view, `${width}x${height}: his foot stands above the words`).toBeLessThanOrEqual(at.glass);
+    await paper(page);
+    // The plain header has no motion control. Check the actual still image first,
+    // then keep exercising the animated frame with the scene's test signal.
+    for (const moving of [false, true]) {
+      if (moving) await page.addInitScript(() => {
+        const signal = matchMedia('(prefers-reduced-motion: reduce)');
+        Object.defineProperty(window, 'scMotion', { get: () => () => signal, set() {}, configurable: true });
+      });
+      await page.goto(ROUTE);
+      await expect(page.locator('.sc-menu-btn, .sc-motion')).toHaveCount(0);
+      let sole;
+      if (moving) {
+        await live(page);
+        sole = (await foot(page)).sole;
+      } else {
+        await expect(view(page)).toHaveClass(/is-whole/);
+        expect(await shown(page)).toEqual([expect.stringMatching(/^angel-whole-/), true]);
+        expect(await page.evaluate(() => card.asked)).toBe(0);
+        sole = await page.evaluate(() => {
+          const image = document.querySelector('.angel-view img').getBoundingClientRect();
+          const view = document.querySelector('.angel-view').getBoundingClientRect();
+          return image.top - view.top + image.width * (innerWidth / innerHeight >= 1.25 ? .9107 * 941 / 1672 : .7249 * 1672 / 941);
+        });
+      }
+      const at = await page.evaluate(() => {
+        const box = s => document.querySelector(s).getBoundingClientRect();
+        return { header: box('.topbar').height, view: box('.angel-view').top, glass: box('.angel-open .angel-glass').top, line: box('.angel-open p').bottom };
+      });
+      expect(at.header, 'the plain header').toBeGreaterThan(90);
+      expect(at.line, `${width}x${height}: the first line`).toBeLessThanOrEqual(height);
+      if (width < height * 1.25) {
+        expect(sole).toBeGreaterThan(0);
+        expect(sole + at.view, `${width}x${height}: his foot stands above the words`).toBeLessThanOrEqual(at.glass);
+      }
+    }
     await context.close();
   }
 });
