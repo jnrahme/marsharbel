@@ -1,14 +1,5 @@
 /* The story shelves in every language, beside storybook-joy.css. */
 
-/* The paintings of the Rosary books are upright and a card is wide. The middle of the canvas showed Christ on the
-   cross, risen and scourged without his head, so each painting says how far from its top the card begins. */
-body.is-story-shelf .promo-card img:is([src$="/j5.webp"], [src$="/l4.webp"]) { object-position: 50% 0; }
-body.is-story-shelf .promo-card img:is([src$="/s4.webp"], [src$="/s5.webp"], [src$="/g1.webp"], [src$="/g5.webp"]) { object-position: 50% 8%; }
-body.is-story-shelf .promo-card img:is([src$="/j2.webp"], [src$="/l3.webp"], [src$="/s2.webp"], [src$="/g2.webp"], [src$="/g3.webp"], [src$="/g4.webp"]) { object-position: 50% 18%; }
-/* This painting has a round top on white paper. A little larger, its corners lie outside the card. */
-body.is-story-shelf .promo-card img[src$="/g2.webp"] { scale: 1.2; }
-body.is-story-shelf .promo-card img:is([src$="/j1.webp"], [src$="/l1.webp"], [src$="/s1.webp"], [src$="/s3.webp"]) { object-position: 50% 40%; }
-
 /* A title that is one long word (Kinderbücher) stays whole on the narrowest phone, and letters of 200 % break a
    long word instead of pushing the page wider than the window. */
 @media (max-width: 700px) { body.is-story-shelf .hero h1 { font-size: min(3.2rem, 14vw); } }
@@ -60,6 +51,86 @@ body.is-story-shelf .shelf-more .promo-link { gap: .45rem; border-radius: 1.6rem
   body.is-story-shelf .shelf-section .promo-card:only-child { flex-basis: 100%; }
   body.is-story-shelf .shelf-set .promo-card:nth-child(n) img { aspect-ratio: 4 / 3; }
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html[dir=rtl] body.is-story-shelf .shelf-section .promo-card:hover .promo-link span[aria-hidden] { transform: translateX(-4px); }
+
+/* Sunrise. The band above the words is also the landing place of the birds. */
+body.is-story-shelf {
+  --flight: clamp(100px, 12vw, 154px);
+  background: radial-gradient(ellipse 75% 310px at 70% 80px, #fffbe2, transparent 70%),
+    linear-gradient(#f6c376, #ffe6ac 150px, #fff3d6 430px, #fcf0d8 780px);
 }
+body.is-story-shelf .hero {
+  position: relative;
+  padding-top: calc(var(--flight) + 1.5rem);
+}
+body.is-story-shelf .hero::before {
+  content: ""; position: absolute; inset-inline: 0; top: var(--flight); height: 4px;
+  background: linear-gradient(90deg, transparent, #d29b56 25%, #ffdc8f 65%, #bb773a 86%, transparent);
+  border-radius: 50%;
+}
+.shelf-flight { position: absolute; top: 0; width: 100%; height: var(--flight); inset-inline: 0; pointer-events: none; }
+[dir=rtl] .shelf-flight { transform: scaleX(-1); }
+
+/* Each picture is the rigid front board. The uncut painting, gilt frame
+   and cloth spine turn together, with the page block underneath. */
+body.is-story-shelf .promo-card {
+  --cloth: #245864; --edge: #133538; --hinge: left; --turn: -1; --across: 90deg;
+  min-width: 0; overflow-wrap: anywhere;
+}
+body.is-story-shelf main .shelf-section .promo-grid .promo-card {
+  transform: none; transition: none;
+}
+body.is-story-shelf .promo-card:nth-child(3n+2) { --cloth: #8c3940; --edge: #5b212b; }
+body.is-story-shelf .promo-card:nth-child(3n+3) { --cloth: #455581; --edge: #283252; }
+body.is-story-shelf .promo-card:nth-child(5n) { --cloth: #85512b; --edge: #4c2b16; }
+html[dir=rtl] body.is-story-shelf .promo-card { --hinge: right; --turn: 1; --across: 270deg; }
+body.is-story-shelf .shelf-section .promo-card picture {
+  position: relative; align-self: start; width: 100%; box-sizing: border-box;
+  padding: 7% 6% 8%; isolation: isolate; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 98%, #c5814266, transparent 68%), #fff7e7;
+}
+body.is-story-shelf .promo-card picture::before {
+  content: ""; position: absolute; inset: 10% 5% 6%; border: 2px solid var(--edge);
+  border-radius: 5px; box-shadow: 0 6px 9px #53260452;
+  background: linear-gradient(var(--across),#995b28, #fff1c9 19%,#ffdc76 80%, #fff6ba 96%,transparent 96%) top / 100% 96% no-repeat,
+    repeating-linear-gradient(0deg,#ffe9b5 0 1px,#b68852 1px 2px) bottom / 100% 4% no-repeat,
+    repeating-linear-gradient(var(--across),#ffe9b5 0 1px,#ac7a49 1px 2px);
+}
+body.is-story-shelf .shelf-section .promo-grid .promo-card picture img {
+  display: block; box-sizing: border-box; object-fit: contain; padding: 5%; padding-inline-start: 10%;
+  border: 2px solid var(--edge); border-radius: 4px 7px 7px 4px;
+  background: linear-gradient(var(--across), #ffffff48, transparent 3%, #0005 6%, #ffefae 6.5%, #0003 7%, transparent 9%),
+    linear-gradient(135deg, var(--cloth), var(--edge));
+  box-shadow: inset 0 0 0 2px #ffe08a, inset 0 0 0 4px var(--cloth), inset 0 0 0 5px #e6b95a,
+    2px 4px 6px #33180061;
+  position: relative; z-index: 1; transform-origin: var(--hinge) center;
+  transform: none; transition: none;
+}
+/* No perspective or query containers on the forty closed covers at first paint. */
+body.is-story-shelf .shelf-section .promo-card picture.book-open { container-type: inline-size; }
+body.is-story-shelf .shelf-section .promo-grid .promo-card picture.book-open img {
+  transform: perspective(660cqi) rotateY(calc(var(--turn) * var(--open)));
+}
+body.is-story-shelf main .shelf-section .promo-kicker {
+  position: static; width: fit-content; max-width: 100%; background: none; box-shadow: none; padding: 0;
+}
+body.is-story-shelf .shelf-section :is(.promo-body,.promo-link) { min-width: 0; overflow-wrap: anywhere; }
+body.is-story-shelf main .shelf-section .promo-link span[aria-hidden] { transform: none; transition: none; }
+body.is-story-shelf .shelf-section .promo-link::after { z-index: 2; }
+body.is-story-shelf .shelf-section .promo-card:focus-within { outline: 3px solid #74451a; outline-offset: 2px; }
+.book-light {
+  position: absolute; inset: 5% 4%; width: 92%; height: 90%; pointer-events: none;
+}
+[dir=rtl] .book-light { transform: scaleX(-1); }
+body.is-story-shelf .shelf-glint {
+  position: absolute; z-index: 1; inset-inline: 0; bottom: 0; height: 14px; border-radius: 4px 4px 10px 10px; pointer-events: none;
+  background: radial-gradient(ellipse 32% 160% at var(--sun,50%) 0, #fff1bcc9,transparent);
+}
+@media (scripting: enabled) { body.is-story-shelf { --sc-scene: shelf; } }
+
+/* When letters grow, a narrow swipe row gives more of its width to one book. */
+@media (max-width: 700px) {
+  body.is-story-shelf .shelf-section .promo-grid .promo-card:not(:only-child),
+  body.is-story-shelf #shelf-lebanon .promo-grid .promo-card:nth-child(n) { flex-basis: clamp(78%, 15rem, 94%); }
+  body.is-story-shelf .shelf-section .promo-grid .promo-body { padding-inline: min(1.3rem, 5vw); }
+}
+body.is-story-shelf .shelf-section .promo-link { scroll-margin-block: calc(3rem + 24px) 20px; }
