@@ -256,6 +256,17 @@ figcaption. New images: add a record here in the same batch.
 - Rejected: File:Harissa Cathedral From Front.jpg (photographer watermark "Paul Saad Photography" under a different Commons uploader name, provenance unclear); File:Our Lady of Lebanon church, Harissa, Jounieh, Lebanon.jpg (top-down drone view, not recognisable to a visitor); Panoramio-origin file (archived third-party source).
 - Reused: lebanon-harissa.webp (hero, Paul Saad CC BY-SA 4.0, already registered above).
 
+## First three images on /gallery and /ar/gallery (2026-12-28)
+
+The site owner confirmed on December 28, 2026 that marsharbel.com has permission to display all three of these images. This confirmation covers the copies identified below. The earlier entries about the Lebanese Maronite Order record the general permission separately. The gallery's source links identify where the images came from. This record grants no reuse rights to others.
+
+| Position | Image | File | SHA-256 |
+|---|---|---|---|
+| 1 | Group at the Annaya hermitage, May 8, 1950 | `gallery/user-link-1.jpg` | `8ff786da0d007349a252baa779801c6bbbb2f6e469d7a4c2de6e21858e0e382b` |
+| 2 | Sepia devotional portrait | `gallery/8-saint-charbel-sepia-portrait.jpg` | `5b731105cbe8cefeeb28fe394c4359cbda3e11ea52d6e7dff8c8359bc1bf3af6` |
+| 2 | Card thumbnail of the same portrait | `gallery/8-saint-charbel-sepia-portrait-card.webp` | `329d4dcae88ee447fc06a1fc6cee2ca37698ab9bb08753bc2a38431a361f1f40` |
+| 3 | Enlarged figure of the monk from the group photograph | `gallery/user-link-4-lady.jpg` | `7d880e970c244ed6c29f7cbebfe499e3623f9191e2b564c774eee5d3ced76ec3` |
+
 ## Gallery historic photograph reuse (2026-10-01)
 
 - Existing asset: media/annaya/charbel-historic-photo.webp (419x595), reused unchanged from the news page.

@@ -78,15 +78,19 @@
 [laptop] › angel-prayers.spec.js › on the still picture the words leave him free, too: less motion
 [laptop] › angel-prayers.spec.js › pt: the first words stand beside him or below him, never on him
 [laptop] › angel-prayers.spec.js › the header is easy to read over the Earth and over the silk, in windows of every width
-[laptop] › angel-prayers.spec.js › there are four sizes of letters, and the title never outgrows a phone
-[laptop] › angel-prayers.spec.js › without a network the picture stays when the phone is turned, and a stop before the pictures have come is a stop
+[laptop] › angel-prayers.spec.js › the scene is asked for when the first picture is on the screen, and it also comes where no browser can tell
+[laptop] › angel-prayers.spec.js › with less motion his foot stands still, also when that is asked for midway
 [laptop] › art.spec.js › Back from the other gallery restores the wall, including after a cold load of a detail
 [laptop] › art.spec.js › the store strip links to art with one language selector
-[laptop] › awake.spec.js › a prayer in sight keeps the screen awake for ten minutes at most, then a new visit may ask again
-[laptop] › calm.spec.js › a scene first seen after stopping stays still at #candlelight
-[laptop] › calm.spec.js › one clear, named target on /ar/
-[laptop] › calm.spec.js › one clear, named target on /store
-[laptop] › calm.spec.js › the picture settles and can move again on /angel-prayers
+[laptop] › awake.spec.js › a browser without a screen lock keeps the prayer and reader
+[laptop] › awake.spec.js › hidden pages and history release immediately and reacquire on return
+[laptop] › calm.spec.js › a resting sky stays in place on stop and play after scrolling
+[laptop] › calm.spec.js › drift rests in five seconds and returns briefly on /news
+[laptop] › calm.spec.js › header safeguards › no motion control for a refused card on /saint-charbel-novena-day-9
+[laptop] › calm.spec.js › one clear, named target on /ar/news
+[laptop] › calm.spec.js › one clear, named target on /testimonies
+[laptop] › calm.spec.js › stopping in a gallery keeps the room and picture controls on /art/lebanese-saints
+[laptop] › calm.spec.js › the picture settles and can move again on /news
 [laptop] › contrast-gradient-gate.spec.js › gradient contrast /peter-story
 [laptop] › element-collision.spec.js › language controls ar 1280 200% short
 [laptop] › element-collision.spec.js › language controls ar 390 100% long
@@ -127,6 +131,8 @@
 [laptop] › footer-locale-navigation.spec.js › /miracles/ footer section navigation, JS=true
 [laptop] › footer-locale-navigation.spec.js › /saint-charbel-prayers footer section navigation, JS=false
 [laptop] › gallery-historic-photo.spec.js › gallery historic photograph is credited, opens, and wraps to the first image
+[laptop] › gallery-window.spec.js › a long caption leaves the photo and controls usable at double text size on /gallery
+[laptop] › gallery-window.spec.js › the words stand below the picture, never on it
 [laptop] › german-exact-publication.spec.js › /de/miracles/: complete German page, honest language control and localized chrome
 [laptop] › german-exact-publication.spec.js › /de/novene: complete German page, honest language control and localized chrome
 [laptop] › german-history-rewrite.spec.js › complete German history rewrite at 390
@@ -168,9 +174,9 @@
 [laptop] › light-pages.spec.js › /th/charbel-film-premiere has the menu of the site and stands in the light
 [laptop] › light-pages.spec.js › /visit-annaya keeps to a window of 390 with letters of 200 %
 [laptop] › light-pages.spec.js › the headline of /fr/toussaint keeps "Commémoration" in one piece and off the picture
-[laptop] › light-pages.spec.js › the headline of /privacy-policy keeps "Privacy" in one piece and off the picture
-[laptop] › living-sky.spec.js › every family has its own sky, and pages with a look of their own have none
-[laptop] › living-sky.spec.js › golden light opens below the menu and sunrise stays low above the cloud bank
+[laptop] › light-pages.spec.js › the introduction of /terms-of-service keeps "marsharbel.com" in one piece and off the picture
+[laptop] › living-sky.spec.js › every letter can be read on the still picture, letters of 100 percent
+[laptop] › living-sky.spec.js › it is light to carry
 [laptop] › living-sky.spec.js › on a real card › Firefox draws the same light and never waits long for the card
 [laptop] › living-sky.spec.js › the sunrise clears the photograph and caption in every Saint of the Day opening
 [laptop] › locale-preference-routing.spec.js › /news leaves English copy and LTR on legacy route despite an Arabic preference
@@ -252,24 +258,25 @@
 [laptop] › store-light.spec.js › a piece at rest is its own finished picture, and without its empty place the picture stays: group 2
 [laptop] › store-light.spec.js › a piece at rest is its own finished picture, and without its empty place the picture stays: group 4
 [laptop] › store-light.spec.js › a room lives, answers to its light, and rests when nobody looks
+[laptop] › store-light.spec.js › a still iron-sharpens-iron-poster can turn over but never rests on edge or twists its straps
 [laptop] › store-light.spec.js › every piece of the shop stands in its own light, in every size and from behind: group 3
 [laptop] › store-light.spec.js › the clothes rack hangs without a photograph that fails, rests when nothing moves and says when it is lost
-[laptop] › store-live.spec.js › Back restores both collections before the first drawing in webkit
-[laptop] › store-live.spec.js › a laptop with double type stacks both stands between the heading and choices
-[laptop] › store-live.spec.js › a real touch swipe on the line changes the offer and opens the matching color
-[laptop] › store-live.spec.js › arrival, choice and flip settle within five seconds and stop drawing in kids
-[laptop] › store-live.spec.js › drawn clothing prints match photographs and orientation on laptop
-[laptop] › store-live.spec.js › every point of the black tee clears the stone by 3 to 1 on phone
-[laptop] › store-live.spec.js › from near the eye stays before the cloth: wide
-[laptop] › store-live.spec.js › nothing is drawn while the photograph of the page is shown instead
-[laptop] › store-live.spec.js › repeated mouse brushes cannot fold the hem up the chest
-[laptop] › store-live.spec.js › the cloth resolution follows a capped phone clock
-[laptop] › store-live.spec.js › the margin, menu, printing and accessibility modes stop both drawings
-[laptop] › store-live.spec.js › the trouser clips meet the waistband and the cap has its own hook
-[laptop] › store-live.spec.js › two empty outline readbacks leave the page photograph usable
-[laptop] › store-live.spec.js › zoom during a delayed back never magnifies the last design by click
-[laptop] › store-sale.spec.js › a card of the grid gets the page and the focus back, also when the page was opened at another address
-[laptop] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · denim
+[laptop] › store-live.spec.js › WebKit renders the enlarged Iron print with a delayed front
+[laptop] › store-live.spec.js › a late baby front installs both photographs after a flip
+[laptop] › store-live.spec.js › a single pull leads the hem without changing the dye in clothing
+[laptop] › store-live.spec.js › both stands reduce cloth work on long frames and recover
+[laptop] › store-live.spec.js › drawn kids prints match photographs and orientation on laptop
+[laptop] › store-live.spec.js › first view and a short scroll keep both live stands asleep on laptop, catalog false
+[laptop] › store-live.spec.js › from near the word on the back stays in the picture while the air moves
+[laptop] › store-live.spec.js › on a model the enlarged photograph stays in its frame, and the button that closes it stays free
+[laptop] › store-live.spec.js › returning phone strip hides real lettering behind the bar and gap in firefox
+[laptop] › store-live.spec.js › the cloth resolution follows a loading phone clock
+[laptop] › store-live.spec.js › the pink one-piece keeps both shoulders in the jaws and its full snap tab through the turn
+[laptop] › store-live.spec.js › the wall behind the last line keeps contrast with 200% type at 320 pixels
+[laptop] › store-live.spec.js › what was not chosen leaves the stand when its picture is late, and comes with it
+[laptop] › store-live.spec.js › zoom during a delayed back never magnifies the last design by tap
+[laptop] › store-sale.spec.js › a keyboard opens one named sheet and returns to the trigger, with an announced price and size list
+[laptop] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · pants
 [laptop] › store-sale.spec.js › the grid, both clothing filters, original rail and sale list use the whole paginated catalog
 [laptop] › store-tote.spec.js › a cart that only grew old empties nothing, and an order of the version before does
 [laptop] › store-tote.spec.js › a full memory cannot sell the same piece twice
@@ -451,17 +458,21 @@
 [phone] › angel-prayers.spec.js › on the still picture the words leave him free, too: less motion
 [phone] › angel-prayers.spec.js › pt: the first words stand beside him or below him, never on him
 [phone] › angel-prayers.spec.js › the header is easy to read over the Earth and over the silk, in windows of every width
-[phone] › angel-prayers.spec.js › there are four sizes of letters, and the title never outgrows a phone
-[phone] › angel-prayers.spec.js › without a network the picture stays when the phone is turned, and a stop before the pictures have come is a stop
+[phone] › angel-prayers.spec.js › the scene is asked for when the first picture is on the screen, and it also comes where no browser can tell
+[phone] › angel-prayers.spec.js › with less motion his foot stands still, also when that is asked for midway
 [phone] › art.spec.js › a missing size labels the displayed size and a missing preview restores the artwork
 [phone] › art.spec.js › plain links › all live pictures remain available without scripts
 [phone] › art.spec.js › short scrolls follow the wall and a trackpad gesture moves just one picture
 [phone] › art.spec.js › touch browsing and tapping the focused picture opens one stable sheet
-[phone] › awake.spec.js › a prayer in sight keeps the screen awake for ten minutes at most, then a new visit may ask again
-[phone] › calm.spec.js › a scene first seen after stopping stays still at #candlelight
-[phone] › calm.spec.js › one clear, named target on /ar/
-[phone] › calm.spec.js › one clear, named target on /store
-[phone] › calm.spec.js › the picture settles and can move again on /angel-prayers
+[phone] › awake.spec.js › a browser without a screen lock keeps the prayer and reader
+[phone] › awake.spec.js › hidden pages and history release immediately and reacquire on return
+[phone] › calm.spec.js › a resting sky stays in place on stop and play after scrolling
+[phone] › calm.spec.js › drift rests in five seconds and returns briefly on /news
+[phone] › calm.spec.js › header safeguards › no motion control for a refused card on /saint-charbel-novena-day-9
+[phone] › calm.spec.js › one clear, named target on /ar/news
+[phone] › calm.spec.js › one clear, named target on /testimonies
+[phone] › calm.spec.js › stopping in a gallery keeps the room and picture controls on /art/lebanese-saints
+[phone] › calm.spec.js › the picture settles and can move again on /news
 [phone] › contrast-gradient-gate.spec.js › gradient contrast /accessibility
 [phone] › element-collision.spec.js › language controls ar 1100 100% short
 [phone] › element-collision.spec.js › language controls ar 1100 200% normal
@@ -503,6 +514,8 @@
 [phone] › footer-locale-navigation.spec.js › /saint-charbel-novena footer section navigation, JS=true
 [phone] › footer-locale-navigation.spec.js › /saint-charbel-prayers footer section navigation, JS=true
 [phone] › footer-locale-navigation.spec.js › /visit-annaya footer section navigation, JS=false
+[phone] › gallery-window.spec.js › a long caption leaves the photo and controls usable at double text size on /gallery
+[phone] › gallery-window.spec.js › the words stand below the picture, never on it
 [phone] › growth-events.spec.js › QA browser suppresses growth clicks without changing visible sharing
 [phone] › growth-published-smoke.spec.js › growth regression en saint /history
 [phone] › growth-published-smoke.spec.js › growth regression es prayer /es/oraciones
@@ -542,9 +555,9 @@
 [phone] › light-pages.spec.js › /zh-Hans/annaya-tour opens in the light, its photographs stay large
 [phone] › light-pages.spec.js › an address that leads nowhere gets a page in the light, with ways to go on
 [phone] › light-pages.spec.js › the headline of /pl/saint-charbel-medal keeps "błogosławieństwo" in one piece and off the picture
-[phone] › light-pages.spec.js › the headline of /privacy-policy keeps "Privacy" in one piece and off the picture
-[phone] › living-sky.spec.js › every family has its own sky, and pages with a look of their own have none
-[phone] › living-sky.spec.js › golden light opens below the menu and sunrise stays low above the cloud bank
+[phone] › light-pages.spec.js › the introduction of /terms-of-service keeps "marsharbel.com" in one piece and off the picture
+[phone] › living-sky.spec.js › every letter can be read on the still picture, letters of 100 percent
+[phone] › living-sky.spec.js › it is light to carry
 [phone] › living-sky.spec.js › on a real card › Firefox draws the same light and never waits long for the card
 [phone] › living-sky.spec.js › the sunrise clears the photograph and caption in every Saint of the Day opening
 [phone] › locale-preference-routing.spec.js › /ar/qannoubine-monastery remains in its authored language with a conflicting saved preference
@@ -624,23 +637,24 @@
 [phone] › source-safeguards.spec.js › es source-first safeguards stay readable
 [phone] › store-light.spec.js › a piece at rest is its own finished picture, and without its empty place the picture stays: group 3
 [phone] › store-light.spec.js › a room lives, answers to its light, and rests when nobody looks
+[phone] › store-light.spec.js › a still iron-sharpens-iron-poster can turn over but never rests on edge or twists its straps
 [phone] › store-light.spec.js › every piece of the shop stands in its own light, in every size and from behind: group 4
-[phone] › store-live.spec.js › Back restores both collections before the first drawing in webkit
-[phone] › store-live.spec.js › a laptop with double type stacks both stands between the heading and choices
-[phone] › store-live.spec.js › a real touch swipe on the line changes the offer and opens the matching color
-[phone] › store-live.spec.js › arrival, choice and flip settle within five seconds and stop drawing in kids
-[phone] › store-live.spec.js › drawn clothing prints match photographs and orientation on laptop
-[phone] › store-live.spec.js › every point of the black tee clears the stone by 3 to 1 on phone
-[phone] › store-live.spec.js › from near the eye stays before the cloth: wide
-[phone] › store-live.spec.js › nothing is drawn while the photograph of the page is shown instead
-[phone] › store-live.spec.js › repeated mouse brushes cannot fold the hem up the chest
-[phone] › store-live.spec.js › the cloth resolution follows a capped phone clock
-[phone] › store-live.spec.js › the margin, menu, printing and accessibility modes stop both drawings
-[phone] › store-live.spec.js › the trouser clips meet the waistband and the cap has its own hook
-[phone] › store-live.spec.js › two empty outline readbacks leave the page photograph usable
-[phone] › store-live.spec.js › zoom during a delayed back never magnifies the last design by click
-[phone] › store-sale.spec.js › a card of the grid gets the page and the focus back, also when the page was opened at another address
-[phone] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · denim
+[phone] › store-live.spec.js › WebKit renders the enlarged Iron print with a delayed front
+[phone] › store-live.spec.js › a late baby front installs both photographs after a flip
+[phone] › store-live.spec.js › a single pull leads the hem without changing the dye in clothing
+[phone] › store-live.spec.js › both stands reduce cloth work on long frames and recover
+[phone] › store-live.spec.js › drawn kids prints match photographs and orientation on laptop
+[phone] › store-live.spec.js › first view and a short scroll keep both live stands asleep on laptop, catalog false
+[phone] › store-live.spec.js › from near the word on the back stays in the picture while the air moves
+[phone] › store-live.spec.js › on a model the enlarged photograph stays in its frame, and the button that closes it stays free
+[phone] › store-live.spec.js › returning phone strip hides real lettering behind the bar and gap in firefox
+[phone] › store-live.spec.js › the cloth resolution follows a loading phone clock
+[phone] › store-live.spec.js › the pink one-piece keeps both shoulders in the jaws and its full snap tab through the turn
+[phone] › store-live.spec.js › the wall behind the last line keeps contrast with 200% type at 320 pixels
+[phone] › store-live.spec.js › what was not chosen leaves the stand when its picture is late, and comes with it
+[phone] › store-live.spec.js › zoom during a delayed back never magnifies the last design by tap
+[phone] › store-sale.spec.js › a keyboard opens one named sheet and returns to the trigger, with an announced price and size list
+[phone] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · pants
 [phone] › store-sale.spec.js › the grid, both clothing filters, original rail and sale list use the whole paginated catalog
 [phone] › store-tote.spec.js › a cart that only grew old empties nothing, and an order of the version before does
 [phone] › store-tote.spec.js › a full memory cannot sell the same piece twice
@@ -806,13 +820,17 @@
 [small-phone] › angel-prayers.spec.js › on the still picture the words leave him free, too: less motion
 [small-phone] › angel-prayers.spec.js › pt: the first words stand beside him or below him, never on him
 [small-phone] › angel-prayers.spec.js › the header is easy to read over the Earth and over the silk, in windows of every width
-[small-phone] › angel-prayers.spec.js › there are four sizes of letters, and the title never outgrows a phone
-[small-phone] › angel-prayers.spec.js › without a network the picture stays when the phone is turned, and a stop before the pictures have come is a stop
-[small-phone] › awake.spec.js › a prayer in sight keeps the screen awake for ten minutes at most, then a new visit may ask again
-[small-phone] › calm.spec.js › a scene first seen after stopping stays still at #candlelight
-[small-phone] › calm.spec.js › one clear, named target on /ar/
-[small-phone] › calm.spec.js › one clear, named target on /store
-[small-phone] › calm.spec.js › the picture settles and can move again on /angel-prayers
+[small-phone] › angel-prayers.spec.js › the scene is asked for when the first picture is on the screen, and it also comes where no browser can tell
+[small-phone] › angel-prayers.spec.js › with less motion his foot stands still, also when that is asked for midway
+[small-phone] › awake.spec.js › a browser without a screen lock keeps the prayer and reader
+[small-phone] › awake.spec.js › hidden pages and history release immediately and reacquire on return
+[small-phone] › calm.spec.js › a resting sky stays in place on stop and play after scrolling
+[small-phone] › calm.spec.js › drift rests in five seconds and returns briefly on /news
+[small-phone] › calm.spec.js › header safeguards › no motion control for a refused card on /saint-charbel-novena-day-9
+[small-phone] › calm.spec.js › one clear, named target on /ar/news
+[small-phone] › calm.spec.js › one clear, named target on /testimonies
+[small-phone] › calm.spec.js › stopping in a gallery keeps the room and picture controls on /art/lebanese-saints
+[small-phone] › calm.spec.js › the picture settles and can move again on /news
 [small-phone] › contrast-gradient-gate.spec.js › gradient contrast /accessibility
 [small-phone] › contrast-gradient-gate.spec.js › gradient contrast /fr/veronica-giuliani-story
 [small-phone] › element-collision.spec.js › language controls ar 1100 200% long
@@ -847,6 +865,8 @@
 [small-phone] › footer-locale-navigation.spec.js › /rosary-intro footer section navigation, JS=false
 [small-phone] › footer-locale-navigation.spec.js › /saint-charbel-novena footer section navigation, JS=false
 [small-phone] › gallery-historic-photo.spec.js › gallery historic photograph is credited, opens, and wraps to the first image
+[small-phone] › gallery-window.spec.js › a long caption leaves the photo and controls usable at double text size on /gallery
+[small-phone] › gallery-window.spec.js › the words stand below the picture, never on it
 [small-phone] › german-exact-publication.spec.js › /de/novene: complete German page, honest language control and localized chrome
 [small-phone] › growth-events.spec.js › a browser that a program steers is no visitor, also without the marker of our own checks
 [small-phone] › growth-events.spec.js › private subscription links › a personal link never loads analytics and only the confirmation button unsubscribes
@@ -888,12 +908,12 @@
 [small-phone] › light-pages.spec.js › /annaya-tour: the way in leads to a photograph, and on a phone no words lie over one
 [small-phone] › light-pages.spec.js › /en/rosary opens in the light with its picture, and the title in the first window
 [small-phone] › light-pages.spec.js › an address that leads nowhere gets a page in the light, with ways to go on
-[small-phone] › light-pages.spec.js › the headline of /privacy-policy keeps "Privacy" in one piece and off the picture
+[small-phone] › light-pages.spec.js › the introduction of /terms-of-service keeps "marsharbel.com" in one piece and off the picture
 [small-phone] › light-pages.spec.js › the keyboard's place is seen on /submit-testimony
 [small-phone] › light-pages.spec.js › without their own style file the guides and film pages stay light and readable
 [small-phone] › limited-launch.spec.js › hi history launch truth
-[small-phone] › living-sky.spec.js › every family has its own sky, and pages with a look of their own have none
-[small-phone] › living-sky.spec.js › golden light opens below the menu and sunrise stays low above the cloud bank
+[small-phone] › living-sky.spec.js › every letter can be read on the still picture, letters of 100 percent
+[small-phone] › living-sky.spec.js › it is light to carry
 [small-phone] › living-sky.spec.js › on a real card › Firefox draws the same light and never waits long for the card
 [small-phone] › living-sky.spec.js › the sunrise clears the photograph and caption in every Saint of the Day opening
 [small-phone] › locale-home-navigation.spec.js › /ar/ native section navigation JS=false
@@ -981,25 +1001,26 @@
 [small-phone] › source-safeguards.spec.js › fr source-first safeguards stay readable
 [small-phone] › source-safeguards.spec.js › it source-first safeguards stay readable
 [small-phone] › store-light.spec.js › a piece at rest is its own finished picture, and without its empty place the picture stays: group 5
+[small-phone] › store-light.spec.js › a still iron-sharpens-iron-poster can turn over but never rests on edge or twists its straps
 [small-phone] › store-light.spec.js › in the evening every motif keeps at least 60 percent of its best contrast
 [small-phone] › store-light.spec.js › the clothes rack hangs without a photograph that fails, rests when nothing moves and says when it is lost
 [small-phone] › store-light.spec.js › the hand turns a piece, it runs on, and with reduced motion only the hand moves it
-[small-phone] › store-live.spec.js › Back restores both collections before the first drawing in webkit
-[small-phone] › store-live.spec.js › a laptop with double type stacks both stands between the heading and choices
-[small-phone] › store-live.spec.js › a real touch swipe on the line changes the offer and opens the matching color
-[small-phone] › store-live.spec.js › arrival, choice and flip settle within five seconds and stop drawing in kids
-[small-phone] › store-live.spec.js › drawn clothing prints match photographs and orientation on laptop
-[small-phone] › store-live.spec.js › every point of the black tee clears the stone by 3 to 1 on phone
-[small-phone] › store-live.spec.js › from near the eye stays before the cloth: wide
-[small-phone] › store-live.spec.js › nothing is drawn while the photograph of the page is shown instead
-[small-phone] › store-live.spec.js › repeated mouse brushes cannot fold the hem up the chest
-[small-phone] › store-live.spec.js › the cloth resolution follows a capped phone clock
-[small-phone] › store-live.spec.js › the margin, menu, printing and accessibility modes stop both drawings
-[small-phone] › store-live.spec.js › the trouser clips meet the waistband and the cap has its own hook
-[small-phone] › store-live.spec.js › two empty outline readbacks leave the page photograph usable
-[small-phone] › store-live.spec.js › zoom during a delayed back never magnifies the last design by click
-[small-phone] › store-sale.spec.js › a card of the grid gets the page and the focus back, also when the page was opened at another address
-[small-phone] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · denim
+[small-phone] › store-live.spec.js › WebKit renders the enlarged Iron print with a delayed front
+[small-phone] › store-live.spec.js › a late baby front installs both photographs after a flip
+[small-phone] › store-live.spec.js › a single pull leads the hem without changing the dye in clothing
+[small-phone] › store-live.spec.js › both stands reduce cloth work on long frames and recover
+[small-phone] › store-live.spec.js › drawn kids prints match photographs and orientation on laptop
+[small-phone] › store-live.spec.js › first view and a short scroll keep both live stands asleep on laptop, catalog false
+[small-phone] › store-live.spec.js › from near the word on the back stays in the picture while the air moves
+[small-phone] › store-live.spec.js › on a model the enlarged photograph stays in its frame, and the button that closes it stays free
+[small-phone] › store-live.spec.js › returning phone strip hides real lettering behind the bar and gap in firefox
+[small-phone] › store-live.spec.js › the cloth resolution follows a loading phone clock
+[small-phone] › store-live.spec.js › the pink one-piece keeps both shoulders in the jaws and its full snap tab through the turn
+[small-phone] › store-live.spec.js › the wall behind the last line keeps contrast with 200% type at 320 pixels
+[small-phone] › store-live.spec.js › what was not chosen leaves the stand when its picture is late, and comes with it
+[small-phone] › store-live.spec.js › zoom during a delayed back never magnifies the last design by tap
+[small-phone] › store-sale.spec.js › a keyboard opens one named sheet and returns to the trigger, with an announced price and size list
+[small-phone] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · pants
 [small-phone] › store-sale.spec.js › the grid, both clothing filters, original rail and sale list use the whole paginated catalog
 [small-phone] › store-tote.spec.js › a cart that only grew old empties nothing, and an order of the version before does
 [small-phone] › store-tote.spec.js › a full memory cannot sell the same piece twice
@@ -1171,17 +1192,21 @@
 [tablet] › angel-prayers.spec.js › on the still picture the words leave him free, too: less motion
 [tablet] › angel-prayers.spec.js › pt: the first words stand beside him or below him, never on him
 [tablet] › angel-prayers.spec.js › the header is easy to read over the Earth and over the silk, in windows of every width
-[tablet] › angel-prayers.spec.js › there are four sizes of letters, and the title never outgrows a phone
-[tablet] › angel-prayers.spec.js › without a network the picture stays when the phone is turned, and a stop before the pictures have come is a stop
+[tablet] › angel-prayers.spec.js › the scene is asked for when the first picture is on the screen, and it also comes where no browser can tell
+[tablet] › angel-prayers.spec.js › with less motion his foot stands still, also when that is asked for midway
 [tablet] › art.spec.js › Printful choices match the checked catalogue
 [tablet] › art.spec.js › each catalogue gets its own address and drafts stay out of the response
 [tablet] › art.spec.js › keyboard filtering, URL history and the room interface stay in sync
 [tablet] › art.spec.js › long captions on a short phone keep the actual portraits in view on both walls
-[tablet] › awake.spec.js › a prayer in sight keeps the screen awake for ten minutes at most, then a new visit may ask again
-[tablet] › calm.spec.js › a scene first seen after stopping stays still at #candlelight
-[tablet] › calm.spec.js › one clear, named target on /ar/
-[tablet] › calm.spec.js › one clear, named target on /store
-[tablet] › calm.spec.js › the picture settles and can move again on /angel-prayers
+[tablet] › awake.spec.js › a browser without a screen lock keeps the prayer and reader
+[tablet] › awake.spec.js › hidden pages and history release immediately and reacquire on return
+[tablet] › calm.spec.js › a resting sky stays in place on stop and play after scrolling
+[tablet] › calm.spec.js › drift rests in five seconds and returns briefly on /news
+[tablet] › calm.spec.js › header safeguards › no motion control for a refused card on /saint-charbel-novena-day-9
+[tablet] › calm.spec.js › one clear, named target on /ar/news
+[tablet] › calm.spec.js › one clear, named target on /testimonies
+[tablet] › calm.spec.js › stopping in a gallery keeps the room and picture controls on /art/lebanese-saints
+[tablet] › calm.spec.js › the picture settles and can move again on /news
 [tablet] › element-collision.spec.js › language controls ar 1100 100% long
 [tablet] › element-collision.spec.js › language controls ar 390 200% normal
 [tablet] › element-collision.spec.js › language controls ar 768 100% long
@@ -1207,6 +1232,8 @@
 [tablet] › floating-menu.spec.js › the search is as bright as its page
 [tablet] › follow-us.spec.js › follow-us no horizontal overflow / 100% text 390px
 [tablet] › footer-locale-navigation.spec.js › /rosary-intro footer section navigation, JS=true
+[tablet] › gallery-window.spec.js › a long caption leaves the photo and controls usable at double text size on /gallery
+[tablet] › gallery-window.spec.js › the words stand below the picture, never on it
 [tablet] › german-history-rewrite.spec.js › complete German history rewrite at 390
 [tablet] › growth-events.spec.js › local submit-testimony counts accepted once, rejects failure and duplicate in-flight submissions
 [tablet] › growth-published-smoke.spec.js › growth regression de prayer /de/gebete
@@ -1256,10 +1283,10 @@
 [tablet] › light-pages.spec.js › /submit-testimony keeps to a window of 390 with letters of 200 %
 [tablet] › light-pages.spec.js › /visit-annaya keeps to a window of 390 with letters of 200 %
 [tablet] › light-pages.spec.js › an address that leads nowhere gets a page in the light, with ways to go on
-[tablet] › light-pages.spec.js › the headline of /privacy-policy keeps "Privacy" in one piece and off the picture
+[tablet] › light-pages.spec.js › the introduction of /terms-of-service keeps "marsharbel.com" in one piece and off the picture
 [tablet] › light-pages.spec.js › the small links of the guides are dark enough for the light page
-[tablet] › living-sky.spec.js › every family has its own sky, and pages with a look of their own have none
-[tablet] › living-sky.spec.js › golden light opens below the menu and sunrise stays low above the cloud bank
+[tablet] › living-sky.spec.js › every letter can be read on the still picture, letters of 100 percent
+[tablet] › living-sky.spec.js › it is light to carry
 [tablet] › living-sky.spec.js › on a real card › Firefox draws the same light and never waits long for the card
 [tablet] › living-sky.spec.js › the sunrise clears the photograph and caption in every Saint of the Day opening
 [tablet] › locale-home-navigation.spec.js › /fr/ native section navigation JS=false
@@ -1343,22 +1370,23 @@
 [tablet] › site-quality.spec.js › /saint-charbel-novena.html › renders without overflow, broken images, console errors, or serious accessibility issues
 [tablet] › site-quality.spec.js › /story.html › renders without overflow, broken images, console errors, or serious accessibility issues
 [tablet] › store-light.spec.js › a piece at rest is its own finished picture, and without its empty place the picture stays: group 4
-[tablet] › store-live.spec.js › Back restores both collections before the first drawing in webkit
-[tablet] › store-live.spec.js › a laptop with double type stacks both stands between the heading and choices
-[tablet] › store-live.spec.js › a real touch swipe on the line changes the offer and opens the matching color
-[tablet] › store-live.spec.js › arrival, choice and flip settle within five seconds and stop drawing in kids
-[tablet] › store-live.spec.js › drawn clothing prints match photographs and orientation on laptop
-[tablet] › store-live.spec.js › every point of the black tee clears the stone by 3 to 1 on phone
-[tablet] › store-live.spec.js › from near the eye stays before the cloth: wide
-[tablet] › store-live.spec.js › nothing is drawn while the photograph of the page is shown instead
-[tablet] › store-live.spec.js › repeated mouse brushes cannot fold the hem up the chest
-[tablet] › store-live.spec.js › the cloth resolution follows a capped phone clock
-[tablet] › store-live.spec.js › the margin, menu, printing and accessibility modes stop both drawings
-[tablet] › store-live.spec.js › the trouser clips meet the waistband and the cap has its own hook
-[tablet] › store-live.spec.js › two empty outline readbacks leave the page photograph usable
-[tablet] › store-live.spec.js › zoom during a delayed back never magnifies the last design by click
-[tablet] › store-sale.spec.js › a card of the grid gets the page and the focus back, also when the page was opened at another address
-[tablet] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · denim
+[tablet] › store-light.spec.js › a still iron-sharpens-iron-poster can turn over but never rests on edge or twists its straps
+[tablet] › store-live.spec.js › WebKit renders the enlarged Iron print with a delayed front
+[tablet] › store-live.spec.js › a late baby front installs both photographs after a flip
+[tablet] › store-live.spec.js › a single pull leads the hem without changing the dye in clothing
+[tablet] › store-live.spec.js › both stands reduce cloth work on long frames and recover
+[tablet] › store-live.spec.js › drawn kids prints match photographs and orientation on laptop
+[tablet] › store-live.spec.js › first view and a short scroll keep both live stands asleep on laptop, catalog false
+[tablet] › store-live.spec.js › from near the word on the back stays in the picture while the air moves
+[tablet] › store-live.spec.js › on a model the enlarged photograph stays in its frame, and the button that closes it stays free
+[tablet] › store-live.spec.js › returning phone strip hides real lettering behind the bar and gap in firefox
+[tablet] › store-live.spec.js › the cloth resolution follows a loading phone clock
+[tablet] › store-live.spec.js › the pink one-piece keeps both shoulders in the jaws and its full snap tab through the turn
+[tablet] › store-live.spec.js › the wall behind the last line keeps contrast with 200% type at 320 pixels
+[tablet] › store-live.spec.js › what was not chosen leaves the stand when its picture is late, and comes with it
+[tablet] › store-live.spec.js › zoom during a delayed back never magnifies the last design by tap
+[tablet] › store-sale.spec.js › a keyboard opens one named sheet and returns to the trigger, with an announced price and size list
+[tablet] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · pants
 [tablet] › store-sale.spec.js › the grid, both clothing filters, original rail and sale list use the whole paginated catalog
 [tablet] › store-tote.spec.js › a cart that only grew old empties nothing, and an order of the version before does
 [tablet] › store-tote.spec.js › a full memory cannot sell the same piece twice
@@ -1543,15 +1571,19 @@
 [wide-desktop] › angel-prayers.spec.js › on the still picture the words leave him free, too: less motion
 [wide-desktop] › angel-prayers.spec.js › pt: the first words stand beside him or below him, never on him
 [wide-desktop] › angel-prayers.spec.js › the header is easy to read over the Earth and over the silk, in windows of every width
-[wide-desktop] › angel-prayers.spec.js › there are four sizes of letters, and the title never outgrows a phone
-[wide-desktop] › angel-prayers.spec.js › without a network the picture stays when the phone is turned, and a stop before the pictures have come is a stop
+[wide-desktop] › angel-prayers.spec.js › the scene is asked for when the first picture is on the screen, and it also comes where no browser can tell
+[wide-desktop] › angel-prayers.spec.js › with less motion his foot stands still, also when that is asked for midway
 [wide-desktop] › art.spec.js › both galleries describe only their own public images and keep their original addresses
 [wide-desktop] › art.spec.js › search combines spelling, style and subject and links to matching originals
-[wide-desktop] › awake.spec.js › a prayer in sight keeps the screen awake for ten minutes at most, then a new visit may ask again
-[wide-desktop] › calm.spec.js › a scene first seen after stopping stays still at #candlelight
-[wide-desktop] › calm.spec.js › one clear, named target on /ar/
-[wide-desktop] › calm.spec.js › one clear, named target on /store
-[wide-desktop] › calm.spec.js › the picture settles and can move again on /angel-prayers
+[wide-desktop] › awake.spec.js › a browser without a screen lock keeps the prayer and reader
+[wide-desktop] › awake.spec.js › hidden pages and history release immediately and reacquire on return
+[wide-desktop] › calm.spec.js › a resting sky stays in place on stop and play after scrolling
+[wide-desktop] › calm.spec.js › drift rests in five seconds and returns briefly on /news
+[wide-desktop] › calm.spec.js › header safeguards › no motion control for a refused card on /saint-charbel-novena-day-9
+[wide-desktop] › calm.spec.js › one clear, named target on /ar/news
+[wide-desktop] › calm.spec.js › one clear, named target on /testimonies
+[wide-desktop] › calm.spec.js › stopping in a gallery keeps the room and picture controls on /art/lebanese-saints
+[wide-desktop] › calm.spec.js › the picture settles and can move again on /news
 [wide-desktop] › contrast-gradient-gate.spec.js › gradient contrast /voice-testimony
 [wide-desktop] › element-collision.spec.js › language controls ar 1100 200% normal
 [wide-desktop] › element-collision.spec.js › language controls ar 390 200% long
@@ -1586,6 +1618,8 @@
 [wide-desktop] › floating-menu.spec.js › the open menu does not move the page behind it, and the visitor stands where he stood
 [wide-desktop] › follow-us.spec.js › follow-us no horizontal overflow /ar/ 100% text 390px
 [wide-desktop] › footer-locale-navigation.spec.js › /history footer section navigation, JS=true
+[wide-desktop] › gallery-window.spec.js › a long caption leaves the photo and controls usable at double text size on /gallery
+[wide-desktop] › gallery-window.spec.js › the words stand below the picture, never on it
 [wide-desktop] › german-exact-publication.spec.js › /de/miracles/: complete German page, honest language control and localized chrome
 [wide-desktop] › german-history-rewrite.spec.js › complete German history rewrite at 390
 [wide-desktop] › growth-events.spec.js › a browser that a program steers is no visitor, also without the marker of our own checks
@@ -1624,14 +1658,14 @@
 [wide-desktop] › letters-form.spec.js › turnstile preserves completed verification when the form narrows
 [wide-desktop] › light-pages.spec.js › /ar/rosary-guide opens in the light with its picture, and the title in the first window
 [wide-desktop] › light-pages.spec.js › /th/charbel-film-premiere has the menu of the site and stands in the light
-[wide-desktop] › light-pages.spec.js › the headline of /privacy-policy keeps "Privacy" in one piece and off the picture
+[wide-desktop] › light-pages.spec.js › the introduction of /terms-of-service keeps "marsharbel.com" in one piece and off the picture
 [wide-desktop] › light-pages.spec.js › the keyboard's place is seen on /prayer-library
 [wide-desktop] › light-pages.spec.js › the keyboard's place is seen on /rosary-prayer-coach
 [wide-desktop] › light-pages.spec.js › the small links of the guides are dark enough for the light page
 [wide-desktop] › limited-launch.spec.js › th history launch truth
 [wide-desktop] › limited-launch.spec.js › th home launch truth
-[wide-desktop] › living-sky.spec.js › every family has its own sky, and pages with a look of their own have none
-[wide-desktop] › living-sky.spec.js › golden light opens below the menu and sunrise stays low above the cloud bank
+[wide-desktop] › living-sky.spec.js › every letter can be read on the still picture, letters of 100 percent
+[wide-desktop] › living-sky.spec.js › it is light to carry
 [wide-desktop] › living-sky.spec.js › on a real card › Firefox draws the same light and never waits long for the card
 [wide-desktop] › living-sky.spec.js › the sunrise clears the photograph and caption in every Saint of the Day opening
 [wide-desktop] › locale-preference-routing.spec.js › /ar/qozhaya-monastery remains in its authored language with a conflicting saved preference
@@ -1707,23 +1741,24 @@
 [wide-desktop] › sponsors.spec.js › the sponsor banner and footer have separate destinations
 [wide-desktop] › store-light.spec.js › a piece at rest is its own finished picture, and without its empty place the picture stays: group 2
 [wide-desktop] › store-light.spec.js › a piece at rest is its own finished picture, and without its empty place the picture stays: group 3
+[wide-desktop] › store-light.spec.js › a still iron-sharpens-iron-poster can turn over but never rests on edge or twists its straps
 [wide-desktop] › store-light.spec.js › every piece of the shop stands in its own light, in every size and from behind: group 1
-[wide-desktop] › store-live.spec.js › Back restores both collections before the first drawing in webkit
-[wide-desktop] › store-live.spec.js › a laptop with double type stacks both stands between the heading and choices
-[wide-desktop] › store-live.spec.js › a real touch swipe on the line changes the offer and opens the matching color
-[wide-desktop] › store-live.spec.js › arrival, choice and flip settle within five seconds and stop drawing in kids
-[wide-desktop] › store-live.spec.js › drawn clothing prints match photographs and orientation on laptop
-[wide-desktop] › store-live.spec.js › every point of the black tee clears the stone by 3 to 1 on phone
-[wide-desktop] › store-live.spec.js › from near the eye stays before the cloth: wide
-[wide-desktop] › store-live.spec.js › nothing is drawn while the photograph of the page is shown instead
-[wide-desktop] › store-live.spec.js › repeated mouse brushes cannot fold the hem up the chest
-[wide-desktop] › store-live.spec.js › the cloth resolution follows a capped phone clock
-[wide-desktop] › store-live.spec.js › the margin, menu, printing and accessibility modes stop both drawings
-[wide-desktop] › store-live.spec.js › the trouser clips meet the waistband and the cap has its own hook
-[wide-desktop] › store-live.spec.js › two empty outline readbacks leave the page photograph usable
-[wide-desktop] › store-live.spec.js › zoom during a delayed back never magnifies the last design by click
-[wide-desktop] › store-sale.spec.js › a card of the grid gets the page and the focus back, also when the page was opened at another address
-[wide-desktop] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · denim
+[wide-desktop] › store-live.spec.js › WebKit renders the enlarged Iron print with a delayed front
+[wide-desktop] › store-live.spec.js › a late baby front installs both photographs after a flip
+[wide-desktop] › store-live.spec.js › a single pull leads the hem without changing the dye in clothing
+[wide-desktop] › store-live.spec.js › both stands reduce cloth work on long frames and recover
+[wide-desktop] › store-live.spec.js › drawn kids prints match photographs and orientation on laptop
+[wide-desktop] › store-live.spec.js › first view and a short scroll keep both live stands asleep on laptop, catalog false
+[wide-desktop] › store-live.spec.js › from near the word on the back stays in the picture while the air moves
+[wide-desktop] › store-live.spec.js › on a model the enlarged photograph stays in its frame, and the button that closes it stays free
+[wide-desktop] › store-live.spec.js › returning phone strip hides real lettering behind the bar and gap in firefox
+[wide-desktop] › store-live.spec.js › the cloth resolution follows a loading phone clock
+[wide-desktop] › store-live.spec.js › the pink one-piece keeps both shoulders in the jaws and its full snap tab through the turn
+[wide-desktop] › store-live.spec.js › the wall behind the last line keeps contrast with 200% type at 320 pixels
+[wide-desktop] › store-live.spec.js › what was not chosen leaves the stand when its picture is late, and comes with it
+[wide-desktop] › store-live.spec.js › zoom during a delayed back never magnifies the last design by tap
+[wide-desktop] › store-sale.spec.js › a keyboard opens one named sheet and returns to the trigger, with an announced price and size list
+[wide-desktop] › store-sale.spec.js › all designs and sizes, assigned photos and one exact cart each · pants
 [wide-desktop] › store-sale.spec.js › the grid, both clothing filters, original rail and sale list use the whole paginated catalog
 [wide-desktop] › store-tote.spec.js › a cart that only grew old empties nothing, and an order of the version before does
 [wide-desktop] › store-tote.spec.js › a full memory cannot sell the same piece twice

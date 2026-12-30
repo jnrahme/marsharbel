@@ -67,7 +67,7 @@ async function panel(section, pair, p = pair.product) {
   await expect(section.locator('.collection-offer strong')).toHaveText(cost(p));
   const action = section.locator('.collection-offer button');
   await expect(action).toBeVisible();
-  await expect(action).toHaveAccessibleName(pair.piece === 'caps' ? 'Add to tote' : 'Choose a size');
+  await expect(action).toHaveAccessibleName(pair.piece === 'caps' ? 'Look closer' : 'Choose a size');
   await expect(action).toHaveAttribute('aria-haspopup', 'dialog');
   return action;
 }
@@ -228,6 +228,7 @@ test('a shop failure clears both offers, including after a good read, and retry 
   await page.goto('/store#kids');
   const offline = async () => {
     await expect(page.locator('#store-shut')).toBeVisible();
+    for (const [stand, words] of [['#clothing', 'Adults'], ['#kids', 'Kids · Baby and toddler']]) await expect(page.locator(stand + ' .room-kicker'), 'clothes that are on sale are not announced').toHaveText(words);
     await expect(page.locator('.collection-offer:visible')).toHaveCount(0);
     await expect(page.locator('.collection-info').filter({ hasText: '$' })).toHaveCount(0);
     expect(await schema(page)).toEqual([]);
@@ -665,4 +666,55 @@ test('returning to a garment link preserves the later piece, design, side and sc
   await expect(image).toHaveAttribute('data-pattern', pair.design);
   await expect(image).toHaveAttribute('data-view', 'model');
   await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(y, 0);
+});
+
+// Chrome 109 (Windows 7 and 8.1) and iOS 15 to 16.1 do not know color-mix(), iOS 15 no containers, Android 6 (Chrome 106) no svh. Real ones were looked at on 2026-12-30.
+test('browsers of 2022 keep words that can be read, one column on a phone, a whole sheet and a whole tote', async ({ page }, info) => {
+  only(info, 'phone', 'small-phone');
+  const older = css => css.replaceAll('color-mix(', 'not-known(').replaceAll('@container', '@not-known').replaceAll('(container-type:', '(not-known:').replace(/(\d)[sdl]vh\b/g, '$1none');
+  await page.route(/\.css(\?|$)/, async r => { const a = await r.fetch(); await r.fulfill({ response: a, body: older(await a.text()) }); });
+  await replay(page, [sample('denim', 'charbel'), sample('caps', 'crown')]);
+  await page.goto('/store#clothing');
+  await ready(page);
+  const look = await page.evaluate(async () => {
+    // The living stand brings this file and this class with it. Not every computer that tests has a graphics card.
+    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css' });
+    await new Promise(go => { link.onload = go; document.head.append(link); });
+    const section = document.getElementById('clothing'), at = q => section.querySelector(q);
+    section.classList.add('is-live');
+    return {
+      glass: getComputedStyle(at('.collection-inner'), '::before').backgroundColor,
+      note: getComputedStyle(at('figcaption > span')).backgroundColor,
+      columns: getComputedStyle(at('.collection-inner')).gridTemplateColumns.split(' ').length,
+      picture: at('.collection-stage').clientHeight,
+    };
+  });
+  expect(look.glass, 'a solid ground behind name, sizes and price').toMatch(/^rgb\(/);
+  expect(look.note).toMatch(/^rgb\(/);
+  expect(look.columns).toBe(1);
+  expect(look.picture).toBeGreaterThan(150);
+  await page.locator('#clothing .collection-offer button').click();
+  await expect(sheet(page)).toBeVisible();
+  await page.waitForTimeout(700);
+  const { height } = page.viewportSize(), box = async e => { const b = await e.boundingBox(); return [b.y, b.y + b.height]; };
+  const add = await box(sheet(page).locator('.buy-add')), stage = await box(sheet(page).locator('.stage'));
+  expect(add[1], 'the button stands in the window').toBeLessThanOrEqual(height + 1);
+  expect(stage[1] - stage[0]).toBeGreaterThan(100);
+  await sheet(page).getByRole('radio', { name: 'M', exact: true }).check({ force: true }).catch(() => {});
+  await sheet(page).locator('.buy-add').click();
+  await sheet(page).locator('.buy-tote').click();
+  await expect(bag(page)).toBeVisible();
+  await page.waitForTimeout(700);
+  const tote = await box(bag(page).locator('.sheet-panel')), pay = await box(bag(page).locator('.bag-checkout'));
+  expect(tote[1] - tote[0], 'the tote is not empty').toBeGreaterThan(height * .6);
+  expect(pay[1], 'the way to the checkout is in the window').toBeLessThanOrEqual(height + 1);
+});
+
+test('no colour travels where the browser may break on its way', () => {
+  // Chrome 115 lost the whole tab when a named colour was in transition while the living stand set the same name. `scripting` is known from Chrome 120 on.
+  for (const file of fs.readdirSync(ROOT).filter(f => f.endsWith('.css'))) {
+    const css = fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const [, list] of css.matchAll(/transition(?:-property)?\s*:([^;}]*)/g)) for (const [item] of list.matchAll(/(?:^|,)\s*--[\w-]+[^,]*/g)) expect(item, file).toMatch(/var\(--turn\)/);
+    expect(css.replace(/@media \(scripting: enabled\) \{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, ''), file).not.toMatch(/--turn:(?!\s*0s)/);
+  }
 });

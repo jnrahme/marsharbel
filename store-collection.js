@@ -100,7 +100,7 @@ window.storeGlide = (from, place, bag, still) => {
     const links = [...section.querySelectorAll('.collection-targets span')], link = () => links.find(el => '#' + el.id === location.hash);
     const src = el => el.getAttribute('src');
     let piece;
-    const kicker = find('.room-kicker'), preview = kicker.textContent, offer = find('.collection-offer');
+    const kicker = find('.room-kicker'), live = kicker.textContent, offer = find('.collection-offer');
     const handles = [], descriptions = new Map();
     for (const el of captions) {
       const title = el.querySelector('h3'), sizes = el.querySelector('.collection-sizes');
@@ -227,7 +227,7 @@ window.storeGlide = (from, place, bag, still) => {
     return groups => {
       if (!offer) return;
       const items = handles.filter(h => catalog.has(h));
-      kicker.textContent = items.some(h => catalog.get(h).open) ? section.dataset.live : preview;
+      kicker.textContent = catalog.size && !items.some(h => catalog.get(h).open) ? section.dataset.soon : live; // A shop that cannot be reached says nothing about the clothes.
       for (const h of items) {
         const product = catalog.get(h);
         product.name = product.name.replace(' · ', '\u00a0· ');

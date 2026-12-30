@@ -3,7 +3,7 @@
   const hero = document.querySelector('main > .hero'), root = document.documentElement, kind = hero ? getComputedStyle(hero).getPropertyValue('--sky').trim() : '';
   if (!kind || navigator.connection?.saveData || matchMedia('(forced-colors:active)').matches) return;
   const { min, max, round, sqrt } = Math, clamp = (v, a, b) => max(a, min(b, v)), chapel = kind === 'chapel', rtl = root.dir === 'rtl';
-  const dawn = kind === 'sunrise', photo = dawn && hero.querySelector('figure:has(img),img');
+  const dawn = kind === 'sunrise', img = dawn && hero.querySelector('img'), photo = img && (img.closest('figure') || img);
   const intro = dawn && hero.querySelector('.news-standfirst'), lines = intro && document.createRange();
   if (lines) lines.selectNodeContents(intro);
   const box = document.createElement('div'), canvas = document.createElement('canvas');

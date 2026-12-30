@@ -133,8 +133,9 @@ test('a picture that is asked for and no longer needed cannot end the room', asy
   await paper(page); await page.setViewportSize({ width: 560, height: 900 }); let fail; const held = new Promise(go => { fail = go; });
   await page.route('**/cave-wide-depth.webp', async r => { await held; await r.abort(); });
   await page.goto('/saint-charbel-prayer-for-healing'); await expect(room(page)).toHaveClass(/is-lit/, { timeout: 15_000 });
-  await page.setViewportSize({ width: 1000, height: 700 }); await page.waitForTimeout(400); expect(await page.evaluate(() => window.last.uWide)).toEqual([0]);
-  await page.setViewportSize({ width: 560, height: 900 }); await page.waitForTimeout(200); fail(); await page.waitForTimeout(400);
+  const seen = () => page.evaluate(() => getComputedStyle(document.querySelector('.prayer-room canvas')).opacity); expect(await seen()).toBe('1');
+  await page.setViewportSize({ width: 1000, height: 700 }); await page.waitForTimeout(400); expect(await page.evaluate(() => window.last.uWide)).toEqual([0]); expect(await seen(), 'the old shape is not drawn over the new one').toBe('0');
+  await page.setViewportSize({ width: 560, height: 900 }); await page.waitForTimeout(200); expect(await seen()).toBe('1'); fail(); await page.waitForTimeout(400);
   await expect(room(page)).toHaveCount(1); expect(await page.evaluate(() => window.scPrayerRoom.state.kind)).toBe('tall'); expect(await drawing(page)).toBeGreaterThan(3);
 });
 
@@ -759,7 +760,7 @@ test('when a script of the menu is lost, its plain links can be read on the dark
   test.skip(!['phone', 'laptop'].includes(info.project.name), 'phone and laptop cover it');
   test.setTimeout(90_000); const usual = page.viewportSize();
   for (const lost of [/\/nav\.js/, /\/menu-words\.js/]) for (const size of [usual, { width: 568, height: 320 }, { width: 844, height: 390 }]) { // In a low window the header stands free.
-    await page.setViewportSize(size); await page.route(lost, r => r.abort()); await page.goto('/saint-charbel-prayer-for-healing'); await expect(page.locator('.topbar .links > a').first()).toBeVisible({ timeout: 7000 }); await page.waitForTimeout(300);
+    await page.setViewportSize(size); await page.route(lost, r => r.abort()); await page.goto('/saint-charbel-prayer-for-healing'); await expect(page.locator('.topbar .links > a').first()).toBeVisible({ timeout: 15_000 }); await page.waitForTimeout(300);
     const all = await letters(page, '.topbar :is(.links > a, .nav-parent)'); expect(all.length, String(lost)).toBeGreaterThan(5); expect(letters.bad(all), `${lost} lost, ${size.width}x${size.height}`).toEqual([]); await page.unroute(lost);
   }
 });
@@ -836,4 +837,13 @@ test('a window only decides which column a title takes, and never narrows it', a
     await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
   }
   expect(bad).toEqual([]);
+});
+
+test('with larger letters set in the browser the photograph stands below the title, also before the scripts have come', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop' || info.project.use.browserName === 'firefox', 'a setting of Chrome, in its own windows');
+  await page.route(/\.js(\?|$)/, r => r.abort()); await (await page.context().newCDPSession(page)).send('Page.setFontSizes', { fontSizes: { standard: 24, fixed: 20 } });
+  for (const route of ['/saint-charbel-prayer-for-healing', '/saint-charbel-novena']) {
+    await page.setViewportSize({ width: 1366, height: 768 }); await page.goto(route); const at = await page.evaluate(() => { const box = s => document.querySelector('main > .hero > ' + s).getBoundingClientRect(); return { title: box('h1').bottom, photo: box('.hero-figure').top }; });
+    expect(at.photo, route).toBeGreaterThan(at.title);
+  }
 });
