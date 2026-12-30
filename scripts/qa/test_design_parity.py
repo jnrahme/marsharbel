@@ -45,12 +45,6 @@ class LastingRulesTest(unittest.TestCase):
         self.assertTrue(guard.css_problems('main { --c1: red; }'))
         self.assertTrue(guard.script_problems('el.animate([], 100)'))
 
-    def test_a_system_stop_alone_can_hide_the_movement_control(self):
-        rule = '#sc-bar#sc-bar#sc-bar .sc-motion.sc-motion { display: none; }'
-        self.assertEqual(guard.menu_look_problems('@media (prefers-reduced-motion: reduce) { ' + rule + ' }'), [])
-        self.assertTrue(guard.menu_look_problems(rule))
-        self.assertTrue(guard.menu_look_problems('@media (prefers-reduced-motion: reduce) { ' + rule.replace('motion', 'menu-place') + ' }'))
-
     def test_the_menu_may_close_its_header_and_nothing_else(self):
         for rule in ('main p { display: none; }', 'main p { color: #231d16; }', '.footer a { visibility: hidden; }', '.topbar a, main a { display: none; }', '.topbar a { content: "Menu"; }',
                      '.topbar a { text-transform: uppercase; }', '.topbar a { letter-spacing: 1px; }', '.topbar a { order: 2; }', '.topbar a { color: #7c3aed; }', '.topbar a { color: red; }',

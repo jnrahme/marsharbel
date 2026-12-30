@@ -372,8 +372,6 @@ def menu_look_problems(part):
 def hidden_problems(part):
     """Whatever the closed line hides must be named above with the place where it is found, and paper hides only what the menu added."""
     found, paper = [], ''.join(re.findall(r'@media print \{(?:[^{}]|\{[^{}]*\})*\}', part))
-    # A system preference overrides Play. Never hide the button for other readers.
-    part = part.replace('@media (prefers-reduced-motion: reduce) { #sc-bar#sc-bar#sc-bar .sc-motion.sc-motion { display: none; } }', '')
     for selector, prop, value in rules(part.replace(paper, '') if paper else part):
         if not re.fullmatch(r'display: none.*|visibility: (hidden|collapse).*|opacity: 0(\.\d+)?|clip-path: (?!none).*|(font-size|max-height): 0\D*', f'{prop}: {value}') or selector in ('from', 'to'):
             continue
