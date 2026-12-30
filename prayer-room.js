@@ -133,8 +133,8 @@ void main(){
   const plateFor = shape => load(`/media/prayer/cave-${shape}.avif`).catch(() => load(`/media/prayer/cave-${shape}.webp`));
   async function dress() {
     if (over() || !box.clientWidth || !box.clientHeight) return;
-    const want = form(); if (want === asked) return;
-    asked = want; const mine = ++turn; canvas.style.opacity = +(want === kind); if (want === kind) return;
+    const want = form(); canvas.style.opacity = +(want === kind); if (want === asked) return;
+    asked = want; const mine = ++turn; if (want === kind) return;
     let all;
     try { all = await Promise.all([plateFor(want), load(`/media/prayer/cave-${want}-depth.webp`), ...(tex.monk ? [] : ['monk', 'green'].map(n => load(`/media/prayer/${n}.webp`)))]); }
     catch { if (mine !== turn || over()) return; if (form() !== want) { asked = kind; return dress(); } throw Error('picture'); }
@@ -172,8 +172,8 @@ void main(){
     const slow = 1 - exp(-dt * 2.2); eye[0] += (.017 * sin(time * .21) + aim[0] * .016 - eye[0]) * slow; eye[1] += (.007 * sin(time * .27 + 1) + aim[1] * .012 - eye[1]) * slow; draw(); box.classList.add('is-lit'); raf = requestAnimationFrame(frame);
   }
   const wake = () => { if (!raf && ready && !over() && looked() && kind) raf = requestAnimationFrame(frame); };
-  const eyes = new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }), shape = new ResizeObserver(() => dress().then(wake, stop)), menu = new MutationObserver(wake);
-  on(window, 'resize', () => requestAnimationFrame(wake)); on(canvas, 'webglcontextlost', stop); on(document, 'visibilitychange', wake); on(calm, 'change', wake);
+  const eyes = new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }), shape = new ResizeObserver(() => dress().then(() => { wake(); setTimeout(wake, 99); }, stop)), menu = new MutationObserver(wake);
+  on(canvas, 'webglcontextlost', stop); on(document, 'visibilitychange', wake); on(calm, 'change', wake);
   const plain = matchMedia('(forced-colors:active)'), line = navigator.connection; on(plain, 'change', () => { if (plain.matches) stop(); }); if (line?.addEventListener) on(line, 'change', () => { if (line.saveData) stop(); });
   on(window, 'pointermove', e => { if (e.pointerType === 'mouse' && !calm.matches) aim = [.5 - e.clientX / innerWidth, .5 - e.clientY / innerHeight]; }); on(window, 'scroll', () => { aim[1] = -clamp(scrollY / innerHeight, 0, 1) * 1.6; });
   const ext = gl.getExtension('KHR_parallel_shader_compile');
