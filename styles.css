@@ -1472,11 +1472,13 @@ h3 {
 
   #gallery-lightbox #lightbox-caption {
     max-height: 30dvh;
-    max-height: max(1lh, round(down, 30dvh, 1lh));
     overflow-y: auto;
     overflow-wrap: anywhere;
     overscroll-behavior: contain;
   }
+
+  /* Whole lines. Safari 16.4 makes nothing of this sum, and the words were gone: so only where a later property is known. */
+  @supports (text-wrap: balance) { #gallery-lightbox #lightbox-caption { max-height: max(1lh, round(down, 30dvh, 1lh)); } }
 
   #gallery-lightbox #lightbox-caption:focus-visible {
     outline: 2px solid currentColor;
@@ -3779,8 +3781,6 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
       --shade: linear-gradient(rgba(13, 10, 8, .5), rgba(13, 10, 8, 0) 60%);
       --first: url(/media/prayer/first-tall.webp); background: var(--shade), #110d0a var(--first) var(--crop);
     }
-    /* The question stands outside: inside `&::after` browsers before Chrome 130 and Safari 18.2 drop the answer, load the heavier picture and the light one for nothing. */
-    @supports (background: image-set(url("a") type("image/avif"))) { &::after { --first: image-set(url(/media/prayer/first-tall.avif) type("image/avif"), url(/media/prayer/first-tall.webp) type("image/webp")); } }
     > .prayer-room > i {
       --available: 100cqh; --free-x: calc(100cqw - var(--pw)); --free-y: calc(100cqh - var(--ph));
       position: absolute; left: var(--px); top: var(--py); width: var(--pw); height: var(--ph);
@@ -3854,7 +3854,6 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
       --room-shape: wide;
       &::after, > .prayer-room > i { --ph: min(94vw, max(61vw, var(--available, 100%))); --pw: calc(var(--ph) * 1672 / 941); --px: calc(.60 * var(--free-x, 100%)); }
       &::after { --first: url(/media/prayer/first-wide.webp); }
-      @supports (background: image-set(url("a") type("image/avif"))) { &::after { --first: image-set(url(/media/prayer/first-wide.avif) type("image/avif"), url(/media/prayer/first-wide.webp) type("image/webp")); } }
     }
     @media (min-width: 37.5em) and (width < 61.25em) { /* A tablet: the dark belongs to the title's side, so that the whole cross can be seen beside it. */
       --see: min(46vw, 34svh);
@@ -3892,6 +3891,14 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
       > .scripture-quote :is(blockquote, p, figcaption, cite), > .scripture-quote > .scripture-note { color: inherit; }
       > :not(.hero-figure) :focus-visible { outline: 3px solid #fff7e3; outline-offset: 3px; box-shadow: 0 0 0 6px #17120d; }
       > .hero-figure.hero-figure { grid-area: 14 / 1 / 15 / 3; justify-self: center; width: min(100%, 44rem); margin-block: 2.5rem 0; }
+    }
+  }
+  /* In a rule of its own: inside `&::after` browsers before Chrome 130 and Safari 18.2 drop the answer, load the heavier picture and the light one for nothing;
+     beside the other nested rules Safari 16.5 forgets the declarations of the whole rule, and clouds stand where the cave should be. */
+  @supports (background: image-set(url("a") type("image/avif"))) {
+    :is(main.prayer-page, :root:has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"])) main.site-shell):not(#_#_, :has(> .prayer-valley)) > .hero {
+      &::after { --first: image-set(url(/media/prayer/first-tall.avif) type("image/avif"), url(/media/prayer/first-tall.webp) type("image/webp")); }
+      @media (min-aspect-ratio: 1 / 1), (min-width: 37.5em) { &::after { --first: image-set(url(/media/prayer/first-wide.avif) type("image/avif"), url(/media/prayer/first-wide.webp) type("image/webp")); } }
     }
   }
 }
