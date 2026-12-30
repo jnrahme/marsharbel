@@ -7,6 +7,11 @@
       </div>
     </section>
 
+    <section class="home-ways" id="places-of-prayer" aria-label="[[ways-prayer]]">
+      <a class="way-door" data-way="mountain" href="./prayer-library"><div class="way-view"><picture><source srcset="./media/ways/mountain-480.avif 480w, ./media/ways/mountain-752.avif 752w" sizes="(min-width: 600px) 30rem, 90vw" type="image/avif" /><img src="./media/ways/mountain-752.webp" alt="" width="752" height="1368" loading="lazy" decoding="async" fetchpriority="low" /></picture></div><div class="way-words"><h2>[[ways-library]]</h2><span class="way-go" aria-hidden="true">[[need-arrow]]</span></div></a>
+      <a class="way-door" data-way="angel" href="./angel-prayers"><div class="way-view"><picture><source srcset="./media/ways/angel-480.avif 480w, ./media/ways/angel-752.avif 752w" sizes="(min-width: 600px) 30rem, 90vw" type="image/avif" /><img src="./media/ways/angel-752.webp" alt="" width="752" height="1368" loading="lazy" decoding="async" fetchpriority="low" /></picture></div><div class="way-words"><h2>[[ways-angels]]</h2><span class="way-go" aria-hidden="true">[[need-arrow]]</span></div></a>
+    </section>
+
     <section class="home-intro-band home-meet" id="start-here" aria-labelledby="start-here-heading">
       <figure class="home-face"><img src="./media/annaya/charbel-historic-photo.webp" alt="[[face-alt]]" width="419" height="595" loading="lazy" decoding="async" /><figcaption>[[face-caption]]</figcaption></figure>
       <div class="home-intro-text">
@@ -188,4 +193,5 @@
   </footer>
 
   <script src="./home-folds.js" defer></script>
+  <script src="./home-ways.js" defer></script>
 [[end]]
