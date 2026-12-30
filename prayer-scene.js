@@ -4,7 +4,8 @@
   if (!stage) return;
   const root = document.documentElement, rtl = () => root.dir === 'rtl';
   const reducedMQ = matchMedia('(prefers-reduced-motion:reduce)'), forcedMQ = matchMedia('(forced-colors:active)');
-  const isCalm = () => reducedMQ.matches || forcedMQ.matches;
+  const shared = window.scMotion?.();
+  const isCalm = () => reducedMQ.matches || forcedMQ.matches || shared?.matches;
   const saveData = () => navigator.connection?.saveData;
   const SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
   const { PI, sin, cos, abs, min, max, exp, atan2, floor, hypot } = Math;
@@ -12,7 +13,7 @@
   const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 
   const art = stage.querySelector('.pv-art');
-  const saint = art.querySelector('.pv-still-saint');
+  const well = window.scPrayerWell(stage, wake);
   let plate = art.querySelector('.pv-plate'), rim = art.querySelector('.pv-still-rim>img');
   if (!plate || !rim) return;
   const end = new AbortController(), { signal } = end;
@@ -42,7 +43,7 @@
     keepLayout = true;
     const props = ['display', 'position', 'order', 'top', 'right', 'bottom', 'left', 'width', 'height',
       'margin', 'padding', 'transform', 'font-size', 'grid-template-columns', 'grid-area', 'gap', 'align-items', 'justify-self'];
-    frozen = [stage, ...stage.querySelectorAll(':scope > *, .pv-head *, .pv-cave, i, summary')].map(el => {
+    frozen = [stage, ...stage.querySelectorAll(':scope > *, .pv-head *, .pv-cave, i, .pv-bless-btn')].map(el => {
       const css = getComputedStyle(el);
       return [el, el.style.cssText, props.map(k => k + ':' + css.getPropertyValue(k)).join(';')];
     });
@@ -75,8 +76,7 @@
       candidate.src = sources[i][next];
       return candidate;
     });
-    const request = pair = Promise.all([...images, saint].map(i => i.decode())).then(() =>
-      saint.naturalWidth === 512 && saint.naturalHeight === 768 &&
+    const request = pair = Promise.all(images.map(i => i.decode())).then(() =>
       images.every((img, i) => fits(img, next, i)) ? images : null, () => null);
     request.then(photos => {
       if (pair !== request) return;
@@ -86,16 +86,6 @@
     });
     if (shown) wake();
   }
-  const blessing = stage.querySelector('.pv-blessing');
-  const notice = document.createElement('span');
-  notice.className = 'pv-announcement';
-  notice.setAttribute('role', 'status');
-  notice.setAttribute('aria-live', 'polite');
-  blessing.after(notice);
-  blessing.addEventListener('toggle', () => {
-    notice.textContent = blessing.open ? blessing.querySelector('.pv-verse').textContent : '';
-    if (blessing.open && blessProg < 0) blessProg = 0;
-  });
   let trip, native = false;
   function reset() {
     clearTimeout(trip);
@@ -140,7 +130,7 @@ float fbm(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<4;i++)
 `;
   const BG = [
     HEAD + `layout(location=0)in vec2 q;out vec2 vSc;void main(){vSc=q*.5+.5;gl_Position=vec4(q,0.,1.);}`,
-    HEAD + COVER + `in vec2 vSc;uniform sampler2D uPlate,uDepth,uMask;uniform vec4 uSun,uRing,uLamps[18];uniform int uLampCount;out vec4 o;
+    HEAD + COVER + `in vec2 vSc;uniform sampler2D uPlate,uDepth,uMask;uniform vec4 uSun,uRing,uBasin,uRite,uLamps[18];uniform int uLampCount;out vec4 o;
 void main(){
   float t=uFocus.w;vec2 sc=vec2(vSc.x,1.-vSc.y),bUV=s2p(sc);
   float d=textureLod(uDepth,clamp(bUV,.003,.997),0.).r;vec2 uv=bUV;
@@ -159,6 +149,15 @@ void main(){
   vec3 hz=mix(vec3(.38,.43,.56),vec3(.88,.64,.46),exp(-length(uv-uSun.xy)*2.1)*.72);
   col=mix(col,hz,farB*(.04+.15*mist*(.45+.55*rise(.64,.06,uv.x))));
   float rg=.72+.56*vn(uv*vec2(260.,180.));
+  vec2 toS=uSun.xy-uv,st=toS/14.,sp=uv+st*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+  float rays=0.,dec=1.;
+  for(int i=0;i<14;i++){sp+=st;float tr=texture(uMask,clamp(sp,.002,.998)).g;float sh=rise(.18,.82,vn(sp*vec2(8.,15.)+vec2(-t*.11,t*.035)));rays+=tr*(.42+.58*sh)*dec;dec*=.89;}
+  float dS=length(toS),sx=mix(sc.x,1.-sc.x,uCam.w),tCalm=1.-rise(.38,.06,sx)*rise(.36,.04,sc.y);
+  float rf=exp(-dS*1.15)*rise(.03,.24,dS)*rise(0.,.22,uv.y)*(.36+.64*(1.-m.g))*(.34+.66*(1.-d*.68))*tCalm;
+  col+=vec3(1.,.72,.40)*(rays/5.4)*rf*.46;
+  col*=mix(.62,1.,rise(0.,.14,sc.y))*mix(vec3(1.),vec3(.72,.77,.91),rise(2.,46.,t));
+  /* evening */
+  ` + window.scWellWater + `
   for(int i=0;i<18;i++){
     if(i>=uLampCount)break;vec4 L=uLamps[i];if(L.w<.005)continue;
     vec2 q=(uv-L.xy)*vec2(uRing.w,1.)/L.z;
@@ -167,15 +166,6 @@ void main(){
     float flame=exp(-dot(q*q,vec2(175.,61.)));
     col+=L.w*(vec3(1.,.43,.12)*rg*exp(-1.55*d2)*(.105+.38*stone)+vec3(1.,.86,.5)*stone*flame);
   }
-  vec2 rv=(uv-uRing.xy)/max(uRing.z*.70,.02);
-  col+=vec3(1.,.55,.215)*exp(-dot(rv,rv)*2.3)*(.72+.28*sin(t*2.4)*sin(t*5.1))*(.07+.11*m.r)*(.5+.5*rg);
-  vec2 toS=uSun.xy-uv,st=toS/14.,sp=uv+st*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
-  float rays=0.,dec=1.;
-  for(int i=0;i<14;i++){sp+=st;float tr=texture(uMask,clamp(sp,.002,.998)).g;float sh=rise(.18,.82,vn(sp*vec2(8.,15.)+vec2(-t*.11,t*.035)));rays+=tr*(.42+.58*sh)*dec;dec*=.89;}
-  float dS=length(toS),sx=mix(sc.x,1.-sc.x,uCam.w),tCalm=1.-rise(.38,.06,sx)*rise(.36,.04,sc.y);
-  float rf=exp(-dS*1.15)*rise(.03,.24,dS)*rise(0.,.22,uv.y)*(.36+.64*(1.-m.g))*(.34+.66*(1.-d*.68))*tCalm;
-  col+=vec3(1.,.72,.40)*(rays/5.4)*rf*.46;
-  col*=mix(.62,1.,rise(0.,.14,sc.y))*mix(vec3(1.),vec3(.72,.77,.91),rise(2.,46.,t));
   col+=(h21(gl_FragCoord.xy+fract(t*13.7))-.5)*.014;
   o=vec4(clamp(col,0.,1.),1.);
 }`
@@ -225,47 +215,6 @@ void main(){
   o=vec4(c*mix(1.,.14+.4*rise(0.,.38,edge),rise(1.,.65,vA)),1.);
 }`
   ];
-  const CHARBEL = [
-    HEAD + COVER + `layout(location=0)in vec2 q;uniform vec4 uRect,uAnim,uPivot,uSun;out vec2 vT,vPl;out float vY;
-void main(){
-  float t=uFocus.w,rx=mix(uRect.x,1.-uRect.x,uCam.w);
-  vT=q;vec2 uc=q;
-  if(uAnim.y>.5)uc=uPivot.xy+(q-.5)*2.*uPivot.z*vec2(1.,.66667);
-  vY=uc.y;
-  float bl=uAnim.x*rise(.60,.05,uc.y)*.008,rs=sin(t*.65+uc.y*8.)*rise(.28,.62,uc.y)*.0018;
-  vec2 dp=vec2(rx,uRect.y)+vec2((uc.x-.475+rs)*uRect.z,(uc.y-.555-bl)*uRect.w);
-  vec2 sp=vec2(mix(dp.x,1.-dp.x,uCam.w),dp.y);vPl=sp;
-  vec2 s=p2s(sp+uCam.xy*(uSun.w-.36));gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.);
-}`,
-    HEAD + `in vec2 vT,vPl;in float vY;uniform sampler2D uTex,uMask;uniform vec4 uFocus,uAnim,uCam;out vec4 o;
-vec2 turn(vec2 q,float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c)*q;}
-vec2 arm(vec2 q,float side){return vec2(.25+.5*side,.5)+clamp(q,-156.,156.)/vec2(640.,320.);}
-void main(){
-  vec4 c;
-  if(uAnim.y<.5)c=texture(uTex,vT);
-  else{
-    float k=uAnim.z;
-    vec2 q=(vT-.5)*320.,axis=turn(vec2(1.,0.),.31-1.56*k);
-    float reach=mix(58.,80.,k),along=dot(q,axis);
-    float joint=rise(0.,reach-8.,along),bend=rise(reach-22.,reach,along);
-    q-=axis*reach*joint;
-    float a=1.56*k+uAnim.w*bend;
-    vec2 lo=turn(q,a)+vec2(55.,18.)*joint+vec2(3.,2.)*bend*k;
-    vec2 hi=turn(q,a-1.56-.16*bend)+vec2(26.,-76.)*joint+vec2(17.,-22.)*(1.-k)*bend;
-    hi.x+=19.*rise(39.,51.,hi.x)*rise(.72,.43,k);
-    c=texture(uTex,k<.5?arm(lo,0.):arm(hi,1.));
-  }
-  float a=c.a*(1.-texture(uMask,clamp(vPl,.003,.997)).r);if(a<.02)discard;
-  vec3 rgb=c.rgb/max(c.a,.003);float t=uFocus.w,l=dot(rgb,vec3(.299,.587,.114));
-  vec3 col=mix(rgb*vec3(.91,.93,1.02),rgb*vec3(1.03,.98,.91),rise(.12,.55,l))*(.95+.05*sin(t*.42));
-  col+=vec3(.14,.074,.026)*rise(.18,.62,vY)*(.65+.35*sin(t*2.1)*cos(t*3.7+.8))*(.28+.72*l);
-  if(uCam.w>.5&&uAnim.y<.5){
-    col=mix(col,vec3(.12,.09,.07),.86*(1.-textureLod(uTex,vT-vec2(.035,0.),3.).a));
-    col=mix(col,vec3(.88,.61,.32),.7*(1.-textureLod(uTex,vT+vec2(.012,0.),3.).a));
-  }else if(uCam.w>.5)col*=1.-.6*rise(.32,.4,vY)*rise(.56,.4,vT.x);
-  o=vec4(clamp(col,0.,1.),a);
-}`
-  ];
   const FOL = [
     HEAD + COVER + `layout(location=0)in vec2 q;layout(location=1)in vec4 iD;layout(location=2)in vec4 iM;out vec2 vQ,vPl;out float vD,vSp,vSd,vFl,vG;
 void main(){
@@ -275,7 +224,7 @@ void main(){
   vQ=q;vPl=pp;vD=iD.z;vSp=sp;vSd=sd;vFl=iM.w;vG=g;
   vec2 s=p2s(pp+uCam.xy*(iD.z-.36));gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.);
 }`,
-    HEAD + `in vec2 vQ,vPl;in float vD,vSp,vSd,vFl,vG;uniform sampler2D uDepth,uPlants;uniform vec4 uSun,uFocus;out vec4 o;
+    HEAD + `in vec2 vQ,vPl;in float vD,vSp,vSd,vFl,vG;uniform sampler2D uDepth,uPlants;uniform vec4 uSun,uFocus,uRite,uBasin,uRing;out vec4 o;
 void main(){
   float h=clamp(vQ.y,0.,1.),t=uFocus.w,flex=vSp>3.5?.15:(vSp<.5?.10:(vSp<1.5?.08:(vSp<2.5?.045:.065)));
   float bend=vG*pow(h,1.85)*flex+sin(t*2.9+vSd*23.+h*6.)*pow(h,2.2)*flex*.26;
@@ -289,6 +238,10 @@ void main(){
   vec3 c=rgb*(mix(vec3(.50,.54,.64),vec3(.92,.80,.66),.45+.55*h)+vec3(.52,.32,.14)*se*(.22+.12*vG));
   c=mix(c*vec3(1.06,.99,.84),vec3(.46,.42,.40),rise(.62,.08,vD)*.22);
   if(vD>.88)c*=.76+.24*h;
+  vec2 ray=(vPl-uBasin.xy)*vec2(uRing.w,1.);
+  float glint=exp(-36.*abs(length(ray)-uRite.w));
+  c*=mix(vec3(1.),vec3(.4,.45,.61),uRite.y);
+  c+=vec3(.72,.39,.112)*(glint+(.4*uRite.y+uRite.z)/(1.+35.*dot(ray,ray)))*se*h;
   o=vec4(clamp(c,0.,1.),a);
 }`
   ];
@@ -304,7 +257,7 @@ void main(){
   let data = null, modeName = '', mode = null, P = {}, T = {}, VAO = {}, monkMesh = null;
   let quality = 0, frames = 0, total = 0, before = 0, steady = 0, quiet = 0, delay = 15000, raised = -5000;
   let elapsed = 0, ptrX = 0, ptrY = 0, ptrTX = 0, ptrTY = 0;
-  let blessTimer = 6.2, blessProg = blessing.open ? 0 : -1, enterCave = null, enterHref = '', enterStart = 0, caveStates = [];
+  let pathTime = 0, moment, loading, enterCave = null, enterHref = '', enterStart = 0, caveStates = [];
 
   async function get(url, kind) {
     const r = await fetch(url, { signal });
@@ -318,17 +271,18 @@ void main(){
   }
   function release(b) { if (pictures.delete(b)) b.close(); }
   const yieldTask = ms => new Promise(go => setTimeout(go, ms));
-  async function programs() {
+  async function programs(sources) {
     const ext = gl.getExtension('KHR_parallel_shader_compile');
-    for (const [name, src] of Object.entries({ bg: BG, shad: SHAD, monk: MONK, charbel: CHARBEL, fol: FOL })) {
+    const all = [];
+    for (const [name, src] of Object.entries(sources)) {
       const p = P[name] = track(gl.createProgram(), gl.deleteProgram);
       src.forEach((text, i) => {
         const shader = gl.createShader(i ? gl.FRAGMENT_SHADER : gl.VERTEX_SHADER);
         gl.shaderSource(shader, text); gl.compileShader(shader); gl.attachShader(p, shader); gl.deleteShader(shader);
       });
-      gl.linkProgram(p);
+      gl.linkProgram(p); all.push(p);
     }
-    const all = Object.values(P), fence = ext ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    const fence = ext ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
     gl.flush();
     try {
       for (let i = 0; ; i++) {
@@ -433,15 +387,18 @@ void main(){
   function stepSim(dt) {
     elapsed += dt;
     ptrX += (ptrTX - ptrX) * (1 - exp(-5 * dt)); ptrY += (ptrTY - ptrY) * (1 - exp(-5 * dt));
-    if (blessProg >= 0) { blessProg += dt / 2.72; if (blessProg >= 1) { blessProg = -1; blessTimer = 12.2; } }
-    else if ((blessTimer -= dt) <= 0) blessProg = 0;
-    state.blessing = blessProg >= 0 ? 1 : 0;
+    const age = state.well = well.time;
+    const turn = state.turn = smooth(1.28, 2.94, age) - smooth(9, 11, age);
+    state.blessing = age >= 7 && age <= 9.75 ? 1 : 0;
+    pathTime += dt * (1 - turn);
     state.litCaves = 0;
     const period = caveStates.length * 3.6;
     for (const s of caveStates) {
-      const at = .9 + s.c.slot * 3.6, age = (elapsed - at + period) % period;
+      const at = .9 + s.c.slot * 3.6, age = (pathTime - at + period) % period;
       const end = min(period - s.duration - 5, 29 + 7 * s.seed);
-      s.lamp = at - elapsed > 0 && at < period - 13 ? 0 : smooth(0, 2.1, age) * (1 - smooth(end - 3, end, age));
+      s.lamp = at - pathTime > 0 && at < period - 13 ? 0 : smooth(0, 2.1, age) * (1 - smooth(end - 3, end, age));
+      const wave = well.time - (3.29 - s.c.y * 2.28);
+      s.lamp = mix(s.lamp, 1.62 + 1.75 * exp(-8 * (wave - .43) ** 2), smooth(0, .55, wave));
       if (s.lamp > .08) state.litCaves++;
       s.left = period - age - 3.7;
     }
@@ -450,6 +407,10 @@ void main(){
     gl.useProgram(p);
     gl.uniform4fv(p.u.uCover, cover); gl.uniform4fv(p.u.uCam, cam); gl.uniform4fv(p.u.uFocus, focus);
     if (sun) gl.uniform4fv(p.u.uSun, sun);
+    const r = mode.ring, a = well.time;
+    if (p.u.uBasin) gl.uniform4f(p.u.uBasin, r.cx, r.cy, r.w, r.h);
+    if (p.u.uRing) gl.uniform4f(p.u.uRing, r.cx, r.frontY - r.h * .14, r.w, mode.ar);
+    if (p.u.uRite) gl.uniform4f(p.u.uRite, a, smooth(0, 1.92, a), smooth(2.72, 5.16, a) - smooth(5.45, 7.59, a), a < 7.28 ? -1 : (a - 7.28) * .6);
   };
   function render() {
     const rect = art.getBoundingClientRect();
@@ -474,8 +435,8 @@ void main(){
     const sun = [mode.sun[0], mode.sun[1], mode.skySide === 'left' ? -1 : (mode.skySide === 'right' ? 1 : 0), mode.ring.d];
 
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
-    setCommon(P.bg, cover, cam, focus, sun);
-    gl.uniform4f(P.bg.u.uRing, mode.ring.cx, mode.ring.frontY - mode.ring.h * .14, mode.ring.w, ar);
+    const bg = well.time > 0 && T.torso ? P.night : P.bg;
+    setCommon(bg, cover, cam, focus, sun);
     const lData = new Float32Array(72), lN = min(18, caveStates.length);
     for (let i = 0; i < lN; i++) {
       const { c, seed, lamp, door } = caveStates[i];
@@ -487,9 +448,9 @@ void main(){
       lData.set([c.x + c.w * (.15 - seed * .34), c.y - c.h * (.25 + .17 * seed),
         c.h * (.37 + seed * .21), fuel + (c === enterCave ? 1.15 + enterT * 1.65 : 0)], i * 4);
     }
-    gl.uniform1i(P.bg.u.uLampCount, lN); gl.uniform4fv(P.bg.u.uLamps, lData);
+    gl.uniform1i(bg.u.uLampCount, lN); gl.uniform4fv(bg.u.uLamps, lData);
     [T.plate, T.depth, T.mask].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
-    gl.uniform1i(P.bg.u.uPlate, 0); gl.uniform1i(P.bg.u.uDepth, 1); gl.uniform1i(P.bg.u.uMask, 2);
+    gl.uniform1i(bg.u.uPlate, 0); gl.uniform1i(bg.u.uDepth, 1); gl.uniform1i(bg.u.uMask, 2);
     gl.bindVertexArray(VAO.quad); gl.drawArrays(gl.TRIANGLES, 0, 6);
 
     const walkers = [];
@@ -503,8 +464,9 @@ void main(){
       const walk = smooth(0, .48, min(left, start)), bow = smooth(0, .85, -min(left, start));
       const door = smooth(0, 1.57, max(-start, -left - 1.18)), size = height * mix(c.start || 1, 1, min(t * 2.5, 1));
       const yaw = PI - atan2(dx, abs(dy) + len * .38) * smooth(0, 1.4, left);
-      walkers.push([mix(a[0], b[0], f-i), mix(a[1], b[1], f-i) - door * size * .19,
-        c.d, size, yaw, t * c.length / (height * .56), 1 - door, ar, dy / len, bow, walk, dx / len]);
+      const x = mix(a[0], b[0], f-i), face = atan2((mode.ring.cx - x) * ar, max(.06, mode.ring.cy - a[1]));
+      walkers.push([x, mix(a[1], b[1], f-i) - door * size * .19,
+        c.d, size, yaw + atan2(sin(face - yaw), cos(face - yaw)) * state.turn, t * c.length / (height * .56), 1 - door, ar, dy / len, bow, walk * (1 - state.turn), dx / len]);
     }
     state.monkCount = walkers.length;
     walkers.sort((a, b) => a[2] - b[2]);
@@ -523,27 +485,23 @@ void main(){
     }
 
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    setCommon(P.charbel, cover, cam, focus, sun);
-    const r = mode.ring, cH = r.charbelH, cW = cH * data.charbelAspect / ar, br = sin(elapsed * 1.35) * .5 + .5;
-    gl.uniform4f(P.charbel.u.uRect, r.cx, r.frontY, cW, cH);
-    gl.uniform1i(P.charbel.u.uTex, 3); gl.uniform1i(P.charbel.u.uMask, 2);
-    gl.bindVertexArray(VAO.unit);
-    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, T.torso);
-    gl.uniform4f(P.charbel.u.uAnim, br, 0, 0, 0);
-    gl.uniform4f(P.charbel.u.uPivot, data.pivot[0], data.pivot[1], data.armRadius, 0);
-    gl.drawArrays(gl.TRIANGLES, 0, 6);
-
-    gl.bindTexture(gl.TEXTURE_2D, T.arms);
-    const p = blessProg, lift = smooth(0, .37, p) - smooth(.63, 1, p);
-    const wrist = .16 * lift + .14 * sin(2 * PI * smooth(.33, .67, p));
-    gl.uniform4f(P.charbel.u.uAnim, br, 1, lift, wrist);
-    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    if (well.time > 4.88 && T.torso) {
+      moment.draw({ gl, P, VAO, T, setCommon, cover, cam, focus, sun, mode, data, elapsed, well, smooth, clamp });
+    }
 
     if (state.foliageCount > 0 && T.plants) {
       setCommon(P.fol, cover, cam, focus, sun);
       gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, T.plants);
       gl.uniform1i(P.fol.u.uDepth, 1); gl.uniform1i(P.fol.u.uPlants, 5);
       gl.bindVertexArray(VAO.fol); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, state.foliageCount);
+    }
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    gl.bindVertexArray(VAO.quad);
+    setCommon(P.motes, cover, cam, focus, sun);
+    gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 32);
+    if (T.torso && well.time > 2.72 && well.time < 9.1) {
+      setCommon(P.flowers, cover, cam, focus, sun);
+      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 256);
     }
     gl.bindVertexArray(null);
   }
@@ -571,7 +529,7 @@ void main(){
       }
       state.resScale = [1, .7, .5][quality];
     }
-    stepSim(min(ms / 1000, .05)); render();
+    well.tick(now); stepSim(min(ms / 1000, .05)); render();
     if (!stage.classList.contains('is-live')) {
       stage.classList.add('is-live'); stage.classList.remove('is-held');
     }
@@ -584,16 +542,17 @@ void main(){
   function wake() {
     if (signal.aborted) return;
     if (isCalm() || saveData()) return stop();
-    if (!shown || !showing() || document.readyState !== 'complete') return pause();
+    if (!shown || !showing() || document.readyState !== 'complete') { well.leave(); return pause(); }
     if (!started) { started = true; boot().catch(() => stop()); }
     if (!ready) return;
     const want = shape();
     if (want !== asked && want === requested) return loadMode(want);
+    if (well.active && !loading) loading = prepare().catch(() => stop());
     if (state.live && !raf) raf = requestAnimationFrame(loop);
   }
   function stop(lost = false) {
     if (signal.aborted) return;
-    end.abort(); pause();
+    end.abort(); pause(); well.stop();
     eyes.disconnect(); size.disconnect(); menu.disconnect();
     state.live = false; state.lost = lost; state.mode = '';
     stage.classList.remove('is-live', 'is-held');
@@ -616,24 +575,37 @@ void main(){
     const dbg = gl.getExtension('WEBGL_debug_renderer_info');
     if (SOFT.test(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return stop();
     on(canvas, 'webglcontextlost', () => stop(true));
-    const [json, monk, torso, arms, plants] = await Promise.all([
+    const [json, monk, plants] = await Promise.all([
       get(stage.dataset.valleyData + '?v=6', 'json'), get('/media/prayer/monk.bin', 'arrayBuffer'),
-      ...['charbel-torso', 'charbel-arms', 'valley-plants'].map(k => picture('/media/prayer/' + k + '.webp', true)),
-      programs()
+      picture('/media/prayer/valley-plants.webp', true),
+      programs({ bg: BG, shad: SHAD, monk: MONK, fol: FOL, motes: window.scWellMotes(HEAD, COVER) })
     ]);
     if (signal.aborted) return;
     data = json; monkMesh = parseMonk(monk); setupGL();
-    T.torso = makeTex(3, torso, true); T.arms = makeTex(4, arms, true); T.plants = makeTex(5, plants, true);
+    T.plants = makeTex(5, plants, true);
     ready = true; wake();
+  }
+  async function prepare() {
+    moment = await import('/prayer-blessing.js?v=20261229-7');
+    if (signal.aborted) return;
+    const [torso, arms] = await Promise.all([
+      picture('/media/prayer/charbel-torso.webp', true),
+      picture('/media/prayer/charbel-arms.webp', true),
+      programs({ night: [BG[0], BG[1].replace('/* evening */', moment.light)],
+        charbel: moment.figure(HEAD, COVER), flowers: moment.blossoms(HEAD, COVER) })
+    ]);
+    if (signal.aborted) return;
+    T.torso = makeTex(3, torso, true); T.arms = makeTex(4, arms, true);
+    well.ready(); wake();
   }
 
   const eyes = new IntersectionObserver(entries => { visible = entries.at(-1).isIntersecting; wake(); });
   const size = new ResizeObserver(wake), menu = new MutationObserver(wake);
   media.onchange = selectPair;
   selectPair();
-  if (isCalm() || saveData()) { end.abort(); return; }
+  if (isCalm() || saveData()) { end.abort(); well.stop(); return; }
   eyes.observe(art); size.observe(art); menu.observe(root, { attributes: true, attributeFilter: ['class'] });
-  for (const m of [print, forcedMQ, reducedMQ, navigator.connection]) if (m?.addEventListener) on(m, 'change', wake);
+  for (const m of [print, forcedMQ, reducedMQ, shared, navigator.connection]) if (m?.addEventListener) on(m, 'change', wake);
   on(window, 'load', wake);
   on(document, 'visibilitychange', wake);
   on(window, 'pagehide', e => { away = true; reset(); if (e.persisted) pause(); else stop(); });
