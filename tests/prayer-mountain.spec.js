@@ -323,7 +323,7 @@ for (const interruption of ['lost card', 'less motion', 'scrolled away', 'initia
   });
 }
 
-test('leaving the page cancels a flight, and a restored page starts clean', async ({ page }) => {
+test('leaving the page cancels the passage, and a restored page starts clean', async ({ page }) => {
   await running(page);
   await page.locator('.pv-cave').first().click();
   await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
@@ -1251,7 +1251,7 @@ for (const type of [chromium, firefox, webkit]) {
             await visit;
             await page.waitForTimeout(420);
             const next = page.touchscreen.tap(second.x, second.y);
-            await page.waitForTimeout(300); // First response arrives inside the second flight's 600ms window.
+            await page.waitForTimeout(300); // First response arrives after the second choice.
             releaseDocument();
             await Promise.all([tap, next]);
             await page.waitForURL(second.url, { timeout: 3500 });
@@ -1895,9 +1895,9 @@ for (const js of [true, false]) {
         expect(await feedback()).toEqual(rest);
         await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
         await page.touchscreen.tap(x, y);
-        const target = projection(390, 664).caves.find(c => c.id === 'T06');
-        expect(await page.evaluate(() => { card.step(5050); return card.uFocus.slice(0, 2); }))
-          .toEqual([target.x, target.y - target.h * .48]);
+        expect(await page.evaluate(() => { card.step(5050); return card.uFocus.slice(0, 3); }))
+          .toEqual([.5, .5, 0]);
+        await expect(page.locator('.pv-passage')).toHaveCount(1);
         await page.waitForURL(url => url.pathname === href);
       }
     } finally { await ctx.close(); }
@@ -2146,4 +2146,46 @@ test('well startup waits for layout and a late Arabic font cannot move its contr
     expect.soft(await page.evaluate(() => earlyReads)).toEqual([]);
     expect(await geometry()).toEqual(before);
   } finally { release(); }
+});
+
+test('the selected arch grows to cover the window without moving the camera', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'both viewports in one pass');
+  await page.addInitScript(instrument, { replay: true });
+  for (const prefix of ['', '/ar']) for (const [width, height] of [[390, 844], [1366, 768]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(prefix + route);
+    await page.waitForFunction(() => !!card.step);
+    await page.evaluate(() => { for (let i = 0; i < 110; i++) card.step(100 + i * 50); });
+    const door = (await page.evaluate(doorways, projection(width, height))).find(d => d.href?.endsWith('anxiety'));
+    const sizes = await page.evaluate(({ points }) => {
+      // Hold only the navigation deadline. Seek the browser's own clip animation.
+      const schedule = window.setTimeout;
+      let deadline;
+      window.setTimeout = (fn, ms, ...args) => {
+        if (fn.name === 'travel') { deadline = ms; return 0; }
+        return schedule(fn, ms, ...args);
+      };
+      const camera = card.uCam;
+      document.querySelector('.pv-cave[href$="anxiety"]').click();
+      window.setTimeout = schedule;
+      const surface = document.querySelector('.pv-passage');
+      const [transition] = surface.getAnimations();
+      transition.pause();
+      const inside = ([x, y]) => document.elementFromPoint(x, y) === surface;
+      function sample(t) {
+        transition.currentTime = t;
+        const corners = [[1, 1], [innerWidth - 2, 1], [1, innerHeight - 2], [innerWidth - 2, innerHeight - 2]];
+        return { centre: inside(points[0]), sides: points.slice(1, 4).filter(inside).length,
+          corners: corners.filter(inside).length };
+      }
+      const start = sample(0), middle = sample(110), end = sample(220);
+      card.step(5600);
+      return { start, middle, end, deadline, duration: transition.effect.getTiming().duration,
+        ink: getComputedStyle(surface).backgroundColor, still: camera.join() === card.uCam.join() };
+    }, door);
+    expect(sizes).toMatchObject({ start: { centre: true, sides: 0, corners: 0 },
+      middle: { centre: true, sides: 3 }, end: { centre: true, corners: 4 },
+      deadline: 220, duration: 220, still: true, ink: 'rgb(16, 12, 9)' });
+    expect(sizes.middle.corners).toBeLessThan(4);
+  }
 });

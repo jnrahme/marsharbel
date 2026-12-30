@@ -76,11 +76,6 @@
     z-index: 3; pointer-events: none;
     background: linear-gradient(rgb(13 10 8 / 74%), transparent calc(var(--sc-top, 60px) + 5rem));
   }
-  .pv-stage.is-entering > :not(.pv-art) {
-    opacity: 0; visibility: hidden;
-    transition: opacity .18s ease-out, visibility 0s .18s;
-  }
-
   .pv-pool, .pv-still-saint, .pv-still-rim { position: absolute; pointer-events: none; user-select: none; }
   .pv-pool, .pv-still-saint {
     inset-inline-start: calc(50cqw + (var(--rx) - .5) * var(--w));
@@ -229,7 +224,7 @@
         .pv-cave span::before {
           content: ""; position: absolute; pointer-events: none; z-index: -1;
           inset: -1.25em -2em;
-          background: #130e09; opacity: var(--shade, 1);
+          background: #130e09;
           mask-image: radial-gradient(ellipse, #000b 12%, #0009 37%, transparent 72%);
         }
       }

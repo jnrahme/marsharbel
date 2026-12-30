@@ -13,7 +13,7 @@
   const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 
   const art = stage.querySelector('.pv-art');
-  let scene, enterCave;
+  let scene, passage;
   const well = window.scPrayerWell(stage, () => scene?.wake());
   let plate = art.querySelector('.pv-plate'), rim = art.querySelector('.pv-still-rim>img');
   if (!plate || !rim) return;
@@ -68,7 +68,7 @@
     const next = requested = shape();
     if (shown) stage.classList.toggle('is-waiting', next !== shown);
     stage.classList.remove('is-entering');
-    enterCave = null;
+    passage?.remove(); passage = null;
     const images = [plate, rim].map((img, i) => {
       if (shown === next || !pair) return img;
       const candidate = img.cloneNode();
@@ -91,8 +91,8 @@
 
   const HEAD = '#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2D;\nfloat rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}\n';
   const COVER = `uniform vec4 uCover,uCam,uFocus;
-vec2 s2p(vec2 sc){vec2 p=sc*uCover.xy+uCover.zw;p=mix(p,vec2(1.-p.x,p.y),uCam.w);vec2 c=mix(vec2(.5),uFocus.xy,uFocus.z);return(p-c)/uCam.z+c;}
-vec2 p2s(vec2 p){vec2 c=mix(vec2(.5),uFocus.xy,uFocus.z);p=(p-c)*uCam.z+c;p=mix(p,vec2(1.-p.x,p.y),uCam.w);return(p-uCover.zw)/uCover.xy;}
+vec2 s2p(vec2 sc){vec2 p=sc*uCover.xy+uCover.zw;p=mix(p,vec2(1.-p.x,p.y),uCam.w);return(p-.5)/uCam.z+.5;}
+vec2 p2s(vec2 p){p=(p-.5)*uCam.z+.5;p=mix(p,vec2(1.-p.x,p.y),uCam.w);return(p-uCover.zw)/uCover.xy;}
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}
 float fbm(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<4;i++){s+=a*vn(p);p=r*p*2.03+17.3;a*=.5;}return s;}
@@ -198,7 +198,7 @@ void main(){
     let trip, native = false;
     function reset() {
       clearTimeout(trip);
-      enterCave = null; enterHref = ''; state.entering = false;
+      passage?.remove(); passage = null; enterHref = ''; state.entering = false;
       stage.classList.remove('is-entering');
     }
     function travel() {
@@ -219,11 +219,12 @@ void main(){
       reset();
       if (!first || !state.live || !showing() || !a.matches('.pv-cave')) return;
       const cave = mode.caves.find(c => c.id === a.dataset[modeName]);
-      if (!cave) return;
+      if (!cave?.arch || !projection || !art.animate) return;
+      passage = pilgrims.enter(cave, art.getBoundingClientRect(), projection);
       e.preventDefault();
-      enterCave = cave; enterHref = a.href; enterStart = performance.now();
+      enterHref = a.href;
       stage.classList.add('is-entering');
-      state.entering = true; trip = setTimeout(travel, 600);
+      state.entering = true; trip = setTimeout(travel, 220);
     });
 
     let gl, canvas, raf = 0, visible = false, lastT = 0, started = false, ready = false, away = false;
@@ -237,7 +238,7 @@ void main(){
     let data = null, modeName = '', mode = null, P = {}, T = {}, VAO = {}, monkMesh = null;
     let quality = 0, frames = 0, total = 0, before = 0, steady = 0, quiet = 0, delay = 15000, raised = -5000;
     let elapsed = 0, seconds = 0, ptrX = 0, ptrY = 0, ptrTX = 0, ptrTY = 0;
-    let pathTime = 0, scr = 0, pilgrims, moment, loading, enterHref = '', enterStart = 0, caveStates = [];
+    let pathTime = 0, scr = 0, pilgrims, moment, loading, enterHref = '', projection, caveStates = [];
 
     async function get(url, kind) {
       const r = await fetch(url, { signal });
@@ -424,16 +425,11 @@ void main(){
       const rw = max(W, H * ar), rh = max(H, W / ar), cover = [W / rw, H / rh, .5 * (1 - W / rw), ay * (1 - H / rh)];
       const flip = rtl() ? 1 : 0;
       if (seconds < 5) scr = clamp(scrollY / H, -.5, 1);
-      let enterT = 0, fx = .5, fy = .5;
-      if (enterCave) {
-        enterT = smooth(70, 600, performance.now() - enterStart);
-        fx = enterCave.x; fy = enterCave.y - enterCave.h * .48;
-      }
-      const breath = smooth(.5, 3, elapsed), drift = breath * (1 - enterT);
+      const drift = smooth(.5, 3, elapsed);
       const cam = [(.014 * sin(elapsed * .28 + .35) + ptrX * .013) * drift,
-        (.012 * cos(elapsed * .22) - .004 + ptrY * .008 + scr * .014) * drift,
-        mix(1 + .045 * breath, 1.23, enterT), flip];
-      const focus = [fx, fy, enterT, elapsed];
+        (.012 * cos(elapsed * .22) - .004 + ptrY * .008 + scr * .014) * drift, 1 + .045 * drift, flip];
+      projection = { cam, rw, rh, cover };
+      const focus = [.5, .5, 0, elapsed];
       const sun = [mode.sun[0], mode.sun[1], mode.skySide === 'left' ? -1 : (mode.skySide === 'right' ? 1 : 0), mode.ring.d];
 
       gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
@@ -443,12 +439,12 @@ void main(){
       for (let i = 0; i < lN; i++) {
         const { c, seed, lamp, door } = caveStates[i];
         if (door && !frozen) {
-          const z = cam[2], delta = (p, i) => (p - mix(.5, focus[i], enterT)) * (z - 1) + cam[i] * (c.d - .36) * z;
+          const z = cam[2], delta = (p, i) => (p - .5) * (z - 1) + cam[i] * (c.d - .36) * z;
           door.style.setProperty('--drift', `matrix(${z},0,0,${z},${delta(c.x, 0) * rw * (flip ? -1 : 1)},${delta(c.y - .8 * c.h, 1) * rh})`);
         }
         const fuel = lamp * (.86 + seed * .49 + .04 * sin(seconds * 4 + i));
         lData.set([c.x + c.w * (.15 - seed * .34), c.y - c.h * (.25 + .17 * seed),
-          c.h * (.37 + seed * .21), fuel + (c === enterCave ? 1.15 + enterT * 1.65 : 0)], i * 4);
+          c.h * (.37 + seed * .21), fuel], i * 4);
       }
       gl.uniform1i(bg.u.uLampCount, lN); gl.uniform4fv(bg.u.uLamps, lData);
       [T.plate, T.depth, T.mask].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });

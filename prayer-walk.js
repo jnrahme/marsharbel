@@ -128,5 +128,32 @@ void main(){
     }
     return people;
   }
-  return { shad: SHAD, monk: MONK, walk, trace };
+  // Grow the dark opening in window coordinates. Only a viewport-sized
+  // surface is painted, even when the doorway is a few pixels across.
+  function enter(c, rect, { cam, rw, rh, cover }) {
+    const [dx, dy, zoom, flip] = cam;
+    const project = (p, offset) => (p - .5 + offset * (c.d - .36)) * zoom + .5;
+    const u = project(c.x, dx);
+    const x = rect.left + ((flip ? 1 - u : u) - cover[2]) * rw;
+    const y = rect.top + (project(c.y - .5 * c.h, dy) - cover[3]) * rh;
+    const width = rw * c.w * zoom, height = rh * c.h * zoom;
+    function frame(scale) {
+      const sides = [[], []];
+      c.arch.forEach((value, i) => {
+        const px = x + (flip ? -1 : 1) * width * scale * value / 100;
+        const py = y + height * scale * (.5 - floor(i / 2) / 12);
+        sides[i % 2].push(px + 'px ' + py + 'px');
+      });
+      return { clipPath: 'polygon(' + sides[0].concat(sides[1].reverse()).join() + ')' };
+    }
+    const dark = document.createElement('div');
+    dark.className = 'pv-passage';
+    dark.setAttribute('aria-hidden', 'true');
+    dark.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#100c09';
+    const end = max(5 * (innerWidth + abs(x)) / width, 3 * (innerHeight + abs(y)) / height);
+    dark.animate([frame(1), frame(end)], { duration: 220, easing: 'cubic-bezier(.6,0,.84,.28)', fill: 'both' });
+    document.body.append(dark);
+    return dark;
+  }
+  return { shad: SHAD, monk: MONK, walk, trace, enter };
 };
