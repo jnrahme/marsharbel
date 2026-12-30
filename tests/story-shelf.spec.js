@@ -1,0 +1,231 @@
+const { test, expect } = require('@playwright/test');
+const arabicLetters = require('./helpers/arabic-letters');
+const letters = require('./helpers/letters');
+const { readFileSync } = require('node:fs');
+const { gzipSync } = require('node:zlib');
+
+test.use({serviceWorkers:'block'});
+test.beforeEach(async ({context,baseURL},info)=>{
+  test.skip(!['phone','laptop'].includes(info.project.name),'The shelf is a swipe row or grid. Other sizes are explicit below.');
+  await context.addInitScript(()=>{window.__MARSHARBEL_QA__={runner:'books'};});
+  await context.route(u=>/^https?:/.test(u.protocol) && u.origin!==new URL(baseURL).origin,r=>r.abort());
+  await arabicLetters(context);
+});
+
+const book='.shelf-section .promo-card';
+const first=page=>page.locator(book).first();
+async function open(page,route='/stories') {
+  await page.goto(route);
+  await expect(page.locator('.shelf-flight')).toHaveAttribute('aria-hidden','true',{timeout:9000});
+  await page.evaluate(()=>document.fonts.ready);
+}
+async function shelf(page) {
+  await first(page).evaluate(e=>scrollTo({top:scrollY+e.getBoundingClientRect().top-95,behavior:'instant'}));
+}
+const angle=card=>card.locator('picture').evaluate(e=>parseFloat(e.style.getPropertyValue('--open'))||0);
+const flight=page=>page.locator('.paper-bird').first().getAttribute('transform');
+
+test('morning unfolds above the words and settles with no work left running',async({page})=>{
+  await open(page);
+  const birds=page.locator('.paper-bird');
+  await expect(birds).toHaveCount(3);
+  const a=await flight(page);
+  await expect.poll(()=>flight(page)).not.toBe(a);
+  await expect.poll(()=>birds.evaluateAll(nodes=>nodes.every(e=>Math.abs(e.getCTM().f-e.ownerSVGElement.clientHeight+1)<.2)),{timeout:11000}).toBe(true);
+  const end=await flight(page);
+  await page.waitForTimeout(250);
+  expect(await flight(page)).toEqual(end);
+  expect(await page.evaluate(()=>document.querySelector('.shelf-flight').getBoundingClientRect().bottom<document.querySelector('h1').getBoundingClientRect().top)).toBe(true);
+  const ink=await letters(page,'.hero h1,.hero .kicker,.hero p');
+  expect(ink.length).toBeGreaterThan(0);
+  expect(letters.bad(ink)).toEqual([]);
+  for (const file of ['shelf.js','stories-shelf.css']) {
+    expect(gzipSync(readFileSync(require.resolve('../'+file))).length).toBeLessThan(file.endsWith('.js')?8192:4096);
+  }
+});
+
+test('the books take turns in reading order and the whole paintings stay on their covers', async ({page},info)=>{
+  await open(page);
+  await expect(page.locator(book)).toHaveCount(40);
+  await page.evaluate(()=>{
+    window.wave=[];
+    new MutationObserver(()=>{
+      const active=[...document.querySelectorAll('.promo-card picture')].map((p,i)=>p.style.getPropertyValue('--open') ? i : -1).filter(i=>i>=0);
+      if(active.length && window.wave.at(-1)?.join()!==active.join()) window.wave.push(active);
+    }).observe(document.querySelector('.shelf'),{subtree:true,attributes:true,attributeFilter:['style']});
+  });
+  await shelf(page);
+  await expect(first(page).locator('.book-light')).toHaveAttribute('aria-hidden','true');
+  await expect(first(page).locator('.book-light > g')).toHaveCount(5);
+  await expect.poll(()=>angle(first(page))).toBe(0);
+  if(info.project.name==='phone') {
+    const light=page.locator('.shelf-glint').first();
+    await expect.poll(()=>light.evaluate(el=>el.style.getPropertyValue('--sun'))).not.toBe('');
+    await page.locator('.promo-grid').first().evaluate(e=>e.scrollTo({left:e.clientWidth,behavior:'instant'}));
+  }
+  await expect.poll(()=>page.evaluate(()=>window.wave.slice(0,2))).toEqual([[0],[1]]);
+  expect(await page.locator(book+' img').evaluateAll(images=>images.every(i=>{
+    const s=getComputedStyle(i), p=i.closest('picture');
+    return s.objectFit==='contain' && s.scale==='none' && getComputedStyle(p,'::before').backgroundImage.includes('repeating-linear-gradient');
+  }))).toBe(true);
+});
+
+test('focus, a wide press and a real story page turn keep the same link and return route',async({page},info)=>{
+  await open(page);
+  await shelf(page);
+  const card=first(page),link=card.locator('.promo-link');
+  await link.focus();
+  await expect(link).toBeFocused();
+  await expect.poll(()=>angle(card)).toBeGreaterThan(50);
+  await expect(card).toHaveCSS('outline-style','solid');
+  const box=await card.locator('picture').boundingBox();
+  expect(await page.evaluate(({x,y,width,height})=>document.elementFromPoint(x+width/2,y+height/2).closest('a')?.pathname,box)).toBe('/joyful-annunciation');
+  // If a future turn handler cancels the link to run a transition, the
+  // native click will be marked as prevented by the time it reaches window.
+  await page.evaluate(()=>window.addEventListener('click',e=>{
+    sessionStorage.setItem('shelf-default',String(!e.defaultPrevented));
+  },{once:true}));
+  if(info.project.name==='phone') {
+    const cdp=await page.context().newCDPSession(page);
+    const touch=(type,points)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:points});
+    const points=[{x:box.x+box.width/2,y:box.y+box.height/2}];
+    await touch('touchStart',points);
+    await expect.poll(()=>angle(card)).toBeGreaterThan(70);
+    await touch('touchCancel',[]);
+    await expect(page).toHaveURL(/\/stories$/);
+    await touch('touchStart',points);
+    await touch('touchEnd',[]);
+  } else {
+    await page.mouse.move(box.x+40,box.y+50);
+    await page.mouse.down();
+    expect(await angle(card)).toBeGreaterThan(70);
+    await page.mouse.up();
+  }
+  await expect(page).toHaveURL(/\/joyful-annunciation$/);
+  expect(await page.evaluate(()=>sessionStorage.getItem('shelf-default'))).toBe('true');
+  await expect(page.locator('.book-light,.shelf-flight')).toHaveCount(0);
+  await expect(page.locator('#story-step')).toContainText('Page 1');
+  await page.locator('#story-next').click();
+  await expect(page.locator('#story-step')).toContainText('Page 2');
+  await page.locator('.story-shelf-link').first().click();
+  await expect(page).toHaveURL(/\/stories$/);
+  await expect(page.locator('.shelf-flight')).toBeVisible();
+});
+
+test('the paper light holds for a pointer, closes on leave, and search keeps the keyboard route', async ({page},info)=>{
+  test.skip(info.project.name!=='laptop','Mouse and keyboard');
+  await open(page);
+  await shelf(page);
+  const card=first(page);
+  await card.hover();
+  await expect.poll(()=>angle(card)).toBe(54);
+  await page.mouse.move(3,3);
+  await expect.poll(()=>angle(card)).toBe(0);
+  await page.locator('#shelf-q').fill('charbel');
+  const chosen=page.locator(book+':visible').first();
+  await chosen.locator('a').focus();
+  await expect.poll(()=>angle(chosen)).toBeGreaterThan(45);
+  const href=await chosen.locator('a').evaluate(e=>e.href);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(href);
+  await page.goBack();
+  await expect(page.locator('.shelf-flight')).toBeVisible();
+  await page.locator('#shelf-q').fill('zzzzzzzzzzzz');
+  await expect(page.locator('.shelf-empty')).toBeVisible();
+  await page.locator('[data-shelf-clear]').click();
+  await expect(page.locator(book+':visible')).toHaveCount(40);
+});
+
+test('stop while open, continue, print and reopen the stopped shelf',async({page})=>{
+  await open(page);
+  await shelf(page);
+  const card=first(page), stop=page.locator('.sc-motion');
+  await card.locator('a').focus();
+  await expect.poll(()=>angle(card)).toBeGreaterThan(40);
+  await stop.evaluate(e=>e.click());
+  await expect.poll(()=>angle(card)).toBe(0);
+  const atRest=await flight(page);
+  await page.waitForTimeout(200);
+  expect(await flight(page)).toBe(atRest);
+  expect(await angle(card)).toBe(0);
+  await open(page);
+  await expect(page.locator('html')).toHaveAttribute('data-sc-still','');
+  await shelf(page);
+  await first(page).locator('a').focus();
+  await page.waitForTimeout(180);
+  expect(await angle(first(page))).toBe(0);
+  await stop.evaluate(e=>e.click());
+  await expect.poll(()=>angle(first(page))).toBeGreaterThan(40);
+  await page.emulateMedia({media:'print'});
+  await expect.poll(()=>angle(first(page))).toBe(0);
+});
+
+test('the original shelf works while its new script is delayed or refused',async({page})=>{
+  let release;
+  const gate=new Promise(resolve=>{release=resolve;});
+  await page.route('**/shelf.js',async r=>{await gate;await r.continue();});
+  const requested=page.waitForRequest('**/shelf.js',{timeout:9000});
+  await page.goto('/stories');
+  await requested;
+  await page.evaluate(()=>document.fonts.ready);
+  const positions=()=>page.evaluate(()=>['h1','.shelf-tools','.promo-grid','.promo-card h4','.footer'].map(q=>{
+    const {x,y,width,height}=document.querySelector(q).getBoundingClientRect();
+    return [x,y,width,height];
+  }));
+  const before=await positions();
+  release();
+  await expect(page.locator('.shelf-flight')).toBeAttached();
+  expect(await positions()).toEqual(before);
+  await page.route('**/shelf.js',r=>r.abort());
+  await page.reload();
+  await expect(page.locator('.shelf-flight')).toHaveCount(0);
+  await expect(first(page).locator('img')).toHaveCSS('object-fit','contain');
+  await first(page).locator('a').click();
+  await expect(page.locator('#story-next')).toBeVisible();
+});
+
+for (const [route,width,height] of [['/ar/stories',320,568],['/de/stories',844,390],['/ru/stories',1366,768],['/stories',1920,1080]]) {
+  test('the board, spine and links stay in bounds at 100 and 200 percent on '+route,async({page},info)=>{
+    test.skip(info.project.name!=='laptop','Explicit window');
+    await page.setViewportSize({width,height});
+    await open(page,route);
+    for(const size of [16,32]){
+      await page.evaluate(px=>document.documentElement.style.fontSize=px+'px',size);
+      await shelf(page);
+      const card=first(page);
+      await card.locator('a').focus();
+      await shelf(page);
+      await expect.poll(()=>angle(card)).toBeGreaterThan(48);
+      const shape=await card.evaluate(e=>{
+        const cover=e.querySelector('img'),picture=e.querySelector('picture'),r=cover.getBoundingClientRect(),b=picture.getBoundingClientRect();
+        return [innerWidth,document.documentElement.scrollWidth<=innerWidth+1,
+          r.top>=b.top && r.bottom<=b.bottom && r.left>=b.left && r.right<=b.right,
+          Math.abs((document.dir==='rtl'?b.right-r.right:r.left-b.left)-b.width*.06)<2,
+          [...document.querySelectorAll('.shelf-section .promo-link')].every(a=>a.offsetHeight>=44 && a.scrollWidth<=a.clientWidth+2)];
+      });
+      expect(shape).toEqual([width,true,true,true,true]);
+    }
+  });
+}
+
+for (const mode of ['forced','reduced','saveData','no WebGL2','no scripts']) {
+  test.describe(mode,()=>{
+    test.use({javaScriptEnabled:mode!=='no scripts'});
+    test('the still books stay closed and readable',async({page},info)=>{
+      test.skip(info.project.name!=='phone','Phone preferences');
+      if(mode==='forced')await page.emulateMedia({forcedColors:'active'});
+      if(mode==='reduced')await page.emulateMedia({reducedMotion:'reduce'});
+      if(mode==='no WebGL2')await page.addInitScript(()=>{window.WebGL2RenderingContext=undefined;});
+      if(mode==='saveData')await page.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true}}));
+      if(mode==='no scripts')await page.goto('/stories');
+      else await open(page);
+      await shelf(page);
+      const card=first(page);
+      await card.locator('a').focus();
+      await page.waitForTimeout(250);
+      expect(await angle(card)).toBe(0);
+      await expect(card.locator('img')).toHaveCSS('object-fit','contain');
+      await expect(card.locator('a')).toBeVisible();
+    });
+  });
+}

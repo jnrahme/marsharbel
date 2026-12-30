@@ -732,3 +732,8 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - Back from a search result skipped the photo because a fresh history visit used the reload shortcut. Check the type of navigation first. A shared link can clear focus on either side of the history event. Check that closing the photo restores a visible card after the browser finishes visiting the fragment.
 - At 200% text a long caption left a two-pixel photo on a small phone. Keep room for the image and controls, allow the caption to scroll by keyboard and touch, and reset its position when the photo changes.
 - A delayed scroll to a shared photo moved the grid between pressing and releasing a different photo. Arabic also lacked fragment IDs because the sharing script returned before assigning them. Resolve gallery links as soon as the cards are ready, even without sharing labels. Hold a real pointer down across the former delay in both languages.
+
+## The way of light and the book covers (2026-12-30)
+
+- Widening the letters moved a heading to a bend where the lamp's glow reached one pixel into its box. Bound the whole glow by the room on both sides of that bend. Check the rendered lamp against text, links and photographs after fonts settle and at twice the text size.
+- The book frame occupies padding on the cover. The previous crop check assumed the painting filled the whole image box. Measure its actual content box and fitted scale, including any space around the painting, when checking that the faces stay visible.

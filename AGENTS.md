@@ -105,7 +105,7 @@ Re-derive factual claims from primary sources before shipping (Holy See, whc.une
 
 ## Storybook visual and navigation standard (Joey, 2026-09-27)
 
-The `/stories` shelf and every storybook reader should be easy for a child to navigate and feel warm and happy to look at. Keep large illustrated shelf cards, clear whole-card click targets, a direct return route to the shelf, visible next/previous controls and generous readable story text. Use the shared `storybook-joy.css` on each new book, with `is-story-page` on its body. Keep one shared player; do not add a parallel control. After changes, inspect desktop and phone pixels and exercise card, page-turn and return interactions.
+The `/stories` shelf and every storybook reader should be easy for a child to navigate and feel warm and happy to look at. Keep large illustrated shelf cards, clear whole-card click targets, a direct return route to the shelf, visible next/previous controls and generous readable story text. Use the shared `storybook-joy.css` on each new book, with `is-story-page` on its body. Keep one shared player; do not add a parallel control. After changes, inspect desktop and phone pixels and exercise card, page-turn and return interactions. Keep each painting whole inside its frame and let the original shelf link navigate immediately, including during a cover turn.
 
 ## Localization and mirrors
 

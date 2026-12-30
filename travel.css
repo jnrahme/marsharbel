@@ -120,3 +120,43 @@
 /* Destination names remain readable when visitors enlarge their text. */
 .travel-destination-list>div,.travel-place{min-inline-size:0;max-inline-size:100%}
 .travel-place h3{overflow-wrap:anywhere}
+
+/* The still pilgrimage owns its space before the first paint. */
+.travel-page main{position:relative;--ridge:clamp(320px,36vw,580px);overflow-wrap:anywhere}
+.travel-page main::after{content:"";display:block;height:var(--ridge);background:url(/way-still.svg) center/100% 100% no-repeat,radial-gradient(circle at 32% 37%,#fff8d6 0 18px,#ffbd78 19px,transparent 120px),linear-gradient(#34456c,#e79c80 31%,#ffe3a8 48%);forced-color-adjust:none;print-color-adjust:exact}
+.travel-page :is(.travel-directory,.section,.travel-chapters,.travel-intro){position:relative}
+.travel-page main :is(.travel-directory,.section,.travel-chapters,.travel-intro)::before{content:"";position:absolute;inset-block:0;inset-inline-start:calc((100% - 100vw)/2 + max(4px,1.11vw - 6px));width:12px;background:radial-gradient(circle at 50% 52px,#fff9bb 2px,#efaa33 3px,#985612 5px,transparent 6px),linear-gradient(#c38829,#c38829) center/2px 100% no-repeat;forced-color-adjust:none;print-color-adjust:exact;pointer-events:none}
+[dir=rtl] .travel-page main::after,[dir=rtl] .travel-page .way-art{transform:scaleX(-1)}
+.travel-page .way-art{position:absolute;inset-inline:0;width:100%;pointer-events:none;forced-color-adjust:none}
+.travel-page .way-view{bottom:0;height:var(--ridge)}
+@media screen{
+ .travel-page .way-live:has(.way-view[data-drawn])::after{background:none}
+ .travel-page main.way-live :is(.travel-directory,.section,.travel-chapters,.travel-intro)::before{content:none}
+}
+.travel-page .travel-breadcrumb{padding-block:min(1rem,max(6px,1.75rem - 22px))}
+.travel-page .travel-directory :is(.travel-link-list,.travel-destination-list)>div{margin-top:26px;min-width:0}
+.travel-page .travel-directory h2{margin-bottom:.6rem}
+.travel-page main .travel-chapters a,.travel-page main .travel-breadcrumb a{min-height:44px;display:inline-flex;align-items:center}
+.travel-page .travel-summary,.travel-page .travel-split-hero>*{min-width:0}
+.travel-page main .btn{max-width:100%;white-space:normal}
+@media screen and (scripting:enabled){
+ .travel-page:not(.way-ready) main::after{background:none}
+ .travel-page{--sc-scene:way}
+ .travel-page .way-moving .travel-place{transition:transform .2s,box-shadow .2s}
+ .travel-page .way-moving .travel-directory .travel-place:is(:hover,:focus-visible,:active){transform:translateY(-3px);box-shadow:0 0 0 2px #e6b151,0 8px 24px #a5631936}
+}
+@media print{
+ .travel-page main .way-art{display:none}
+ .travel-page main::after{break-inside:avoid}
+ .travel-page .travel-hero{display:block;min-height:0}
+ .travel-page .travel-hero-image,.travel-page .travel-hero-image figcaption{position:static;height:auto}
+ .travel-page .travel-hero-image:after{display:none}
+ .travel-page .travel-hero-copy{padding-block:1rem}
+}
+/* Switch to fewer columns when the letters outgrow the three-place row. */
+@media(min-width:701px){.travel-page .travel-destination-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(26%,13rem)),1fr))}}
+.travel-page .travel-place h3{line-height:1.23}
+@media(max-width:700px){
+ .travel-page .travel-directory{width:calc(100% - 40px)}
+ .travel-page .travel-place h3{font-size:min(2rem,max(1.5rem,9vw))}
+}

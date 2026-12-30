@@ -97,6 +97,46 @@ window.scMotion = (function () {
   };
 })();
 
+// Travel and the shelf share this deferred script, including their translated
+// pages. Keep the scene out of the first image's fetch and paint.
+(function () {
+  if (!document.querySelector('body.travel-page,body.is-story-shelf')) return;
+  function ready() {
+    var name = getComputedStyle(document.body).getPropertyValue('--sc-scene').trim();
+    if (!/^(way|shelf)$/.test(name) || !window.IntersectionObserver || !window.ResizeObserver) return;
+    var photo = document.querySelector('main img'), observer, limit, started;
+    function start() {
+      if (started) return;
+      started = true;
+      if (observer) observer.disconnect();
+      clearTimeout(limit);
+      var script = document.createElement('script');
+      if (name === 'way') document.body.classList.add('way-ready');
+      script.src = name === 'way' ? '/way.js' : '/shelf.js';
+      document.head.appendChild(script);
+    }
+    function afterPaint() { requestAnimationFrame(function () { requestAnimationFrame(start); }); }
+    if (!photo) return afterPaint();
+    if (photo.getBoundingClientRect().top >= innerHeight) {
+      // The first shelf cover can be lazy and far below the opening.
+      // Wait for it if already loading, without initiating a new fetch.
+      limit = setTimeout(afterPaint, 650);
+      if (photo.decode && photo.currentSrc) photo.decode().then(afterPaint, afterPaint);
+      return;
+    }
+    // A small picture may never win LCP. Also allow engines without that entry.
+    limit = setTimeout(afterPaint, 800);
+    if (window.PerformanceObserver && (PerformanceObserver.supportedEntryTypes || []).indexOf('largest-contentful-paint') !== -1) {
+      observer = new PerformanceObserver(function (entries) {
+        if (entries.getEntries().some(function (e) { return e.element === photo; })) afterPaint();
+      });
+      observer.observe({ type: 'largest-contentful-paint', buffered: true });
+    }
+  }
+  if (document.readyState === 'complete') ready();
+  else addEventListener('load', ready, { once: true });
+})();
+
 (function () {
   if (window.__scTranslateInitialized) return;
   window.__scTranslateInitialized = true;
