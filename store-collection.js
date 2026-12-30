@@ -76,19 +76,9 @@ window.storeGlide = (from, place, bag, still) => {
 };
 
 (() => {
-  const designs = {
-    charbel: 'saint-charbel-and-the-angels', michael: 'saint-michael', found: 'found', iron: 'iron-sharpens-iron',
-    still: 'be-still', crown: 'it-is-finished', always: 'i-am-with-you-always', love: 'remain-in-my-love'
-  };
-  const styles = {
-    denim: 'mens-denim-jacket', crew: 'gildan-18000-crewneck', 'high-neck': 'oversized-high-neck-tee',
-    pants: 'mens-printed-joggers', caps: 'retro-trucker-cap', baby: 'baby-one-piece', toddler: 'toddler-tee'
-  };
-  const handle = (piece, design) => designs[design] + '-' + styles[piece];
   const copy = document.getElementById('garment-facts')?.dataset;
   const available = product => product.variants.filter(v => v.open);
   let catalog, money, open, back;
-  // Fragment navigation can move focus again after the store closes its dialog.
   addEventListener('close', () => requestAnimationFrame(() => {
     if (!back || document.querySelector('dialog[open]')) return;
     if (location.hash === back.hash && [document.body, back.action].includes(document.activeElement)) {
@@ -98,7 +88,6 @@ window.storeGlide = (from, place, bag, still) => {
     back = null;
   }), true);
 
-  // Each of these designs has one color. Other views are safe only while every size shares the same picture.
   function photographs(product, variant) {
     const photo = variant.image;
     if (!product.pictures.includes(photo)) return [];
@@ -117,24 +106,24 @@ window.storeGlide = (from, place, bag, still) => {
     const error = find('.collection-error'), loading = find('.collection-loading'), status = find('[role="status"]');
     let image = find('img');
     const views = section.collectionViews = [image, ...find('template').content.querySelectorAll('img')];
-    const defaults = image.dataset, links = [...section.querySelectorAll('.collection-targets span')];
+    const links = [...section.querySelectorAll('.collection-targets span')];
+    const src = el => el.getAttribute('src');
     const link = () => links.find(el => '#' + el.id === location.hash);
-    let piece = defaults.piece;
-    function remember() {
-      const { piece, pattern, view } = image.dataset;
-      try { history.replaceState({ ...history.state, [section.id]: { piece, pattern, view } }, '', link() ? '#' + links.find(el => el.dataset.piece === piece).id : location.href); } catch {}
-    }
-
+    let piece;
     const kicker = find('.room-kicker'), preview = kicker.textContent, offer = find('.collection-offer');
-    const handles = [...buttons].flatMap(b => [...pattern.options].map(o => handle(b.dataset.piece, o.value)));
-    const descriptions = new Map([...captions].map(el => {
+    const handles = [];
+    const descriptions = new Map();
+    for (const el of captions) {
       const title = el.querySelector('h3'), sizes = el.querySelector('.collection-sizes');
-      return [el.dataset.piece, { title, sizes, name: title.textContent, range: sizes.textContent }];
-    }));
+      const slug = o => o.dataset.slug + '-' + el.dataset.slug;
+      for (const option of pattern.options) handles.push(slug(option));
+      descriptions.set(el.dataset.piece, { title, sizes, name: title.textContent, range: sizes.textContent, slug });
+    }
 
     function panel() {
       if (!offer || !catalog) return;
-      const product = catalog.get(handle(piece, pattern.value)), { title, sizes, name, range } = descriptions.get(piece);
+      const { title, sizes, name, range, slug } = descriptions.get(piece);
+      const product = catalog.get(slug(pattern.selectedOptions[0]));
       const price = offer.querySelector('strong'), action = offer.querySelector('button');
       title.textContent = product?.name || name;
       const choices = product?.open ? available(product) : [];
@@ -189,13 +178,13 @@ window.storeGlide = (from, place, bag, still) => {
         status.textContent = error.textContent;
       }
     }
-    function show(view, initial = false) {
+    function show(view, initial, turn) {
       if (!pattern.value) pattern.value = image.dataset.pattern;
       const options = views.filter(el => el.dataset.piece === piece && el.dataset.pattern === pattern.value);
       const choice = options.find(el => el.dataset.view === view) || options[0];
       if (!choice) return;
       const next = options[(options.indexOf(choice) + 1) % options.length].dataset.view;
-      if (chosen) chosen.textContent = pattern.selectedOptions[0].textContent;
+      chosen.textContent = pattern.selectedOptions[0].textContent;
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.piece === piece)));
       captions.forEach(el => {
         el.hidden = el.dataset.piece !== piece;
@@ -204,7 +193,7 @@ window.storeGlide = (from, place, bag, still) => {
       notes.forEach(el => { el.hidden = el.dataset.pattern !== pattern.value; });
       flip.hidden = options.length === 1;
       flip.querySelectorAll('[data-show]').forEach(el => { el.hidden = el.dataset.show !== next; });
-      flip.onclick = () => show(next);
+      flip.onclick = () => show(next, false, true);
       enlarge(false);
       const old = image;
       if (!initial || old !== choice) {
@@ -215,8 +204,11 @@ window.storeGlide = (from, place, bag, still) => {
         old.replaceWith(image);
         status.textContent = image.alt;
       }
-      remember();
-      if (!view || initial || old.dataset.piece !== piece || old.dataset.pattern !== pattern.value) panel();
+      try {
+        const url = link() ? '#' + links.find(el => el.dataset.piece === piece).id : location.href;
+        history.replaceState({ ...history.state, [section.id]: src(image) }, '', url);
+      } catch {}
+      if (!turn) panel();
       image.onload = image.onerror = readImage;
       readImage.call(image);
     }
@@ -234,14 +226,14 @@ window.storeGlide = (from, place, bag, still) => {
     });
     function restore(initial = false) {
       const saved = history.state?.[section.id];
-      const current = initial ? defaults : image.dataset;
-      const choice = views.find(({ dataset: d }) => d.piece === saved?.piece && d.pattern === saved.pattern && d.view === saved.view)?.dataset || current;
-      piece = link()?.dataset.piece || choice.piece;
-      pattern.value = choice.pattern;
-      if (initial || piece !== current.piece || choice.pattern !== current.pattern || choice.view !== current.view) {
-        show(piece === choice.piece ? choice.view : null, initial);
-      } else if (!saved) remember();
+      const choice = views.find(el => src(el) === saved) || image;
+      piece = link()?.dataset.piece || choice.dataset.piece;
+      pattern.value = choice.dataset.pattern;
+      if (initial || piece !== image.dataset.piece || src(choice) !== src(image)) {
+        show(piece === choice.dataset.piece ? choice.dataset.view : null, initial);
+      }
     }
+    bar.observe(section);
     restore(true);
     find('.collection-choices').hidden = false;
     for (const event of ['pageshow', 'popstate', 'hashchange']) addEventListener(event, () => restore());
@@ -265,7 +257,6 @@ window.storeGlide = (from, place, bag, still) => {
   const bar = new IntersectionObserver(list => {
     for (const e of list) e.target.toggleAttribute('data-under-strip', e.isIntersecting);
   }, { rootMargin: '-6% 0px -93%' });
-  sections.forEach(el => bar.observe(el));
   const stands = Array.from(sections, prepare);
   window.storeCollection = (products = new Map(), groups = [], format, go) => {
     catalog = products;
@@ -287,12 +278,11 @@ window.storeGlide = (from, place, bag, still) => {
     script.textContent = JSON.stringify(page);
   };
 
-  // Fix early jumps only.
   const fragment = location.hash, target = document.getElementById(fragment.slice(1));
   if (!navigator.connection?.saveData) {
     const load = () => {
       near.disconnect();
-      document.head.append(Object.assign(document.createElement('script'), { src: '/store-wardrobe.js?v=3' }));
+      document.head.append(Object.assign(document.createElement('script'), { src: '/store-wardrobe.js?v=4' }));
     };
     const near = new IntersectionObserver(list => {
       if (list.some(e => e.isIntersecting)) load();
