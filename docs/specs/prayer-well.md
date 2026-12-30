@@ -28,7 +28,9 @@ A normal visit from the moving scene expands the selected opening over the windo
 
 The library checks the date and the known cave paths on load, on returning to a tab, on restoration from the back-forward cache and at local midnight. A bare fragment grants nothing. A fresh independent tab has its own storage. A new tab opened from the blessing link may ask the referring prayer page for its saved completion while that page remains open. With blocked session storage the return link still works, but a new document cannot recover the completion. Without BroadcastChannel the current tab's return still works.
 
-The link after Amen brings the stones into view once on a fresh arrival. A return through history keeps the reader’s position. If the ring is visible and the scene loads nothing further for eight seconds, the finished still and verse appear. Later files can restore movement and offer replay without automatically repeating the blessing.
+The link after Amen brings the stones into view once on a fresh arrival. A return through history keeps the reader’s position. If the ring is visible and the scene loads nothing further for eight seconds, the finished still and verse appear. Later files can restore movement and offer replay without automatically repeating the blessing. The same eight seconds hold when a turn of the device during the blessing has to wait for its files. The arrival never stops with half a header: it leaves whole when there is room for the figure.
+
+What a broken line may lose once comes again. The words of the Amen button and the resting portrait are asked for up to three more times, and the first answer may still win. The portrait enters the page only when it is complete, so nobody meets a broken picture at the well.
 
 The public privacy page lists language, moderator and cache data. It does not explicitly describe this temporary prayer record or the tab message. The privacy text is unchanged. Review that gap and the new Arabic lines before publication.
 

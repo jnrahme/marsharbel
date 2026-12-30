@@ -21,14 +21,25 @@ window.scPrayerWell = (stage, wake) => {
     prayer.seen = true;
     save(prayer);
   }
-  function stillFigure() {
-    if (!still) {
-      still = new Image(512, 768);
-      still.className = 'pv-still-saint';
-      still.alt = '';
-      still.src = '/media/prayer/charbel-resting.webp';
-      pool.after(still);
+  // Whole or not at all. A lost or stuck file is asked for again.
+  async function stillFigure() {
+    if (still) return;
+    const mine = still = { remove() {} }, pause = ms => new Promise(done => setTimeout(done, ms));
+    const load = query => {
+      const image = new Image(512, 768);
+      image.className = 'pv-still-saint';
+      image.alt = '';
+      image.src = '/media/prayer/charbel-resting.webp' + query;
+      return image.decode().then(() => image);
+    };
+    const first = load('');
+    let image = await Promise.race([first, pause(8000)]).catch(() => {});
+    for (let n = 1; !image && still === mine && n < 4; n++) {
+      image = await Promise.any([first, load('?retry=' + n)]).catch(() => pause(1500 * n));
     }
+    if (still !== mine) return;
+    still = image || null;
+    if (image) pool.after(image);
   }
   const announce = document.createElement('span');
   announce.className = 'pv-announcement';
@@ -39,8 +50,7 @@ window.scPrayerWell = (stage, wake) => {
   // The verse and replay control take their final space together, while the
   // reader is at the top. Keep the current page intact if another tab prays.
   const band = verse.parentElement, invitation = band.querySelector('.pv-invitation');
-  // The media query can prevent a flash, but older browsers with scripting
-  // still need the same choice between the invitation and the verse.
+  // The media query prevents a flash. Older browsers need this choice too.
   function showVerse(active) {
     verse.hidden = !active;
     invitation.hidden = active;
@@ -88,7 +98,8 @@ window.scPrayerWell = (stage, wake) => {
     late = null;
   }
   function limitWait() {
-    if (!inView || time !== 0 || origin != null || stopped || document.hidden) return cancelWait();
+    if (!prayer || !inView || stopped || document.hidden || time >= 10 ||
+        origin != null && !stage.classList.contains('is-held')) return cancelWait();
     if (!late) late = setTimeout(() => {
       stage.classList.remove('is-live', 'is-held');
       finish();
@@ -211,8 +222,8 @@ window.scPrayerWell = (stage, wake) => {
     if (!inView) reveal();
     wake();
   });
-  // Use the header's laid-out size, including changes after a font or window
-  // resize. Reading offsetHeight during startup forces the whole library to lay out.
+  // The observed size of the header. Reading offsetHeight during startup
+  // forces the whole library to lay out.
   let observer;
   const header = document.querySelector('.topbar');
   function land() {
@@ -223,7 +234,10 @@ window.scPrayerWell = (stage, wake) => {
   function reveal() {
     const { top, bottom } = stage.querySelector('.pv-still-rim').getBoundingClientRect();
     const inset = (header?.offsetHeight || 0) + 16;
-    const dy = top < inset ? top - inset : Math.max(0, bottom + 16 - innerHeight);
+    let dy = top < inset ? top - inset : Math.max(0, bottom + 16 - innerHeight);
+    // Never half a header.
+    const bar = header?.getBoundingClientRect().bottom;
+    if (dy > 0 && dy < bar && top - bar > innerHeight / 3) dy = bar;
     if (dy) window.scrollBy({ top: dy, behavior: 'instant' });
   }
   function waterInWindow() {
@@ -287,10 +301,8 @@ window.scPrayerWell = (stage, wake) => {
   return {
     hold,
     progress(value) {
-      if (late) {
-        cancelWait();
-        limitWait();
-      }
+      cancelWait();
+      limitWait();
       return value;
     },
     // Safari can start deferred scripts before their styles arrive. The
@@ -337,7 +349,8 @@ window.scPrayerWell = (stage, wake) => {
     leave() { if (origin != null) finish(); },
     tick(now) {
       if (!prayer || !available || (!inView && origin == null) || time >= 10) return;
-      if (origin == null) { cancelWait(); origin = now; remember(); }
+      cancelWait();
+      if (origin == null) { origin = now; remember(); }
       // The previous picture is held during a turn. If the water is still
       // visible, resume from the last painted beat after a slow download.
       else if (now - origin - time * 1000 > 250 && stage.classList.contains('is-held') && waterInWindow())

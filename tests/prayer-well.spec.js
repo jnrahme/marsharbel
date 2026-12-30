@@ -474,3 +474,57 @@ for (const asset of ['prayer-amen.css', 'prayer-well.json']) {
     } finally { resume(); }
   });
 }
+
+for (const [kind, answer] of [
+  ['a broken line', r => r.abort()], ['a server error', r => r.fulfill({ status: 503, body: '' })],
+  ['half a file', r => r.fulfill({ contentType: 'application/json', body: '{"well.amen": "A' })]
+]) test('Amen comes also when its words fail once with ' + kind, async ({ page }) => {
+  await page.route('**/locales/en/prayer-well.json*', answer, { times: 1 });
+  await page.goto('/saint-charbel-prayer-for-healing');
+  await expect(labels(page)).toHaveCount(3);
+  await amen(page);
+});
+
+for (const [name, lost] of [['once', 1], ['every time', 99]]) test('a portrait that is lost ' + name + ' never leaves a broken picture at the well', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => {
+    window.broken = 0;
+    new MutationObserver(() => {
+      const saint = document.querySelector('.pv-still-saint');
+      if (saint && !saint.naturalWidth) window.broken++;
+    }).observe(document, { childList: true, subtree: true });
+  });
+  let asked = 0;
+  await page.route('**/charbel-resting.webp*', r => (++asked <= lost ? r.abort() : r.continue()));
+  await page.goto('/saint-charbel-prayer-for-healing');
+  await (await amen(page)).click();
+  await expect(page.locator('.pv-verse')).toBeVisible();
+  if (lost === 1) {
+    await expect(page.locator('.pv-still-saint')).toBeVisible();
+    expect(await page.locator('.pv-still-saint').evaluate(img => img.naturalWidth)).toBe(512);
+    expect(asked).toBe(2);
+  } else {
+    await expect.poll(() => asked, { timeout: 20000 }).toBe(4);
+    await expect(page.locator('.pv-still-saint')).toHaveCount(0);
+  }
+  expect(await page.evaluate(() => window.broken)).toBe(0);
+});
+
+for (const [width, height] of [[820, 1180], [820, 1170], [768, 1130]]) test('the way to the well never stops with half a header: ' + width + ' x ' + height, async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sets its own window');
+  await page.setViewportSize({ width, height });
+  for (const from of ['students', 'healing']) {
+    await page.goto('/saint-charbel-prayer-for-' + from);
+    await (await amen(page)).click();
+    await expect(page.locator('.pv-verse')).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('.pv-still-saint')).toBeVisible();
+    const at = await page.evaluate(() => {
+      const box = s => document.querySelector(s).getBoundingClientRect();
+      const bar = box('.topbar'), rim = box('.pv-still-rim'), saint = box('.pv-still-saint');
+      return { bar: [bar.top, bar.bottom], rim: rim.bottom, saint: saint.top, high: innerHeight };
+    });
+    expect(at.bar[0] >= 0 || at.bar[1] <= 0, from + ' ' + JSON.stringify(at)).toBe(true);
+    expect(at.saint, from + ' head').toBeGreaterThanOrEqual(0);
+    expect(at.rim, from + ' stones').toBeLessThanOrEqual(at.high);
+  }
+});

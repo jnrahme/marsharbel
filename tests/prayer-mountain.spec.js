@@ -2524,6 +2524,40 @@ test('a turn during the blessing with a missing image reveals the painted figure
   await visibleSaint(page);
 });
 
+test('a turn during the blessing whose file never answers ends in the finished blessing after eight seconds in view', async ({ page }, info) => {
+  await page.clock.install();
+  const phone = info.project.name === 'phone', [width, height] = phone ? [390, 844] : [768, 1024];
+  await page.setViewportSize({ width, height });
+  await waitingWell(page);
+  await page.evaluate(() => card.step(1250));
+  const stage = page.locator('.pv-stage'), ring = page.locator('.pv-pool');
+  const file = '**/' + (phone ? 'valley-wide-rim.webp' : 'valley-wide-depth.webp');
+  let release;
+  const gate = new Promise(done => { release = done; });
+  await page.route(file, async r => { await gate; await r.continue(); });
+  const asked = page.waitForRequest(file);
+  try {
+    await page.setViewportSize({ width: height, height: width });
+    await asked;
+    await expect(stage).toHaveClass(/is-held/);
+    await ring.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await expect(ring).toBeInViewport({ ratio: .5 });
+    await page.waitForTimeout(80);
+    await page.clock.fastForward(6900);
+    await expect(stage).toHaveAttribute('data-well', 'waiting');
+    await page.clock.fastForward(1400);
+    await expect(stage).toHaveAttribute('data-well', 'peace', { timeout: 1500 });
+    await expect(stage).not.toHaveClass(/is-live|is-held/);
+    await expect(page.locator('.pv-verse')).toBeVisible();
+    await visibleSaint(page);
+  } finally { release(); }
+  // The late file may bring the mountain back to life, with the blessing kept.
+  await page.waitForFunction(() => window.__VALLEY_STATE__.mode === 'wide');
+  await page.evaluate(() => { card.step(30000); card.step(30040); });
+  await expect(stage).toHaveClass(/is-live/);
+  expect(await page.evaluate(() => window.__VALLEY_STATE__.well)).toBeGreaterThanOrEqual(10);
+});
+
 test('midnight clears the painted frame even before the next draw or the next photograph', async ({ context }, info) => {
   test.skip(info.project.name !== 'laptop', 'sets its own portrait and landscape windows');
   test.setTimeout(90000);

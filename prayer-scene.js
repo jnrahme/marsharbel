@@ -359,6 +359,7 @@ void main(){
       if (stage.classList.contains('is-live')) {
         stage.style.setProperty('--ratio', canvas.width / canvas.height);
         stage.classList.add('is-held');
+        well.progress();
       }
       stage.classList.remove('is-live', 'is-entering');
       const stale = () => signal.aborted || mine !== generation || next !== shape();
