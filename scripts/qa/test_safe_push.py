@@ -29,7 +29,8 @@ class SafePush(unittest.TestCase):
             run(self.work, 'git', 'config', key, value)
         run(self.work, 'git', 'remote', 'add', 'origin', str(self.remote))
         (self.work / 'scripts/ci').mkdir(parents=True)
-        for name in ('scripts/ci/safe_push.sh', 'scripts/ci/ui_affected_specs.py', 'scripts/sitemap_lastmod.py'):
+        for name in ('scripts/ci/safe_push.sh', 'scripts/ci/ui_affected_specs.py', 'scripts/ci/ui_gate.sh',
+                     'scripts/sitemap_lastmod.py'):
             shutil.copy(ROOT / name, self.work / name)
         (self.work / 'scripts/ci/check_no_deploy_secrets.py').write_text('')
         # The real sitemap check stands in for the full fast-freshness list.
@@ -129,6 +130,35 @@ class SafePush(unittest.TestCase):
         self.assertEqual(out.returncode, 1, out.stderr)
         self.assertIn('browser-quality checks failed', out.stderr)
         self.assertIn('tests/element-collision.spec.js', (self.work / 'ran.txt').read_text())
+        self.assertEqual(self.pushed(), ['refs/heads/stage'])
+
+    @unittest.skipUnless((ROOT / 'node_modules/.bin/playwright').exists(), 'needs npm ci')
+    def test_a_known_failing_spec_blocks_npm_run_push_and_plain_git_push(self):
+        """The real Playwright runner and a spec that must fail: nothing reaches the remote either way."""
+        self.ui_change()
+        (self.work / '.gitignore').write_text('node_modules\n__pycache__/\ntest-results/\n')
+        (self.work / 'node_modules').symlink_to(ROOT / 'node_modules')
+        (self.work / 'playwright.config.cjs').write_text(
+            "module.exports = { testDir: './tests', projects: [{ name: 'phone' }, { name: 'wide-desktop' }] };\n")
+        (self.work / 'tests/element-collision.spec.js').write_text(
+            "const { test, expect } = require('@playwright/test');\n"
+            "test('known failure', ({}, info) => { expect(info.project.name).not.toBe('wide-desktop'); });\n")
+        (self.work / '.githooks').mkdir()
+        shutil.copy(ROOT / '.githooks/pre-push', self.work / '.githooks/pre-push')
+        # Stand-ins for the static checks, so only the browser gate can refuse.
+        (self.work / 'scripts/qa').mkdir(parents=True)
+        (self.work / 'scripts/qa/prepush.sh').write_text('true\n')
+        (self.work / 'package.json').write_text('{"scripts": {"regen": "true"}}\n')
+        (self.work / 'scripts/ci/check_derived_fresh.sh').chmod(0o755)
+        self.commit()
+        out = self.push()
+        self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+        self.assertIn('browser-quality checks failed', out.stderr)
+        self.assertIn('[wide-desktop]', out.stdout + out.stderr)
+        run(self.work, 'git', 'config', 'core.hooksPath', '.githooks')
+        out = run(self.work, 'git', 'push', 'origin', 'topic', check=False)
+        self.assertNotEqual(out.returncode, 0, out.stderr)
+        self.assertIn('browser-quality checks failed', out.stderr)
         self.assertEqual(self.pushed(), ['refs/heads/stage'])
 
     def test_passing_browser_check_pushes(self):
