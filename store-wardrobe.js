@@ -68,6 +68,7 @@
   function pattern(kind, d, coarse) {
     const k = KINDS[kind], F = FINE; let x0 = F, x1 = 0, y0 = F, y1 = 0;
     for (let y = 0; y < F; y++) for (let x = 0; x < F; x++) if (d[y * F + x]) { x0 = min(x0, x); x1 = max(x1, x); y0 = min(y0, y); y1 = max(y1, y); }
+    if (x0 >= x1 || y0 >= y1) return null;
     const cell = coarse ? .037 : .031, wide = (x1 - x0 + 1) / F, high = (y1 - y0 + 1) / F, cx = max(6, round(wide / cell)), cy = max(6, round(high / cell)), dx = wide / cx, dy = high / cy;
     const nx = cx + 5, ny = cy + 5, n = nx * ny, u0 = x0 / F - 2 * dx, v0 = y0 / F - 2 * dy; // Two empty rows around it, for the soft curve between the points.
     const at = (i, j) => j * nx + i, open = new Uint8Array(n), live = new Uint8Array(n);
@@ -567,7 +568,14 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
 
     // ---- The clothes: photographs, nets
     const nets = {};
-    function wear(g, kind, photos, { key, twirl, single }) { // photos: [seen from the front of the stand, seen from behind] as bitmaps; either may be missing.
+    function cut(kind, img) {
+      const d = outline(img), n = pattern(kind, d, coarse);
+      if (!n?.T || !n.held.some(Boolean)) return null;
+      n.edge = texture(1, Uint8Array.from(smooth(smooth(d)), v => clamp(v / (.043 * FINE), 0, 1) * 255), { inner: gl.R8, form: gl.RED, w: FINE, h: FINE, mips: false });
+      n.hit = d;
+      return n;
+    }
+    function wear(g, kind, photos, { key, twirl, single, source }) { // photos: [seen from the front of the stand, seen from behind] as bitmaps; either may be missing.
       const old = g.kind && !g.gone && (g.kind === kind || kind !== 'caps' && g.kind !== 'caps') && g.art.some(Boolean), main = photos.find(Boolean);
       if (!main) return;
       const slot = g.next || g;
@@ -577,7 +585,13 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       }
       g.gone = false;
       if (g.next) { scrap(g.next); g.next = null; } // Chosen again before the last one came round.
-      if (kind !== 'caps' && !nets[kind]) { const d = outline(main), n = nets[kind] = pattern(kind, d, coarse); n.edge = texture(1, Uint8Array.from(smooth(smooth(d)), v => clamp(v / (.043 * FINE), 0, 1) * 255), { inner: gl.R8, form: gl.RED, w: FINE, h: FINE, mips: false }); n.hit = d; }
+      if (kind !== 'caps' && !nets[kind]) {
+        // An empty bitmap readback has no anchors. Retry the decoded photograph
+        // before caching a shape for every garment of this kind.
+        const net = cut(kind, main) || cut(kind, source || main);
+        if (!net) { main.close?.(); return api.destroy(); }
+        nets[kind] = net;
+      }
       const next = { kind, key, single, art: photos.map(img => img && texture(0, img)), bare: tone(main, kind === 'caps') };
       if (!old || !twirl || still()) { scrap(g); Object.assign(g, next); fit(g); g.lift = still() ? 1 : 0; }
       else { g.next = next; g.swap = .001; }
@@ -846,10 +860,10 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     function dress(i, piece, pattern, round) {
       const pair = views(piece, pattern), slot = jobs[i] ||= [];
       async function load(src, j) {
-        let photo;
-        try { photo = await small(await picture(src)); } catch { slot[j] = null; return; }
+        let photo, source;
+        try { source = await picture(src); photo = await small(source); } catch { slot[j] = null; return; }
         if (round !== asked) { photo.close?.(); return; }
-        api.wear(i, piece, j ? [null, photo] : [photo, null], { key: piece + '/' + pattern, twirl: true, single: pair.length === 1 });
+        api.wear(i, piece, j ? [null, photo] : [photo, null], { key: piece + '/' + pattern, twirl: true, single: pair.length === 1, source });
         if (now().piece === piece && now().pattern === pattern) { greet(); close(); }
       }
       return Promise.all(pair.map(({ src }, j) => slot[j] ||= load(src, j)));

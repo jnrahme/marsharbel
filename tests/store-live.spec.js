@@ -1338,3 +1338,68 @@ test('each hook turns independently and the hanger shades only the shoulder', as
     expect(pixels[3]).toBe(0);
   } finally { await at.end(); }
 });
+
+// In WebKit a decoded bitmap can produce an empty first readback. The other
+// garments and hooks still turn, so check the chosen panel itself in motion.
+for (const engine of [chromium, webkit]) test('a blank outline cannot leave the baby garment behind its hook in ' + engine.name(), async ({}, info) => {
+  test.skip(!fs.existsSync(engine.executablePath()), 'browser unavailable');
+  test.setTimeout(50000);
+  await withBrowser(engine, async by => {
+    const at = await open(info, { ...PHONE, viewport: { width:320, height:568 } }, 'kids', { by, before: () => {
+      const proto = CanvasRenderingContext2D.prototype, read = proto.getImageData;
+      window.blank = 0;
+      proto.getImageData = function (x, y, w, h) {
+        const frame = read.apply(this, arguments);
+        if (w === 128 && h === 128 && !window.blank++) frame.data.fill(0);
+        return frame;
+      };
+    } });
+    try {
+      const { section } = at;
+      await wears(at,'baby/always');
+      for (const design of ['always','found']) {
+        if (design === 'found') {
+          await section.locator('select').selectOption('found');
+          await wears(at,'baby/found');
+          await section.locator('.collection-flip').click();
+          await wears(at,'baby/found',1);
+        }
+        await expect.poll(async () => (await at.front())?.aligned, { timeout:9000 }).toBe(true);
+        const positions = await section.evaluate(async e => {
+          const stage = e.querySelector('.collection-stage').getBoundingClientRect();
+          const centre = stage.left + stage.width / 2 - e.querySelector('canvas').getBoundingClientRect().left;
+          const xs = [];
+          for (let i=0; i<32; i++) {
+            await new Promise(requestAnimationFrame);
+            xs.push(e.wardrobe.where(.5,.37)[0] - centre);
+          }
+          return xs;
+        });
+        expect(Math.max(...positions.map(Math.abs)), design).toBeLessThan(28);
+        expect(Math.max(...positions) - Math.min(...positions), design).toBeGreaterThan(.1);
+      }
+      expect(await at.page.evaluate(() => window.blank)).toBeGreaterThan(1);
+    } finally { await at.end(); }
+  });
+});
+
+test('two empty outline readbacks leave the page photograph usable', async ({}, info) => {
+  const at = await open(info, PHONE, 'kids', { before: () => {
+    const proto = CanvasRenderingContext2D.prototype, read = proto.getImageData;
+    window.failures = 0;
+    proto.getImageData = function (x,y,w,h) {
+      const pixels = read.apply(this, arguments);
+      if (w === 128 && h === 128) { window.failures++; pixels.data.fill(0); }
+      return pixels;
+    };
+  } });
+  try {
+    await expect.poll(() => at.page.evaluate(() => window.failures)).toBeGreaterThanOrEqual(2);
+    await expect(at.section.locator('canvas')).toHaveCount(0);
+    const photo = at.section.locator('.collection-stage img');
+    await expect(photo).toHaveAttribute('data-lit', '');
+    await expect(photo).toHaveCSS('opacity','1');
+    await at.section.locator('.collection-zoom').click();
+    await expect(at.section.locator('.collection-stage')).toHaveClass(/is-enlarged/);
+  } finally { await at.end(); }
+});
