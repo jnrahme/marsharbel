@@ -570,9 +570,13 @@
 
       function sized() { fit(); scrolled(); }
       window.addEventListener('resize', sized);
-      var sizes = new ResizeObserver(sized);
+      /* Measure and adjust the bar outside ResizeObserver delivery. A layout
+         change here can leave WebKit with an undelivered menu size. */
+      var sizes = new ResizeObserver(function () { window.requestAnimationFrame(sized); });
       [toggle, tiles].forEach(function (el) { sizes.observe(el); }); /* Their size follows the size of the text. */
-      new ResizeObserver(function () { if (seal.scrollHeight > seal.clientHeight + 4) root.classList.add('sc-menu-spare'); }).observe(seal); /* No room for its word */
+      new ResizeObserver(function () {
+        window.requestAnimationFrame(function () { if (seal.scrollHeight > seal.clientHeight + 4) root.classList.add('sc-menu-spare'); });
+      }).observe(seal); /* No room for its word */
       fit();
       tint();
       scrolled();
