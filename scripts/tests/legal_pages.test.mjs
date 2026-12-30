@@ -63,8 +63,9 @@ test('every host that a script asks, that the security rules allow or that our f
   assert.ok(!scripts.some(([, code]) => code.includes('translate.googleapis.com')), 'translate.googleapis.com is used: say it in the policy');
 });
 
-test('the privacy notice reflects local delivery of the Supabase library', () => {
+test('the privacy notice and terms reflect local delivery of the Supabase library', () => {
   assert.doesNotMatch(read('privacy-policy.html'), /jsdelivr/i, 'Remove the obsolete provider and its policy link');
+  assert.doesNotMatch(read('terms-of-service.html'), /jsdelivr/i, 'Remove the obsolete provider from the terms');
   for (const file of served.filter(f => /\.(?:html|m?js|css)$/.test(f))) {
     assert.ok(!/cdn\.jsdelivr\.net/i.test(read(file)), file + ' uses jsDelivr again. Verify the live request and update the notice.');
   }
