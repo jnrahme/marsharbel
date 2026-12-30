@@ -27,8 +27,9 @@ def remove_stories_family(mirrors):
     del mirrors['stories-master']
 
 
-# The list of languages for readers without scripts (same_page_injection.py). The twelve shelves are published twins
-# without a review record, as storiesShelfRoutes() in same-page-resolver.js knows them.
+# The list of languages for readers without scripts (same_page_injection.py). The twelve shelves and the angel prayers are
+# published twins without a review record, as publishedTwins() in same-page-resolver.js knows them.
+PUBLISHED_TWINS = ('stories-master', 'angel-prayers-master')
 LANGUAGE_LIST_BEFORE = b"    if (family and not family[0].startswith('ar2-') and len(verified)>=2\n"
 LANGUAGE_LIST_AFTER = (
     b'    from i18n.stories_registry_continuation import on_story_shelf\n'
@@ -37,8 +38,9 @@ LANGUAGE_LIST_AFTER = (
 
 
 def on_story_shelf(registry, path):
-    shelves = registry.get('pageMirrors', {}).get('stories-master')
-    return bool(shelves) and path in (shelves['english'], *shelves['routes'].values())
+    """A page of one of these families. The sealed builder asks under the name of the first of them."""
+    families = [registry.get('pageMirrors', {}).get(name) for name in PUBLISHED_TWINS]
+    return any(family and path in (family['english'], *family['routes'].values()) for family in families)
 
 
 def remove_shelf_languages(raw):
