@@ -5,7 +5,7 @@
   const root = document.documentElement, rtl = () => root.dir === 'rtl';
   const reducedMQ = matchMedia('(prefers-reduced-motion:reduce)'), forcedMQ = matchMedia('(forced-colors:active)');
   const isCalm = () => reducedMQ.matches || forcedMQ.matches;
-  const saveData = () => Boolean(navigator.connection && navigator.connection.saveData);
+  const saveData = () => navigator.connection?.saveData;
   const SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
   const { PI, sin, cos, abs, min, max, exp, atan2, floor, hypot } = Math;
   const clamp = (x, a = 0, b = 1) => max(a, min(b, x)), mix = (a, b, t) => a + (b - a) * t;
@@ -25,21 +25,24 @@
     else source.remove();
     return { tall: source.srcset, wide: img.src };
   });
-  let shown, pair, requested, frozen, thaw;
-  // A finger may already be down if the links painted before this script.
+  let shown, pair, requested, frozen, thaw, pressed;
+  // A touch can predate this script.
   let keepLayout = performance.getEntriesByType('paint').length > 0;
   function releaseLayout() {
     clearTimeout(thaw);
+    pressed?.classList.remove('lit');
     frozen?.forEach(([el, style]) => el.style.cssText = style);
     frozen = null;
   }
   stage.addEventListener('pointerdown', e => {
     if (!e.isPrimary) return;
     releaseLayout();
+    pressed = e.target.closest('.pv-cave');
+    pressed?.classList.add('lit');
     keepLayout = true;
     const props = ['display', 'position', 'order', 'top', 'right', 'bottom', 'left', 'width', 'height',
       'margin', 'padding', 'transform', 'font-size', 'grid-template-columns', 'grid-area', 'gap', 'align-items', 'justify-self'];
-    frozen = [stage, ...stage.querySelectorAll(':scope > *, .pv-head *, .pv-cave, summary')].map(el => {
+    frozen = [stage, ...stage.querySelectorAll(':scope > *, .pv-head *, .pv-cave, i, summary')].map(el => {
       const css = getComputedStyle(el);
       return [el, el.style.cssText, props.map(k => k + ':' + css.getPropertyValue(k)).join(';')];
     });
@@ -91,8 +94,9 @@
   blessing.after(notice);
   blessing.addEventListener('toggle', () => {
     notice.textContent = blessing.open ? blessing.querySelector('.pv-verse').textContent : '';
+    if (blessing.open && blessProg < 0) blessProg = 0;
   });
-  let focusCaveId, trip, native = false;
+  let trip, native = false;
   function reset() {
     clearTimeout(trip);
     enterCave = null; enterHref = ''; state.entering = false;
@@ -110,7 +114,7 @@
     const a = e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
         a.hasAttribute('download') || a.target && a.target !== '_self') return;
-    // A pending browser visit can only be superseded by another native visit.
+    // Keep subsequent visits native.
     const first = !native;
     native = true;
     reset();
@@ -122,16 +126,6 @@
     stage.classList.add('is-entering');
     state.entering = true; trip = setTimeout(travel, 600);
   });
-  function connect() {
-    for (const a of stage.querySelectorAll('.pv-cave')) {
-      const focus = () => { focusCaveId = a.dataset[modeName]; };
-      const off = () => { focusCaveId = null; };
-      on(a, 'pointerenter', focus); on(a, 'pointerleave', off);
-      on(a, 'focus', focus); on(a, 'blur', off);
-    }
-    on(blessing, 'toggle', () => { if (blessing.open && blessProg < 0) blessProg = 0; });
-    if (blessing.open && blessProg < 0) blessProg = 0;
-  }
 
   const state = { live: false, mode: '', resScale: 1, fps: 0, frameMs: 0, monkCount: 0, litCaves: 0, blessing: 0, entering: false, lost: false, hasGodRays: true, foliageCount: 0 };
   Object.defineProperty(window, '__VALLEY_STATE__', { get: () => ({ ...state }), configurable: true });
@@ -206,7 +200,6 @@ void main(){
 void main(){
   vec3 q=vOwn=aP;
   float t=iS.y,amp=iE.z,hem=rise(.84,.02,q.y);
-  // In stance, cancel forward motion at the feet.
   float cloth=step(0.,aAo);
   float f=fract(t+.5*step(0.,q.x)-cloth*(.06+.05*rise(.03,.42,q.y)));
   float foot=.25-f+rise(.5,1.,f),wave=t*6.283;
@@ -311,7 +304,7 @@ void main(){
   let data = null, modeName = '', mode = null, P = {}, T = {}, VAO = {}, monkMesh = null;
   let quality = 0, frames = 0, total = 0, before = 0, steady = 0, quiet = 0, delay = 15000, raised = -5000;
   let elapsed = 0, ptrX = 0, ptrY = 0, ptrTX = 0, ptrTY = 0;
-  let blessTimer = 6.2, blessProg = -1, enterCave = null, enterHref = '', enterStart = 0, caveStates = [];
+  let blessTimer = 6.2, blessProg = blessing.open ? 0 : -1, enterCave = null, enterHref = '', enterStart = 0, caveStates = [];
 
   async function get(url, kind) {
     const r = await fetch(url, { signal });
@@ -380,12 +373,6 @@ void main(){
     for (let i = 0, ib = 4 + vc * 10; i < ic; i++) idx[i] = dv.getUint16(ib + i * 2, true);
     return { verts, idx, iCount: idx.length };
   }
-  function initCaves(m) {
-    caveStates = m.caves.map((c, i) => {
-      const seed = i * .618 % 1, height = .87 * c.h;
-      return { c, seed, height, duration: c.length / (height * (.39 + .1 * seed)), glow: 0 };
-    });
-  }
   async function loadMode(next) {
     const mine = ++generation, m = data[next], images = [];
     asked = next;
@@ -394,7 +381,10 @@ void main(){
       state.live = true; wake(); return;
     }
     state.live = false; pause();
-    if (stage.classList.contains('is-live')) stage.classList.add('is-held');
+    if (stage.classList.contains('is-live')) {
+      stage.style.setProperty('--ratio', canvas.width / canvas.height);
+      stage.classList.add('is-held');
+    }
     stage.classList.remove('is-live', 'is-entering');
     const stale = () => signal.aborted || mine !== generation || next !== shape();
     try {
@@ -408,8 +398,11 @@ void main(){
       display(next, photos);
       for (const k of ['plate', 'depth', 'mask']) if (T[k]) gl.deleteTexture(T[k]);
       T.plate = makeTex(0, plate, true); T.depth = makeTex(1, depth); T.mask = makeTex(2, mask);
-      focusCaveId = null;
-      initCaves(m);
+      caveStates = m.caves.map((c, i) => {
+        const seed = i * .618 % 1, height = .87 * c.h;
+        const door = stage.querySelector('[data-' + next + '="' + c.id + '"] i');
+        return { c, seed, height, door, duration: c.length / (height * (.39 + .1 * seed)) };
+      });
       const foliage = m.foliage || [], buf = new Float32Array(foliage.length * 8);
       foliage.forEach((f, i) => buf.set([f[0], f[1], f[2], f[4], f[3], f[5], m.ar, f[6] || 1], i * 8));
       gl.bindBuffer(gl.ARRAY_BUFFER, VAO.folInst); gl.bufferData(gl.ARRAY_BUFFER, buf, gl.STATIC_DRAW);
@@ -451,7 +444,6 @@ void main(){
       s.lamp = at - elapsed > 0 && at < period - 13 ? 0 : smooth(0, 2.1, age) * (1 - smooth(end - 3, end, age));
       if (s.lamp > .08) state.litCaves++;
       s.left = period - age - 3.7;
-      s.glow += ((focusCaveId === s.c.id || enterCave === s.c ? 1 : 0) - s.glow) * (1 - exp(-6 * dt));
     }
   }
   const setCommon = (p, cover, cam, focus, sun) => {
@@ -486,10 +478,14 @@ void main(){
     gl.uniform4f(P.bg.u.uRing, mode.ring.cx, mode.ring.frontY - mode.ring.h * .14, mode.ring.w, ar);
     const lData = new Float32Array(72), lN = min(18, caveStates.length);
     for (let i = 0; i < lN; i++) {
-      const { c, seed, lamp, glow } = caveStates[i];
+      const { c, seed, lamp, door } = caveStates[i];
+      if (door && !frozen) {
+        const z = cam[2], delta = (p, i) => (p - mix(.5, focus[i], enterT)) * (z - 1) + cam[i] * (c.d - .36) * z;
+        door.style.setProperty('--drift', `matrix(${z},0,0,${z},${delta(c.x, 0) * rw * (flip ? -1 : 1)},${delta(c.y - .8 * c.h, 1) * rh})`);
+      }
       const fuel = lamp * (.86 + seed * .49 + .04 * sin(elapsed * 4 + i));
       lData.set([c.x + c.w * (.15 - seed * .34), c.y - c.h * (.25 + .17 * seed),
-        c.h * (.37 + seed * .21), fuel + glow * (1.15 + enterT * 1.65)], i * 4);
+        c.h * (.37 + seed * .21), fuel + (c === enterCave ? 1.15 + enterT * 1.65 : 0)], i * 4);
     }
     gl.uniform1i(P.bg.u.uLampCount, lN); gl.uniform4fv(P.bg.u.uLamps, lData);
     [T.plate, T.depth, T.mask].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
@@ -604,6 +600,7 @@ void main(){
     travel(); reset();
     const next = shape();
     pair?.then(photos => display(next, photos));
+    stage.style.removeProperty('--ratio');
     canvas?.remove(); pictures.forEach(release);
     if (gl) {
       for (const t of Object.values(T)) if (t) gl.deleteTexture(t);
@@ -627,7 +624,7 @@ void main(){
     if (signal.aborted) return;
     data = json; monkMesh = parseMonk(monk); setupGL();
     T.torso = makeTex(3, torso, true); T.arms = makeTex(4, arms, true); T.plants = makeTex(5, plants, true);
-    connect(); ready = true; wake();
+    ready = true; wake();
   }
 
   const eyes = new IntersectionObserver(entries => { visible = entries.at(-1).isIntersecting; wake(); });

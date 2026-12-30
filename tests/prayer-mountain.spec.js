@@ -5,7 +5,7 @@ const { gzipSync } = require('node:zlib');
 const { join } = require('node:path');
 const file = name => join(__dirname, '..', name);
 const route = '/prayer-library';
-const sizes = [[320, 568], [360, 740], [390, 844], [430, 932], [480, 860], [481, 860], [680, 960],
+const sizes = [[320, 568], [360, 740], [390, 664], [390, 844], [430, 932], [480, 860], [481, 860], [680, 960],
   [681, 960], [600, 960], [768, 1024], [820, 1180], [834, 1194], [912, 1368], [1024, 1366],
   [844, 390], [768, 600], [900, 600], [1024, 768], [1100, 620], [1366, 768], [1920, 1080]];
 test.use({ serviceWorkers: 'block' });
@@ -110,7 +110,7 @@ function measure(open) {
     if (b.width < 44 || b.height < 44) problems.push([name, 'small']);
     if (e.matches('.pv-cave') && overlay && (b.bottom > art.bottom || e.querySelector('span').getClientRects().length > 1 || box(e.querySelector('span')).height > 1.8 * parseFloat(getComputedStyle(e).fontSize))) problems.push([e.textContent, 'wrapped or clipped']);
     for (const k of [.25, .5, .75]) {
-      const y = b.y + b.height / 2;
+      const y = Math.round(b.y + b.height / 2);
       if (y < innerHeight && !e.contains(document.elementFromPoint(b.x + b.width * k, y))) problems.push([name, 'covered']);
     }
   }
@@ -119,7 +119,11 @@ function measure(open) {
     const x = (label.x + label.width / 2) / art.width;
     if (Math.abs((document.dir === 'rtl' ? 1 - x : x) - .83553) > .03) problems.push('For the sick detached');
   }
-  if (innerWidth === 390 && scale === 16 && box(details).bottom > innerHeight) problems.push('blessing below fold');
+  if (innerWidth === 390 && scale === 16) {
+    if ((!open || innerHeight >= 844) && box(details).bottom > innerHeight) problems.push('blessing below fold');
+    if (body.bottom > innerHeight || box(heading).bottom > innerHeight ||
+        !links.some(a => box(a).bottom < innerHeight && box(a.querySelector('i')).bottom < innerHeight)) problems.push('incomplete first view');
+  }
   if (phone) {
     const first = $('.prayer-finder-card h3 a');
     if (scale === 16 && box(first).bottom > 2 * innerHeight) problems.push(['finder too far', box(first).bottom]);
@@ -166,6 +170,7 @@ for (const lang of ['en', 'ar']) for (const percent of [100, 200]) {
       for (const open of [false, true]) {
         const result = await page.evaluate(measure, open);
         expect.soft(result, [lang, width, percent, open].join(' / ')).toEqual({ width, scale: percent * .16, problems: [] });
+        expect.soft(await page.evaluate(archFaults), [lang, width, percent, open].join(' / ')).toEqual([]);
       }
     }
   });
@@ -227,13 +232,13 @@ function instrument({ parallel = false, save = false, held = false, replay = fal
         if (name === 'getShaderParameter') glState.events.push('blocking shader query');
         if (name === 'getProgramParameter') {
           if (args[1] === 'complete') return glState.ready;
-          if (args[1] === 'ACTIVE_UNIFORMS') return replay ? 2 : 1;
+          if (args[1] === 'ACTIVE_UNIFORMS') return replay ? 3 : 1;
           glState.queries.push(glState.links);
           if (busy || !glState.ready) glState.events.push('blocking link query');
           busy = true; setTimeout(() => { busy = false; }, 0);
           return true;
         }
-        if (name === 'getActiveUniform') return { name: args[1] ? 'uLamps' : 'uCam' };
+        if (name === 'getActiveUniform') return { name: ['uCam', 'uLamps', 'uFocus'][args[1]] };
         if (replay) {
           if (name === 'getUniformLocation') return args[1];
           if (name === 'uniform4fv' && args[0]) glState[args[0]] = args[1];
@@ -1649,3 +1654,191 @@ test('sunset changes sides on the unmirrored robe and the elbow uses one painted
   });
   test.skip(!ran, 'hardware Chromium unavailable');
 });
+
+// Project the edges from the photographed apertures, independently of the link
+// boxes. The data's y is the bottom of the doorway, not the middle.
+const archSizes = [[320, 568], [390, 664], [390, 844], [768, 1024], [1024, 768], [1366, 768], [1920, 1080]];
+function doorways({ mode, ar, caves }) {
+  const art = document.querySelector('.pv-art').getBoundingClientRect();
+  const w = Math.max(art.width, art.height * ar), h = w / ar;
+  const top = art.y + (art.height - h) * (mode === 'tall' ? .86 : 1);
+  const [panX, panY, zoom] = window.card?.uCam || [0, 0, 1];
+  const mirror = document.dir === 'rtl' ? -1 : 1;
+  const links = [...document.querySelectorAll('.pv-cave')].filter(a => a.offsetWidth);
+  return caves.map(c => {
+    const a = links.find(e => e.dataset[mode] === c.id);
+    const project = (x, y) => [
+      art.x + art.width / 2 + mirror * w * zoom * (c.x + c.w * x - .5 + panX * (c.d - .36)),
+      top + h * (.5 + zoom * (c.y + c.h * y - .5 + panY * (c.d - .36)))
+    ];
+    const side = c.id === 'W01' ? 1.45 : 1.12;
+    return { id: c.id, href: a?.pathname, centre: project(0, -.8), points: [project(0, -.5), project(-side, -.35),
+      project(side, -.35), project(0, -1.58), project(0, .04)] };
+  });
+}
+function projection(width, height) {
+  const mode = width <= 480 || width <= 1087 && width <= height ? 'tall' : 'wide';
+  const { ar, caves } = require('../media/prayer/valley-data.json')[mode];
+  return { mode, ar, caves };
+}
+
+function archFaults() {
+  const targets = [...document.querySelectorAll('.pv-head,.pv-cave,.pv-cave i,.pv-blessing,.topbar')].filter(e => e.offsetWidth);
+  const name = e => e.closest('a')?.textContent || e.className;
+  const faults = [];
+  for (const door of targets.filter(e => e.matches('i'))) {
+    const a = door.getBoundingClientRect();
+    const w = Math.min(innerWidth, a.right) - Math.max(0, a.left);
+    if (w < 43.99 || a.height < 43.99) faults.push([name(door), w, a.height]);
+    if (door.tabIndex !== -1 || door.getAttribute('aria-hidden') !== 'true') faults.push('extra control');
+    for (const target of targets) {
+      if (target === door || target === door.parentElement) continue;
+      const b = target.getBoundingClientRect();
+      const x = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+      const y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (x > .25 && y > .25) faults.push([name(door), name(target), x, y]);
+    }
+  }
+  return faults;
+}
+
+for (const engine of [chromium, webkit]) for (const js of [true, false]) {
+  test(engine.name() + ' touches the centre and stones of each named arch ' + (js ? 'still' : 'without script'), async ({ baseURL }, info) => {
+    test.skip(info.project.name !== 'laptop', 'each run exercises all seven windows');
+    test.setTimeout(240000);
+    const browser = await engine.launch();
+    try {
+      const ctx = await browser.newContext({ baseURL, javaScriptEnabled: js, hasTouch: true, serviceWorkers: 'block', reducedMotion: 'reduce' });
+      await local(ctx);
+      const page = await ctx.newPage();
+      // Observe native navigation requests. A 204 keeps this exact document in
+      // place so every edge can be tapped without reloading the whole library.
+      await page.route('**/saint-charbel-prayer-for-*', r => r.fulfill({ status: 204 }));
+      for (const prefix of ['', '/ar']) for (const [width, height] of archSizes) {
+        await page.setViewportSize({ width, height });
+        await page.goto(prefix + route);
+        await page.evaluate(() => document.fonts.ready);
+        if (js) await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', projection(width, height).mode);
+        await page.waitForTimeout(180);
+        expect(await page.evaluate(() => [innerWidth, innerHeight])).toEqual([width, height]);
+        const names = (await page.evaluate(doorways, projection(width, height))).filter(d => d.href);
+        expect(names).toHaveLength(width <= 768 ? 6 : 7);
+        expect(await page.evaluate(archFaults), prefix + ' ' + width).toEqual([]);
+        await page.evaluate(() => document.querySelector('.pv-blessing').open = true);
+        expect(await page.evaluate(archFaults), prefix + ' ' + width + ' open').toEqual([]);
+        await page.evaluate(() => document.querySelector('.pv-blessing').open = false);
+        for (const { id, points, href } of names) {
+          for (let i = 0; i < points.length; i++) {
+            const [x, y] = points[i];
+            const [screenY, scrolled] = await page.evaluate(y => {
+              const before = scrollY;
+              const header = document.querySelector('.topbar').getBoundingClientRect().bottom;
+              if (y - scrollY >= innerHeight - 4 || y - scrollY < header + 4) {
+                scrollTo({ top: y - (innerHeight + header) / 2, behavior: 'instant' });
+              }
+              return [y - scrollY, before !== scrollY];
+            }, y);
+            // macOS WebKit's temporary left scrollbar intercepts the outer
+            // stone at x=15 in Arabic immediately after a programmatic scroll.
+            if (scrolled && engine === webkit) await page.waitForTimeout(1850);
+            const [request] = await Promise.all([
+              page.waitForRequest(r => r.isNavigationRequest(), { timeout: 2200 }).catch(() => null),
+              page.touchscreen.tap(x, screenY)
+            ]);
+            expect(request && new URL(request.url()).pathname, [prefix, width, id, i, x, screenY].join(' ')).toBe(href);
+          }
+        }
+      }
+    } finally { await browser.close(); }
+  });
+}
+
+for (const prefix of ['', '/ar']) {
+  test('each target follows its own moving arch, including drift ' + prefix, async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop', 'all viewport sizes are exercised together');
+    await page.addInitScript(instrument, { replay: true });
+    await page.goto(prefix + route);
+    let t = 100;
+    for (const [width, height] of archSizes) {
+      const m = projection(width, height);
+      await page.setViewportSize({ width, height });
+      await page.waitForFunction(mode => window.card?.step && window.__VALLEY_STATE__.mode === mode, m.mode);
+      await page.evaluate(() => document.fonts.ready);
+      for (let sample = 0; sample < 5; sample++) {
+        t = await page.evaluate(t => {
+          for (let i = 0; i < 80; i++) card.step(t += 50);
+          return t;
+        }, t);
+        const doors = await page.evaluate(doorways, m);
+        const faults = await page.evaluate(({ mode, doors }) => {
+          const issues = [];
+          for (const { id, href, centre, points } of doors) {
+            const a = document.querySelector('[data-' + mode + '="' + id + '"]');
+            if (href) {
+              const b = a.querySelector('i').getBoundingClientRect();
+              const offset = Math.hypot(b.x + b.width / 2 - centre[0], b.y + b.height / 2 - centre[1]);
+              if (offset > .25) issues.push([id, 'missed drift', offset]);
+            }
+            for (const [x, y] of href ? points : points.slice(0, 1)) {
+              if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
+              const hit = document.elementFromPoint(x, y)?.closest('.pv-cave');
+              if (href ? hit !== a : hit) issues.push([id, x, y, hit?.textContent]);
+            }
+          }
+          return issues;
+        }, { mode: m.mode, doors });
+        expect.soft(faults, [width, height, sample].join(' / ')).toEqual([]);
+        expect.soft(await page.evaluate(archFaults), width + ' ' + sample).toEqual([]);
+      }
+    }
+  });
+}
+
+for (const js of [true, false]) {
+  test('scrolling from the arch cancels the press ' + (js ? 'in motion' : 'without script'), async ({ browser, baseURL }, info) => {
+    test.skip(info.project.name !== 'laptop', 'real touch at phone size');
+    const ctx = await browser.newContext({ baseURL, viewport: { width: 390, height: 664 }, hasTouch: true, javaScriptEnabled: js, serviceWorkers: 'block' });
+    try {
+      await local(ctx);
+      const page = await ctx.newPage();
+      if (js) await page.addInitScript(instrument, { replay: true });
+      await page.goto(route);
+      await page.evaluate(() => document.fonts.ready);
+      if (js) {
+        await page.waitForFunction(() => !!card.step);
+        await page.evaluate(() => { for (let i = 1; i < 100; i++) card.step(i * 50); });
+      }
+      const { points, href } = (await page.evaluate(doorways, projection(390, 664))).find(d => d.id === 'T06');
+      const [x, y] = points[0];
+      const cdp = await ctx.newCDPSession(page);
+      const send = (type, dy = 0) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: y - dy }] });
+      const feedback = () => page.locator('.pv-cave:visible').evaluateAll(list => list.map(a =>
+        [getComputedStyle(a).textShadow, getComputedStyle(a.querySelector('i')).backgroundImage]));
+      const rest = await feedback();
+      const visits = [];
+      page.on('request', r => { if (r.isNavigationRequest()) visits.push(r.url()); });
+      await send('touchStart');
+      if (js) {
+        const down = await feedback();
+        for (let i = 0; i < down.length; i++) {
+          expect(down[i][0] !== rest[i][0]).toBe(i === 2);
+          expect(down[i][1] !== rest[i][1]).toBe(i === 2);
+        }
+      }
+      for (const dy of [15, 40, 65, 90, 110]) await send('touchMove', dy);
+      await send('touchEnd');
+      await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(20);
+      await page.waitForTimeout(700);
+      expect(visits).toEqual([]);
+      if (js) {
+        expect(await feedback()).toEqual(rest);
+        await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+        await page.touchscreen.tap(x, y);
+        const target = projection(390, 664).caves.find(c => c.id === 'T06');
+        expect(await page.evaluate(() => { card.step(5050); return card.uFocus.slice(0, 2); }))
+          .toEqual([target.x, target.y - target.h * .48]);
+        await page.waitForURL(url => url.pathname === href);
+      }
+    } finally { await ctx.close(); }
+  });
+}
