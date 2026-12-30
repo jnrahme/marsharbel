@@ -2,7 +2,7 @@
 .collection-live { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; opacity: 0; --melt: linear-gradient(#000 calc(100% - 32px), transparent); -webkit-mask: var(--melt); mask: var(--melt); }
 #kids .collection-live { --melt: linear-gradient(transparent, #000 40px calc(100% - 16px), transparent); }
 .is-live .collection-live { opacity: 1; transition: opacity .8s; }
-#clothing.is-live { --soft: #2b3743; background: linear-gradient(var(--paper) 70%, #ead3b6); }
+#clothing.is-live { --soft: #2b3743; background: linear-gradient(#291c13 70%, #ead3b6); }
 #kids.is-live { --soft: #4b3022; background: linear-gradient(var(--sky, #ead3b6), var(--paper) 96px calc(100% - 24px), var(--join, #3b3526)); }
 #clothing:not(.is-live) + #kids { --sky: #eeede6; }
 .room-morning.is-vigil ~ #kids { --join: #201913; }

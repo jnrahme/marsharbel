@@ -1,6 +1,6 @@
 /* WebGL2 clothes cut from the page's photographs. The page owns selection and fallback. */
 (() => {
-  const { PI, sin, cos, exp, abs, min, max, round, floor, sqrt, sign, hypot, atan2 } = Math;
+  const { PI, sin, cos, exp, abs, min, max, round, floor, sqrt, sign, hypot } = Math;
   const calm = window.scMotion?.() || matchMedia('(prefers-reduced-motion: reduce)'), paper = matchMedia('print,(forced-colors:active)'), SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
   const clamp = (v, a, b) => max(a, min(b, v)), mix = (a, b, k) => a + (b - a) * k, ease = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
   const unit = v => { const l = hypot(...v) || 1; return v.map(x => x / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -214,8 +214,12 @@ void main(){
     r+=vec3(1.,.87,.64)*(.023*hem+.045*turn*turn);
     r=mix(r,c,vl*.7*(1.-inside)*rise(.54,.94,abs(dot(n,e)))*rise(-.5,-.04,vp.z));
     float h=abs(abs(uv.x-.5)-uGrip.y);
-    float contact=rise(.035,.007,h)*rise(.069,.009,uv.y-uGrip.x);
-    o=vec4(mix(r*uTone.x,c,uLay.w)*(1.-.25*contact),(uFringe>.5?b/.55:1.)*stay);
+    float contact=rise(.029,.008,h)*rise(.068,.032,uv.y-uGrip.x);
+    float rim=(1.-uDay)*rise(.31,.006,ve)*rise(.71,.36,uv.y)*rise(.47,.16,c.r);
+    vec3 cloth=mix(r*uTone.x,c,uLay.w);
+    cloth+=rim*vec3(.185,.112,.052)*(.72+.28*lamp);
+    cloth+=(1.-uDay)*(1.-uLay.w)*rise(.31,.56,abs(vp.x))*vec3(.07,.06,.055);
+    o=vec4(cloth*(1.-.34*contact),(uFringe>.5?b/.55:1.)*stay);
   }
 }`];
     // The moving cord and its pegs share the same catenary and travelling pulse.
@@ -249,40 +253,49 @@ void main(){
   float grain=texture(uGrain,local.xy*vec2(2.,52.)+local.z*12.).r;
   float rough=.76;
   vec3 c=vec3(.38,.216,.114)*(.68+.62*grain);
-  if(kind==1.){c=vec3(.81,.64,.4);rough=.36;}
+  if(kind==1.){c=vec3(.81,.64,.4);rough=.31;}
   if(kind==2.){c=vec3(.224,.189,.153);rough=.46;}
   if(kind==3.){
     float twist=sin(local.x*496.+atan(n.y,n.z)*2.);
-    c=vec3(.87,.72,.51)*(.89+.13*twist);
+    c=vec3(.83,.70,.52)*(.89+.13*twist);
   }
-  if(kind==4.)c=vec3(.91,.685,.407)*(.75+.46*texture(uGrain,local.xy*vec2(65.,2.)).r);
-  if(kind==5.)c=vec3(.51,.298,.137)*(.8+.42*grain);
+  if(kind==4.)c=vec3(.802,.572,.335)*(.75+.46*texture(uGrain,local.xy*vec2(65.,2.)).r);
+  if(kind==5.)c=vec3(.657,.431,.223)*(.8+.42*grain);
   float lamp=mix(rise(.95,-.28,vp.x),1.,uDay);
-  vec3 light=mix(uGround,uSky,rise(-1.,1.,n.y))*.62+sh*nl*uSun*(.24+lamp*.76);
+  vec3 light=mix(uGround,uSky,rise(-1.,1.,n.y))*.62+sh*nl*uSun*(.26+lamp*.74);
   float spec=pow(max(0.,dot(n,normalize(uL+eye))),mix(140.,12.,rough));
-  o=vec4(film(lin(c)*light+uSun*spec*sh*pow(1.-rough,3.)),a);
+  vec3 finish=film(lin(c)*light+uSun*spec*sh*pow(1.-rough,3.));
+  if(kind==5.)finish=mix(finish,vec3(1.,.748,.492),.31*rise(.131,.037,abs(local.x)));
+  if(kind==4.)finish*=1.-.35*rise(.016,.002,abs(local.y+.006));
+  if(kind==1.)finish*=1.-.5*rise(.014,.003,abs(vp.y+.023));
+  o=vec4(finish,a);
 }`];
     const ROOM = ['in vec2 q;out vec2 s;void main(){s=q;gl_Position=vec4(q*2.-1.,0,1);}', LIGHT + `
 in vec2 s;uniform sampler2D uStone,uLeaf;uniform vec4 uBox;out vec4 o;
 void main(){
   vec2 centre=.5+.5*uLens.zw,at=(s-centre)/uBox.xy;
   vec2 uv=vec2(s.x,1.-s.y);
-  vec3 c;
+  vec3 c;float pool=0.;
   if(uDay>.5){
     vec2 rock=(uv-.5)*vec2(min(1.,uBox.z/1.5),min(1.,1.5/uBox.z))+.5;
     c=texture(uStone,rock).rgb;
     vec2 branch=vec2(at.x*.69+.442,.42-at.y*.69);
     branch+=uWave*vec2(1.5+sin(at.y*7.),cos(at.x*6.));
     float olive=textureLod(uLeaf,branch,2.35).a*rise(0.,.046,branch.x)*rise(0.,.057,branch.y);
-    c*=1.-olive*vec3(.33,.30,.24)*rise(.52,.38,at.x);
+    c*=1.-olive*vec3(.44,.396,.33)*rise(.52,.38,at.x);
     c=mix(c,vec3(1.,.944,.85),.09+.4*rise(.46,.85,at.x));
   }else{
-    // Place the lamp to the left of the garment on both reading widths.
-    vec2 stone=vec2(uv.x,mix(uv.y,.42-at.y*.69,uBox.w));
+    // The arch rises behind the title. Light grazes the stone just left of the hanger.
+    vec2 stone=vec2(uv.x,mix(uv.y,.535-at.y*.447,uBox.w));
     if(uBox.w<.5)stone.x=uv.x-.22*rise(.0,.55,uv.x)*rise(1.42,.64,uv.x);
     c=texture(uStone,stone).rgb;
-    c=mix(vec3(.145,.09,.055),c,rise(-.04,.11,stone.y)*rise(1.04,.91,stone.y));
-    c*=1.-.73*rise(-.47,-.78,at.x);
+    c=mix(vec3(.145,.09,.055),c,rise(-.012,.04,stone.y)*rise(1.19,.93,stone.y));
+    vec2 cone=(at+vec2(.026,-.018))*vec2(1.93,1.53);
+    pool=1.-rise(.86,1.19,length(cone));
+    float stoneLight=dot(c,vec3(.33,.51,.16));
+    vec3 amber=vec3(.68,.526,.358)+vec3(.532,.568,.605)*stoneLight;
+    amber+=vec3(.068,.044,.025)*rise(.53,-.12,at.x);
+    c=mix(c,amber,pool);
   }
   vec2 ray=(s*2.-1.-uLens.zw)/uLens.xy;
   vec3 wall=uCam.xyz+vec3(ray,-1.)*(uCam.z+mix(.49,.185,uDay));
@@ -290,17 +303,21 @@ void main(){
   float d=rise(.5,.46,max(abs(st.x-.5),abs(st.y-.5)));
   float l=mix(5.,3.95,uDay);
   float sh=textureLod(uSoft,st,l).r*.63+textureLod(uSoft,st,l+1.).r*.37;
-  c*=1.-sh*d*vec3(.43,.405,.338);
+  c*=1.-sh*d*vec3(.43,.405,.338)*(1.-pool*.604);
   vec2 pixel=gl_FragCoord.xy;
   float line=rise(uKeep.y-120.,uKeep.y+14.,pixel.x);
-  float header=rise(uKeep.z-95.,uKeep.z+32.,pixel.y);
+  float header=rise(uKeep.z-99.,uKeep.z-18.,pixel.y);
   if(uDay>.5)c=mix(c,vec3(.997,.944,.847),.65*max(line,header));
-  else c*=1.-.37*header;
+  else{
+    float copy=max(1.-rise(uKeep.x,uKeep.x+109.,pixel.x),rise(uKeep.z-166.,uKeep.z-26.,pixel.y));
+    float y=dot(c,vec3(.25,.68,.07));
+    c=mix(c,c*(.342/(.35+.66*y)),copy);
+  }
   o=vec4(c,1.);
 }`];
 
     let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, cast, box = null, frame_ = { x: 0, y: 0, w: 300, h: 300 }, keep = [0, 1e5, 1e5, 1], words = { left: 0, right: 1e5, top: 0 }, fine = 1, busy = false, tick = 0, was = 0, time = 0, awake = 0, gust = -9, wave = 0, span = 1;
-    const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }; let detail, near = 0, F = 1000, turnAt = 0, turnV = 0, want = 0, waits = true, apart = 0;
+    const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }; let detail, near = 0, F = 1000, spacing = .527, turnAt = 0, turnV = 0, want = 0, waits = true, apart = 0;
     const items = Array.from({ length: N }, (_, i) => ({ i, kind: null, key: '', art: [null, null], net: null, yaw: 0, spin: 0, spinV: 0, lean: 0, leanV: 0, face: 0, swap: 0, lift: 0, hx: 0, hy: 0, hz: 0, flat: 1, scale: 1, fade: 0, seed: i * 2.399 }));
 
     const ahead = () => ((round(want) % N) + N) % N;
@@ -324,7 +341,7 @@ void main(){
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(index), gl.STATIC_DRAW); gl.bindVertexArray(null);
       return { vao, n: index.length };
     }
-    const draw = (m, times) => { gl.bindVertexArray(m.vao); if (times) gl.drawElementsInstanced(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0, times); else gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0); };
+    const draw = m => { gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0); };
     function grid(nx, ny) {
       const v = [], t = [];
       for (let y = 0; y <= ny; y++) for (let x = 0; x <= nx; x++) { v.push(x / nx, y / ny); if (x < nx && y < ny) { const a = y * (nx + 1) + x; t.push(a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1); } }
@@ -421,8 +438,10 @@ void main(){
           }));
         }
       } else {
-        M.rail = tubes([{ m: 0, sides: 32, path: [[-2.6, 0, -.087, .024], [2.6, 0, -.087, .024]] }]);
+        M.rail = tubes([{ m: 0, sides: 32, path: [[.016, 0, -.087, .024], [6, 0, -.087, .024]] }]);
         // The hook stays on the rail. The swivel below it turns with the hanger.
+        M.socket = tubes([{ m: 2, sides: 32, path: [[0, 0, -.09, 0], [.006, 0, -.09, .043], [.021, 0, -.09, .042], [.026, 0, -.09, .034], [.032, 0, -.09, .031], [.039, 0, -.09, .024]] },
+          { m: 1, sides: 24, path: [[.02, 0, -.09, .043], [.024, 0, -.09, .043]] }]);
         M.stem = tubes([{ m: 6, path: [[0, 0, 0, .005], [0, 1, 0, .005]] }]);
         M.hook = tubes([{ m: 1, path: [...arc(0, 0, -.087, .034, -.16, PI * 1.5, .0046), [0, -.066, -.087, .0046]] }]);
         M.hanger = tubes([
@@ -474,14 +493,14 @@ void main(){
       const slot = g.next || g;
       if (slot.key === key && !g.gone) {
         photos.forEach((img, j) => { if (img) { slot.art[j] ||= texture(0, img); img.close?.(); } });
-        return wake(1.5);
+        return wake();
       }
       g.gone = false;
       if (g.next) { scrap(g.next); g.next = null; } // Chosen again before the last one came round.
       const next = { kind, key, single, art: photos.map(img => img && texture(0, img)), bare };
-      if (!old || !twirl || still()) { scrap(g); Object.assign(g, next); fit(g); g.lift = still() ? 1 : 0; }
+      if (!old || !twirl || still() || g.i !== ahead()) { scrap(g); Object.assign(g, next); fit(g); g.lift = old || still() ? 1 : 0; }
       else { g.next = next; g.swap = .001; }
-      photos.forEach(img => img?.close?.()); wake(1.5);
+      photos.forEach(img => img?.close?.()); wake(g.next ? 2.65 : .5);
     }
     const scrap = o => o.art.forEach(t => t && gl.deleteTexture(t));
     function tone(img, cap) {
@@ -503,20 +522,19 @@ void main(){
     const bent = d => ((d % N) + N * 1.5) % N - N / 2; // The shorter way round.
     function hang(g) {
       const d = bent(g.i - turnAt), far = abs(d), edge = ease(0, 1, far);
-      const change = .51 * sin(PI * g.swap) ** 2;
+      const change = .51 * sin(PI * g.swap) ** 2 * (1 - edge);
       if (garden) {
-        const step = min(items[ahead()].kind === 'toddler' ? .615 : .528, span * .88);
-        g.hx = step * d; g.hz = -.018 * edge;
+        const step = min(spacing, span - .074);
+        g.hx = step * d; g.hz = -.081 * edge;
         const x = clamp(g.hx / span, -1, 1);
         g.hy = .056 * x * x + wave * (1 - x * x) * cos(3 * x);
-        g.scale = 1 - .30 * edge;
-        g.yaw = g.spin + change + .17 * clamp(d, -1, 1);
+        g.scale = 1 - .355 * edge;
+        g.yaw = g.spin + change + .10 * clamp(d, -1, 1);
       } else {
         // The selected hanger comes forward. The others bunch up edge-on behind it.
-        const first = items[ahead()].kind === 'caps' ? .347 : items[ahead()].kind === 'pants' ? .402 : .527;
-        g.hx = sign(d) * (first * min(1, far) + .135 * max(0, far - 1));
+        g.hx = sign(d) * (spacing * min(1, far) + .135 * max(0, far - 1));
         g.hz = -.225 * edge - .052 * max(0, far - 1); g.hy = 0;
-        g.yaw = g.spin + change + sign(d) * (g.kind === 'caps' ? .78 : 1.2) * edge;
+        g.yaw = g.spin + change + sign(d) * (g.kind === 'caps' ? .72 : g.kind === 'pants' ? .94 : 1.125) * edge;
       }
       g.edge = edge;
       g.visible = garden ? ease(1.57, 1.03, far) : ease(N / 2, N / 2 - .46, far);
@@ -524,7 +542,7 @@ void main(){
 
     function settle(g) {
       const n = g.net; if (!n) return; const c = cos(g.yaw), s = sin(g.yaw), la = cos(g.lean), lb = sin(g.lean);
-      for (let i = 0; i < n.n; i++) { const X = n.rest[i * 2], Y = n.rest[i * 2 + 1], x = X * la - Y * lb, y = X * lb + Y * la; g.p[i * 4] = g.o[i * 3] = g.hx + x * c + n.depth[i] * s; g.p[i * 4 + 1] = g.o[i * 3 + 1] = g.hy + y; g.p[i * 4 + 2] = g.o[i * 3 + 2] = g.hz - x * s + n.depth[i] * c; }
+      for (let i = 0; i < n.n; i++) { const X = n.rest[i * 2], Y = n.rest[i * 2 + 1], x = X * la - Y * lb, y = X * lb * (garden ? ease(.026, .23, -Y) : 1) + Y * la; g.p[i * 4] = g.o[i * 3] = g.hx + x * c + n.depth[i] * s; g.p[i * 4 + 1] = g.o[i * 3 + 1] = g.hy + y; g.p[i * 4 + 2] = g.o[i * 3 + 2] = g.hz - x * s + n.depth[i] * c; }
       g.fresh = true;
     }
     function swing(g, dt, times, dx, dz) {
@@ -532,7 +550,7 @@ void main(){
       const n = g.net, k = KINDS[g.kind], p = g.p, o = g.o, c = cos(g.yaw), s = sin(g.yaw), la = cos(g.lean), lb = sin(g.lean), keep = exp(-dt * (6.7 + sin(g.seed))), carry = .79 + .12 * k.heavy, hem = 40 + 47 * k.heavy + 8 * cos(g.seed), d2 = dt * dt, G = 8.6;
       const air = 3.1 * (1.15 - k.heavy), wind = g.wind, wx = wind * (.7 + .4 * sin(time * 1.7 + g.seed)), wz = wind * (garden ? -(1.5 + 1.1 * sin(time * 2.3 + g.seed)) : .9 * sin(time * 1.1 + g.seed * 2) + .5);
       for (let i = 0; i < n.n; i++) {
-        if (!n.live[i]) continue; const a = i * 4, b = i * 3, X = n.rest[i * 2], Y = n.rest[i * 2 + 1], x = X * la - Y * lb, y = X * lb + Y * la, tx = g.hx + x * c + n.depth[i] * s, ty = g.hy + y, tz = g.hz - x * s + n.depth[i] * c;
+        if (!n.live[i]) continue; const a = i * 4, b = i * 3, X = n.rest[i * 2], Y = n.rest[i * 2 + 1], x = X * la - Y * lb, y = X * lb * (garden ? ease(.026, .23, -Y) : 1) + Y * la, tx = g.hx + x * c + n.depth[i] * s, ty = g.hy + y, tz = g.hz - x * s + n.depth[i] * c;
         if (n.held[i]) { o[b] = p[a]; o[b + 1] = p[a + 1]; o[b + 2] = p[a + 2]; p[a] = tx; p[a + 1] = ty; p[a + 2] = tz; continue; }
         const vx = (p[a] - o[b]) * keep, vy = (p[a + 1] - o[b + 1]) * keep, vz = (p[a + 2] - o[b + 2]) * keep, l = n.low[i], pull = mix(530, hem, max(n.free[i] * .82, ease(.22, .90, l)));
         const ripple = sin(X * 9 + Y * 7 + time * 4.3 + g.seed) * wind * (garden ? 2.6 : 1.1) * l, fx = wx * l * .8 + (ripple * s), fz = wz * l + ripple * c, vn = (vx * s + vz * c) / dt; // Air holds what moves broadside.
@@ -568,15 +586,18 @@ void main(){
         for (const a of ['x', 'y', 'z']) spring(cam, a, 'v' + a, go[a], .95, 1, dt);
         apart += ((near ? 1 : 0) - apart) * (1 - exp(-dt * 7));
         const t = time - gust;
-        wave = garden ? .019 * sin(t * 3.7) * exp(-.84 * t) + .003 * clamp(turnV, -2, 2) : 0;
+        wave = garden ? .018 * sin(t * 3.24) * exp(-.67 * t) * ease(4.46, 3.28, t) + .003 * clamp(turnV, -2, 2) : 0;
       }
+      const piece = items[ahead()].kind;
+      const gap = garden ? (piece === 'toddler' ? .615 : .528) : piece === 'caps' ? .347 : piece === 'pants' ? .409 : piece === 'high-neck' ? .595 : .53;
+      spacing = quiet ? gap : mix(spacing, gap, 1 - exp(-6 * dt));
       const middle = frame_.x + frame_.w / 2;
       span = max(.38, (min(middle, box.width - middle, words.right - middle) - (phone ? 17 : 28)) * cam.z / F);
       items.forEach(g => {
         if (!g.kind) return;
         if (quiet) {
           if (g.next) change(g);
-          Object.assign(g, { spin: g.face * PI, spinV: 0, goal: undefined, lean: 0, leanV: 0, lift: 1, swap: 0, flat: g.i === ahead() ? 1 : 0, fade: g.gone || near && g.i !== ahead() ? 1 : 0 });
+          Object.assign(g, { spin: g.face * PI, spinV: 0, goal: undefined, lean: 0, leanV: 0, lift: 1, swap: 0, flat: g.i === ahead() ? 1 : 0, fade: g.gone || (g.i === ahead() ? covered?.() : near) ? 1 : 0 });
           hang(g); settle(g); return;
         }
         const goal = g.goal ?? g.face * PI; spring(g, 'spin', 'spinV', goal, .79, .82, dt);
@@ -588,10 +609,10 @@ void main(){
         if (g.goal !== undefined && abs(g.spin - g.goal) < .01 && abs(g.spinV) < .05) { g.goal = undefined; g.spin = g.face * PI; }
         const front = g.i === ahead(), x = g.hx, z = g.hz;
         hang(g);
-        const t = (time - gust - .81 - .64 * g.hx + .055 * sin(g.seed)) / .41;
-        g.wind = garden ? 2.28 * exp(-t * t) * (1 - apart) : 0;
+        const t = (time - gust - 1.04 - .73 * g.hx + .055 * sin(g.seed)) / .53;
+        g.wind = garden ? 2.17 * exp(-t * t) * (1 - apart) : 0;
         const pull = clamp(turnV, -4, 4) * (garden ? -.032 : -.053) * (1 - .53 * g.edge);
-        spring(g, 'lean', 'leanV', pull + g.wind * .065, 1 + .12 * sin(g.seed), .32, dt);
+        spring(g, 'lean', 'leanV', pull + g.wind * .065, (garden ? .83 : 1) + .10 * sin(g.seed), garden ? .35 : .32, dt);
         const moving = max(abs(turnV), abs(g.spinV), abs(g.leanV), abs(g.lean) * 4, g.wind, g.swap, g.hand ? 1 : 0);
         const flat = front ? ease(.096, .003, moving) * (1 - g.edge) : 0;
         g.flat += (flat - g.flat) * (1 - exp(-dt * (g.flat > flat ? 13 : 5)));
@@ -615,27 +636,36 @@ void main(){
       const place = (mesh, x, y, z, yaw = 0, lean = 0, scale = 1, opacity = 1) => {
         put(P.solid, { uAt: [x, y, z, yaw], uBend: [lean, scale, opacity] }); draw(mesh);
       };
-      put(P.solid, { uCord: [span, turnAt * .528] });
-      place(M.rail, 0, 0, 0);
-      if (garden) for (const dir of [-1, 1]) place(M.ring, dir * span, 0, 0);
+      put(P.solid, { uCord: [span, turnAt * min(spacing, span - .074)] });
+      if (garden) {
+        place(M.rail, 0, 0, 0);
+        for (const dir of [-1, 1]) place(M.ring, dir * span, 0, 0);
+      } else {
+        const left = (words.left + 18 - frame_.x - frame_.w / 2) * (cam.z + .09) / F;
+        place(M.rail, left, 0, 0);
+        place(M.socket, left, 0, 0);
+      }
       for (const g of items) {
         if (!shown(g) || !g.visible) continue;
         const alpha = (1 - g.fade) * g.visible;
+        // A wooden hanger sits inside the shirt on either face.
+        const hanger = !M[g.kind], back = hanger ? .058 * min(0, cos(g.yaw)) : 0;
         if (!garden) {
           place(M.hook, g.hx, 0, 0, 0, 0, 1, alpha);
-          place(M.stem, g.hx, 0, g.hz, g.yaw, g.lean, 1, alpha);
+          place(M.stem, g.hx, 0, g.hz + back, g.yaw, g.lean, 1, alpha);
         }
-        place(M[g.kind] || M.hanger, g.hx, g.hy, g.hz, g.yaw, g.lean, g.scale, alpha);
+        place(hanger ? M.hanger : M[g.kind], g.hx, g.hy, g.hz + back, g.yaw, garden ? .105 * clamp(g.hx / span, -1, 1) : g.lean, g.scale, alpha);
       }
     }
     function cloths(cast_, fringe) {
       items.forEach(g => {
         if (!shown(g) || !g.visible) return;
-        const k = KINDS[g.kind], dim = 1 - (garden ? .07 : .24) * g.edge;
+        const k = KINDS[g.kind], dim = 1 - (garden ? .07 : .107) * g.edge;
 
         gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, g.tex); if (g.fresh) { ghosts(g); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, g.net.nx, g.net.ny, gl.RGBA, gl.FLOAT, g.p); g.fresh = false; }
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, g.net.edge);
         for (const side of [1, -1]) {
+          if (side < 0 && g.single) continue;
           const j = side > 0 ? 0 : 1, art = detail?.key === g.key && detail.side === j ? detail.tex : g.art[j] || g.art[1 - j]; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, art);
           put(P.cloth, { uArea: g.net.area, uGrip: [k.top, k.peg || k.clips || 2], uLay: [k.size, k.top, k.drop, g.flat], uPeg: [g.hx, g.hy, g.hz, g.scale], uYaw: g.yaw, uForm: [side, k.thick * k.size, k.thin, k.heavy], uTone: [dim, 1150, 1 - (1 - g.fade) * g.visible, g.art[j] ? 0 : 1], uBare: g.bare, uFringe: fringe ? 1 : 0 }); draw(cast_ ? M.shade : M.cloth);
         }
@@ -698,14 +728,20 @@ void main(){
       const elapsed = min(gap, .046), steps = gap <= 0 ? 0 : busy && gap < .023 ? 1 : 2;
       for (let i = 0; i < steps; i++) step(min(.023, elapsed / steps));
       if (steps) for (const g of items) g.hand = null;
-      paint(); if (!still() && awake > 0) wake(); else last = 0; // Not while the photograph of the page is shown instead.
+      paint(); if (!still() && awake > 0) wake(); else last = 0;
     }
     const wake = (t = 0) => { awake = max(awake, t); if (!raf && ready && seen_ && !dead) raf = requestAnimationFrame(frame); };
     function aim() {
       const g = items[ahead()], k = KINDS[g.kind || 'denim'], high = (k.low - k.top) * k.size;
-      const wide = k.hat ? .74 : k.clips ? .87 : garden ? (g.kind === 'baby' ? .78 : .88) : 1.19;
+      const wide = k.hat ? .74 : k.clips ? .87 : garden ? (g.kind === 'baby' ? .78 : .88) : g.kind === 'high-neck' ? 1.24 : 1.19;
       let mid = -(k.drop + high / 2) + (garden ? .028 : .034);
       let span = max((high + (garden ? .145 : .258)) / frame_.h, wide / frame_.w);
+      // Keep the hem above the existing controls, including the wide model button.
+      if (phone && (k.clips || g.kind === 'toddler' || g.kind === 'high-neck' || g.kind === 'crew')) {
+        const top = garden ? .118 : .082;
+        span = max((high + k.drop + top) / max(1, frame_.h - 56), wide / frame_.w);
+        mid = (top - high - k.drop - 56 * span) / 2;
+      }
       if (near) {
         let [s, y] = near;
         // Leave the collar or waistband inside the close-up on a narrow screen.
@@ -741,14 +777,14 @@ void main(){
         }
         const changed = !!near !== !!z; near = z; aim(); wake(changed ? 2.35 : 0);
       },
-      enter() { if (!waits) return; waits = false; if (!still()) { turnAt = want - (garden ? 0 : .73); gust = time; items.forEach(g => { if (g.kind) { hang(g); settle(g); g.lift = 1; } }); } wake(4.1); },
+      enter() { if (!waits) return; waits = false; if (!still()) { turnAt = want - (garden ? 0 : .73); gust = time; items.forEach(g => { if (g.kind) { hang(g); settle(g); g.lift = 1; } }); } wake(garden ? 4.63 : 3.9); },
       where(u, v) { // Where a place of the cloth in front is seen now.
         const g = items[ahead()], k = KINDS[g.kind], { p, net: { nx, ny, area: [a, b, w, h] } } = items[ahead()], x = (u - a) / w * (nx - 1), y = (v - b) / h * (ny - 1), i = floor(x), j = floor(y), q = (k, l, c) => p[((j + l) * nx + i + k) * 4 + c], real = c => mix(mix(q(0, 0, c), q(1, 0, c), x - i), mix(q(0, 1, c), q(1, 1, c), x - i), y - j);
         const X = (u - .5) * k.size, flat = [g.hx + X * cos(g.yaw), g.hy - k.drop - (v - k.top) * k.size, g.hz - X * sin(g.yaw)];
         const at = c => mix(real(c), flat[c], g.flat), z = (cam.z - at(2)) / F;
         return [frame_.x + frame_.w / 2 + (at(0) - cam.x) / z, frame_.y + frame_.h / 2 - (at(1) - cam.y) / z];
       },
-      look(on) { seen_ = on; if (on) wake(1); else { cancelAnimationFrame(raf); raf = last = 0; } },
+      look(on) { if (seen_ === on) return; seen_ = on; if (on) wake(); else { cancelAnimationFrame(raf); raf = last = 0; } },
       push(dx) { const g = items[ahead()]; g.leanV = clamp(g.leanV + dx * .012, -2, 2); wake(2); },
       touch(x, y, vx, vy) { // A hand that brushes over the piece in front.
         const g = items[ahead()]; if (!g.net || waits || still()) return;
@@ -763,7 +799,7 @@ void main(){
       },
       redraw() { wake(); }, paint, ready: null,
       destroy() { if (dead) return; dead = true; cancelAnimationFrame(raf); gl.getExtension('WEBGL_lose_context')?.loseContext(); onLost?.(); },
-      missing(keys) { items.forEach((g, i) => { g.gone = !!g.kind && (g.next ?? g).key !== keys[i]; }); wake(1); }, // What was not chosen does not stay on the stand when its picture is late.
+      missing(keys) { items.forEach((g, i) => { g.gone = !!g.kind && (g.next ?? g).key !== keys[i]; }); wake(1); }, // What was not chosen does not stay on the rail when its picture is late.
       get front() { const g = items[ahead()]; return { key: g.art[g.face] ? g.key : '', sides: g.art.map(Boolean), stands: !g.next && !!shown(g), aligned: abs(turnAt - want) < .1 && cos(g.spin - g.face * PI) > .98 && g.fade < .1 && !g.swap }; },
       get state() { return { ready, awake, flat: items[ahead()].flat, fine, busy, turnAt, want, cam: { ...cam }, items: items.map(g => [g.kind, g.key, g.spin, g.lift, !!g.net, g.fade, g.art.map(Boolean), !!shown(g), g.yaw]) }; }
     };
@@ -884,7 +920,7 @@ void main(){
     on(document, 'visibilitychange', watch); on(calm, 'change', watch); on(paper, 'change', watch);
     if (navigator.connection?.addEventListener) on(navigator.connection, 'change', watch);
     watch();
-    // A hand turns the stand or draws the line; a tap turns the garment; a mouse that passes brushes the cloth.
+    // A hand slides the hangers or draws the line; a tap turns the garment; a mouse that passes brushes the cloth.
     let held = null, over = null;
     on(stage, 'click', () => {
       if (!section.classList.contains('is-live') || !stage.classList.contains('is-enlarged')) return;
@@ -905,7 +941,7 @@ void main(){
     section.wardrobe = api;
   }
   if (navigator.connection?.saveData) return;
-  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=3' });
+  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=4' });
   sheet.onload = () => document.querySelectorAll('.store-page .collection').forEach(section => {
     const pending = new AbortController();
     let close = section.contains(document.querySelector(':target'));
