@@ -3652,3 +3652,26 @@ test('a hidden return to the loaded shape releases the held canvas', async ({ pa
   await expect(page.locator('.pv-stage')).not.toHaveClass(/is-held/);
   await moving(page);
 });
+
+test('a slow change of photograph keeps the moment when the water stays in view', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1260 });
+  await waitingWell(page);
+  const pool = page.locator('.pv-pool');
+  await expect(pool).toBeInViewport({ ratio: .3 });
+  await page.evaluate(() => card.step(3100));
+  let release;
+  const held = new Promise(done => { release = done; });
+  await page.route('**/valley-wide.webp', async r => { await held; await r.continue(); });
+  try {
+    await page.setViewportSize({ width: 1120, height: 790 });
+    await expect(page.locator('.pv-stage')).toHaveClass(/is-held/);
+  } finally { release(); }
+  await page.waitForFunction(() => window.__VALLEY_STATE__.mode === 'wide');
+  await expect(pool).toBeInViewport({ ratio: .3 });
+  // Four seconds of network time pass between the two recorded draws.
+  const time = t => page.evaluate(t => { card.step(t); return window.__VALLEY_STATE__.well; }, t);
+  expect(await time(7100)).toBeCloseTo(3, 1);
+  expect(await time(7600)).toBeCloseTo(3.5, 1);
+  await time(13100);
+  await expect(page.locator('.pv-verse')).toBeVisible();
+});

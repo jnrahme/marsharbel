@@ -338,6 +338,10 @@ window.scPrayerWell = (stage, wake) => {
     tick(now) {
       if (!prayer || !available || (!inView && origin == null) || time >= 10) return;
       if (origin == null) { cancelWait(); origin = now; remember(); }
+      // The previous picture is held during a turn. If the water is still
+      // visible, resume from the last painted beat after a slow download.
+      else if (now - origin - time * 1000 > 250 && stage.classList.contains('is-held') && waterInWindow())
+        origin = now - time * 1000;
       time = (now - origin) / 1000;
       letters(time);
       // The light comes to rest where the verse will appear. Keep the
