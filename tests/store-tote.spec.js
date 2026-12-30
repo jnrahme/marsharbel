@@ -430,6 +430,21 @@ test('the keyboard never loses its place in the tote', async ({ page }) => {
   await page.waitForTimeout(550); await told(page).locator('button').focus(); await page.keyboard.press('Enter'); await free(page); await expect(pay(page)).toBeFocused();
 });
 
+test('a tote that another window has emptied asks nothing about the next piece', async ({ page }) => {
+  const s = await withTee(page); await s.again(); const other = await window2(page, '/store#bag'); await lines(other).locator('.quiet').click(); await expect(bag(page).locator('.bag-empty')).toBeVisible();
+  await page.evaluate(() => { location.hash = 'colour-tee'; }); await add(page, 'XL'); await openToteFromSheet(page); await free(page); await pay(page).click(); await bought(page, s, { [XL]: 1 });
+});
+
+test('when the shop says something new right after his look, the keyboard stands at the new question', async ({ page }) => {
+  const s = await withTee(page); s.price('M / Black', 60); await s.again(); await locked(page); s.price('M / Black', 65); await page.waitForTimeout(550); await told(page).locator('button').focus(); await page.keyboard.press('Enter');
+  await expect(lines(page).locator('.bag-price')).toHaveText('$65'); await locked(page); await expect(told(page).locator('button')).toBeFocused(); expect(s.checkouts).toBe(0);
+});
+
+test('when a second try fails too, the keyboard stands at the next one', async ({ page }) => {
+  const s = await withTee(page), again = bag(page).locator('.bag-trouble button'); await s.again(); s.down = true; await pay(page).focus(); await page.keyboard.press('Enter'); await expect(again).toBeVisible({ timeout: 10000 }); await again.focus(); await page.keyboard.press('Enter');
+  await expect(pay(page)).toHaveClass(/is-done/); await expect(pay(page)).not.toHaveClass(/is-done/, { timeout: 10000 }); await expect(again).toBeFocused(); s.down = false; await page.keyboard.press('Enter'); await bought(page, s, { [M]: 1 });
+});
+
 for (const zoom of [100, 200]) for (const calm of [false, true]) for (const what of ['price', 'last piece']) test(`a lock that comes with the press is seen at once and stays in sight: ${what}, letters of ${zoom} percent${calm ? ', without motion' : ''}`, async ({ page }, info) => {
   if (info.project.name === 'phone') await page.setViewportSize({ width: 320, height: 568 }); if (calm) await page.emulateMedia({ reducedMotion: 'reduce' }); const few = {}, s = await withTee(page, { few }); await s.again(); if (zoom > 100) await page.addStyleTag({ content: `html { font-size: ${zoom}% !important; }` });
   await pay(page).focus(); if (what === 'price') s.price('M / Black', 52); else few[id('colour-tee', 'M / Black')] = 0; await page.keyboard.press('Enter'); await expect(told(page).locator('button')).toBeFocused();

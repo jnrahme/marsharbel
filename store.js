@@ -183,6 +183,7 @@
   const bag = $('#store-bag'), sheet = $('#store-piece'), list = $('.bag-lines', bag), checkout = $('.bag-checkout', bag);
   function draw() {
     const all = seen(), n = all.reduce((sum, l) => sum + l.quantity, 0), foot = $('.bag-foot', bag), held = bag.contains(document.activeElement);
+    if (!n) strange = false; // An empty tote holds nothing strange.
     $$('[data-tote]').forEach(el => {
       el.dataset.fill = Math.min(2, Math.ceil(n / 2));
       el.setAttribute('aria-label', say(n > 1 ? 'tote.many' : n ? 'tote.one' : 'tote.none', { n }));
@@ -245,7 +246,7 @@
     const text = news(), some = seen().length, box = $('.bag-trouble', bag), old = $('.is-review', box), shown = text + !some;
     checkout.setAttribute('aria-disabled', String(!!text && !!some));
     if (old?.dataset.shown === shown) return; // Not said twice; the focus stays.
-    const held = old?.contains(document.activeElement);
+    const held = old?.contains(document.activeElement) || text && checkout.matches(':focus');
     old?.remove();
     if (!text) return held && checkout.focus();
     const born = Date.now(), el = saying(text, () => { // A second tap of the same finger has read nothing.
@@ -855,7 +856,7 @@
     checkout.classList.remove('is-done');
     if (seen().length && !news()) { if (message) trouble(message); else trouble(say(kept.safe() ? 'trouble.tote' : 'trouble.shop'), () => checkout.click()); }
     draw();
-    look()?.focus();
+    (look() || !bag.contains(document.activeElement) && $('.bag-trouble button', bag) || null)?.focus();
   });
   addEventListener('keydown', e => { if (!e.metaKey && !e.ctrlKey && !e.altKey) root.classList.add('by-keys'); }, true);
   addEventListener('pointerdown', () => root.classList.remove('by-keys'), true);
