@@ -53,6 +53,8 @@ def apply_keyed_master(root, family, lang, catalog=None):
     current = (root / contract['master']).read_bytes()
     from i18n.home_order import restore as _home_order  # the homepage pins hash the old order
     current = _home_order(contract['master'], current)
+    from i18n.film_card_recheck import strip as _film_card  # the pins keep the earlier check date
+    current = _film_card(contract['master'], current)
     original = pinned_preimage(root, contract['master'], current)
     # finite Kadisha delta; pins stay on the original bytes
     from i18n.qadisha_kadisha_meta import preimage_text as _kadisha_preimage
