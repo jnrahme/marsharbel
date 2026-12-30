@@ -203,7 +203,7 @@
       }
       .pv-head h1 { font-size: min(3vw, 3.5rem); }
       .pv-art { grid-area: 1/1; margin-top: var(--lift, 0px); }
-      .pv-caves { grid-area: 3/1; }
+      .pv-caves { grid-area: 3/1; --art-top: var(--lift, 0px); }
       .pv-blessing { grid-area: 2/1; }
       .pv-cave:not(.pv-flow-only) {
         --v: var(--wv);

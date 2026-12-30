@@ -14,7 +14,7 @@
 
   const art = stage.querySelector('.pv-art');
   // A plain header already sits above the photograph.
-  if (!matchMedia('(scripting: enabled)').matches)
+  if (!matchMedia('(scripting:enabled)').matches)
     stage.closest('.prayer-valley').style.setProperty('--sc-top', '28px');
   let scene, passage;
   const well = window.scPrayerWell(stage, () => scene?.wake());
@@ -24,7 +24,7 @@
   const media = matchMedia(plate.previousElementSibling.media);
   const shape = () => media.matches ? 'tall' : 'wide';
   const figure = stage.parentElement;
-  const anchored = CSS.supports('top: anchor(--plate top)');
+  const anchored = CSS.supports('top', 'anchor(top)');
   // A zoom can leave Firefox's em breakpoints stale until the next click.
   let lastEm;
   function place() {
