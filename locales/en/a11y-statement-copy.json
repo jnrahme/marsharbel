@@ -1,4 +1,13 @@
 {
+  "copy": {
+    "hero.intro": "Everyone should be able to read, pray, and listen on this site, including people who use screen readers, keyboards, voice control, magnification, or reduced motion. This page says what we aim for, what we have done, and where we fall short. Last updated December 27, 2026.",
+    "done.size": "On the pages we tested, content fits a 320 pixel wide screen without sideways scrolling, and stays readable with letters twice as large or with larger text spacing.",
+    "done.motion": "If your device asks for reduced motion, the moving scenes on the homepage and in the store stand still, and we turn off animations.",
+    "done.automatic": "Before every release, an automatic check for WCAG 2.2 AA runs on about 50 pages, in phone and computer size.",
+    "limits.captions": "The recording of Saint Charbel’s voice has no timed captions yet. Its page has a transcript in Arabic and English.",
+    "limits.motion": "The homepage and the store show moving scenes, and there is no button yet that stops them. The reduced motion setting of your device does.",
+    "footer.text": "Accessibility statement for marsharbel.com. Last updated December 27, 2026."
+  },
   "values": {
     "accessibility.html": {
       "Accessibility Statement | Saint Charbel": 2,
@@ -52,7 +61,6 @@
       "Gallery": 1,
       "Accessibility": 1,
       "Accessibility statement": 1,
-      "Everyone should be able to read, pray, and listen on this site, including people who use screen readers, keyboards, voice control, magnification, or reduced motion. This page says what we aim for, what we have done, and where we fall short. Last updated October 1, 2026.": 1,
       "Privacy Policy": 1,
       "Return Home": 1,
       "Our standard": 1,
@@ -62,21 +70,22 @@
       "A skip link is the first stop when you press Tab on the pages we tested.": 1,
       "Those pages have a language set, one main landmark, and headings in order. Arabic pages read right to left.": 1,
       "Links and buttons show a visible focus outline. Footer links, language links, and form checkboxes meet the 24 pixel minimum target size.": 1,
-      "On the pages we tested, content fits a 320 pixel wide screen without sideways scrolling and stays readable with larger text spacing.": 1,
-      "If your device asks for reduced motion, we turn off animations.": 1,
       "The audio player announces whether it is playing or paused to screen readers.": 1,
-      "We are adding automated WCAG 2.2 AA checks for every public page, and we are working through the pages it flags.": 1,
       "Known limits": 1,
       "Embedded YouTube videos use YouTube's own player. We cannot change its controls, and some of its buttons are not fully labeled for screen readers. Each embedded video has a title that says what it shows.": 1,
-      "Our own narrated story videos do not have captions yet. We are adding them.": 1,
       "Automated checks find only some problems. We have not yet finished testing with screen readers such as VoiceOver and NVDA, so some problems may remain.": 1,
       "Pages in languages other than English are still being checked, and the same improvements are being carried across.": 1,
       "Tell us about a barrier": 1,
       "If something on this site is hard to use, please write to": 1,
       "jnrahme@gmail.com": 1,
       ". Tell us the page, what you were trying to do, and the device or assistive tool you use. We will look at every report and fix what we can.": 1,
-      "Accessibility statement for marsharbel.com. Last updated October 1, 2026.": 1,
-      "Our own narrated videos do not have timed captions yet. The Padre Pio film and the Saint Charbel voice recording each have a full text transcript on their page. We are working on timed captions.": 1
+      "Everyone should be able to read, pray, and listen on this site, including people who use screen readers, keyboards, voice control, magnification, or reduced motion. This page says what we aim for, what we have done, and where we fall short. Last updated December 27, 2026.": 1,
+      "On the pages we tested, content fits a 320 pixel wide screen without sideways scrolling, and stays readable with letters twice as large or with larger text spacing.": 1,
+      "If your device asks for reduced motion, the moving scenes on the homepage and in the store stand still, and we turn off animations.": 1,
+      "Before every release, an automatic check for WCAG 2.2 AA runs on about 50 pages, in phone and computer size.": 1,
+      "The recording of Saint Charbel’s voice has no timed captions yet. Its page has a transcript in Arabic and English.": 1,
+      "The homepage and the store show moving scenes, and there is no button yet that stops them. The reduced motion setting of your device does.": 1,
+      "Accessibility statement for marsharbel.com. Last updated December 27, 2026.": 1
     },
     "translate.js": {
       "Accessibility": 1

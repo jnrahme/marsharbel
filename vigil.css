@@ -188,8 +188,8 @@
 
 /* One clear next step */
 .sc-vigil[data-vg-kind]:not([data-vg-page="saint-charbel-movie"], [data-vg-page="saint-charbel-oil"]) main > .hero > .cta-row:not(.cta-row ~ .cta-row, :has(.read-aloud-btn)) > .btn:first-child,
-.sc-vigil[data-vg-kind] main > .hero > .cta-row > .read-aloud-btn,
-.sc-vigil[data-vg-page="saint-charbel-oil"] main > .hero > .cta-row > .btn:nth-child(2),
+.sc-vigil[data-vg-kind] main > .hero > .cta-row > .read-aloud-btn:not([aria-pressed="true"]),
+.sc-vigil[data-vg-page="saint-charbel-oil"] main > .hero > .cta-row > .btn[href$="/saint-charbel-prayer-for-healing"],
 .sc-vigil[data-vg-kind] main > .section:has(> h2) > .cta-row:has(> .btn:nth-child(-n+3):last-child) > .btn:first-child { background: linear-gradient(180deg, var(--theme-button), var(--theme-button-end)); color: var(--theme-button-ink); border-color: transparent; box-shadow: 0 0 0 1px rgba(255, 247, 227, .35) inset, 0 10px 34px rgba(211, 178, 110, .26); }
 .sc-vigil[data-vg-kind] main .cta-row > .btn { border-radius: 12px; }
 .sc-vigil[data-vg-kind] main > .section .cta-row > .btn { min-height: 48px; }

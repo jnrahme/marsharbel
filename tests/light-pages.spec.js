@@ -123,14 +123,27 @@ for (const [route, width, letters] of [['/saint-charbel-quotes', 320, 100], ['/v
   });
 }
 
-// "Commémorati-on", "marsharbel.co-m", "heiligen Char-bel": the headline broke its longest word.
-for (const [route, word] of [['/fr/toussaint', 'Commémoration'], ['/pl/saint-charbel-medal', 'błogosławieństwo'], ['/terms-of-service', 'marsharbel.com'], ['/de/biografie', 'Charbel']]) {
-  test(`the headline of ${route} keeps "${word}" in one piece and off the picture`, async ({ page }) => {
+// The domain now appears in the notice introductions. Check those lines as well as the headings.
+for (const [route, word, selector = 'main h1'] of [
+  ['/fr/toussaint', 'Commémoration'],
+  ['/pl/saint-charbel-medal', 'błogosławieństwo'],
+  ['/de/biografie', 'Charbel'],
+  ['/terms-of-service', 'website'],
+  ['/terms-of-service', 'marsharbel.com', 'main .hero > p'],
+  ['/privacy-policy', 'Privacy'],
+  ['/privacy-policy', 'marsharbel.com', 'main .hero > p'],
+  ['/accessibility', 'Accessibility'],
+]) {
+  test(`the ${selector === 'main h1' ? 'headline' : 'introduction'} of ${route} keeps "${word}" in one piece and off the picture`, async ({ page }) => {
     await page.goto(route);
+    const copy = page.locator(selector);
+    await expect(copy).toContainText(word);
+    await page.evaluate(() => document.fonts.ready);
     for (const width of [360, 390, 1024, 1280]) {
       await page.setViewportSize({ width, height: 800 });
-      await expect.poll(() => page.evaluate(word => {
-        const h = document.querySelector('main h1'), text = [...h.childNodes].find(n => n.data?.includes(word)), range = document.createRange();
+      await expect.poll(() => copy.evaluate((h, word) => {
+        const text = [...h.childNodes].find(n => n.data?.includes(word)), range = document.createRange();
+        if (!text) return { missing: word };
         range.setStart(text, text.data.indexOf(word)); range.setEnd(text, text.data.indexOf(word) + word.length);
         const boxes = [...range.getClientRects()].filter(r => r.width > 1), lines = new Set(boxes.map(r => Math.round(r.top / 20))).size;
         range.selectNodeContents(h); const all = range.getBoundingClientRect(), picture = document.querySelector('.hero > .hero-figure img')?.getBoundingClientRect();
@@ -140,3 +153,30 @@ for (const [route, word] of [['/fr/toussaint', 'Commémoration'], ['/pl/saint-ch
     }
   });
 }
+
+test('a photograph that comes late moves nothing below it', async ({ page, browserName }, info) => {
+  test.skip(info.project.name !== 'phone' || browserName !== 'chromium', 'one phone; only Chromium counts what moves');
+  await page.addInitScript(() => { window.moved = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.moved += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.route('**/*', async r => { if (new URL(r.request().url()).hostname !== '127.0.0.1' && new URL(r.request().url()).hostname !== 'localhost') return r.abort(); if (r.request().resourceType() === 'image') await new Promise(go => setTimeout(go, 500)); return r.continue(); });
+  // Padre Pio's page moved by 0.30, the Saint of the Day by 0.22: the photograph had no place before it came.
+  for (const route of ['/saint-of-the-day', '/it/saint-of-the-day', '/st-rafqa', '/st-padre-pio', '/st-spyridon']) {
+    await page.goto(route); await expect.poll(() => page.locator('.hero-figure img').first().evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true); await page.waitForTimeout(150);
+    expect(await page.evaluate(() => window.moved), route).toBeLessThan(.02);
+  }
+});
+
+test('a prayer on paper is black on white, begins on the first sheet and has no menu', async ({ page }) => {
+  for (const route of ['/saint-charbel-prayer-for-healing', '/saint-charbel-novena-day-9', '/saints', '/ar/novena']) {
+    await page.goto(route); await expect(page.locator('html')).toHaveClass(/sc-menu/); await page.emulateMedia({ media: 'print' });
+    const seen = await page.evaluate(() => { const hero = document.querySelector('main > .hero'), look = e => getComputedStyle(e); return { h1: look(hero.querySelector('h1')).color, words: look(hero.querySelector('p')).color, paper: [document.documentElement, document.body, hero].map(e => look(e).backgroundImage + look(e).backgroundColor), scene: ['::before', '::after'].map(k => getComputedStyle(hero, k).display), menu: [...document.querySelectorAll('.topbar a, .topbar button, .topbar select')].filter(e => e.checkVisibility() && !e.closest('.brand')).length, whole: look(hero).overflow + ' ' + look(hero).display }; });
+    expect(seen, route).toEqual({ h1: 'rgb(0, 0, 0)', words: 'rgb(0, 0, 0)', paper: Array(3).fill('nonergba(0, 0, 0, 0)'), scene: ['none', 'none'], menu: 0, whole: 'visible block' });
+    await page.emulateMedia({ media: null });
+  }
+});
+
+test('the first story of the news keeps every word on a small phone with letters twice as large', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'sets its own window'); await page.setViewportSize({ width: 320, height: 568 }); await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/news'); await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  expect(await page.locator('.news-lead').evaluate(card => { const edge = card.getBoundingClientRect(); return [...card.querySelectorAll('*')].filter(e => e.getClientRects().length && e.getBoundingClientRect().right > edge.right + 1).length; })).toBe(0);
+});

@@ -171,6 +171,16 @@ immutable historical citation validators require the reviewed 2.10 behavior.
 Keep their source and evidence unchanged. Dependency upgrades need explicit
 compatibility tests, including the historical chain and current saint bindings.
 
+## Checking catalog coverage across releases
+
+Use the actual PR base when checking added pages. Match each English binding against the same pinned source as the renderer. Verify generated controls, picture text and metadata against their own templates and catalogs before removing them from that comparison. Test changes in both the served page and its source so a clean rebuild cannot conceal unkeyed text.
+
+Check Russian pages against their declared language, canonical URL and registered renderer. The sponsor renderer owns `/ru/sponsors` through `sponsorRoutes`. Run the complete sponsor catalog and homepage check even if only the Russian page is added.
+
+For the one promotion from `main` at `93de999b`, Joey approved only the 16 verified URLs that were already published before the October 7 rule. Check their history and reviewed files against `3334e907`. Changed text, changed sources, deleted and reused URLs and new pages must pass the full catalog rule. Retain the encyclopedia's Arabic checks. This approval grants no translation or publication rights.
+
+Read added URLs from NUL-delimited Git output with rename detection off. Quoted or accented filenames must receive the same catalog checks.
+
 ## Public /store (hidden 2026-11-11, public 2026-12-24)
 
 `/store` is an indexable English page: `index,follow`, one canonical
@@ -199,7 +209,8 @@ come live from Shopify; never write them into the page. Never print Shopify's po
 or product HTML: it holds a private address. Link to it instead.
 - Check the product’s own `onlineStoreUrl` before showing a Shopify link from the live catalog. A product can sell on our site while its Shopify Online Store page is unpublished. Match the shop and handle, append only the selected, available variant’s ID, and clear the link when a choice becomes unavailable. Keep the approved fit and material details on our site.
 - At checkout, wait for any catalog request already in progress, then start a new one. Confirm the product is on sale and the selected variant is available. Match its ID, SKU, options, currency and price in the catalog, the saved tote and a new Shopify cart read. Stop on disagreement or a failed read. Keep the tote available for correction and retry.
-- The tote belongs to the visitor. `storeTote2` in his browser holds every line exactly as he saw it when he chose or confirmed it, and only two things change those facts: choosing a piece and the button "I've checked my tote". Whatever the shop says otherwise is shown and locks the checkout. Never read a cart back from the shop, never keep one, never change one: every press asks for a new cart of just these lines (`cartCreate`) and compares it line by line. `tests/store-tote.spec.js` holds the safeguards; take one out once before you trust its test. `storeTote` is only a copy for the number in the menu.
+- The tote belongs to the visitor (`store-tote.js`, which knows neither the page nor the shop). Every single piece lies in his browser by itself (`storePiece:…`), exactly as he saw it when he chose or confirmed it, and only two things change those facts: choosing a piece and the button "I've checked my tote". Whatever the shop says otherwise is shown and locks the checkout. Never keep one number or one list for the whole tote: two windows would write over each other. Never read a cart back from the shop, never keep one, never change one: every press asks for a new cart of just these lines (`cartCreate`) and compares it line by line. Each checkout is noted by itself with its pieces (`storeOrder:…`); when it is paid, just those pieces go and never come back, and the last question before leaving is whether one of them was paid meanwhile. `storeTote` is only a copy, written from what is stored and never read as the tote. Only a plain `null` from the shop means that a cart is gone, and only the cart's own number that it is still there; any other answer changes nothing and sells nothing. A checkout is opened only at the new cart's own address (`<shop>/cart/c/<number of the cart>`, checked with the real shop on 2026-12-29). Closing the tote agrees to nothing either. What the shop once said otherwise about a piece (sold out, another price, other options) asks until he has looked, in every window and also when it is as before again. So do the pieces of a checkout that is more than a week old without an answer, and an Undo whose checkout was forgotten meanwhile: nobody knows any more whether they were paid.
+- Until March 2027 a visitor may still have the store open as it was before 2026-12-29 (one list, one cart). `store-tote.js` speaks its language: `storeTote`, `cartId`, `storeToteWaits`, `storeCheckout`. What he adds there comes in and asks, what he pays there is taken out here, and what he pays here is not sold there. What asks here stands in `storeTote` with a `!` before its number: the old window shows it, the menu of every page counts it, and the shop refuses it (checked with the real shop on 2026-12-29) until he has looked here and the shop has said the same once more (`held`): his look in one window may have been at an old price. `tests/fixtures/store-before-2026-12-29.js` is that script as it was served; the tests open it beside the new one. When it goes, `meet`, those three keys, the fixture and its tests go together. `tests/store-tote.spec.js` holds the safeguards and `tests/helpers/tote-world.js` plays stories by chance; after a change let some thousand of them run, and take a safeguard out once before you trust its test.
 - One cart: the tote at the end of the site's line on every page (`nav.js`, between `menu:start` and `menu:end`). It reads `storeTote` from this browser and leads to `/store#bag`. `store.js` tells it every change with the event `store-tote`. In the store that line stays in the window, and the names of the rooms leave on the way down. Never add a second cart that takes turns with the first.
 - Keep the clothing studies in `#clothing` and `#kids` separate from the live apparel rail and the cart. Use the exact garment, design and side for each view. Match front, model and back to the same Printful product. A jogger’s printed color can differ from its unprinted base. Match the two leg panels and stitch color before using its photos. The baby and toddler collection uses the five family designs and two printed medals. Keep It Is Finished adult-only.
 - Color and size belong to one variant. If that combination is missing, unavailable or has no matching picture, keep the visitor’s choice visible. Never substitute a neighboring color, size or photo. Each sellable variant must have a unique, nonblank SKU. Preserve it when restoring the tote and compare it with the latest cart and the catalog before checkout. Read the cart again, clear zero-quantity lines, and require review when the items, availability, currency or total change. Check the color in the hosted checkout as well as on the site. Never place a test order.
@@ -251,6 +262,16 @@ Keep the Letters, feedback and daily prayer intake forms and paused account page
 Inspect each selected feedback category at 320 pixels in Chromium, WebKit and Firefox. A native field can clip text even when its scroll dimensions fit. Keep the labels readable without truncation and run the design parity test before starting a long release check.
 
 When testing feedback sources, distinguish the referrer the browser actually supplied from the full address entered in the test. Exercise a full source link independently. Neither path may carry search terms or fragments into the submission.
+
+## Site notices and QA coverage
+
+The owner approves the text of the privacy notice, terms and accessibility statement before publication. Check the approved copy against the generated pages. Keep the privacy notice consistent with the code that handles drafts, analytics and browser storage.
+
+Check whether a feature is enabled before describing when a third-party check starts. Keep the account sign-in condition consistent in the spam check and the provider list.
+
+When approved wording moves between a heading and its introduction, update the browser checks for both. Verify the words are present before measuring line breaks and separation from the photograph.
+
+When extending a command in `scripts/qa/run_full_qa.sh`, update the corresponding command in `scripts/qa/shard-manifest.tsv` and run `python3 scripts/qa/test_shard_manifest.py`. Keep measured weights and assignments intact for a command-only update.
 
 ## Prayer library mountain
 

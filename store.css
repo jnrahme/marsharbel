@@ -65,9 +65,9 @@ html:not(.sc-menu) .strip { padding-inline-end: 46px; }
 .sc-menu-afloat .strip { top: calc(max(12px, env(safe-area-inset-top)) + max(56px, 2.6rem) + 2px); } /* The height of the bar in styles.css. */
 .sc-menu-open .strip { visibility: hidden; }
 @media (max-width: 559px) { .strip-rooms a { padding-inline: .16rem; font-size: clamp(.7rem, 3.1vw, .875rem); } }
-@media (max-width: 369px) {
-  .sc-menu .strip { width: calc(100% - 6px); padding-inline: 2px; }
-  .strip-rooms a { padding-inline: max(0px, .3rem - 4.8px); }
+@media (max-width: 369px) { /* Room for the seven words also where another font sets them wider. */
+  .sc-menu .strip { width: calc(100% - 2px); padding-inline: 1px; }
+  .strip-rooms a { min-width: 43.5px; padding-inline: max(0px, .3rem - 4.8px); }
 }
 @media (min-width: 560px) { .strip-rooms { justify-content: safe center; gap: clamp(.5rem, 7vw - 2rem, 2rem); } }
 @media (min-width: 821px) {
@@ -82,7 +82,7 @@ html:not(.sc-menu) .strip { padding-inline-end: 46px; }
   .store-page { --wrap: min(1440px, 100vw - 5rem); }
 }
 
-/* The first room is the ground of the site's line. When that room keeps vigil, the words of the line turn to ivory. */
+/* When the first room keeps vigil, the words of the site's line turn to ivory. */
 html:not(.sc-menu-afloat, .sc-menu-open):has(.room-morning.is-late) .store-page > .topbar { --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important; }
 .room-morning .room-stage::after { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 10rem; background-color: rgba(250, 242, 226, .86); -webkit-mask: linear-gradient(#000 20%, transparent); mask: linear-gradient(#000 20%, transparent); transition: background-color var(--fall); pointer-events: none; }
 .room-morning.is-vigil .room-stage::after { background-color: rgba(23, 18, 13, .7); }
@@ -135,7 +135,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .room-step { padding-block-start: min(1.25rem, 2svh); }
 .room-list { position: relative; padding: .5rem var(--edge) 2rem; }
 @media (max-aspect-ratio: 99/100) {
-  /* Room, list, a breath, next room. A jump down lands with the words just under the bar; on the way up the names of the rooms stand between them. */
+  /* Room, list, a breath, next room. A jump down lands with the words just under the bar. */
   .room-list { padding-block-end: 2rem; }
   .room-morning .room-list { padding-block-end: 2.5rem; }
   .room:not(.room-morning) .room-list { padding-block-start: 1.7rem; }
@@ -204,7 +204,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .line-add { position: relative; flex: none; visibility: hidden; min-width: 4rem; min-height: 44px; padding: .4rem .5rem; border: 1px solid var(--gold); border-radius: 22px; background: none; font-size: .875rem; font-weight: 700; transition: background-color .2s ease, color .2s ease; }
 .is-open > .line-add { visibility: visible; }
 .line:not(.is-open) > .line-price { width: 3.2rem; }
-.line:not(.is-open) > .line-price small { width: 8.1rem; } /* "In preparation" lies over the place of the button, so no line ever jumps. */
+.line:not(.is-open) > .line-price small { width: 8.1rem; } /* "In preparation" lies over the button's place, so no line jumps. */
 .lines > .line { container-type: inline-size; }
 @container (max-width: 17.49rem) { .line:not(.is-open) > .line-price, .line:not(.is-open) > .line-price small { width: auto; } .line:not(.is-open) > .line-price { display: grid; align-items: center; min-height: 40px; } .line:not(.is-open) > .line-add { display: none; } } /* No room for a button beside it. */
 .line-add.is-done { border-color: transparent; background: var(--wash); }
@@ -294,7 +294,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem .9rem; margin-block-start: 1.8rem; }
 .store-page main .cards > .card { border: 0; }
 .card { display: flex; flex-direction: column; min-width: 0; container-type: inline-size; }
-@container (max-width: 7rem) { .card-add { flex-wrap: wrap; } } /* Very large letters: the price goes below the words. */
+@container (max-width: 7rem) { .card-add { flex-wrap: wrap; } } /* Very large letters: the price goes below. */
 .card-look { display: block; }
 .frame { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; overflow: clip; border-radius: 14px; background: #e9dfd0; }
 .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -406,7 +406,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .stage-arrow { position: absolute; top: calc(50% - 2.6rem); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 247, 227, .9); }
 .stage-arrow svg { width: 22px; }
 .is-previous { left: .6rem; } .is-next { right: .6rem; }
-/* A grid item can lie above the picture without holding the buy bar, which belongs to the whole sheet. */
+/* A grid item can lie above the picture without holding the buy bar. */
 .sheet-words { z-index: 1; padding: 1.4rem var(--edge) calc(9.5rem + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: var(--page); margin-block-start: -20px; }
 .piece-name { font-size: 2.1rem; line-height: 1; }
 .piece-about { margin-block-start: .5rem; color: var(--soft); line-height: 1.5; text-wrap: balance; }

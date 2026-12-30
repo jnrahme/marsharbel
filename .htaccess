@@ -170,8 +170,8 @@ RewriteRule ^(.+?)/?$ $1.html [L]
     SetEnvIf Request_URI "^/(?:ar/)?prayer-library(?:\.html)?$" prayer_mountain
     Header add Link "</media/prayer/valley-first-wide.avif>; rel=preload; as=image; type=image/avif; media=\"(width > 1087px), (width > 480px) and (orientation: landscape)\"" env=prayer_mountain
     Header add Link "</media/prayer/valley-first-tall.avif>; rel=preload; as=image; type=image/avif; media=\"(max-width: 480px), (max-width: 1087px) and (orientation: portrait)\"" env=prayer_mountain
-    Header add Link "</media/prayer/cave-wide.webp>; rel=preload; as=image; type=image/webp; media=\"(min-width: 37.5em), (min-aspect-ratio: 1/1)\"" env=prayer_room
-    Header add Link "</media/prayer/cave-tall.webp>; rel=preload; as=image; type=image/webp; media=\"(max-width: 37.49em) and (max-aspect-ratio: 999/1000)\"" env=prayer_room
+    Header add Link "</media/prayer/first-wide.avif>; rel=preload; as=image; type=image/avif; media=\"(min-width: 37.5em), (min-aspect-ratio: 1/1)\"" env=prayer_room
+    Header add Link "</media/prayer/first-tall.avif>; rel=preload; as=image; type=image/avif; media=\"(max-width: 37.49em) and (max-aspect-ratio: 999/1000)\"" env=prayer_room
   </IfModule>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"

@@ -569,36 +569,25 @@ Append new rows at the bottom. Dates are ET.
 - I accepted a feedback dropdown based on scroll measurements. The push check flagged the ellipsis and Firefox still clipped the selection without it. Shorten the English labels, measure the text with space for the arrow and inspect every option at 320 pixels. Run the design parity test early.
 - The feedback test assumed the full referring path reached a local page. WebKit supplied only the origin for that cross-origin visit. Check the actual referrer, exercise the full address separately through the page parameter and test both native selectors in the layout job.
 
-## 2026-12-29 — Apparel previews and checkout
+- Adding disclosure tests to the existing analytics check changed the command that CI runs. The shard inventory still contained the old command and failed its consistency check. Update the matching row and verify that every step still runs exactly once.
+- The privacy draft treated the account check as active on every visit. The account page stops before loading Turnstile when sign-in is paused. Verify both states and keep the provider list consistent with the disclosure.
+- The approved Terms moved the domain into the introduction. I checked the pages visually and missed a browser test that still looked for the domain in the heading. It failed on all five devices. Check the current headings and the domain in each introduction before measuring their line breaks and distance from the photograph.
+- The old store clears every trace away after a purchase. I took "no list, no cart, no checkout" for "nothing to ask" and so offered a paid piece again when the new store had been closed meanwhile. No trace is no proof. Who does not know asks, and only the window that saw it happen may skip the question. The stories by chance had never closed all new windows at once; the most ordinary case was missing.
+- A line of words that fits to the pixel on one machine does not fit on another: Linux and fallback fonts set letters wider. Test narrow lines once with a wide font.
 
-- A white tee was labeled correctly in the cart and appeared black at checkout. Shopify uses the product’s default image when the variant has no media association. Check the existing image for each design, color and side, then compare the variant image in both the cart and hosted checkout.
-- A supplier hold can leave a cart line at quantity zero while the other lines still count toward the subtotal. Read back the cart after removing those empty lines. Include a mixed cart in the regression tests.
-- On reconnect, a cart update can start while checkout is waiting for the product list. Wait for the update to settle and make a separate final read. Test both orders of the responses with a pending edit and a new stock hold.
-- A variant ID can stay the same while its SKU changes. A simulated swap reached checkout. Check the code against the shopper’s selection and the catalog on every attempt, including a second click and a reload. Never add product codes to analytics.
-- Keep the source garment and its printed color separate on all-over prints. In the supplier viewer, left and right refer to the person wearing the joggers. Verify both sides against the mockups. Ignore a blank panel until you’ve confirmed its design is intentionally plain.
-- Compare the exact supplier row for a size. Reject a second ID, an unexpected placement or a different option even when the expected values are also present.
-- A Shopify inventory item and a Printful catalog number identify different things. Several designs can use the same blank. Verify a separate Printful sync variant for every Shopify variant before treating it as ready to ship.
-- The menu moved off screen just after a test sampled it. A trace showed 488 ms between frames despite a 250 ms transition. Assert the button’s rendered bounds after scrolling and wait for the full exit or return.
-- A successful Storefront response can be served by a different version after the requested version retires. Compare the catalog and exercise cart creation, updates, removal and checkout when upgrading. Check the version returned in the response.
-- Ten garments could be purchased through Shopify Headless without having a public Shopify product page. Test both publication channels separately. Verify the absence of the link and its destination on unpublished products, then switch sizes on a published one and check the exact variant ID. Checking the button alone misses a stale link. On a phone the fixed purchase button can appear before the size choices scroll into view. Show the quantity, color and size with the price and verify every change.
-- A saved cart can say an item is available while the product catalog says it is sold out. The reverse can happen too. Test both directions, including a delayed catalog request that started before the checkout click. The buyer should be able to try again when both sources agree.
+## 2026-12-29 — Catalog checks across releases
 
-## Saved totes and checkout (2026-12-29)
+The new-page check treated published Russian pages as English when the base predated Russian. Match the page language, canonical address and published route while retaining the base’s requirements for English pages.
 
-- The store read the shop's cart on every visit and quietly took it over. A saved medium at $48 could turn into an extra large at $52, and the next press went straight to the checkout, because the shown tote and the cart now agreed. The checkout test compared the two but never asked whether the visitor had chosen it. Compare the cart with what the visitor saved, say what changed, and lock the checkout until he has confirmed it. Test it with a tote from an older version and with a change that arrives between pressing and letting go.
-- Going from `/store#a` to `/store#b` in a browser test only changes the fragment. Nothing reloads, so a test of a return visit passed or failed for the wrong reason. Open a blank page in between.
-- A checkout that waits for the shop belongs to the open tote. Closing the tote has to end it.
-- The first repair kept a flag for "something changed". A reload, a second window, an undo and the browser's back button each found a way around it, because every path had to remember to set it. The second repair stores the one tote that the visitor agreed to and compares. Whatever differs is locked, whoever changed it. Prefer a comparison with a stored truth over flags.
-- A press on a button has two ends. Compare what was in sight when the finger went down with what is there when it comes up.
-- A refreshed catalog replaced every product object and with it the chosen size. Carry the choice over, also when it has sold out.
-- The second and the third repair still let the store read the shop's cart back and trust it. An undo, a full memory, a changed product code, an older version of the page in another window, a number changed before the shop had answered and an order paid elsewhere each led past the lock. The fourth is built on something else: the tote belongs to the visitor and stands in his browser exactly as he saw it, the shop is only heard, and every press on the checkout asks for a new cart of just these lines and compares it line by line. A third of the code went away with it. Rule: when an outside check finds a second way around a safeguard, change what the safeguard is built on instead of closing the second way.
-- A test of a safeguard counts only after it has failed once without the safeguard. Thirty-four safeguards of the tote were taken out one by one; one test did not notice and was sharpened.
+After #1438 the promotion check rejected the Russian sponsor page because it looked only in the ordinary mirror registry. Check that exact route through `sponsorRoutes`, reject duplicate ownership and run the existing full sponsor check once whether one or both source paths are added.
 
-## Prayer library at dusk (2026-12-29)
+Checking only the pinned master hid additions inside a marked figure. Checking only the set of store keys missed a hardcoded image description when another copy of its key survived. Check the source slots and their rendered output, then try altering both together.
 
-- An automatically sized stage collapsed when it contained its own size. Give only the artwork an explicit height and size containment. Test both sides of every breakpoint with doubled text and the verse open.
-- Scrolling away after choosing a cave used to lose that visit. Keep the destination and timer independent of drawing, finish the visit on teardown and cancel it on page departure. Only a persisted pageshow is a restoration.
-- A resize can reach the drawing code before the browser selects the next picture. Decode a specific source for that request, commit the matching scene together and test a late failure after a second rotation.
+The first correction still missed labels that the clothing rail reads from data attributes and a duplicate social title. Check every runtime label in both the template and the page. Count every metadata occurrence before comparing values.
+
+The first promotion compared against an October 2 base, so 16 pages already live before the October 7 rule appeared new. The owner approved those exact paths on December 29. Reproduce their scope from Git, compare both committed and working files to the reviewed publication, and test a new page, an edit and a reused URL. A matching filename alone proves nothing about the current words.
+
+Git quoted an accented filename, so its reported name ended with a quote and the new-page check missed the HTML suffix. Use NUL-delimited names and test real additions and renames with Git quoting enabled.
 
 ## Living scenes (2026-12-29)
 
@@ -615,3 +604,37 @@ Append new rows at the bottom. Dates are ET.
 - A layer that is added at the end becomes the last child. Rules like `:nth-child(5):last-child` then counted one row too many, and 52 of 114 openings grew by 22 px. Count with `:nth-child(5 of :not([data-sc-vigil]))`.
 - Noise over an angle has a seam where the angle jumps from minus to plus. Take the direction as a point on a circle instead.
 - A later `padding` took away the room above the days that the candle needed. A rule that is there says nothing; measure where the first line of text stands.
+- The rule of 26 December about a phone that saves its battery was written down and then forgotten in four new scenes: each took 30 pictures a second for a slow phone, shrank its picture to a quarter of the points and never gave them back. Every scene that measures its pace now tries fewer points once, compares, and gives the fine picture back when nothing was won. A new scene is tried on made-up phones before anybody looks at it (`the brake: made-up phones` in `tests/living-sky.spec.js`).
+- 390 x 844 is the whole glass of an iPhone, not the window of its browser. Safari shows 390 x 664 on arrival. What has to be seen first is checked in that window.
+- Nature draws no perfect circle beside a title. The ring around the sun was repaired four times (color, seam, width, the still behind it) and was still the first thing that looked made by a computer. When the same ornament comes back in every review, take it out.
+- A person who fades in is a ghost: for two seconds the stone shone through the back of the one who prays, on 86 pages. Let the light arrive, never a person. He belongs in the first picture, drawn by the scene itself.
+- A color that is right in the original turned beige in the scene, because the shader mixed gray into the stone and left the daylight at full strength beside the lamp. Hold the scene next to the picture that everybody liked before calling it finished.
+- `background-image` with a variable that carries more than a picture (place, size) is invalid as a whole, and the first picture was gone on every wide window. Change one variable for the picture, not the property.
+- The header that floats back while scrolling was printed over the first words of a prayer, on the whole site. Print from the middle of a page, not only from its top.
+- `width: auto; aspect-ratio: auto` on a photograph takes away the place that its size in the page would have reserved. On a phone the page of Padre Pio moved by 0.30 when the picture came (0.1 is the limit of a good page). Chromium reads the size out of the page with `attr(width type(<number>))`; compare the finished sizes of all pages with the old site after such a rule, portraits are cropped.
+- Doubling the root letter size in a test is not what a reader does who chooses large letters in the browser: there the limits of the media queries grow too. Check both before calling a layout broken or sound.
+
+## Titles whose letters come late (2026-12-30)
+
+- Mistake: I tried to stop a jumping title by making the stand-in letters as wide as the real ones, measured some pages at some widths, and declared it closed. Three independent checks each found another page, another window or another size of letters. Widths of two faces differ by up to 2 % from word to word, so with a free edge some title always sits on it.
+- Rule: a title and its small line stand only in columns of fixed widths, measured in their own letters (`--fit` and `max-inline-size` in the prayer rooms of `styles.css`). In each of these columns every title has the same number of lines in both faces. The window only decides which column fits and is never itself the edge. Then a finite check covers every window and every size of letters: all titles in all columns (`tests/prayer-room.spec.js`).
+- Rule: measure in `em`, never in `ch` (the 0 of the arriving face has another width) and never in per cent of the window.
+- A new title that fails there needs another column: `node scripts/title-columns.mjs <port>` prints the safe ranges for all pages. Take the middle of a wide one.
+- Name the bold cut of a stand-in face (`local('Times New Roman Bold')`). Chromium takes the plain cut and thickens it, WebKit takes the bold one, and the widths differ by 6 %. Android has neither Times nor Arial: Noto Serif and Roboto stand in there. At 8.51 em three titles (German and Italian prayers, Mary Who Goes Ahead in French) still gain a line in Noto Serif.
+- Firefox asks for no second face while the first is on its way. An unseen letter in the stand-in face (`h1::after`) makes it ask early. Known and left: on the very first page after its start Firefox looks through the names of all faces of the computer; about 1.1 seconds later it lays the title out once more, in plain Times, until the real letters are there. Compare a freshly started browser with a warm one before you blame a rule of the page.
+- The page grows no wider than 1180 px, however large the letters are. A column in per cent of it becomes the edge again on wide screens with letters of 20 px. There, too, the title gives way (`--wall`).
+- After a resize in one page wait for two animation frames before measuring: Chromium counts the rules of the new width only from the next picture on.
+- Chromium on GitHub's Linux rounds every letter to whole pixels. The titles passed on the Mac and failed there, although no phone rounds. A test of line breaks starts its browser with `--font-render-hinting=none`.
+
+## New looks need their own marked part in styles.css (2026-12-30)
+
+- Mistake: the styles of the prayer rooms and of the living sky stood in the design block, and their paper rules in the menu block. Both blocks have strict rules of their own. `scripts/qa/test_design_parity.py` refused it, but GitHub does not run that test, so it came up only in the last check by hand.
+- Rule: after every change to `styles.css` run `python3 -m unittest test_design_parity` in `scripts/qa`. It takes a second.
+- Rule: a new scene gets its own marked part (`room:start` to `room:end`, `paper:start` to `paper:end`) with its own colors, functions and pictures in `check_design_parity.py`, and a test that breaks each rule on purpose. Do not widen the rules of the block that happens to be nearby.
+- `!important` counted as another value and slipped through the rule about hidden links. The guard now reads values without it.
+
+## Prayer library at dusk (2026-12-29)
+
+- An automatically sized stage collapsed when it contained its own size. Give only the artwork an explicit height and size containment. Test both sides of every breakpoint with doubled text and the verse open.
+- Scrolling away after choosing a cave used to lose that visit. Keep the destination and timer independent of drawing, finish the visit on teardown and cancel it on page departure. Only a persisted pageshow is a restoration.
+- A resize can reach the drawing code before the browser selects the next picture. Decode a specific source for that request, commit the matching scene together and test a late failure after a second rotation.

@@ -31,7 +31,7 @@
 [dir="rtl"] .news-lead-body{padding:1.3rem 0 1.3rem 1.3rem}
 /* Share on the lead: removed - the Read-the-report CTA deep-links the full coverage. Feed rows keep an icon-only 44px share. */
 #news-lead-premiere .share-bar{display:none}
-@media (max-width:900px){.news-lead{grid-template-columns:1fr;gap:0}.news-lead-media img{aspect-ratio:16/9}.news-lead-body{padding:1rem 1rem 1.1rem}[dir="rtl"] .news-lead-body{padding:1rem 1rem 1.1rem}}
+@media (max-width:900px){.news-lead{grid-template-columns:minmax(0,1fr);gap:0}.news-lead-body{min-width:0;overflow-wrap:anywhere}.news-lead-media img{aspect-ratio:16/9}.news-lead-body{padding:1rem 1rem 1.1rem}[dir="rtl"] .news-lead-body{padding:1rem 1rem 1.1rem}}
 /* Phone: keep headline + summary + CTA inside the first screen (390x844) */
 @media (max-width:520px){.news-hero{padding-block:.9rem .5rem}.news-lead-section{padding-top:0}.news-lead-summary{font-size:1rem}}
 

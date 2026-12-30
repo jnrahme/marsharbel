@@ -8,9 +8,8 @@ const at = (...p) => path.join(__dirname, '..', ...p);
 test.use({ serviceWorkers: 'block' });
 const SKIES = {
   chapel: ['/history', '/saint-charbel', '/saint-charbel-tomb', '/ar/biography', '/de/biografie', '/fr/biographie'],
-  halo: ['/saints', '/ar/saints', '/st-rafqa', '/st-padre-pio', '/massabki-brothers', '/abouna-yaacoub', '/fr/toussaint'],
   sunrise: ['/news', '/videos', '/gallery', '/ar/news'],
-  heaven: ['/testimonies', '/miracles/', '/privacy-policy', '/saint-charbel-oil', '/submit-testimony', '/pl/saint-charbel-medal']
+  heaven: ['/testimonies', '/miracles/', '/privacy-policy', '/saint-charbel-oil', '/submit-testimony', '/pl/saint-charbel-medal', '/saints', '/ar/saints', '/st-rafqa', '/st-padre-pio', '/massabki-brothers', '/abouna-yaacoub', '/fr/toussaint']
 };
 const OTHERS = ['/', '/ar/', '/travel', '/visit-annaya', '/qadisha-valley', '/store', '/stories', '/prayer-library', '/saint-charbel-novena', '/litany-of-saint-charbel', '/ar/rosary', '/mystery-meditation', '/en/rosary'];
 // Every other page that opens in this light, read from the pages themselves, with its English twin.
@@ -50,17 +49,89 @@ test('every family has its own sky, and pages with a look of their own have none
 for (let part = 0; part < 4; part++) test(`every opening of light comes to life, a translation under the sky of its English page: part ${part + 1}`, async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop', 'the same on every screen'); test.setTimeout(120_000); await paper(page); await page.route(/\.(mp4|webm|mp3)(\?|$)/, r => r.abort()); const seen = new Map();
   const look = async route => { if (!seen.has(route)) { await page.goto(route, { waitUntil: 'domcontentloaded' }); await page.waitForFunction(() => document.documentElement.classList.contains('sc-vigil') || document.readyState === 'complete'); await page.waitForTimeout(60); seen.set(route, await page.evaluate(() => {
-    const h = document.querySelector('main > .hero'), s = getComputedStyle(h), layer = h.querySelector(':scope > .living-sky'), high = h.getBoundingClientRect().height, first = [...h.querySelectorAll(':scope > .cta-row > .btn')].filter(e => getComputedStyle(e).backgroundImage.includes('gradient')); let moves = 0;
+    const h = document.querySelector('main > .hero'), s = getComputedStyle(h), layer = h.querySelector(':scope > .living-sky'), high = h.getBoundingClientRect().height, steps = [...h.querySelectorAll('.cta-row > .btn')].filter(e => e.getClientRects().length);
+    const first = steps.filter(e => getComputedStyle(e).backgroundImage.includes('gradient'));
+    const twin = document.querySelector('link[hreflang="en"]')?.href.split('/').at(-1);
+    const action = twin === 'saint-charbel-movie' ? null : twin === 'saint-charbel-oil' ? steps.find(e => e.href?.endsWith('/saint-charbel-prayer-for-healing')) :
+      steps.find(e => e.matches('.read-aloud-btn')) || steps.find(e => !e.matches('[aria-pressed], [aria-haspopup], [data-share], .share-btn'));
+    let moves = 0;
     if (layer) { layer.remove(); moves = Math.abs(high - h.getBoundingClientRect().height); h.append(layer); }
-    return { sky: s.getPropertyValue('--room') ? 'room' : s.getPropertyValue('--sky').trim(), alive: !!layer, vigil: document.documentElement.classList.contains('sc-vigil'), moves, ink: first.map(e => getComputedStyle(e).color + ' on ' + getComputedStyle(e).backgroundImage), over: document.documentElement.scrollWidth - innerWidth };
+    return { sky: s.getPropertyValue('--room') ? 'room' : s.getPropertyValue('--sky').trim(), alive: !!layer, vigil: document.documentElement.classList.contains('sc-vigil'), moves, required: !!action, chosen: first.includes(action), ink: first.map(e => getComputedStyle(e).color + ' on ' + getComputedStyle(e).backgroundImage), over: document.documentElement.scrollWidth - innerWidth };
   })); } return seen.get(route); };
   for (const { route, twin } of PAGES.filter((_, i) => i % 4 === part)) {
     const now = await look(route); if (!now.sky || now.sky === 'room') continue;
     if (now.vigil) expect(now.alive, route + ' has its living layer').toBe(true); expect(now.moves, route + ': the layer moves nothing').toBeLessThan(1); expect(now.over, route).toBeLessThanOrEqual(0);
-    for (const ink of now.ink) expect(ink, route).toBe('rgb(255, 247, 227) on linear-gradient(rgb(125, 92, 47), rgb(92, 65, 29))'); expect(now.ink.length, route).toBeLessThanOrEqual(1);
+    for (const ink of now.ink) expect(ink, route).toBe('rgb(255, 247, 227) on linear-gradient(rgb(125, 92, 47), rgb(92, 65, 29))'); expect(now.ink.length, route).toBe(Number(now.required));
+    expect(now.chosen, route).toBe(now.required);
     if (twin !== route && PAGES.some(p => p.route === twin)) { const en = await look(twin); if (en.sky && en.sky !== 'room') expect(now.sky, `${route} and ${twin}`).toBe(en.sky); }
   }
 });
+
+test('Christmas Week, Oil and St Rafqa show one bronze action with legible ink', async ({ page }) => {
+  for (const [route, href] of [['/saint-charbel-christmas-week', '#nine-days'], ['/st-rafqa', 'st-nimatullah'], ['/saint-charbel-oil', './saint-charbel-prayer-for-healing']]) {
+    // The healing action must already be selected before Vigil arrives.
+    if (route === '/saint-charbel-oil') await page.route('**/vigil.js*', request => request.abort());
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    const action = page.locator(`main > .hero .cta-row > .btn[href="${href}"]`);
+    await action.evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await expect(action).toBeInViewport();
+    const gradients = await page.locator('main > .hero .cta-row > .btn').evaluateAll(buttons =>
+      buttons.filter(e => getComputedStyle(e).backgroundImage.includes('gradient')).map(e => e.getAttribute('href')));
+    expect(gradients).toEqual([href]);
+    await expect(action).toHaveCSS('background-image', 'linear-gradient(rgb(125, 92, 47), rgb(92, 65, 29))');
+    const readings = await letters(page, `main > .hero .cta-row > .btn[href="${href}"]`);
+    expect(readings.length, route + ' visible text').toBeGreaterThan(0);
+    expect(letters.bad(readings), route).toEqual([]);
+    if (href === '#nine-days') {
+      if (await page.evaluate(() => navigator.maxTouchPoints)) await action.tap({ timeout: 5000 });
+      else await action.click({ timeout: 5000 });
+      await expect(page).toHaveURL(/#nine-days$/);
+      await expect(page.locator('#nine-days h2')).toBeInViewport();
+    }
+  }
+});
+
+for (const route of ['/de/miracles/', '/saint-charbel-christmas-week', '/privacy-policy']) {
+  test(`no line runs outside the window at double text size on ${route}`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop', 'sets its own window');
+    for (const width of route.includes('christmas') ? [320, 980, 1024] : [320]) {
+      await page.setViewportSize({ width, height: 640 });
+      await page.goto(route);
+      await page.addStyleTag({ content: 'html { font-size: 200% !important; scroll-behavior: auto !important; }' });
+      await page.evaluate(() => document.fonts.ready);
+      if (route.includes('miracles')) await expect(page.locator('main > .hero h1')).toHaveCSS('hyphens', 'manual');
+      if (route.includes('christmas')) {
+        const calendar = page.locator('.cw-cal');
+        const days = await calendar.evaluate(list => {
+          const min = Math.min(list.clientWidth, 5 * parseFloat(getComputedStyle(document.documentElement).fontSize));
+          return [...list.querySelectorAll('li b')].filter(day => {
+            const r = document.createRange(); r.selectNodeContents(day);
+            return r.getClientRects().length === 1 && day.parentElement.getBoundingClientRect().width >= min - 1;
+          }).map(day => day.textContent);
+        });
+        expect(days, 'Dates stay together and the entries have room at ' + width).toHaveLength(14);
+      }
+      if (route === '/privacy-policy') {
+        const app = page.locator('main .policy-list > li').filter({ hasText: 'iPhone' }).first();
+        await expect(app).toHaveCSS('min-inline-size', '0px');
+        await expect(app).toHaveCSS('overflow-wrap', 'anywhere');
+      }
+      const out = await page.evaluate(() => {
+        // Hidden answers can retain a previous viewport's line boxes. Read the open answers too.
+        document.querySelectorAll('main details').forEach(d => { d.open = true; });
+        const main = document.querySelector('main'), walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), r = document.createRange(), bad = [];
+        for (let node; (node = walker.nextNode());) {
+          if (!node.data.trim() || node.parentElement.closest('script, style, .sr, .enc-said')) continue;
+          r.selectNodeContents(node);
+          if ([...r.getClientRects()].some(b => b.width > 0 && (b.left < -1 || b.right > innerWidth + 1))) bad.push(node.data.trim().slice(0, 50));
+        }
+        return { lines: bad, over: document.documentElement.scrollWidth - innerWidth };
+      });
+      expect(out, route + ' at ' + width).toEqual({ lines: [], over: 0 });
+    }
+  });
+}
 
 test('nobody waits for a photograph: at first only its colors are there', async ({ page }) => {
   const asked = []; page.on('request', r => { if (r.url().includes('/media/sky/')) asked.push(r.url()); }); await page.route('**/vigil.js*', r => r.abort());
@@ -68,11 +139,121 @@ test('nobody waits for a photograph: at first only its colors are there', async 
   expect(asked).toEqual([]); await page.evaluate(() => document.documentElement.classList.add('sc-sky-still')); expect(await page.evaluate(() => getComputedStyle(document.querySelector('main > .hero'), '::after').backgroundImage)).toContain('/media/sky/heaven-');
 });
 
-test('both mock suns and the ring stay in the picture', async ({ page }, info) => {
-  test.skip(info.project.name !== 'laptop', 'sets its own windows'); await paper(page); await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const [width, height] of [[320, 640], [390, 844], [820, 1180], [1024, 768], [1366, 768], [1920, 1080]]) for (const route of ['/saints', '/ar/saints']) {
-    await page.setViewportSize({ width, height }); await page.goto(route); await expect(box(page)).toHaveClass(/is-lit/, { timeout: 15_000 }); const [x, y, r] = await page.evaluate(() => window.last.uSun);
-    expect(x + r * 1.03 + 26, `${route} ${width}: to the side`).toBeLessThanOrEqual(width); expect(x - r * 1.03 - 26).toBeGreaterThanOrEqual(0); expect(y - r, `${route} ${width}: above`).toBeGreaterThanOrEqual(8); expect(r).toBeGreaterThan(70);
+test('no opening draws a ring around the sun', async ({}, info) => {
+  test.skip(info.project.name !== 'laptop', 'no page is needed');
+  // A circle from a formula ran into the titles of the saints and looked drawn with a compass. They open under the golden clouds.
+  expect(readFileSync(at('living-sky.js'), 'utf8')).not.toMatch(/halo|mock sun/i); expect(readFileSync(at('styles.css'), 'utf8')).not.toMatch(/--sky:\s*halo/);
+});
+
+test('Saint of the Day reserves sky above the picture before the first draw', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'checks the initial portrait');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.route('**/living-sky.js*', route => route.abort());
+  const space = () => page.locator('main > .hero').evaluate(hero => {
+    const photo = hero.querySelector('.hero-figure').getBoundingClientRect();
+    return [photo.top, photo.top - hero.querySelector('p').getBoundingClientRect().bottom];
+  });
+  await page.goto('/it/saint-of-the-day');
+  await page.evaluate(() => document.fonts.ready);
+  await expect(box(page)).toHaveCount(0);
+  const [top, gap] = await space();
+  expect(gap).toBeGreaterThan(60);
+  await page.unroute('**/living-sky.js*');
+  await paper(page); await page.reload(); await expect(box(page)).toHaveClass(/is-lit/);
+  await page.evaluate(() => document.fonts.ready);
+  expect(Math.abs((await space())[0] - top)).toBeLessThan(1);
+});
+
+test('the sunrise clears the photograph and caption in every Saint of the Day opening', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sets its own windows');
+  test.setTimeout(120_000);
+  await paper(page); await page.emulateMedia({ reducedMotion: 'reduce' });
+  const pages = PAGES.filter(({ twin }) => twin === '/saint-of-the-day');
+  expect(pages).toHaveLength(12);
+  for (const { route } of pages) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(route); await expect(box(page), route).toHaveClass(/is-lit/);
+    await page.evaluate(() => document.fonts.ready);
+    for (const [width, height] of [[390, 844], [1366, 768]]) {
+      await page.setViewportSize({ width, height });
+      const clear = () => box(page).evaluate(el => {
+        const b = el.getBoundingClientRect(), [u, v, r] = window.last.uSun;
+        const rtl = document.dir === 'rtl', x = rtl ? b.right - u : b.left + u, y = b.top + v;
+        const figure = el.parentElement.querySelector('.hero-figure').getBoundingClientRect();
+        const words = document.createRange(); words.selectNodeContents(el.parentElement.querySelector('p'));
+        const end = words.getBoundingClientRect().bottom;
+        const side = rtl ? x - figure.right : figure.left - x;
+        return window.scLivingSky.state.kind === 'sunrise' && window.last.uBox[0] === innerWidth &&
+          x > 24 && x < innerWidth - 24 && r > 48 && y > end + 16 && y < b.bottom - 32 &&
+          (innerWidth < 1000 ? y < figure.top - 22 : side > r);
+      });
+      await expect.poll(clear, { message: route + ' ' + width }).toBe(true);
+    }
+  }
+});
+
+test('the sun follows the last line of News as the words wrap in either direction', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'sets its own windows');
+  await paper(page); await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const route of ['/news', '/ar/news']) {
+    await page.goto(route); await expect(box(page)).toHaveClass(/is-lit/);
+    await page.evaluate(() => document.fonts.ready);
+    for (const [width, height] of [[390, 844], [320, 640], [740, 360]]) {
+      await page.setViewportSize({ width, height });
+      for (const size of [16, 32]) {
+        await page.evaluate(async px => {
+          document.documentElement.style.setProperty('font-size', px + 'px', 'important');
+          for (let i = 0; i < 3; i++) await new Promise(done => requestAnimationFrame(done));
+        }, size);
+        const clear = () => box(page).evaluate(el => {
+          const b = el.getBoundingClientRect(), y = b.top + window.last.uSun[1];
+          const lines = document.createRange(); lines.selectNodeContents(el.parentElement.querySelector('p'));
+          return Math.round(b.height) === window.last.uBox[1] && window.last.uBox[0] === innerWidth &&
+            y > lines.getBoundingClientRect().bottom + 14 && b.bottom - y > 35;
+        });
+        await expect.poll(clear, { message: [route, width, size].join(' ') }).toBe(true);
+      }
+    }
+  }
+});
+
+test('golden light opens below the menu and sunrise stays low above the cloud bank', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sets its own windows');
+  await paper(page); await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [width, height] of [[390, 844], [1366, 768]]) {
+    await page.setViewportSize({ width, height });
+    for (const route of ['/testimonies', '/news']) {
+      await page.goto(route); await expect(box(page)).toHaveClass(/is-lit/);
+      const { gap, level, below } = await box(page).evaluate(el => {
+        const b = el.getBoundingClientRect(), y = window.last.uSun[1];
+        const words = document.createRange(); words.selectNodeContents(el.parentNode.querySelector('p'));
+        return { gap: y + b.top - document.querySelector('.topbar').getBoundingClientRect().bottom, level: y / b.height, below: y + b.top - words.getBoundingClientRect().bottom };
+      });
+      expect(gap, route).toBeGreaterThan(46);
+      if (route === '/news') {
+        expect(level).toBeGreaterThan(.6);
+        if (width === 390) {
+          expect(below).toBeGreaterThan(14); // The source clears the last word.
+          expect(level).toBeLessThan(.86); // It is still above the fade to ivory.
+        }
+      }
+      else expect(level).toBeLessThan(.5);
+    }
+  }
+});
+
+test('the verse follows the clouds closely on both Letters pages', async ({ page }) => {
+  await paper(page);
+  for (const route of ['/testimonies', '/ar/testimonies']) {
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    const space = await page.evaluate(() => {
+      const hero = document.querySelector('main > .hero'), verse = hero.nextElementSibling.querySelector('figure');
+      const top = verse.getBoundingClientRect().top;
+      return { belowClouds: top - hero.getBoundingClientRect().bottom, belowButton: top - hero.querySelector('.cta-row').getBoundingClientRect().bottom };
+    });
+    expect(space.belowButton, route).toBeGreaterThan(50);
+    expect(space.belowClouds, route).toBeLessThan(16);
   }
 });
 
@@ -131,6 +312,25 @@ test('the first picture may fail after the window has turned, and the slowest fr
   await page.evaluate(() => { window.slow = 1250; }); await expect.poll(() => page.evaluate(() => window.scLivingSky.state.fine), { timeout: 10_000 }).toBeLessThan(.6);
 });
 
+test('the brake: made-up phones, and both scripts brake alike', async ({}, info) => {
+  test.skip(info.project.name !== 'laptop', 'no page is needed');
+  // The rule is taken out of the scripts as it stands there and tried on phones that exist only as numbers.
+  const rule = f => { const s = readFileSync(at(f), 'utf8'), a = s.indexOf('const points = (l, a)'), b = s.indexOf('function frame(t)'); expect(a, f).toBeGreaterThan(0); return s.slice(a, b).trim(); };
+  expect(rule('prayer-room.js')).toBe(rule('living-sky.js'));
+  const start = readFileSync(at('living-sky.js'), 'utf8').match(/fine = 1, lv = 0.+?nap = \d+/)[0];
+  const make = new Function(`let ${start}, rest = 0; ${rule('living-sky.js')} return { judge, get fine() { return fine; } };`);
+  const run = (gap, seconds = 60) => { const b = make(), log = [1]; let t = 0, sum = 0, n = 0; while (t < seconds) { const g = gap(b.fine ** 2, t); t += g; sum += Math.min(g, .2); if (++n === 45 || sum > 1.6) { b.judge(sum / n); n = sum = 0; if (b.fine !== log.at(-1)) log.push(b.fine); } } return { end: b.fine, log }; };
+  const beat = ms => Math.ceil(ms / 16.7 - 1e-6) * .0167;
+  expect(run(() => .0167).log, 'a fast phone is left alone').toEqual([1]);
+  expect(run(() => .0333).log, 'a battery is saved: one try, then the fine picture for good').toEqual([1, .71, 1]);
+  expect(run((p, t) => t < 20 ? .0167 : .0333).end, 'it starts to save in the middle').toBe(1);
+  expect(run((p, t) => t < 3 ? .045 : .0167).end, 'slow only while the page loads').toBe(1);
+  expect(run((p, t) => t < 3 ? .06 : .0333).end, 'slow while the page loads, then saving').toBe(1);
+  expect(run(p => beat(10 + 110 * p)).end, 'really slow').toBe(.5);
+  expect(run(p => p > .6 ? .0333 : .0167, 20).end, 'half the points bring every beat').toBe(.71);
+  expect(run(() => 1.25, 200).end, 'nothing helps').toBe(.5);
+});
+
 test('a picture that does not come after the window has turned gives way to the still one that fits', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop', 'turns its own window');
   await paper(page); await page.setViewportSize({ width: 390, height: 844 }); await page.route('**/chapel-wide.webp', r => r.abort()); await page.goto('/history'); await expect(box(page)).toHaveClass(/is-lit/, { timeout: 15_000 });
@@ -187,6 +387,16 @@ test.describe('on a real card', () => {
       window.waited = 0; const ask = WebGL2RenderingContext.prototype.getProgramParameter; WebGL2RenderingContext.prototype.getProgramParameter = function (...a) { const t = performance.now(), r = ask.apply(this, a); window.waited = Math.max(window.waited, performance.now() - t); return r; };
     };
     try {
+      // Firefox gives the last Arabic line a taller ink box. Leave room for the sun above the fade.
+      const context = await other.newContext({ viewport: { width: 740, height: 360 }, reducedMotion: 'reduce', baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' });
+      await local(context);
+      const page = await context.newPage();
+      await page.goto('/ar/news');
+      await expect(box(page)).toHaveClass(/is-lit/, { timeout: 15_000 });
+      await page.evaluate(() => document.fonts.ready);
+      const gap = await box(page).evaluate(el => el.getBoundingClientRect().height - window.scLivingSky.state.sun[1]);
+      expect(gap).toBeGreaterThan(35);
+      await context.close();
       for (const route of ['/history', '/saints', '/news', '/testimonies']) {
         const look = async by => { const c = await by.newContext({ viewport: { width: 1366, height: 768 }, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }); await local(c); await c.addInitScript(before); const page = await c.newPage(); await page.goto(route); await expect(box(page)).toHaveClass(/is-lit/, { timeout: 15_000 }); await page.waitForTimeout(1400); const png = (await page.screenshot()).toString('base64'), waited = await page.evaluate(() => window.waited);
           const data = await page.evaluate(async png => { const i = new Image(); i.src = 'data:image/png;base64,' + png; await i.decode(); const c = document.createElement('canvas'); c.width = 60; c.height = 30; const h = Math.min(innerHeight, document.querySelector('main > .hero').getBoundingClientRect().bottom - 100); c.getContext('2d').drawImage(i, innerWidth * .56, 60, innerWidth * .44, h - 60, 0, 0, 60, 30); return [...c.getContext('2d').getImageData(0, 0, 60, 30).data]; }, png); await c.close(); return { data, waited }; };
