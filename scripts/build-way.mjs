@@ -34,7 +34,7 @@ const numbers = { TEXTURE_2D:3553, TEXTURE0:33984, TEXTURE2:33986, RGBA:6408, RE
   TEXTURE_MIN_FILTER:10241, TEXTURE_WRAP_S:10242, TEXTURE_WRAP_T:10243, FRAMEBUFFER:36160, COLOR_ATTACHMENT0:36064, TRIANGLES:4, VERTEX_SHADER:35633, FRAGMENT_SHADER:35632, LINK_STATUS:35714,
   RENDERER:7937, UNMASKED_RENDERER_WEBGL:37446, COMPLETION_STATUS_KHR:37297, SYNC_GPU_COMMANDS_COMPLETE:37143, SYNC_STATUS:37140, SIGNALED:37145 };
 // Shaders: comments and needless spaces go, long names become letters that are free there. The first line keeps its end.
-const letters = { rise:'S', soft:'N', white:'W', cloud:'C', strip:'K', photo:'P', fire:'F', near:'B', turn:'O', blur:'U', wide:'Q', shade:'E', page:'G', light:'J', deep:'I', hill:'H', air:'M', ray:'V', top:'X', far:'Y', low:'Z',
+const letters = { rise:'S', soft:'N', white:'W', cloud:'C', strip:'K', photo:'P', fire:'F', near:'B', turn:'O', blur:'U', wide:'Q', shade:'E', page:'G', light:'J', deep:'I', hill:'H', air:'M', ray:'V', top:'X', far:'Y', low:'Z', fine:'j0', halo:'j1',
   uAll:'j', uFit:'j[0]', uLens:'j[1]', uLamp:'j[2]', uGlow:'j[3]', uGo:'j[3].w', uT:'j[4].x', uMix:'j[4].y', uFar:'j[4].z', uLod:'j[4].w', uOpen:'j[5].x', uPack:'j[5].y', uBox:'j[5].zw',
   uAir:'j[6].rgb', uMist:'j[6].w', uBank:'j[7].rgb', uLight:'j[7].w', uPage:'j[8].rgb', uStars:'j[8].w' };
 const source = (await readFile(from, 'utf8')).replace(/\b(?:gl|info|ext)\.([A-Z][A-Z0-9_]+)\b/g, (name, key) => { if (!numbers[key]) throw new Error(`Unknown: ${name}`); return numbers[key]; }).replace("'uAll'", "'j'").replace(/`#version 300 es\n([^`]*)`/g, (_, text) => '`#version 300 es\n' +
