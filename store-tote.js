@@ -60,6 +60,7 @@ window.storeTote = (() => {
     const gone = stored(GONE), key = stored(KEY), o = order(ORDER + gone), same = bare(key) === bare(gone); // A checkout begun there is noted like ours, and anew when something else lies in its cart.
     const lie = same || !key ? list.flatMap(i => keysOf(lineOf(i)).slice(0, i.quantity)) : [], whole = lie.length && lie.length === list.reduce((sum, i) => sum + i.quantity, 0);
     if (gone?.startsWith(CART) && (!o || !o.paid && same && !stored(WAITS) && whole && o.pieces.join() !== lie.join())) put(ORDER + gone, { at: Date.now(), pieces: lie });
+    open();
     copy();
     unsure ||= read(NEW) === 2; // An order could not be noted, see below. Only his word in this window ends it.
   }
@@ -94,7 +95,7 @@ window.storeTote = (() => {
     const n = v?.open ? Math.floor(most) : 0;
     told.set(key, n > 0 ? { price: v.price, currency: v.currency, picks: v.picks, sku: v.sku, most: n } : { most: 0 });
     keysOf(key).forEach((at, i) => {
-      const p = pieces.get(at), next = { ...p, ...n > 0 && !p.sku && same(p, v) && { sku: v.sku, picks: v.picks }, now: n > 0 && p.price !== v.price ? v.price : undefined, ask: p.ask || (i < n ? undefined : 1) }; // What it refuses is asked about, also when it is there again.
+      const p = pieces.get(at), next = { ...p, ...n > 0 && !p.sku && same(p, v) && { sku: v.sku, picks: v.picks }, now: n > 0 && p.price !== v.price ? v.price : p.now, ask: p.ask || (i < n ? undefined : 1) }; // What it refuses is asked about, also when it is there again.
       if (JSON.stringify(next) !== JSON.stringify(p)) keep(at, next);
     });
     copy();
@@ -143,7 +144,11 @@ window.storeTote = (() => {
   function open() { // Orders that may be paid by now. After a week nobody knows whether a cart was paid or only grew old.
     return names(ORDER).filter(at => {
       const o = order(at), old = !o || Date.now() - o.at > WEEK;
-      if (old) { if (o?.paid) o.pieces.forEach(drop); drop(at); if (at === ORDER + stored(GONE)) drop(GONE); }
+      if (old) {
+        o?.pieces.forEach(o.paid ? drop : at => { const p = pieces.get(at); if (p) keep(at, { ...p, ask: p.ask || 1 }); }); // So he is asked.
+        drop(at);
+        if (at === ORDER + stored(GONE)) drop(GONE);
+      }
       return !old && !o.paid;
     }).map(at => at.slice(ORDER.length));
   }
