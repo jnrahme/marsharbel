@@ -315,6 +315,33 @@ class NewPageLocales(unittest.TestCase):
         self.write('locales/en/fixture-copy.json', {'page.title':'Title'})
         self.assertTrue(any('unkeyed master text: Hello' in e for e in self.errors()))
 
+    def test_what_the_builders_write_later_needs_no_key_and_hides_nothing(self):
+        from i18n.keyed_master import strip_static_fallback
+        from i18n.store_nav import strip
+        self.registry['locales'].update({'en': {'nativeName': 'English'}, 'fr': {'nativeName': 'Fran\u00e7ais'}, 'pl': {'nativeName': 'Polski'}})
+        self.write('locales/registry.json', self.registry)
+        self.write('locales/en/nav-store.json', {'header.store': 'Store'})
+        self.write('locales/same-page-copy.json', {'en': {'choose': 'Choose a language', 'helper': 'Some are under review.', 'suffix': 'under review'}})
+
+        def errors(name='Fran\u00e7ais', label='Choose a language', missing='under review', more='', body=''):
+            page = (
+                '<html lang="en"><head><title>Title</title></head><body><header><nav class="links">'
+                '\n        <a href="./store">Store</a>\n        </nav></header><main><h1>Hello</h1>' + body + '</main><footer>\n'
+                '<!-- i18n-locale-nav:start -->\n<div class="site-shell">\n<nav aria-label="' + label + '" '
+                'class="locale-nav locale-fallback" data-i18n-generated="" data-locale-fallback=""><a hreflang="en">English</a> '
+                '<span aria-hidden="true">-</span> <a hreflang="fr">' + name + '</a> '
+                '<span aria-hidden="true">-</span> <a aria-disabled="true" hreflang="pl">Polski (' + missing + ')</a>\n<span class="sc-language-helper">'
+                'Some are under review.</span>' + more + '</nav>\n</div>\n<!-- i18n-locale-nav:end -->\n</footer></body></html>')
+            (self.root/'new-page.html').write_text(page)
+            self.contract['masterSha256'] = hashlib.sha256(strip_static_fallback(strip(page.encode()))).hexdigest()
+            self.write('locales/en/fixture-bindings.json', self.contract)
+            return self.errors()
+
+        self.assertEqual(errors(), [])
+        for change in ({'name': 'French'}, {'label': 'Pick one'}, {'missing': 'soon'}, {'more': 'Buy now'}, {'body': '<p>Store</p>'}):
+            with self.subTest(change=change):
+                self.assertEqual(len(errors(**change)), 1)
+
     def test_unrelated_bindings_master_fails(self):
         self.contract['master'] = 'unrelated.html'
         self.write('locales/en/fixture-bindings.json', self.contract)

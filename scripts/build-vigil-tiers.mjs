@@ -11,7 +11,7 @@ const routeOf = f => '/' + f.replace(/(^|\/)index\.html$/, '$1').replace(/\.html
 const html = Object.fromEntries(files.map(f => [routeOf(f), readFileSync(f, 'utf8')]));
 
 // Reviewed lists for English routes. Translations inherit from their English twin.
-const OFF = /^\/(404|account|feedback|feedback-review|submit-testimony|testimony-review|voice-testimony|voice-lab|daily-prayer|daily-prayer-admin|daily-prayer-result|store|shop|shop-mockup|souvenirs|privacy-policy|terms-of-service|accessibility|charbel-film-premiere|stories|help-me-pray)$/;
+const OFF = /^\/(404|angel-prayers|account|feedback|feedback-review|submit-testimony|testimony-review|voice-testimony|voice-lab|daily-prayer|daily-prayer-admin|daily-prayer-result|store|shop|shop-mockup|souvenirs|privacy-policy|terms-of-service|accessibility|charbel-film-premiere|stories|help-me-pray)$/;
 const QUIET = /prayer|novena|litany|chaplet|rosary|terco|^\/mysteries\/|^\/mystery-meditation$|^\/22nd-of-the-month$|^\/en\/(prayers|novena|rosary)$/;
 const LANG = /^\/(ar|fr|es|pt|it|de|pl|ru|hi|th|zh-Hans)\//;
 

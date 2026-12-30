@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # i18n.catalog itself): package import and `python3 scripts/i18n/make_bindings.py`.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 ATTRS = ('alt', 'aria-label', 'title', 'placeholder')
-META = ('description', 'og:title', 'og:description', 'twitter:title', 'twitter:description')
+META = ('description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description')
 
 
 def slug(text, n=60):

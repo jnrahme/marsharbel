@@ -1,0 +1,76 @@
+// Praying with the Angels in ten languages: the words of each catalog, the same place in every language, room for the longest words.
+const { test, expect } = require('@playwright/test');
+const AxeBuilder = require('@axe-core/playwright').default;
+const { ROUTES, misplaced, torn } = require('./angel-prayers.cjs');
+const { site, locales } = require('../locales/registry.json');
+const { bindings } = require('../locales/en/angel-prayers-master-bindings.json');
+const catalog = l => require(`../locales/${l}/angel-prayers-master-copy.json`), ENGLISH = catalog('en');
+const plain = s => s.replace(/[\u2066-\u2069]/g, '').replace(/\s+/g, ' ').trim();
+const inMain = bindings.filter(b => b.kind === 'text' && b.selector.startsWith('#main-content'));
+const languages = Object.entries(ROUTES).slice(1);
+test.use({ serviceWorkers: 'block' });
+test.beforeEach(async ({ context }) => {
+  await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+  await context.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'test' }; });
+});
+
+for (const [language, route] of languages) {
+  test(`${language}: the page opens in its own words, and nothing of it is English`, async ({ page }, info) => {
+    test.skip(!['phone', 'laptop'].includes(info.project.name), 'phone and laptop cover it');
+    const copy = catalog(language), key = part => Object.keys(copy).find(k => k.includes(part));
+    expect((await page.goto(route)).status()).toBe(200);
+    await expect(page.locator('html')).toHaveAttribute('lang', language); await expect(page.locator('html')).toHaveAttribute('dir', locales[language].direction);
+    await expect(page).toHaveTitle(copy[key('metadata.title')]); expect(plain(await page.locator('h1').textContent())).toBe(plain(copy[key('header.praying-with')]));
+    await expect(page.locator('meta[name=description]')).toHaveAttribute('content', copy[key('metadata.description')]);
+    const said = plain(await page.locator('main').textContent());
+    for (const { key, source } of inMain) { expect(said, key).toContain(plain(copy[key])); if (copy[key] !== source) expect(said, key).not.toContain(plain(source)); }
+    await expect(page.locator('.angel-view img')).toHaveAttribute('alt', copy[key('accessibility.one-foot')]);
+    await expect(page.locator('.angel-open .share-text')).toHaveText(require(`../locales/${language}/share.json`)['share.label']);
+    // Six Psalms name their edition; Hindi, Thai and Chinese say that the words are translated from the English Douay-Rheims text.
+    for (const b of inMain.filter(b => /^Psalm \d/.test(b.source))) expect(/Douay-Rheims|杜埃/.test(copy[b.key]), copy[b.key]).toBe(['hi', 'th', 'zh-Hans'].includes(language));
+    // Links lead to the page of the same language where there is one. Others say that they are English.
+    for (const a of await page.locator('main .cta-row a').all()) { const href = await a.getAttribute('href'); if (!href.startsWith(`/${language}/`)) await expect(a.locator('[class^="enc-"], .launch-english-qualifier').first()).toBeVisible(); }
+    // One address for each language, named by all of them, and one control to change it.
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', site + route);
+    const named = Object.fromEntries(await page.locator('link[rel=alternate][hreflang]').evaluateAll(all => all.map(e => [e.hreflang, e.href])));
+    expect(named).toEqual({ ...Object.fromEntries(Object.entries(ROUTES).map(([l, r]) => [l, site + r])), 'x-default': site + ROUTES.en });
+    await expect(page.locator('#sc-language-select')).toHaveCount(1); await expect(page.locator('#sc-language-select')).toHaveValue(language);
+    expect((await page.locator('#sc-language-select option:enabled').evaluateAll(all => all.map(o => o.value))).sort()).toEqual(Object.keys(ROUTES).sort());
+    // No barrier for keyboard or screen reader.
+    const found = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+    expect(found.violations.map(v => `${v.id}: ${v.nodes.slice(0, 3).map(n => n.target.join(' ')).join(' | ')}`)).toEqual([]);
+  });
+
+  test(`${language}: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop', 'sets its own windows'); test.setTimeout(120_000);
+    for (const [width, height] of [[320, 568], [390, 844], [412, 915], [820, 1180], [1024, 768], [1366, 768]]) for (const letters of [100, 200]) {
+      const where = `${width}x${height}, ${letters} %`; await page.setViewportSize({ width, height }); await page.goto(route); await page.addStyleTag({ content: `html { font-size: ${letters}% !important; }` }); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(150);
+      expect(await page.evaluate(() => innerWidth)).toBe(width); expect(await misplaced(page), where).toEqual([]);
+      if (letters === 100) expect(await torn(page), where).toEqual([]);
+      if (letters === 100 && width === 412) expect(new Set(await page.locator('.angel-open :is(.btn, .share-bar button)').evaluateAll(all => all.map(e => Math.round(e.getBoundingClientRect().top)))).size, 'the two buttons stand side by side').toBe(1);
+      if (width > height && letters === 100) {
+        // His foot stands in the right part of the window, or in the left where people read from right to left.
+        const [left, right] = await page.locator('main .angel-glass').evaluateAll(all => [Math.min(...all.map(e => e.getBoundingClientRect().left)) / innerWidth, Math.max(...all.map(e => e.getBoundingClientRect().right)) / innerWidth]);
+        if (locales[language].direction === 'rtl') expect(left, where).toBeGreaterThan(.5); else expect(right, where).toBeLessThan(.5);
+      }
+    }
+  });
+}
+
+test('the language selector leads through all languages and back', async ({ page, request }, info) => {
+  test.skip(info.project.name !== 'laptop', 'runs once'); test.setTimeout(90_000);
+  await page.goto(ROUTES.en); for (const href of await page.locator('link[rel=alternate][hreflang]').evaluateAll(all => all.map(e => new URL(e.href).pathname))) expect((await request.get(href)).status(), href).toBe(200);
+  await page.goto(ROUTES.en);
+  for (const [language, route] of [...languages, ['en', ROUTES.en]]) { await page.selectOption('#sc-language-select', language); await expect(page).toHaveURL(url => url.pathname === route); await expect(page.locator('html')).toHaveAttribute('lang', language); }
+});
+
+test('without scripts every language is one step away', async ({ browser }, info) => {
+  test.skip(info.project.name !== 'laptop', 'runs once'); const context = await browser.newContext({ javaScriptEnabled: false, baseURL: info.project.use.baseURL }), page = await context.newPage();
+  for (const route of [ROUTES.en, ROUTES.ar, ROUTES.th]) { await page.goto(route); for (const [l, r] of Object.entries(ROUTES)) await expect(page.locator(`nav.locale-nav a[hreflang="${l}"]`)).toHaveAttribute('href', site + r); }
+  await context.close();
+});
+
+test('the Arabic prayer library leads to the Arabic page', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'runs once'); await page.goto('/ar/prayer-library');
+  const links = page.locator(`main a[href="${ROUTES.ar}"]`); await expect(links).toHaveCount(2); for (const a of await links.all()) { await expect(a).toBeVisible(); expect(await a.getAttribute('hreflang')).toBe(null); }
+});

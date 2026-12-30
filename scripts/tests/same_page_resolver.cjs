@@ -137,6 +137,23 @@ console.log('English escape reviewed anchors preserved; unknown/malformed/pendin
  console.log('Story shelf switcher opens each language shelf PASS');
 }
 
+// The angel prayers have an address of their own in every language. Russian has no such page.
+{
+ const fs=require('fs'),vm=require('vm');
+ const ctx={};ctx.window=ctx;vm.createContext(ctx);
+ vm.runInContext(fs.readFileSync('same-page-manifest.js','utf8'),ctx);
+ const manifest=ctx.SC_SAME_PAGE_MANIFEST;
+ const {english,routes}=require('../../locales/registry.json').pageMirrors['angel-prayers-master'];
+ const all={en:english,...routes};
+ for(const [from,start] of Object.entries(all))for(const [to,goal] of Object.entries(all)){
+  const r=resolve(manifest,'https://marsharbel.com'+start,to,from);
+  assert.equal(r.available,true,from+' to '+to);assert.equal(new URL(r.href).pathname,goal);assert.equal(r.contentLanguage,to);
+  assert.equal(r.reason,from===to?'same-language':to==='en'?'english-source':'angel-prayers-locale');
+ }
+ assert.equal(resolve(manifest,'https://marsharbel.com'+english,'ru','en').available,false);
+ console.log('Language selector opens the angel prayers in every language PASS');
+}
+
 {
  const {homePublicationLocales, locales, site, sponsorRoutes} = require('../../locales/registry.json');
  const publishedHomes = Object.fromEntries(homePublicationLocales.map(lang => [lang, locales[lang].home]));
