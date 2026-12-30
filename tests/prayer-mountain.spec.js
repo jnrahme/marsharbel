@@ -25,7 +25,7 @@ test('the initial picture, script and stylesheet stay within budget', () => {
     expect(preload).toContain('rel="preload"');
     expect(preload).toContain('media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)"');
   }
-  const initial = ['prayer-scene.js', 'prayer-scene.css', 'prayer-well.js'];
+  const initial = ['prayer-scene.js', 'prayer-scene.css', 'prayer-well.js', 'prayer-walk.js'];
   const bytes = initial.reduce((sum, path) => sum + gzipSync(readFileSync(file(path))).length, 0);
   expect(bytes).toBeLessThan(12955 + 4091 + 60000);
   expect(gzipSync(readFileSync(file('prayer-scene.js'))).length).toBeLessThan(13000);
@@ -1078,7 +1078,8 @@ test('the GPU paints a walking monk, contact shadow, rising hand and lamplight',
     expect.soft(start.robe, 'pixels of solid robe against the path').toBeGreaterThan(900);
     expect.soft(approach.x - start.x, 'walks toward his cave').toBeGreaterThan(60);
     expect.soft(bow.robe, 'still solid when he stops at the door').toBeGreaterThan(850);
-    expect.soft(hood.low - bow.low, 'darkness reaches the feet first').toBeGreaterThan(22);
+    expect.soft(hood.x - bow.x, 'the monk steps sideways into the passage').toBeGreaterThan(14);
+    expect.soft(hood.low - bow.low, 'the upper robe approaches the lintel').toBeLessThan(18);
     expect.soft(hood.robe, 'hood still visible').toBeGreaterThan(100);
     expect.soft(inside.robe, 'the monk has entered').toBeLessThan(50);
     expect.soft(lit.lamp, 'first doorway warms after the monk enters').toBeGreaterThan(32);
@@ -1392,11 +1393,21 @@ function checkCycle(caves) {
   const count = Math.round(period * 60);
   const bounds = caves.map(c => {
     const y = c.path.map(p => p[1]);
-    return [Math.min(...y) - .2 * c.h, Math.max(...y) + .0001];
+    return [Math.min(...y) - .23 * c.h, Math.max(...y) + .0001];
   });
   const faults = new Set(), previous = new Map(), rises = [], starts = new Set(), ends = new Set();
-  let lastFuel = [], max = 0, camMoved = false;
-  for (let frame = 1; frame <= count + 1; frame++) {
+  let lastFuel = [], max = 0, camMoved = false, still;
+  const bows = new Set(), entering = new Map(), stepped = new Set();
+  function hidden(actor, c) {
+    if (c.edge) return actor[0] - .25 * actor[3] / actor[7] > 1 && !actor[6];
+    if (actor[6] !== caves.indexOf(c) + 1) return false;
+    const right = actor[0] > c.x;
+    const edge = Math.max(...c.arch.filter((_, i) => i % 2 === +right).map(Math.abs)) / 100;
+    return Math.abs(actor[0] - c.x) > c.w * edge + .20 * actor[3] / actor[7];
+  }
+  // The first bell belongs to a bow that began before time zero. Follow its
+  // next arrival through the last step, past the clock wrapping.
+  for (let frame = 1; frame <= count + 60; frame++) {
     const time = frame / 60;
     card.people = [];
     card.step(100 + time * 1000);
@@ -1405,12 +1416,17 @@ function checkCycle(caves) {
       if (time < .49) faults.add('camera moved during dissolve');
       camMoved = true;
     }
+    if (time > 5.2) {
+      const sky = [x, y, zoom, card.uFocus[3]].join();
+      if (still && still !== sky) faults.add('drift after five seconds');
+      still = sky;
+    }
     const actors = [], current = new Set(), onPath = new Map();
     for (let i = 0; i < card.people.length; i += 12) actors.push(card.people.subarray(i, i + 12));
     max = Math.max(max, actors.length);
     for (const [i, cave] of caves.entries()) {
       const lamp = card.uLamps[i * 4 + 3];
-      if (lamp > .04 && lastFuel[i] <= .04) rises.push([cave.id, time]);
+      if (frame <= count && lamp > .04 && lastFuel[i] <= .04) rises.push([cave.id, time]);
       lastFuel[i] = lamp;
       // Depth distinguishes all paths except two pairs on separate terraces.
       const actor = actors.find(a => Math.abs(a[2] - cave.d) < .00001 &&
@@ -1419,26 +1435,34 @@ function checkCycle(caves) {
       if (!actor) {
         if (last) {
           ends.add(cave.id);
-          const [x, y] = cave.edge || [cave.x, cave.y];
-          if (last[6] > .001 || Math.abs(last[0] - x) > .0001 ||
-              Math.abs(last[1] + last[3] * .19 - y) > .0001) faults.add('vanished ' + cave.id);
+          if (!hidden(last, cave)) faults.add('vanished ' + cave.id);
           previous.delete(cave.id);
         }
         continue;
       }
       current.add(actor);
-      if (actor[6] > .04) onPath.set(cave.id, actor);
+      const gate = caves[actor[6] - 1];
+      if (!gate || !hidden(actor, gate)) onPath.set(cave.id, actor);
       if (!last && frame > 1) {
         const origin = caves.find(c => c.id === cave.from);
         starts.add(cave.id);
-        const [x, y] = origin.edge || [origin.x, origin.y];
-        if (origin === cave || actor[6] > .001 || Math.abs(actor[0] - x) > .0001 ||
-            Math.abs(actor[1] + actor[3] * .19 - y) > .0001 ||
-            (origin.edge ? x - .25 * actor[3] / actor[7] < 1 : actor[3] > origin.h)) faults.add('appeared ' + cave.id);
+        if (origin === cave || !hidden(actor, origin) || (!origin.edge && actor[3] > origin.h))
+          faults.add('appeared ' + cave.id);
       }
-      if (last && (Math.abs(last[6] - actor[6]) > .018 ||
-        Math.hypot((last[0] - actor[0]) * actor[7], last[1] - actor[1]) > .014 * actor[3])) {
+      if (last && Math.hypot((last[0] - actor[0]) * actor[7], last[1] - actor[1]) > .014 * actor[3])
         faults.add('jump ' + cave.id);
+      if (actor[9] > .75) {
+        bows.add(cave.id);
+        if (actor[10] || last && (actor[0] !== last[0] || actor[1] !== last[1] || actor[5] !== last[5]))
+          faults.add('bow slid ' + cave.id);
+      }
+      if (gate === cave) {
+        if (!entering.has(cave.id)) entering.set(cave.id, actor[5]);
+        const steps = (actor[5] - entering.get(cave.id)) * 2;
+        if (steps > 3.8 && steps < 4.1) stepped.add(cave.id);
+        if (steps < 0 || steps > 4.1) faults.add('invalid stride ' + cave.id);
+      } else {
+        entering.delete(cave.id);
       }
       previous.set(cave.id, actor);
     }
@@ -1457,6 +1481,7 @@ function checkCycle(caves) {
   for (const [i, [id, time]] of rises.entries()) {
     if (Math.abs(time - (.9 + i * 3.6)) > .5 || (i && time - rises[i - 1][1] < 3)) faults.add('lamp timing ' + id);
   }
+  for (const c of caves) if (!c.edge && (!bows.has(c.id) || !stepped.has(c.id))) faults.add('missed bow or steps ' + c.id);
   return { starts: starts.size, ends: ends.size, lamps: new Set(rises.map(r => r[0])).size,
     rises: rises.length, faults: [...faults], camMoved, antialias: card.antialias, max, count };
 }

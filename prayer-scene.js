@@ -8,7 +8,7 @@
   const isCalm = () => reducedMQ.matches || forcedMQ.matches || shared?.matches;
   const saveData = () => navigator.connection?.saveData;
   const SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
-  const { PI, sin, cos, abs, min, max, exp, atan2, floor, hypot } = Math;
+  const { sin, cos, abs, min, max, exp } = Math;
   const clamp = (x, a = 0, b = 1) => max(a, min(b, x)), mix = (a, b, t) => a + (b - a) * t;
   const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 
@@ -141,51 +141,6 @@ void main(){
   o=vec4(clamp(col,0.,1.),1.);
 }`
   ];
-  const SHAD = [
-    HEAD + COVER + `layout(location=0)in vec2 q;layout(location=1)in vec4 iP;layout(location=2)in vec4 iS;out vec2 vQ;out float vA;
-void main(){
-  vA=iS.z;vQ=vec2(.63*q.x+.36,.13*q.y);
-  vec2 p=iP.xy+iP.w*vec2(vQ.x/iS.w,vQ.y+vQ.x*.15);
-  vec2 s=p2s(p+uCam.xy*(iP.z-.36));gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.);
-}`,
-    HEAD + `in vec2 vQ;in float vA;out vec4 o;
-void main(){
-  float contact=exp(-dot(vQ*vQ,vec2(42.,660.)));
-  vec2 q=vQ-vec2(.33,0.);
-  float trail=rise(-.12,.11,vQ.x)*exp(-dot(q*q,vec2(5.,235.)));
-  o=vec4(.055,.034,.027,(.66*contact+.43*trail)*vA);
-}`
-  ];
-  const MONK = [
-    HEAD + COVER + `layout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in float aAo;layout(location=3)in vec4 iP;layout(location=4)in vec4 iS;layout(location=5)in vec4 iE;out vec3 vN,vOwn;out float vAo,vD,vA;
-void main(){
-  vec3 q=vOwn=aP;
-  float t=iS.y,amp=iE.z,hem=rise(.84,.02,q.y);
-  float cloth=step(0.,aAo);
-  float f=fract(t+.5*step(0.,q.x)-cloth*(.06+.05*rise(.03,.42,q.y)));
-  float foot=.25-f+rise(.5,1.,f),wave=t*6.283;
-  q.y+=.09*hem*cloth+amp*(hem*.091*sin(3.142*rise(.5,1.,f))-.026*cos(wave*2.)*(1.-hem));
-  q.x+=amp*.036*sin(wave)*q.y;
-  q.z+=rise(1.2,1.74,q.y)*(.19*iE.y+.036*amp*cos(wave*2.-.7));
-  q.y-=rise(1.3,1.8,q.y)*.09*iE.y;
-  float cy=cos(iS.x),sy=sin(iS.x);mat3 R=mat3(cy,0.,-sy,0.,1.,0.,sy,0.,cy);
-  vec3 rp=R*q;vN=R*aN;vAo=abs(aAo);vD=iP.z;vA=iS.z;
-  vec2 p=iP.xy+iP.w*(vec2(rp.x,-rp.y+rp.z*.12)/1.83+iE.wx*foot*hem*amp*mix(.56,.285,cloth))/vec2(iS.w,1.);
-  vec2 s=p2s(p+uCam.xy*(iP.z-.36));
-  gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,clamp(1.-iP.z*1.6-rp.z*.08,-.95,.95),1.);
-}`,
-    HEAD + `in vec3 vN,vOwn;in float vAo,vD,vA;uniform vec4 uSun;out vec4 o;
-void main(){
-  float edge=vOwn.y/1.82+vA-1.;if(edge<0.)discard;
-  vec3 N=normalize(vN),L=normalize(vec3(uSun.z<=0.?-.84:.84,.34,.44));
-  float weave=.91+.09*sin(vOwn.x*158.+vOwn.z*120.)*cos(vOwn.y*190.);
-  float light=clamp((dot(N,L)+.26)/1.26,0.,1.),ao=mix(.38,1.,vAo*vAo);
-  float rim=pow(1.-clamp(N.z,0.,1.),2.6)*rise(-.24,.8,dot(N,L));
-  vec3 c=vec3(.205,.148,.115)*weave*(.36+light)+vec3(.28,.156,.06)*rim;
-  c=mix(c*ao,vec3(.44,.4,.42),rise(.55,.08,vD)*.22);
-  o=vec4(c*mix(1.,.14+.4*rise(0.,.38,edge),rise(1.,.65,vA)),1.);
-}`
-  ];
   const FOL = [
     HEAD + COVER + `layout(location=0)in vec2 q;layout(location=1)in vec4 iD;layout(location=2)in vec4 iM;out vec2 vQ,vPl;out float vD,vSp,vSd,vFl,vG;
 void main(){
@@ -281,8 +236,8 @@ void main(){
     }
     let data = null, modeName = '', mode = null, P = {}, T = {}, VAO = {}, monkMesh = null;
     let quality = 0, frames = 0, total = 0, before = 0, steady = 0, quiet = 0, delay = 15000, raised = -5000;
-    let elapsed = 0, ptrX = 0, ptrY = 0, ptrTX = 0, ptrTY = 0;
-    let pathTime = 0, moment, loading, enterHref = '', enterStart = 0, caveStates = [];
+    let elapsed = 0, seconds = 0, ptrX = 0, ptrY = 0, ptrTX = 0, ptrTY = 0;
+    let pathTime = 0, scr = 0, pilgrims, moment, loading, enterHref = '', enterStart = 0, caveStates = [];
 
     async function get(url, kind) {
       const r = await fetch(url, { signal });
@@ -384,10 +339,11 @@ void main(){
         for (const k of ['plate', 'depth', 'mask']) if (T[k]) gl.deleteTexture(T[k]);
         if (T.rim) { gl.deleteTexture(T.rim); T.rim = null; }
         T.plate = makeTex(0, plate, true); T.depth = makeTex(1, depth); T.mask = makeTex(2, mask);
+        pilgrims.trace(gl, P, m.caves);
         caveStates = m.caves.map((c, i) => {
           const seed = i * .618 % 1, height = .87 * c.h;
           const door = stage.querySelector('[data-' + next + '="' + c.id + '"] i');
-          return { c, seed, height, door, duration: c.length / (height * (.39 + .1 * seed)) };
+          return { c, seed, height, door, duration: c.length / (height * (c.pace || .39 + .1 * seed)) };
         });
         [...caveStates].sort((a, b) => b.c.y - a.c.y).forEach((s, i) => s.order = i / (caveStates.length - 1));
         const foliage = m.foliage || [], buf = new Float32Array(foliage.length * 8);
@@ -418,8 +374,12 @@ void main(){
       gl.bindVertexArray(null);
     }
     function stepSim(dt) {
-      elapsed += dt;
-      ptrX += (ptrTX - ptrX) * (1 - exp(-5 * dt)); ptrY += (ptrTY - ptrY) * (1 - exp(-5 * dt));
+      seconds += dt;
+      // Ease the camera and ambient effects to rest by the fifth second.
+      // Paths, lamp fuel and the blessing each keep their own time.
+      elapsed = seconds < 4 ? seconds : 4.5 - .5 * max(0, 5 - seconds) ** 2;
+      const follow = dt * (1 - smooth(4, 5, seconds));
+      ptrX += (ptrTX - ptrX) * (1 - exp(-5 * follow)); ptrY += (ptrTY - ptrY) * (1 - exp(-5 * follow));
       const age = state.well = well.time;
       const turn = state.turn = smooth(1.28, 2.94, age) - smooth(9, 11, age);
       state.blessing = age >= 7 && age <= 9.75 ? 1 : 0;
@@ -462,7 +422,8 @@ void main(){
 
       const W = max(1, rect.width), H = max(1, rect.height), ar = mode.ar, ay = modeName === 'tall' ? .86 : 1;
       const rw = max(W, H * ar), rh = max(H, W / ar), cover = [W / rw, H / rh, .5 * (1 - W / rw), ay * (1 - H / rh)];
-      const flip = rtl() ? 1 : 0, scr = clamp(scrollY / H, -.5, 1);
+      const flip = rtl() ? 1 : 0;
+      if (seconds < 5) scr = clamp(scrollY / H, -.5, 1);
       let enterT = 0, fx = .5, fy = .5;
       if (enterCave) {
         enterT = smooth(70, 600, performance.now() - enterStart);
@@ -485,7 +446,7 @@ void main(){
           const z = cam[2], delta = (p, i) => (p - mix(.5, focus[i], enterT)) * (z - 1) + cam[i] * (c.d - .36) * z;
           door.style.setProperty('--drift', `matrix(${z},0,0,${z},${delta(c.x, 0) * rw * (flip ? -1 : 1)},${delta(c.y - .8 * c.h, 1) * rh})`);
         }
-        const fuel = lamp * (.86 + seed * .49 + .04 * sin(elapsed * 4 + i));
+        const fuel = lamp * (.86 + seed * .49 + .04 * sin(seconds * 4 + i));
         lData.set([c.x + c.w * (.15 - seed * .34), c.y - c.h * (.25 + .17 * seed),
           c.h * (.37 + seed * .21), fuel + (c === enterCave ? 1.15 + enterT * 1.65 : 0)], i * 4);
       }
@@ -494,21 +455,7 @@ void main(){
       gl.uniform1i(bg.u.uPlate, 0); gl.uniform1i(bg.u.uDepth, 1); gl.uniform1i(bg.u.uMask, 2);
       gl.bindVertexArray(VAO.quad); gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-      const walkers = [];
-      for (const s of caveStates) {
-        const { c, left, duration, height } = s;
-        const start = duration - left;
-        if (start < -1.57 || left < -2.75) continue;
-        const t = clamp(1 - left / duration), last = c.path.length - 1;
-        const f = t * last, i = min(floor(f), last - 1), a = c.path[i], b = c.path[i + 1];
-        const dx = (b[0] - a[0]) * ar, dy = b[1] - a[1], len = hypot(dx, dy);
-        const walk = smooth(0, .48, min(left, start)), bow = smooth(0, .85, -min(left, start));
-        const door = smooth(0, 1.57, max(-start, -left - 1.18)), size = height * mix(c.start || 1, 1, min(t * 2.5, 1));
-        const yaw = PI - atan2(dx, abs(dy) + len * .38) * smooth(0, 1.4, left);
-        const x = mix(a[0], b[0], f-i), face = atan2((mode.ring.cx - x) * ar, max(.06, mode.ring.cy - a[1]));
-        walkers.push([x, mix(a[1], b[1], f-i) - door * size * .19,
-          c.d, size, yaw + atan2(sin(face - yaw), cos(face - yaw)) * state.turn, t * c.length / (height * .56), 1 - door, ar, dy / len, bow, walk * (1 - state.turn), dx / len]);
-      }
+      const walkers = pilgrims.walk(caveStates, mode, state.turn);
       state.monkCount = walkers.length;
       walkers.sort((a, b) => a[2] - b[2]);
       if (walkers.length) {
@@ -625,10 +572,13 @@ void main(){
       const dbg = gl.getExtension('WEBGL_debug_renderer_info');
       if (SOFT.test(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return stop();
       on(canvas, 'webglcontextlost', () => stop(true));
+      await import('/prayer-walk.js?v=20261230-8');
+      if (signal.aborted) return;
+      pilgrims = window.scPrayerWalk(HEAD, COVER, smooth, mix, clamp);
       const [json, monk, plants] = await Promise.all([
-        get(stage.dataset.valleyData + '?v=6', 'json'), get('/media/prayer/monk.bin', 'arrayBuffer'),
+        get(stage.dataset.valleyData + '?v=8', 'json'), get('/media/prayer/monk.bin', 'arrayBuffer'),
         picture('/media/prayer/valley-plants.webp', true),
-        programs({ bg: BG, shad: SHAD, monk: MONK, fol: FOL, motes: window.scWellMotes(HEAD, COVER) })
+        programs({ bg: BG, shad: pilgrims.shad, monk: pilgrims.monk, fol: FOL, motes: window.scWellMotes(HEAD, COVER) })
       ]);
       if (signal.aborted) return;
       data = json; monkMesh = parseMonk(monk); setupGL();
