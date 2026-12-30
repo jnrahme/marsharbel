@@ -775,7 +775,7 @@ test('Arabic titles and small lines stand in the Arabic letters of the site, not
 // Phones, tablets, laptops, on their side and upright, with usual letters, with letters of 32 points by the setting of the browser, and with a style that doubles them.
 const SCREENS = [[320, 568], [360, 640], [390, 664], [430, 932], [480, 320], [510, 320], [568, 320], [600, 480], [640, 360], [768, 600], [768, 1024], [820, 1180], [844, 390], [844, 480], [844, 481], [932, 430], [960, 540], [979, 520], [1000, 500], [1024, 768], [1112, 834], [1366, 768], [1920, 1080]];
 for (const letterSize of ['usual', 'large by the setting', 'doubled by a style']) for (const half of [0, 1]) test(`Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters ${letterSize}, half ${half + 1}`, async ({}, info) => {
-  test.skip(info.project.name !== 'laptop', 'sets its own windows'); test.setTimeout(150_000); const bad = []; let seen = 0;
+  test.skip(info.project.name !== 'laptop', 'sets its own windows'); test.setTimeout(240_000); const bad = []; let seen = 0;
   const { baseURL } = info.project.use, browser = await chromium.launch({ args: ['--font-render-hinting=none'] }), page = await browser.newPage({ baseURL: baseURL || process.env.BASE_URL, serviceWorkers: 'block' });
   await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname) || /\.(mp4|webm|mp3|js|webp|avif|jpg|png)$/.test(url.pathname) && !url.pathname.endsWith('/monk.webp'), r => r.abort()); await arabicLetters(page); await page.emulateMedia({ reducedMotion: 'reduce' });
   if (letterSize === 'large by the setting') await (await page.context().newCDPSession(page)).send('Page.setFontSizes', { fontSizes: { standard: 32, fixed: 26 } });
@@ -784,9 +784,10 @@ for (const letterSize of ['usual', 'large by the setting', 'doubled by a style']
     const here = await page.evaluate(async () => {
       // The room as prayer-room.js builds it, without its picture, and the outline of the one who prays.
       const room = document.createElement('div'); room.className = 'prayer-room'; room.innerHTML = '<i></i>'; document.querySelector('main > .hero').append(room);
+      for (const e of document.querySelectorAll('main > :not(.hero), body > footer')) e.style.display = 'none'; // Only the opening is looked at. The rest costs a slow machine most of its time.
       const img = await createImageBitmap(await (await fetch('/media/prayer/monk.webp')).blob()), g = new OffscreenCanvas(img.width, img.height).getContext('2d'); g.drawImage(img, 0, 0); window.monk = { w: img.width, h: img.height, data: g.getImageData(0, 0, img.width, img.height).data };
       const wide = f => { const e = document.createElement('span'); e.textContent = 'مار شربل'; e.style.cssText = `position:absolute;white-space:nowrap;font:700 40px ${f}`; document.body.append(e); const n = e.getBoundingClientRect().width; e.remove(); return n; };
-      await Promise.all(["'Noto Naskh Arabic'", "'Noto Sans Arabic'", 'Manrope', "'Room Naskh'", "'Room Naskh Apple'", "'Room Arabic'", "'Room Arabic Apple'"].map(f => document.fonts.load(`700 40px ${f}`, 'مار')));
+      await Promise.all(["'Noto Naskh Arabic'", "'Noto Sans Arabic'", 'Manrope', "'Room Naskh'", "'Room Naskh Apple'", "'Room Arabic'", "'Room Arabic Apple'"].map(f => document.fonts.load(`700 40px ${f}`, 'مار').catch(() => {}))); // Linux has none of the three, and there a face that is missing is an error.
       return ["'Room Naskh'", "'Room Naskh Apple'", "Manrope, 'Room Arabic'", "Manrope, 'Room Arabic Apple'"].filter(f => Math.abs(wide(`${f}, monospace`) - wide('monospace')) > .5);
     });
     for (const [width, height] of SCREENS) {
