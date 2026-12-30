@@ -424,12 +424,15 @@
              before the buttons move. Keep the letters inside the old gap at first. */
           if (start && !wide && el === brand && was[n].width < now.width) {
             name = brand.lastElementChild;
-            if (name) name.style.transform = 'scale(' + was[n].width / now.width + ')';
+            if (name) {
+              name.style.transition = 'none';
+              name.style.transform = 'scale(' + was[n].width / now.width + ')';
+            }
           }
         });
         void bar.offsetWidth;
         all.forEach(function (el) { el.style.transition = el.style.transform = ''; });
-        if (name) name.style.transform = '';
+        if (name) name.style.transition = name.style.transform = '';
       }
       /* In the store the bar stays, with the tote in it. There the names of the rooms leave on the way down. */
       var stays = document.body.matches('.store-page');

@@ -150,6 +150,9 @@ NOT_COLORS = {'.86,1.12,.34', '0.,1.6,0.', '0.,.34,0.', '.34,.69,.635', '.6,1.8,
 def css_problems(text):
     bare = re.sub(r'/\*.*?\*/|"[^"]*"|\'[^\']*\'', ' ', text, flags=re.S).lower()
     found = ['uses a backslash, which can disguise a name'] if '\\' in bare else []
+    # The two compatibility checks wrap rules for older browsers. Check their full
+    # contents as usual and keep rejecting selector() in any other position.
+    bare = re.sub(r'@supports not selector\((?:&|:nth-child\(1 of a\))\)\s*\{', '@supports {', bare)
     for name in set(re.findall(r'([a-z][a-z0-9-]*)\(', bare)) - CSS_FUNCTIONS:
         found.append(f'uses {name}(), which this guard does not know')
     for value in re.findall(r'rgba?\(([^)]*)\)', bare):
