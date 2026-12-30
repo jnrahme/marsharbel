@@ -48,7 +48,7 @@
       ...(v.sku && !/\s/.test(v.sku) && { sku: v.sku }), ...(v.sized && { size: v.size }),
       offers: {
         '@type': types.offer, url: variants.length > 1 ? `${address}?variant=${v.id}` : address, price: v.price.toFixed(2), priceCurrency: v.currency,
-        availability: `https://schema.org/${v.open ? 'InStock' : 'OutOfStock'}`, itemCondition: 'https://schema.org/NewCondition',
+        availability: 'https://schema.org/' + (v.open ? 'InStock' : 'OutOfStock'), itemCondition: 'https://schema.org/NewCondition',
         seller: { '@type': types.seller, name: 'marsharbel.com', url: 'https://marsharbel.com/' }
       }
     });
