@@ -2564,6 +2564,35 @@ test('a turn during the blessing whose file never answers ends in the finished b
   expect(await page.evaluate(() => window.__VALLEY_STATE__.well)).toBeGreaterThanOrEqual(10);
 });
 
+test('who leaves the water while a turn waits for its file comes back to the finished blessing, not to a held frame', async ({ page }, info) => {
+  const phone = info.project.name === 'phone', [width, height] = phone ? [390, 844] : [768, 1024];
+  await page.setViewportSize({ width, height });
+  await waitingWell(page);
+  await page.evaluate(() => card.step(1250));
+  const stage = page.locator('.pv-stage'), ring = page.locator('.pv-pool');
+  const file = '**/' + (phone ? 'valley-wide-rim.webp' : 'valley-wide-depth.webp');
+  let release;
+  const gate = new Promise(done => { release = done; });
+  await page.route(file, async r => { await gate; await r.continue(); });
+  const asked = page.waitForRequest(file);
+  try {
+    await page.setViewportSize({ width: height, height: width });
+    await asked;
+    await expect(stage).toHaveClass(/is-held/);
+    await ring.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await expect(ring).toBeInViewport({ ratio: .5 });
+    await page.evaluate(() => scrollTo({ top: 2150, behavior: 'instant' }));
+    await expect(ring).not.toBeInViewport();
+    await page.waitForTimeout(150);
+    await ring.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await expect(stage).toHaveAttribute('data-well', 'peace');
+    await expect(stage).not.toHaveClass(/is-live|is-held/);
+    await expect(page.locator('.pv-verse')).toBeVisible();
+    await expect(page.locator('.pv-still-saint')).toBeVisible();
+    await visibleSaint(page);
+  } finally { release(); }
+});
+
 test('midnight clears the painted frame even before the next draw or the next photograph', async ({ context }, info) => {
   test.skip(info.project.name !== 'laptop', 'sets its own portrait and landscape windows');
   test.setTimeout(90000);

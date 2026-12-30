@@ -530,3 +530,65 @@ for (const [width, height] of [[820, 1180], [820, 1170], [768, 1130]]) test('the
     expect(at.rim, from + ' stones').toBeLessThanOrEqual(at.high);
   }
 });
+
+// The first request hangs, the second is refused. Each keeps its own time, so a third one is asked.
+for (const what of ['the words of Amen', 'the portrait']) test('a request without an answer and a refused one do not lose ' + what, async ({ page }) => {
+  await page.clock.install();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const words = what.includes('Amen'), file = words ? '**/locales/en/prayer-well.json*' : '**/charbel-resting.webp*', asked = [];
+  let release;
+  const gate = new Promise(done => { release = done; });
+  await page.route(file, async r => {
+    const query = new URL(r.request().url()).search;
+    asked.push(query);
+    if (!query) { await gate; return r.abort(); }
+    return query === '?retry=1' ? r.fulfill({ status: 503, body: '' }) : r.continue();
+  });
+  try {
+    await page.goto('/saint-charbel-prayer-for-healing', { waitUntil: 'domcontentloaded' });
+    if (!words) await (await amen(page)).click();
+    await expect.poll(() => asked.length).toBe(1);
+    await page.waitForTimeout(80);
+    await page.clock.fastForward(8100);
+    await expect.poll(() => asked.length).toBe(2);
+    await page.waitForTimeout(80);
+    await page.clock.fastForward(3100);
+    await expect.poll(() => asked.join()).toBe(',?retry=1,?retry=2');
+    if (words) await expect(labels(page)).toHaveCount(3);
+    else {
+      await expect(page.locator('.pv-still-saint')).toBeVisible();
+      expect(await page.locator('.pv-still-saint').evaluate(img => img.naturalWidth)).toBe(512);
+    }
+    // Nobody is asked again once the answer is there.
+    await page.clock.fastForward(30000);
+    await page.waitForTimeout(100);
+    expect(asked).toHaveLength(3);
+  } finally { release(); }
+});
+
+for (const [width, height] of [[750, 340], [820, 1180], [390, 844]]) test('a late font of the title does not move the well after the arrival: ' + width + ' x ' + height, async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sets its own window');
+  await page.setViewportSize({ width, height });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  let release;
+  const gate = new Promise(done => { release = done; });
+  await page.route('**/*.woff2*', async r => {
+    if (!page.url().includes('/prayer-library')) return r.abort();
+    await gate;
+    return r.continue();
+  });
+  await page.goto('/saint-charbel-prayer-for-healing');
+  // The held font also holds the load event, and with it every wait for a finished page.
+  const link = await amen(page);
+  await link.evaluate(el => { setTimeout(() => el.click(), 0); });
+  await page.waitForURL('**/prayer-library#blessing', { waitUntil: 'commit' });
+  await expect(page.locator('.pv-still-saint')).toBeVisible();
+  await page.waitForTimeout(250);
+  const at = () => page.evaluate(() => ({ rim: document.querySelector('.pv-still-rim').getBoundingClientRect().top, title: document.querySelector('.pv-head h1').offsetHeight }));
+  const before = await at();
+  release();
+  await expect.poll(() => page.evaluate(() => document.fonts.status)).toBe('loaded');
+  if (width !== 390) await expect.poll(async () => (await at()).title, { message: 'the title changes with its font' }).not.toBe(before.title);
+  await page.waitForTimeout(200);
+  expect(Math.abs((await at()).rim - before.rim)).toBeLessThan(2);
+});

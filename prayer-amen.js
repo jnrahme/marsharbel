@@ -11,22 +11,31 @@
   const loaded = new Promise(resolve => { style.onload = style.onerror = resolve; });
   document.head.append(style);
   // Native buttons still work without their stylesheet. A lost or stuck
-  // catalog gets three more requests, keeping the first response eligible.
+  // catalog gets three more requests, each after its own eight seconds or
+  // failure. The first good answer wins, whichever request it belongs to.
   async function read(suffix) {
     const catalog = await fetch('/locales/en/prayer-well.json' + suffix);
     if (catalog.ok) return catalog.json();
     throw new Error();
   }
-  let timer;
-  const late = new Promise(resolve => { timer = setTimeout(resolve, 8000); });
-  const first = read('');
-  let words = await Promise.race([first, late]).catch(() => {});
-  for (let n = 1; !words && n < 4; n++) {
-    words = await Promise.any([first, read('?retry=' + n)])
-      .catch(() => new Promise(done => setTimeout(done, 1500 * n)));
-  }
+  const late = new Promise(resolve => { setTimeout(resolve, 8000); });
+  const words = await new Promise(resolve => {
+    let n = 0, timer;
+    (function ask() {
+      const turn = n++;
+      timer = turn < 3 && setTimeout(ask, 8000);
+      read(turn ? '?retry=' + turn : '').then(answer => {
+        n = 4;
+        clearTimeout(timer);
+        resolve(answer);
+      }, () => {
+        if (n > 3 || turn < n - 1) return;
+        clearTimeout(timer);
+        timer = setTimeout(ask, 1500 * n);
+      });
+    })();
+  });
   await Promise.race([loaded, late]);
-  clearTimeout(timer);
   if (!words?.['well.amen'] || !words['well.return'] || !words['well.back']) return;
   let replies;
   function answer() {

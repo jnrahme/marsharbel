@@ -21,25 +21,33 @@ window.scPrayerWell = (stage, wake) => {
     prayer.seen = true;
     save(prayer);
   }
-  // Whole or not at all. A lost or stuck file is asked for again.
-  async function stillFigure() {
+  // Whole or not at all. A lost or stuck file is asked for three more times,
+  // each after its own eight seconds or failure, and the first good one wins.
+  function stillFigure() {
     if (still) return;
-    const mine = still = { remove() {} }, pause = ms => new Promise(done => setTimeout(done, ms));
-    const load = query => {
-      const image = new Image(512, 768);
+    const mine = still = { remove() {} };
+    let n = 0, lost = 0, timer;
+    (function ask() {
+      const turn = n++, image = new Image(512, 768);
+      if (still !== mine) return;
+      timer = turn < 3 && setTimeout(ask, 8000);
       image.className = 'pv-still-saint';
       image.alt = '';
-      image.src = '/media/prayer/charbel-resting.webp' + query;
-      return image.decode().then(() => image);
-    };
-    const first = load('');
-    let image = await Promise.race([first, pause(8000)]).catch(() => {});
-    for (let n = 1; !image && still === mine && n < 4; n++) {
-      image = await Promise.any([first, load('?retry=' + n)]).catch(() => pause(1500 * n));
-    }
-    if (still !== mine) return;
-    still = image || null;
-    if (image) pool.after(image);
+      image.src = '/media/prayer/charbel-resting.webp' + (turn ? '?retry=' + turn : '');
+      image.decode().then(() => {
+        if (still !== mine) return;
+        clearTimeout(timer);
+        still = image;
+        pool.after(image);
+      }, () => {
+        if (still !== mine) return;
+        if (++lost > 3) still = null;
+        else if (n < 4 && turn === n - 1) {
+          clearTimeout(timer);
+          timer = setTimeout(ask, 1500 * n);
+        }
+      });
+    })();
   }
   const announce = document.createElement('span');
   announce.className = 'pv-announcement';
@@ -107,6 +115,7 @@ window.scPrayerWell = (stage, wake) => {
   function finish() {
     cancelWait();
     if (!prayer) return;
+    stage.classList.remove('is-held');
     fade?.cancel();
     remember();
     letters(0);
@@ -237,9 +246,10 @@ window.scPrayerWell = (stage, wake) => {
     const bar = header?.getBoundingClientRect().bottom;
     if (dy > 0 && dy < bar && top - bar > innerHeight / 3) dy = bar;
     if (!dy) return;
-    // A late font shortens the title. The page stays all the same.
+    // A late font shortens the title. Over the picture that moves nothing,
+    // and the browser must not make up for it.
     const { style } = document.body;
-    style.overflowAnchor = 'none';
+    if (getComputedStyle(stage.querySelector('.pv-head')).position === 'absolute') style.overflowAnchor = 'none';
     setTimeout(() => { style.overflowAnchor = ''; }, 3000);
     window.scrollBy({ top: dy, behavior: 'instant' });
   }

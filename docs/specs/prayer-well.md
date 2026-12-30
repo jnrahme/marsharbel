@@ -30,7 +30,7 @@ The library checks the date and the known cave paths on load, on returning to a 
 
 The link after Amen brings the stones into view once on a fresh arrival. A return through history keeps the reader’s position. If the ring is visible and the scene loads nothing further for eight seconds, the finished still and verse appear. Later files can restore movement and offer replay without automatically repeating the blessing. The same eight seconds hold when a turn of the device during the blessing has to wait for its files. The arrival never stops with half a header: it leaves whole when there is room for the figure.
 
-What a broken line may lose once comes again. The words of the Amen button and the resting portrait are asked for up to three more times, and the first answer may still win. The portrait enters the page only when it is complete, so nobody meets a broken picture at the well.
+What a broken line may lose once comes again. The words of the Amen button and the resting portrait are asked for up to three more times, each time after a failure or after eight seconds without an answer, and the first good answer wins, whichever request it belongs to. The portrait enters the page only when it is complete, so nobody meets a broken picture at the well.
 
 The public privacy page lists language, moderator and cache data. It does not explicitly describe this temporary prayer record or the tab message. The privacy text is unchanged. Review that gap and the new Arabic lines before publication.
 
@@ -56,7 +56,7 @@ On arrival the verse and replay control reserve their final space before the fir
 
 A new completion starts a new moment. A repeat visit on the same day opens on the peaceful end. Replay keeps the verse and keyboard focus. Scrolling away during the moment completes it. A stopped renderer, reduced motion, forced colors, data saving or missing WebGL gives the appropriate still and no replay animation. With scripting disabled the well stays empty and the verse is plain text below the caves. Printing omits the artwork.
 
-Notes that the script only hints at: the plate and its depth map use photograph coordinates, and the pool is an ellipse fitted inside the bottom course of stones, behind the front rim, with one projection for the rock and the leaf cutouts. A suspended tab or an unfinished rotation can keep the last painted frame for as long as it likes, so only a fresh draw may reveal the canvas again. While the page places itself on arrival, `overflow-anchor` is off for three seconds: the web font shortens the title from three lines to two, and browsers would move the page by up to twenty pixels to make up for it.
+Notes that the script only hints at: the plate and its depth map use photograph coordinates, and the pool is an ellipse fitted inside the bottom course of stones, behind the front rim, with one projection for the rock and the leaf cutouts. A suspended tab or an unfinished rotation can keep the last painted frame for as long as it likes, so only a fresh draw may reveal the canvas again. While the page places itself on arrival and the title stands over the picture, `overflow-anchor` is off for three seconds (where the title stands above the picture the browser rightly makes up for it): the web font shortens the title from three lines to two, and browsers would move the page by up to twenty pixels to make up for it.
 
 ## Arabic source check
 
