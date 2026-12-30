@@ -41,7 +41,7 @@ const numbers = { TEXTURE_2D:3553, TEXTURE0:33984, TEXTURE2:33986, RGBA:6408, RE
   RENDERER:7937, UNMASKED_RENDERER_WEBGL:37446, COMPLETION_STATUS_KHR:37297 };
 // Shaders: comments and needless spaces go, long names become letters that are free there. The first line keeps its end.
 const letters = { rise:'P', soft:'M', white:'s2', cloud:'b2', strip:'p2', photo:'c2', fire:'V', near:'ee', turn:'T', blur:'C', wide:'W', shade:'j', page:'Z', light:'e1', deep:'p1', hill:'e2',
-  air:'cc', ray:'X', top:'S', far:'f1', low:'r2', fine:'B', halo:'Y', here:'g0', glow:'ll',
+  air:'cc', ray:'X', top:'S', far:'f1', low:'r2', fine:'B', halo:'Y', here:'g0', pane:'h0', glow:'ll',
   uAll:'K', uFit:'K[0]', uLens:'K[1]', uLamp:'K[2]', uGlow:'K[3]', uGo:'K[3].w', uT:'K[4].x', uMix:'K[4].y', uFar:'K[4].z', uLod:'K[4].w', uOpen:'K[5].x', uBox:'K[5].zw',
   uAir:'K[6].rgb', uMist:'K[6].w', uBank:'K[7].rgb', uLight:'K[7].w', uPage:'K[8].rgb', uStars:'K[8].w' };
 function free(text) {

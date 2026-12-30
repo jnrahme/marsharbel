@@ -132,10 +132,10 @@
   const LENS = { wide:[1920, 860, 1.3737, .585], tall:[1000, 1180, 2.1657, .5] };
   // Mist in the gorge and how much of it; cloud beside the valley, and the light of the lanterns; cloud beside the page, and stars.
   const HOURS = {
-    dawn:['#f0c79a', .75, '#dda983', .8, '#f3d9b6', 0],
-    day:['#dfe6ea', .3, '#c6d1d9', .7, '#f1ebe0', 0],
-    evening:['#a99bb4', .7, '#a68fa6', .9, '#ecc8b2', 0],
-    night:['#5f7396', .6, '#56617f', 1, '#b8a3a5', 1]
+    dawn:['#f0c79a', .75, '#dda983', 1, '#f3d9b6', 0],
+    day:['#dfe6ea', .3, '#c6d1d9', 1.3, '#f1ebe0', 0],
+    evening:['#a99bb4', .7, '#a68fa6', 1, '#ecc8b2', 0],
+    night:['#5f7396', .6, '#56617f', 1, '#a5a9b4', 1]
   };
   for (const name in HOURS) HOURS[name] = HOURS[name].flatMap(v => v.length ? [1,3,5].map(i => (parseInt(v.slice(i, i + 2), 16) / 255) ** 2.2) : v);
   // Seconds: down through the cloud, up the path, and until the chapel is bright.
@@ -157,7 +157,9 @@ vec2 soft(vec2 p){return textureLod(uN,p,0.).rg-.5;}
 vec2 white(vec2 p){return texelFetch(uN,ivec2(p)&255,0).ba;}
 float cloud(vec2 p){return soft(p*.2).r+.42*soft(p*.67).g+.2*soft(p*1.9).r;}
 vec3 photo(vec2 u,float lod){vec3 a=textureLod(uA,u,lod).rgb;if(uMix>0.)a=mix(a,textureLod(uB,u,lod).rgb,uMix);return pow(a,vec3(2.2));}
-vec3 fire(float l){return 1.-exp(-l*vec3(1.,.41,.11));}
+// What the lanterns add, measured on pictures that the 3D scene has lit itself (evening and night, 120,000 points): the square of
+// the field, orange where it is weak, pale where it is strong.
+vec3 fire(float l){return l*vec3(.72,.31+.13*l,.08+.17*l)/(1.+.25*l);}
 // Light in the air. Its turn is the turn of the lanterns that shine there, by their strength.
 float glow(vec4 h){float l=max(0.,h.g-.07);return l*l*rise(-.01,.03,uGo-h.b/max(h.g,.004));}
 void main(){
@@ -189,12 +191,14 @@ void main(){
   }
   // The light of a lantern lies on stones and grass when its turn has come, and glows in the air around it.
   // The field is half as fine as the picture. What is missing comes from the grain of the picture itself.
-  float wide=mix(.16,.03,rise(0.,.45,D.g)),l=max(0.,D.g-.08),fine=dot(here,vec3(1.))/dot(photo(u,uLod+1.7)+.0004,vec3(1.));
-  l*=l*(.65+1.8*pow(D.g,6.))*rise(turn-wide*.3,turn+wide,uGo)*(1.+.3*soft(vec2(turn*9.,uT*.3)).r)*clamp(fine,.55,1.8);
+  float wide=mix(.16,.03,rise(0.,.45,D.g)),l=D.g*D.g,pane=rise(.86,1.,D.g),fine=dot(here,vec3(1.))/dot(photo(u,uLod+1.7)+.0004,vec3(1.));
+  // The panes of the lanterns are dark glass in the dark picture and white in the light.
+  l+=pane*rise(1.1,.6,fine)*3.;
+  l*=rise(turn-wide*.3,turn+wide,uGo)*(1.+.3*soft(vec2(turn*9.,uT*.3)).r)*clamp(fine,.55,1.8);
   vec4 b=textureLod(uD,u,1.6),h=vec4(0.);
   for(int n=0;n<4;n++)h+=.25*textureLod(uD,u+(vec2(n&1,n>>1)-.5)*16./uLens.xy,3.);
   float halo=glow(h);
-  l+=glow(b)*.35+halo*.45;
+  l+=glow(b)*.12+halo*.3;
   c+=fire(l*uLight)*(1.-c);
   // The walking lamp and the ground under it. uGlow: strength, ring of the margin, ground.
   vec2 d=p-uLamp.xy,t=d*vec2(1.,2.7)/uLamp.z;
@@ -212,7 +216,7 @@ void main(){
       +uOpen*(8.+9.*soft(p/R*.25).r); // While it opens, the cloud parts in many places.
     // What hangs low has the light of the valley, what is high the light of the page.
     float page=max(max(rise(.28,.09,v.y),rise(.9,.96,v.y)),rise(0.,.2,uOpen));
-    c=mix(c,mix(mix(blur,uBank,.65),uPage,rise(.2,.9,k)*mix(.45,1.,page))*shade+fire(halo*uLight*.6),rise(-.25,.6,k));
+    c=mix(c,mix(mix(blur,uBank,.65),uPage,rise(.2,.9,k)*mix(.45,1.,page))*shade+halo*uLight*vec3(.5,.31,.15),rise(-.25,.6,k)); // Mist is white: it shows the light as it is, not as the ground does.
     A=1.-rise(.5,1.6,k)*page;
   }
   o=vec4((pow(clamp(c,0.,1.),vec3(1./2.2))+(white(gl_FragCoord.xy).x-.5)/255.)*A,A);
