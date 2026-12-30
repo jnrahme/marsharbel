@@ -41,8 +41,13 @@ float shade(vec3 p,float soft,float lift){
 in vec2 q;uniform sampler2D uCut;uniform vec4 uPose,uSway;uniform float uSide;out vec2 vq;out vec3 vp,vn;out float vb;
 vec3 cloth(vec2 q){
   float g=1.-textureLod(uCut,q,1.).g,X=(q.x-.5)*uSide,low=smoothstep(.12,1.,q.y);
-  float fold=(sin(X*31.+uPose.w)+.7*sin(X*19.-uPose.w*1.7+q.y*2.6)+.4*sin(X*52.+uPose.w*2.3))*uSway.z*low*low;
+  // The hook changes direction before the hem. The fold follows the twist down
+  // each side of the garment and dies towards the neck.
+  float twist=uPose.y-uPose.z,drag=uSway.y-uSway.x;
+  float phase=(twist*1.8+drag*5.)*(.3+low);
+  float fold=(sin(X*31.+uPose.w+phase)+.7*sin(X*19.-uPose.w*1.7+q.y*2.6-phase*.6)+.4*sin(X*52.+uPose.w*2.3+phase))*uSway.z*low*low;
   vec3 p=vec3(X,-(${DROP}+q.y),uSide*(uSway.w*(1.-g*g)-.0032)+fold);
+  p.y+=low*low*(abs(fold)*.35+twist*twist*X*X*.12);
   float t=mix(uPose.y,uPose.z,clamp(pow(q.y,1.25)+.45*abs(X),0.,1.15));
   p=vec3(p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t));
   float h=-p.y/1.05,a=mix(uSway.x,uSway.y,max(h*h,smoothstep(.24,.42,abs(X))*.8));
@@ -56,7 +61,7 @@ in vec2 vq;in vec3 vp,vn;in float vb;uniform sampler2D uCut,uPhoto;uniform vec4 
 void main(){
   float k=texture(uCut,vq).r;
   if(uCast>.5){if(k<.5)discard;o=vec4(1);return;}
-  float a=clamp((k-.74)/max(fwidth(k),.02)+.5,0.,1.);if(a<.03)discard;
+  if(k<.74)discard;
   vec3 c=texture(uPhoto,vq,-.6).rgb,n=normalize(vn);c=clamp((c-(1.-k))/max(k,.25),0.,1.);
   if(uBare>.5)c=textureLod(uPhoto,vec2(.5,.82),4.).rgb;
   vec3 eye=normalize(vec3(-vp.x,${EYE}-vp.y,${FAR}-vp.z));
@@ -68,7 +73,12 @@ void main(){
   c*=mix(mix(.50,1.,smoothstep(-.34,.06,vp.z)),1.,uTone.x);
   float rim=pow(1.-clamp(dot(n,eye),0.,1.),2.6);
   c+=vec3(1.,.74,.52)*(rim*(.07+.12*sh)*smoothstep(1.05,.5,vb)+mix(.036,.010,uTone.x))*uTone.y;
-  o=vec4(c*uTone.z,a);
+  // Raking light on the cloth as an angled sleeve passes the window.
+  float grazing=1.-clamp(dot(n,eye),0.,1.);
+  float sleeve=smoothstep(.09,.34,abs(vq.x-.5))*smoothstep(.08,.4,vq.y);
+  float nap=pow(grazing,1.5)*max(0.,dot(n,uL))*(.22+.78*sleeve);
+  c+=vec3(1.,.87,.70)*nap*sh*.20;
+  o=vec4(c*uTone.z,1);
 }`];
   // uAt place, yaw, lean, drop | uKind 0 brass, 1 cedar | uRun moves the grain with the rack
   const SOLID = [VIEW + `
@@ -106,6 +116,8 @@ void main(){
   for(int i=-1;i<2;i++){vec2 r=vec2(p.x-float(i)*1.5,p.y);win+=pane(r-vec2(-.40,0),.17,1.16,b)+pane(r,.17,1.36,b)+pane(r-vec2(.40,0),.17,1.16,b);}
   float sh=texture(uSoft,vec2(w.x/uHalf,(w.y+.72)/1.02)*.5+.5).r;
   base+=vec3(.40,.225,.11)*win*(.12+.42*glow)*mix(.3,1.,sh);
+  float haze=exp(-pow(abs(w.x+.44*w.y-.04),2.)*5.);
+  base+=vec3(.046,.031,.015)*haze*glow*(.32+.68*sh);
   base*=mix(vec3(.38,.33,.31),vec3(1),sh);
   float edge=smoothstep(0.,.2,s.y)*smoothstep(1.,.66,s.y);
   base=mix(mix(vec3(.098,.078,.070),vec3(.09,.071,.051),smoothstep(.7,1.,s.y)),base,edge);
@@ -318,7 +330,10 @@ void main(){
     gl.bindTexture(gl.TEXTURE_2D, soft[1].tex); gl.enable(gl.DEPTH_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, T.grain); gl.clearColor(.098, .078, .07, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const k = 1 - WALL / FAR, eye = railY - EYE * unit; // The wall, as far as the eye sees it.
     put(P.wall, { uL: L, uHalf: half + .75, uPlane: [box.width / 2 / unit * k, EYE + eye / unit * k, box.height / unit * k, 0] }); draw(M.wall);
-    gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); cloths(false); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.depthRange(.9, 1); solids(false); gl.depthRange(0, 1);
+    // Keep the cut fabric opaque. On some WebGL backends coverage or blending
+    // leaves only the hangers. The larger drawing buffer smooths the silhouette.
+    cloths(false);
+    gl.depthRange(.9, 1); solids(false); gl.depthRange(0, 1);
   }
   function frame(t) {
     raf = 0; if (dead || !seen_ || document.hidden || !ready) { last = 0; return; }
