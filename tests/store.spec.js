@@ -1195,11 +1195,17 @@ test('the new clothing shares six designs without changing the tote', async ({ p
   await expect(image).toHaveAttribute('src', './media/store/collection/crew-charbel-front.webp');
   await expect(adult.locator('.collection-flip')).toBeHidden();
   await expect(adult.locator('select option')).toHaveCount(6);
+  const loaded = design => expect.poll(() => adult.evaluate((e, pattern) => {
+    const rack = e.wardrobe;
+    if (!rack) return true;
+    return rack.state.items.every(([kind, key, , , , , sides]) =>
+      key === kind + '/' + pattern && sides[0] && (!['pants', 'high-neck'].includes(kind) || sides[1]));
+  }, design), { timeout: 12000 }).toBe(true);
+  await loaded('charbel');
   const views = new Set();
   page.on('request', request => {
     const url = request.url();
-    // The first design may still be loading on the rack when the visitor changes it.
-    if (/\/media\/store\/collection\/(denim|crew|high-neck|pants|caps)-(?!charbel-)/.test(url)) views.add(url);
+    if (/\/media\/store\/collection\/(denim|crew|high-neck|pants|caps)-/.test(url)) views.add(url);
   });
   for (const [piece, side] of [['crew', 'front'], ['denim', 'back'], ['high-neck', 'back'], ['pants', 'front'], ['caps', 'front']]) {
     await adult.locator('button[data-piece="' + piece + '"]').click();
@@ -1213,6 +1219,9 @@ test('the new clothing shares six designs without changing the tote', async ({ p
       await expect(image).toHaveAttribute('data-view', 'front');
     }
   }
+  await loaded('still');
+  const bytes = [...views].reduce((sum,url) => sum + fs.statSync(path.join(ROOT, new URL(url).pathname)).size, 0);
+  console.log('adult photographs', views.size, 'unique file bytes', bytes);
   expect(views.size, 'all six adult photographs requested').toBeGreaterThanOrEqual(6);
   expect(views.size, 'changing pieces does not preload the whole collection').toBeLessThan(12);
   await expect(adult.locator('a, form, [data-handle], [data-preview]')).toHaveCount(0);
