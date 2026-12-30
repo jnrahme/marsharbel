@@ -2068,8 +2068,8 @@ const liveBook = page => page.addInitScript(() => {
     const name = garden ? 'kids' : 'clothing', book = window.told[name] = { count, wear: {}, faces: {}, lose: onLost, calls: 0 };
     setTimeout(onReady, 30); setInterval(onPaint, 50);
     return {
-      get front() { const w = book.wear[book.chosen] || [, '', []]; return { key: w[1], sides: w[2], stands: true }; }, fill(i, img, key) { if (img && book.wear[i]?.[1] === key) book.wear[i][2][1] = true; }, missing(keys) { book.missing = keys; },
-      size(box, frame, words) { Object.assign(book, { box, frame, words }); }, wear(i, kind, photos, { key, twirl }) { book.calls++; book.wear[i] = [kind, key, photos.map(p => !!p), twirl]; },
+      get front() { const w = book.wear[book.chosen] || [, '', []]; return { key: w[1], sides: w[2], stands: true, aligned: true }; }, fill(i, img, key) { if (img && book.wear[i]?.[1] === key) book.wear[i][2][1] = true; }, missing(keys) { book.missing = keys; },
+      size(box, frame, words) { Object.assign(book, { box, frame, words }); }, wear(i, kind, photos, { key, twirl }) { book.calls++; book.wear[i] = [kind, key, photos.map((p, j) => !!p || (book.wear[i]?.[1] === key && book.wear[i][2][j])), twirl]; },
       choose(i) { book.chosen = i; }, face(i, back) { book.faces[i] = back; }, near(z) { book.near = z; }, enter() { book.entered = true; }, look(on) { book.seen = on; }, push() { book.pushed = true; }, touch() {}, redraw() {}, destroy() {}
     };
   };

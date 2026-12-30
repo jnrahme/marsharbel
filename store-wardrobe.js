@@ -559,12 +559,18 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
 
     // ---- The clothes: photographs, nets
     const nets = {};
-    function wear(g, kind, photos, { key, twirl }) { // photos: [seen from the front of the stand, seen from behind] as bitmaps; either may be missing.
+    function wear(g, kind, photos, { key, twirl, single }) { // photos: [seen from the front of the stand, seen from behind] as bitmaps; either may be missing.
       const old = g.kind && !g.gone && (g.kind === kind || kind !== 'caps' && g.kind !== 'caps') && g.art.some(Boolean), main = photos.find(Boolean);
-      if (!main) return; g.gone = false;
+      if (!main) return;
+      const slot = g.next || g;
+      if (slot.key === key && !g.gone) {
+        photos.forEach((img, j) => { if (img) { slot.art[j] ||= texture(0, img); img.close?.(); } });
+        return wake(1.5);
+      }
+      g.gone = false;
       if (g.next) { scrap(g.next); g.next = null; } // Chosen again before the last one came round.
       if (kind !== 'caps' && !nets[kind]) { const d = outline(main), n = nets[kind] = pattern(kind, d, coarse); n.edge = texture(1, Uint8Array.from(smooth(smooth(d)), v => clamp(v / (.043 * FINE), 0, 1) * 255), { inner: gl.R8, form: gl.RED, w: FINE, h: FINE, mips: false }); n.hit = d; }
-      const next = { kind, key, art: photos.map(img => img && texture(0, img)), bare: tone(main, kind === 'caps') };
+      const next = { kind, key, single, art: photos.map(img => img && texture(0, img)), bare: tone(main, kind === 'caps') };
       if (!old || !twirl || still()) { drop(g); Object.assign(g, next); fit(g); g.lift = still() ? 1 : 0; }
       else { g.next = next; if (kind === 'caps') { drop(g, true); g.past = g.art[0]; g.art = next.art; g.bare = next.bare; g.key = key; g.next = null; g.sweep = .001; g.hopV = 1.5; g.nodV = 3; } else { g.spun = g.spin; g.goal = (g.goal ?? round(g.spin / PI) * PI) + 2 * PI; } }
       photos.forEach(img => img?.close?.()); wake(1.5);
@@ -655,7 +661,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     const X_ = unit(cross([0, 1, 0], L)), Y_ = cross(L, X_), HALF = garden ? [1.45, 1.15, 2.6] : [1.35, 1.05, 2.4], MID = garden ? [0, -.30, -.70] : [0, -.42, -.55];
     const lightRows = { uLx: [...X_.map(v => v / HALF[0]), -dot(X_, MID) / HALF[0]], uLy: [...Y_.map(v => v / HALF[1]), -dot(Y_, MID) / HALF[1]], uLz: [...L.map(v => -v / HALF[2]), dot(L, MID) / HALF[2]] };
     const eye = cast_ => ({ ...lightRows, uCam: [cam.x, cam.y, cam.z, apart], uLens: [2 * F / box.width, 2 * F / box.height, 2 * (frame_.x + frame_.w / 2) / box.width - 1, 1 - 2 * (frame_.y + frame_.h / 2) / box.height], uL: L, uCast: cast_ ? 1 : 0, uTime: time, uSun: SUN, uSky: SKY, uGround: GROUND, uKeep: keep, uTitle: canvas.height * (1 - words.bottom / box.height), uMirror: 0 });
-    const shown = g => g.kind && g.art.some(Boolean) && g.lift > .02 && g.fade < .97;
+    const shown = g => g.kind && g.art[g.face] && (g.single || g.i === ahead() || g.art.every(Boolean)) && g.lift > .02 && g.fade < .97;
     function solids() {
       put(P.solid, { uAt: [0, 0, -RING, -turnAt * STEP + sway()], uBend: [0, 1, 0] }); draw(M.arms); draw(M.post); if (garden) draw(M.roof);
       items.forEach(g => { if (!shown(g) || g.kind === 'caps' || g.fade > .5) return; const k = KINDS[g.kind], at = [g.hx, g.hy, g.hz, g.yaw]; put(P.solid, { uAt: at, uBend: [g.lean, 1, 0] }); draw(M.hook); if (g.kind !== 'pants') put(P.solid, { uBend: [g.lean, 1, .012] }); draw(M[g.kind]); });
@@ -741,7 +747,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       size(b, f, w) { const first = !box; box = b; frame_ = f; words = w; aim(); if (first || still()) Object.assign(cam, go); wake(.5); if (ready) paint(); },
       wear: (i, ...a) => { wear(items[i], ...a); aim(); if (waits) Object.assign(cam, go); },
       choose(i, near_) { near = 0; want += bent(i - want); aim(); wake(2); },
-      face(i, back) { const g = items[i]; const to = back ? 1 : 0; if (g.face === to) return; g.face = to; if (g.goal !== undefined) g.goal += PI; else { g.goal = round(g.spin / PI) * PI + PI; } g.spun = g.spin; wake(2); },
+      face(i, back) { const g = items[i]; const to = back ? 1 : 0; if (g.face === to) return; g.face = to; if (!g.art.every(Boolean)) { g.spin = to * PI; g.spinV = 0; g.goal = undefined; hang(g); settle(g); } else if (g.goal !== undefined) g.goal += PI; else { g.goal = round(g.spin / PI) * PI + PI; } g.spun = g.spin; wake(2); },
       near(z, img, side) {
         if (detail && (!z || detail.img !== img)) { gl.deleteTexture(detail.tex); detail = null; }
         if (z && !detail && img.naturalWidth > MAX) {
@@ -773,7 +779,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       redraw() { wake(); }, paint, ready: null,
       destroy() { if (dead) return; dead = true; cancelAnimationFrame(raf); gl.getExtension('WEBGL_lose_context')?.loseContext(); onLost?.(); },
       missing(keys) { items.forEach((g, i) => { g.gone = !!g.kind && (g.next ?? g).key !== keys[i]; }); wake(1); }, // What was not chosen does not stay on the stand when its picture is late.
-      get front() { const g = items[ahead()]; return { key: g.key, sides: g.art.map(Boolean), stands: !g.next && !!shown(g) }; },
+      get front() { const g = items[ahead()]; return { key: g.art[g.face] ? g.key : '', sides: g.art.map(Boolean), stands: !g.next && !!shown(g), aligned: abs(turnAt - want) < .1 && cos(g.spin - g.face * PI) > .98 && g.fade < .1 }; },
       get state() { return { ready, fine, busy, turnAt, want, cam: { ...cam }, items: items.map(g => [g.kind, g.key, g.spin, g.lift, !!g.net, g.fade, g.art.map(Boolean), !!shown(g)]) }; }
     };
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead) { dead = true; cancelAnimationFrame(raf); onLost?.(); } });
@@ -798,7 +804,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       end.abort(); cancelAnimationFrame(resize); shown = false; asked++; clearTimeout(late); clearTimeout(gaps); watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo'); canvas.remove(); delete section.wardrobe; api?.destroy();
     }
     const side = (piece, pattern, view) => Number(views(piece, pattern)[1]?.view === view);
-    function right() { const { piece, pattern, view } = now(), g = api.front; return view === 'model' || g.key === `${piece}/${pattern}` && g.stands && g.sides[side(piece, pattern, view)]; }
+    function right() { const { piece, pattern, view } = now(), g = api.front; return view === 'model' || g.key === `${piece}/${pattern}` && g.stands && g.sides[side(piece, pattern, view)] && (!stage.classList.contains('is-enlarged') || g.aligned); }
     function check() { // The photograph of the page gives way only to a garment that shows what is chosen. A slow or missing picture brings the photograph back.
       if (!shown) return;
       // A frame can observe the new preference before the media change is delivered.
@@ -806,16 +812,18 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       if (right()) { clearTimeout(late); late = 0; section.classList.add('is-live'); } else late ||= setTimeout(() => { late = 0; if (shown && !right()) section.classList.remove('is-live'); }, 700);
     }
     const greet = () => { if (shown && inside && !met && was.piece) { met = true; api.enter(); } };
-    // A slot is installed as a pair, whichever side decodes first. Until then the page has the photograph.
+    // Each side arrives independently. Retry a failed side on the next choice.
     let jobs = [];
-    async function dress(i, piece, pattern, round) {
-      const images = await Promise.all(views(piece, pattern).map(v => picture(v.src))).catch(() => null);
-      if (round !== asked) return;
-      if (!images) { jobs[i] = null; return; }
-      const photos = await Promise.all(images.map(img => small(img).catch(() => null)));
-      if (round !== asked || photos.some(p => !p)) { photos.forEach(p => p?.close?.()); if (round === asked) jobs[i] = null; return; }
-      api.wear(i, piece, [photos[0], photos[1] || null], { key: `${piece}/${pattern}`, twirl: true });
-      if (now().piece === piece && now().pattern === pattern) { greet(); close(); check(); }
+    function dress(i, piece, pattern, round) {
+      const pair = views(piece, pattern), slot = jobs[i] ||= [];
+      async function load(src, j) {
+        let photo;
+        try { photo = await small(await picture(src)); } catch { slot[j] = null; return; }
+        if (round !== asked) { photo.close?.(); return; }
+        api.wear(i, piece, j ? [null, photo] : [photo, null], { key: piece + '/' + pattern, twirl: true, single: pair.length === 1 });
+        if (now().piece === piece && now().pattern === pattern) { greet(); close(); }
+      }
+      return Promise.all(pair.map(({ src }, j) => slot[j] ||= load(src, j)));
     }
     async function follow() {
       const { piece, pattern, view } = now(), here = garden ? designs.indexOf(pattern) : kinds.indexOf(piece), fresh = garden ? piece !== was.piece : pattern !== was.pattern, first = !was.piece;
@@ -828,15 +836,17 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       const round = asked, n = garden ? designs.length : kinds.length;
       for (let j = 0; j < n; j++) {
         const i = (here + (j % 2 ? 1 : -1) * Math.ceil(j / 2) + n) % n;
-        const job = jobs[i] ||= dress(i, garden ? piece : kinds[i], garden ? designs[i] : pattern, round);
+        const job = dress(i, garden ? piece : kinds[i], garden ? designs[i] : pattern, round);
         if (!fresh) return;
         await Promise.race([job, pause(first ? 60 : 90)]); if (round !== asked) return;
       }
     }
     function close() {
       const { piece, pattern, view } = now(), k = KINDS[piece]; if (view === 'model' || !stage.classList.contains('is-enlarged')) return api.near(0);
+      if (!right()) section.classList.remove('is-live');
       api.near((/always|love/.test(pattern) && (view === 'back' || piece === 'toddler') && k.medal) || k[view] || k.zoom, stage.querySelector('img'), side(piece, pattern, view));
     }
+    stage.addEventListener('load', close, { capture: true, signal: end.signal });
     const seen = new MutationObserver(l => { if (l.some(m => m.type === 'childList' && [...m.addedNodes].some(n => n.tagName === 'IMG'))) follow(); else close(); }); seen.observe(stage, { childList: true, attributes: true, attributeFilter: ['class'] });
     function fit() {
       const r = section.getBoundingClientRect(), s = stage.getBoundingClientRect();

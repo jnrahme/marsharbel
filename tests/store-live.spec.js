@@ -356,7 +356,10 @@ for (const late of ['front', 'back']) test(`a late baby ${late} installs both ph
   await section.locator('select').selectOption('still');
   await section.locator('.collection-flip').click();
   await expect.poll(() => completed.some(src => src.endsWith((late === 'front' ? 'back' : 'front') + '.webp'))).toBe(true);
-  expect(await seen(at)).not.toContain('baby/still');
+  if (late === 'front') {
+    await wears(at, 'baby/still', 1);
+    await expect(section).toHaveClass(/is-live/);
+  } else expect(await seen(at)).not.toContain('baby/still');
   release();
   await wears(at, 'baby/still', 1);
   await expect(section).toHaveClass(/is-live/);
@@ -899,3 +902,48 @@ test('a laptop with double type stacks both stands between the heading and choic
   }
   await at.end();
 });
+
+// Check the interval between changing a design and receiving either photograph.
+for (const input of ['click','keyboard','tap']) for (const late of ['front','back']) {
+  test(`zoom during a delayed ${late} never magnifies the last design by ${input}`, async ({}, info) => {
+    let release;
+    const hold = new Promise(resolve => { release = resolve; });
+    const at = await open(info, PHONE, 'high-neck-tee', { routes: {
+      ['**/high-neck-iron-' + late + '.webp']: async r => { await hold; await r.continue(); }
+    } });
+    try {
+      await wears(at, 'high-neck/charbel');
+      const { section, page } = at, zoom = section.locator('.collection-zoom');
+      await section.locator('.collection-stage').evaluate(e => e.scrollIntoView({block:'center', behavior:'instant'}));
+      await section.evaluate(e => {
+        const choice = e.querySelector('select');
+        choice.value = 'iron';
+        choice.dispatchEvent(new Event('change'));
+        window.zoomFrames = [];
+        requestAnimationFrame(function read() {
+          const stage = e.querySelector('.collection-stage');
+          if (stage.classList.contains('is-enlarged')) {
+            const img = stage.querySelector('img'), live = e.classList.contains('is-live');
+            window.zoomFrames.push([live ? e.wardrobe.front.key : img.dataset.pattern, img.dataset.view, img.alt === e.querySelector('[role=status]').textContent]);
+          }
+          requestAnimationFrame(read);
+        });
+      });
+      if (input === 'keyboard') await zoom.press('Enter');
+      else await zoom[input]({ timeout: 1800 });
+      await expect(zoom).toHaveAttribute('aria-pressed','true');
+      if (late === 'back') await expect(section.locator('.collection-loading')).toBeVisible();
+      else await expect.poll(async () => (await at.front()).sides, { timeout: 3500 }).toEqual([true,false]);
+      await page.waitForTimeout(260);
+      const frames = await page.evaluate(() => window.zoomFrames);
+      expect(frames.length).toBeGreaterThan(1);
+      expect(frames.filter(([key, side, named]) => !['high-neck/iron','iron'].includes(key) || side !== 'back' || !named)).toEqual([]);
+      if (late === 'front') await expect(section).toHaveClass(/is-live/);
+      else await expect(section).not.toHaveClass(/is-live/);
+      release();
+      await expect.poll(async () => (await at.front()).sides).toEqual([true,true]);
+      await expect(section).toHaveClass(/is-live/);
+      await expect(zoom).toHaveAttribute('aria-pressed','true');
+    } finally { release(); await at.end(); }
+  });
+}

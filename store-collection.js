@@ -103,12 +103,12 @@ window.storeGlide = (from, place, bag, still) => {
         try { await image.decode(); } catch { missing = true; }
         if (this !== image) return;
       }
-      image.hidden = missing;
+      image.hidden = missing || !image.complete;
       loading.hidden = image.complete;
       error.hidden = !missing;
       stage.setAttribute('aria-busy', String(!image.complete));
-      zoom.hidden = !image.complete || missing;
-      if (!zoom.hidden) image.setAttribute('data-lit', '');
+      zoom.hidden = missing;
+      if (!image.hidden) image.setAttribute('data-lit', '');
       if (missing) {
         enlarge(false);
         status.textContent = error.textContent;
