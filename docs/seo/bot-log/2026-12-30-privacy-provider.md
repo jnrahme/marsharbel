@@ -4,5 +4,7 @@ The owner approved removing the jsDelivr entry from the privacy notice and the p
 
 Keep both canonical addresses. Recheck the live script sources before release. After publication verify both provider lists on desktop and phone and submit only the changed notices to IndexNow.
 
+The English search index reflects the new dates on these two pages. All other search entries stay unchanged.
+
 - `/privacy-policy`
 - `/terms-of-service`

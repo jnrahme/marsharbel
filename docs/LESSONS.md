@@ -581,6 +581,8 @@ After we moved the Supabase library to our server, the notice check still requir
 
 The international build left the English privacy page unchanged. Run `npm run build:pages` for English notice templates before checking the visible copy and updating sitemap dates.
 
+I updated the dates on both notices and missed the dates in the search excerpts. Pre-push caught the stale English index. Rebuild the search index after generating the pages and compare the changed rows against the approved copy.
+
 ## 2026-12-29 — Catalog checks across releases
 
 The new-page check treated published Russian pages as English when the base predated Russian. Match the page language, canonical address and published route while retaining the base’s requirements for English pages.
