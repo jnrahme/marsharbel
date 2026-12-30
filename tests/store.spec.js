@@ -227,6 +227,9 @@ test('the photographs belong to the chosen size and begin with the motif', async
   await expect(photos.first()).toHaveAttribute('alt', say('sheet.photo', { name: 'Ave Maria Mug', n: 1, all: 3 }));
   await sheet(page).getByLabel('15 oz').check();
   await expect(photos.first()).toHaveAttribute('src', /15-oz-handle-on-left/);
+  await expect(sheet(page).getByLabel('15 oz')).toBeChecked();
+  // Choosing a size can scroll the description over the sticky picture. Return to the picture as a shopper would.
+  await sheet(page).locator('.sheet-scroll').evaluate(el => el.scrollTo({ top: 0, behavior: 'instant' }));
   await sheet(page).locator('.stage-modes button').click();
   await expect(photos.first()).toBeVisible();
   await sheet(page).locator('.stage-arrow.is-next').click();
