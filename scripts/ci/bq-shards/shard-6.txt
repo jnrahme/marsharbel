@@ -85,7 +85,7 @@
 [laptop] › art.spec.js › Back from the other gallery restores the wall, including after a cold load of a detail
 [laptop] › art.spec.js › the store strip links to art with one language selector
 [laptop] › awake.spec.js › a candle keeps the screen on while its prayer is in view, ten minutes at most, and for the whole chosen silence
-[laptop] › awake.spec.js › the accessibility statement explains the button and the lit screen
+[laptop] › awake.spec.js › the accessibility statement explains the button
 [laptop] › calm.spec.js › a printed candle hears a stop that is pressed in another window
 [laptop] › calm.spec.js › cards stay level when stopped on /gallery
 [laptop] › calm.spec.js › header safeguards › a lost menu file gives a still scene and the original links
@@ -1597,7 +1597,7 @@
 [wide-desktop] › art.spec.js › both galleries describe only their own public images and keep their original addresses
 [wide-desktop] › art.spec.js › search combines spelling, style and subject and links to matching originals
 [wide-desktop] › awake.spec.js › a candle keeps the screen on while its prayer is in view, ten minutes at most, and for the whole chosen silence
-[wide-desktop] › awake.spec.js › the accessibility statement explains the button and the lit screen
+[wide-desktop] › awake.spec.js › the accessibility statement explains the button
 [wide-desktop] › calm.spec.js › a printed candle hears a stop that is pressed in another window
 [wide-desktop] › calm.spec.js › cards stay level when stopped on /gallery
 [wide-desktop] › calm.spec.js › header safeguards › a lost menu file gives a still scene and the original links

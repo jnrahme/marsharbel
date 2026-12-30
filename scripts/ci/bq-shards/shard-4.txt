@@ -469,7 +469,7 @@
 [phone] › art.spec.js › the store strip links to art with one language selector
 [phone] › art.spec.js › unavailable works open a preview without purchasing controls
 [phone] › awake.spec.js › a candle keeps the screen on while its prayer is in view, ten minutes at most, and for the whole chosen silence
-[phone] › awake.spec.js › the accessibility statement explains the button and the lit screen
+[phone] › awake.spec.js › the accessibility statement explains the button
 [phone] › calm.spec.js › a printed candle hears a stop that is pressed in another window
 [phone] › calm.spec.js › cards stay level when stopped on /gallery
 [phone] › calm.spec.js › header safeguards › a lost menu file gives a still scene and the original links

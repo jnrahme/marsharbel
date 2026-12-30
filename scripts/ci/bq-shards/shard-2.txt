@@ -841,7 +841,7 @@
 [small-phone] › art.spec.js › keyboard filtering, URL history and the room interface stay in sync
 [small-phone] › art.spec.js › plain links › all live pictures remain available without scripts
 [small-phone] › awake.spec.js › a candle keeps the screen on while its prayer is in view, ten minutes at most, and for the whole chosen silence
-[small-phone] › awake.spec.js › the accessibility statement explains the button and the lit screen
+[small-phone] › awake.spec.js › the accessibility statement explains the button
 [small-phone] › calm.spec.js › a printed candle hears a stop that is pressed in another window
 [small-phone] › calm.spec.js › cards stay level when stopped on /gallery
 [small-phone] › calm.spec.js › header safeguards › a lost menu file gives a still scene and the original links
