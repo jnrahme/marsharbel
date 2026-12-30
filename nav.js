@@ -214,7 +214,7 @@
     if (!links || !getComputedStyle(bar).getPropertyValue('--sc-ink')) return;
     if (window.SC_MENU_WORDS) return build();
     var script = document.createElement('script');
-    script.src = '/menu-words.js';
+    script.src = '/menu-words.js?v=20261230-1';
     script.fetchPriority = 'high';
     script.onload = build;
     script.onerror = plain;
@@ -611,7 +611,7 @@
   window.scVigilRequested = true;
   try {
     var script = document.createElement('script');
-    script.src = '/vigil.js?v=1';
+    script.src = '/vigil.js?v=2';
     script.async = true;
     document.head.appendChild(script);
     var look = document.createElement('link'); /* Asked for together, so the look arrives early. */

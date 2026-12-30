@@ -36,7 +36,7 @@
   /* A script of ours. Each one is asked for once. */
   function load(name, done) {
     var script = document.createElement('script');
-    script.src = '/' + name + '.js?v=1';
+    script.src = '/' + name + '.js?v=2';
     script.onload = function () { done(true); };
     script.onerror = function () { done(false); };
     document.head.appendChild(script);

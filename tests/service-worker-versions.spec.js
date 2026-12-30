@@ -118,6 +118,31 @@ test.describe('scripts and styles in the service worker', () => {
     expect(results).toEqual(scripts.map(() => ''));
   });
 
+  test('returning readers use the new motion scripts and styles even with obsolete offline copies', async ({ page }) => {
+    await open(page, '/history');
+    const old = ['/translate.js?v=20260922-1', '/app.js', '/styles.css?v=20260922-1', '/home.css?v=20261003-1',
+      '/menu-words.js', '/vigil.js?v=1', '/nav.js?v=20260922-1'];
+    await page.evaluate(async urls => {
+      const cache = await caches.open((await caches.keys()).find(k => k.startsWith('st-charbel-pwa-')));
+      for (const url of urls) await cache.put(url, new Response('window.obsolete = true;', {
+        headers: { 'Content-Type': 'application/javascript', ETag: '"obsolete"' }
+      }));
+    }, old);
+    await open(page, '/');
+    await expect(page.locator('.sc-motion')).toBeVisible();
+    await page.locator('.sc-motion').click();
+    const urls = await savedURLs(page);
+    for (const path of old) {
+      const name = path.split('?')[0];
+      expect(urls, name).toContain(base + name + '?v=' + (name === '/vigil.js' ? '2' : '20261230-1'));
+    }
+    live.link.down = true;
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-sc-still', '');
+    await expect(page.locator('.sc-motion')).toHaveAccessibleName(require('../locales/en/common.json')['motion.play']);
+    expect(await page.evaluate(() => window.obsolete)).toBeUndefined();
+  });
+
   test('a file that a page has loaded is not loaded again, and a changed file comes at once', async ({ page }) => {
     const first = await open(page, '/history');
     expect(first).toEqual(expect.arrayContaining(['/styles.css', '/nav.js', '/same-page-manifest.js']));

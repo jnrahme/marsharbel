@@ -2,8 +2,8 @@ const CACHE_NAME = 'st-charbel-pwa-v6';
 const OFFLINE_URL = '/';  // Not /index.html: that answer was redirected, and browsers refuse it for a page.
 const PRECACHE_URLS = [
   '/',
-  '/styles.css?v=20260922-1',
-  '/menu-words.js',
+  '/styles.css?v=20261230-1',
+  '/menu-words.js?v=20261230-1',
   '/media/fonts/cormorant-garamond-latin-v1.woff2',
   '/media/fonts/manrope-latin-v1.woff2',
   '/manifest.webmanifest',
@@ -12,12 +12,30 @@ const PRECACHE_URLS = [
   '/pwa/apple-touch-icon.png'
 ];
 
+// The reviewed headers use several older addresses for the same files.
+// Give those exact requests a fresh network and offline address together.
+// Leave other query strings alone, including versions from a later release.
+const sharedCode = new Map([
+  ['/app.js', ['']],
+  ['/translate.js', ['20260922-1', '20261002-share-2']],
+  ['/nav.js', ['20260922-1', '20261002-share-2']],
+  ['/letters-globe.js', ['2']],
+  ['/home.css', ['20261003-1']],
+  ['/styles.css', ['20260922-1', '20260923-1', '20260925-1', '20261002-share-2', '20261002-locale-exact-1',
+    '20261003-1', '20261008-1', '20261013-art-1', '20261013-face-crop-1', '20261013-movie-1', '20261209-heading']]
+]);
+const codeAddress = url => {
+  const versions = sharedCode.get(url.pathname);
+  if (versions?.some(v => url.search === (v ? '?v=' + v : ''))) url.search = '?v=20261230-1';
+  return url.href;
+};
+
 // The styles and scripts of the homepage are read from the homepage. A list by hand named an older version of them, and without
 // a network the homepage came as a bare list of links.
 const saveHomepage = async cache => {
   const page = await (await cache.match(OFFLINE_URL)).text();
   const names = [...page.matchAll(/<(?:link|script)\b[^>]*\b(?:href|src)="([^"]+\.(?:css|js)(?:\?[^"]*)?)"/g)].map(found => new URL(found[1], self.location.origin + OFFLINE_URL));
-  await Promise.all(names.filter(name => name.origin === self.location.origin).map(name => cache.add(name.href).catch(() => {})));
+  await Promise.all(names.filter(name => name.origin === self.location.origin).map(name => cache.add(codeAddress(name)).catch(() => {})));
 };
 
 self.addEventListener('install', event => {
@@ -48,8 +66,7 @@ self.addEventListener('activate', event => {
 });
 
 // The browser's HTTP cache and the worker's offline copies are independent.
-const remember = (event, response) => {
-  const req = event.request;
+const remember = (event, response, req = event.request) => {
   const discard = /(?:^|,)\s*no-store\s*(?:,|$)/i.test(response.headers.get('Cache-Control') || '') ||
     (response.url && privateAddress(new URL(response.url)));
   if (discard || (response.ok && response.status !== 206)) {
@@ -116,11 +133,12 @@ self.addEventListener('fetch', event => {
 
   if (isVersionSensitiveAsset) {
     const isCode = url.pathname.endsWith('.js') || url.pathname.endsWith('.css');
+    const asset = isCode && codeAddress(url) !== req.url ? new Request(url, req) : req;
     event.respondWith(
-      (isCode ? currentCopy(req).catch(() => null) : Promise.resolve(null))
-        .then(copy => copy || fetch(req))
-        .then(response => remember(event, response))
-        .catch(() => offlineAsset(req, url))
+      (isCode ? currentCopy(asset).catch(() => null) : Promise.resolve(null))
+        .then(copy => copy || fetch(asset))
+        .then(response => remember(event, response, asset))
+        .catch(() => offlineAsset(asset, url))
     );
     return;
   }

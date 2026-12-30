@@ -60,7 +60,7 @@ BLOCK = '''
   window.scVigilRequested = true;
   try {
     var script = document.createElement('script');
-    script.src = '/vigil.js?v=1';
+    script.src = '/vigil.js?v=2';
     script.async = true;
     document.head.appendChild(script);
     var look = document.createElement('link'); /* Asked for together, so the look arrives early. */
@@ -102,7 +102,7 @@ def changes(root):
 
 def plain_nav(root):
     """nav.js of the live version without the loader: what a rollback writes."""
-    return MENU.sub('', git(root, 'show', f'{BASELINE}:nav.js').decode().replace(BLOCK, '')) # The menu is live since #1378 and does not count on either side.
+    return MENU.sub('', git(root, 'show', f'{BASELINE}:nav.js').decode().replace(BLOCK.replace('vigil.js?v=2', 'vigil.js?v=1'), '').replace(BLOCK, '')) # The menu is live since #1378 and does not count on either side.
 
 
 def loader_state(root, reference):

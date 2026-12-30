@@ -3057,7 +3057,7 @@ test('the look is asked for with the page, each of its two files once', async ({
   await page.goto('/ar/');
   await lit(page);
   await page.waitForLoadState('load');
-  expect(asked.sort()).toEqual(['vigil.css?v=1', 'vigil.js?v=1']);
+  expect(asked.sort()).toEqual(['vigil.css?v=1', 'vigil.js?v=2']);
 });
 
 test('the place is found in a tab that was closed without a word, and by each entry of the history for itself', async ({ page }) => {

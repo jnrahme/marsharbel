@@ -498,7 +498,7 @@
   function light() {
     engine ||= navigator.connection?.saveData ? Promise.resolve(null) : new Promise(got => {
       const script = make('script');
-      script.src = '/store3d.js?v=4';
+      script.src = '/store3d.js?v=5';
       script.onload = () => {
         const lit = window.scStore3D?.can() ? window.scStore3D : null;
         lit?.gestures(stage, () => held, turned, rooms, lamps);

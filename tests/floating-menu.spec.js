@@ -556,7 +556,7 @@ test('the words of the bar stay readable over everything that passes behind the 
 test('the page is never wider than the window while the menu is on its way', async ({ page }, info) => {
   oneEach(info);
   await page.route(url => !here(url), r => r.abort());
-  await page.route('**/menu-words.js', () => {}); // The words never arrive.
+  await page.route('**/menu-words.js*', () => {}); // The words never arrive.
   for (const [width, height] of info.project.name === 'phone' ? [[320, 568], [390, 664]] : [[1100, 800], [1366, 768]]) {
     await page.setViewportSize({ width, height });
     for (const route of ['/saint-charbel-pilgrimage', '/', '/ru/', '/ar/']) {
