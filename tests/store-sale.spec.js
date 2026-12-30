@@ -135,6 +135,9 @@ for (const [piece, model] of Object.entries(models)) test('all designs and sizes
     const variants = p.variants.nodes, color = options(variants[0]).Color;
     const cloth = !children(piece) ? model : color === 'Athletic Heather' ? 'athletic' : /Heather/.test(color) ? 'heather' : model;
     await expect(detail.locator('.piece-facts li')).toHaveText([WORDS['facts.apparel.' + cloth + '.cloth'], WORDS['facts.apparel.' + model + '.fit']]);
+    // Printful 145 names a rib knit collar only. 308 lists cotton without specifying jersey.
+    if (model === '145') await expect(detail.locator('.piece-facts li').last()).toHaveText('A unisex crewneck with a classic fit.');
+    if (cloth === '308') await expect(detail.locator('.piece-facts li').first()).toHaveText('Cotton.');
     await expect(detail.locator('[data-option="Size"] + span')).toHaveText(variants.map(v => options(v).Size));
     for (const variant of variants) {
       const { Size, Color } = options(variant);
@@ -247,6 +250,47 @@ test('a shop failure clears both offers, including after a good read, and retry 
   await expect(bag(page)).toBeHidden();
   await expect(sheet(page)).toBeHidden();
   await offline();
+  await test.step('a saved tote waits for this visit’s catalog, even after both reads fail', async () => {
+    let release;
+    s.loading = new Promise(done => { release = done; });
+    await page.goto('about:blank');
+    await page.goto('/store#bag');
+    const tote = bag(page), row = tote.locator('.bag-line'), pay = tote.locator('#store-checkout');
+    const v = kid.product.variants.nodes[0];
+    const waiting = async text => {
+      await expect(tote.getByRole('status').filter({ hasText: text })).toBeVisible();
+      await expect(row.locator('.bag-name')).toContainText(kid.product.title);
+      await expect(row.locator('small')).toHaveText(Object.values(options(v)).join(', '));
+      await expect(row.locator('output')).toHaveText('1');
+      await expect(row.locator('img')).toHaveAttribute('src', new RegExp(new URL(v.image.url).pathname));
+      await expect(row.locator('.bag-price')).toBeEmpty();
+      await expect(tote.locator('.bag-sum')).toBeHidden();
+      await expect(tote).not.toContainText('$');
+      await expect(pay).toBeDisabled();
+      await pay.click({ force: true });
+      await expect(pay).not.toHaveClass(/is-done/);
+    };
+    try { await waiting(WORDS['tote.checking']); } finally { release(); s.loading = null; }
+    await waiting(WORDS['tote.unpriced']);
+    const warning = tote.getByRole('status').filter({ hasText: WORDS['tote.unpriced'] });
+    expect(await warning.evaluate(el => {
+      const text = el.querySelector('span'), button = el.querySelector('button');
+      const a = text.getBoundingClientRect(), b = button.getBoundingClientRect();
+      return a.height <= Math.ceil(parseFloat(getComputedStyle(text).lineHeight)) && Math.abs(a.top + a.bottom - b.top - b.bottom) < 2;
+    })).toBe(true);
+    const fresh = adult.product.variants.nodes[0].price;
+    expect(fresh.amount).not.toBe(v.price.amount);
+    s.public.products[1].variants.nodes[0].price = fresh;
+    s.down = false;
+    await tote.getByRole('button', { name: WORDS['trouble.again'] }).click();
+    await ready(page);
+    await expect(row.locator('.bag-price')).toHaveText(amount(+fresh.amount));
+    await expect(tote.locator('.bag-sum strong')).toHaveText(amount(+fresh.amount));
+    await expect(tote.locator('.is-review')).toContainText(WORDS['tote.review']);
+    await expect(pay).toBeDisabled();
+    expect(s.asked).not.toContain('cartCreate');
+    expect(s.handoffs).toEqual([]);
+  });
   expect(s.made).toBe(0);
   expect(s.errors).toEqual([]);
 });
@@ -309,9 +353,56 @@ test('a keyboard opens one named sheet and returns to the trigger, with an annou
   expect(s.errors).toEqual([]);
 });
 
+// Start at the dialog heading. A locator click or focus() would scroll the target for us.
+async function sheetKeys(page, browserName, handles, scale) {
+  const tab = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
+  const press = async (key, selector) => {
+    await page.keyboard.press(key);
+    await expect(sheet(page).locator(selector)).toBeFocused();
+    await expect.poll(() => page.evaluate(() => {
+      const el = document.activeElement, r = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      return (el.closest('label') || el).contains(hit);
+    }), { message: key + ' leaves ' + selector + ' reachable at its center' }).toBe(true);
+  };
+  const viewport = page.viewportSize();
+  for (const size of viewport.width === 390 ? [viewport, { width: 360, height: 740 }] : [viewport]) {
+    await page.setViewportSize(size);
+    expect(await page.evaluate(() => [innerWidth, innerHeight])).toEqual([size.width, size.height]);
+    for (const handle of handles) await test.step(handle + ' at ' + size.width + 'px, ' + scale + '%', async () => {
+      await page.evaluate(h => { location.hash = h; }, handle);
+      const detail = sheet(page);
+      await expect(detail.locator('.piece-name')).toBeFocused();
+      await expect.poll(() => detail.evaluate(el => {
+        const area = el.querySelector('.sheet-scroll'), bar = el.querySelector('.buy');
+        const padding = parseFloat(getComputedStyle(area).scrollPaddingBlockEnd);
+        return bar.offsetHeight * 3 > innerHeight
+          ? getComputedStyle(bar).position !== 'absolute' && bar === area.lastElementChild && !padding
+          : padding >= bar.offsetHeight;
+      })).toBe(true);
+      await press(tab, '[data-option="Color"]:checked');
+      await press(tab, '[data-option="Size"]:checked');
+      const first = await detail.locator('[data-option="Size"]:checked').inputValue();
+      await press('ArrowRight', '[data-option="Size"]:checked');
+      expect(await detail.locator('[data-option="Size"]:checked').inputValue()).not.toBe(first);
+      await press(tab, '[data-step="1"]');
+      await page.keyboard.press('Space');
+      await press('Shift+' + tab, '[data-step="-1"]');
+      await page.keyboard.press('Escape');
+      await expect(detail).toBeHidden();
+    });
+  }
+  await page.setViewportSize(viewport);
+}
+
 test('the longest clothing controls fit at actual width and at 200 percent text', async ({ page, browserName }, info) => {
   const entries = [sample('crew', 'iron'), sample('denim', 'charbel'), sample('baby', 'iron'), sample('toddler', 'love')];
-  const s = await replay(page, entries);
+  test.setTimeout(120000);
+  const older = ['found-boxy-tee', 'iron-sharpens-iron-oversized-hoodie']
+    .map(handle => ({ product: snapshot.products.find(p => p.handle === handle) }));
+  const extra = [sample('crew', 'michael'), ...older];
+  const keys = [...entries.slice(1), ...extra].map(e => e.product.handle);
+  const s = await replay(page, [...entries, ...extra]);
   for (const scale of [100, 200]) {
     // Start with the reader’s font setting, including on the first layout of the menu.
     if (scale === 200) await page.route('**/store-collection.css*', async r => {
@@ -344,6 +435,7 @@ test('the longest clothing controls fit at actual width and at 200 percent text'
       await page.keyboard.press('Escape');
       await expect(sheet(page)).toBeHidden();
     }
+    if (page.viewportSize().width <= 390) await sheetKeys(page, browserName, keys, scale);
   }
   expect(s.errors).toEqual([]);
 });

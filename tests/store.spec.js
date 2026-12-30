@@ -450,7 +450,14 @@ test('the shop goes away while someone is choosing: nothing is lost', async ({ p
   await expect(page, 'nobody is sent to a broken checkout').toHaveURL(/#bag$/);
   await page.reload();
   await expect(bag(page).locator('.bag-line'), 'remembered on this device').toHaveCount(1);
+  const retry = bag(page).getByRole('button', { name: WORDS['trouble.again'] });
+  await expect(retry).toBeVisible();
+  await expect(bag(page).locator('.bag-price')).toBeEmpty();
+  await expect(bag(page).locator('.bag-sum')).toBeHidden();
+  await expect(page.locator('#store-checkout')).toBeDisabled();
   s.down = false;
+  await retry.click();
+  await ready(page);
   await bag(page).locator('#store-checkout').click();
   await expect(page).toHaveURL(/\/cart\/c\/1/, { timeout: 10000 });
   expect(s.bought()).toEqual({ 'jesus-saves-tote-bag': 1 });
