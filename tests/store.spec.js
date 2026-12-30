@@ -685,6 +685,48 @@ test('large letters on a small phone cut no word', async ({ page }, info) => {
   expect(await cut()).toEqual([]);
 });
 
+test('the room links stay put as the header takes the tote', async ({ page }, info) => {
+  only(info, 'small-phone', 'phone', 'tablet');
+  await shop(page);
+  let release;
+  const words = new Promise(resolve => { release = resolve; });
+  await page.route('**/menu-words.js', async route => { await words; await route.continue(); });
+  const positions = () => page.locator('.strip-rooms a').evaluateAll(links => links.map(link => {
+    const { x, y } = link.getBoundingClientRect();
+    return [x, y];
+  }));
+  let before;
+  try {
+    await page.goto('/store', { waitUntil: 'domcontentloaded' });
+    // WebKit holds document.fonts.ready until the delayed script completes.
+    await page.locator('.strip-rooms a').first().evaluate(async link => {
+      const { fontWeight, fontSize, fontFamily } = getComputedStyle(link);
+      await document.fonts.load([fontWeight, fontSize, fontFamily].join(' '));
+    });
+    await expect(tote(page)).toHaveCount(0);
+    await expect(page.locator('#store-tote')).toBeHidden();
+    before = await positions();
+  } finally { release(); }
+  await expect(tote(page)).toBeVisible();
+  expect(await positions()).toEqual(before);
+});
+
+test('the strip tote works when the menu or its words never arrive', async ({ page }, info) => {
+  only(info, 'phone');
+  await shop(page);
+  for (const script of ['**/menu-words.js', '**/nav.js*']) {
+    await page.route(script, route => route.abort());
+    await page.goto('/store');
+    await ready(page);
+    await expect(tote(page)).toHaveCount(0);
+    const fallback = page.locator('#store-tote');
+    await expect(fallback).toBeVisible({ timeout: 7000 });
+    await fallback.click();
+    await expect(bag(page)).toBeVisible();
+    await page.unroute(script);
+  }
+});
+
 test('the page stands still while it loads', async ({ page }, info) => {
   only(info, 'phone', 'laptop', 'tablet');
   const s = await shop(page);
