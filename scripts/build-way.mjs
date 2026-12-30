@@ -31,8 +31,11 @@ const hidden = path => path.map((_, i) => [0, 1, 2].some(back => [0, 1, 2].every
 const known = JSON.parse(await readFile('media/travel/way-points.json', 'utf8')), way = {};
 for (const shape of ['wide', 'tall']) {
   const path = known[shape].path, [, , big] = path[0], [, low] = path[0], [, high, small] = path.at(-1), grows = (big - small) / (low - high);
-  way[shape] = [Math.round((small - high * grows) * 10) / 10, Math.round(grows * 1e4) / 1e4,
-    ...simple(path.map((p, i) => [...p.slice(0, 3), hidden(path)[i] ? 0 : 1])).flatMap(([x, y, , seen]) => [seen ? x : -x, y])];
+  const marked = path.map((p, i) => [...p.slice(0, 3), hidden(path)[i] ? 0 : 1]);
+  // A path with many bends is drawn a little rounder, so that way.js stays small: at most 28 points for each shape.
+  let points, tolerance = 1.6;
+  do { points = simple(marked, tolerance); tolerance *= 1.15; } while (points.length > 28);
+  way[shape] = [Math.round((small - high * grows) * 10) / 10, Math.round(grows * 1e4) / 1e4, ...points.flatMap(([x, y, , seen]) => [seen ? x : -x, y])];
 }
 
 // The names of the graphics library are numbers in the end.
@@ -49,7 +52,9 @@ function free(text) {
   for (const [name, short] of Object.entries(letters)) if (own.has(name) && own.has(short.replace(/\[.*/, ''))) throw new Error(`${short} is taken, choose another letter for ${name}`);
   return text;
 }
-const source = (await readFile(from, 'utf8')).replace(/\b(?:gl|info|ext)\.([A-Z][A-Z0-9_]+)\b/g, (name, key) => { if (!numbers[key]) throw new Error(`Unknown: ${name}`); return numbers[key]; }).replace("'uAll'", "'K'").replace(/`#version 300 es\n([^`]*)`/g, (_, text) => '`#version 300 es\n' +
+// The colors of the hours become light, red, green and blue.
+const light = text => text.replace(/'#(..)(..)(..)'/g, (_, ...c) => c.slice(0, 3).map(v => +((parseInt(v, 16) / 255) ** 2.2).toPrecision(3)).join(','));
+const source = (await readFile(from, 'utf8')).replace(/const HOURS = \{[^}]+\}/, light).replace(/\b(?:gl|info|ext)\.([A-Z][A-Z0-9_]+)\b/g, (name, key) => { if (!numbers[key]) throw new Error(`Unknown: ${name}`); return numbers[key]; }).replace("'uAll'", "'K'").replace(/`#version 300 es\n([^`]*)`/g, (_, text) => '`#version 300 es\n' +
   free(text).replace(/\/\/.*$/gm, '').replace(/\s+/g, ' ').replace(/ ?([-+*/=<>(){}[\],;:?&|!]) ?/g, '$1').replace(/[A-Za-z_]\w*/g, name => letters[name] || name).trim() + '`');
 const plain = process.argv.indexOf('--plain'), pack = minify => transform(source, { minify, mangleProps:/^(program|kit|ready|strips|fields)$/, target:'es2021', define:{ WAY_POINTS:JSON.stringify(way) } });
 if (plain > 0) await writeFile(process.argv[plain + 1], (await pack(false)).code);

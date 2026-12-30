@@ -28,11 +28,11 @@
     parent.append(node);
     return node;
   }
-  const { min, max, round, sin, exp, abs, PI } = Math;
+  const { min, max, round, sin, exp, abs } = Math;
   const clamp = n => max(0, min(1, n));
   const ease = n => n * n * (3 - 2 * n);
   const rect = node => node.getBoundingClientRect();
-  const elements = q => Array.from(main.querySelectorAll(q));
+  const elements = q => [...main.querySelectorAll(q)];
   const hero = main.querySelector('.travel-hero-image,.hero-figure');
   const stations = elements('.travel-directory h2,main > .section > h2,.travel-chapters,.travel-intro');
   const cards = elements('.travel-place');
@@ -131,13 +131,13 @@
   // THE ARRIVAL. Size of the pictures, their lens (half a width over the tangent), and where the horizon lies.
   const LENS = { wide:[1920, 860, 1.3737, .585], tall:[1000, 1180, 2.1657, .5] };
   // Mist in the gorge and how much of it; cloud beside the valley, and the light of the lanterns; cloud beside the page, and stars.
+  // The colors stand here as one sees them. build-way.mjs turns them into light.
   const HOURS = {
-    dawn:['#f0c79a', .75, '#dda983', 1, '#f3d9b6', 0],
-    day:['#dfe6ea', .3, '#c6d1d9', 1.3, '#f1ebe0', 0],
-    evening:['#a99bb4', .7, '#a68fa6', 1, '#ecc8b2', 0],
+    dawn:['#f0c79a', .75, '#dda983', .6, '#f3d9b6', 0],
+    day:['#dfe6ea', .3, '#c6d1d9', .6, '#f1ebe0', 0],
+    evening:['#a99bb4', .7, '#a68fa6', .9, '#ecc8b2', 0],
     night:['#5f7396', .6, '#56617f', 1, '#a5a9b4', 1]
   };
-  for (const name in HOURS) HOURS[name] = HOURS[name].flatMap(v => v.length ? [1,3,5].map(i => (parseInt(v.slice(i, i + 2), 16) / 255) ** 2.2) : v);
   // Seconds: down through the cloud, up the path, and until the chapel is bright.
   const FLY = 2.3, CLIMB = 4.2, GLOW = 1.1, END = FLY + CLIMB + GLOW;
   const clock = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Beirut', hourCycle:'h23', hour:'2-digit' });
@@ -147,7 +147,7 @@
   }
 
   const SCENE = `#version 300 es
-precision highp float;precision highp int;precision highp sampler2D;
+precision highp float;precision highp sampler2D;
 in vec2 s;out vec4 o;
 uniform sampler2D uA,uB,uD,uN;
 uniform vec4 uAll[9]; // Everything the script tells. build-way.mjs knows the names: uFit, uLens, uLamp, uGlow and so on.
@@ -191,15 +191,15 @@ void main(){
   }
   // The light of a lantern lies on stones and grass when its turn has come, and glows in the air around it.
   // The field is half as fine as the picture. What is missing comes from the grain of the picture itself.
-  float wide=mix(.16,.03,rise(0.,.45,D.g)),l=D.g*D.g,pane=rise(.86,1.,D.g),fine=dot(here,vec3(1.))/dot(photo(u,uLod+1.7)+.0004,vec3(1.));
-  // The panes of the lanterns are dark glass in the dark picture and white in the light.
-  l+=pane*rise(1.1,.6,fine)*3.;
-  l*=rise(turn-wide*.3,turn+wide,uGo)*(1.+.3*soft(vec2(turn*9.,uT*.3)).r)*clamp(fine,.55,1.8);
+  float wide=mix(.16,.03,rise(0.,.45,D.g)),pane=rise(.86,1.,D.g),fine=dot(here,vec3(1.))/dot(photo(u,uLod+1.7)+.0004,vec3(1.));
+  // The panes of the lanterns are dark glass in the dark picture and white in the light, also by day, when the sun is stronger than
+  // all the rest. The windows of the chapel (turn 1) are paler then.
+  float l=(D.g*D.g*uLight*clamp(fine,.55,1.8)+pane*rise(1.1,.6,fine)*2.*max(uLight,rise(1.,.97,turn)))*rise(turn-wide*.3,turn+wide,uGo)*(1.+.3*soft(vec2(turn*9.,uT*.3)).r);
   vec4 b=textureLod(uD,u,1.6),h=vec4(0.);
   for(int n=0;n<4;n++)h+=.25*textureLod(uD,u+(vec2(n&1,n>>1)-.5)*16./uLens.xy,3.);
   float halo=glow(h);
-  l+=glow(b)*.12+halo*.3;
-  c+=fire(l*uLight)*(1.-c);
+  l+=(glow(b)*.12+halo*.3)*uLight;
+  c+=fire(l)*(1.-c);
   // The walking lamp and the ground under it. uGlow: strength, ring of the margin, ground.
   vec2 d=p-uLamp.xy,t=d*vec2(1.,2.7)/uLamp.z;
   float a=length(d),x=a/uLamp.z,y=a/uLamp.w;
@@ -230,7 +230,7 @@ void main(){
   // Before the first picture this makes the two lasting textures: the three grey fields become uD, and out of a small square of
   // grain come four hundred waves that add up to clouds.
   const KIT = `#version 300 es
-precision highp float;precision highp int;precision highp sampler2D;
+precision highp float;precision highp sampler2D;
 in vec2 s;out vec4 o;
 uniform sampler2D uD;
 float strip(float k){return textureLod(uD,vec2(s.x,(clamp(s.y,.003,.997)+k)/3.),0.).r;}
@@ -249,7 +249,6 @@ void main(){
   }
 }`;
 
-  const all = new Float32Array(36);
   let card, shape, phase, before, wanted, turn = 0, way = [], first = 0, fit;
   // The finished still picture of the style sheet: without a graphics card, with Save-Data, in the colors of the system.
   function plain() {
@@ -292,7 +291,6 @@ void main(){
     gl.bindTexture(gl.TEXTURE_2D, made);
     return made;
   }
-  const pause = ms => new Promise(go => setTimeout(go, ms));
   async function begin() {
     if (card) return;
     if (navigator.connection?.saveData || colors.matches) return plain();
@@ -320,7 +318,7 @@ out vec2 s;void main(){s=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;gl_Position=vec4(
     // Firefox cannot say whether a program is ready. It gets time for it. The others are asked for ten seconds at most.
     let asks = 500;
     do {
-      await pause(ext ? 20 : 600);
+      await new Promise(go => setTimeout(go, ext ? 20 : 600));
       if (mine !== card || gl.isContextLost()) return;
     } while (ext && asks-- && ![program, kit].every(one => gl.getProgramParameter(one, ext.COMPLETION_STATUS_KHR)));
     if (![program, kit].every(one => gl.getProgramParameter(one, gl.LINK_STATUS))) return plain();
@@ -392,9 +390,9 @@ out vec2 s;void main(){s=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;gl_Position=vec4(
     if (t < FLY) {
       const from = rtl ? width - side(length) : side(length), [, x, y, core] = walk(first), a = ease(clamp(t / FLY)), b = 1 - a;
       const arc = (p, q, r, s) => b*b*b*p + 3*b*b*a*q + 3*b*a*a*r + a*a*a*s;
-      return [arc(from, from, x + width * (x > from ? -.24 : .16), x), arc(0, height * .5, y - height * .16, y), 4.6 + (core - 4.6) * a, glare + (core * 5 - glare) * a + 14 * sin(a * PI), 1, clamp(1 - a * 4), a ** 6, (first + .04) * a ** 8 - .04];
+      return [arc(from, from, x + width * (x > from ? -.24 : .16), x), arc(0, height * .5, y - height * .16, y), 4.6 + (core - 4.6) * a, glare + (core * 5 - glare) * a + 14 * sin(a * 3.1416), 1, clamp(1 - a * 4), a ** 6, (first + .04) * a ** 8 - .04];
     }
-    const u = clamp((t - FLY) / CLIMB), glow = clamp((t - FLY - CLIMB) / GLOW), q = first + (1 - first) * (u - .038 * sin(2 * PI * u)), [, x, y, core, sight] = walk(q);
+    const u = clamp((t - FLY) / CLIMB), glow = clamp((t - FLY - CLIMB) / GLOW), q = first + (1 - first) * (u - .038 * sin(6.2832 * u)), [, x, y, core, sight] = walk(q);
     return [x, y, core, core * 5, sight * (1 - glow), 0, 1, q + glow * .09];
   }
 
@@ -406,8 +404,8 @@ out vec2 s;void main(){s=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;gl_Position=vec4(
     const points = min(devicePixelRatio, 2, max(1, 1.1 * lens[0] * fit[2] / width)) * (sharp ? 1 : fine), w = round(width * points), h = round(height * points);
     if (view.width !== w || view.height !== h) { view.width = w; view.height = h; }
     const mix = ease(fade), was = HOURS[fade ? before : phase];
-    all.set([...fit, ...lens, ...spot(age), time, mix, (far - .68) * .03, max(0, Math.log2(lens[0] * fit[2] / w) - .2), (1 - open) ** 2, 0, width, height,
-      ...HOURS[phase].map((v, i) => was[i] + (v - was[i]) * mix)]);
+    const all = [...fit, ...lens, ...spot(age), time, mix, (far - .68) * .03, max(0, Math.log2(lens[0] * fit[2] / w) - .2), (1 - open) ** 2, 0, width, height,
+      ...HOURS[phase].map((v, i) => was[i] + (v - was[i]) * mix)];
     if (head < length) all[12] = 0;
     if (strips) {
       gl.deleteTexture(card.fields || null);
