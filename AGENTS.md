@@ -256,6 +256,8 @@ The owner approves the text of the privacy notice, terms and accessibility state
 
 Check whether a feature is enabled before describing when a third-party check starts. Keep the account sign-in condition consistent in the spam check and the provider list.
 
+When a library moves to or from this site, check the published pages and their live requests before naming the provider in a notice. An entry in a report-only browser policy does not establish that visitors contact that host.
+
 When approved wording moves between a heading and its introduction, update the browser checks for both. Verify the words are present before measuring line breaks and separation from the photograph.
 
 When extending a command in `scripts/qa/run_full_qa.sh`, update the corresponding command in `scripts/qa/shard-manifest.tsv` and run `python3 scripts/qa/test_shard_manifest.py`. Keep measured weights and assignments intact for a command-only update.

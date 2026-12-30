@@ -10,7 +10,7 @@ const read = file => readFileSync(file, 'utf8');
 const htaccess = read('.htaccess');
 // The folders that the server never hands out, read from the rules of the server itself.
 const closed = [...htaccess.matchAll(/^RewriteRule \^\(\?:([^)]+)\)\(\?:\/\|\$\) - \[[FG],L\]$/gm)].map(m => new RegExp(`^(?:${m[1]})/`));
-const tracked = execFileSync('git', ['ls-files', '-z', '*.html', '*.js', '*.css', '*.ts', '*.sql'], { encoding: 'utf8', maxBuffer: 1 << 28 }).split('\0').filter(Boolean);
+const tracked = execFileSync('git', ['ls-files', '-z', '*.html', '*.js', '*.mjs', '*.css', '*.ts', '*.sql'], { encoding: 'utf8', maxBuffer: 1 << 28 }).split('\0').filter(Boolean);
 const served = tracked.filter(f => !closed.some(rule => rule.test(f)));
 const pages = served.filter(f => f.endsWith('.html')).map(f => [f, read(f)]);
 const scripts = served.filter(f => f.endsWith('.js') && !/-data\.js$|^same-page-manifest\.js$/.test(f)).map(f => [f, read(f)]);
@@ -26,7 +26,6 @@ const HOSTS = {
   'www.googletagmanager.com': 'Google Analytics', '*.google-analytics.com': 'Google Analytics', '*.analytics.google.com': 'Google Analytics',
   'www.youtube-nocookie.com': 'youtube-nocookie.com',
   'www.youtube.com': 'also loads a script from youtube.com', // The Music page asks it once more when a song is pressed.
-  'cdn.jsdelivr.net': 'jsDelivr delivers one program file to the pages with letters and forms',
   'alxccoizzksyitxvqhpv.supabase.co': 'Supabase stores letters, feedback, the daily prayer list and accounts',
   'js.hcaptcha.com': 'hCaptcha', '*.hcaptcha.com': 'hCaptcha', 'api.hcaptcha.com': 'hCaptcha',
   'challenges.cloudflare.com': 'Cloudflare Turnstile',
@@ -52,10 +51,23 @@ test('every host that a script asks, that the security rules allow or that our f
   const asked = new Map();
   for (const [file, code] of scripts) for (const [, host] of code.matchAll(/(?:fetch\(|\.src\s*=|ENDPOINT\s*=|supabaseUrl:|[?:]\s(?=`))\s*[`'"]https:\/\/([a-z0-9.-]+)/g)) asked.set(host, file);
   for (const file of tracked.filter(f => /^supabase\/functions\/.*\.ts$/.test(f))) for (const [, host] of read(file).matchAll(/fetch\([^;]*?'https:\/\/([a-z0-9.-]+)[^']*'(?:\s*:\s*'https:\/\/([a-z0-9.-]+))?/g)) asked.set(host, file);
-  for (const [, rules] of htaccess.matchAll(/Content-Security-Policy(?:-Report-Only)? "([^"]+)"/g)) for (const [, host] of rules.matchAll(/(?:https|wss):\/\/([a-z0-9.*-]+)/g)) asked.set(host, '.htaccess');
+  for (const [, reportOnly, rules] of htaccess.matchAll(/Content-Security-Policy(-Report-Only)? "([^"]+)"/g)) {
+    for (const [, host] of rules.matchAll(/(?:https|wss):\/\/([a-z0-9.*-]+)/g)) {
+      // The old report-only entry makes no request. Preserve any real request found above.
+      if (reportOnly && host === 'cdn.jsdelivr.net') continue;
+      asked.set(host, '.htaccess');
+    }
+  }
   for (const host of ['www.googletagmanager.com', 'aca2dx-ts.myshopify.com', 'js.hcaptcha.com', 'challenges.cloudflare.com', 'api.resend.com', 'api.openai.com', 'api.hcaptcha.com']) assert.ok(asked.has(host), `${host} is not found any more: is this test still reading?`);
   for (const [host, file] of asked) if (!ownHost(host)) known(HOSTS, host, file);
   assert.ok(!scripts.some(([, code]) => code.includes('translate.googleapis.com')), 'translate.googleapis.com is used: say it in the policy');
+});
+
+test('the privacy notice reflects local delivery of the Supabase library', () => {
+  assert.doesNotMatch(read('privacy-policy.html'), /jsdelivr/i, 'Remove the obsolete provider and its policy link');
+  for (const file of served.filter(f => /\.(?:html|m?js|css)$/.test(f))) {
+    assert.ok(!/cdn\.jsdelivr\.net/i.test(read(file)), file + ' uses jsDelivr again. Verify the live request and update the notice.');
+  }
 });
 
 test('the spam check and provider list describe sign-in only when enabled', () => {

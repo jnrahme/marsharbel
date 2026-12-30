@@ -575,6 +575,12 @@ Append new rows at the bottom. Dates are ET.
 - The old store clears every trace away after a purchase. I took "no list, no cart, no checkout" for "nothing to ask" and so offered a paid piece again when the new store had been closed meanwhile. No trace is no proof. Who does not know asks, and only the window that saw it happen may skip the question. The stories by chance had never closed all new windows at once; the most ordinary case was missing.
 - A line of words that fits to the pixel on one machine does not fit on another: Linux and fallback fonts set letters wider. Test narrow lines once with a wide font.
 
+## 2026-12-30 — Provider notices
+
+After we moved the Supabase library to our server, the notice check still required the old jsDelivr sentence because the report-only header retained the hostname. Check actual resource loads separately. Keep testing for a new CDN request and a stale provider entry.
+
+The international build left the English privacy page unchanged. Run `npm run build:pages` for English notice templates before checking the visible copy and updating sitemap dates.
+
 ## 2026-12-29 — Catalog checks across releases
 
 The new-page check treated published Russian pages as English when the base predated Russian. Match the page language, canonical address and published route while retaining the base’s requirements for English pages.

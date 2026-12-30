@@ -1,7 +1,7 @@
 {
   "copy": {
     "hero.heading": "Privacy on this website and in our iPhone app",
-    "hero.intro": "This policy says what happens to your data when you read marsharbel.com, receive the daily prayer by email, write to us, visit the store, or use the Saint Charbel Mobile iPhone app. Last updated December 28, 2026.",
+    "hero.intro": "This policy says what happens to your data when you read marsharbel.com, receive the daily prayer by email, write to us, visit the store, or use the Saint Charbel Mobile iPhone app. Last updated December 30, 2026.",
     "summary.account": "You need no account to read, to pray or to write to us.",
     "summary.statistics": "We use Google Analytics to count visits. On most pages it starts when you open the page and can set two cookies in your browser.",
     "summary.email": "We ask for your email address only to send you the daily prayer or, if you wish, to answer your feedback.",
@@ -79,7 +79,6 @@
     "companies.hcaptcha": "hCaptcha checks the form for letters.",
     "companies.cloudflare": "Cloudflare checks the feedback and daily prayer forms and, when enabled, account sign-in.",
     "companies.shopify": "Shopify runs the store and its checkout.",
-    "companies.jsdelivr": "jsDelivr delivers one program file to the pages with letters and forms.",
     "companies.openai": "OpenAI helps to screen letters, if screening is switched on.",
     "companies.hostinger.link": "Hostinger’s policy",
     "companies.google.link": "Google’s policy",
@@ -88,7 +87,6 @@
     "companies.hcaptcha.link": "hCaptcha’s policy",
     "companies.cloudflare.link": "Cloudflare’s policy",
     "companies.shopify.link": "Shopify’s policy",
-    "companies.jsdelivr.link": "jsDelivr’s policy",
     "companies.openai.link": "OpenAI’s policy",
     "companies.own": "The fonts of this site come from our own server. The share buttons are ordinary links: Facebook, WhatsApp and the others learn of you only when you press one.",
     "children.stories": "The stories are meant for families. Nobody has to sign in or give a name to read them, on the site or in the iPhone app. Letters are for adults of 18 or older; accounts and forms are not meant for minors.",
@@ -100,12 +98,12 @@
     "contact.write": "For privacy questions or requests about marsharbel.com or the Saint Charbel Mobile iPhone app, write to:",
     "contact.reference": "If you write about a letter or a feedback message, please add its reference number.",
     "contact.updates": "We change this policy when the website or the app changes what it does with data. The “Last updated” date at the top of this page reflects the current version.",
-    "footer.text": "Privacy policy for marsharbel.com and the Saint Charbel Mobile iPhone app. Last updated December 28, 2026."
+    "footer.text": "Privacy policy for marsharbel.com and the Saint Charbel Mobile iPhone app. Last updated December 30, 2026."
   },
   "values": {
     "privacy-policy.html": {
       "Privacy on this website and in our iPhone app": 1,
-      "This policy says what happens to your data when you read marsharbel.com, receive the daily prayer by email, write to us, visit the store, or use the Saint Charbel Mobile iPhone app. Last updated December 28, 2026.": 1,
+      "This policy says what happens to your data when you read marsharbel.com, receive the daily prayer by email, write to us, visit the store, or use the Saint Charbel Mobile iPhone app. Last updated December 30, 2026.": 1,
       "You need no account to read, to pray or to write to us.": 1,
       "We use Google Analytics to count visits. On most pages it starts when you open the page and can set two cookies in your browser.": 1,
       "We ask for your email address only to send you the daily prayer or, if you wish, to answer your feedback.": 1,
@@ -183,7 +181,6 @@
       "hCaptcha checks the form for letters.": 1,
       "Cloudflare checks the feedback and daily prayer forms and, when enabled, account sign-in.": 1,
       "Shopify runs the store and its checkout.": 1,
-      "jsDelivr delivers one program file to the pages with letters and forms.": 1,
       "OpenAI helps to screen letters, if screening is switched on.": 1,
       "Hostinger’s policy": 1,
       "Google’s policy": 1,
@@ -192,7 +189,6 @@
       "hCaptcha’s policy": 1,
       "Cloudflare’s policy": 1,
       "Shopify’s policy": 1,
-      "jsDelivr’s policy": 1,
       "OpenAI’s policy": 1,
       "The fonts of this site come from our own server. The share buttons are ordinary links: Facebook, WhatsApp and the others learn of you only when you press one.": 1,
       "The stories are meant for families. Nobody has to sign in or give a name to read them, on the site or in the iPhone app. Letters are for adults of 18 or older; accounts and forms are not meant for minors.": 1,
@@ -204,7 +200,7 @@
       "For privacy questions or requests about marsharbel.com or the Saint Charbel Mobile iPhone app, write to:": 1,
       "If you write about a letter or a feedback message, please add its reference number.": 1,
       "We change this policy when the website or the app changes what it does with data. The “Last updated” date at the top of this page reflects the current version.": 1,
-      "Privacy policy for marsharbel.com and the Saint Charbel Mobile iPhone app. Last updated December 28, 2026.": 1
+      "Privacy policy for marsharbel.com and the Saint Charbel Mobile iPhone app. Last updated December 30, 2026.": 1
     }
   }
 }
