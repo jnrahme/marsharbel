@@ -654,6 +654,11 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - Rule: a sign that a script asks for is set only where everything it stands for is there. Every `--sc-ink` belongs inside `@media (scripting: enabled)`.
 - Rule: a new look is also opened in a browser that lacks one of its parts. `tests/floating-menu.spec.js` ("a browser that cannot tell whether scripting is on…") takes the media feature away; new kinds of pages join its list. The same trick works for `@supports`, `:has()` and WebGL2.
 - Nested rules never begin with a letter (`h1 { … }` inside a rule): these browsers drop them.
+- Mistake: `@supports selector(&)` was the whole gate for nested styles. Chrome 109 (the last one for Windows 7 and 8.1) to 111 say yes and nest nothing: half of the prayer room arrived, and its title stood in a narrow column. The gate also asks for `(animation-composition: add)`, which came with nesting in Chrome 112. `tests/living-sky.spec.js` checks every gate.
+- `:nth-child(n of …)` is unknown before Chrome 111, and one unknown selector drops the whole rule. The plain count stays for these browsers in `@supports not selector(:nth-child(1 of a))`.
+- `@supports` or `@media` inside `&::after { … }` is lost before Chrome 130 and Safari 18.2. Ask outside, then name the drawn part.
+- One look behind (`(?<=…)`) in a script and Safari before 16.4 refuses the whole file. `querySelector(':has(…)')` stops a script in Firefox before 121.
+- Reading the code found all of these; pretended old browsers had shown none. Look at a real one: the Intel builds of Chromium 106, 109 and 115 from the Playwright download run under Rosetta (`executablePath`, with the Playwright version of their time); macOS 27 refuses their Apple builds.
 
 ## New looks need their own marked part in styles.css (2026-12-30)
 

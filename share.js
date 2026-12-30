@@ -240,7 +240,7 @@
       document.querySelectorAll('.gallery-card').forEach((card, index) => {
         const img = card.querySelector('img');
         const link = card.querySelector('.gallery-item');
-        const caption = clean(card.querySelector('figcaption')?.textContent).split(/(?<=\.)\s/)[0];
+        const caption = clean(card.querySelector('figcaption')?.textContent).replace(/(\.)\s[\s\S]*$/, '$1'); // the first sentence; Safari before 16.4 refuses the whole file for a look behind
         const title = (caption || clean(img?.alt) || tr('share.fallbackTitle.gallery', 'Saint Charbel gallery image')).slice(0, 140);
         card.id = card.id || 'gallery-image-' + (index + 1);
         const src = link ? new URL(link.getAttribute('href'), location.href).href : ogImage;

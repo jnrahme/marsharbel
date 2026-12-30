@@ -3717,8 +3717,8 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 /* Prayer pages open inside a cave of prayer: dark, quiet rock for the title, and a lamp before the cross. This is the finished still picture;
    prayer-room.js strikes the lamp. Narrow windows: title, picture, then the words on the ivory page. Wide windows: the words stand in the room, on glass.
    A page of prayer without the class is known by its English twin. `#_` belongs to nothing; it only lifts these rules above the sky of the golden family.
-   Where styles cannot be nested, the golden sky stays. */
-@supports selector(&) {
+   Where styles cannot be nested, the golden sky stays. Chrome 109 to 111 say yes to `selector(&)` and nest nothing, so the gate also asks for a property that came with nesting. */
+@supports selector(&) and (animation-composition: add) {
 @media (forced-colors: none) {
   :root:not(:has(> body > main > .prayer-valley)):is(:has(> body > main.prayer-page > .hero), :has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"]))):not(.sc-menu-afloat, .sc-menu-open) > body:not(#_#_) > .topbar {
     /* nav.js takes --sc-ink as the sign that this browser has the styles of the menu. They ask for `scripting`; iOS 16 and Chrome before 120 do not know it and keep the plain header. */
@@ -3745,8 +3745,9 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
     &::after {
       --shade: linear-gradient(rgba(13, 10, 8, .5), rgba(13, 10, 8, 0) 60%);
       --first: url(/media/prayer/first-tall.webp); background: var(--shade), #110d0a var(--first) var(--crop);
-      @supports (background: image-set(url("a") type("image/avif"))) { --first: image-set(url(/media/prayer/first-tall.avif) type("image/avif"), url(/media/prayer/first-tall.webp) type("image/webp")); }
     }
+    /* The question stands outside: inside `&::after` browsers before Chrome 130 and Safari 18.2 drop the answer, load the heavier picture and the light one for nothing. */
+    @supports (background: image-set(url("a") type("image/avif"))) { &::after { --first: image-set(url(/media/prayer/first-tall.avif) type("image/avif"), url(/media/prayer/first-tall.webp) type("image/webp")); } }
     > .prayer-room > i {
       --available: 100cqh; --free-x: calc(100cqw - var(--pw)); --free-y: calc(100cqh - var(--ph));
       position: absolute; left: var(--px); top: var(--py); width: var(--pw); height: var(--ph);
@@ -3779,7 +3780,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
       :root:lang(ar) & > .kicker { max-inline-size: 10.345em; font-size: min(.8125rem, (100vw - 2.4rem) / 10.345); } /* One line in every window. */
     }
     > h1::before { content: ""; position: absolute; z-index: -1; inset: -14rem calc(50% - 50vw) -3.5rem; background: linear-gradient(rgba(13, 10, 8, .76) calc(100% - 3.5rem), rgba(13, 10, 8, 0)); pointer-events: none; } /* The dark above the lamp. It ends with the title, however long that is: every letter can be read whatever the light does. */
-    > .hero-figure { position: static; max-inline-size: 44rem; margin-block: 0 1rem; }
+    > .hero-figure { position: static; grid-row: auto; max-inline-size: 44rem; margin-block: 0 1rem; }
     > .hero-figure > figcaption { font-size: .8125rem; }
     > :is(h1, p), .btn { min-inline-size: 0; overflow-wrap: anywhere; }
     > .kicker, > .hero-figure > figcaption { font-size: .8125rem; }
@@ -3819,7 +3820,8 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
     @media (min-aspect-ratio: 1 / 1), (min-width: 37.5em) {
       --room-shape: wide;
       &::after, > .prayer-room > i { --ph: min(94vw, max(61vw, var(--available, 100%))); --pw: calc(var(--ph) * 1672 / 941); --px: calc(.60 * var(--free-x, 100%)); }
-      &::after { --first: url(/media/prayer/first-wide.webp); @supports (background: image-set(url("a") type("image/avif"))) { --first: image-set(url(/media/prayer/first-wide.avif) type("image/avif"), url(/media/prayer/first-wide.webp) type("image/webp")); } }
+      &::after { --first: url(/media/prayer/first-wide.webp); }
+      @supports (background: image-set(url("a") type("image/avif"))) { &::after { --first: image-set(url(/media/prayer/first-wide.avif) type("image/avif"), url(/media/prayer/first-wide.webp) type("image/webp")); } }
     }
     @media (min-width: 37.5em) and (width < 61.25em) { /* A tablet: the dark belongs to the title's side, so that the whole cross can be seen beside it. */
       --see: min(46vw, 34svh);
@@ -3892,7 +3894,7 @@ main :is(.mini-section, .mini-item, .mini-item > *) { min-inline-size: 0; overfl
 /* The living sky of all other pages of light: sunbeams through golden clouds, sunrise for news and pictures, the window of an old chapel for the pages of his life.
    First only its colors are there: a photograph that is as large as the window would be waited for by everybody who reads. living-sky.js paints the picture over them and moves it;
    when that ends (`sc-sky-still`), and without scripts, the finished still picture stands here; where nothing can be painted the colors stay. Pages of prayer have their own room (its rules weigh more). */
-@supports selector(&) {
+@supports selector(&) and (animation-composition: add) {
 @media (forced-colors: none) {
   body:not(#_, .layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page) > main.site-shell:not(:has(> .prayer-valley, > .travel-breadcrumb)) > .hero {
     --sky: heaven; --sky-shape: tall; --theme-button: #7d5c2f; --theme-button-end: #5c411d; --theme-button-ink: #fff7e3; /* The first button is bronze: grey on gold looked switched off. */
@@ -4032,6 +4034,17 @@ html:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(7 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto auto auto auto auto 1fr; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(8 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto auto auto auto auto auto 1fr; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(9 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto auto auto auto auto auto auto 1fr; }
+  /* Chrome before 111 cannot count only some children. It also gets no scene in the opening, so there all children count. */
+  @supports not selector(:nth-child(1 of a)) {
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(2):last-child) { grid-template-rows: 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(3):last-child) { grid-template-rows: auto 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(4):last-child) { grid-template-rows: auto auto 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(5):last-child) { grid-template-rows: auto auto auto 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(6):last-child) { grid-template-rows: auto auto auto auto 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(7):last-child) { grid-template-rows: auto auto auto auto auto 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(8):last-child) { grid-template-rows: auto auto auto auto auto auto 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(9):last-child) { grid-template-rows: auto auto auto auto auto auto auto 1fr; }
+  }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure) > .hero-figure { grid-column: 2; grid-row: 1 / -1; margin: 0; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero, .annaya-tour-hero, .film-news-article)) > main.site-shell > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .arrive-grid, .sc-glance, .mockup-product, .news-row-link, .shelf-section, .gallery-grid, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); column-gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero, .annaya-tour-hero, .film-news-article)) > main.site-shell > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .arrive-grid, .sc-glance, .mockup-product, .news-row-link, .shelf-section, .gallery-grid, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) > * { grid-column: 2; min-width: 0; }
