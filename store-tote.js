@@ -66,7 +66,10 @@ window.storeTote = (() => {
   function copy() { // For the menu and for the version before. Every window writes the same. `of` tells us whether somebody else has changed it, WAITS tells the other that its cart has to follow; a price that we have heard stands there too.
     if (!stored(NEW)) return;
     const all = new Map();
-    find(there).forEach(p => { if (!(p.ask > 1)) all.set(lineOf(p), { ...plain(p), price: p.now ?? p.price, quantity: Math.min((all.get(lineOf(p))?.quantity || 0) + 1, MOST) }); });
+    find(there).forEach(p => {
+      const row = all.get(lineOf(p)), now = p.now ?? row?.now;
+      if (!(p.ask > 1)) all.set(lineOf(p), { ...plain(p), now, price: now ?? p.price, quantity: Math.min((row?.quantity || 0) + 1, MOST) });
+    });
     const list = [...all.values()], text = JSON.stringify(list.map((i, n) => ({ ...i, of: n || what(list) })));
     if (stored(COPY) === text) return;
     if (list.length && order(ORDER + stored(KEY))?.paid) drop(KEY); // It would take the new pieces for paid.
