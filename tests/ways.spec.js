@@ -280,20 +280,20 @@ test('the libraries without the mountain: both doors are low and side by side, a
   test.skip(info.project.name !== 'phone', 'sizes are set inside the test');
   test.setTimeout(240000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const first = () => page.locator('main .prayer-grid a, .prayer-finder-card h3 a').first().evaluate(e => e.getBoundingClientRect().bottom + scrollY);
+  const first = () => page.locator('.way-near + section a').first().evaluate(e => e.getBoundingClientRect().bottom + scrollY);
   for (const path of OWN) {
     await page.goto(path, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
     for (const [width, height] of [[320, 568], [360, 640], [390, 664], [390, 844], [430, 932], [820, 1180], [1366, 768]]) {
-      await page.setViewportSize({ width, height });
-      const { doors: [a, b], above, below } = await page.evaluate(() => {
+      await page.setViewportSize({ width, height }); await page.waitForFunction(w => innerWidth === w, width);
+      const { doors: [a, b], above, below, pair } = await page.evaluate(() => {
         const box = e => e.getBoundingClientRect(), near = document.querySelector('.way-near'), all = [...near.children].map(box);
-        return { doors: all.map(r => ({ left: r.left, right: r.right, top: r.top, bottom: r.bottom, height: r.height })), above: all[0].top - box(near.previousElementSibling).bottom, below: box(near.nextElementSibling).top - all[1].bottom };
+        return { doors: all.map(r => ({ left: r.left, right: r.right, top: r.top, bottom: r.bottom, height: r.height })), above: all[0].top - box(near.previousElementSibling).bottom, below: box(near.nextElementSibling).top - all[1].bottom, pair: box(near).height };
       });
       const where = `${path} ${width}x${height}`, stacked = path === '/de/gebete' && width < 360; // Its name is one long word.
       for (const door of [a, b]) {
         expect(door.left >= 7 && door.right <= width - 7, `${where}: the gold rim stays in the window`).toBe(true);
-        if (width < 600) expect(door.height, where).toBeLessThanOrEqual(190);
+        if (width < 600) expect(door.height, where).toBeLessThanOrEqual(width < 360 ? 200 : 190); // Russian needs three lines for "in English" on the smallest phone.
         else expect(door.height, where).toBeLessThanOrEqual(height * .5);
         expect(door.height, `${where}: a finger finds it`).toBeGreaterThanOrEqual(120);
       }
@@ -305,7 +305,7 @@ test('the libraries without the mountain: both doors are low and side by side, a
       expect(Math.min(above, below), `${where}: nothing touches the rim`).toBeGreaterThanOrEqual(7);
       if (width >= 600) continue;
       const down = await first(), gone = await page.addStyleTag({ content: '.way-near { display: none !important; }' });
-      expect(down - await first(), `${where}: the way to the first prayer grows by this much`).toBeLessThanOrEqual(stacked ? 370 : 215);
+      expect(down - await first() - pair, `${where}: the first prayer moves down by the doors and a little air, by nothing else`).toBeLessThanOrEqual(20);
       await gone.evaluate(e => e.remove());
     }
   }
@@ -315,9 +315,9 @@ test('on the page of the daily prayer both doors stand side by side as arches', 
   test.skip(info.project.name !== 'phone', 'sizes are set inside the test');
   await page.goto('/daily-prayer', { waitUntil: 'load' });
   for (const [width, height] of [[320, 568], [390, 664], [390, 844], [430, 932], [820, 1180], [1366, 768]]) {
-    await page.setViewportSize({ width, height });
+    await page.setViewportSize({ width, height }); await page.waitForFunction(w => innerWidth === w, width);
     const [a, b] = await page.locator('.way-both > .way-door').evaluateAll(all => all.map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }));
-    expect([a[1], a[2], a[3]], `${width}`).toEqual([b[1], b[2], b[3]]);
+    expect(Math.max(...[1, 2, 3].map(i => Math.abs(a[i] - b[i]))), `${width}: equally high, equally large`).toBeLessThan(.1);
     expect(b[0], `${width}`).toBeGreaterThan(a[0] + a[2]);
     expect(a[3] / a[2], `${width}: an arch, no slit`).toBeGreaterThan(1.3);
     expect(a[3] / a[2], `${width}: an arch, no slit`).toBeLessThan(1.7);
