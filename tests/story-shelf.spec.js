@@ -729,6 +729,13 @@ test('words wait only beside the window: not after two fingers enlarge the page,
   await open(page);
   await shelf(page);
   await expect(page.locator('.is-aside')).not.toHaveCount(0);
+  // Two fingers enlarge the page twice and go to its right half: Safari then measures everything from there (seen in WebKit
+  // with a real zoom). The book in the middle keeps its words and does not turn away.
+  await page.evaluate(()=>{const box=Element.prototype.getBoundingClientRect;Element.prototype.getBoundingClientRect=function(){const r=box.call(this);r.x-=window.pan||0;return r;};window.pan=195;dispatchEvent(new Event('scroll'));});
+  await page.waitForTimeout(400);
+  expect((await words(page)).slice(0,2)).toEqual([1,0]);
+  expect(await first(page).evaluate(e=>e.book.yaw)).toBeCloseTo(-8,0);
+  await page.evaluate(()=>{window.pan=0;dispatchEvent(new Event('scroll'));});
   await page.setViewportSize({width:1440,height:900});
   await shelf(page);
   await expect(page.locator('.is-aside')).toHaveCount(0);
@@ -776,6 +783,16 @@ test('the last book of a row opens as wide as the first, and its light makes no 
   await page.waitForTimeout(300);
   expect(await far()).toBeLessThan(1);
   expect(await angle(last)).toBeGreaterThan(28);
+  // On an upright tablet and a phone held sideways the light once made the row wider, the row snapped to its new end, the book
+  // turned away, its light grew shorter, and so on without end, sixty times a second.
+  for (const size of [{width:820,height:1180},{width:851,height:369}]) {
+    await page.setViewportSize(size);
+    await shelf(page,last);
+    await row.evaluate(e=>e.scrollTo({left:9999,behavior:'instant'}));
+    await rested(page);
+    expect(await angle(last),JSON.stringify(size)).toBeGreaterThan(28);
+    expect(await row.evaluate(e=>{const wide=e.scrollWidth, books=[...e.children].filter(b=>b.offsetWidth), pad=parseFloat(getComputedStyle(e).paddingLeft);return Math.abs(wide-Math.max(e.clientWidth,books.reduce((sum,b)=>sum+b.offsetWidth,2*pad)));}),JSON.stringify(size)).toBeLessThan(4);
+  }
 });
 
 test('a mouse finds a bar under every row that goes on beside the window',async({page},info)=>{

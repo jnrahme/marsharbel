@@ -59,9 +59,9 @@
   });
 
   /* ---------- a book with its thickness ---------- */
-  // Rules of the site watch the attribute "style" of everything in the page: one change of it makes the browser look at 926
-  // elements again, in every frame. So a card gets a shadow tree. In it stand the parts of the book and a mount that turns the
-  // cover; the picture, the words and the link stay where they are in the page. Parts of the class "in" lie between the boards.
+  // Rules of the site watch the attribute "style" of everything in the page: one change makes the browser look at 926 elements
+  // again. So a card gets a shadow tree with the parts of the book and a mount that turns the cover; the picture, the words
+  // and the link stay where they are in the page. Parts of the class "in" lie between the boards.
   const PARTS = `<style>
 .parts{position:absolute;display:none;left:calc(50% - var(--cover) / 2);top:var(--air);width:var(--cover);height:var(--tall);pointer-events:none}
 .mount{align-self:center;position:relative;z-index:1;transform-origin:0 var(--air);pointer-events:none}
@@ -100,12 +100,12 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
   }
   // The window as it is laid out: Safari takes the zoom of two fingers off innerWidth, and reading asks for no enlarged shelf.
   let wide = 0, tall = 0;
-  function measure(list) {
+  function measure(list, soft = 1) {
     wide = root.clientWidth; tall = root.clientHeight;
-    rows.forEach(look);
+    rows.forEach(row => look(row, soft));
     return list.map(book => [book, book.host.getBoundingClientRect()]);
   }
-  // First everything is written, then measured once, then posed: the page is laid out one time and not once for every book.
+  // First everything is written, then measured once, then posed: one layout, not one for every book.
   // The first books are seen while they get up: they begin as flat as their still picture and turn softly.
   let awake = false;
   function dress(list) {
@@ -133,8 +133,8 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
     book.held = book.over = book.out = false;
     book.card.classList.remove('is-real', 'is-aside');
   }
-  // Everything is measured from the upper left corner of the closed cover, in points of the screen. A book that is read from
-  // right to left is the same book in a mirror; only its cover, with the painting and the title, is mirrored once more.
+  // Everything is measured from the upper left corner of the closed cover, in points of the screen. A book read from right to
+  // left is the same book in a mirror; only its cover, with the painting and the title, is mirrored once more.
   function pose(book) {
     const { w, h, parts, open } = book, t = w * (.125 + book.id * 7 % 5 * .012), ex = rtl ? w - book.ex : book.ex, ey = book.ey, yaw = way * book.yaw;
     const now = [open, yaw, ex, ey].map(v => v.toFixed(2)).join();
@@ -170,8 +170,10 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
     leaf2.style.transform = lit.style.transform = turn(open * .4, -board + .8); // The light lies on the first leaf.
     lit.style.opacity = spill.style.opacity = shine;
     bloom.style.opacity = shine * .8;
-    spill.style.transform = `translateX(${way * w * .5}px)scale(${way * (.8 + shine * .6)},${.9 + shine * .3})`;
-    bloom.style.transform = `translateX(${way * w * (Math.cos(open / 57.3) - .32)}px)scale(.5,1)`;
+    // The light of the last book ends where its row ends: a row that grew with it would snap to and fro and never rest.
+    const long = .8 + shine * .6;
+    spill.style.transform = `translateX(${way * Math.min(w * .5, book.room + w * (1 - long) / 2)}px)scale(${way * long},${.9 + shine * .3})`;
+    bloom.style.transform = `translateX(${way * Math.min(w * (Math.cos(open / 57.3) - .32), book.room + w * .25)}px)scale(.5,1)`;
     return true;
   }
 
@@ -185,15 +187,16 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
     if (book.painted || !image.complete || !image.naturalWidth) return;
     image.decode().then(() => requestAnimationFrame(() => requestAnimationFrame(() => { book.painted = true; wake(); })), () => {});
   }
-  // Where the eye rests in a row that is swiped: on the first book at its beginning, on the last one at its end.
-  function look(row) {
-    if (!row.swipe) return;
+  // Where the eye rests in a row that is swiped: on the first book at its beginning, on the last one at its end. It goes there
+  // softly: some rows end after 27 points. Reckoned from the row: Safari's zoom of two fingers moves it with its books.
+  function look(row, soft) {
     const { grid, far } = row, side = grid.clientWidth / 2 - row.side;
-    row.focus = way * side * (far > 0 ? 2 * clamp(Math.abs(grid.scrollLeft) / far) - 1 : -1);
+    row.middle = grid.getBoundingClientRect().left + grid.clientWidth / 2;
+    if (!row.swipe) return;
+    row.focus += (way * side * (far > 0 ? 2 * clamp(Math.abs(grid.scrollLeft) / far) - 1 : -1) - row.focus) * soft;
   }
   function goal(book, box, now) {
-    const middle = tall / 2, center = box.left + box.width / 2 - wide / 2;
-    const row = book.row, height = box.top + box.height * .5;
+    const row = book.row, middle = tall / 2, center = box.left + box.width / 2 - row.middle, height = box.top + box.height * .5;
     book.w = box.width; book.h = box.height;
     const place = (height - middle) / middle;                  // 1: at the lower edge of the window, -1: at the upper one
     let ask, out = false;
@@ -233,7 +236,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
       fly();
       more ||= age < FLIGHT;
     }
-    for (const [book, box] of measure([...near].filter(book => book.real))) {
+    for (const [book, box] of measure([...near].filter(book => book.real), 1 - Math.exp(-dt / 70))) {
       const target = goal(book, box, now);
       book.front += ((book.leaving && book.living ? 1 : 0) - book.front) * (1 - Math.exp(-dt / 60));
       book.yaw *= 1 - book.front;
@@ -310,11 +313,15 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
       row.swipe = style.display === 'flex';
       row.pitch = Math.min(...shown.map(book => book.card.offsetWidth)); // One book may have the room of two.
       row.side = parseFloat(style.paddingInlineStart) + row.pitch / 2;
-      // How far the row can be swiped. Not scrollWidth: the light of an open book at its end makes that larger.
+      // How far the row can be swiped.
       row.far = shown.reduce((sum, book) => sum + book.card.offsetWidth, 2 * row.side - row.pitch - grid.clientWidth);
       row.columns = Math.round(grid.clientWidth / row.pitch);
       // The place of a book in its row, from where one begins to read.
-      for (const book of shown) { const { offsetLeft: x, offsetWidth: wide } = book.card; book.column = Math.round((rtl ? grid.clientWidth - x - wide : x) / row.pitch); }
+      for (const book of shown) {
+        const { offsetLeft: x, offsetWidth: wide } = book.card;
+        book.column = Math.round((rtl ? grid.clientWidth - x - wide : x) / row.pitch);
+        book.room = row.swipe && book === shown.at(-1) ? row.side - book.cover.offsetWidth / 2 : 1e4;
+      }
     }
     wake();
   }
