@@ -1,11 +1,3 @@
-// Every way out to the shop says where it came from. The address keeps each byte it already had.
-window.storeCampaign = (address, content) => {
-  const [head, ...fragment] = address.split('#');
-  if (/[?&]utm_source=/.test(head)) return address;
-  const join = !head.includes('?') ? '?' : /[?&]$/.test(head) ? '' : '&';
-  return [`${head}${join}utm_source=marsharbel&utm_medium=referral&utm_campaign=store&utm_content=${content}`, ...fragment].join('#');
-};
-
 (() => {
   const STOREFRONT_ENDPOINT = 'https://aca2dx-ts.myshopify.com/api/2026-10/graphql.json';
   const STOREFRONT_PUBLIC_TOKEN = 'eeee526a4052a1baf451124feaf56b51';
@@ -889,9 +881,7 @@ window.storeCampaign = (address, content) => {
             if (still()) {
               count('begin_checkout', all);
               kept.begin(cart.id);
-              // The tag keeps only the word /checkout, never the cart's own address.
-              window.MarGrowth?.event('outbound_shopify', undefined, { link_path: '/checkout', transport_type: 'beacon' });
-              window.location.href = window.storeCampaign(cart.checkoutUrl, 'checkout');
+              window.location.href = (window.storeLeave || String)(cart.checkoutUrl);
               return;
             }
           }

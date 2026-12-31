@@ -21,7 +21,7 @@ window.storeProductPage = (piece, shop, failed) => {
 window.storeDetailLink = (sheet, url) => {
   const more = sheet.querySelector('.piece-elsewhere'), link = more.querySelector('a');
   more.hidden = !url;
-  if (url) link.href = window.storeCampaign(url, new URL(url, document.baseURI).pathname.split('/').pop()); else link.removeAttribute('href');
+  if (url) link.href = url; else link.removeAttribute('href');
   sheet.querySelector('.piece-made').hidden = !url && !sheet.querySelector('.piece-facts ul');
 };
 
