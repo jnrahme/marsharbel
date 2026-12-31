@@ -750,6 +750,10 @@ def check(root=ROOT):
             from i18n.film_availability_dec14 import strip
             raw = (root / file).read_bytes()
             additions -= extract_html(raw.decode()) - extract_html(strip(file, raw).decode())
+        from i18n.travel_titles import EDITS as travel_title_edits
+        if file in travel_title_edits:  # Approved head titles and descriptions, held in their own catalog.
+            keyed = set(read_json(root / 'locales/en/travel-titles-copy.json')['copy'].values())
+            additions -= Counter({wording: count for wording, count in additions.items() if wording in keyed})
         additions -= Counter(charbel_v2_catalog.get(lfile, {}))
         if additions:
             errors.append(f'{file}: new hardcoded wording; move it to locales/: {list(additions)[:3]}')
