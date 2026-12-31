@@ -42,7 +42,7 @@ test('three presses lead from the room to the checkout', async ({ page }) => {
   await expect(bag(page).locator('.bag-sum strong')).toHaveText('$22');
   await expect(bag(page)).toContainText(WORDS['tote.shipping']);
   await bag(page).locator('#store-checkout').click();
-  await expect(page).toHaveURL(/\/cart\/c\/1\?key=pay$/);
+  await expect(page).toHaveURL(`${SHOP}/cart/c/1?key=pay&utm_source=marsharbel&utm_medium=referral&utm_campaign=store&utm_content=checkout`);
   expect(s.bought()).toEqual({ 'saint-charbel-prayer-mug/11 oz': 1 });
   expect(s.checkouts).toBe(1);
 });
