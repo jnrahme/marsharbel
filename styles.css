@@ -4680,6 +4680,11 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   #sc-bar#sc-bar#sc-bar .sc-menu-tile > svg { position: absolute; top: 14px; inset-inline-end: 18px; }
   #sc-bar#sc-bar#sc-bar .sc-menu-tile > .sc-menu-flame { width: 18px; height: 28px; }
   #sc-bar#sc-bar#sc-bar .sc-menu-tile > .sc-menu-icon { top: 15px; width: 24px; height: 24px; color: #705427; }
+  /* Two places of prayer have their picture here, as on the homepage: the library in its mountain, and the angel. */
+  #sc-bar#sc-bar#sc-bar .sc-menu-doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.2rem), 1fr)); gap: 12px; margin-block: 14px 0; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-door { position: relative; isolation: isolate; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: end; min-height: 138px; padding: 92px 12px 11px; border: 1px solid #d3b26e; border-radius: 10rem 10rem 20px 20px / 84px 84px 20px 20px; background: #171411; color: #fff7e3; font-size: .9375rem; font-weight: 600; line-height: 1.2; text-align: center; overflow: hidden; overflow-wrap: break-word; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-scene { position: absolute; z-index: -1; inset: 0 0 auto; width: 100%; height: 98px; object-fit: cover; -webkit-mask: linear-gradient(#000 74%, transparent); mask: linear-gradient(#000 74%, transparent); }
+  #sc-bar#sc-bar#sc-bar .sc-menu-door :is(.enc-language, .launch-english-qualifier) { color: #ddd0bd; }
   /* The places */
   #sc-bar#sc-bar#sc-bar .links { position: static; display: block; margin: 0; padding: 0; overflow: visible; visibility: inherit; animation: none; }
   #sc-bar#sc-bar#sc-bar :is(.links > a, .nav-parent, .nav-sub a) { box-sizing: border-box; display: block; align-content: center; width: auto; max-width: none; min-height: 44px; margin: 0; padding: 5px 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: #473325; font-size: 1.0625rem; font-weight: 500; line-height: 1.3; white-space: normal; overflow-wrap: break-word; }
@@ -4724,12 +4729,22 @@ html > body.is-story-page .footer a { color: #d4b58e; }
     #sc-bar#sc-bar#sc-bar .sc-menu-tile { justify-content: center; min-height: 60px; padding: 8px 56px 8px 18px; }
     [dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-tile { padding: 8px 18px 8px 56px; }
     #sc-bar#sc-bar#sc-bar .sc-menu-tile > svg, #sc-bar#sc-bar#sc-bar .sc-menu-tile > .sc-menu-icon { top: 50%; translate: 0 -50%; }
+    #sc-bar#sc-bar#sc-bar .sc-menu-door { align-items: start; justify-content: center; min-height: 72px; padding: 8px 45% 8px 18px; border-radius: 20px; text-align: start; }
+    [dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-door { padding: 8px 18px 8px 45%; }
+    #sc-bar#sc-bar#sc-bar .sc-menu-scene { inset: 0 0 0 auto; width: 46%; height: 100%; -webkit-mask: linear-gradient(90deg, transparent, #000 40%); mask: linear-gradient(90deg, transparent, #000 40%); }
+    [dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-scene { inset: 0 auto 0 0; -webkit-mask: linear-gradient(270deg, transparent, #000 40%); mask: linear-gradient(270deg, transparent, #000 40%); }
   }
 
   /* Computers: the words, their pages and a tall photograph side by side. */
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-sheet { scrollbar-gutter: stable; --sc-row: clamp(2.875rem, (100dvh - 16.5rem) / 8, 4.625rem); --sc-words: clamp(14.5rem, 21.5vw, 20rem); --sc-air: clamp(2rem, 4vw, 3.5rem); display: grid; grid-template: minmax(max-content, 1fr) auto / minmax(0, 1fr) auto; column-gap: var(--sc-air); padding: .75rem max(4.4vw, 50% - 42rem) 2.5rem max(6.6vw, 50% - 42rem); background: linear-gradient(100deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 60%) border-box, linear-gradient(100deg, #fff7e3 30%, #f4e9d8 160%) border-box; }
   .sc-menu-wide[dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-sheet { padding-inline: max(6.6vw, 50% - 42rem) max(4.4vw, 50% - 42rem); }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-tiles, .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-face { display: none; }
+  /* The two doors stand below the pages of every place, where the window is high enough for both. */
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-doors { grid-area: 1 / 1 / 3 / 2; align-self: end; justify-self: end; grid-template-columns: repeat(2, minmax(0, 13rem)); box-sizing: border-box; width: calc(100% - var(--sc-words) - var(--sc-air)); margin: 0; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-door { min-height: 116px; padding: 82px 10px 10px; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-scene { height: 90px; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-doors.sc-menu-full { visibility: hidden; } /* A long list needs their place. */
+  @media (max-height: 749px) { .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-doors { display: none; } }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .links { position: relative; grid-area: 1 / 1; padding-inline-end: calc(100% - var(--sc-words)); }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar :is(.links > a, .nav-parent).sc-menu-place { min-height: var(--sc-row); padding-block: 2px; color: #837c71; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-place > .sc-menu-name { font-size: min(var(--sc-row) * .62, var(--sc-words) * .152); line-height: 1; overflow-wrap: normal; }
@@ -4798,7 +4813,7 @@ html > body.is-story-page .footer a { color: #d4b58e; }
 @media print {
   .topbar { position: static !important; transform: none !important; transition: none !important; } /* A header that floats would lie on the words of the sheet where the reader stopped. */
   .topbar > .nav > :not(.brand, :has(.brand)) { display: none !important; } /* Nobody can press a menu on paper, and on a phone it filled the first sheet. */
-  .topbar :is(.sc-menu-btn, .sc-menu-begin, .sc-menu-tote, .sc-menu-tiles, .sc-menu-view, .sc-menu-go, .sc-menu-face, .sc-menu-tongue, .sc-menu-short, .sc-menu-icon) { display: none; }
+  .topbar :is(.sc-menu-btn, .sc-menu-begin, .sc-menu-tote, .sc-menu-doors, .sc-menu-tiles, .sc-menu-view, .sc-menu-go, .sc-menu-face, .sc-menu-tongue, .sc-menu-short, .sc-menu-icon) { display: none; }
   .topbar :is(.sc-menu-tools, .sc-menu-sheet, .sc-menu-end) { display: contents; }
 }
 /* menu:end */
@@ -5143,7 +5158,9 @@ body.layout-open > main.site-shell > .home-pair .home-gallery-card { grid-templa
 .way-view img { object-fit: cover; }
 /* The dark belongs to the name and grows with it, so the letters can be read on every picture and in every size. */
 .way-words { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; min-inline-size: 0; padding: 5rem 1.3rem 1.4rem 1.5rem; border-radius: 0 0 1.7rem 1.7rem; background: linear-gradient(180deg, rgba(23, 20, 17, 0), rgba(23, 20, 17, .62) 4.2rem, rgba(23, 20, 17, .93) calc(100% - 1.6rem)); }
-.way-door .way-words > h2 { flex: 1 1 0; min-inline-size: min(100%, 5.4em); margin: 0; color: #fff7e3; font-size: clamp(1.9rem, 8.6vw, 2.35rem); line-height: 1.06; text-wrap: balance; text-shadow: 0 1px 1rem rgba(23, 20, 17, .7); overflow-wrap: anywhere; }
+.way-name { flex: 1 1 0; min-inline-size: min(100%, 5.4em); font-size: clamp(1.9rem, 8.6vw, 2.35rem); }
+.way-door .way-name > h2 { margin: 0; color: #fff7e3; font-size: 1em; line-height: 1.06; text-wrap: balance; text-shadow: 0 1px 1rem rgba(23, 20, 17, .7); overflow-wrap: anywhere; }
+.way-name > :is(.enc-note, .launch-english-qualifier) { display: block; margin: .5rem 0 0; color: #f3ede3; font-size: max(.45em, .9375rem); font-weight: 500; line-height: 1.3; }
 .way-go { flex: none; display: grid; place-items: center; width: clamp(2.4rem, 11.8vw, 2.9rem); height: clamp(2.4rem, 11.8vw, 2.9rem); border-radius: 50%; color: #231d16; background: linear-gradient(180deg, #fff7e3, #d3b26e); font-size: 1.25rem; line-height: 1; }
 .way-door:focus-visible { outline: 3px solid #705427; outline-offset: 11px; }
 /* On the homepage: arches of a chapel in the light of heaven. */
@@ -5151,16 +5168,47 @@ body.layout-open > main.site-shell > .home-ways { --w: min(90vw, 27rem); --h: mi
 .home-ways > .way-door { width: var(--w); min-height: var(--h); border-radius: calc(var(--w) / 2) calc(var(--w) / 2) 1.7rem 1.7rem; box-shadow: 0 0 0 1px #d3b26e, 0 0 0 7px #fff7e3, 0 0 0 8px rgba(211, 178, 110, .85), 0 30px 70px rgba(91, 73, 55, .42), 0 0 90px rgba(255, 247, 227, .5); }
 .home-ways > [data-way="mountain"] img { object-position: 50% 82%; }
 .home-ways > [data-way="angel"] img { object-position: 0 77.5%; }
+/* Under the mountain and under the entrance of the pages of prayers: the same door to the angel. On a wide window it lies down, and his foot stands beside the name. */
+.way-near { --w: min(100%, 27rem); display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 2.25rem 0; }
+.way-near > .way-door { width: var(--w); min-height: min(62vh, 27rem); border-radius: 13.5rem 13.5rem 1.7rem 1.7rem; box-shadow: 0 0 0 1px #d3b26e, 0 0 0 6px #fff7e3, 0 0 0 7px rgba(211, 178, 110, .85), 0 18px 44px rgba(91, 73, 55, .3); }
+.way-near .way-view img { object-position: 45% 72%; }
+/* On the page of the daily prayer both stand side by side. */
+.way-near.way-both { --w: min(20rem, 50% - .7rem); gap: 1.4rem; }
+.way-both > .way-door { min-height: min(66vw, 27rem); border-radius: 10rem 10rem 1.2rem 1.2rem; }
+.way-both .way-words { flex-direction: column; align-items: start; justify-content: end; padding: 3.5rem 1rem 1rem; border-radius: 0 0 1.2rem 1.2rem; }
+.way-both .way-name { flex: none; min-inline-size: 0; font-size: clamp(1.25rem, 5.6vw, 2rem); }
+.way-both .way-go { display: none; }
+/* A prayer of the mountain leads back to it: the light in one of its caves, and the name. #_ belongs to nothing; it lifts the rule above those of the prayer rooms. */
+.way-back { margin: 0 0 1rem; } /* In a prayer room its own rules place it like the words below. */
+:is(.way-back, #_#_#_) { display: inline-flex; align-items: center; justify-self: start; gap: .7rem; box-sizing: border-box; min-height: 3rem; padding: .2rem 1.25rem .2rem .85rem; border: 1px solid #d3b26e; border-radius: 1.6rem; background: #fff7e3; color: #231d16; font-weight: 700; line-height: 1.25; text-decoration: none; }
+.way-back::before { content: ""; order: -1; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #171411 url("/media/menu/library-round.webp") 50% / cover; }
+.way-back::after { content: ""; order: -2; flex: none; box-sizing: border-box; width: .55rem; height: .55rem; margin-inline-start: .15rem; border: solid #705427; border-width: 0 0 2px 2px; transform: rotate(45deg); }
+[dir="rtl"] :is(.way-back, #_#_#_) { padding: .2rem .85rem .2rem 1.25rem; }
+[dir="rtl"] .way-back::after { border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.way-back:focus-visible { outline: 3px solid #705427; outline-offset: 3px; }
 }
 @media screen and (min-width: 600px) {
 body.layout-open > main.site-shell > .home-ways { --h: max(22rem, min(80vh, 54rem, 1.72 * (50vw - 2.6rem))); --w: min(50vw - 2.6rem, .66 * var(--h)); gap: clamp(1.6rem, 5.5vw, 6rem); }
-.way-door .way-words > h2 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); }
+.way-name { font-size: clamp(1.7rem, 2.6vw, 2.5rem); }
+.way-near:not(.way-both) { --w: 100%; margin-block: 3rem; }
+.way-near:not(.way-both) > .way-door { min-height: clamp(18rem, 36vw, 27rem); border-radius: 2rem; }
+.way-near:not(.way-both) .way-view img { object-position: 100% 60%; }
+.way-near:not(.way-both) .way-words { align-self: stretch; align-content: end; justify-content: start; gap: 1rem 1.6rem; box-sizing: border-box; width: 44%; padding: 2rem 2.4rem 2.2rem; border-start-start-radius: 2rem; border-end-start-radius: 2rem; border-start-end-radius: 0; border-end-end-radius: 0; background: linear-gradient(90deg, rgba(13, 12, 12, .8), rgba(13, 12, 12, 0)); }
+[dir="rtl"] .way-near:not(.way-both) .way-words { background: linear-gradient(270deg, rgba(13, 12, 12, .8), rgba(13, 12, 12, 0)); }
+[dir="rtl"] .way-near:not(.way-both) .way-view img { transform: scaleX(-1); } /* As on his own page: the name begins on the right, so he stands on the left. */
+.way-near:not(.way-both) .way-name { flex: 0 1 auto; max-inline-size: 6.4em; font-size: clamp(1.9rem, 4.2vw, 3.2rem); }
 }
 @media screen and (min-width: 821px) { body.layout-open > main.site-shell > .home-ways { margin-block-start: max(-2.4rem, -6vh); } } /* They look in from below and stay clear of the cross. */
+@media screen and (hover: hover) {
+.way-door:hover .way-go { background: #fff7e3; }
+.way-back:hover { background: #fffdf6; border-color: #705427; }
+}
 @supports (height: 1svh) {
-@media screen { body.layout-open > main.site-shell > .home-ways { --h: min(75svh, 1.9 * var(--w)); } }
+@media screen { body.layout-open > main.site-shell > .home-ways { --h: min(75svh, 1.9 * var(--w)); } .way-near > .way-door { min-height: min(62svh, 27rem); } }
 @media screen and (min-width: 600px) { body.layout-open > main.site-shell > .home-ways { --h: max(22rem, min(80svh, 54rem, 1.72 * (50vw - 2.6rem))); } }
 }
+@media screen and (forced-colors: active) { .way-door, .way-back { border: 1px solid; } .way-words { background: Canvas; } .way-back::after { border-color: currentColor; } }
+@media print { .way-live, .way-near, .way-back { display: none; } }
 /* ways:end */
 /* "EN" behind a link says that its page is in English. scripts/i18n/english_links.py sets the sign, in the colour of the words around
    it, and beside it the written note for those who listen. In a row the two letters take no width of their own: they stand in room that

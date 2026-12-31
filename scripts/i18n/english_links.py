@@ -81,7 +81,7 @@ def _wrap(soup, name, parts):
 
 def _write_note(soup, a, note):
     """The note stands behind the words and before their arrow."""
-    words = a.select_one('.home-gallery-cta') or a
+    words = a.select_one('.home-gallery-cta, .way-name') or a
     arrow = words.find('span', attrs={'aria-hidden': 'true'}, recursive=False)
     if arrow:
         words = _wrap(soup, 'enc-line', list(arrow.previous_siblings)[::-1])
