@@ -250,6 +250,11 @@ test('a title that is leaving comes back for the keyboard and on paper', async (
   only(info); await paper(page); await page.goto(ROUTE); await live(page); const { height } = page.viewportSize(), seen = () => page.locator('.angel-open').evaluate(e => +getComputedStyle(e).opacity); await jump(page, height * .45); await expect.poll(seen).toBe(0);
   await page.emulateMedia({ media: 'print' }); expect(await seen(), 'printed as black as the rest').toBe(1); await page.emulateMedia({ media: null }); await expect.poll(seen).toBe(0);
   await page.locator('.topbar a, .topbar button').first().focus(); for (let i = 0; i < 40 && !await page.evaluate(() => document.activeElement?.closest('.angel-open')); i++) await page.keyboard.press('Tab'); expect(await page.evaluate(() => !!document.activeElement?.closest('.angel-open')), 'the keyboard reaches the title').toBe(true); expect(await seen()).toBe(1);
+  // Under the Earth stand the title, one line and the way to the prayers; both buttons wait under his foot, but whoever comes with the keyboard sees where he is.
+  const buttons = () => page.locator('.angel-open :is(.read-aloud-btn, .share-bar button)').evaluateAll(all => all.filter(e => e.offsetHeight).map(e => [+getComputedStyle(e).opacity, getComputedStyle(e).pointerEvents, e === document.activeElement])), held = () => page.evaluate(() => document.activeElement.matches('.angel-open button, .angel-open .read-aloud-btn'));
+  await jump(page, 0); await expect.poll(async () => (await buttons()).every(([o, taps]) => o === 0 && taps === 'none')).toBe(true); expect((await buttons()).length).toBeGreaterThan(0);
+  for (let i = 0; i < 4 && !await held(); i++) await page.keyboard.press('Tab'); expect(await held(), 'the keyboard reaches a button').toBe(true); await expect.poll(async () => (await buttons()).filter(b => b[2]).map(b => b[0])).toEqual([1]);
+  await page.evaluate(() => document.activeElement.blur()); await jump(page, await way(page) + 40); await expect.poll(async () => (await buttons()).every(([o, taps]) => o === 1 && taps !== 'none'), 'after the landing both are there').toBe(true);
 });
 
 test('no still version has an empty stretch: the prayers follow the title', async ({ browser }, info) => {
