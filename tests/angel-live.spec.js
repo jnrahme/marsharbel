@@ -44,7 +44,7 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
   const at = (page, place, time = 9) => picture(page, 0, time, 78, 168, place), changed = (a, b) => a.map((p, i) => Math.max(...p.map((v, k) => Math.abs(v - b[i][k]))));
   test('blue Earth, green light, grey Moon and grey plain, then green silk, brown leather and white skin; and it is never too bright for eyes at night', async ({}, info) => {
     test.setTimeout(60_000); const { page, errors, end } = await open(info, PHONE), blue = ([r, g, b]) => b > r * 1.25 && b > 40, grey = ([r, g, b]) => r > 50 && Math.abs(r - b) < 26 && Math.abs(r - g) < 26, dark = ([r, g, b]) => r + g + b < 60;
-    const earth = await at(page, 0), light = await at(page, .33), moon = await at(page, .5), ground = await at(page, .64), far = await at(page, .82), there = await at(page, 1, 12), later = await picture(page, 1, 60);
+    const earth = await at(page, 0), light = await at(page, .27), moon = await at(page, .4), ground = await at(page, .54), far = await at(page, .73), there = await at(page, 1, 12), later = await picture(page, 1, 60);
     expect(share(earth, blue)).toBeGreaterThan(.08); expect(share(earth, green)).toBeLessThan(.05); expect(share(light, ([r, g, b]) => g > r && g > b * 1.15 && g > 24), 'the light that carries us').toBeGreaterThan(.2); expect(share(light, dark), 'and the night around it').toBeGreaterThan(.2);
     expect(share(moon, grey)).toBeGreaterThan(.3); expect(share(ground, grey), 'craters fill the window').toBeGreaterThan(.8); expect(share(far, green), 'his robe, far off').toBeGreaterThan(.06); expect(share(far, green)).toBeLessThan(.4); expect(share(far, grey), 'on a wide plain').toBeGreaterThan(.3); expect(far.filter(brown).length).toBeGreaterThan(20);
     for (let p = 0; p < 1.001; p += .04) { const all = await at(page, Math.min(1, p)); expect(all.reduce((n, c) => n + (c[0] + c[1] + c[2]) / 765, 0) / all.length, `at ${p.toFixed(2)} the light is soft enough for eyes at night`).toBeLessThan(.8); expect(share(all, ([r, g, b]) => r > 252 && g > 252 && b > 248), `at ${p.toFixed(2)}, burnt out`).toBeLessThan(.08); expect(share(all, c => !dark(c)), `at ${p.toFixed(2)} there is something to see`).toBeGreaterThan(.1); }
@@ -92,7 +92,7 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
 
   test('wherever the finger rests on the way, everything there goes on living', async ({}, info) => {
     const { page, end } = await open(info, PHONE);
-    for (const [place, what, least] of [[0, 'the Earth turns', .10], [.2, 'the Earth, the stars and the light', .03], [.36, 'light streams in the beam', .08], [.5, 'light falls on the Moon', .02], [.84, 'his robe moves far off', .02], [.95, 'and near', .08]]) for (const time of [6, 45]) expect(share(changed(await at(page, place, time), await at(page, place, time + 2)), v => v > 9), `${what}, ${time} s`).toBeGreaterThan(least);
+    for (const [place, what, least] of [[0, 'the Earth turns', .10], [.17, 'the Earth, the stars and the light', .03], [.29, 'light streams in the beam', .08], [.4, 'light falls on the Moon', .02], [.75, 'his robe moves far off', .02], [.91, 'and near', .08]]) for (const time of [6, 45]) expect(share(changed(await at(page, place, time), await at(page, place, time + 2)), v => v > 9), `${what}, ${time} s`).toBeGreaterThan(least);
     await end();
   });
 

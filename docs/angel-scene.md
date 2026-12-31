@@ -32,12 +32,13 @@ Rights and changes: [photo rights registry](seo/photo-rights-registry.md).
 
    | Place | What one sees |
    | --- | --- |
-   | 0 to .10 | The Earth, as in the picture of the page. It turns: the eye floats around it in a figure of eight and never stops. The title floats under it and leaves with the finger. |
-   | .10 to .26 | It goes up and falls away. A thread of light begins over Lebanon (`uBeam`; its place in the photograph is worked out from the picture's own coordinates) and opens. |
-   | .26 to .46 | One shaft of light, ivory within, green around. Both worlds hang in it. |
-   | .46 to .64 | The Moon fills the window. The light touches the place where he stands and goes out over the craters in slow waves. |
-   | .64 to .80 | We fall. The eye turns from "straight down" to "along the ground"; the horizon comes. The pillar of light is his robe. |
-   | .80 to .95 | Over the plain towards him, until he is larger than the window. |
+   | 0 to .09 | The Earth, as in the picture of the page. It turns: the eye floats around it in a figure of eight and never stops. The title floats under it and leaves with the finger. |
+   | .09 to .22 | It goes up and falls away. A thread of light begins over Lebanon (`uBeam`; its place in the photograph is worked out from the picture's own coordinates) and opens. |
+   | .22 to .36 | One shaft of light, ivory within, green around. Both worlds hang in it. |
+   | .36 to .54 | The Moon fills the window. The light touches the place where he stands and goes out over the craters in slow waves. |
+   | .54 to .70 | We fall. The eye turns from "straight down" to "along the ground"; the horizon comes. The pillar of light is his robe. |
+   | .70 to .84 | Over the plain towards him, until his foot is as wide as the window. |
+   | .84 to .95 | He is larger than the window, for more than half a window and without a word. This is the climax: it needs the room. |
    | .95 to 1 | One step back: he stands whole above the title, as on the approved picture. |
 
 3. **The picture follows** `place` in `step()`: 95 % of a movement in 140 ms on the way down, in 70 on the way back. A jump (more than 12 % of the way) is there in the next picture. Movement in time (`uT`) and the place on the way have nothing to do with each other.
@@ -49,9 +50,9 @@ Rights and changes: [photo rights registry](seo/photo-rights-registry.md).
 
 ## How the world is drawn
 
-- `way()` draws everything but him; `place()` draws him. Between .68 and .94 both are needed, and his small lights are left out while he is far off.
-- **The ground**: from above it is the photograph of the Moon. Where that gets too coarse, `dust()` lays its own craters over it, twice as fine at every step: patches of the southern highlands (.52 to .62 across, .62 to .79 down in the picture), each from another place, never mirrored or turned, so that no pattern shows and every crater has its light from the same side. A slow blur of the same patch is divided out, that takes the large shadows away. Far from him the ground grows dark; the light under him is the brightest thing on it. The angle `uGoal.w` turns the plane from the map into the plain with its horizon. From .86 on the horizon is the one of his picture, so his own ground can take over.
-- **He** is his approved picture, as large as the Moon under him. From afar his robe goes on above the picture and closes at its other side (`uLight.w`); near him nothing is added.
+- `way()` draws everything but him; `place()` draws him. Between .58 and .89 both are needed, and his small lights are left out while he is far off.
+- **The ground**: from above it is the photograph of the Moon. Where that gets too coarse, `dust()` lays its own craters over it, twice as fine at every step: patches of the southern highlands (.52 to .62 across, .62 to .79 down in the picture), each from another place, never mirrored or turned, so that no pattern shows and every crater has its light from the same side. A slow blur of the same patch is divided out, that takes the large shadows away. Far from him the ground grows dark; the light under him is the brightest thing on it. The angle `uGoal.w` turns the plane from the map into the plain with its horizon. From .79 on the horizon is the one of his picture, and his own ground spreads out from under his foot, as his light does (`own` in `place()`); it covers the window at .89, and only from there on may the window show nothing beyond the edges of his picture.
+- **He** is his approved picture, as large as the Moon under him. From afar his robe goes on above the picture and closes with its own left side, mirrored, where both hems are equally low (`uLight.w`; `back` in `place()` holds the place, measured in the pictures); near him nothing is added.
 - `sway()` moves the robe: it swings as one, the folds open and close in their own places, and the hem follows late and widest. Each picture has its own strengths. They are chosen so that the cloth never turns over itself (the determinant of the movement stays above 0 for three minutes); stronger small folds pull the hem into thorns. What the hem uncovers when it swings is painted into `below`.
 - Beams, slow waves of light over the ground, motes that leave him on straight lines, and glints with their own place, moment and pace.
 - `main()` and `place()` have no early `return`: Firefox draws nothing after one.

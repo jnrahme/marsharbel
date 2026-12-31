@@ -291,19 +291,22 @@ test('at his foot the window never shows more than the picture holds: no stripes
   test.setTimeout(120_000); await paper(page);
   for (const [width, height] of [[390, 844], [344, 882], [820, 1180], [1180, 820], [1024, 768], [1280, 800], [1440, 900], [1920, 1080], [844, 390], [500, 1700]]) {
     await page.setViewportSize({ width, height }); await page.goto(ROUTE); await live(page); await expect.poll(async () => (await state(page)).side).toBeTruthy();
-    // From where his own ground fills the window (his nearest place) to the end of the way.
-    const seen = await page.evaluate(() => { const { scene } = document.querySelector('.angel-view canvas'), wide = innerWidth / innerHeight >= 1.25, all = []; for (let q = wide ? .87 : .95; q < 1.001; q += .005) { scene.hold(0, 8, Math.min(1, q)); all.push(scene.state.fit); } return all; });
+    // From where the scene draws him alone to the end of the way.
+    const seen = await page.evaluate(() => { const { scene } = document.querySelector('.angel-view canvas'), wide = innerWidth / innerHeight >= 1.25, all = []; for (let q = wide ? .823 : .8901; q < 1.001; q += .005) { scene.hold(0, 8, Math.min(1, q)); all.push(scene.state.fit); } return all; });
     for (const [x, y, w, h] of seen) { expect(x, `${width}x${height}`).toBeGreaterThanOrEqual(-1e-6); expect(x + w, `${width}x${height}: right edge`).toBeLessThanOrEqual(.9851); expect(y, `${width}x${height}: never above the beginning of the robe`).toBeGreaterThanOrEqual(-1e-6); expect(y + h, `${width}x${height}: lower edge`).toBeLessThanOrEqual(width > height ? 1.1201 : 1.2601); }
-    if (height < width * 3) expect(seen[0][2] * 1.3, `${width}x${height}: there he is larger than the window`).toBeLessThan(seen.at(-1)[2]);
+    if (height < width * 3) expect(Math.min(...seen.map(s => s[2])) * 1.3, `${width}x${height}: on the way he is larger than the window`).toBeLessThan(seen.at(-1)[2]);
   }
 });
 
 test('he comes nearer all the way over the ground, larger than the window, and then stands whole above the words', async ({ page }) => {
   await paper(page); await page.goto(ROUTE); await live(page); await expect.poll(async () => (await state(page)).side).toBeTruthy(); const { width, height } = page.viewportSize(), wide = width / height >= 1.25;
-  const feet = await page.evaluate(() => { const { scene } = document.querySelector('.angel-view canvas'), all = []; for (let q = .7; q < 1.0001; q += .01) { scene.hold(0, 8, Math.min(1, q)); const f = scene.state.foot; all.push([q, f.right - f.left, f.sole]); } return all; }), nearest = feet.reduce((a, b) => (b[1] > a[1] ? b : a));
+  const feet = await page.evaluate(() => { const { scene } = document.querySelector('.angel-view canvas'), all = []; for (let q = .62; q < 1.0001; q += .01) { scene.hold(0, 8, Math.min(1, q)); const f = scene.state.foot; all.push([q, f.right - f.left, f.sole]); } return all; }), nearest = feet.reduce((a, b) => (b[1] > a[1] ? b : a));
   expect(feet[0][1], 'far off').toBeLessThan(width * .1); for (const [i, f] of feet.entries()) if (i && f[0] <= nearest[0]) expect(f[1], `at ${f[0].toFixed(2)}`).toBeGreaterThan(feet[i - 1][1]);
-  expect(nearest[1], 'larger than the window').toBeGreaterThan(width * (wide ? .85 : 1.3)); expect(nearest[0], 'before the words come').toBeLessThan(wide ? .9 : .97); expect(feet.at(-1)[1]).toBeLessThan(width * 1.01);
+  expect(nearest[1], 'larger than the window').toBeGreaterThan(width * (wide ? .85 : 1.3)); expect(nearest[0], 'before the words come').toBeLessThan(wide ? .87 : .93); expect(feet.at(-1)[1]).toBeLessThan(width * 1.01);
   for (const f of feet) expect(f[2], 'his sole stands in the window').toBeLessThan(height * 1.02);
+  // The climax has room: before the first word comes one can look up at him, larger than the window, for half a window and more.
+  const far = await way(page); await jump(page, far); await expect(page.locator('.angel')).toHaveClass(/is-there/); const top = await page.locator('.angel-open .angel-glass').evaluate(e => e.getBoundingClientRect().top), full = feet.find(f => f[1] >= width * (wide ? .7 : 1))[0], words = 1 - (height - top) / far;
+  expect((words - full) * 5.5, 'in windows').toBeGreaterThan(wide ? .3 : .5);
 });
 
 test('the eye goes with the reader, his foot stays in sight, and nothing above the beginning of the robe is ever shown', async ({ page }) => {

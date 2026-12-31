@@ -80,10 +80,10 @@ void place(vec2 t){
     c+=vec3(1.,.985,.93)*(beam*(k.b*(.035+.26*c)+(1.-k.b)*.42*beam)+w.g*(1.-k.b)*.08*swell)*(1.-foot); // beams
     c+=vec3(.36,.62,.44)*textureLod(uRobe,clamp(vec2(p.x,p.y/uForm.x),0.,1.),5.6).a*rise(uForm.x,uForm.x*.8,p.y)*.022*(.7+.3*breath)*uGlow;
   }
-  float own=max(mix(foot,1.,uWay.z),k.b*exp(-dot(z*z,vec2(9.,60.)))); // his foot, its shadow, at last his whole place
+  float own=max(foot*max(step(.029,p.x),step(.655,p.y)),mix(uWay.z,exp(-dot(z*z,vec2(20.,70.))*(1.-uWay.z)),k.b)); // his foot (beside the small toe the mask holds a bit of ground); his ground spreads out from under it, as his light does
   vec2 at=sway(r);float dx=(sway(r+e).x-sway(r-e).x)/(2.*e.x),turn=(sway(r+e.yx).x-at.x)/e.x;r-=at;
   if(r.y<0.)r.x+=.10*uLight.w*(exp(r.y*2.)-1.);vec4 cloth=textureGrad(uRobe,clamp(vec2(r.x,r.y/uForm.x),0.,1.),X,Y/uForm.x);
-  if(uLight.w>0.){float back=(tall?1.2:1.5)-r.x;cloth=mix(cloth,textureGrad(uRobe,clamp(vec2(back,r.y/uForm.x),0.,1.),X,Y/uForm.x)*step(0.,back),(tall?rise(.90,.96,r.x):rise(.94,.98,r.x))*uLight.w);} // from afar one sees its other side, too
+  if(uLight.w>0.){float back=(tall?1.125:1.435)-r.x;cloth=mix(cloth,textureGrad(uRobe,clamp(vec2(back,r.y/uForm.x),0.,1.),X,Y/uForm.x)*step(0.,back),(tall?rise(.915,.945,r.x):rise(.945,.975,r.x))*uLight.w);} // from afar one sees its other side, too: joined where both hems are equally low
   float a=cloth.a*step(r.y,uForm.x-.002)*step(0.,r.x);
   vec3 m=cloth.rgb/max(cloth.a,.004)*min(1.,cloth.a*4.);m*=m;float bright=dot(m,vec3(.3,.59,.11)),ridge=rise(.03,.42,bright),fd=fold(r),low=r.y/uForm.y;
   m*=1.+clamp(-dx*1.5+turn*1.2,-.45,.55); // a fold that turns to us catches the light
@@ -174,11 +174,11 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     // On the way he grows with the Moon under him.
     lie = fit(shown); const mid = (f.foot[0] + f.foot[1]) / 2, x = (mid - lie[0]) / lie[2], end = (f.sole - lie[1]) / lie[3];
     const [q, , , y, moon, tilt, top, foot, light, glow] = way.at(place, end), [ex, ey, k] = way.earth(place), s = exp(moon - 5.3), low = (f.sole - f.horizon) / lie[3] * s, sink = max(0, tilt) * Math.PI / 180 + Math.atan(low), R = .72 * min(1, a * (tall ? 1 : .62)) * k, yaw = .3 * sin(time * .1), nod = .1 * sin(time * .2), { cos } = Math, z = .0407 * sin(yaw) + .9744 * cos(yaw); // The eye floats around the Earth in a figure of eight: so it never stands still.
-    if (place < 1) lie = [mid - x * lie[2] / s, f.sole - y * lie[3] / s, lie[2] / s, lie[3] / s]; if (q > .94) lie[1] = max(0, lie[1]); // near him nobody sees above the beginning of the robe
+    if (place < 1) lie = [mid - x * lie[2] / s, f.sole - y * lie[3] / s, lie[2] / s, lie[3] / s]; if (q > .89) lie[1] = max(0, lie[1]); // near him nobody sees above the beginning of the robe
     gl.uniform2fv(at.uSide ??= gl.getUniformLocation(prog, 'uSide'), f.sides); u('uFit', ...lie); u('uForm', f.top, f.low, f.horizon, f.sole); u('uShape', f.w / f.h, H / w * view.clientWidth / lie[3]); u('uHeart', ...f.light);
-    u('uFar', ex, ey, R); u('uTurn', yaw, nod); u('uGoal', x, y, exp(moon), sin(min(Math.PI / 2, sink))); u('uWay', a, place * 5.5, smooth((q - .86) / .08), q < .94 ? q < .68 ? 1 : .5 : 0);
+    u('uFar', ex, ey, R); u('uTurn', yaw, nod); u('uGoal', x, y, exp(moon), sin(min(Math.PI / 2, sink))); u('uWay', a, place * 5.5, smooth((q - .78) / .11), q < .89 ? q < .58 ? 1 : .5 : 0);
     u('uBeam', ex + (.9744 * sin(yaw) - .0407 * cos(yaw)) * .86 * R / a * (rtl && !tall ? -1 : 1), ey + (z * sin(nod) - .2209 * cos(nod)) * .86 * R, top, foot); // Lebanon
-    u('uLight', light, glow, smooth((q - .74) / .11), 1 - smooth((q - .925) / .02)); u('uGlow', smooth((q - .8) / .08)); u('uT', time); u('uFlip', rtl && !tall ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    u('uLight', light, glow, smooth((q - .64) / .12), 1 - smooth((q - .86) / .03)); u('uGlow', smooth((q - .7) / .1)); u('uT', time); u('uFlip', rtl && !tall ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null); gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.NEAREST);
   }
 
@@ -193,7 +193,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     else if (old = 0, a > .036 || !lv) good = 0;
     else if (++good > nap) { nap *= 4; points(lv - 1, 0); }
   }
-  let moon = false; const has = p => p < .16 || side && (p > .94 || moon); // Is there everything that this place needs?
+  let moon = false; const has = p => p < .13 || side && (p > .89 || moon); // Is there everything that this place needs?
   const may = () => ready && seen && !held && !over && !printing && !still && !document.hidden && (raf || has(way.place) || view.classList.contains('is-live')) && !root.classList.contains('sc-menu-open');
   // The picture follows the finger: 95 % of the way in 140 ms, back to the Earth in 70. After a jump it is there at once.
   function step(dt) { const to = has(way.place) ? way.place : place, d = to - place; place = !dt || abs(d) > .12 || abs(d) < 2e-5 ? to : place + d * (1 - exp(-dt / (d > 0 ? .047 : .023))); time += dt; shown += (where() - shown) * (1 - exp(-dt / .32)); draw(); }
@@ -207,7 +207,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     if (building || over || still || printing || !seen || !shownFirst || document.hidden) return; building = true;
     try {
       if (getComputedStyle(view).position !== 'sticky' || !card()) return end();
-      built = build(); const earth = /angel-earth/.test(first.currentSrc); if (way.place < .16 && earth) await hang(0); else await Promise.all([dress(), earth || hang(0, 'earth-720')]); if (over) return; // What is needed first comes first.
+      built = build(); const earth = /angel-earth/.test(first.currentSrc); if (way.place < .13 && earth) await hang(0); else await Promise.all([dress(), earth || hang(0, 'earth-720')]); if (over) return; // What is needed first comes first.
       const later = Promise.all([dress(), hang(1, 'moon').then(() => { moon = true; wake(); })]); if (!has(way.place)) await later; await settled(); if (over) return; measure(); place = way.place; shown = where(); draw(); await settled(); ready = true; wake(); // The first picture is drawn unseen.
       await later; if (!/1200/.test(first.currentSrc)) await hang(0, 'earth-1200');
     } catch (e) { if (!over) console.warn('angel', e.message); end(); }

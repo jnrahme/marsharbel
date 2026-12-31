@@ -8,12 +8,12 @@
   /* The way from the Earth (0) to his foot (1): a tall stretch of the page, with the picture held behind it. The place depends on nothing but the scroll.
      In numbers, by place: height of the Earth on the screen, ln of its size, height of our goal, ln of the Moon's size there, how much steeper we look at its ground than at his foot, in degrees, width of the light at both ends, its strength, that of its foot. */
   const PATH = [
-    [0, .43, 0, 1.02, -5.6, 90, .002, .002, 0, 0], [.05, .41, -.05, 1, -5.3, 90, .0025, .006, .5, 0], [.10, .375, -.17, .97, -5, 90, .003, .016, .8, 0], [.18, .30, -.75, .94, -4.5, 90, .004, .055, .9, .15], [.26, .22, -1.75, .89, -3.75, 90, .005, .11, .95, .3],
-    [.34, .145, -2.8, .81, -2.95, 90, .006, .17, .95, .45], [.42, .06, -3.7, .735, -2.05, 90, .008, .20, .9, .55], [.47, -.02, -4.2, .69, -1.5, 90, .018, .185, .85, .6], [.52, -.13, -4.6, .65, -.95, 90, .07, .14, .8, .7], [.58, -.35, -5, .61, -.35, 90, .17, .075, .7, .8], [.64, -.6, -5.4, .56, .55, 88, .22, .045, .7, .9], [.70, -.8, -6, .54, 1.75, 61, .17, .04, .7, .9],
-    [.76, -.8, -6, .56, 3, 29, .13, .05, .7, .9], [.80, -.8, -6, .59, 3.7, 14, .13, .08, .6, .8], [.84, -.8, -6, .64, 4.3, 4, .17, .14, .5, .7], [.88, -.8, -6, .71, 4.8, 0, .24, .22, .4, .6], [.915, -.8, -6, .79, 5.3, 0, .3, .3, .3, .4], [.95, -.8, -6, .86, 5.7, 0, .3, .3, .2, .2], [1, -.8, -6, .73, 5.3, 0, .3, .3, 0, 0]];
+    [0, .43, 0, 1.02, -5.6, 90, .002, .002, 0, 0], [.05, .41, -.05, 1, -5.3, 90, .0025, .006, .5, 0], [.09, .375, -.17, .97, -5, 90, .003, .016, .8, 0], [.155, .30, -.75, .94, -4.5, 90, .004, .055, .9, .15], [.22, .22, -1.75, .89, -3.75, 90, .005, .11, .95, .3],
+    [.27, .145, -2.8, .81, -2.95, 90, .006, .17, .95, .45], [.33, .06, -3.7, .735, -2.05, 90, .008, .20, .9, .55], [.37, -.02, -4.2, .69, -1.5, 90, .018, .185, .85, .6], [.42, -.13, -4.6, .65, -.95, 90, .07, .14, .8, .7], [.48, -.35, -5, .61, -.35, 90, .17, .075, .7, .8], [.54, -.6, -5.4, .56, .55, 88, .22, .045, .7, .9], [.60, -.8, -6, .54, 1.75, 61, .17, .04, .7, .9],
+    [.66, -.8, -6, .56, 3, 29, .13, .05, .7, .9], [.70, -.8, -6, .59, 3.7, 14, .13, .08, .6, .8], [.745, -.8, -6, .64, 4.3, 4, .17, .14, .5, .7], [.79, -.8, -6, .71, 4.8, 0, .24, .22, .4, .6], [.84, -.8, -6, .79, 5.3, 0, .3, .3, .3, .4], [.90, -.8, -6, .86, 5.7, 0, .3, .3, .2, .2], [1, -.8, -6, .73, 5.3, 0, .3, .3, 0, 0]];
   const shape = matchMedia('(min-aspect-ratio:5/4)');
   const at = (p, end) => { // through all these points without a halt and without a jump. In wide windows the words come up beside him early: there he has come nearest a little sooner.
-    if (shape.matches) p = min(p * 1.092, .95 + (p - .87) * .385); let i = 0; while (i < PATH.length - 2 && PATH[i + 1][0] <= p) i++; const [a, b, c, d] = [-1, 0, 1, 2].map(k => PATH[max(0, min(PATH.length - 1, i + k))]), h = c[0] - b[0], t = clamp((p - b[0]) / h);
+    if (shape.matches) p = min(p * 1.084, .9 + (p - .83) * .588); let i = 0; while (i < PATH.length - 2 && PATH[i + 1][0] <= p) i++; const [a, b, c, d] = [-1, 0, 1, 2].map(k => PATH[max(0, min(PATH.length - 1, i + k))]), h = c[0] - b[0], t = clamp((p - b[0]) / h);
     if (end) PATH.at(-1)[3] = end;
     return b.map((v, k) => { const m = (c[k] - a[k]) / (c[0] - a[0]) * h, n = (d[k] - v) / (d[0] - b[0]) * h; return (2 * t ** 3 - 3 * t * t + 1) * v + (t ** 3 - 2 * t * t + t) * m + (3 * t * t - 2 * t ** 3) * c[k] + (t ** 3 - t * t) * n; });
   };
@@ -21,7 +21,7 @@
   let far = 0;
   const way = view.way = {
     at, get place() { return far ? clamp(scrollY / far) : 1; },
-    earth(p) { const [, y, k] = at(p), s = shape.matches, t = smooth(p / .22); return [s ? .62 + .04 * t : .5, s ? y + .07 * (1 - t) : y, exp(k)]; },
+    earth(p) { const [, y, k] = at(p), s = shape.matches, t = smooth(p / .19); return [s ? .62 + .04 * t : .5, s ? y + .07 * (1 - t) : y, exp(k)]; },
     still() { view.querySelectorAll('source[data-whole]').forEach(s => { s.media = s.dataset.whole; }); },
     // Whoever wants stillness, or has no card for the scene, has no empty stretch either. What stands before the reader stays before him.
     open(on) { if (on === !!far) return; const y = scrollY, was = far; main.classList.toggle('is-way', on); size(); walk(); jump(on ? y + far : max(0, y - was)); walk(); }
