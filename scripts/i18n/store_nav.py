@@ -3,11 +3,15 @@
 The store is English-only, so locale mirrors never inherit the link and keyed
 master pins stay on the bytes from before it. strip() removes exactly the line
 that partials/primary-navigation.html renders, and only inside nav.links.
+
+Every proof of an English master comes through here. So it first takes off the ways to the library and to
+Praying with the Angels, which the translated pages get as their last step (ways.py).
 """
 import re
 from collections import Counter
 from pathlib import Path
 
+from i18n import ways
 from i18n.catalog import read_json
 
 CATALOG = 'locales/en/nav-store.json'
@@ -19,7 +23,8 @@ LINK = re.compile(r'\n        <a href="(?:\./|\.\./|\.\./\.\./)store">' + LABEL 
 
 
 def strip(raw):
-    """Remove the exact shared-nav Store line; every other byte passes through."""
+    """Remove the exact shared-nav Store line and the ways of ways.py; every other byte passes through."""
+    raw = ways.strip(raw)
     binary = isinstance(raw, (bytes, bytearray))
     text = raw.decode('utf-8') if binary else raw
     nav = NAV.search(text)
