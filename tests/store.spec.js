@@ -1707,7 +1707,7 @@ test('preview handles stay off the sales floor even in a mixed Shopify result', 
   only(info, 'laptop', 'phone');
   const source = fs.readFileSync(path.join(ROOT, 'store.html'), 'utf8');
   const blocked = source.match(/data-previews="([^"]+)"/)[1].split(' ');
-  expect(new Set(blocked).size).toBe(32); // Six retired joggers, and 26 pieces that are sold in a later release.
+  expect(new Set(blocked).size).toBe(20); // Six retired joggers, and 14 pieces that are sold in a later release.
   const retired = blocked.filter(h => h.endsWith('-embroidered-joggers'));
   expect(retired).toHaveLength(6);
   const extra = [...blocked, 'ms-art-ic-01-christ', 'ms-candle-mary'].map(handle => [handle, handle, { 'S / White': 49 }, ['MS-design-tone_white-front.png', 'MS-design-tone_white-back.png'], ['vespers']]);
