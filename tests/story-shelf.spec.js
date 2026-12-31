@@ -95,7 +95,13 @@ test('a crane that is touched flies a short round and sits down again, and no bu
 test('the first book looks in under the birds, and the words for grown-ups come later, unchanged',async({page},info)=>{
   // What a phone shows between the bars of its browser.
   if(info.project.name==='phone') await page.setViewportSize({width:390,height:664});
+  await page.addInitScript(()=>{window.shifts=[];new PerformanceObserver(l=>l.getEntries().forEach(e=>shifts.push([e.value,e.sources.map(s=>s.node?.className||s.node?.nodeName).join()]))).observe({type:'layout-shift',buffered:true});});
+  // The script of the search comes late: the row it shows has had its room from the first paint.
+  await page.route('**/stories-shelf.js*',async r=>{await new Promise(done=>setTimeout(done,700));await r.continue();});
   await page.goto('/stories');
+  await expect(page.locator('.shelf-tools')).toBeVisible();
+  await page.waitForTimeout(200);
+  expect((await page.evaluate(()=>shifts)).filter(([value])=>value>.001)).toEqual([]);
   const at=await page.evaluate(()=>{
     const top=e=>e.getBoundingClientRect().top+scrollY, p=[...document.querySelectorAll('main p')], says=start=>p.find(e=>e.textContent.startsWith(start));
     const covers=[...document.querySelectorAll('.promo-card picture')];
@@ -270,7 +276,7 @@ async function stuck(page,baseURL,run) {
     await page.route(u=>u.origin===site,r=>r.continue());
     await page.route(site+'/stories',async r=>{
       const answer=await r.fetch();
-      await r.fulfill({response:answer,body:(await answer.text()).replace('</head>','<style id="later">.promo-card picture{display:none!important}</style></head>').replace('fetchpriority="high"','loading="lazy"')});
+      await r.fulfill({response:answer,body:(await answer.text()).replace('</head>','<style id="later">.promo-card picture{display:none!important}</style></head>')});
     });
     await page.addInitScript(()=>{
       window.turns=[];

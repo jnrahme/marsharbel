@@ -44,7 +44,7 @@ function coverType(title, ratio) {
   }
   return .08;
 }
-function card(id, first) {
+function card(id) {
   const { b, t } = byId[id];
   const cover = b.assets.find(a => a.id === b.cover);
   const bound = bindings[b.slug];
@@ -53,7 +53,7 @@ function card(id, first) {
   const name = coverTitle(t.title), ratio = cover.width / cover.height;
   const look = `--r:${+ratio.toFixed(3)};--type:${coverType(name, ratio)};--cloth:${bound.cloth};--gold:${bound.gold}${bound.spine ? `;--spine:${bound.spine}` : ''}${bound.arch ? `;--arch:50% 50% 1px 1px/${bound.arch}% ${bound.arch}% 1px 1px` : ''}`;
   return `<article class="promo-card reveal" data-keywords="${esc(t.keywords.join(' '))}" data-binding="${bound.binding}"${bound.living ? ' data-living' : ''} style="${look}">
-          <picture data-title="${esc(name)}"><img src="./${cover.path}" width="${cover.width}" height="${cover.height}" alt="${esc(t.coverAlt)}" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" /></picture>
+          <picture data-title="${esc(name)}"><img src="./${cover.path}" width="${cover.width}" height="${cover.height}" alt="${esc(t.coverAlt)}" loading="lazy" decoding="async" /></picture>
           <div class="promo-body">${t.kicker ? `<span class="promo-kicker">${esc(t.kicker)}</span>` : ''}<h4>${esc(t.title)}</h4>
             <p>${esc(t.summary)}</p>
             <a class="promo-link" href="./${b.slug}">${esc(t.linkLabel)} <span aria-hidden="true">&rarr;</span></a>
@@ -62,10 +62,10 @@ function card(id, first) {
 }
 const jump = `      <nav class="shelf-jump" aria-label="Storybook sections">\n${shelves.map(s => `        <a href="#shelf-${s.id}">${esc(s.title)} <span class="shelf-n">${s.books.length}</span></a>`).join('\n')}\n      </nav>`;
 // The name stands on the wood above the books, the sentence for grown-ups below them.
-const sections = shelves.map((s, row) => `      <section class="shelf-section" id="shelf-${s.id}" aria-labelledby="shelf-${s.id}-h">
+const sections = shelves.map(s => `      <section class="shelf-section" id="shelf-${s.id}" aria-labelledby="shelf-${s.id}-h">
         <div class="shelf-head"><h3 id="shelf-${s.id}-h">${esc(s.title)}</h3></div>
         <div class="grid-2 promo-grid">
-${s.books.map((id, i) => card(id, !row && !i)).join('\n')}
+${s.books.map(card).join('\n')}
         </div>
         <p class="shelf-note">${esc(s.description)}</p>
       </section>`);

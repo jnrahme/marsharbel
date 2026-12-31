@@ -1,4 +1,4 @@
-/* The story shelves in every language, beside storybook-joy.css: real books on real wood. */
+/* The story shelves, beside storybook-joy.css. */
 
 /* Long words and letters of 200 % never widen the page. */
 body.is-story-shelf main :is(h1, h2, h3, h4) { overflow-wrap: anywhere; }
@@ -7,7 +7,7 @@ body.is-story-shelf .shelf-more .promo-link > span:first-child { min-width: 0; o
 body.is-story-shelf .footer a[href="#install-app"] { color: #754719 !important; }
 body.is-story-shelf .promo-link span[aria-hidden] { flex: none; }
 
-/* Signs above and below the line need room; at 1.5 a cut fourth line still showed them. */
+/* Signs above and below the line need room. */
 html:is([lang=ar], [lang=th], [lang=hi]) body.is-story-shelf { --lead: 1.3; }
 html[dir=rtl] body.is-story-shelf { --way: -1; }
 html:is([lang=ar], [lang=th], [lang=hi]) body.is-story-shelf main :is(h1, h2, .shelf-head h3, .shelf-section .promo-body h4) { line-height: 1.35; }
@@ -55,7 +55,7 @@ body.is-story-shelf .shelf-jump ~ .shelf-section:not(.shelf-section ~ .shelf-sec
 body.is-story-shelf .shelf-section::after { content: none; }
 body.is-story-shelf .shelf-head {
   position: relative; z-index: 2; margin: 0; padding: .65rem 1.2rem .75rem; text-align: center;
-  background: linear-gradient(#ffd9943d, #0000 12%, #1b07008c), url(/media/shelf/board.webp) 0 0 / 1200px 210%;
+  background: linear-gradient(#ffd9943d, #0000 12%, #1b07008c), url(/media/shelf/board.webp) 0 0 / 1200px 210% #7a4f28;
   border-radius: 4px 4px 0 0; box-shadow: inset 0 1px #ffe3aa, 0 3px 7px #1a0800b0;
 }
 body.is-story-shelf .shelf-head h3 { font: 700 clamp(1.6rem, 3.2vw, 2.2rem)/1.1 var(--face), Georgia, serif; color: #fff0c9; text-shadow: 0 -1px 1px #2a0f00e0, 0 1px #ffffff3d; }
@@ -67,7 +67,8 @@ body.is-story-shelf .shelf-section .promo-grid,
 body.is-story-shelf .shelf-section .promo-card::before {
   background: linear-gradient(#a9713a, #6b3f1b 7px, #0000 7px) no-repeat, linear-gradient(#120500b0, #0000 74px) 0 7px no-repeat,
     url(/media/shelf/board.webp) calc(var(--from, 0px) - var(--way) * var(--at, 0) * var(--pitch)) calc(var(--base) - 18px) / calc(var(--pitch) * 5) 70px repeat-x,
-    url(/media/shelf/wall.webp) calc(var(--from, 0px) - var(--way) * var(--at, 0) * var(--pitch)) 0 / calc(var(--pitch) * 8 / 3) calc(var(--base) - 17px) repeat-x;
+    url(/media/shelf/wall.webp) calc(var(--from, 0px) - var(--way) * var(--at, 0) * var(--pitch)) 0 / calc(var(--pitch) * 8 / 3) calc(var(--base) - 17px) repeat-x,
+    linear-gradient(#472a18 calc(var(--base) - 18px), #b37e47 0 calc(var(--base) + 30px), #94632f 0 var(--deep), #0000 0);
 }
 body.is-story-shelf .shelf-section .promo-grid { position: relative; gap: 0; margin: 0; padding: 0; isolation: isolate; align-items: start; }
 body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card {
@@ -113,7 +114,7 @@ body.is-story-shelf main .shelf-section .promo-kicker { position: static; paddin
 body.is-story-shelf main :is(#_, .shelf-section) .promo-card .promo-body h4 { font-family: var(--face), Georgia, serif; font-size: clamp(1.4rem, 1.7vw, 1.6rem); }
 body.is-story-shelf main :is(#_, .shelf-section) .promo-body p { font-size: .98rem; -webkit-line-clamp: 3; }
 body.is-story-shelf .shelf-section .promo-card .promo-link { min-width: 0; margin: 0; scroll-margin-block: calc(3rem + 24px) 20px; }
-body.is-story-shelf .shelf-section .promo-link::after { z-index: 2; }
+body.is-story-shelf .promo-link::after { z-index: 2; }
 body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card:focus-within { outline: 3px solid #74451a; outline-offset: -6px; box-shadow: inset 0 0 0 3px #fff3cf; }
 body.is-story-shelf :is(.shelf-note, .shelf-words) { max-width: 62ch; margin: 1rem auto 0; text-align: center; color: #554436; line-height: 1.6; }
 body.is-story-shelf .shelf-words { margin-top: 2.6rem; }
@@ -136,8 +137,7 @@ body.is-story-shelf .promo-card:nth-child(5n) { --at: 4; }
 @media (max-width: 700px) {
   body.is-story-shelf .shelf-jump { justify-content: start; margin-inline: calc(50% - 50vw); padding-inline: 1.2rem; }
 }
-/* On paper a row that is swiped would lose its books. */
-@media print { body.is-story-shelf .shelf-section { --pitch: 23vw; --flight: 0px; } body.is-story-shelf .shelf-section .promo-grid { display: flex; flex-wrap: wrap; overflow: visible; } body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card { flex: 0 0 var(--pitch); break-inside: avoid; } body.is-story-shelf .promo-card picture::after { color: #000 !important; } }
+@media print { body.is-story-shelf .shelf-section { --pitch: 23vw; --flight: 0px; } body.is-story-shelf .promo-card picture::after { color: #000 !important; } }
 @media screen and (min-width: 1001px) {
   body.is-story-shelf .shelf-section { --part: .82; --pitch: calc((min(1180px, 100vw - 2.4rem) - 30px) / var(--row, 5)); }
   body.is-story-shelf :is(#shelf-lebanon, #shelf-jesus, #shelf-modern) { --row: 4; }
@@ -150,4 +150,5 @@ body.is-story-shelf .promo-card:nth-child(5n) { --at: 4; }
   body.is-story-shelf .shelf-section .promo-grid::after { inset: 0 0 0 auto; }
 }
 @media (scripting: none) { body.is-story-shelf { --flight: 1rem; } }
-@media (scripting: enabled) { body.is-story-shelf { --sc-scene: shelf; } }
+/* The room of the search. */
+@media (scripting: enabled) { body.is-story-shelf { --sc-scene: shelf; } body.is-story-shelf .shelf-tools[hidden] { display: flex; visibility: hidden; } }
