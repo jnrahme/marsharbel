@@ -1758,6 +1758,7 @@ const RB_TRACK_CSS = `
 .med-track{display:grid;grid-template-columns:1.8rem minmax(0,1fr) auto;align-items:center;gap:.8rem;width:100%;min-height:50px;padding:.35rem .6rem .35rem .3rem;text-align:start;cursor:pointer;
   color:#f3ede3;background:none;border:0;border-bottom:1px solid rgba(211,178,110,.2);border-radius:0;font:inherit;font-size:.95rem}
 @media (hover:hover) and (pointer:fine){.med-track:hover{background:rgba(255,247,227,.06)}}
+.med-track-n::before{content:attr(data-n)}
 .med-track-n{color:#ddd0bd;font-variant-numeric:tabular-nums;text-align:end;font-size:.82rem}
 .med-track-title{overflow-wrap:break-word;line-height:1.3}
 .med-track-tag{display:block;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:#ddd0bd;font-style:normal}
@@ -1835,21 +1836,24 @@ const rbRenderTracks = tracks => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = `med-track${t.prayer ? ' rb-prayer' : ''}`;
-    b.innerHTML = `<span class="med-track-n" aria-hidden="true">${i + 1}</span><span class="med-track-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="med-track-title"></span><span class="med-track-dur"></span>`;
+    b.innerHTML = `<span class="med-track-n" aria-hidden="true" data-n="${i + 1}"></span><span class="med-track-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="med-track-title"></span> <span class="med-track-dur"></span>`;
     const titleEl = b.querySelector('.med-track-title');
     titleEl.textContent = t.title;
     if (t.tag) {
       const tag = document.createElement('span');
       tag.className = 'med-track-tag';
       tag.textContent = t.tag;
-      titleEl.appendChild(tag);
+      titleEl.append(' ', tag);
     }
     const durEl = b.querySelector('.med-track-dur');
     durEl.textContent = t.duration_sec ? rbFmt(t.duration_sec) : '';
     if (t.prayer && t.prayerKey) {
       (prayerDurEls[t.prayerKey] = prayerDurEls[t.prayerKey] || []).push(durEl);
     }
-    b.setAttribute('aria-label', `Play ${t.title}${t.duration_sec ? `, ${rbFmt(t.duration_sec)}` : ''}`);
+    // The spoken name holds the words on the button, in their order, so that saying them presses it.
+    const nameButton = () => b.setAttribute('aria-label', `Play ${t.title}${t.tag ? ` ${t.tag}` : ''}${durEl.textContent ? `, ${durEl.textContent}` : ''}`);
+    nameButton();
+    durEl.rename = nameButton;
     b.addEventListener('click', () => {
       const ev = new CustomEvent('med:select', { detail: { stage: t.stage }, cancelable: true });
       document.dispatchEvent(ev);
@@ -1868,7 +1872,7 @@ const rbRenderTracks = tracks => {
     probe.preload = 'metadata';
     probe.addEventListener('loadedmetadata', () => {
       if (Number.isFinite(probe.duration)) {
-        els.forEach(el => { el.textContent = rbFmt(probe.duration); });
+        els.forEach(el => { el.textContent = rbFmt(probe.duration); el.rename(); });
         total += probe.duration * els.length; // The prayers belong to the decade as well.
         meta.textContent = `${tracks.length} clips - ${rbFmt(total)}`;
       }
