@@ -75,4 +75,7 @@ class PrayerKeyedMasters(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'empty'):render_page(ROOT,r,'ar',family,r['pageMirrors'][family]['routes']['ar'],ar)
   de=read_json(ROOT/f'locales/de/{family}-copy.json');de['saint-charbel-novena.traditional.day-6.collect.placeholder']=''
   with self.assertRaisesRegex(ValueError,'empty'):render_page(ROOT,r,'de',family,r['pageMirrors'][family]['routes']['de'],de)
+
+
+from test_inline_signup import InlineSignup  # noqa: E402,F401  Runs in this CI step.
 if __name__=='__main__':unittest.main()

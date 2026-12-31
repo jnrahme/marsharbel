@@ -14,6 +14,8 @@ SEGMENTS = json.loads(Path(__file__).with_suffix('.json').read_text())
 def restore(path, raw):
     if path != PATH:
         return raw
+    from i18n.inline_signup import strip as _signup_strip  # the signup sits inside a refreshed segment
+    raw = _signup_strip(path, raw)
     is_bytes = isinstance(raw, bytes)
     text = raw.decode('utf-8') if is_bytes else raw
     if MARKER not in text:
