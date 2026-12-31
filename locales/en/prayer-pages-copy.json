@@ -38,7 +38,8 @@
     "augustine.faq-late": "Yes. It is from Book X of the Confessions, and it has been prayed on its own for centuries. Translators differ in single words.",
     "augustine.faq-translation": "Both texts are taken from the website of the Holy See: the first from the Catechism of the Catholic Church, no. 30, the second from Pope Benedict XVI’s general audience of January 30, 2008.",
     "augustine.source-catechism": "Catechism of the Catholic Church, no. 30, on the website of the Holy See: Confessions, Book I, chapter 1",
-    "augustine.source-audience": "Benedict XVI, general audience of January 30, 2008, on the website of the Holy See: Confessions, Book X, chapter 27"
+    "augustine.source-audience": "Benedict XVI, general audience of January 30, 2008, on the website of the Holy See: Confessions, Book X, chapter 27",
+    "augustine.life-conversion": "In 383 he sailed for Rome, then Milan, where he held the imperial chair of rhetoric. There he began hearing Bishop Ambrose preach, and discovered that the Scriptures he had dismissed as crude could be read with depth. The crisis broke in August 386: in a Milan garden, in tears, he heard a child singing “tolle, lege” - take and read - opened Saint Paul's letters, and his eyes fell on the verse that ended his resistance: “put ye on the Lord Jesus Christ: and make not provision for the flesh in its concupiscences” (Romans 13:14, Douay-Rheims). He was baptized by Ambrose at the Easter Vigil of 387, his son Adeodatus beside him. Monica died that same year at Ostia, as they waited to sail home to Africa - content, her prayers answered."
   },
   "values": {
     "daily-prayer.html": {
@@ -150,6 +151,9 @@
       "EWTN Asia Pacific, 30 March 2026: welcome Mass on 1 March 2026 at Our Lady of the Assumption, Malate, with blessed oil distributed there": 1,
       "BusinessMirror, 4 April 2026: church visits scheduled from 25 March to 26 April 2026, and Cardinal Advincula at the Manila Cathedral on 25 March": 1,
       "Aleteia, 28 March 2026: the Philippines visit, and the report that the relic was to remain there": 1
+    },
+    "st-augustine-of-hippo.html": {
+      "In 383 he sailed for Rome, then Milan, where he held the imperial chair of rhetoric. There he began hearing Bishop Ambrose preach, and discovered that the Scriptures he had dismissed as crude could be read with depth. The crisis broke in August 386: in a Milan garden, in tears, he heard a child singing “tolle, lege” - take and read - opened Saint Paul's letters, and his eyes fell on the verse that ended his resistance: “put ye on the Lord Jesus Christ: and make not provision for the flesh in its concupiscences” (Romans 13:14, Douay-Rheims). He was baptized by Ambrose at the Easter Vigil of 387, his son Adeodatus beside him. Monica died that same year at Ostia, as they waited to sail home to Africa - content, her prayers answered.": 1
     }
   }
 }
