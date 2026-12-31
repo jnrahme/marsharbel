@@ -1233,6 +1233,11 @@ test('each extra lamp names its doorway on focus, hover and press', async ({ pag
     await page.goto(route);
     const group = page.locator(width === 390 ? '.pv-wide-only' : '.pv-flow-only');
     await expect(group).toHaveCount(width === 390 ? 6 : 5);
+    // The dark plate behind a name belongs to the picture, not to the list below it.
+    expect(await group.locator('span').evaluateAll(names => names.filter(e => {
+      const plate = getComputedStyle(e, '::before');
+      return plate.content !== 'none' && plate.backgroundColor !== 'rgba(0, 0, 0, 0)';
+    }).map(e => e.textContent))).toEqual([]);
     // A name that stands in the picture is not written a second time.
     for (const a of await page.locator(width === 390 ? '.pv-cave:not(.pv-wide-only)' : '.pv-cave:not(.pv-flow-only)').all()) {
       await a.focus();
@@ -1714,6 +1719,24 @@ test('the mountain stays in the picture when an iPhone is turned, with the offli
     }
   }, { ...phone, serviceWorkers: 'allow' });
   test.skip(!ran, 'Safari\u2019s engine has no card here');
+});
+
+test('a turn goes on when the browser calls a picture ready while it still holds the old photograph', async ({ page }) => {
+  // One browser did so for everyone who came back. The new photograph never arrived, and the scene stood still until the next visit.
+  await page.addInitScript(() => {
+    const picture = HTMLImageElement.prototype, { src } = Object.getOwnPropertyDescriptors(picture), decode = picture.decode, early = new WeakSet();
+    Object.defineProperty(picture, 'src', { ...src, set(next) { if (this.hasAttribute('src')) early.add(this); src.set.call(this, next); } });
+    picture.decode = function () { return early.has(this) ? Promise.resolve() : decode.call(this); };
+  });
+  const frames = { tall: { width: 390, height: 844 }, wide: { width: 844, height: 390 } };
+  await page.setViewportSize(frames.wide);
+  await running(page);
+  for (const frame of ['tall', 'wide', 'tall', 'wide']) {
+    await page.setViewportSize(frames[frame]);
+    await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', frame);
+    await expect.poll(() => page.evaluate(() => card.photo)).toMatch(new RegExp('valley-' + frame + '\\.webp$'));
+    await moving(page);
+  }
 });
 
 for (const kind of ['plate', 'rim', 'depth', 'mask']) {

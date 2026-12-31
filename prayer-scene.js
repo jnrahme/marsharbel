@@ -89,6 +89,7 @@
     const images = [plate, rim].map((img, i) => {
       if (shown === next || !pair) return img;
       const candidate = img.cloneNode();
+      candidate.removeAttribute('src'); // Or Firefox decodes the old one.
       candidate.style.visibility = '';
       candidate.src = sources[i][next];
       return candidate;
@@ -195,8 +196,7 @@ void main(){
 }`
   ];
 
-  // A stop disposes one renderer completely. Photo selection and the
-  // prayer receipt outlive it, including when the visitor chooses Play.
+  // A stop disposes one renderer. Photo selection and the prayer receipt outlive it.
   function sync() {
     const still = isCalm() || saveData();
     stage.classList.toggle('can-fade', !still);

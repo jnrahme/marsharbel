@@ -154,6 +154,17 @@ test('a page that the browser itself translates keeps the button and its words',
   await speak('en');
   await expect(control).toBeVisible();
 });
+test('a page that is translated before its first scene still gets the button', async ({ page }) => {
+  // The home page leads here. The mountain is out of sight, so it asks for the button only when the visitor goes up to it.
+  await page.goto('/prayer-library#find-a-prayer');
+  await expect(page.locator('#sc-bar .sc-menu-btn')).toBeVisible();
+  await page.waitForLoadState('load');
+  await page.waitForTimeout(600);
+  await expect(page.locator(button)).toHaveCount(0);
+  await page.evaluate(() => { document.documentElement.lang = 'nl'; scrollTo({ top: 0, behavior: 'instant' }); });
+  await expect(page.locator(button)).toHaveAccessibleName(labels['motion.stop'], { timeout: wait(15000) });
+  await expect(page.locator(button)).toBeVisible();
+});
 test('the wish of the system arrives also while the scenes keep asking for it', async ({ page }) => {
   await open(page, '/saint-charbel-novena-day-9');
   await expect(page.locator(button)).toBeVisible();

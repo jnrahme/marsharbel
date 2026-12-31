@@ -293,6 +293,7 @@
         .pv-cave:not(.pv-wide-only) { --v: var(--tv); inset-inline: var(--ti); --safe: 72px; }
         .pv-cave.pv-wide-only { position: relative; inset: auto; margin: 0; }
         .pv-cave.pv-wide-only::before { position: static; background: var(--lamp); }
+        .pv-cave.pv-wide-only span::before { background: none; }
       }
     }
   }
