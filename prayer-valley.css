@@ -221,6 +221,7 @@
     @media (min-width: 1088px), (min-width: 896px) and (orientation: landscape) {
       @container valley (min-width: 31em) {
         .pv-figure { container-type: inline-size; }
+        .pv-cave:not(.pv-flow-only) i::after { content: none; }
         .pv-stage {
           --slack: calc(7.65vw - var(--sc-top, 28px) - 2px);
           --art-height: max(50vw, 56.28vw - max(0px, var(--slack)));

@@ -1233,6 +1233,11 @@ test('each extra lamp names its doorway on focus, hover and press', async ({ pag
     await page.goto(route);
     const group = page.locator(width === 390 ? '.pv-wide-only' : '.pv-flow-only');
     await expect(group).toHaveCount(width === 390 ? 6 : 5);
+    // A name that stands in the picture is not written a second time.
+    for (const a of await page.locator(width === 390 ? '.pv-cave:not(.pv-wide-only)' : '.pv-cave:not(.pv-flow-only)').all()) {
+      await a.focus();
+      expect(await a.locator('i').evaluate(e => getComputedStyle(e, '::after').content), await a.textContent()).toBe('none');
+    }
     for (const a of await group.all()) {
       const name = (await a.locator('span').textContent()).trim(), door = a.locator('i');
       const label = () => door.evaluate(e => getComputedStyle(e, '::after').content);

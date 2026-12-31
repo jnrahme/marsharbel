@@ -421,8 +421,7 @@ window.scWellWater = `
   }
 `;
 
-// Tiny quads in the same camera as the well. A handful orbit the water,
-// the rest pulse independently in the low bushes.
+// Some orbit the water, the rest pulse in the low bushes.
 window.scWellMotes = (HEAD, COVER) => [
   HEAD + COVER + `layout(location=0)in vec2 q;uniform vec4 uBasin,uSun,uRing;uniform float uStream;
 out vec2 vQ; out float vLight;
