@@ -179,7 +179,7 @@ class Inverse(unittest.TestCase):
     def test_wording_counts_only_what_is_really_there(self):
         self.assertEqual(ways.wording(ROOT, soup('saint-charbel-prayer-for-anxiety.html')), {'Praying with the Angels': 1, 'Prayer Library': 1})
         self.assertEqual(ways.wording(ROOT, soup('prayer-library.html')), {'Praying with the Angels': 2, '\u2192': 1})
-        self.assertEqual(ways.wording(ROOT, soup('index.html')), {'Praying with the Angels': 3, 'Prayer Library': 2, 'Prayer': 1})
+        self.assertEqual(ways.wording(ROOT, soup('index.html')), {'Praying with the Angels': 3, 'Prayer Library': 2, 'Prayer': 1, '\u2192': 2, '\u00b7': 2})
         self.assertFalse(ways.wording(ROOT, BeautifulSoup('<main><a href="/angel-prayers">Praying with the Angels</a></main>', 'html.parser')))
 
 

@@ -224,6 +224,8 @@ def wording(root, page):
             title = lambda a: a.select_one('h2') or a
             if len(links) == 1 and title(links[0]).get_text(strip=True) == say[place]:
                 found[say[place]] += 1
-    found[say['arrow']] += sum(arrow.get_text(strip=True) == say['arrow'] for arrow in page.select('main > .way-near > .way-door > .way-words > .way-go[aria-hidden="true"]'))
+                dot = links[0].next_sibling if selector.startswith('footer') else None  # The sign between two links of the foot.
+                found['\u00b7'] += str(dot) == '<span aria-hidden="true"> \u00b7 </span>'
+    found[say['arrow']] += sum(arrow.get_text(strip=True) == say['arrow'] for arrow in page.select('main .way-door > .way-words > .way-go[aria-hidden="true"]'))
     found[say['prayer']] += len(page.select(f'main > .home-ways#places-of-prayer[aria-label="{say["prayer"]}"]'))
     return +found

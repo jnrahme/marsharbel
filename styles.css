@@ -5215,7 +5215,10 @@ body.layout-open > main.site-shell > .home-ways { --h: max(22rem, min(80vh, 54re
 @media screen and (min-width: 600px) { body.layout-open > main.site-shell > .home-ways { --h: max(22rem, min(80svh, 54rem, 1.72 * (50vw - 2.6rem))); } }
 }
 @media screen and (forced-colors: active) { .way-door, .way-back { border: 1px solid; } .way-words { background: Canvas; } .way-back::after { border-color: currentColor; } }
-@media print { .way-live, .way-near, .way-back { display: none; } }
+@media print {
+.home-ways, .way-near, .way-back { display: none; } /* Nobody can press a door on paper. */
+main { min-height: .02px; } /* No size at all, but a changed one: then the browser does not move the page when the doors leave and return, and an open Share sheet stays (scroll anchoring, suppression triggers). */
+}
 /* ways:end */
 /* "EN" behind a link says that its page is in English. scripts/i18n/english_links.py sets the sign, in the colour of the words around
    it, and beside it the written note for those who listen. In a row the two letters take no width of their own: they stand in room that
