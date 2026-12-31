@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 
 const source = readFileSync('analytics-init.js', 'utf8');
@@ -116,4 +116,31 @@ test('calendar_download names only the two listed calendar files, once per click
   const robot = setup(true);
   click(robot, 'https://marsharbel.com/saint-charbel-22nd-2027.ics');
   assert.equal(robot.events().length, 0);
+});
+test('outbound_shopify sends only a listed shop path, never a cart address or a query', () => {
+  const s = setup();
+  const send = link_path => s.window.MarGrowth.event('outbound_shopify', undefined, { link_path });
+  for (const path of ['/products/saint-charbel-prayer-mug', '/collections/all', '/policies/refund-policy', '/checkout']) assert.equal(send(path), true, path);
+  for (const path of ['/cart/c/abc123', '/cart/c/abc123?key=secret', '/products/unlisted', '/checkout?key=secret', '', undefined]) assert.equal(send(path), false, String(path));
+  assert.equal(s.window.MarGrowth.event('outbound_shopify'), false);
+  assert.deepEqual(s.events().map(([name, params]) => [name, params.link_domain, params.link_path]),
+    ['/products/saint-charbel-prayer-mug', '/collections/all', '/policies/refund-policy', '/checkout'].map(path => ['outbound_shopify', 'aca2dx-ts.myshopify.com', path]));
+});
+test('a click on a shop link is counted once by its listed path; robots are not counted', () => {
+  const click = (s, href) => s.listeners.click({ target: { closest: () => ({ href }) }, button: 0 });
+  const s = setup();
+  click(s, 'https://aca2dx-ts.myshopify.com/collections/all?utm_source=marsharbel&utm_content=collections-all');
+  click(s, 'https://aca2dx-ts.myshopify.com/cart/c/abc?key=secret');
+  click(s, 'https://other.myshopify.com/collections/all');
+  assert.deepEqual(s.events(), [['outbound_shopify', { link_domain: 'aca2dx-ts.myshopify.com', link_path: '/collections/all' }]]);
+  const robot = setup(true);
+  click(robot, 'https://aca2dx-ts.myshopify.com/collections/all');
+  assert.equal(robot.events().length, 0);
+});
+test('every shop product link in the store pages is on the event list', () => {
+  const pages = ['store.html', ...readdirSync('store').filter(f => f.endsWith('.html')).map(f => 'store/' + f)];
+  const handles = new Set(pages.flatMap(f => [...readFileSync(f, 'utf8').matchAll(/<a [^>]*href="https:\/\/aca2dx-ts\.myshopify\.com(\/products\/[a-z0-9-]+)/g)].map(m => m[1])));
+  assert.ok(handles.size >= 14);
+  const s = setup();
+  for (const link_path of handles) assert.equal(s.window.MarGrowth.event('outbound_shopify', undefined, { link_path }), true, link_path);
 });

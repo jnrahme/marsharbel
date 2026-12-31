@@ -206,7 +206,7 @@ test('every entry that the site keeps in a browser is in the policy', () => {
 });
 
 const COUNTED = {
-  daily_prayer_signup: 'signed up for the daily prayer', testimony_submit: 'sent a letter', share: 'shared a page', outbound_youtube: 'which links to other websites you press', calendar_download: 'which files you download',
+  daily_prayer_signup: 'signed up for the daily prayer', testimony_submit: 'sent a letter', share: 'shared a page', outbound_youtube: 'which links to other websites you press', outbound_shopify: 'which links to other websites you press', calendar_download: 'which files you download',
   view_item_list: 'in the store, which pieces you look at', view_item: 'in the store, which pieces you look at',
   add_to_cart: 'what you put into the tote', remove_from_cart: 'what you put into the tote', view_cart: 'what you put into the tote', begin_checkout: 'what you put into the tote'
 };

@@ -44,7 +44,7 @@
         <p class="product-buy"><a href="/store#{{handle}}">{{copy store-products buy}}</a></p>
         <p class="product-ships">{{copy store tote.shipping}}</p>
         <ul class="product-sizes" hidden></ul>
-        <p class="product-elsewhere"><a href="https://aca2dx-ts.myshopify.com/products/{{handle}}" rel="nofollow noopener">{{copy store sheet.elsewhere}}</a></p>
+        <p class="product-elsewhere"><a href="https://aca2dx-ts.myshopify.com/products/{{handle}}?utm_source=marsharbel&amp;utm_medium=referral&amp;utm_campaign=store&amp;utm_content={{handle}}" rel="nofollow noopener">{{copy store sheet.elsewhere}}</a></p>
       </div>
     </div>
     <section class="product-made" aria-labelledby="product-made">
