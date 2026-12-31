@@ -103,8 +103,10 @@ RECHECK = {
     'th': ('11 พฤศจิกายน 2026', '31 ธันวาคม 2026'),
     'zh-Hans': ('11月11日', '12月31日'),
 }
-# The Italian badge is written with a plain apostrophe, the other three places with an entity.
-IT_BADGE = ("verificata l'11 novembre 2026</span>", 'verificata il 31 dicembre 2026</span>')
+def _it_forms():
+    """Italian writes the old date with an entity apostrophe in the head and a plain one in the body."""
+    old = RECHECK['it'][0]
+    return old, old.replace('&#x27;', "'")
 
 
 def apply_recheck(lang, page):
@@ -112,27 +114,26 @@ def apply_recheck(lang, page):
     if lang not in RECHECK:
         return page
     old, new = RECHECK[lang]
-    if lang == 'it':
-        if page.count(IT_BADGE[0]) != 1:
-            raise ValueError('Film recheck it: the badge wording moved')
-        page = page.replace(*IT_BADGE)
-    if page.count(old) != (3 if lang == 'it' else 4):
+    olds = _it_forms() if lang == 'it' else (old,)
+    if sum(page.count(form) for form in olds) != 4:
         raise ValueError(f'Film recheck {lang}: the earlier date moved')
-    return page.replace(old, new)
+    for form in olds:
+        page = page.replace(form, new)
+    return page
 
 
 def strip_recheck(lang, raw):
     old, new = RECHECK[lang]
-    if new.encode() not in raw:
+    new = new.encode()
+    if new not in raw:
         return raw
-    if raw.count(new.encode()) != 4:
+    if raw.count(new) != 4:
         raise ValueError(f'Film recheck {lang}: edited or missing date')
-    if lang == 'it':
-        badge_old, badge_new = (text.encode() for text in IT_BADGE)
-        if raw.count(badge_new) != 1:
-            raise ValueError('Film recheck it: the badge wording moved')
-        raw = raw.replace(badge_new, badge_old)
-    return raw.replace(new.encode(), old.encode())
+    if lang != 'it':
+        return raw.replace(new, old.encode())
+    head, mark, body = raw.partition(b'</head>')
+    entity, plain = (form.encode() for form in _it_forms())
+    return head.replace(new, entity) + mark + body.replace(new, plain)
 
 
 def strip(path, raw):
