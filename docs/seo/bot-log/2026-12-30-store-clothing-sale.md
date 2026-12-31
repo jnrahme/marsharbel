@@ -10,6 +10,6 @@ The product sheet shows the assigned photo first and uses the blank and color co
 
 ## On sale in groups
 
-The clothes go on sale in several small releases. The first group is the crewneck, the denim jacket and the trucker cap in all six designs: 18 pieces. The other 26 (high-neck tees, printed joggers, baby one-pieces and toddler tees) are shown with "Coming soon", without a price, a button, a place in the grid or in the structured data. Their handles stand in `data-previews` on the grid in `src/pages/store.html`. A later release takes its handles out of that list, shortens `LATER` in `tests/store-sale.spec.js` and adapts the page description.
+The clothes go on sale in several small releases. The first group is the crewneck, the denim jacket and the trucker cap in all six designs: 18 pieces. The second is the high-neck tee and the printed joggers: 12 pieces. The other 14 (baby one-pieces and toddler tees) are shown with "Coming soon", without a price, a button, a place in the grid or in the structured data. Their handles stand in `data-previews` on the grid in `src/pages/store.html`. A later release takes its handles out of that list, shortens `LATER` in `tests/store-sale.spec.js` and adapts the page description.
 
 This change is local. After deployment, verify the rendered store and submit its canonical URL to IndexNow.
