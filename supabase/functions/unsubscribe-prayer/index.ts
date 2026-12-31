@@ -13,7 +13,17 @@ function redirect(state: string, params?: Record<string, string>): Response {
   return new Response(null, { status: 303, headers: { location: url.toString(), 'cache-control': 'no-store' } });
 }
 
-Deno.serve(async request => {
+// The result page on marsharbel.com posts from another origin than this function. Without this header the
+// browser hides the reply and the page says the service could not be reached, although the reader is removed.
+function withSiteAccess(request: Request, response: Response): Response {
+  const origins = (Deno.env.get('TESTIMONY_ALLOWED_ORIGINS') || '').split(',').map(s => s.trim()).filter(Boolean);
+  const origin = request.headers.get('origin') || '';
+  response.headers.set('vary', 'Origin');
+  if (origins.includes(origin)) response.headers.set('access-control-allow-origin', origin);
+  return response;
+}
+
+async function handle(request: Request): Promise<Response> {
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL'); const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
     if (!supabaseUrl || !key) return redirect('paused');
@@ -59,4 +69,6 @@ Deno.serve(async request => {
   } catch {
     return redirect('error');
   }
-});
+}
+
+Deno.serve(async request => withSiteAccess(request, await handle(request)));
