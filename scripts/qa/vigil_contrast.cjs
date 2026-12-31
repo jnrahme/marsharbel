@@ -1,3 +1,4 @@
+const { markQa } = require('./qa_marker.cjs');
 // Guard for R05, R10, R21 and R52 (docs/specs/vigil-visual-revamp.md). Reads real pixels.
 // Each stretch of the page is photographed twice, with and without its words. Every line of words is then judged on two
 // counts: is it painted at all (nothing lies over it), and does it stand out enough from what is truly behind it.
@@ -101,7 +102,7 @@ const judge = async ([plain, full, items]) => {
 
 (async () => {
   if (!routes.length) throw new Error('No pages selected.');
-  const browser = await chromium.launch();
+  const browser = markQa(await chromium.launch());
   const read = async (base, route) => {
     const context = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', reducedMotion: 'reduce', timezoneId: 'America/New_York' });
     try {

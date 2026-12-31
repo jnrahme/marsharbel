@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { markQa } from '../qa/qa_marker.cjs';
 // Start scripts/dev-server.mjs first, then run npm run test:layout.
 import { chromium } from 'playwright';
 import { readdir } from 'node:fs/promises';
@@ -11,7 +12,7 @@ const paths = [
 ];
 const widths = [375, 768, 1024, 1366, 1920];
 const failures = [];
-const browser = await chromium.launch();
+const browser = markQa(await chromium.launch());
 
 try {
   for (const width of widths) {

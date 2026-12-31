@@ -1,7 +1,8 @@
+import { markQa } from '../qa/qa_marker.cjs';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const base=process.env.BASE_URL||'http://127.0.0.1:4173';
-const browser=await chromium.launch();
+const browser=markQa(await chromium.launch());
 try {
   for (const width of [390,768,1440]) {
     const page=await browser.newPage({viewport:{width,height:920},reducedMotion:'reduce'});

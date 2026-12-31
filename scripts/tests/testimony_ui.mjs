@@ -1,9 +1,10 @@
+import { markQa } from '../qa/qa_marker.cjs';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { mkdir } from 'node:fs/promises';
 await mkdir('output/playwright/testimonies',{recursive:true});
 const base=process.env.BASE_URL||'http://127.0.0.1:4321';
-const browser=await chromium.launch();
+const browser=markQa(await chromium.launch());
 async function pageFor(mode,width=375){
  const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'});
  // The jsdelivr script is mocked below, so its SRI digest cannot match; strip integrity from documents only in this mocked run.

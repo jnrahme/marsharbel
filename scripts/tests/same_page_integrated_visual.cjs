@@ -1,3 +1,4 @@
+const { markQa } = require('../qa/qa_marker.cjs');
 const {chromium}=require('playwright');
 const fs=require('fs'),os=require('os'),path=require('path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../..');
@@ -8,7 +9,7 @@ const{loadBuiltManifest,loadResolver,loadCopy,optionExpectations}=require('./sam
 // the OS temp dir so the script is runner-portable.
 const manifest=loadBuiltManifest(root);const resolver=loadResolver(root);const copy=loadCopy(root);
 
-(async()=>{const b=await chromium.launch();
+(async()=>{const b=markQa(await chromium.launch());
 try{for(const width of [390,1440])for(const [route,file,lang]of [['/history','history.html','en'],['/ar/biography','ar/biography.html','ar'],['/pl/biografia','pl/biografia.html','pl']]){const c=await b.newContext({viewport:{width,height:900},serviceWorkers:'block'}),p=await c.newPage();
 await p.route('**/*',r=>{let u=new URL(r.request().url());
 if(u.hostname!=='preview.local')return r.abort();

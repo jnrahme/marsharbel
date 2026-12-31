@@ -296,6 +296,9 @@ jobs:
         run: bash scripts/ci/timed.sh "Shared derived artifact contract" python3 -m unittest discover -s scripts/qa -p 'test_shared_derived_artifact.py'
 
       # These gates are not part of run_full_qa.sh. They run once, in parallel with the shards.
+      - name: QA sweep marker guard
+        run: bash scripts/ci/timed.sh "QA sweep marker guard" python3 -m unittest discover -s scripts/qa -p 'test_qa_marker.py'
+
       - name: Branch guard tests
         run: bash scripts/ci/timed.sh "Branch guard tests" python3 -m unittest discover -s scripts/qa -p 'test_branch_guard.py'
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { markQa } from '../qa/qa_marker.cjs';
 import { chromium } from 'playwright';
 
 function parseBaseUrl(argv) {
@@ -22,7 +23,7 @@ const paths = [
 ];
 
 const failures = [];
-const browser = await chromium.launch({ headless: true });
+const browser = markQa(await chromium.launch({ headless: true }));
 
 try {
   for (const path of paths) {

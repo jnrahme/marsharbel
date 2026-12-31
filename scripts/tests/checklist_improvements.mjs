@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { markQa } from '../qa/qa_marker.cjs';
 
 /**
  * Tests for the checklist improvements:
@@ -26,7 +27,7 @@ const expect = async (name, fn) => {
   }
 };
 
-const browser = await chromium.launch({ headless: true });
+const browser = markQa(await chromium.launch({ headless: true }));
 const context = await browser.newContext();
 const page = await context.newPage();
 // These checks need the page scripts/styles to settle. A fixed sleep after

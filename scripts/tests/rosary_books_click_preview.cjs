@@ -1,5 +1,6 @@
+const { markQa } = require('../qa/qa_marker.cjs');
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path'),assert=require('assert');
-(async()=>{let b=await chromium.launch({...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? {executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE} : {})});try{
+(async()=>{let b=markQa(await chromium.launch({...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? {executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE} : {})}));try{
 for(let width of [390,768,1440]){let c=await b.newContext({viewport:{width,height:900},serviceWorkers:'block'}),p=await c.newPage();
 await p.route('**/*',async r=>{let u=new URL(r.request().url());if(u.hostname!=='preview.local')return r.abort();let f=path.join(process.cwd(),decodeURIComponent(u.pathname));if(!fs.existsSync(f)&&fs.existsSync(f+'.html'))f+='.html';if(!fs.existsSync(f)||fs.statSync(f).isDirectory())return r.abort();await r.fulfill({path:f});});
 await p.goto('https://preview.local/glorious-ascension');await p.locator('#sc-language-select').waitFor();assert.equal(await p.locator('#sc-language-select option[value=ar]').isDisabled(),false);
