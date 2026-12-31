@@ -124,7 +124,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     for (const k of NAMES) at[k] = gl.getUniformLocation(p, k);
     // A card finishes a program only with its first picture, and Safari's page waits for that. So all are drawn aside, and the first is a single point.
     const points = [0, 1, 2, 3, 4, 5].map(i => paint(none(), i)); gl.useProgram(p); ['uBelow', 'uRobe', 'uKinds', 'uBeams', 'uEarth', 'uMoon'].forEach((k, i) => gl.uniform1i(at[k], i));
-    sheet(1, 1); gl.viewport(0, 0, 1, 1); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.flush(); await rest(240); tex = points.slice(0, 4); sky = points.slice(4);
+    sheet(1, 1); gl.viewport(0, 0, 1, 1); tex = points.slice(0, 4); sky = points.slice(4); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.flush(); await rest(240);
   }
   function paint(img, unit) {
     const t = gl.createTexture(), set = (k, v) => gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl[v]); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
@@ -135,11 +135,11 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     let all; try { all = await Promise.all([load(want + '-below'), ...['robe', 'kinds', 'glow'].map(k => picture(`/media/prayer/angel-${want}-${k}.webp`))]); }
     catch (e) { if (mine !== turn || over) return; asked = side; if (sideOf() !== want) return dress(); if (side) return; throw e; } // No network: the picture stays.
     if (over || mine !== turn) return;
-    await built; const fresh = []; for (const [i, img] of all.entries()) { fresh.push(paint(img, i)); await breath(); if (over) return; if (mine !== turn) return fresh.forEach(t => gl.deleteTexture(t)); }
+    await built; const fresh = []; for (const [i, img] of all.entries()) { fresh.push(paint(img, i)); await breath(); if (over || mine !== turn) return fresh.forEach(t => gl.deleteTexture(t)); }
     tex.forEach(t => gl.deleteTexture(t)); tex = fresh; side = want;
   }
   async function hang(i, name) { // The Earth (0) and the Moon (1). First the Earth that stands in the page: it is there already.
-    const img = await (name ? load(name) : picture(first.currentSrc)); if (over) return; await built; const t = paint(img, 4 + i), tilted = i && gl.getExtension('EXT_texture_filter_anisotropic'); if (tilted) gl.texParameterf(gl.TEXTURE_2D, tilted.TEXTURE_MAX_ANISOTROPY_EXT, 4); gl.deleteTexture(sky[i]); sky[i] = t; await breath();
+    const img = await (name ? load(name) : picture(first.currentSrc)); await built; if (over) return; const t = paint(img, 4 + i), tilted = i && gl.getExtension('EXT_texture_filter_anisotropic'); if (tilted) gl.texParameterf(gl.TEXTURE_2D, tilted.TEXTURE_MAX_ANISOTROPY_EXT, 4); gl.deleteTexture(sky[i]); sky[i] = t; await breath();
   }
   let leaf = null;
   function sheet(w, h) { // Where the picture is drawn before it is laid on the canvas.
