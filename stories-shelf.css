@@ -27,7 +27,7 @@ body.is-story-shelf .shelf-more .promo-link { gap: .45rem; border-radius: 1.6rem
 
 /* Morning. */
 body.is-story-shelf {
-  --way: 1; --face: 'Cormorant Garamond';
+  --way: 1; --face: 'Cormorant Garamond'; overflow-x: clip;
   --pitch: min(clamp(73vw, 15rem, 92vw), 20rem, 56vh);
   --air: 34px;
   --flight: clamp(78px, 11vw, 128px);
@@ -39,7 +39,7 @@ body.is-story-shelf .hero h1 { max-width: none; font-size: clamp(2rem, 9.6vw, 3.
 body.is-story-shelf .hero .kicker { padding: 0; border: 0; }
 body.is-story-shelf .shelf { padding-top: .5rem; }
 body.is-story-shelf .shelf > h2 { font-size: clamp(1rem, 4.5vw, 1.8rem); font-weight: 600; line-height: 1.25; text-align: center; color: #57391f; }
-body.is-story-shelf .shelf-tools { position: relative; max-width: 36rem; margin: .6rem auto 0; }
+body.is-story-shelf .shelf-tools { position: relative; align-items: center; max-width: 36rem; margin: .6rem auto 0; }
 body.is-story-shelf .shelf-search { max-width: none; }
 body.is-story-shelf .shelf-search input { min-height: 48px; padding-inline: 2.7rem .6rem; font-size: 1rem; border-radius: 99px; background: #fffaf0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%237b4e24' stroke-width='2.4' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") 1rem / 22px no-repeat; }
 [dir=rtl] body.is-story-shelf .shelf-search input { background-position-x: calc(100% - 1rem); }
@@ -74,7 +74,7 @@ body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card {
   position: relative; display: flex; flex-direction: column; min-width: 0; overflow: visible; overflow-wrap: anywhere;
   border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; transition: none;
 }
-body.is-story-shelf .shelf-section .promo-card::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: var(--deep); }
+body.is-story-shelf .shelf-section .promo-card::before { content: ''; position: absolute; z-index: -1; inset: 0 -1px auto 0; height: var(--deep); }
 body.is-story-shelf .shelf-section .promo-card::after {
   content: ''; position: absolute; z-index: -1; top: calc(var(--base) - 14px); left: calc(50% - var(--cover) * .53); width: calc(var(--cover) * 1.15); height: 28px;
   background: radial-gradient(closest-side, #140500e0, #14050080 55%, #0000);
@@ -104,20 +104,20 @@ body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card picture
   border: 1px solid #0006; border-radius: var(--arch, 1px); box-shadow: 0 0 0 2px var(--gold), 0 -1px 2px 3px #0005, 0 1px 1px 3px #ffffff30; transform: none; transition: none;
 }
 body.is-story-shelf .promo-card picture[data-title]::after {
-  content: attr(data-title); position: relative; flex: 1; display: grid; place-content: center; padding: .25em .4em 0; text-align: center; text-wrap: balance;
+  content: attr(data-title); content: attr(data-title) / ''; position: relative; flex: 1; display: grid; place-content: center; padding: .25em .4em 0; text-align: center; text-wrap: balance;
   font: 700 calc(var(--cover) * var(--type, .11))/var(--lead, 1.02) var(--face), Georgia, serif; color: var(--gold); text-shadow: 0 -1px #0007, 0 1px #ffffff2e;
 }
 
 body.is-story-shelf .shelf-section .promo-body { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; min-width: 0; padding: 1rem .8rem 1.4rem; gap: .35rem; text-align: center; }
 body.is-story-shelf main .shelf-section .promo-kicker { position: static; padding: 0; background: none; box-shadow: none; }
 body.is-story-shelf main :is(#_, .shelf-section) .promo-card .promo-body h4 { font-family: var(--face), Georgia, serif; font-size: clamp(1.4rem, 1.7vw, 1.6rem); }
-body.is-story-shelf main :is(#_, .shelf-section) .promo-card .promo-body p { font-size: .98rem; -webkit-line-clamp: 3; }
-body.is-story-shelf .shelf-section .promo-card .promo-link { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+body.is-story-shelf main :is(#_, .shelf-section) .promo-body p { font-size: .98rem; -webkit-line-clamp: 3; }
+body.is-story-shelf .shelf-section .promo-card .promo-link { min-width: 0; margin: 0; scroll-margin-block: calc(3rem + 24px) 20px; }
 body.is-story-shelf .shelf-section .promo-link::after { z-index: 2; }
-body.is-story-shelf .shelf-section .promo-link { scroll-margin-block: calc(3rem + 24px) 20px; }
-body.is-story-shelf .shelf-section .promo-card:focus-within { outline: 3px solid #74451a; outline-offset: -3px; }
+body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card:focus-within { outline: 3px solid #74451a; outline-offset: -6px; box-shadow: inset 0 0 0 3px #fff3cf; }
 body.is-story-shelf :is(.shelf-note, .shelf-words) { max-width: 62ch; margin: 1rem auto 0; text-align: center; color: #554436; line-height: 1.6; }
 body.is-story-shelf .shelf-words { margin-top: 2.6rem; }
+body.is-story-shelf .shelf-tools:has(input:not(:placeholder-shown)) ~ .shelf-words { display: none; }
 
 body.is-story-shelf .promo-card:nth-child(5n+2) { --at: 1; }
 body.is-story-shelf .promo-card:nth-child(5n+3) { --at: 2; }

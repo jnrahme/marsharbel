@@ -102,7 +102,7 @@ test('the books stand on wood, each in a binding of its own, with its whole pain
       return {fit:s.objectFit,ratio:image.clientWidth/image.clientHeight/(image.getAttribute('width')/image.getAttribute('height')),
         inside:cover.offsetWidth-image.offsetWidth>8 && image.offsetHeight<cover.offsetHeight*.75,
         shape:cover.offsetHeight/cover.offsetWidth,cloth:getComputedStyle(card).getPropertyValue('--cloth'),
-        title:getComputedStyle(cover,'::after').content,name:card.querySelector('h4').textContent,
+        title:getComputedStyle(cover,'::after').content.match(/^"[^"]*"/)[0],name:card.querySelector('h4').textContent,
         foot:cover.offsetTop+cover.offsetHeight-parseFloat(getComputedStyle(card,'::before').height)};
     }));
     expect(cards.length).toBe(route==='/stories'?40:21);
@@ -403,6 +403,8 @@ test('the edge of the cover goes with the mouse, closes on leave, and search kee
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
   await page.locator('#shelf-q').fill('charbel');
   await expect(page.locator('.shelf-count')).toBeInViewport();
+  // The books that were found come next, not the words for grown-ups.
+  await expect(page.locator('.shelf-words')).toBeHidden();
   const chosen=page.locator(book+':visible').first();
   await chosen.locator('a').focus();
   await expect.poll(()=>angle(chosen)).toBeGreaterThan(43);
@@ -516,7 +518,7 @@ for (const mode of ['forced','reduced','saveData','no WebGL2','no graphics card'
       await expect(page.locator('.is-real')).toHaveCount(0);
       await expect(card.locator('img')).toHaveCSS('object-fit','contain');
       await expect(card.locator('a')).toBeVisible();
-      if(mode!=='forced') expect(await card.locator('picture').evaluate(e=>[getComputedStyle(e).backgroundImage.includes('linen'),getComputedStyle(e,'::after').content])).toEqual([true,'"The Annunciation"']);
+      if(mode!=='forced') expect(await card.locator('picture').evaluate(e=>[getComputedStyle(e).backgroundImage.includes('linen'),getComputedStyle(e,'::after').content.startsWith('"The Annunciation"')])).toEqual([true,true]);
     });
   });
 }

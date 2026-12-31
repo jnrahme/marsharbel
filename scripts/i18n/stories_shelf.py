@@ -29,6 +29,7 @@ from i18n.encyclopedia_nav import (
 from i18n.guide_nav import mark_current
 from i18n.launch_availability import apply_launch_availability
 from i18n.metadata import og_locales
+from i18n import thai_lines
 
 FAMILY = 'stories-master'
 SETS = ('joyful', 'luminous', 'sorrowful', 'glorious')  # The Rosary books, five to a set, as the Rosary guide names them.
@@ -158,12 +159,27 @@ def cover_title(title):
     return re.split(r'\s*[:\uff1a]', title)[0]
 
 
+def keep_names(root, title):
+    """A Thai name is not cut on its cover. The gold title is drawn by the stylesheet, where no element can hold it together;
+    nobody copies it and no screen reader says it, so here invisible signs may do what thai_lines.py does with elements:
+    word joiners inside a name (never between a letter and its mark), a permitted break before and after it."""
+    def whole(name):
+        letters = ''.join(sign if unicodedata.category(sign) == 'Mn' else '\u2060' + sign for sign in name[0])
+        return '\u200b' + letters.lstrip('\u2060') + '\u200b'
+    return thai_lines.words(root)[0].sub(whole, title)
+
+
 def cover_type(title, ratio, lang):
     """The largest letters, as a part of the cover's width, that hold the longest word and leave the painting its room
     (scripts/books/shelf.mjs reckons the same way for the English shelf)."""
-    high, wide = 1.35 if lang in ('ar', 'th', 'hi') else 1.02, 1.0 if lang == 'zh-Hans' else .47
-    letters = [1 for sign in title if unicodedata.category(sign) != 'Mn']  # A line may end nearly everywhere.
-    words, gap = (letters, 0) if lang in ('th', 'zh-Hans') else ([len(word) for word in title.split()], 1)
+    high = 1.35 if lang in ('ar', 'th', 'hi') else 1.02
+    if lang == 'zh-Hans':
+        words, gap, wide = [1] * len(title), 0, 1.0
+    elif lang == 'th':  # The names of keep_names() are its words; signs above and below a letter take no room.
+        words, gap, wide = [sum(unicodedata.category(sign) == 'Lo' for sign in word) for word in title.split('\u200b') if word.strip()], 0, .62
+    else:
+        words, gap, wide = [len(word) for word in title.split()], 1, .47
+    most = 3 if lang == 'th' else 5
     free = 1.163 - min(.84, .76 / ratio)
     for step in range(8):
         size = .12 - .005 * step
@@ -173,17 +189,19 @@ def cover_type(title, ratio, lang):
                 lines, line = lines + 1, word
             else:
                 line += gap + word
-        if max(words) * 1.07 <= room and lines * high * size + .25 * size <= free:
+        if max(words) * 1.07 <= room and lines <= most and lines * high * size + .25 * size <= free:
             return f'{size:.3f}'.rstrip('0')
     return '.08'
 
 
-def _card_html(book, title, summary, listen, rtl, first, lang):
+def _card_html(book, title, summary, listen, rtl, first, lang, root):
     """The heading names the book. The picture stays silent and the link says its name only to those who listen."""
     cover, bound = book['cover'], book['binding']
     arrow = ARROW[rtl]
     src = '/' + cover['path'].lstrip('/')
     name, ratio = cover_title(title), cover['width'] / cover['height']
+    if lang == 'th':
+        name = keep_names(root, name)
     look = f"--r:{round(ratio, 3):g};--type:{cover_type(name, ratio, lang)};--cloth:{bound['cloth']};--gold:{bound['gold']}" + (f";--spine:{bound['spine']}" if 'spine' in bound else '') + (f";--arch:50% 50% 1px 1px/{bound['arch']}% {bound['arch']}% 1px 1px" if 'arch' in bound else '')
     return (
         f'<article class="promo-card reveal" data-binding="{bound["binding"]}" style="{look}">\n'
@@ -247,7 +265,7 @@ def render_locale(root, registry, lang, rendered=None):
         if lang == 'fr':
             title, summary = _set_french(title), _set_french(summary)
         titles.append(title)
-        cards.setdefault(book['section'], []).append(_card_html(book, title, summary, reader['listen'], rtl, first=len(titles) == 1, lang=lang))
+        cards.setdefault(book['section'], []).append(_card_html(book, title, summary, reader['listen'], rtl, first=len(titles) == 1, lang=lang, root=root))
     headings = {SAINTS: home['home.header.saints']}
     if set(cards) - {SAINTS}:
         rosary = read_json(root / f'locales/{lang}/pages.json')['rosary']['sections']
