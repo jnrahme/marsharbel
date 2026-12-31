@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/signup-turnstile');
 
 test('prayer reading respects the page language, cancellation, and a late voice event', async ({page}) => {
   await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), route => route.abort());

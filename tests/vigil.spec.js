@@ -1,5 +1,5 @@
 // The Vigil light must never cost a visitor the page. Contract: docs/specs/vigil-visual-revamp.md
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/signup-turnstile');
 const arabicLetters = require('./helpers/arabic-letters');
 // The site's service worker would answer for a file that a test blocks or replaces.
 test.use({ serviceWorkers: 'block' });

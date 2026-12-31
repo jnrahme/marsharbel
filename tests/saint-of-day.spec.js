@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./helpers/signup-turnstile');
 const AxeBuilder=require('@axe-core/playwright').default;
 const fs=require('fs');
 const manifest=JSON.parse(fs.readFileSync('locales/saint-of-day.json','utf8'));
