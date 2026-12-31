@@ -1,0 +1,14 @@
+name: Scratch red
+on:
+  push:
+    branches: ['scratch/kf-pr-*']
+permissions:
+  contents: read
+concurrency:
+  group: scratch-red-${{ github.ref }}
+jobs:
+  scratch-red:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: exit 1
