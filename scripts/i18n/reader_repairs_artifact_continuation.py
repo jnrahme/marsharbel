@@ -433,6 +433,8 @@ body.is-story-page[data-story="veronica"] .storybook>.story-evidence .story-evid
 
 def reader_repairs_preimage(rel, raw):
     """The file as it was before the repairs. Any other file comes back unchanged."""
+    from i18n.label_in_name_artifact_continuation import label_in_name_preimage
+    raw = label_in_name_preimage(rel, raw)
     if rel not in SUMS or hashlib.sha256(raw).hexdigest() != SUMS[rel][1]:
         return raw
     text = raw.decode('utf-8')

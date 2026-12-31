@@ -90,6 +90,7 @@
   display: grid; grid-template-columns: 2rem 1.5rem minmax(0, 1fr) auto; align-items: center; gap: .6rem; width: 100%; min-height: 56px; padding: .6rem .9rem;
   background: none; border: 0; color: var(--theme-ink); font: inherit; text-align: start; cursor: pointer; border-radius: 14px;
 }
+.media-hub .track-num::before { content: attr(data-n); }
 .media-hub .track-num { color: var(--theme-ink-soft); font-variant-numeric: tabular-nums; }
 .media-hub .track-bars { display: none; align-items: flex-end; gap: 2px; height: 1rem; }
 .media-hub .track-bars i { display: block; width: 3px; height: 100%; background: var(--theme-accent); transform-origin: bottom; transform: scaleY(.35); }
