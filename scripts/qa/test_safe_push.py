@@ -30,6 +30,7 @@ class SafePush(unittest.TestCase):
         run(self.work, 'git', 'remote', 'add', 'origin', str(self.remote))
         (self.work / 'scripts/ci').mkdir(parents=True)
         for name in ('scripts/ci/safe_push.sh', 'scripts/ci/ui_affected_specs.py', 'scripts/ci/ui_gate.sh',
+                     'scripts/ci/branch_guard.py',
                      'scripts/sitemap_lastmod.py'):
             shutil.copy(ROOT / name, self.work / name)
         (self.work / 'scripts/ci/check_no_deploy_secrets.py').write_text('')
@@ -100,6 +101,19 @@ class SafePush(unittest.TestCase):
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertEqual(run(self.remote, 'git', 'rev-parse', 'refs/heads/stage').stdout.strip(), base)
         self.assertEqual(self.pushed(), ['refs/heads/stage', 'refs/heads/topic'])
+
+    def test_a_branch_behind_stage_is_refused(self):
+        self.freshen()
+        run(self.work, 'git', 'push', '-q', 'origin', 'HEAD:refs/heads/stage')
+        run(self.work, 'git', 'checkout', '-q', '-b', 'ahead')
+        (self.work / 'other.txt').write_text('someone else merged\n')
+        self.commit()
+        run(self.work, 'git', 'push', '-q', 'origin', 'HEAD:refs/heads/stage')
+        run(self.work, 'git', 'checkout', '-q', 'topic')
+        out = self.push()
+        self.assertEqual(out.returncode, 1, out.stderr)
+        self.assertIn('behind stage', out.stderr)
+        self.assertEqual(self.pushed(), ['refs/heads/stage'])
 
     def ui_change(self, playwright_exit=None):
         """A branch off origin/stage that changes a stylesheet, with a stand-in Playwright."""

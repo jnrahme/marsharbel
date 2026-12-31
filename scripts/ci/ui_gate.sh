@@ -9,6 +9,8 @@ cd "$root"
 gitdir=$(cd "$(git rev-parse --git-dir)" && pwd)
 # shellcheck disable=SC2046
 unset $(git rev-parse --local-env-vars)
+# A branch behind stage is refused before any spec runs: its result would describe an old site.
+python3 scripts/ci/branch_guard.py --fetch "${1:-origin}"
 specs=$(python3 scripts/ci/ui_affected_specs.py)
 if [[ -n "$specs" ]]; then
   head=$(git rev-parse --verify HEAD)
