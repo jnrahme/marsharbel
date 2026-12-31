@@ -45,7 +45,7 @@ test('the scene is a memory: one foot, no wings, no face, nothing to look up to,
 
 test('the page is light to carry', () => {
   const packed = f => gzipSync(readFileSync(at(f))).length, size = f => statSync(at('media/prayer', f)).size, sum = all => all.reduce((n, f) => n + size(f), 0);
-  expect(packed('angel-scene.js')).toBeLessThanOrEqual(12 * 1024); expect(packed('angel-scene.css')).toBeLessThanOrEqual(4 * 1024);
+  expect(packed('angel-scene.js')).toBeLessThanOrEqual(12 * 1024); expect(packed('angel-scene.css')).toBeLessThanOrEqual(4 * 1024); expect(packed('angel-start.js'), 'the way itself, loaded with the page').toBeLessThanOrEqual(4 * 1024);
   expect(size('angel-earth-720.avif'), 'the first picture of a phone comes with the first words').toBeLessThanOrEqual(16 * 1024); expect(size('angel-earth-1200.avif')).toBeLessThanOrEqual(48 * 1024);
   for (const side of ['tall', 'wide']) expect(sum([`angel-${side}-below.avif`, `angel-${side}-robe.webp`, `angel-${side}-kinds.webp`, `angel-${side}-glow.webp`, 'angel-moon.avif']), `everything the scene loads, ${side}`).toBeLessThanOrEqual(190 * 1024);
   for (const f of readdirSync(at('media/prayer')).filter(f => /^angel-(earth|moon\.|tall|wide|whole|card|social)/.test(f))) expect(size(f), f).toBeLessThanOrEqual(110 * 1024);
