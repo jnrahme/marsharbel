@@ -78,7 +78,7 @@ async function shop(page, { rows = CATALOG, currency = 'USD', closed = [], few =
     if (query.includes('cartLinesUpdate')) v.lines.forEach(l => { cart.lines.find(x => 'line-' + x.id === l.id).quantity = l.quantity; });
     return { change: query.includes('cartLinesAdd') ? put(cart, v.lines) : { cart: show(cart), userErrors: [] } };
   }
-  await page.route(url => !['127.0.0.1', 'localhost'].includes(new URL(url).hostname), r => r.abort());
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(new URL(url).hostname) && !/^blob:/.test(url), r => r.abort()); // WebKit fetches a blob like an address when a worker unpacks a photograph.
   const drawing = r => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800"><rect width="800" height="800" fill="#fff"/><circle cx="400" cy="400" r="240" fill="#57463a"/></svg>' });
   await page.route('https://cdn.shopify.com/**', drawing);
   await page.route('**/media/store/shots/*', drawing);

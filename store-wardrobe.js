@@ -1,5 +1,12 @@
 /* WebGL2 clothes cut from the page's photographs. The page owns selection and fallback. */
 (() => {
+  // This file is its own worker too: there the photographs are unpacked and made small, so that no swipe waits for them.
+  const FINER = { resizeQuality: 'high', premultiplyAlpha: 'premultiply' };
+  if (!self.document) {
+    onmessage = ({ data: [id, photo, size] }) => createImageBitmap(photo, { ...FINER, ...size }).then(img => postMessage([id, img], [img]), () => postMessage([id]));
+    return;
+  }
+  const own = document.currentScript?.src;
   const { PI, sin, cos, exp, abs, min, max, round, floor, sqrt, sign, hypot } = Math;
   const calm = window.scMotion?.() || matchMedia('(prefers-reduced-motion: reduce)'), paper = matchMedia('print,(forced-colors:active)'), SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
   const clamp = (v, a, b) => max(a, min(b, v)), mix = (a, b, k) => a + (b - a) * k, ease = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
@@ -17,6 +24,9 @@
     baby: { top: .067, low: .932, peg: .16, drop: 0, size: .80, ink: [.135, .565], shoulder: [.24, .113, .57, .219, .30, .196], thick: .003, loft: .024, heavy: .32, zoom: [2.5, .34], back: [3.35, .218], medal: [2.32, .256] },
     toddler: { top: .129, low: .869, peg: .18, drop: 0, size: .80, ink: [.157, .64], shoulder: [.30, .184, .744, .288, .404, .24], thick: .004, loft: .024, heavy: .34, zoom: [2.15, .36], front: [2.85, .31], back: [2.15, .35], medal: [2.15, .37] }
   };
+
+  // How it swings on its hanger: swings in a second, how soon they die away, the widest lean, how easily it gives.
+  const sway = k => k.hat ? [2.3, .6, .075, .4] : [2.15 - 1.1 * k.heavy, .29 + .15 * k.heavy, .27 - .2 * k.heavy, .95 - .55 * k.heavy];
 
   // ---- The net of one kind of garment, cut from the outline of its photograph.
   const FINE = 128;
@@ -110,58 +120,53 @@
     if (x0 >= x1 || y0 >= y1) return null;
     const cell = coarse ? .037 : .031, wide = (x1 - x0 + 1) / F, high = (y1 - y0 + 1) / F, cx = max(6, round(wide / cell)), cy = max(6, round(high / cell)), dx = wide / cx, dy = high / cy;
     const nx = cx + 5, ny = cy + 5, n = nx * ny, u0 = x0 / F - 2 * dx, v0 = y0 / F - 2 * dy; // Two empty rows around it, for the soft curve between the points.
-    const at = (i, j) => j * nx + i, open = new Uint8Array(n), live = new Uint8Array(n);
+    const at = (i, j) => j * nx + i, known = new Uint8Array(n), body = new Float32Array(n * 3), free = new Float32Array(n);
     for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
       let hit = 0; const a = max(0, floor((u0 + i * dx) * F)), b = min(F - 1, floor((u0 + (i + 1) * dx) * F)), c = max(0, floor((v0 + j * dy) * F)), e = min(F - 1, floor((v0 + (j + 1) * dy) * F));
       for (let y = c; y <= e; y++) for (let x = a; x <= b; x++) if (d[y * F + x] > .9) hit++;
-      if (hit > 1) { open[at(i, j)] = 1; for (const q of [at(i, j), at(i + 1, j), at(i, j + 1), at(i + 1, j + 1)]) live[q] = 1; }
+      if (hit > 1) for (const q of [at(i, j), at(i + 1, j), at(i, j + 1), at(i + 1, j + 1)]) known[q] = 1;
     }
-    const rest = new Float32Array(n * 2), depth = new Float32Array(n), free = new Float32Array(n), ties = [], seen = new Set(), tie = (a, b, soft) => { const id = min(a, b) * n + max(a, b); if (seen.has(id)) return; seen.add(id); ties.push([a, b, soft]); };
-    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
-      const p = at(i, j), [x, y, z, loose] = drape(k, u0 + i * dx - .5, v0 + j * dy);
-      rest[2 * p] = x; rest[2 * p + 1] = y; depth[p] = z; free[p] = loose;
-    }
-    for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) if (open[at(i, j)]) { const a = at(i, j), b = at(i + 1, j), c = at(i, j + 1), e = at(i + 1, j + 1); tie(a, b, 0); tie(a, c, 0); tie(b, e, 0); tie(c, e, 0); tie(a, e, 0); tie(b, c, 0); }
-
-    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) for (const [p, q] of [[1, 0], [0, 1]]) { const a = at(i, j), m = at(i + p, j + q), b = at(i + 2 * p, j + 2 * q); if (i + 2 * p < nx && j + 2 * q < ny && seen.has(min(a, m) * n + max(a, m)) && seen.has(min(m, b) * n + max(m, b))) ties.push([a, b, 1]); }
-    // Where it is held: along the hanger, or by two clips.
-    const held = new Float32Array(n);
-    for (let i = 0; i < nx; i++) {
-      const X = abs(u0 + i * dx - .5), clip = k.peg || k.clips, on = clip ? abs(X - clip) < dx * .8 : X <= k.wide + dx * .3; if (!on) continue;
-      for (let j = 0; j < ny; j++) if (live[at(i, j)]) { held[at(i, j)] = 1; held[at(i, j + 1)] = 1; break; }
-    }
-    const T = ties.length, A = new Uint16Array(T), B = new Uint16Array(T), L = new Float32Array(T), WA = new Float32Array(T), WB = new Float32Array(T);
-    ties.forEach(([a, b, soft], t) => {
-      const l = hypot(rest[a * 2] - rest[b * 2], rest[a * 2 + 1] - rest[b * 2 + 1], depth[a] - depth[b]), s = soft ? .32 : 1, x = held[a], y = held[b];
-      A[t] = a; B[t] = b; L[t] = l * l; WA[t] = x && y ? 0 : x ? 0 : y ? 2 * s : s; WB[t] = x && y ? 0 : y ? 0 : x ? 2 * s : s;
-    });
-    // Points outside the cloth continue its line, so the edge of a garment stays whole when it swings.
-    const ghosts = [], known = Uint8Array.from(live), WAYS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const p = at(i, j), r = drape(k, u0 + i * dx - .5, v0 + j * dy); body.set(r.slice(0, 3), p * 3); free[p] = r[3]; }
+    // Points outside the cloth continue its line, so the edge of a garment stays whole.
+    const WAYS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
     for (let ring = 0; ring < 2; ring++) {
       const found = [];
       for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (!known[at(i, j)]) {
         const pairs = WAYS.map(([p, q]) => [i + p, j + q, i + 2 * p, j + 2 * q]).filter(([a, b, c, e]) => c >= 0 && e >= 0 && c < nx && e < ny && known[at(a, b)] && known[at(c, e)]).slice(0, 3);
-        if (pairs.length) { found.push(at(i, j)); for (let k = 0; k < 3; k++) { const [a, b, c, e] = pairs[k % pairs.length]; ghosts.push(at(a, b), at(c, e)); } ghosts.push(at(i, j)); }
+        if (!pairs.length) continue;
+        found.push(at(i, j));
+        for (let c = 0; c < 3; c++) body[at(i, j) * 3 + c] = pairs.reduce((sum, [a, b, p, q]) => sum + 2 * body[at(a, b) * 3 + c] - body[at(p, q) * 3 + c], 0) / pairs.length;
       }
       found.forEach(i => { known[i] = 1; });
     }
-    const low = new Float32Array(n); for (let i = 0; i < n; i++) low[i] = clamp((-rest[i * 2 + 1] - k.drop) / ((k.low - k.top) * k.size), 0, 1);
-    return { nx, ny, n, area: [u0, v0, (nx - 1) * dx, (ny - 1) * dy], rest, depth, free, held, live, low, A, B, L, WA, WB, T, ghosts: Uint16Array.from(ghosts) };
+    return { nx, ny, n, area: [u0, v0, (nx - 1) * dx, (ny - 1) * dy], body, free, low: Float32Array.from({ length: ny }, (_, j) => clamp((v0 + j * dy - k.top) / (k.low - k.top), 0, 1)) };
   }
 
   const MAX = min(innerWidth, innerHeight) < 600 ? 720 : 1080;
-  async function picture(src) {
+  async function picture(src) { const img = new Image(); img.src = src; await img.decode(); return img; }
+  let hand, sent = 0; const orders = new Map(), kept = new Map();
+  async function unpack(src, size) {
     // Direct visits compile immediately. Slow scenery must not hold the page's load event.
     if (document.readyState !== 'complete') await new Promise(go => addEventListener('load', go, { once: true }));
-    const img = new Image(); img.src = src; await img.decode(); return img;
+    const answer = await fetch(src); if (!answer.ok) throw Error(src);
+    const photo = await answer.blob();
+    if (!hand) {
+      hand = new Worker(own);
+      hand.onmessage = ({ data: [id, img] }) => { orders.get(id)(img); orders.delete(id); };
+      hand.onerror = () => { orders.forEach(done => done()); orders.clear(); };
+    }
+    const img = await new Promise(done => { orders.set(++sent, done); hand.postMessage([sent, photo, size]); });
+    if (!img) throw Error(src);
+    return img;
   }
+  const square = wide => { const n = min(MAX, wide); return { resizeWidth: n, resizeHeight: n }; };
   async function small(img) {
     const n = min(MAX, img.naturalWidth);
-    try { return await createImageBitmap(img, { resizeWidth: n, resizeHeight: n, resizeQuality: 'high', premultiplyAlpha: 'premultiply' }); }
+    try { return await createImageBitmap(img, { ...FINER, ...square(n) }); }
     catch { const c = document.createElement('canvas'); c.width = c.height = n; c.getContext('2d').drawImage(img, 0, 0, n, n); return c; }
   }
 
-  window.scWardrobe = (canvas, { garden = false, count, still, covered, onLost, onReady, onPaint }) => {
+  window.scWardrobe = (canvas, { garden = false, count, line, still, covered, onLost, onReady, onPaint }) => {
     let gl;
     try {
       if (navigator.connection?.saveData) return null;
@@ -169,7 +174,7 @@
       const d = /WebKit/.test(navigator.userAgent) && gl.getExtension('WEBGL_debug_renderer_info');
       if (SOFT.test(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) || gl.isContextLost()) return null;
     } catch { return null; }
-    const phone = min(innerWidth, innerHeight) < 600, coarse = phone;
+    const phone = min(innerWidth, innerHeight) < 600, coarse = phone, SAG = phone ? .115 : .056; // On a phone the line goes on beyond the window.
 
     // ---- The place, in widths of one photograph. The hook of the chosen piece is at 0, 0, 0; the eye stands at EYE before it.
     const N = count, EYE = 3.6;
@@ -273,12 +278,12 @@ void main(){
   kind=m;local=p;vp=turn(p+vec3(0.,0.,uInset))*uBend.y+uAt.xyz;vn=turn(n);
   if(m==6.){
     vec3 end=uAt.xyz+turn(vec3(0.,-.073,-.021+uInset))*uBend.y;
-    vp=mix(vec3(uAt.x,-.05,-.087),end,p.y)+vec3(p.x,0.,p.z);
+    vp=mix(vec3(uCord.x,-.05,-.087),end,p.y)+vec3(p.x,0.,p.z);
     kind=1.;
   }
   if(m==3.){
     vp.x=p.x*uCord.x;local.x=vp.x+uCord.y;
-    vp.y+=.056*p.x*p.x+uWave*(1.-p.x*p.x)*cos(3.*p.x);
+    vp.y+=${SAG}*p.x*p.x+uWave*(1.-p.x*p.x)*cos(3.*p.x);
   }
   gl_Position=seen(vp);
 }`, LIGHT + `
@@ -311,14 +316,16 @@ void main(){
   }
 }`];
     const ROOM = ['in vec2 q;out vec2 s;void main(){s=q;gl_Position=vec4(q*2.-1.,0,1);}', LIGHT + `
-in vec2 s;uniform sampler2D uStone,uLeaf;uniform vec4 uBox;out vec4 o;
+in vec2 s;uniform sampler2D uStone,uLeaf;uniform vec4 uBox,uGlass;out vec4 o;
 void main(){
+  // While the line moves, the wall behind the card is already soft, so the card needs no filter over every picture.
+  float frost=step(uGlass.x,gl_FragCoord.x)*step(gl_FragCoord.x,uGlass.y)*step(uGlass.z,gl_FragCoord.y)*step(gl_FragCoord.y,uGlass.w)*5.;
   vec2 centre=.5+.5*uLens.zw,at=(s-centre)/uBox.xy;
   vec2 uv=vec2(s.x,1.-s.y);
   vec3 c;float pool=0.;
   if(uDay>.5){
     vec2 rock=(uv-.5)*vec2(min(1.,uBox.z/1.5),min(1.,1.5/uBox.z))+.5;
-    c=texture(uStone,rock).rgb;
+    c=texture(uStone,rock,frost).rgb;
     vec2 branch=vec2(at.x*.69+.442,.42-at.y*.69);
     branch+=uWave*vec2(1.5+sin(at.y*7.),cos(at.x*6.));
     float olive=textureLod(uLeaf,branch,2.35).a*rise(0.,.046,branch.x)*rise(0.,.057,branch.y);
@@ -328,9 +335,9 @@ void main(){
     // The arch rises behind the title. Light grazes the stone just left of the hanger.
     vec2 stone=vec2(uv.x,mix(uv.y,.535-at.y*.447,uBox.w));
     if(uBox.w<.5)stone.x=uv.x-.22*rise(.0,.55,uv.x)*rise(1.42,.64,uv.x);
-    c=texture(uStone,stone).rgb;
+    c=texture(uStone,stone,frost).rgb;
     c=mix(vec3(.145,.09,.055),c,rise(-.012,.04,stone.y)*rise(1.19,.93,stone.y));
-    vec2 cone=(at+vec2(.026,-.018))*vec2(1.93,1.53);
+    vec2 cone=(at+vec2(.026,-.07))*vec2(1.93,1.53);
     pool=1.-rise(.86,1.19,length(cone));
     float stoneLight=dot(c,vec3(.33,.51,.16));
     vec3 amber=vec3(.646,.465,.244)+vec3(.534,.523,.413)*stoneLight;
@@ -343,7 +350,7 @@ void main(){
   float d=rise(.5,.46,max(abs(st.x-.5),abs(st.y-.5)));
   float l=mix(5.,3.95,uDay);
   float sh=textureLod(uSoft,st,l).r*.63+textureLod(uSoft,st,l+1.).r*.37;
-  c*=1.-sh*d*vec3(.43,.405,.338)*(1.-pool*.604);
+  c*=1.-sh*d*vec3(.43,.405,.338)*(1.-pool*.68);
   vec2 pixel=gl_FragCoord.xy;
   float line=rise(uKeep.y-120.,uKeep.y+14.,pixel.x);
   float header=rise(uKeep.z-99.,uKeep.z-18.,pixel.y);
@@ -353,15 +360,16 @@ void main(){
     float y=dot(c,vec3(.25,.68,.07));
     c=mix(c,c*(.342/(.35+.66*y)),copy);
   }
+  c=mix(c,mix(vec3(dot(c,vec3(.21,.72,.07))),c,1.25),min(1.,frost));
   o=vec4(c,1.);
 }`];
 
-    let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, cast, box = null, frame_ = { x: 0, y: 0, w: 300, h: 300 }, keep = [0, 1e5, 1e5, 1], words = { left: 0, right: 1e5, top: 0 }, fine = 1, busy = false, tick = 0, was = 0, time = 0, awake = 0, gust = -9, wave = 0, span = 1;
-    const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }; let detail, near = 0, F = 1000, spacing = .527, turnAt = 0, turnV = 0, want = 0, pull = 0, waits = true, apart = 0;
-    const items = Array.from({ length: N }, (_, i) => ({ i, kind: null, key: '', art: [null, null], net: null, yaw: 0, spin: 0, spinV: 0, lean: 0, tail: 0, twist: 0, tug: 0, leanV: 0, face: 0, swap: 0, lift: 0, hx: 0, hy: 0, hz: 0, flat: 1, scale: 1, fade: 0, seed: i * 2.399 }));
-
-    let offered;
-    const ahead = () => ((round(want) % N) + N) % N;
+    let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, cast, box = null, frame_ = { x: 0, y: 0, w: 300, h: 300 }, keep = [0, 1e5, 1e5, 1], rod = [0, 0], words = { left: 0, right: 1e5, top: 0, glass: [0, 0, 0, 0] }, fine = 1, busy = false, tick = 0, was = 0, time = 0, awake = 0, span = 1;
+    // The line stands at turnAt, a fraction between two pieces. One place is as wide at every depth, so the hanger stays under the finger.
+    const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }, rope = { y: 0, v: 0 }; let detail, near = 0, F = 1000, pace = 150, far = EYE, room = [[400, 0], [400, 0]], turnAt = 0, turnV = 0, front = 0, apart = 0, offered, doubt = 0;
+    const make = i => ({ i, kind: null, key: '', art: [null, null], net: null, fit: 1, yaw: 0, spin: 0, spinV: 0, r: 0, w: 0, a: 0, b: 0, bv: 0, h: 0, hv: 0, lean: 0, stir: 0, face: 0, swap: 0, lift: 0, hx: 0, hy: 0, hz: 0, flat: 1, scale: 1, fade: 0, seed: i * 2.399, sway: sway({ heavy: .2 }) });
+    const items = Array.from({ length: N }, (_, i) => make(i)), spare = garden ? [] : [make(-1), make(N)]; // The rail ends with an empty hanger on each side.
+    const bent = d => garden ? ((d % N) + N * 1.5) % N - N / 2 : d; // The line goes round, the rail has two ends.
 
     // ---- Small helpers for the card
     function program([vs, fs]) {
@@ -447,7 +455,7 @@ void main(){
     const over = () => { if (dead) throw Error('over'); };
     async function build() {
       over(); const ext = gl.getExtension('KHR_parallel_shader_compile'); // Before the first program: only then does the card compile beside the page.
-      const plate = picture(garden ? '/media/store/garden/stone.webp' : '/media/store/room/alcove.webp');
+      const wall = garden ? '/media/store/garden/stone.webp' : '/media/store/room/alcove.webp', plate = unpack(wall).catch(() => picture(wall));
       plate.catch(() => {});
       P = { cloth: program(CLOTH), solid: program(SOLID), room: program(ROOM) };
       if (!ext) {
@@ -462,7 +470,7 @@ void main(){
       M.cloth = phone ? grid(44, 46) : grid(72, 74); M.shade = grid(26, 28); M.page = grid(1, 1);
       const arc = (x, y, z, r, a, b, wire) => curve(32, t => [x + r * cos(mix(a, b, t)), y + r * sin(mix(a, b, t)), z, wire]);
       if (garden) {
-        M.rail = tubes([{ m: 3, path: curve(72, t => [2 * t - 1, 0, -.012, .0058]) }]);
+        M.rail = tubes([{ m: 3, path: curve(90, t => [(2 * t - 1) * (phone ? 1.4 : 1), 0, -.012, .0058]) }]);
         M.ring = tubes([
           { m: 2, path: arc(0, .056, -.025, .028, 0, PI * 2, .005) },
           { m: 2, path: [[0, .056, -.15, .02], [0, .056, -.049, .013], [0, .056, -.026, .009], [0, .056, -.017, 0]] },
@@ -481,8 +489,8 @@ void main(){
       } else {
         M.rail = tubes([{ m: 0, sides: 32, path: [[.016, 0, -.087, .024], [6, 0, -.087, .024]] }]);
         // The hook stays on the rail. The swivel below it turns with the hanger.
-        M.socket = tubes([{ m: 2, sides: 32, path: [[0, 0, -.09, 0], [.006, 0, -.09, .043], [.021, 0, -.09, .042], [.026, 0, -.09, .034], [.032, 0, -.09, .031], [.039, 0, -.09, .024]] },
-          { m: 1, sides: 24, path: [[.02, 0, -.09, .043], [.024, 0, -.09, .043]] }]);
+        [M.socket, M.end] = [1, -1].map(q => tubes([{ m: 2, sides: 32, path: [[0, 0, -.09, 0], [.006, 0, -.09, .043], [.021, 0, -.09, .042], [.026, 0, -.09, .034], [.032, 0, -.09, .031], [.039, 0, -.09, .024]].map(([x, ...p]) => [x * q, ...p]) },
+          { m: 1, sides: 24, path: [[.02 * q, 0, -.09, .043], [.024 * q, 0, -.09, .043]] }]));
         M.stem = tubes([{ m: 6, path: [[0, 0, 0, .005], [0, 1, 0, .005]] }]);
         M.hook = tubes([{ m: 1, path: [...arc(0, 0, -.087, .034, -.16, PI * 1.5, .0046), [0, -.066, -.087, .0046]] }]);
         M.hanger = tubes([
@@ -505,7 +513,7 @@ void main(){
       }
       T.grain = texture(3, cloud(192), { inner: gl.R8, form: gl.RED, w: 192, h: 192, wrap: gl.REPEAT });
       T.leaf = texture(7, garden ? leaves() : new Uint8Array(4), { w: 1, h: 1 });
-      const stone = await plate; over(); T.stone = texture(6, stone);
+      const stone = await plate; over(); T.stone = texture(6, stone); stone.close?.();
 
       const S = phone ? 1024 : 1536; cast = { S, depth: gl.createTexture(), none: gl.createTexture(), fb: gl.createFramebuffer() };
       for (const [t, n] of [[cast.none, 1], [cast.depth, S]]) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, n, n); for (const [k, v] of [['MIN_FILTER', gl.LINEAR], ['MAG_FILTER', gl.LINEAR], ['WRAP_S', gl.CLAMP_TO_EDGE], ['WRAP_T', gl.CLAMP_TO_EDGE], ['COMPARE_MODE', gl.COMPARE_REF_TO_TEXTURE], ['COMPARE_FUNC', gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], v); }
@@ -517,9 +525,8 @@ void main(){
     const nets = {};
     function cut(kind, img) {
       const d = outline(img), n = pattern(kind, d, coarse);
-      if (!n?.T || !n.held.some(Boolean)) return null;
+      if (!n) return null;
       n.edge = texture(1, Uint8Array.from(smooth(smooth(d)), v => clamp(v / (.043 * FINE), 0, 1) * 255), { inner: gl.R8, form: gl.RED, w: FINE, h: FINE, mips: false });
-      n.hit = d;
       return n;
     }
     function wear(g, kind, photos, { key, twirl, single, source }) { // Front and back arrive separately.
@@ -539,12 +546,12 @@ void main(){
       g.gone = false;
       if (g.next) { scrap(g.next); g.next = null; } // Chosen again before the last one came round.
       const next = { kind, key, single, art: photos.map(img => img && texture(0, img)), bare };
-      if (!old || !twirl || still() || g.i !== ahead() || offered) {
-        scrap(g); Object.assign(g, next); fit(g); g.lift = old || still() ? 1 : 0;
-        if (old && offered === key && !still()) { g.swap = .001; wake(1.2); }
+      if (!old || !twirl || still() || g.i !== front || offered) {
+        scrap(g); Object.assign(g, next); fit(g); if (!awake) g.fade = 0; g.lift = old || still() || !awake ? 1 : 0;
+        if (old && offered === key && !still()) g.swap = .001;
       }
       else { g.next = next; g.swap = .001; }
-      photos.forEach(img => img?.close?.()); wake(g.next ? 2.65 : .5);
+      photos.forEach(img => img?.close?.()); wake(.3);
     }
     const scrap = o => o.art.forEach(t => t && gl.deleteTexture(t));
     function tone(img, cap) {
@@ -559,54 +566,36 @@ void main(){
     }
     function fit(g) {
       const n = g.net = nets[g.kind]; if (!n) return;
-      g.body = new Float32Array(n.n * 4); g.p = new Float32Array(n.n * 4); g.o = new Float32Array(n.n * 3); if (g.tex) gl.deleteTexture(g.tex); g.tex = texture(5, g.p, { inner: gl.RGBA32F, form: gl.RGBA, type: gl.FLOAT, w: n.nx, h: n.ny, mips: false, near: true });
-      hang(g); settle(g);
+      g.sway = sway(KINDS[g.kind]); g.sway[0] *= 1 + .07 * sin(g.seed); // No two pieces keep the same time.
+      g.p = new Float32Array(n.n * 4); if (g.tex) gl.deleteTexture(g.tex); g.tex = texture(5, g.p, { inner: gl.RGBA32F, form: gl.RGBA, type: gl.FLOAT, w: n.nx, h: n.ny, mips: false, near: true });
+      hang(g); g.h = g.yaw; pose(g);
     }
     const spring = (o, x, v, to, hz, damp, dt) => { const w = 2 * PI * hz; o[v] += (w * w * (to - o[x]) - 2 * damp * w * o[v]) * dt; o[x] += o[v] * dt; };
-    const bent = d => ((d % N) + N * 1.5) % N - N / 2; // The shorter way round.
-    const lineY = x => .056 * x * x + wave * (1 - x * x) * cos(3 * x);
+    const lineY = x => SAG * x * x + rope.y * (1 - x * x) * cos(3 * x);
+    // From one place away to the middle a piece grows, turns to us and gets its light, all by its place alone.
     function hang(g) {
-      const d = bent(g.i - turnAt), far = abs(d), edge = ease(0, 1, far);
-      const change = .51 * sin(PI * g.swap) ** 2 * (1 - edge);
-      g.edge = edge;
-      // The next hanger enters from beyond the frame, never through another garment.
-      g.visible = ease(1.49, 1.04, far);
-      if (garden) {
-        g.hx = min(spacing, span - .074) * d;
-        g.scale = 1 - .355 * edge;
-        g.yaw = g.spin + change;
-        // Use the chord between the actual two bites of the pegs, even on the reverse.
-        const x = clamp(g.hx / span, -1, 1), k = KINDS[g.kind];
-        const r = k.peg * k.size * g.scale, step = r * cos(g.yaw) / span;
-        const a = lineY(x - step), b = lineY(x + step);
-        g.hy = lineY(x);
-        g.rise = (a + b) / 2 - g.hy;
-        g.tilt = Math.atan((b - a) / (2 * r));
-      } else {
-        g.hx = spacing * d;
-        g.hz = -.165 * edge;
-        // As the eye closes in on the cap, keep the two longer pieces
-        // inside the rail. Neither waist nor sleeve should meet the heading.
-        g.scale = 1 - (.307 + .205 * ease(.52, .365, spacing)) * edge;
-        g.yaw = g.spin + change - sign(d) * .59 * edge;
-      }
+      const d = g.d = bent(g.i - turnAt), X = d * pace, edge = g.edge = ease(0, 1, abs(d)), [end, soft] = room[X < 0 ? 0 : 1];
+      g.visible = soft ? ease(end, end - soft, abs(X)) : abs(X) < end ? 1 : 0;
+      g.hz = garden ? 0 : -.165 * edge;
+      g.hx = X * (cam.z - g.hz) / F;
+      g.scale = g.fit * (1 - .25 * edge);
+      g.yaw = g.spin + .51 * sin(PI * g.swap) ** 2 * (1 - edge) - (garden ? .17 : .5) * sign(d) * edge;
+      if (!garden) return;
+      // Use the chord between the actual two bites of the pegs, even on the reverse.
+      const k = KINDS[g.kind], x = clamp(g.hx / span, -1.4, 1.4), r = k.peg * k.size * g.scale, step = r * cos(g.yaw) / span, a = lineY(x - step), b = lineY(x + step);
+      g.hy = lineY(x);
+      g.rise = (a + b) / 2 - g.hy;
+      g.tilt = Math.atan((b - a) / (2 * r));
     }
 
-    // The solver works in the moving frame of the fastening. Transport the two
-    // plies together before projecting them so a fast turn cannot twist the snaps
-    // into a point. Bending and torsion travel from the shoulders down each row.
+    // Lean and turn travel from the shoulders down each row; loose sleeves swing on a little further.
     function pose(g) {
-      const n = g.net, p = g.p, body = g.body;
-      for (let j = 0; j < n.ny; j++) {
-        const row = j * n.nx, t = n.low[row + (n.nx >> 1)];
-        const free = ease(.22, .923, t);
-        const roll = mix(g.lean, g.tail, free), yaw = g.yaw - g.twist * free;
-        const a = garden ? mix(g.tilt, roll, ease(.065, .295, t)) : roll;
-        const c = cos(yaw), s = sin(yaw), ca = cos(a), sa = sin(a);
-        const lift = garden ? g.rise / g.scale * (1 - ease(.052, .22, t)) : 0;
-        for (let i = row; i < row + n.nx; i++) {
-          const b = i * 4, X = body[b], Y = body[b + 1], Z = body[b + 2];
-          const x = X * ca - Y * sa;
+      const { nx, ny, body, free, low } = g.net, p = g.p, slack = (g.b - g.lean) * .3;
+      for (let j = 0; j < ny; j++) {
+        const t = low[j], f = ease(.18, .95, t), yaw = g.yaw + (g.h - g.yaw) * f, roll = mix(g.lean, g.b, f), a = garden ? mix(g.tilt, roll, ease(.065, .295, t)) : roll;
+        const c = cos(yaw), s = sin(yaw), ca = cos(a), sa = sin(a), lift = garden ? g.rise / g.scale * (1 - ease(.052, .22, t)) : 0, stir = g.stir * t * t;
+        for (let i = 0; i < nx; i++) {
+          const n = j * nx + i, b = n * 4, X = body[n * 3], Y = body[n * 3 + 1], Z = body[n * 3 + 2] + stir * sin(X * 23 + Y * 6 + g.seed), x = X * ca - Y * sa + free[n] * t * slack;
           p[b] = g.hx + x * c + Z * s;
           p[b + 1] = g.hy + lift + X * sa + Y * ca;
           p[b + 2] = g.hz - x * s + Z * c;
@@ -614,141 +603,95 @@ void main(){
       }
       g.fresh = true;
     }
-    function settle(g) {
-      const n = g.net;
-      if (!n) return;
-      for (let i = 0; i < n.n; i++) {
-        g.body[i * 4] = g.o[i * 3] = n.rest[i * 2];
-        g.body[i * 4 + 1] = g.o[i * 3 + 1] = n.rest[i * 2 + 1];
-        g.body[i * 4 + 2] = g.o[i * 3 + 2] = n.depth[i];
-      }
-      pose(g);
+    // ---- Weight. The hanger goes where the line goes, the cloth would rather stay where it is. r is how far the body is behind its hanger, w its own speed,
+    // both in places; b is the hem, which follows the body, and h its turn, which follows the hook. The way of the hanger alone drives them.
+    const calmDown = g => Object.assign(g, { r: 0, w: 0, a: 0, b: 0, bv: 0, hv: 0, lean: 0, stir: 0 });
+    function swing(g, v, dt) {
+      const [hz, damp, most, gives] = g.sway, w = 2 * PI * hz, twist = garden ? .1 : .42;
+      g.w -= (w * w * g.r + 2 * damp * w * (g.w - .55 * v)) * dt;
+      g.r += (g.w - v) * dt;
+      g.a = most * Math.tanh(gives * g.r / most); g.lean = g.a * .55;
+      spring(g, 'b', 'bv', g.a * 1.08, hz * 1.6, .36, dt);
+      spring(g, 'h', 'hv', g.yaw, garden ? 3 : 2.3, .4, dt); g.h = clamp(g.h, g.yaw - twist, g.yaw + twist);
     }
-    function swing(g, dt, times) {
-      const n = g.net, k = KINDS[g.kind], p = g.body, o = g.o;
-      const keep = exp(-dt * (13.2 + k.heavy)), d2 = dt * dt;
-      const c = cos(g.yaw), s = sin(g.yaw);
-      for (let i = 0; i < n.n; i++) {
-        if (!n.live[i] || n.held[i]) continue;
-        const a = i * 4, b = i * 3, X = n.rest[i * 2], Y = n.rest[i * 2 + 1];
-        const vx = (p[a] - o[b]) * keep, vy = (p[a + 1] - o[b + 1]) * keep, vz = (p[a + 2] - o[b + 2]) * keep;
-        const l = n.low[i], pull = mix(490, 96 + 63 * k.heavy, max(n.free[i], ease(.22, .91, l)));
-        const wind = g.wind * l * (1.28 - k.heavy);
-        const ripple = sin(X * 12 + Y * 6 + time * 3.8 + g.seed) * wind;
-        o[b] = p[a]; o[b + 1] = p[a + 1]; o[b + 2] = p[a + 2];
-        const h = g.hand;
-        if (h) {
-          const dx = g.p[a] - h.x, dy = g.p[a + 1] - h.y, push = exp(-(dx * dx + dy * dy) / .018) * l * d2;
-          p[a] += (h.fx * c + h.fz * s) * push; p[a + 1] -= h.fy * push; p[a + 2] += (h.fx * s - h.fz * c) * push;
+    // One picture. The line says where it stands; its way is gone in small even steps, so the weight is the same on every screen.
+    function step(gap) {
+      const serene = still(), quiet = serene || !awake, from = turnAt, to = line(gap, serene), times = quiet ? 1 : max(1, Math.ceil(gap / .0085)), dt = gap / times, speed = quiet ? 0 : (to - from) / gap;
+      for (let n = 1; n <= times; n++) {
+        turnAt = mix(from, to, n / times);
+        if (quiet) { apart = near ? 1 : 0; rope.y = rope.v = 0; Object.assign(cam, go, { vx: 0, vy: 0, vz: 0 }); }
+        else {
+          time += dt;
+          for (const a of ['x', 'y', 'z']) spring(cam, a, 'v' + a, go[a], .95, 1, dt);
+          apart += ((near ? 1 : 0) - apart) * (1 - exp(-dt * 7));
+          spring(rope, 'y', 'v', .0022 * min(6, abs(speed)), 2.3, .2, dt); // The line tightens while it is pulled and gives again when it stops.
         }
-        p[a] += vx + ((X - p[a]) * pull + .6 * wind) * d2;
-        p[a + 1] += vy + ((Y - p[a + 1]) * pull - abs(wind) * .24) * d2;
-        p[a + 2] += vz + ((n.depth[i] - p[a + 2]) * pull + 2.4 * ripple - wind) * d2;
+        for (const g of items) if (g.kind) turn(g, quiet, speed, dt, n === times && gap);
+        for (const g of spare) { hang(g); if (quiet) calmDown(g); else swing(g, -speed, dt); }
       }
-      const { A, B, L: len, WA, WB, T: all } = n;
-      for (let r = 0; r < times; r++) for (let t = 0; t < all; t++) {
-        const a = A[t] * 4, b = B[t] * 4, x = p[b] - p[a], y = p[b + 1] - p[a + 1], z = p[b + 2] - p[a + 2], q = len[t], f = q / (x * x + y * y + z * z + q) - .5, u = f * WA[t], v = f * WB[t];
-        p[a] -= x * u; p[a + 1] -= y * u; p[a + 2] -= z * u; p[b] += x * v; p[b + 1] += y * v; p[b + 2] += z * v;
-      }
-      pose(g);
+      turnV = speed;
+      return quiet ? 0 : items.reduce((m, g) => max(m, g.kind ? g.moving : 0), abs(cam.vz) + abs(cam.vy) + abs(rope.v) * 2);
     }
-    function ghosts(g) {
-      const h = g.net.ghosts, p = g.p;
-      for (let i = 0; i < h.length; i += 7) { const me = h[i + 6] * 4; for (let c = 0; c < 3; c++) { let v = 0; for (let k = 0; k < 6; k += 2) v += 2 * p[h[i + k] * 4 + c] - p[h[i + k + 1] * 4 + c]; p[me + c] = v / 3; } }
-    }
-    // One loading and release. A 180 ms delay at the hem gives roughly four
-    // degrees of lag at peak velocity and a quiet end after 1.4 seconds.
-    const pulse = t => ease(0, .38, t) * (1 - ease(.315, 1.215, t));
-    function step(dt) {
-      time += dt;
-      const quiet = still() || !awake;
+    function turn(g, quiet, speed, dt, gap) {
+      const named = g.i === front, wrong = named && offered && g.key !== offered && performance.now() > doubt, fade = g.gone || wrong || (named ? covered?.() : near) ? 1 : 0;
       if (quiet) {
-        turnAt = want; turnV = wave = 0; apart = near ? 1 : 0;
-        Object.assign(cam, go, { vx: 0, vy: 0, vz: 0 });
-      } else {
-        const w = 2 * PI * (garden ? 1.07 : 1.26), d = .986;
-        turnV += (w * w * (want - turnAt) - 2 * d * w * turnV) * dt; turnAt += turnV * dt;
-        for (const a of ['x', 'y', 'z']) spring(cam, a, 'v' + a, go[a], .95, 1, dt);
-        apart += ((near ? 1 : 0) - apart) * (1 - exp(-dt * 7));
-        const t = time - gust;
-        wave = garden ? .015 * pulse(t - (pull ? .04 : .47)) + .002 * clamp(turnV, -2, 2) : 0;
+        if (g.next) change(g);
+        Object.assign(calmDown(g), { spin: g.face * PI, spinV: 0, goal: undefined, lift: 1, swap: 0, flat: named ? 1 : 0, moving: 0, fade });
+        hang(g); g.h = g.yaw; if (g.net) pose(g); return;
       }
-      const piece = items[ahead()].kind;
-      const gap = garden ? (piece === 'toddler' ? .615 : .528) : piece === 'caps' ? .365 : piece === 'pants' ? .525 : .594;
-      spacing = quiet ? gap : mix(spacing, gap, 1 - exp(-6 * dt));
-      const middle = frame_.x + frame_.w / 2;
-      span = max(.38, (min(middle, box.width - middle, words.right - middle) - (phone ? 17 : 28)) * cam.z / F);
-      items.forEach(g => {
-        if (!g.kind) return;
-        if (quiet) {
-          if (g.next) change(g);
-          Object.assign(g, { spin: g.face * PI, spinV: 0, goal: undefined, lean: 0, tail: 0, twist: 0, tug: 0, leanV: 0, lift: 1, swap: 0, flat: g.i === ahead() ? 1 : 0, fade: g.gone || (g.i === ahead() ? covered?.() : near) ? 1 : 0 });
-          hang(g); settle(g); return;
-        }
-        if (g.goal !== undefined) {
-          // A brief push into the turn, followed by a longer, soft release.
-          const t = clamp((time - g.start) / 1.08, 0, 1);
-          const phase = 1 - (1 - t) ** 3 * (1 + 3 * t), next = mix(g.from, g.goal, phase);
-          g.spinV = (next - g.spin) / dt;
-          g.spin = next;
-          if (phase === 1) { g.goal = undefined; g.spin = g.face * PI; g.spinV = 0; }
-        }
-        if (g.swap) {
-          g.swap += dt / .74;
-          if (g.next && g.swap >= .5) change(g);
-          if (g.swap >= 1) g.swap = 0;
-        }
-        const front = g.i === ahead();
-        hang(g);
-        const delay = garden && !pull ? .67 + .64 * g.hx : .035;
-        const t = time - gust - delay;
-        const drive = (pull || 1) * (1 - apart) * (1 - (garden ? .2 : .26) * g.edge);
-        const angle = drive * .113 * cos(g.spin);
-        spring(g, 'tug', 'leanV', 0, 1.18, 1, dt);
-        g.wind = drive * pulse(t) * (garden ? 1.42 : .86);
-        g.lean = g.tug + angle * pulse(t);
-        g.tail = g.kind === 'caps' ? g.lean : g.tug + angle * pulse(t - .18);
-        g.twist = clamp(.016 * g.spinV, -.07, .07);
-        const moving = max(abs(turnV), abs(g.spinV), abs(g.leanV), abs(g.tail) * 4, g.wind, g.swap, g.hand ? 1 : 0);
-        const flat = front ? ease(.096, .003, moving) * (1 - g.edge) : 0;
-        g.flat += (flat - g.flat) * (1 - exp(-dt * (g.flat > flat ? 13 : 5)));
-        g.fade += ((g.gone || front && covered?.() ? 1 : !front ? apart : 0) - g.fade) * (1 - exp(-dt * 12));
-        g.lift += (1 - g.lift) * (1 - exp(-5 * dt));
-        if (g.net && !g.gone && g.fade < .97) {
-          if (g.kind === 'caps' || !front && (busy || g.visible < .1)) settle(g);
-          else swing(g, dt, front ? (busy ? 2 : 5) : 1);
-        }
-      });
+      if (g.goal !== undefined) {
+        // A brief push into the turn, followed by a longer, soft release.
+        const t = clamp((time - g.start) / 1.08, 0, 1), phase = 1 - (1 - t) ** 3 * (1 + 3 * t), next = mix(g.from, g.goal, phase);
+        g.spinV = (next - g.spin) / dt;
+        g.spin = next;
+        if (phase === 1) { g.h += g.face * PI - next; g.goal = undefined; g.spin = g.face * PI; g.spinV = 0; }
+      }
+      if (g.swap) {
+        g.swap += dt / .74;
+        if (g.next && g.swap >= .5) change(g);
+        if (g.swap >= 1) g.swap = 0;
+      }
+      hang(g); swing(g, -speed, dt);
+      if (!gap) return;
+      const moving = max(abs(speed) * .4, abs(g.w + speed), abs(g.r) * 5, abs(g.bv), abs(g.b) * 4, abs(g.hv) * .5, abs(g.h - g.yaw) * 3, abs(g.spinV), g.swap), flat = named ? ease(.16, .01, moving) * (1 - g.edge) : 0;
+      g.stir += (min(.02, .006 * abs(g.bv) + .004 * abs(g.hv)) - g.stir) * (1 - exp(-gap * 12));
+      g.flat += (flat - g.flat) * (1 - exp(-gap * (g.flat > flat ? 13 : 5)));
+      g.fade += (fade - g.fade) * (1 - exp(-gap * 12));
+      g.lift += (1 - g.lift) * (1 - exp(-5 * gap));
+      g.moving = max(moving, abs(flat - g.flat) * .2, abs(fade - g.fade) * .4, (1 - g.lift) * .2);
+      if (g.net && !g.gone && g.visible && g.fade < .97) pose(g);
     }
 
-    function change(g) { const n = g.next, other = n && n.kind !== g.kind; g.next = null; if (!n) return; scrap(g); Object.assign(g, n); if (other) fit(g); }
+    function change(g) { const n = g.next, other = n && n.kind !== g.kind; g.next = null; if (!n) return; scrap(g); Object.assign(g, n); if (other) { fit(g); aim(); } }
 
     // ---- The picture
     const X_ = unit(cross([0, 1, 0], L)), Y_ = cross(L, X_), HALF = garden ? [1.45, 1.15, 2.6] : [1.35, 1.05, 2.4], MID = [0, -.35, -.12];
     const lightRows = { uLx: [...X_.map(v => v / HALF[0]), -dot(X_, MID) / HALF[0]], uLy: [...Y_.map(v => v / HALF[1]), -dot(Y_, MID) / HALF[1]], uLz: [...L.map(v => -v / HALF[2]), dot(L, MID) / HALF[2]] };
-    const eye = cast_ => ({ ...lightRows, uCam: [cam.x, cam.y, cam.z, apart], uLens: [2 * F / box.width, 2 * F / box.height, 2 * (frame_.x + frame_.w / 2) / box.width - 1, 1 - 2 * (frame_.y + frame_.h / 2) / box.height], uL: L, uCast: cast_ ? 1 : 0, uDay: garden ? 1 : 0, uWave: wave, uSun: SUN, uSky: SKY, uGround: GROUND, uKeep: keep, uTitle: canvas.height * (1 - words.bottom / box.height) });
-    const current = g => !offered || g.i !== ahead() || g.key === offered;
-    const shown = g => current(g) && g.kind && g.art[g.face] && (g.single || g.i === ahead() || g.art.every(Boolean)) && g.lift > .02 && g.fade < .97;
+    const eye = cast_ => ({ ...lightRows, uCam: [cam.x, cam.y, cam.z, apart], uLens: [2 * F / box.width, 2 * F / box.height, 2 * (frame_.x + frame_.w / 2) / box.width - 1, 1 - 2 * (frame_.y + frame_.h / 2) / box.height], uL: L, uCast: cast_ ? 1 : 0, uDay: garden ? 1 : 0, uWave: rope.y, uSun: SUN, uSky: SKY, uGround: GROUND, uKeep: keep, uTitle: canvas.height * (1 - words.bottom / box.height) });
+    const shown = g => g.kind && g.art[g.face] && (g.single || g.i === front || g.art.every(Boolean)) && g.lift > .02 && g.fade < .97;
     function solids() {
       const place = (mesh, x, y, z, yaw = 0, lean = 0, scale = 1, opacity = 1, inset = 0) => {
         put(P.solid, { uAt: [x, y, z, yaw], uBend: [lean, scale, opacity], uInset: inset }); draw(mesh);
       };
-      put(P.solid, { uCord: [span, turnAt * min(spacing, span - .074)] });
+      put(P.solid, { uCord: [span, turnAt * pace * far / F] });
       if (garden) {
         place(M.rail, 0, 0, 0);
-        for (const dir of [-1, 1]) place(M.ring, dir * span, 0, 0);
+        if (!phone) for (const dir of [-1, 1]) place(M.ring, dir * span, 0, 0);
       } else {
-        const left = (words.left + 18 - frame_.x - frame_.w / 2) * (cam.z + .09) / F;
+        const [left, right] = rod.map(x => x * (far + .09) / F);
         place(M.rail, left, 0, 0);
         place(M.socket, left, 0, 0);
+        if (right) place(M.end, right, 0, 0);
       }
-      for (const g of items) {
-        if (!shown(g) || !g.visible) continue;
-        const alpha = (1 - g.fade) * g.visible;
+      for (const g of [...spare, ...items]) {
+        if (!g.visible || (g.kind ? !shown(g) : items.includes(g))) continue;
+        const alpha = (1 - (g.kind ? g.fade : apart)) * g.visible * (g.kind ? g.lift : 1);
         // Recess the wood along the hanger normal, including at oblique angles.
         const hanger = !M[g.kind], inset = hanger ? .026 - .038 * cos(g.yaw) : 0;
         if (!garden) {
-          place(M.hook, g.hx, 0, 0, 0, 0, 1, alpha);
+          const hook = g.d * pace * (cam.z + .087) / F;
+          put(P.solid, { uCord: [hook, 0] });
+          place(M.hook, hook, 0, 0, 0, 0, 1, alpha);
           place(M.stem, g.hx, 0, g.hz, g.yaw, g.lean, g.scale, alpha, inset);
         }
         place(hanger ? M.hanger : M[g.kind], g.hx, g.hy + (g.rise || 0), g.hz, g.yaw, garden ? g.tilt : g.lean, g.scale, alpha, inset);
@@ -757,20 +700,20 @@ void main(){
     function cloths(cast_, fringe) {
       items.forEach(g => {
         if (!shown(g) || !g.visible) return;
-        const k = KINDS[g.kind], dim = 1 - (garden ? .063 : .084) * g.edge;
+        const k = KINDS[g.kind], dim = 1 - (garden ? .08 : .12) * g.edge;
 
-        gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, g.tex); if (g.fresh) { ghosts(g); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, g.net.nx, g.net.ny, gl.RGBA, gl.FLOAT, g.p); g.fresh = false; }
+        gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, g.tex); if (g.fresh) { gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, g.net.nx, g.net.ny, gl.RGBA, gl.FLOAT, g.p); g.fresh = false; }
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, g.net.edge);
         for (const side of [1, -1]) {
           if (side < 0 && g.single) continue;
           const j = side > 0 ? 0 : 1, art = detail?.key === g.key && detail.side === j ? detail.tex : g.art[j] || g.art[1 - j]; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, art);
-          put(P.cloth, { uArea: g.net.area, uPrint: k.ink, uGrip: [k.top, k.peg || k.clips || 2], uLay: [k.size, k.top, k.drop, g.flat], uPeg: [g.hx, g.hy, g.hz, g.scale], uYaw: g.yaw, uForm: [side, k.thick * k.size, k.loft * k.size], uTone: [dim, 1150, 1 - (1 - g.fade) * g.visible, g.art[j] ? 0 : 1], uBare: g.bare, uFringe: fringe ? 1 : 0 }); draw(cast_ ? M.shade : M.cloth);
+          put(P.cloth, { uArea: g.net.area, uPrint: k.ink, uGrip: [k.top, k.peg || k.clips || 2], uLay: [k.size, k.top, k.drop, g.flat], uPeg: [g.hx, g.hy, g.hz, g.scale], uYaw: g.yaw, uForm: [side, k.thick * k.size, k.loft * k.size], uTone: [dim, 1150, 1 - (1 - g.fade) * g.visible * g.lift, g.art[j] ? 0 : 1], uBare: g.bare, uFringe: fringe ? 1 : 0 }); draw(cast_ ? M.shade : M.cloth);
         }
       });
     }
     function paint() {
       if (!ready || dead || !seen_ || document.hidden || !box || gl.isContextLost()) return;
-      const px = min(4096 / box.height, clamp(devicePixelRatio || 1, 1.5, 2) * (awake > 0 ? fine : 1)), W = max(2, round(box.width * px)), H = max(2, round(box.height * px)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+      const going = awake > 0 && !still(), px = min(4096 / box.height, clamp(devicePixelRatio || 1, 1.5, 2) * (going ? fine : 1)), W = max(2, round(box.width * px)), H = max(2, round(box.height * px)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
       { const q = W / box.width; keep = [words.left * q - 1, words.right * q + 1, H - max(words.top, mix(-200, frame_.y - 8, apart)) * q + 1, 10 * q]; }
       gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
       const bind = (slot, t) => { gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, t); };
@@ -780,12 +723,13 @@ void main(){
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); bind(4, T.soft); gl.generateMipmap(gl.TEXTURE_2D); bind(2, cast.depth); bind(6, T.stone); bind(7, T.leaf);
       gl.viewport(0, 0, W, H); gl.clear(gl.DEPTH_BUFFER_BIT); e = eye(false);
       gl.disable(gl.DEPTH_TEST);
-      put(P.room, { ...e, uBox: [frame_.w / box.width, frame_.h / box.height, box.width / box.height, phone ? 1 : 0] }); draw(M.page);
+      const { glass } = words, q = W / box.width;
+      put(P.room, { ...e, uGlass: going ? [glass[0] * q, glass[1] * q, H - glass[3] * q, H - glass[2] * q] : [1, 0, 1, 0], uBox: [frame_.w / box.width, frame_.h / box.height, box.width / box.height, phone ? 1 : 0] }); draw(M.page);
       gl.enable(gl.DEPTH_TEST);
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); // Only where a piece fades before the words.
       put(P.solid, e); solids(); put(P.cloth, e); cloths(false);
       gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); gl.depthMask(false); cloths(false, true);
-      gl.disable(gl.BLEND); gl.depthMask(true); onPaint?.();
+      gl.disable(gl.BLEND); gl.depthMask(true); onPaint?.(going);
     }
     // Positive trial = time before a cut. Negative = testing a recovery.
     let level = 0, limit = 0, trial = 0, fast = 0, skip = false, gain = false, threshold = .024;
@@ -794,7 +738,7 @@ void main(){
       busy = level > 0;
       trial = before; fast = 0; skip = true;
     }
-    function pace(avg) {
+    function tempo(avg) {
       if (skip) {
         // Remember an immediate gain at half the pixels, then measure a clean
         // interval without the allocation before making another change.
@@ -818,63 +762,55 @@ void main(){
       const gap = last ? (t - last) / 1000 : 1 / 60; last = t;
       if (gap > 0) {
         was += min(gap, .2);
-        if (++tick >= 32 || was > 1.1) { pace(was / tick); tick = was = 0; }
+        if (++tick >= 32 || was > 1.1) { tempo(was / tick); tick = was = 0; }
       }
-      // A repeated timestamp would divide the velocity estimate by zero.
       awake = max(0, awake - max(0, gap));
-      const elapsed = min(gap, .046), steps = gap <= 0 ? 0 : busy && gap < .023 ? 1 : 2;
-      for (let i = 0; i < steps; i++) step(min(.023, elapsed / steps));
-      if (steps) for (const g of items) g.hand = null;
+      if (gap > 0 && step(min(gap, .05)) > .012) awake = max(awake, .16); // A repeated timestamp has no way and no speed.
       paint(); if (!still() && awake > 0) wake(); else last = 0;
     }
     const wake = (t = 0) => { awake = max(awake, t); if (!raf && ready && seen_ && !dead) raf = requestAnimationFrame(frame); };
+    // From where one piece fills its frame: the height of the eye and the width of a pixel.
+    function view(kind) {
+      const k = KINDS[kind], high = (k.low - k.top) * k.size, wide = k.hat ? .74 : k.clips ? .87 : garden ? (k === KINDS.baby ? .78 : .88) : k === KINDS['high-neck'] ? 1.24 : 1.19;
+      const top = garden ? .118 : .082;
+      // On a phone keep the hem above the existing controls, including the wide model button.
+      if (phone && (k.clips || /^(toddler|high-neck|crew)$/.test(kind))) {
+        const span = max((high + k.drop + top) / max(1, frame_.h - 56), wide / frame_.w);
+        return [(top - high - k.drop - 56 * span) / 2, span];
+      }
+      return [-(k.drop + high / 2) + (garden ? .028 : .034), max((high + (garden ? .145 : .258)) / frame_.h, wide / frame_.w)];
+    }
+    // The eye stands still while the pieces go by, each with its own size. The longest one says how high the rail is.
     function aim() {
-      const g = items[ahead()], k = KINDS[g.kind || 'denim'], high = (k.low - k.top) * k.size;
-      const wide = k.hat ? .74 : k.clips ? .87 : garden ? (g.kind === 'baby' ? .78 : .88) : g.kind === 'high-neck' ? 1.24 : 1.19;
-      let mid = -(k.drop + high / 2) + (garden ? .028 : .034);
-      let span = max((high + (garden ? .145 : .258)) / frame_.h, wide / frame_.w);
-      // Keep the hem above the existing controls, including the wide model button.
-      if (phone && (k.clips || g.kind === 'toddler' || g.kind === 'high-neck' || g.kind === 'crew')) {
-        const top = garden ? .118 : .082;
-        span = max((high + k.drop + top) / max(1, frame_.h - 56), wide / frame_.w);
-        mid = (top - high - k.drop - 56 * span) / 2;
-      }
-      if (near) {
-        let [s, y] = near;
-        // Leave the collar or waistband inside the close-up on a narrow screen.
-        if (phone && !k.hat) {
-          y = min(y, k.top + (g.kind === 'pants' ? .265 : .235));
-          s = min(s, .428 / (y - k.top));
-        }
-        mid = -((y - k.top) * k.size + k.drop);
-        span = k.size / s / (phone ? 1 : .78) / min(frame_.w, frame_.h);
-      }
+      const g = items[front], kind = g.kind || (garden ? 'baby' : 'denim'), base = view(garden ? 'baby' : 'high-neck')[1], [mid, unit] = view(garden ? kind : 'pants');
       F = 1.02 / max(.0001, max(1.23 / frame_.h, 1 / frame_.w)) * EYE * (phone ? 1.02 : 1); // The lens stays; the eye walks.
-      Object.assign(go, { x: 0, y: mid, z: max(.80, F * span) });
+      far = F * base;
+      for (const g of items) if (g.kind) g.fit = base / view(g.kind)[1];
+      Object.assign(go, { x: 0, y: mid / unit * base, z: far });
+      if (!near) return;
+      const k = KINDS[kind]; let [s, y] = near;
+      // Leave the collar or waistband inside the close-up on a narrow screen.
+      if (phone && !k.hat) {
+        y = min(y, k.top + (kind === 'pants' ? .265 : .235));
+        s = min(s, .428 / (y - k.top));
+      }
+      go.y = -((y - k.top) * k.size + k.drop) * g.fit;
+      go.z = max(.80, F * k.size / s / (phone ? 1 : .78) / min(frame_.w, frame_.h)) * g.fit;
     }
     const api = {
-      size(b, f, w) { const first = !box; box = b; frame_ = f; words = w; aim(); if (first || still()) Object.assign(cam, go); wake(.5); if (ready) paint(); },
-      wear: (i, ...a) => { if (wear(items[i], ...a) === false) return false; aim(); if (waits) Object.assign(cam, go); },
-      choose(i, key) {
-        const zoomed = near;
-        offered = key;
-        near = 0;
-        const by = bent(i - want);
-        want += by; aim();
-        if (by) { pull = sign(by); gust = time; wake(3.35); }
-        // The purchase action changes in the same task. Keep its hanger nearest
-        // the center even on a long skip, then let the spring finish the slide.
-        if (!offered) return;
-        const g = items[i];
-        if (g.next?.key === offered) change(g);
-        // From the small cap to a larger piece the eye steps back first, a little too far, and comes near again.
-        const far = by && go.z > cam.z * 1.08;
-        if (zoomed || far) { Object.assign(cam, go, { z: go.z * (far ? 1.05 : 1), vx: 0, vy: 0, vz: 0 }); apart = 0; }
-        if (by || abs(turnAt - want) > .29) {
-          turnAt = want - sign(by || want - turnAt) * .29; turnV = 0;
-          for (const item of items) if (item.net) { hang(item); pose(item); }
-        }
-        g.fade = 0;
+      size(b, f, w, step_) {
+        const first = !box, middle = f.x + f.w / 2, right = b.width - middle; box = b; frame_ = f; words = w; pace = step_;
+        // Where the line ends for the eye, in pixels from the middle.
+        const half = min(middle, right, w.right - middle) - 28, out = x => [min(x + pace * .65, pace * 1.95), 0], ring = [half, pace * .3];
+        room = garden ? phone ? [out(middle), out(right)] : [ring, ring] : [w.left > 0 ? [middle - w.left - 26, pace * .32] : out(middle), out(right)];
+        rod = [max(6, w.left + 18) - middle, w.left > 0 ? 0 : right - 6];
+        aim(); span = (phone ? middle + 60 : half) * far / F;
+        if (first || still()) Object.assign(cam, go); wake(.5); if (ready) paint();
+      },
+      wear: (i, ...a) => { if (wear(items[i], ...a) === false) return false; aim(); if (!time) Object.assign(cam, go); },
+      choose(i, key, until) { // The piece that is named beside the stage, what it is offered as, and how long its last design may still hang there.
+        if (front !== i) { const old = front; front = i; if (items[old].face) api.face(old, false); } // One that was turned shows its first side again when it is left.
+        offered = key; doubt = until; near = 0; aim(); wake(.45);
       },
       face(i, back, unseen) { // Behind the photo of the model a piece turns at once.
         const g = items[i], to = back ? 1 : 0;
@@ -882,13 +818,12 @@ void main(){
         g.face = to;
         if (unseen || !g.art.every(Boolean)) {
           g.spin = to * PI; g.spinV = 0; g.goal = undefined;
-          if (g.kind) { hang(g); settle(g); }
-          if (unseen) { gust = time; pull = 0; }
+          if (g.kind) { hang(g); g.h = g.yaw; if (g.net) pose(g); }
         } else {
           g.from = g.spin; g.start = time;
           g.goal = (g.goal ?? round(g.spin / PI) * PI) + PI;
         }
-        wake(3.35);
+        wake(.3);
       },
       near(z, img, side) {
         if (detail && (!z || detail.img !== img)) { gl.deleteTexture(detail.tex); detail = null; }
@@ -905,38 +840,32 @@ void main(){
             wake();
           }, () => { if (request === detail) detail = null; });
         }
-        const changed = !!near !== !!z; near = z; aim(); wake(changed ? 2.35 : 0);
+        const changed = near !== z; near = z; aim(); wake(changed ? .3 : 0);
       },
-      enter() { if (!waits) return; waits = false; if (!still()) { turnAt = want - (garden ? 0 : offered ? .29 : .73); gust = time; pull = 0; items.forEach(g => { if (g.kind) { hang(g); settle(g); g.lift = 1; } }); } wake(3.35); },
-      where(u, v) { // Where a place of the cloth in front is seen now.
-        const g = items[ahead()], k = KINDS[g.kind], { p, net: { nx, ny, area: [a, b, w, h] } } = items[ahead()], x = (u - a) / w * (nx - 1), y = (v - b) / h * (ny - 1), i = floor(x), j = floor(y), q = (k, l, c) => p[((j + l) * nx + i + k) * 4 + c], real = c => mix(mix(q(0, 0, c), q(1, 0, c), x - i), mix(q(0, 1, c), q(1, 1, c), x - i), y - j);
-        const X = (u - .5) * k.size, flat = [g.hx + X * cos(g.yaw), g.hy - k.drop - (v - k.top) * k.size, g.hz - X * sin(g.yaw)];
+      where(u, v, i = front) { // Where a place of the cloth is seen now.
+        const g = items[i], k = KINDS[g.kind], { p, net: { nx, ny, area: [a, b, w, h] } } = g, x = (u - a) / w * (nx - 1), y = (v - b) / h * (ny - 1), m = floor(x), n = floor(y), q = (k, l, c) => p[((n + l) * nx + m + k) * 4 + c], real = c => mix(mix(q(0, 0, c), q(1, 0, c), x - m), mix(q(0, 1, c), q(1, 1, c), x - m), y - n);
+        const X = (u - .5) * k.size, peg = [g.hx, g.hy, g.hz], flat = [X * cos(g.yaw), -k.drop - (v - k.top) * k.size, -X * sin(g.yaw)];
         const [width, bottom] = k.ink;
         const field = ease(width + .058, width, abs(u - .5)) * ease(bottom + .103, bottom, v) * ease(k.top + .015, k.top + .085, v);
-        const at = c => mix(real(c), flat[c], g.flat * mix(field, 1, apart)), z = (cam.z - at(2)) / F;
+        const at = c => peg[c] + mix(real(c) - peg[c], flat[c], g.flat * mix(field, 1, apart)) * g.scale, z = (cam.z - at(2)) / F;
         return [frame_.x + frame_.w / 2 + (at(0) - cam.x) / z, frame_.y + frame_.h / 2 - (at(1) - cam.y) / z];
       },
       look(on) { if (seen_ === on) return; seen_ = on; if (on) wake(); else { cancelAnimationFrame(raf); raf = last = 0; } },
-      push(dx) { const g = items[ahead()]; g.leanV = clamp(g.leanV + dx * .012, -2, 2); wake(2); },
+      push(dx) { items[front].w += dx * .05; wake(.4); },
       touch(x, y, vx, vy) { // A hand that brushes over the piece in front.
-        const g = items[ahead()]; if (!g.net || waits || still()) return;
-        // One bounded force per frame, independent of pointer sampling frequency.
-        const k = (cam.z - g.hz) / F, h = g.hand ||= { fx: 0, fy: 0, fz: 0 };
-        h.x = cam.x + (x - frame_.x - frame_.w / 2) * k;
-        h.y = cam.y - (y - frame_.y - frame_.h / 2) * k;
-        h.fx = clamp(h.fx + vx * k * 150, -4, 4);
-        h.fy = clamp(h.fy + vy * k * 100, -2, 2);
-        h.fz = min(5, h.fz + hypot(vx, vy) * k * 170);
-        if (vx || vy) wake(2);
+        const g = items[front], k = (cam.z - g.hz) / F; if (!g.net || still()) return;
+        const X = (cam.x + (x - frame_.x - frame_.w / 2) * k - g.hx) / g.scale, low = clamp((g.hy - cam.y + (y - frame_.y - frame_.h / 2) * k) / g.scale - KINDS[g.kind].drop, 0, .7), by = exp(-X * X * 9) * low * clamp(vx, -30, 30);
+        g.w = clamp(g.w + by * .06, -1.6, 1.6); g.hv = clamp(g.hv - by * X * .5, -2, 2);
+        if (vx || vy) wake(.4);
       },
-      redraw() { wake(); }, paint, ready: null,
+      wake, paint, ready: null,
       destroy() { if (dead) return; dead = true; cancelAnimationFrame(raf); gl.getExtension('WEBGL_lose_context')?.loseContext(); onLost?.(); },
       missing(keys) { items.forEach((g, i) => { g.gone = !!g.kind && (g.next ?? g).key !== keys[i]; }); wake(1); }, // What was not chosen does not stay on the rail when its picture is late.
-      get front() { const g = items[ahead()]; return { key: current(g) && g.art[g.face] ? g.key : '', sides: g.art.map(Boolean), stands: !g.next && !!shown(g), aligned: abs(turnAt - want) < .1 && cos(g.spin - g.face * PI) > .98 && g.fade < .1 && !g.swap }; },
-      get state() { return { ready, awake, flat: items[ahead()].flat, fine, busy, turnAt, want, cam: { ...cam }, items: items.map(g => [g.kind, g.key, g.spin, g.lift, !!g.net, g.fade, g.art.map(Boolean), !!shown(g), g.yaw]) }; }
+      get front() { const g = items[front], wrong = offered && g.key !== offered; return { key: !wrong && g.art[g.face] ? g.key : '', old: !!wrong && !!shown(g), sides: g.art.map(Boolean), stands: !g.next && !wrong && !!shown(g), aligned: abs(bent(g.i - turnAt)) < .1 && cos(g.spin - g.face * PI) > .98 && g.fade < .1 && !g.swap }; },
+      get state() { const k = items[front].fit; return { ready, awake, flat: items[front].flat, fine, busy, pace, turnAt, turnV, want: round(turnAt + bent(front - turnAt)), cam: { x: cam.x, y: cam.y / k, z: cam.z / k, vx: cam.vx, vy: cam.vy / k, vz: cam.vz / k }, items: items.map(g => [g.kind, g.key, g.spin, g.lift, !!g.net, g.fade, g.art.map(Boolean), !!shown(g) && (!offered || g.i !== front || g.key === offered), g.yaw, g.d * pace, g.lean, g.b]) }; }
     };
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead) { dead = true; cancelAnimationFrame(raf); onLost?.(); } });
-    api.ready = Promise.resolve().then(build).then(() => { if (dead) return false; ready = true; onReady?.(); return true; }).catch(e => { if (!dead) { console.warn('wardrobe', e.message); api.destroy(); } return false; });
+    api.ready = Promise.resolve().then(build).then(() => { if (dead) return false; ready = true; onReady?.(); return true; }).catch(e => { if (!dead) { if (!gl.isContextLost()) console.warn('wardrobe', e.message); api.destroy(); } return false; });
     return api;
   };
 
@@ -948,19 +877,72 @@ void main(){
   };
   function live(section) {
     const stage = section.querySelector('.collection-stage'), garden = section.id === 'kids', select = section.querySelector('select'), flip = section.querySelector('.collection-flip'), buttons = [...section.querySelectorAll('.collection-pieces button')];
-    const offer = section.querySelector('.collection-offer');
-    const all = section.collectionViews.map(i => ({ ...i.dataset, src: i.getAttribute('src') })); // The page keeps the whole list; the picture in the stage changes.
+    const offer = section.querySelector('.collection-offer'), inner = section.querySelector('.collection-inner');
+    const all = section.collectionViews.map(i => ({ ...i.dataset, src: i.getAttribute('src'), wide: i.getAttribute('width') })); // The page keeps the whole list; the picture in the stage changes.
     const views = (piece, pattern) => all.filter(v => v.piece === piece && v.pattern === pattern && v.view !== 'model');
     const kinds = buttons.map(b => b.dataset.piece), designs = [...select.options].map(o => o.value), now = () => stage.querySelector('img').dataset;
     const canvas = document.createElement('canvas'); canvas.className = 'collection-live'; canvas.setAttribute('aria-hidden', 'true');
     const end = new AbortController(), on = (el, type, then) => el.addEventListener(type, then, { signal: end.signal, passive: true }), watchers = [], pause = ms => new Promise(go => { setTimeout(go, ms); });
     let was = {}, shown = false, met = false, inside = false, asked = 0, late = 0, gaps = 0;
-    section.prepend(canvas); if (getComputedStyle(canvas).position !== 'absolute') { canvas.remove(); return; } // Without its styles it would push the page apart.
-    const api = window.scWardrobe(canvas, { garden, count: garden ? designs.length : kinds.length, still: () => calm.matches, covered: () => section.classList.contains('is-photo'), onLost: plain, onPaint: check, onReady() { shown = true; follow(); } });
+    section.prepend(canvas);
+
+    // ---- The line. A finger or a mouse holds it one to one. Let go, the phone's own momentum carries it on: a track that nobody sees scrolls under the
+    // finger, and its steps are the steps of the line. Nothing writes to the track while it runs. A tap on a name, the entrance and a slow finger let the
+    // line glide by itself, from the place and with the speed it has. The rail has two ends; the washing line goes round and round.
+    const n = garden ? designs.length : kinds.length, HOME = 20, track = document.createElement('div');
+    let at = 0, shownAt = 0, speed = 0, lifted = 0, goal = 0, soft = 0, hand = null, run = 0, off = 0, offV = 0, whole = 0, last = 0, rests = 0, pace = 150, named = 0, leads = false, moved = false, refit = false, busy = false, drawn = false, patience = 0;
+    track.className = 'collection-track'; track.tabIndex = -1; track.setAttribute('aria-hidden', 'true');
+    track.style.cssText = 'position:absolute;inset:0;visibility:hidden;display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent'; track.style.scrollSnapType = 'x mandatory';
+    for (let i = garden ? 2 * HOME : n - 1; i >= 0; i--) track.appendChild(document.createElement('i')).style.cssText = `flex:0 0 ${i ? 'var(--pace)' : '100%'};scroll-snap-align:start`;
+    const wrap = i => (i % n + n) % n, held = i => garden ? i : clamp(i, 0, n - 1), moving = () => hand || run || at !== goal;
+    const seat = to => { const x = (garden ? HOME : to) * pace; if (track.scrollLeft !== x) track.scrollLeft = x; };
+    const glide = to => { goal = held(to); run = soft = 0; begin(); };
+    const begin = () => { busy = true; api.wake(.3); };
+    function rest() { busy = false; seat(goal); if (refit) { refit = false; resize = requestAnimationFrame(fit); } }
+    // A spring without a bounce, exact for any length of a picture: [place, speed] after dt.
+    const settle = (x, v, to, w, dt) => { const a = x - to, b = v + w * a, e = exp(-w * dt); return [to + (a + b * dt) * e, (b - w * (a + b * dt)) * e]; };
+    function move(gap, quiet) {
+      let dt = gap;
+      const before = shownAt, raw = track.scrollLeft / pace;
+      if (!met) { leads = !quiet; return shownAt = at = quiet ? goal : goal - .9; } // It waits beside its place until it is seen.
+      if (hand) at = hand.to;
+      else if (quiet) { if (run) goal = held(round(at)); at = goal; speed = run = 0; }
+      else {
+        // The picture in which the finger was lifted already has its last way in it, and only the rest of its time to go on.
+        const behind = run === 2 && off, most = max(.195, abs(at - before));
+        if (lifted) { dt = clamp((performance.now() - lifted) / 1000, .001, dt); lifted = 0; }
+        if (run) {
+          if (run === 1) { off = raw - at - speed * dt; whole = round(off - sign(speed) * .3); offV = 0; run = 2; } // The first picture without the finger goes on with its speed.
+          else [off, offV] = settle(off, offV, whole, 8, dt); // What is not a whole place is made up on the way.
+          at = raw - off;
+        } else [at, speed] = settle(at, speed, goal, soft || 8.6 + .9 * abs(goal - at), dt);
+        // Never more than the eye can follow from one picture to the next. What the phone is ahead is made up afterwards.
+        if (abs(at - before) > most) { at = before + sign(at - before) * most; off = raw - at; offV = behind && (off - behind) / dt; }
+        if (run) {
+          speed = (at - before) / gap; rests = raw === last ? rests + dt : 0;
+          if (!garden && (min(raw, at) <= .001 && speed < 0 || max(raw, at) >= n - 1.001 && speed > 0) || rests > .09) { goal = held(round(raw - whole)); run = 0; speed = clamp(speed, -7, 7); }
+        }
+        else if (abs(goal - at) < .0015 && abs(speed) < .03) { at = goal; speed = soft = 0; }
+      }
+      last = raw;
+      if (!moving()) { if (busy) rest(); } else if (!hand) api.wake(.1);
+      // The name follows the piece that is nearest to the middle. Chosen by its name, the piece comes to the name.
+      const near = held(round(at));
+      if (leads) leads = near !== goal && !(hand && (hand.side || performance.now() - hand.t > 350)); // Whoever catches it on the way chooses with the hand.
+      if (!leads && wrap(near) !== named) pick(wrap(near));
+      return shownAt = at;
+    }
+    const choose = i => { if (garden) { select.selectedIndex = i; select.dispatchEvent(new Event('change')); } else buttons[i].click(); };
+    function pick(i) { choose(i); seen.takeRecords(); follow(true); }
+
+    const api = window.scWardrobe(canvas, { garden, count: n, line: move, still: () => calm.matches, covered: () => section.classList.contains('is-photo'), onLost: plain, onPaint: check, onReady() { shown = true; follow(); watch(); greet(); } });
     if (!api) { canvas.remove(); return; }
+    stage.prepend(track);
+    // Every word that changes here makes the browser lay out the whole product grid. Out of sight it may rest.
+    setTimeout(() => { if (catalog?.offsetHeight) Object.assign(catalog.style, { contentVisibility: 'auto', containIntrinsicSize: `auto ${catalog.offsetHeight}px` }); }, 400);
     function plain() {
       if (end.signal.aborted) return;
-      end.abort(); cancelAnimationFrame(resize); shown = false; asked++; clearTimeout(late); clearTimeout(gaps); watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo', 'is-changing'); canvas.remove(); delete section.wardrobe; api?.destroy();
+      end.abort(); cancelAnimationFrame(resize); shown = false; asked++; clearTimeout(late); clearTimeout(gaps); watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo', 'is-changing', 'is-late'); canvas.remove(); track.remove(); delete section.wardrobe; api?.destroy();
     }
     const side = (piece, pattern, view) => Number(views(piece, pattern)[1]?.view === view);
     // Only the entrance fades. A photo stays opaque until its garment is facing us.
@@ -971,21 +953,26 @@ void main(){
       section.classList.remove('is-live');
     }
     function right() { const { piece, pattern, view } = now(), g = api.front; return view === 'model' || g.key === `${piece}/${pattern}` && g.stands && g.sides[side(piece, pattern, view)] && (g.aligned || !returning && !stage.classList.contains('is-enlarged')); }
-    function check() {
+    let clear = false;
+    function check(going) {
       if (!shown) return;
+      if (going !== undefined && going !== clear) inner.style.setProperty('--glass', (clear = going) ? 'none' : ''); // See the wall in the shader.
       // A frame can observe the new preference before the media change is delivered.
       if (paper.matches || calm.matches || waiting() || navigator.connection?.saveData) return watch();
-      const ready = right();
-      section.classList.toggle('is-changing', !ready && !!offer && !offer.hidden);
+      // The button waits until its piece hangs in the middle. When the line rests and a picture is late, the photograph of the page stands in for it.
+      const ready = right(), wait = !ready && !moving(), sold = !!offer && !offer.hidden, tardy = wait && performance.now() > patience && !api.front.old; // Never while the print of the design before is still there.
+      section.classList.toggle('is-changing', leads || sold && !ready && !tardy);
+      section.classList.toggle('is-late', tardy);
       if (ready) { clearTimeout(late); late = 0; returning = false; section.classList.add('is-live'); }
-      else if (section.classList.contains('is-live')) late ||= setTimeout(() => { late = 0; if (shown && !right()) photo(); }, 700);
+      else if (wait && section.classList.contains('is-live')) late ||= setTimeout(() => { late = 0; if (shown && !right()) photo(); }, 700);
+      if (section.classList.contains('is-photo')) stage.querySelector('img').style.translate = at === goal ? '' : (named - at) * pace + 'px';
     }
-    const greet = () => { if (shown && inside && !met && was.piece) { met = true; api.enter(); } };
+    const greet = () => { if (drawn && inside && !met && was.piece) { met = true; at = goal - .9; soft = 2.7; speed = 2.43; leads = true; begin(); } };
     // Each side arrives independently. Retry a failed side on the next choice.
     let jobs = [];
     function dress(i, piece, pattern, round) {
       const pair = views(piece, pattern), slot = jobs[i] ||= [];
-      async function load(src, j) {
+      async function load({ src, wide }, j) {
         // WebKit may return transparent pixels for a whole task. Rebuild from
         // the decoded original once on the next frame, even for a cached cut.
         let source;
@@ -993,7 +980,9 @@ void main(){
           if (retry) await new Promise(requestAnimationFrame);
           if (round !== asked) return;
           let img;
-          try { source ||= await picture(src); img = await small(source); } catch { slot[j] = null; return; }
+          try { img = retry ? await small(source = await picture(src)) : await unpack(src, square(wide)); if (!kept.has(src)) kept.set(src, Object.assign(new Image(), { src })); } catch { if (retry) { slot[j] = null; return; } continue; }
+          // While somebody swipes only the named piece is hung. The others wait for the hand and its momentum.
+          while ((hand?.side || run) && drawn && i !== named && round === asked) await pause(30);
           if (round !== asked) { img.close?.(); return; }
           if (api.wear(i, piece, j ? [null, img] : [img, null], { key: piece + '/' + pattern, twirl: true, single: pair.length === 1, source: retry && source }) !== false) {
             if (now().piece === piece && now().pattern === pattern) { greet(); close(); }
@@ -1003,31 +992,35 @@ void main(){
         }
         plain();
       }
-      return Promise.all(pair.map(({ src }, j) => slot[j] ||= load(src, j)));
+      return Promise.all(pair.map((photo, j) => slot[j] ||= load(photo, j)));
     }
-    async function follow() {
+    const told = new WeakMap();
+    async function follow(brought) {
       const { piece, pattern, view } = now(), here = garden ? designs.indexOf(pattern) : kinds.indexOf(piece), fresh = garden ? piece !== was.piece : pattern !== was.pattern, first = !was.piece;
       const unseen = was.view === 'model' && view !== 'model';
       const key = offer && !offer.hidden ? piece + '/' + pattern : null;
       const changed = piece !== was.piece || pattern !== was.pattern || key !== was.key;
-      was = { piece, pattern, view, key };
-      api.choose(here, key);
+      was = { piece, pattern, view, key }; named = here;
+      if (!brought && (first || here !== wrap(goal) || moving())) {
+        hand = null; glide(garden ? round(at + ((here - at) % n + n * 1.5) % n - n / 2) : here); seat(goal);
+        leads = met && drawn && round(at) !== goal;
+      }
+      if (changed) patience = brought ? 0 : performance.now() + 300;
+      api.choose(here, key, patience);
+      for (const el of [...section.querySelector('.collection-info').children, flip]) { const words = el.hidden + el.textContent; if (words !== told.get(el) && !first && !calm.matches) el.animate?.({ opacity: [.5, 1] }, 160); told.set(el, words); } // Words that stay the same do not blink.
       section.classList.toggle('is-photo', view === 'model' && !calm.matches && !paper.matches);
       api.face(here, view !== 'model' && !!side(piece, pattern, view), unseen); close();
-      // Never present the old canvas beside a new price. Until its texture is
-      // decoded the selected source photo covers the empty central position.
-      if (key && changed && !first) api.paint();
       check();
       if (fresh) {
         asked++; jobs = []; clearTimeout(gaps);
         if (!first) gaps = setTimeout(() => api.missing((garden ? designs : kinds).map(x => garden ? piece + '/' + x : x + '/' + pattern)), 900);
       }
-      const round = asked, n = garden ? designs.length : kinds.length;
+      const mine = asked;
       for (let j = 0; j < n; j++) {
-        const i = (here + (j % 2 ? 1 : -1) * Math.ceil(j / 2) + n) % n;
-        const job = dress(i, garden ? piece : kinds[i], garden ? designs[i] : pattern, round);
+        const i = wrap(here + (j % 2 ? 1 : -1) * Math.ceil(j / 2));
+        const job = dress(i, garden ? piece : kinds[i], garden ? designs[i] : pattern, mine);
         if (!fresh) return;
-        await Promise.race([job, pause(first ? 60 : 90)]); if (round !== asked) return;
+        await Promise.race([job, pause(first ? 60 : 90)]); if (mine !== asked) return;
       }
     }
     function close() {
@@ -1037,28 +1030,38 @@ void main(){
     }
     stage.addEventListener('load', close, { capture: true, signal: end.signal });
     const seen = new MutationObserver(list => {
-      if (list.some(m => m.target === offer || [...m.addedNodes].some(n => n.tagName === 'IMG'))) follow();
+      const photo = list.some(m => [...m.addedNodes].some(n => n.tagName === 'IMG'));
+      if (photo || list.some(m => m.target === offer)) follow(!photo);
       else close();
     });
     seen.observe(stage, { childList: true, attributes: true, attributeFilter: ['class'] });
     if (offer) seen.observe(offer, { attributes: true, attributeFilter: ['hidden'] });
     function fit() {
+      if (busy && drawn) { refit = true; return; } // Not while somebody swipes.
       const r = section.getBoundingClientRect(), s = stage.getBoundingClientRect();
       const head = section.querySelector('.collection-heading').getBoundingClientRect(), side = head.right <= s.left || head.left >= s.right;
-      const high = r.height;
+      const card = section.querySelector('.collection-choices').getBoundingClientRect(), info = section.querySelector('.collection-info').getBoundingClientRect();
+      const high = r.height, x = s.left - r.left + (side && !garden ? r.width * .028 : 0), middle = x + s.width / 2, right = side && garden ? head.left - r.left - 5 : r.width + 200;
       canvas.style.height = high + 'px';
-      api.size({ width: r.width, height: high }, { x: s.left - r.left + (side && !garden ? r.width * .028 : 0), y: s.top - r.top, w: s.width, h: s.height }, {
-        left: side && !garden ? head.right - r.left + 4 : -200, right: side && garden ? head.left - r.left - 5 : r.width + 200,
-        top: side ? -200 : head.bottom - r.top - 16, bottom: head.bottom - r.top - 8
-      });
+      pace = round(garden && min(innerWidth, innerHeight) >= 600 ? min(middle - 103, r.width - middle - 103, right - middle - 103, .62 * s.width) : (side ? .435 : .43) * s.width);
+      track.style.setProperty('--pace', pace + 'px'); seat(goal);
+      api.size({ width: r.width, height: high }, { x, y: s.top - r.top, w: s.width, h: s.height }, {
+        left: side && !garden ? head.right - r.left + 4 : -200, right,
+        top: side ? -200 : head.bottom - r.top - 16, bottom: head.bottom - r.top - 8,
+        glass: side ? [card.left - r.left - 24, card.right - r.left + 24, card.top - r.top + 16, info.bottom - r.top + 24] : [card.left - r.left - 8, card.right - r.left + 8, card.top - r.top, high]
+      }, pace);
     }
     let resize = 0, visible = false;
     function watch() {
       if (navigator.connection?.saveData) return plain();
       const photo = calm.matches || paper.matches || waiting();
-      if (photo) section.classList.remove('is-live', 'is-photo', 'is-changing');
+      if (photo) section.classList.remove('is-live', 'is-photo', 'is-changing', 'is-late');
       else section.classList.toggle('is-photo', now().view === 'model');
-      api.look(!photo && visible && !document.hidden && !document.documentElement.classList.contains('sc-menu-open'));
+      drawn = shown && !photo && visible && !document.hidden && !document.documentElement.classList.contains('sc-menu-open'); api.look(drawn);
+      if (drawn || !met) return;
+      // Out of sight the line is where it was going, and the button is there.
+      if (run) goal = held(round(at));
+      hand = null; at = goal; speed = run = 0; leads = false; if (busy) rest();
     }
     const wide = new ResizeObserver(() => { cancelAnimationFrame(resize); resize = requestAnimationFrame(fit); });
     wide.observe(section); wide.observe(stage); wide.observe(section.querySelector('.collection-info')); fit();
@@ -1074,8 +1077,8 @@ void main(){
     on(document, 'visibilitychange', watch); on(calm, 'change', watch); on(paper, 'change', watch);
     if (navigator.connection?.addEventListener) on(navigator.connection, 'change', watch);
     watch();
-    // A hand slides the hangers or draws the line; a tap turns the garment; a mouse that passes brushes the cloth.
-    let held = null, over = null;
+    // The hand on the line. A finger that goes up or down scrolls the page, and the line goes on.
+    let over = null, trail = [];
     on(stage, 'click', () => {
       if (!section.classList.contains('is-live') || !stage.classList.contains('is-enlarged')) return;
       // A close-up can start halfway down the page. Leave space for the returning strip too.
@@ -1083,21 +1086,58 @@ void main(){
       const safe = max(128, (bar?.offsetHeight || 0) + 56);
       if (rect.top < safe) scrollBy({ top: rect.top - safe, behavior: 'instant' });
     });
-    on(stage, 'pointermove', e => { if (e.pointerType !== 'mouse' || !shown) return; const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (over) api.touch(x, y, x - over[0], y - over[1]); over = [x, y]; }); on(stage, 'pointerleave', () => { over = null; });
-    const step = by => { if (garden) { select.selectedIndex = (select.selectedIndex + by + designs.length) % designs.length; select.dispatchEvent(new Event('change')); } else buttons[(kinds.indexOf(now().piece) + by + kinds.length) % kinds.length].click(); };
-    on(stage, 'pointerdown', e => { if (shown && section.classList.contains('is-live') && e.button === 0 && !e.target.closest('button')) held = { id: e.pointerId, x: e.clientX, y: e.clientY, last: e.clientX }; });
-    on(window, 'pointermove', e => { if (!held || e.pointerId !== held.id) return; api.push(clamp(e.clientX - held.last, -30, 30)); held.last = e.clientX; });
-    on(window, 'pointerup', e => {
-      if (!held || e.pointerId !== held.id) return; const dx = e.clientX - held.x, dy = e.clientY - held.y; held = null;
-      if (abs(dx) > 34 && abs(dx) > abs(dy) * 1.2) step(dx < 0 ? 1 : -1); else if (hypot(dx, dy) < 9) { if (!flip.hidden) flip.click(); else api.push(26); }
+    on(stage, 'pointermove', e => { if (e.pointerType !== 'mouse' || !shown || hand) return; const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (over) api.touch(x, y, x - over[0], y - over[1]); over = [x, y]; }); on(stage, 'pointerleave', () => { over = null; });
+    on(track, 'pointerdown', e => {
+      if (!shown || !met || !e.isPrimary || e.button) return;
+      const mouse = e.pointerType === 'mouse';
+      if (moving()) { begin(); if (!garden) seat(held(round(at))); }
+      hand = { id: e.pointerId, mouse, x: e.clientX, y: e.clientY, at, to: at, from: track.scrollLeft, goal: run ? null : goal, t: e.timeStamp };
+      moved = abs(speed) > .8; trail = [[e.timeStamp, e.clientX]]; run = speed = 0;
+      if (mouse) track.style.cursor = 'grabbing';
     });
-    on(window, 'pointercancel', () => { held = null; });
+    function drag(x, y, t) {
+      if (!hand) return;
+      const dx = x - hand.x, dy = y - hand.y;
+      if (!hand.side && max(abs(dx), abs(dy)) > (hand.mouse ? 4 : 9)) hand.side = abs(dx) > abs(dy) || track.scrollLeft !== hand.from ? 'x' : 'y';
+      if (hand.side === 'y' && !hand.mouse) return drop(t);
+      if (!hand.side && abs(dx) < abs(dy)) return;
+      const to = hand.at - dx / pace, past = to - held(to);
+      hand.to = past ? held(to) + sign(past) * 2.3 * (1 - 1 / (abs(past) * .24 + 1)) : to; // The ends give way like rubber.
+      if (hand.side) moved = true;
+      trail.push([t, x]); while (t - trail[0][0] > 90) trail.shift();
+      begin();
+    }
+    function drop(t) {
+      if (!hand) return;
+      const h = hand, [t0, x0] = trail[0], [t1, x1] = trail.at(-1); hand = null; at = h.to; lifted = t1; track.style.cursor = '';
+      if (h.side !== 'x' && at === goal && !busy) return;
+      speed = t - t1 < 60 && t1 > t0 ? clamp((x0 - x1) / max(t1 - t0, 8) * 1000 / pace, -12, 12) * (held(at) === at ? 1 : .3) : 0;
+      if (h.side !== 'x') return glide(h.goal !== null && t - h.t < 350 ? h.goal : round(at)); // A tap lets it go on, a longer hold stops it.
+      const quick = abs(speed) * pace > 280;
+      if (!h.mouse && quick && track.scrollLeft !== h.from) { run = 1; rests = 0; last = -1; return begin(); }
+      const v = speed, to = round(at + v * .2); glide(quick && to === round(h.at) ? to + sign(v) : to);
+    }
+    on(window, 'pointermove', e => { if (hand && e.pointerId === hand.id) { if (hand.mouse && !(e.buttons & 1)) drop(e.timeStamp); else drag(e.clientX, e.clientY, e.timeStamp); } });
+    on(window, 'pointerup', e => { if (hand && e.pointerId === hand.id) drop(e.timeStamp); });
+    on(window, 'pointercancel', e => { if (hand && e.pointerId === hand.id && !hand.touch) drop(e.timeStamp); }); // The browser scrolls the track now; a finger still tells where it is.
+    on(track, 'touchstart', () => { if (hand) hand.touch = true; });
+    track.addEventListener('mousedown', e => { if (!e.button) e.preventDefault(); }, { signal: end.signal }); // It takes no focus and selects no words.
+    on(track, 'touchmove', e => { const f = e.targetTouches[0]; if (e.touches.length > 1) drop(e.timeStamp); else if (f) drag(f.clientX, f.clientY, e.timeStamp); });
+    for (const k of ['touchend', 'touchcancel']) on(track, k, e => drop(e.timeStamp));
+    on(track, 'wheel', e => { if (met && abs(e.deltaX) > abs(e.deltaY) && !run && !hand) { off = track.scrollLeft / pace - at; whole = round(off); offV = 0; run = 2; rests = 0; last = -1; begin(); } });
+    on(track, 'click', e => { // A tap turns the piece in the middle, or brings the one beside it.
+      if (moved) { moved = false; return; }
+      const r = track.getBoundingClientRect(), near = held(round(at)), i = stage.classList.contains('is-enlarged') ? near : held(near + round((e.clientX - r.left - r.width / 2) / pace));
+      if (i !== near) choose(wrap(i)); else if (!flip.hidden) flip.click(); else api.push(22);
+    });
+    // Nobody buys what he does not see: until the named piece is the nearest, the button does nothing.
+    offer?.addEventListener('click', e => { if (section.classList.contains('is-changing')) { e.preventDefault(); e.stopPropagation(); } }, { capture: true, signal: end.signal });
     section.wardrobe = api;
   }
   if (navigator.connection?.saveData) return;
-  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=5' });
+  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=7' });
   if (catalog) new IntersectionObserver(l => catalog.classList.toggle('is-near', l.at(-1).isIntersecting), { rootMargin: '1500px' }).observe(catalog);
-  sheet.onload = () => document.querySelectorAll('.store-page .collection').forEach(section => {
+  sheet.onload = () => sheet.sheet.cssRules.length && document.querySelectorAll('.store-page .collection').forEach((section, i) => setTimeout(() => { // Without its styles a canvas would push the page apart.
     const pending = new AbortController();
     let close = section.contains(document.querySelector(':target'));
     const start = () => {
@@ -1110,6 +1150,6 @@ void main(){
     const near = new IntersectionObserver(l => { close = l.at(-1).isIntersecting; start(); }, { rootMargin: round(innerHeight / 3) + 'px' });
     for (const q of [calm, paper]) q.addEventListener('change', start, { signal: pending.signal });
     near.observe(section); start();
-  });
+  }, i * 60));
   document.head.append(sheet);
 })();
