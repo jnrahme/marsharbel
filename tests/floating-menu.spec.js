@@ -16,7 +16,8 @@ const here = url => ['127.0.0.1', 'localhost'].includes(new URL(url).hostname);
 const isWide = page => page.evaluate(() => document.documentElement.classList.contains('sc-menu-wide'));
 const box = page => page.locator('.topbar > .nav');
 const button = page => page.locator('.sc-menu-btn');
-const place = (page, name) => page.locator(`.sc-menu-place[href*="${name}"]`);
+/* The word "Prayer" leads to the library of the language (/fr/prieres), so its place is known by the search for a prayer in its list. */
+const place = (page, name) => page.locator(name === 'prayer' ? '.nav-group:has(a[href$="#find-a-prayer"]) > .sc-menu-place' : `.sc-menu-place[href*="${name}"]`);
 const listOf = (page, name) => page.locator(`.links > :has(> .sc-menu-place[href*="${name}"]) > .nav-sub`);
 const frame = page => page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
 
@@ -120,7 +121,7 @@ for (const code of LANGUAGES) {
     for (const item of items) {
       const word = item.locator('.sc-menu-place').or(item.and(page.locator('a'))).first();
       await seen(word);
-      order.push(await word.evaluate(e => e.pathname));
+      order.push(await word.evaluate(e => e.parentElement.querySelector('a[href$="#find-a-prayer"]') && e.matches('.nav-parent') ? '/prayer' : e.pathname));
       const list = item.locator('.nav-sub');
       if (!await list.count()) continue;
       await expect(word).toHaveRole(wide ? 'link' : 'button');
@@ -231,14 +232,14 @@ for (const route of ['/history', '/ar/novena', '/mysteries/glorious-1', '/ru/sto
     expect(await page.evaluate(() => [scrollY, document.documentElement.scrollHeight]), 'the page behind stands still').toEqual(spot);
     /* Tab goes round inside. */
     const stops = [];
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; i < 70; i++) {
       await page.keyboard.press('Tab');
       const stop = await page.evaluate(() => { const a = document.activeElement; a.dataset.stop ||= Math.random(); return { id: a.dataset.stop, inside: !!a.closest('.topbar > .nav') }; });
       expect(stop.inside, 'the keyboard stays inside').toBe(true);
       if (stops.includes(stop.id)) break;
       stops.push(stop.id);
     }
-    expect(stops.length, 'and comes round').toBeLessThan(60);
+    expect(stops.length, 'and comes round').toBeLessThan(70);
     await button(page).focus();
     await page.keyboard.press('Shift+Tab');
     expect(await page.evaluate(() => !!document.activeElement.closest('.sc-menu-sheet')), 'backwards too').toBe(true);
@@ -615,9 +616,10 @@ test('the photographs are asked for when the menu is first opened', async ({ pag
   expect(asked, 'not before').toEqual([]);
   await openMenu(page);
   await page.waitForTimeout(1200);
-  const wide = await isWide(page), first = [...asked];
-  expect(first.length).toBe(ORDER.length);
-  expect(first.every(path => path.endsWith('-round.webp') !== wide), 'only the copies of this size').toBe(true);
+  const wide = await isWide(page), first = [...asked], doors = first.filter(path => /\/(library|angels)\.webp$/.test(path)); /* The library and the angel: tests/ways.spec.js. */
+  expect(doors.length, 'the two doors').toBe(await page.locator('.sc-menu-door').evaluateAll(all => all.filter(a => a.getClientRects().length).length));
+  expect(first.length - doors.length).toBe(ORDER.length);
+  expect(first.every(path => doors.includes(path) || path.endsWith('-round.webp') !== wide), 'only the copies of this size').toBe(true);
   for (const path of first) expect(fs.statSync(`.${path}`).size, path).toBeLessThan(90_000);
   const shown = page.locator(wide ? '.sc-menu-tall' : '.sc-menu-face');
   expect(await shown.evaluateAll(all => all.length > 0 && all.every(i => i.complete && i.naturalWidth > 0 && i.alt === ''))).toBe(true);

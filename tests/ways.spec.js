@@ -26,6 +26,7 @@ test.beforeEach(async ({ context, baseURL }, info) => {
     gl.drawArrays = function (...args) { if (this.canvas.isConnected && this.canvas.closest?.('.way-door')) window.drawn++; return draw.apply(this, args); };
   });
 });
+const shown = img => img.evaluate(i => i.complete && i.naturalWidth > 0 && /\/media\/ways\//.test(i.currentSrc));
 const near = page => page.evaluate(() => document.querySelector('.home-ways').scrollIntoView({ block: 'center', behavior: 'instant' }));
 
 test('the two doors stand directly under the opening of every homepage, large, and each picture is the link', async ({ page }, info) => {
@@ -99,6 +100,7 @@ test('on a computer the list names both first, and the pictures stand below it w
     await page.goto(path, { waitUntil: 'load' });
     await page.locator('.sc-menu-btn').click();
     await page.waitForTimeout(700);
+    if (path === '/news') await expect(page.locator('.sc-menu-doors')).toBeVisible({ visible: height > 749 });
     for (const place of await page.locator('.nav-group > .sc-menu-place').all()) {
       await place.focus();
       const clash = await page.evaluate(() => {
@@ -109,7 +111,6 @@ test('on a computer the list names both first, and the pictures stand below it w
       });
       expect(clash, `${path} ${width}`).toBe('');
     }
-    if (path === '/news' && height > 749) await expect(page.locator('.sc-menu-doors')).toBeVisible();
   }
 });
 
@@ -124,6 +125,7 @@ test('nothing of the moving picture is loaded before the page is there and a doo
   await near(page);
   await expect.poll(() => asked.length, { timeout: 30000 }).toBeGreaterThan(0);
   // The same page, opened far below the doors: nobody asks for them.
+  await page.goto('about:blank');
   asked.length = 0;
   await page.goto('/#follow-us', { waitUntil: 'load' });
   await page.waitForTimeout(3500);
@@ -157,7 +159,7 @@ for (const [name, prepare] of [
   await expect(page.locator(`${doors} .way-live`)).toHaveCount(0);
   for (const picture of await page.locator(`${doors} img`).all()) {
     await picture.scrollIntoViewIfNeeded();
-    await expect.poll(() => picture.evaluate(i => i.complete && i.naturalWidth)).toBeGreaterThan(400);
+    await expect.poll(() => shown(picture)).toBe(true);
   }
 });
 
@@ -183,7 +185,7 @@ test('the angel stands directly under the mountain and before the finder, and un
     const door = page.locator('.way-near > .way-door');
     await expect(door).toHaveCount(1);
     await door.scrollIntoViewIfNeeded();
-    await expect.poll(() => door.locator('img').evaluate(i => i.complete && i.naturalWidth)).toBeGreaterThan(400);
+    await expect.poll(() => shown(door.locator('img'))).toBe(true);
     const goal = await door.evaluate(a => a.pathname);
     await door.click();
     await page.waitForURL(url => url.pathname === goal);
@@ -225,13 +227,14 @@ test('every name can be read on its picture, and enlarged letters stay inside', 
       await page.evaluate(size => { document.documentElement.style.setProperty('font-size', `${size}%`, 'important'); return document.fonts.ready; }, letters);
       for (const door of await page.locator(part).all()) {
         await door.scrollIntoViewIfNeeded();
-        await expect.poll(() => door.locator('img').evaluate(i => i.complete && i.naturalWidth)).toBeGreaterThan(400);
+        await expect.poll(() => shown(door.locator('img'))).toBe(true);
         const texts = await door.locator('h2, .way-note, .launch-english-qualifier').all();
         for (const text of texts) {
           const fits = await text.evaluate(el => { const box = el.closest('.way-door').getBoundingClientRect(), area = document.createRange(); area.selectNodeContents(el); return [...area.getClientRects()].every(r => r.left >= box.left && r.right <= box.right + 1 && r.bottom <= box.bottom); });
           expect(fits, `${path} ${width} ${letters}%`).toBe(true);
-          const [ink, size] = await text.evaluate(el => { const s = getComputedStyle(el); el.style.setProperty('color', 'transparent', 'important'); el.style.setProperty('text-shadow', 'none', 'important'); return [s.color.match(/\d+/g).slice(0, 3).map(Number), parseFloat(s.fontSize)]; });
-          await text.scrollIntoViewIfNeeded();
+          const [ink, size] = await text.evaluate(el => { const s = getComputedStyle(el), found = [s.color.match(/\d+/g).slice(0, 3).map(Number), parseFloat(s.fontSize)]; el.style.setProperty('color', 'transparent', 'important'); el.style.setProperty('text-shadow', 'none', 'important'); return found; });
+          await text.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' })); // Away from the bar at the top.
+          await page.waitForTimeout(150);
           const behind = await brightest(await text.screenshot());
           expect((light(ink) + .05) / (light(behind) + .05), `${path} ${width} ${letters}% ${size}px`).toBeGreaterThanOrEqual(size >= 24 ? 3 : 4.5);
         }
