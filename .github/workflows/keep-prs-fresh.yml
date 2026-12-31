@@ -1,0 +1,77 @@
+name: Keep agent PRs fresh
+
+# When stage moves: merge it into the agent's own open PRs (never a rebase or a
+# force-push), rebuild their derived files, start their checks, and name any of
+# those PRs that has been red on one check for more than 6 hours. It never
+# merges a PR. A scratch/keep-fresh-* branch stands in for stage for proofs.
+# The hourly schedule starts only once this file is on the default branch.
+
+on:
+  push:
+    branches:
+      - stage
+      - 'scratch/keep-fresh-*'
+  schedule:
+    - cron: '41 * * * *'
+
+permissions:
+  contents: write
+  pull-requests: read
+  checks: read
+  actions: write
+
+concurrency:
+  group: keep-prs-fresh-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  OWN_EMAIL: agent@instinct.com
+  BASE: ${{ github.event_name == 'schedule' && 'stage' || github.ref_name }}
+
+jobs:
+  sync:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout the base branch with full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+
+      - name: Install Python dependencies (pip)
+        run: python3 -m pip install -r scripts/qa/requirements.txt
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 20
+
+      - name: Merge the base into the agent's open PRs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          git config user.name "marsharbel-autosync"
+          git config user.email "autosync@users.noreply.github.com"
+          AUTOSYNC_BASE="$BASE" AUTOSYNC_OWN_EMAIL="$OWN_EMAIL" AUTOSYNC_DISPATCH=1 \
+            bash scripts/ci/autosync_open_prs.sh | tee -a "$GITHUB_STEP_SUMMARY"
+
+  red-flags:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout the base branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.BASE }}
+
+      - name: Name PRs red on one check for too long
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # A scratch proof flags at once; stage waits 6 hours.
+          RED_HOURS: ${{ env.BASE == 'stage' && '6' || '0' }}
+          SKIP_PR: '^(947|939|578|579|559|806|1018|1155|1390|1448|1469|1475|1476)$'
+        run: python3 scripts/ci/red_too_long.py
