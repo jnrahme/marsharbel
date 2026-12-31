@@ -96,6 +96,26 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
     await end();
   });
 
+  test('from afar his robe is the same silk and no pole: it grows wider towards us, no fold is straight, and it moves', async ({}, info) => {
+    const { page, errors, end } = await open(info, PHONE), look = (place, time) => page.evaluate(([place, time]) => { // the cloth in four rows between the edge of the window and his foot, forty points in each
+      const canvas = document.querySelector('.angel-view canvas'), c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }); canvas.scene.hold(0, time, place); const { W, H, foot } = canvas.scene.state; c.width = W; c.height = H; g.drawImage(canvas, 0, 0);
+      return [.2, .36, .52, .68].map(part => {
+        const d = g.getImageData(0, Math.round(foot.top * W / canvas.clientWidth * part), W, 1).data, silk = [[]]; // the largest green piece: a green spark beside him does not count
+        for (let x = 0; x < W; x++) if (d[x * 4 + 1] > 20 && d[x * 4 + 1] > d[x * 4] * 1.45 && d[x * 4 + 1] > d[x * 4 + 2] * 1.35) { if (x - silk.at(-1).at(-1) > 8) silk.push([]); silk.at(-1).push(x); }
+        const [piece] = silk.sort((p, q) => q.length - p.length), a = piece[0], b = piece.at(-1);
+        return { wide: b - a, light: Array.from({ length: 40 }, (_, i) => { const k = 4 * Math.round(a + (b - a) * (i + .5) / 40); return d[k] * .3 + d[k + 1] * .59 + d[k + 2] * .11; }) };
+      });
+    }, [place, time]);
+    const mean = v => v.reduce((a, b) => a + b) / v.length, alike = (a, b) => { const A = mean(a), B = mean(b), sum = f => a.reduce((n, _, i) => n + f(a[i] - A, b[i] - B), 0); return sum((x, y) => x * y) / Math.sqrt(sum(x => x * x) * sum((_, y) => y * y)); };
+    const near = mean((await look(.8, 9)).flatMap(row => row.light));
+    for (const place of [.64, .66]) for (const time of [9, 40]) {
+      const where = `at ${place}, ${time} s`, now = await look(place, time), later = await look(place, time + 2), all = now.flatMap(row => row.light), then = later.flatMap(row => row.light);
+      expect(now[0].wide / now[3].wide, `${where}: it comes down from above us`).toBeGreaterThan(1.05); expect(alike(now[0].light, now[3].light), `${where}: its folds go their own way`).toBeLessThan(.95);
+      expect(all.filter((v, i) => Math.abs(v - then[i]) > 5).length / all.length, `${where}: it moves`).toBeGreaterThan(.1); expect(mean(all) / near, `${where}: the same dark silk as near him`).toBeLessThan(1.3);
+    }
+    expect(errors).toEqual([]); await end();
+  });
+
   test('the live picture begins where the still picture ends, in windows of every shape', async ({}, info) => {
     test.setTimeout(120_000);
     for (const [width, height] of [[390, 844], [320, 568], [360, 640], [768, 1024], [820, 1180], [1366, 768], [1920, 950], [1024, 900]]) {
