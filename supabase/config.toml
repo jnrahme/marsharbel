@@ -15,3 +15,7 @@ verify_jwt = false
 [functions.unsubscribe-prayer]
 # Opened from email links and one-click unsubscribe, which carry no sign-in; the signed token is the check.
 verify_jwt = false
+
+[functions.confirm-subscription]
+# Opened from the confirmation email link, which carries no sign-in; the signed token is the check.
+verify_jwt = false
