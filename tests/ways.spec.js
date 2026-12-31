@@ -153,6 +153,23 @@ test('the doors live, the stop button holds them, and they go on', async ({ page
   await expect.poll(drawn, { timeout: 30000 }).toBeGreaterThan(held + 5);
 });
 
+test('a phone is turned while the doors live, are stopped or rest behind the menu: no picture is pulled out of shape', async ({ page }, info) => {
+  const { width, height } = info.project.use.viewport;
+  await page.goto('/', { waitUntil: 'load' });
+  await near(page);
+  await page.waitForFunction(selector => document.querySelectorAll(`${selector} canvas`).length === 2, doors, { timeout: 60000 });
+  const worst = () => page.evaluate(selector => new Promise(go => requestAnimationFrame(() => requestAnimationFrame(() => go(Math.max(...[...document.querySelectorAll(`${selector} canvas`)].map(c => Math.abs(c.width / c.height / (c.clientWidth / c.clientHeight) - 1))))))), doors);
+  const turned = async how => { for (const [w, h] of [[height, width], [width, height], [width, height - 90], [width, height]]) { await page.setViewportSize({ width: w, height: h }); await page.waitForFunction(w => innerWidth === w, w); expect(await worst(), `${how}, ${w}x${h}`).toBeLessThan(.02); } };
+  await turned('alive');
+  await page.locator('.sc-motion').evaluate(b => b.click());
+  const held = await page.evaluate(() => window.drawn);
+  await turned('stopped');
+  expect(await page.evaluate(() => window.drawn) - held, 'each new shape is drawn, and nothing more').toBeLessThanOrEqual(24);
+  await page.locator('.sc-motion').evaluate(b => b.click());
+  await page.evaluate(() => document.documentElement.classList.add('sc-menu-open'));
+  await turned('behind the menu');
+});
+
 // The numbers are the milliseconds between two pictures. The scene stands still here: only the test counts.
 test('a page that stands still for a moment keeps the fine picture; a phone that is really slow gets a lighter one, and at last a still one', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'the same on every size');
@@ -169,6 +186,9 @@ test('a page that stands still for a moment keeps the fine picture; a phone that
   expect(await story([14, 16.7, 50], [14, 16.7, 50], [140, 16.7, 50]), 'one picture quick, one slow').toEqual([1, 0, 0]);
   expect(await story([14, 60], [14, 30], [14, 30], [140, 20]), 'lighter pictures help').toEqual([1, 2, 1, 1]);
   expect(await story([14, 250], [14, 250], [14, 250]), 'nothing helps: the finished picture').toEqual([1, 2, 'still']);
+  // Whatever made the page busy may end slowly. That looks like a slow phone, but it does not stay so.
+  expect(await story([14, 45], [14, 38], [14, 32], [14 * 21, 16.7], [14 * 21, 16.7], [14 * 21, 16.7]), 'busy, and slowly quiet again: the fine picture returns').toEqual([1, 2, 2, 1, 0, 0]);
+  expect(await story([14, 45], [14, 35], [14, 28], [14 * 21, 16.7], [14, 35], [14, 28], [14 * 80, 16.7], [14, 16.7]), 'a slow phone that seemed quiet for a while is asked more rarely').toEqual([1, 2, 2, 1, 2, 2, 2, 1]);
 });
 
 for (const [name, prepare] of [
@@ -307,6 +327,65 @@ test('the libraries without the mountain: both doors are low and side by side, a
       const down = await first(), gone = await page.addStyleTag({ content: '.way-near { display: none !important; }' });
       expect(down - await first() - pair, `${where}: the first prayer moves down by the doors and a little air, by nothing else`).toBeLessThanOrEqual(20);
       await gone.evaluate(e => e.remove());
+    }
+  }
+});
+
+// Where a point of a picture stands in its door. It fills its place (object-fit: cover) and is held at `object-position`.
+const spots = (page, selector) => page.locator(selector).evaluateAll(all => all.map(door => {
+  const box = e => { const { left, right, top, bottom } = e.getBoundingClientRect(); return { left, right, top, bottom }; };
+  const img = door.querySelector('img'), at = box(img), style = getComputedStyle(img), high = at.bottom - at.top, wide = at.right - at.left, size = Math.max(wide / img.naturalWidth, high / img.naturalHeight), [x, y] = style.objectPosition.split(' ').map(v => parseFloat(v) / 100);
+  const name = door.querySelector('.way-name'), range = document.createRange(); range.selectNodeContents(name.querySelector('h2'));
+  return { door: box(door), name: box(name), words: box(range), go: box(door.querySelector('.way-go')), lines: new Set([...range.getClientRects()].map(r => Math.round(r.top))).size,
+    left: at.left + (wide - img.naturalWidth * size) * x, top: at.top + (high - img.naturalHeight * size) * y, across: img.naturalWidth * size, down: img.naturalHeight * size };
+}));
+
+test('in a wide window the names leave the pictures free: the well, the toes, and the arrow beside the sandal', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sizes are set inside the test');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [width, height] of [[600, 900], [820, 1180], [1366, 768], [1920, 1080]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/prayer-library', { waitUntil: 'load' });
+    await page.locator('.way-near img').scrollIntoViewIfNeeded();
+    await expect.poll(() => shown(page.locator('.way-near img'))).toBe(true);
+    await page.evaluate(() => document.fonts.ready);
+    const [angel] = await spots(page, '.way-near > .way-door');
+    expect(angel.lines, `${width}: Praying with / the Angels`).toBe(2);
+    expect(angel.go.left - angel.words.right, `${width}: the arrow belongs to the name`).toBeLessThan(70);
+    expect(angel.left + angel.across * .349 - angel.go.right, `${width}: the arrow stands beside the sandal, not on it`).toBeGreaterThan(4);
+    for (const path of ['/de/gebete', '/ar/prayer-library']) {
+      await page.goto(path, { waitUntil: 'load' });
+      for (const img of await page.locator('.way-near img').all()) { await img.scrollIntoViewIfNeeded(); await expect.poll(() => shown(img)).toBe(true); }
+      await page.evaluate(() => document.fonts.ready);
+      const [mountain, foot] = await spots(page, '.way-near > .way-door');
+      expect(mountain.words.top - (mountain.top + mountain.down * .787), `${path} ${width}: the well with its stones stands above the name`).toBeGreaterThan(0);
+      expect(mountain.top + mountain.down * .72, `${path} ${width}: and the caves above the well are there`).toBeGreaterThan(mountain.door.top + 40);
+      expect(foot.words.top - (foot.top + foot.down * .8), `${path} ${width}: his toes stand above the name`).toBeGreaterThan(0);
+    }
+  }
+});
+
+test('a link into the finder shows its heading and the first prayer, not the lower half of a door', async ({ page }) => {
+  for (const path of ['/prayer-library', '/ar/prayer-library']) {
+    await page.goto(`${path}#find-a-prayer`, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    const at = () => page.evaluate(() => { const y = e => e.getBoundingClientRect(); return [Math.max(...[...document.querySelectorAll('.way-near > .way-door')].map(d => y(d).bottom)), y(document.querySelector('#find-a-prayer > h2')).top, y(document.querySelector('.prayer-finder-card h3')).bottom - innerHeight].map(Math.round); });
+    await expect.poll(async () => { const [door, name, card] = await at(); return door <= 0 && name >= 60 && name < 200 && card < 0; }, { message: `${path}: ${await at()}` }).toBe(true);
+  }
+});
+
+test('whoever comes with the Tab key sees the whole frame of a door', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [path, selector] of [['/', '.home-ways > .way-door'], ['/prayer-library', '.way-near > .way-door'], ['/fr/prieres', '.way-near > .way-door']]) {
+    await page.goto(path, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    for (const door of await page.locator(selector).all()) {
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+      // The link before it has the focus; then one press.
+      await door.evaluate(e => { const all = [...document.querySelectorAll('a[href], button, input, select, summary, [tabindex="0"]')].filter(x => x.checkVisibility() && !x.disabled); all[all.indexOf(e) - 1].focus({ preventScroll: true }); });
+      await page.keyboard.press('Tab');
+      await expect(door, path).toBeFocused();
+      await expect.poll(() => door.evaluate(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e), edge = parseFloat(s.outlineOffset) + parseFloat(s.outlineWidth); return edge >= 14 && r.top - edge >= 0 && r.bottom + edge <= innerHeight; }), path).toBe(true);
     }
   }
 });

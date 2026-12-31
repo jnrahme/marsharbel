@@ -52,6 +52,7 @@ void main(){
     float n=float(i),a=h2(vec2(n,3.1)),b=h2(vec2(n,8.7)),up=fract(uT*(.045+.035*b)+a);vec2 q=(p-vec2(.4463+(a-.5)*.46+.02*sin(uT*(.5+b)+n*2.),.765-.17*up))*A;
     c+=vec3(1.,.74,.34)*uGold*exp(-dot(q,q)*9e4)*rise(0.,.12,up)*rise(1.,.5,up)*(.75+.25*sin(uT*3.+n*1.9));
   }
+  c/=mix(1.,max(1.,c.r),pool);c.g=min(c.g,c.r*mix(9.,.92,pool)); // The brightest lines of the water stay gold: no lemon, no green.
   o=vec4(c+(h2(gl_FragCoord.xy)-.5)/255.,1.);
 }`;
 
@@ -129,7 +130,7 @@ void main(){
 
   const SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
   let turn = 0, last = 0, until = 0, moved = 0, from = scrollY, speed = 0, line = Promise.resolve();
-  let level = 0, count = 0, sum = 0, slow = 0, sure = false, good = 0, nap = 20; // Slow pictures: fewer points; where that wins no time the phone only saves its battery, and the fine picture returns.
+  let level = 0, count = 0, sum = 0, slow = 0, sure = false, good = 0, nap = 20, back = false; // Slow pictures: fewer points; where that wins no time the phone only saves its battery, and the fine picture returns.
 
   async function build(d) {
     if (d.over || still()) return void (d.asked = false);
@@ -163,15 +164,15 @@ void main(){
   }
   const still = () => calm.matches || bare(), may = () => !document.hidden && !still() && !root.classList.contains('sc-menu-open'), here = () => all.filter(d => d.ready && d.seen);
   function judge(gap) { // The time of fourteen pictures. A page that stands still for a moment counts as 60 ms: that says nothing about the phone.
-    if (sure) return; sum += min(gap, 60); if (++count < 14) return; const mean = sum / count; sum = count = 0;
+    if (sure && !level) return; sum += min(gap, 60); if (++count < 14) return; const mean = sum / count; sum = count = 0;
     if (slow) { if (mean > .86 * slow && mean < 42) { level--; sure = true; } slow = 0; if (sure) return; }
-    if (mean < 25) { if (level && ++good > nap) { good = 0; nap *= 4; level--; } return; } // One that was only busy gets its fine picture back after some seconds, and later asks more rarely.
-    good = 0; if (level < 2) { slow = mean; level++; } else if (mean > 42) all.forEach(end); else sure = true;
+    if (mean < 25) { if (level && ++good > nap) { good = 0; level--; back = true; sure = false; } return; } // One that was only busy gets its fine picture back after some seconds; where that was too early it asks more rarely.
+    good = 0; if (sure) return; if (level < 2) { if (back) nap *= 4; back = false; slow = mean; level++; } else if (mean > 42) all.forEach(end); else sure = true;
   }
   function frame(now) {
     turn = 0; const mine = may() ? here() : []; if (!mine.length || now > until) { last = 0; speed = 0; return; }
     turn = requestAnimationFrame(frame); const idle = now - moved > 1500; if (idle && last && now - last < 30) return; // While nobody moves, half the pictures are enough.
-    const gap = last ? now - last : 16.7, dt = min(.05, gap / 1000), v = (scrollY - from) / max(dt, .004); if (last && !idle) judge(gap); last = now; from = scrollY; if (abs(v) > 20) moved = now; speed += (v - speed) * (1 - exp(-dt / .09));
+    const gap = last ? now - last : 16.7, dt = min(.05, gap / 1000), v = (scrollY - from) / max(dt, .004); if (last && (!idle || level)) judge(idle ? gap / 2 : gap); last = now; from = scrollY; if (abs(v) > 20) moved = now; speed += (v - speed) * (1 - exp(-dt / .09));
     const pull = max(-1, min(1, speed / 1700));
     for (const d of mine) { // The silk is heavy: it stays behind when the page starts and swings through when it stops.
       d.push += (46 * (pull - d.swing) - 6.2 * d.push) * dt; d.swing += d.push * dt; d.time += dt * (1 + .9 * min(1, abs(speed) / 1500)); draw(d, dt);
@@ -179,7 +180,8 @@ void main(){
   }
   function wake() { until = performance.now() + 45000; if (!turn && may() && here().length) { from = scrollY; turn = requestAnimationFrame(frame); } }
   /* Stop: the finished picture, and nothing more until somebody wants it to live again. */
-  function halt() { cancelAnimationFrame(turn); turn = last = 0; all.forEach(d => { if (bare()) return end(d); d.full = 1; d.wave = 1.1; d.swing = d.push = 0; if (d.ready && d.canvas.isConnected) draw(d, 0); }); }
+  function halt() { cancelAnimationFrame(turn); turn = last = 0; all.forEach(d => { if (bare()) return end(d); d.full = 1; d.wave = 1.1; d.swing = d.push = 0; }); keep(); }
+  function keep() { all.forEach(d => { if (d.ready && d.canvas.isConnected) draw(d, 0); }); }
   function end(d) {
     if (d.over) return; d.over = true; d.ready = false; d.canvas?.remove(); const { gl } = d; if (!gl || gl.isContextLost()) return;
     d.tex.forEach(t => gl.deleteTexture(t)); if (d.prog) gl.deleteProgram(d.prog); gl.getExtension('WEBGL_lose_context')?.loseContext();
@@ -190,6 +192,7 @@ void main(){
   const of = x => all.find(d => d.el === x.target), sees = (margin, does) => { const eye = new IntersectionObserver(list => list.forEach(x => { const d = of(x); if (d) does(d, x.isIntersecting); }), { rootMargin: margin }); all.forEach(d => eye.observe(d.el)); };
   sees('100% 0px', (d, on) => { d.near = on; ask(d); });
   sees('-2% 0px', (d, on) => { d.seen = on; if (!on) d.full = 0; wake(); });
+  const shape = new ResizeObserver(keep); all.forEach(d => shape.observe(d.view)); // A phone is turned while the pictures rest or are stopped: they are drawn again in the new shape, and rest on.
   ['scroll', 'resize', 'pointermove', 'touchstart'].forEach(n => addEventListener(n, wake, { passive: true })); document.addEventListener('visibilitychange', wake);
   new MutationObserver(wake).observe(root, { attributes: true, attributeFilter: ['class'] });
   const change = () => { if (still()) halt(); else { all.forEach(ask); wake(); } }; [calm, plain, net].forEach(x => x?.addEventListener?.('change', change));
