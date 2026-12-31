@@ -133,6 +133,7 @@ class LocaleMirrorPolicy(unittest.TestCase):
         original = strip(ROOT, library, english)
         self.assertEqual(hashlib.sha256(original).hexdigest(),
                          '7d254097441b64f766487589681e774fae5ca76238dec06775e7564785261f40')
+        # The Arabic page without the twelve entries that wait for a native reader (docs/arabic-library-sources.md).
         from i18n.ways import strip as without_ways  # The menu and the door to the angels have published words only. Everything else waits.
         self.assertEqual(hashlib.sha256(without_ways((ROOT / 'ar' / library).read_bytes())).hexdigest(),
                          'ab072d1916e87e9c40b7a059e141335464a37700a412632df2976bee42d558e3')
