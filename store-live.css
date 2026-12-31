@@ -1,8 +1,8 @@
-/* Brought by store-wardrobe.js with the live clothes. */
+/* store-wardrobe.js brings this file. */
 .collection-live { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; opacity: 0; }
 .is-live .collection-live { opacity: 1; transition: opacity .5s; }
 .is-live::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(var(--from, #0000), #0000 40px calc(100% - 28px), var(--to, #ead3b6)); }
-.collection-track { position: absolute; inset: 0; visibility: hidden; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
+.collection-track { position: absolute; inset: 0; visibility: hidden; touch-action: pan-y pinch-zoom; }
 .is-live .collection-track { visibility: visible !important; cursor: grab; }
 .is-changing .collection-offer button { opacity: .4; }
 #clothing.is-live { --soft: #2b3743; background: linear-gradient(#291c13 70%, #ead3b6); }

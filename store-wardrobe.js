@@ -882,7 +882,7 @@ void main(){
     // The rail has two ends; the washing line goes round and round.
     const n = garden ? designs.length : kinds.length, track = document.createElement('div');
     let at = 0, shownAt = 0, speed = 0, lifted = 0, goal = 0, soft = 0, idle = 0, hand = null, run = 0, pace = 150, named = 0, leads = false, moved = false, refit = false, busy = false, drawn = false, patience = 0;
-    track.className = 'collection-track'; track.tabIndex = -1; track.setAttribute('aria-hidden', 'true');
+    track.className = 'collection-track'; track.style.webkitTapHighlightColor = '#0000'; track.tabIndex = -1; track.setAttribute('aria-hidden', 'true');
     const wrap = i => (i % n + n) % n, held = i => garden ? i : clamp(i, 0, n - 1), moving = () => hand || at !== goal;
     const glide = to => { goal = held(to); run = soft = 0; begin(); };
     const begin = () => { busy = true; api.wake(.3); };
