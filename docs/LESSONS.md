@@ -589,6 +589,10 @@ The first promotion compared against an October 2 base, so 16 pages already live
 
 Git quoted an accented filename, so its reported name ended with a quote and the new-page check missed the HTML suffix. Use NUL-delimited names and test real additions and renames with Git quoting enabled.
 
+## 2026-12-30 — Returning from a clothing sheet
+
+On a direct link to a clothing section, Chromium focused the original button when the sheet closed, then moved focus to the page and scrolled back to the section heading. Returning to a garment link could also replace a later selection. Check the focused control, scroll position, piece, design and side after fragment navigation finishes. Exercise both Escape and Back, including with reduced motion.
+
 ## Living scenes (2026-12-29)
 
 - Firefox drew no stand under the clothes and thin lines around the plants, while Chromium and WebKit were right. Its card leaves a shader early for good: a picture that is asked for after a `discard` or an early `return` has no size, and a program whose shadow pass left early drew nothing. Ask for every picture first, and give a shader one way through.
@@ -625,6 +629,7 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - The page grows no wider than 1180 px, however large the letters are. A column in per cent of it becomes the edge again on wide screens with letters of 20 px. There, too, the title gives way (`--wall`).
 - After a resize in one page wait for two animation frames before measuring: Chromium counts the rules of the new width only from the next picture on.
 - Chromium on GitHub's Linux rounds every letter to whole pixels. The titles passed on the Mac and failed there, although no phone rounds. A test of line breaks starts its browser with `--font-render-hinting=none`.
+- The same rounding pushed the button "Try again" below its words in the tote at 320 px; two pixels were left. To find such a place at home, add `* { letter-spacing: .4px !important }` to the page: about what the rounding adds. If the layout breaks, give it more room; do not loosen the test.
 
 
 ## The angel page in eleven languages (2026-12-29)
@@ -660,6 +665,11 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - `round()` with `lh` is accepted by Safari 16.4 and worked out as nothing: the captions of the gallery had no height. `@supports` cannot tell; ask for something younger (`text-wrap: balance`).
 - One look behind (`(?<=…)`) in a script and Safari before 16.4 refuses the whole file. `querySelector(':has(…)')` stops a script in Firefox before 121.
 - Whoever moves rules from `vigil.css` to `styles.css` for the first paint keeps them in `vigil.css` for browsers that cannot read the new place (`forced-colors` before Safari 16, `:has()` before Firefox 121).
+- A value with `var()` in it is accepted when it is read and fails only when it is worked out, so an earlier plain line does not help: `background: color-mix(in srgb, var(--tab) 68%, transparent)` left dark words without a ground on a dark wall (Chrome before 111, Safari before 16.2). The plain value is the rule, `color-mix()` stands in `@supports`.
+- What moves from `@media` to `@container` keeps a line in `@supports not (container-type: inline-size)` for iOS 15. Beside every `svh` without `var()` stands the same line in `vh`: on Android 6 the tote was 0 by 0 and nobody could check out.
+- Chrome 115 to 120 can lose the whole tab when a named colour (`transition: --ink .4s`) is on its way while a script sets the same name elsewhere. Chrome 120 still does. The strip therefore animates its real `color`, never the name; the rooms keep the named colours where `scripting` is known (`--turn` in `store.css`). The crash reports in `~/Library/Logs/DiagnosticReports` name the function; `--js-flags=--expose-gc` with `gc()` in a loop makes it happen every time.
+- Reading the code found all of these; pretended old browsers had shown none. Look at a real one: the Intel builds of Chromium 106, 109 and 115 from the Playwright download run under Rosetta (`executablePath`, with the Playwright version of their time); macOS 27 refuses their Apple builds.
+
 - Reading the code found all of these; pretended old browsers had shown none. Look at a real one: the Intel builds of Chromium 106, 109 and 115 from the Playwright download run under Rosetta (`executablePath`, with the Playwright version of their time); macOS 27 refuses their Apple builds. WebKit 1837 (nests) and 1792 (does not) from the same place run as they are (`pw_run.sh`).
 
 - A scene with less motion is drawn once, so it must be drawn when everything stands. Just after a window has turned, `offsetTop` of an element placed in container units (`cqh`) still tells the old place for a frame or two, and the picture stayed 173 px beside the still one. `prayer-room.js` draws again a tenth of a second later.
@@ -670,6 +680,12 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - Rule: after every change to `styles.css` run `python3 -m unittest test_design_parity` in `scripts/qa`. It takes a second.
 - Rule: a new scene gets its own marked part (`room:start` to `room:end`, `paper:start` to `paper:end`) with its own colors, functions and pictures in `check_design_parity.py`, and a test that breaks each rule on purpose. Do not widen the rules of the block that happens to be nearby.
 - `!important` counted as another value and slipped through the rule about hidden links. The guard now reads values without it.
+
+## Focus that nobody asked for (2026-12-30)
+
+- A dialog that closes gives the focus back by itself to whatever had it when it opened. The store then focused the button of an earlier sheet, although the present one had come by its address. Nobody saw it until the page began to follow the focus: in Safari it jumped several screens back. Rule: remember who opened something together with its address, use it only at that address, forget it after closing. Whoever adds a scroll to a focus tries every way in and out, also a direct link after an earlier sheet.
+- On the way back in the history Chrome shows the place of the address for some pictures before a script restores the old one. Restore it in the first frame, not when the closing movement is over; with less motion the browser moves the page once more after `popstate`, so the later correction stays, too.
+- Weigh files the way the test does: `gzipSync(file)` without a level is 20 to 60 bytes more than level 9.
 
 ## What the independent check of the angel page found (2026-12-30)
 
@@ -711,3 +727,11 @@ Git quoted an accented filename, so its reported name ended with a quote and the
 - Back from a search result skipped the photo because a fresh history visit used the reload shortcut. Check the type of navigation first. A shared link can clear focus on either side of the history event. Check that closing the photo restores a visible card after the browser finishes visiting the fragment.
 - At 200% text a long caption left a two-pixel photo on a small phone. Keep room for the image and controls, allow the caption to scroll by keyboard and touch, and reset its position when the photo changes.
 - A delayed scroll to a shared photo moved the grid between pressing and releasing a different photo. Arabic also lacked fragment IDs because the sharing script returned before assigning them. Resolve gallery links as soon as the cards are ready, even without sharing labels. Hold a real pointer down across the former delay in both languages.
+
+## 2026-12-29 — One page for each piece of the store
+
+- A first version moved the cart out of `store.js` so product pages could share it, while another branch was replacing that cart. Look at the open branches before splitting a shared file. A link to the piece in the store needed none of it.
+- All tests passed while the menu of the new pages was ivory on ivory. A new page class is not in the list of light pages in `styles.css`. Measure the contrast of the header on every new kind of page, and look at the first screen.
+- A mock set on one page does not cover a second tab. Put shop mocks on the browser context, so that no test can reach the real shop.
+- A new folder of public pages is invisible to the checks until `public_html_files` in `scripts/i18n/catalog.py` names it, and `apply_seo_tags.py` gives its pages the default picture unless it knows them. Run the SEO check and the tagger as soon as the first page exists.
+- Every new public page needs all required languages or an English-only release that Joey has approved and that is on record in `locales/english-first-saint-books.json`. That `/store` is English does not cover new pages below it. Ask before building, and never write the approval yourself.
