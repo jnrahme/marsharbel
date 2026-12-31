@@ -22,8 +22,11 @@ const way = page => page.evaluate(() => document.querySelector('.angel').classLi
 // Where the page stands once it rests, and the place the scene shows there: read in one moment, however slow the machine is.
 const rested = (page, before = null) => page.evaluate(async before => { const { scene } = document.querySelector('.angel-view canvas'); for (let still = 0, y = scrollY, p = -1, i = 0; i < 900 && (still < 4 || y === before && i < 60); i++) { await new Promise(go => requestAnimationFrame(go)); still = scrollY === y && scene.state.place === p ? still + 1 : 0; y = scrollY; p = scene.state.place; } return [scrollY, scene.state.place]; }, before);
 const jump = (page, y) => page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y);
-// Everything that jumps while the page opens, with its old and its new place.
-const noted = page => page.addInitScript(() => { window.shifts = []; const box = r => [r.x, r.y, r.width, r.height].map(Math.round).join(' '); new PerformanceObserver(list => { for (const e of list.getEntries()) if (e.value > .002) shifts.push(`${e.value.toFixed(3)}: ${e.sources.map(s => `${s.node?.nodeName} .${s.node?.className ?? ''} from ${box(s.previousRect)} to ${box(s.currentRect)}`).join(', ')}`); }).observe({ type: 'layout-shift', buffered: true }); });
+// Everything that jumps while the page opens, with its old and its new place; and what stands in its first picture. The page says that by itself: who asks it earlier (also the recorder of these tests does) makes the browser reckon a page whose stylesheets have not come, and then the browser returns to another place.
+const noted = page => page.addInitScript(() => { window.shifts = []; const box = r => [r.x, r.y, r.width, r.height].map(Math.round).join(' '); new PerformanceObserver(list => { for (const e of list.getEntries()) if (e.value > .002) shifts.push(`${e.value.toFixed(3)}: ${e.sources.map(s => `${s.node?.nodeName} .${s.node?.className ?? ''} from ${box(s.previousRect)} to ${box(s.currentRect)}`).join(', ')}`); }).observe({ type: 'layout-shift', buffered: true });
+  window.middle = () => { const r = document.querySelectorAll('[data-eye]')[2].getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, innerHeight / 2)?.closest('[data-eye]')?.textContent.trim().slice(0, 60) || 'nothing'; }; // The words in the middle of the window: in wide windows they stand beside him.
+  new PerformanceObserver((_, eye) => { eye.disconnect(); console.log(`first picture ${JSON.stringify({ words: middle(), y: scrollY, as: document.querySelector('main').className, way: getComputedStyle(document.querySelector('.angel-open')).marginBlockEnd })}`); }).observe({ type: 'paint', buffered: true }); });
+const opens = async (page, address = '') => { const first = page.waitForEvent('console', { predicate: m => m.text().startsWith('first picture'), timeout: 30_000 }); await page.evaluate(address => { setTimeout(() => address ? location.assign(address) : location.reload(), 400); }, address); return JSON.parse((await first).text().slice(14)); };
 const only = (info, name = 'laptop') => test.skip(info.project.name !== name, `runs once, on ${name}`);
 
 test('every word stands as it is written in the catalog, and every Psalm names its source', async ({ page }, info) => {
@@ -204,33 +207,29 @@ test('the place on the way is the place of the page: down, up, after a jump, wit
 });
 
 for (const how of ['the script comes late', 'everything comes as usual']) test(`a page opened again among the prayers shows the same words in its first picture, and nothing shifts: ${how}`, async ({ page }) => {
-  const late = how === 'the script comes late'; if (late) await page.route('**/*.woff2', r => r.abort()); // Where a request is held here, the browser keeps nothing: the letters would come later than on a real second visit.
-  await noted(page);
-  await paper(page); await page.goto(ROUTE); await live(page); const far = await way(page), third = '[data-eye] >> nth=2';
-  // The words in the middle of the window: in wide windows they stand beside him.
-  const words = () => page.evaluate(() => { const r = document.querySelectorAll('[data-eye]')[2].getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, innerHeight / 2)?.closest('[data-eye]')?.textContent.trim().slice(0, 60) || 'nothing'; });
-  expect(far).toBeGreaterThan(1000); await page.locator(third).evaluate(e => { const r = e.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' }); }); await page.waitForTimeout(600); const before = await words(), y = await page.evaluate(() => scrollY); expect(before).not.toBe('nothing'); expect(y).toBeGreaterThan(far);
+  const late = how === 'the script comes late'; // Where a request is held here, the browser keeps nothing, and the letters would come later than on a real second visit. So this page has only letters that the device knows.
+  if (late) await page.route(/\/styles\.css/, async r => { const answer = await r.fetch(); await r.fulfill({ response: answer, body: (await answer.text()).replace(/@font-face\s*\{[^}]*\}/g, '') }); });
+  await noted(page); await paper(page); await page.goto(ROUTE); await live(page); const far = await way(page), words = () => page.evaluate(() => middle());
+  expect(far).toBeGreaterThan(1000); await page.locator('[data-eye] >> nth=2').evaluate(e => { const r = e.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' }); }); await page.waitForTimeout(600); const before = await words(), y = await page.evaluate(() => scrollY); expect(before).not.toBe('nothing'); expect(y).toBeGreaterThan(far);
   let go = () => {}; if (late) { const held = new Promise(open => { go = open; }); await page.route('**/angel-start.js*', async r => { await held; await r.continue(); }); }
-  // Nothing is asked before the first picture: a question makes the browser reckon the half page, and that counts as a shift.
-  await page.reload({ waitUntil: 'commit' }); await expect.poll(() => page.evaluate(() => performance.getEntriesByType('paint').length)).toBeGreaterThan(0); await expect.poll(words, 'also without its script the page has its full length and stands where it stood').toBe(before); expect(await page.evaluate(() => scrollY)).toBeCloseTo(y, -1);
+  const first = await opens(page); expect(first.words, 'also without its script the page has its full length and stands where it stood').toBe(before); expect(first.y).toBeCloseTo(y, -1); if (late) expect(first.as, 'its script has not come yet').toBe('angel is-way');
   go(); await live(page); await page.waitForTimeout(400); expect(await words()).toBe(before); expect(await page.evaluate(() => scrollY)).toBeCloseTo(y, -1); expect(await page.evaluate(() => shifts), 'what shifted').toEqual([]);
 });
 
 // The page decides that before its first layout, not when its scripts have come. Its picture changes from the Earth to his foot, but nothing jumps.
-for (const how of ['the movement was stopped', 'data are saved', 'no card can draw it']) test(`where nothing moves the page is short from the beginning, and nothing shifts: ${how}`, async ({ page }) => {
+for (const how of ['the movement was stopped', 'data are saved', 'no card can draw it']) test(`where nothing moves the page is short from the beginning, and nothing shifts: ${how}`, async ({ page, baseURL }) => {
   await noted(page); await page.addInitScript(how => {
     if (/stopped/.test(how)) localStorage.setItem('scStill', '1'); if (/card/.test(how)) delete window.WebGL2RenderingContext;
     if (/saved/.test(how)) { const net = new EventTarget(); net.saveData = true; Object.defineProperty(navigator, 'connection', { configurable: true, value: net }); }
   }, how);
   let free, held; await page.route('**/angel-start.js*', async r => { await held; await r.continue(); });
-  const opens = async (where, y, go) => {
-    held = new Promise(open => { free = open; }); await go(); await expect.poll(() => page.evaluate(() => performance.getEntriesByType('paint').length)).toBeGreaterThan(0);
-    await expect(page.locator('.angel'), `${where}: before its script has come`).toHaveClass('angel is-there'); expect(await way(page), where).toBe(0); free();
+  const short = async (where, y, address) => {
+    held = new Promise(open => { free = open; }); const first = await opens(page, address); expect(first.as, `${where}: before its script has come`).toBe('angel is-there'); expect(parseFloat(first.way), where).toBeLessThan(100); expect(first.y, where).toBeCloseTo(y, -1); free();
     await expect.poll(() => shown(page), where).toEqual([expect.stringMatching(/^angel-whole-/), true]); await page.waitForTimeout(700); expect(await page.evaluate(() => scrollY), where).toBeCloseTo(y, -1); expect(await page.evaluate(() => shifts), `${where}: what shifted`).toEqual([]);
   };
-  await opens('opened', 0, () => page.goto(ROUTE, { waitUntil: 'commit' }));
+  await short('opened', 0, new URL(ROUTE, baseURL).href);
   await page.locator('[data-eye] >> nth=3').evaluate(e => { const r = e.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' }); }); await page.waitForTimeout(600); const y = await page.evaluate(() => scrollY); expect(y).toBeGreaterThan(300);
-  await opens('opened again among the prayers', y, () => page.reload({ waitUntil: 'commit' }));
+  await short('opened again among the prayers', y);
 });
 
 test('nothing of the way plays by itself, and wherever the finger rests everything goes on living', async ({ page }) => {
