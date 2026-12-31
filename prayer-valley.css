@@ -150,7 +150,7 @@
   }
   .pv-cave:is(:focus,:hover,:active,.lit) i { opacity: 1; outline: 1px solid #f9dd9a; border-radius: 50%; }
   .pv-cave:is(:focus,:hover,:active,.lit) span { opacity: 1 !important; background: #130e09; box-shadow: 0 0 .5em .25em #130e09; }
-  .pv-bless-btn:focus-visible, .pv-cave:focus-visible { outline: 2px solid #f9dd9a; }
+  .pv-bless-btn:focus-visible, .pv-cave:focus-visible, .pv-head .share-trigger:focus-visible { outline: 2px solid #f9dd9a; }
   .pv-pool {
     width: calc(var(--rimw) * var(--W) * .80);
     height: calc(var(--rimh) * var(--H) * .55);

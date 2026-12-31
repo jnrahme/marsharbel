@@ -1248,6 +1248,27 @@ test('each extra lamp names its doorway on focus, hover and press', async ({ pag
   }
 });
 
+// The shared frame is made for ivory paper: dark brown. On the dark band of the mountain it could not be seen (2.6 to 1).
+test('the frame of the keyboard focus is bright on the dark mountain', async ({ page }) => {
+  for (const [width, height] of [[390, 844], [640, 360], [1366, 768]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(route);
+    await page.locator('.pv-bless-btn').evaluate(button => { button.hidden = false; });
+    await page.keyboard.press('Tab'); // From here on the browser shows where the keyboard stands.
+    for (const name of ['.pv-head .share-trigger', '.pv-cave', '.pv-bless-btn']) {
+      const thing = page.locator(name).first();
+      await thing.focus();
+      const contrast = await thing.evaluate(e => {
+        const { outlineStyle, outlineWidth, outlineColor } = getComputedStyle(e);
+        const light = colour => colour.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+        if (!e.matches(':focus-visible') || outlineStyle === 'none' || parseFloat(outlineWidth) < 2) return 0;
+        return (light(outlineColor.match(/[\d.]+/g).slice(0, 3).map(Number)) + .05) / (light([23, 22, 28]) + .05);
+      });
+      expect(contrast, `${name} at ${width}`).toBeGreaterThan(4.5);
+    }
+  }
+});
+
 test('each cave points to its own prayer in the selected language', async ({ page }) => {
   const intentions = [
     ['For the sick', 'المرضى', 'the-sick'], ['Healing', 'الشفاء', 'healing'], ['Anxiety', 'القلق', 'anxiety'],
