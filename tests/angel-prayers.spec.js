@@ -342,8 +342,8 @@ test('without a network the picture stays when the phone is turned, and a stop b
   await page.unroute('**/angel-wide-*'); await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(200); await page.setViewportSize({ width: 844, height: 390 }); await expect.poll(async () => (await state(page)).side).toBe('wide');
   // The robe is still on its way when somebody asks for calm; later they let it move again, in the middle of the prayers.
   let go, came; const wait = new Promise(r => { go = r; }), asked = new Promise(r => { came = r; }); await page.setViewportSize({ width: 390, height: 844 }); await page.route('**/angel-tall-robe.webp', async r => { came(); await wait; await r.continue(); }); await page.goto(ROUTE); await asked; await page.waitForTimeout(200);
-  await page.emulateMedia({ reducedMotion: 'reduce' }); await expect(view(page)).toHaveClass(/is-whole/); go(); await page.waitForTimeout(300); await page.emulateMedia({ reducedMotion: 'no-preference' }); await live(page);
-  await expect.poll(async () => (await state(page)).side).toBe('tall'); s = await state(page); expect(s.place, 'he stands before the reader, no journey begins').toBe(1); expect(await page.evaluate(() => scrollY)).toBeCloseTo(await way(page), -1); expect(faults).toEqual([]);
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await expect(view(page)).toHaveClass(/is-whole/); await expect(view(page), 'no Earth stands before his still picture').not.toHaveClass(/is-live/); go(); await page.waitForTimeout(300); await page.emulateMedia({ reducedMotion: 'no-preference' }); await live(page);
+  await expect.poll(async () => (await state(page)).side).toBe('tall'); s = await state(page); expect(s.place, 'he stands before the reader, no journey begins').toBe(1); expect(await way(page)).toBeGreaterThan(1000); await expect.poll(async () => Math.abs(await page.evaluate(() => scrollY) - await way(page))).toBeLessThan(5); expect(faults).toEqual([]);
 });
 
 test('the Earth does not reappear after a live scene loses its graphics context', async ({ page }) => {

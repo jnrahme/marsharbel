@@ -39,7 +39,7 @@ float dots(vec2 q,float n,float pass,float often,float size){ // Stars and dust 
   q.y+=(uWay.y+uT*.012)*pass;q*=n;vec2 i=floor(q),f=(fract(q)-.5-.66*(vec2(h2(i),h2(i+31.7))-.5))*uShape.y*uFit.w/n;float w=h2(i+5.1),on=max(0.,w-1.+often)/often;
   return on*on*(.62+.38*sin(uT*(.7+1.9*w)+6.2832*h2(i+9.7)))*exp(-dot(f,f)/size);
 }
-float dust(vec2 q,vec2 X,vec2 Y,float n){ // The Moon looks alike at every size: its own craters return smaller, each patch from another place, without the large shadows.
+float dust(vec2 q,vec2 X,vec2 Y,float n){ // its own craters, smaller, each patch from another place
   float k=exp2(n),r=0.,all=0.;q=q*k*10.+n*.37;
   for(int i=0;i<4;i++){vec2 c=floor(q)+vec2(i&1,i/2),f=q-c,w=1.-abs(f);w.x*=w.y;w.x*=w.x;w.x*=w.x;f=f*.1+vec2(.52,.62)+vec2(.1,.17)*vec2(h2(c+n*7.),h2(c+n*7.+31.7));all+=w.x;r+=w.x*textureGrad(uMoon,f,X*k*.5,Y*k*.5).g/max(.12,textureLod(uMoon,f,4.5).g);}
   return r*r/all/all;
@@ -80,10 +80,10 @@ void place(vec2 t){
     c+=vec3(1.,.985,.93)*(beam*(k.b*(.035+.26*c)+(1.-k.b)*.42*beam)+w.g*(1.-k.b)*.08*swell)*(1.-foot); // beams
     c+=vec3(.36,.62,.44)*textureLod(uRobe,clamp(vec2(p.x,p.y/uForm.x),0.,1.),5.6).a*rise(uForm.x,uForm.x*.8,p.y)*.022*(.7+.3*breath)*uGlow;
   }
-  float own=max(foot*max(step(.029,p.x),step(.655,p.y)),mix(uWay.z,exp(-dot(z*z,vec2(20.,70.))*(1.-uWay.z)),k.b)); // his foot (beside the small toe the mask holds a bit of ground); his ground spreads out from under it, as his light does
+  float own=max(foot*max(step(.029,p.x),step(.655,p.y)),mix(uWay.z,exp(-dot(z*z,vec2(20.,70.))*(1.-uWay.z)),k.b)); // his foot, and his ground, which spreads from under it
   vec2 at=sway(r);float dx=(sway(r+e).x-sway(r-e).x)/(2.*e.x),turn=(sway(r+e.yx).x-at.x)/e.x;r-=at;
   if(r.y<0.)r.x+=.10*uLight.w*(exp(r.y*2.)-1.);vec4 cloth=textureGrad(uRobe,clamp(vec2(r.x,r.y/uForm.x),0.,1.),X,Y/uForm.x);
-  if(uLight.w>0.){float back=(tall?1.125:1.435)-r.x;cloth=mix(cloth,textureGrad(uRobe,clamp(vec2(back,r.y/uForm.x),0.,1.),X,Y/uForm.x)*step(0.,back),(tall?rise(.915,.945,r.x):rise(.945,.975,r.x))*uLight.w);} // from afar one sees its other side, too: joined where both hems are equally low
+  if(uLight.w>0.){float back=(tall?1.125:1.435)-r.x;cloth=mix(cloth,textureGrad(uRobe,clamp(vec2(back,r.y/uForm.x),0.,1.),X,Y/uForm.x)*step(0.,back),(tall?rise(.915,.945,r.x):rise(.945,.975,r.x))*uLight.w);} // from afar it closes with its other side
   float a=cloth.a*step(r.y,uForm.x-.002)*step(0.,r.x);
   vec3 m=cloth.rgb/max(cloth.a,.004)*min(1.,cloth.a*4.);m*=m;float bright=dot(m,vec3(.3,.59,.11)),ridge=rise(.03,.42,bright),fd=fold(r),low=r.y/uForm.y;
   m*=1.+clamp(-dx*1.5+turn*1.2,-.45,.55); // a fold that turns to us catches the light
@@ -221,8 +221,8 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   };
   first.addEventListener('load', show);
   const whole = () => { if (view.classList.contains('is-live')) first.style.opacity = 0; way.still(); show(); };
-  // Stop: the way closes, and he stands still before the reader.
-  const halt = () => { cancelAnimationFrame(raf); raf = 0; if (over) return; way.open(false); place = 1; if (!ready || !side) return whole(); draw(); view.classList.add('is-live'); };
+  // Stop: the way closes, and he stands still before the reader, drawn or as the picture of the page.
+  const halt = () => { cancelAnimationFrame(raf); raf = 0; if (over) return; way.open(false); place = 1; if (!ready || !side) { view.classList.remove('is-live'); return whole(); } draw(); view.classList.add('is-live'); };
   function end(bye) {
     if (over) return; over = true; if (bye !== true) { way.open(false); whole(); } ready = false; cancelAnimationFrame(raf); raf = 0; off.abort(); eyes.disconnect(); ears.disconnect(); view.classList.remove('is-live');
     if (gl) { [...tex, ...sky, ...(leaf ? [leaf.t] : [])].forEach(t => gl.deleteTexture(t)); tex = []; if (leaf) gl.deleteFramebuffer(leaf.f); if (prog) gl.deleteProgram(prog); gl.getExtension('WEBGL_lose_context')?.loseContext(); canvas.width = canvas.height = 1; }
