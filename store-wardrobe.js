@@ -885,13 +885,13 @@ void main(){
     let was = {}, shown = false, met = false, inside = false, asked = 0, late = 0, gaps = 0;
     section.prepend(canvas);
 
-    // ---- The line. A finger or a mouse holds it one to one. Let go, the phone's own momentum carries it on: a track that nobody sees scrolls under the
-    // finger, and its steps are the steps of the line. Nothing writes to the track while it runs. A tap on a name, the entrance and a slow finger let the
-    // line glide by itself, from the place and with the speed it has. The rail has two ends; the washing line goes round and round.
+    // ---- The line. A finger or a mouse holds it one to one. Let go, it glides on from the place and with the speed it has to the next piece, a hard flick
+    // to the one after it, and stops there without going past. Only a trackpad scrolls a track that nobody sees, and its steps are the steps of the line:
+    // nothing writes to it while it runs. The rail has two ends; the washing line goes round and round.
     const n = garden ? designs.length : kinds.length, HOME = 20, track = document.createElement('div');
     let at = 0, shownAt = 0, speed = 0, lifted = 0, goal = 0, soft = 0, hand = null, run = 0, off = 0, offV = 0, whole = 0, last = 0, rests = 0, pace = 150, named = 0, leads = false, moved = false, refit = false, busy = false, drawn = false, patience = 0;
     track.className = 'collection-track'; track.tabIndex = -1; track.setAttribute('aria-hidden', 'true');
-    track.style.cssText = 'position:absolute;inset:0;visibility:hidden;display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent'; track.style.scrollSnapType = 'x mandatory';
+    track.style.cssText = 'position:absolute;inset:0;visibility:hidden;display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent'; track.style.scrollSnapType = 'x mandatory';
     for (let i = garden ? 2 * HOME : n - 1; i >= 0; i--) track.appendChild(document.createElement('i')).style.cssText = `flex:0 0 ${i ? 'var(--pace)' : '100%'};scroll-snap-align:start`;
     const wrap = i => (i % n + n) % n, held = i => garden ? i : clamp(i, 0, n - 1), moving = () => hand || run || at !== goal;
     const seat = to => { const x = (garden ? HOME : to) * pace; if (track.scrollLeft !== x) track.scrollLeft = x; };
@@ -908,11 +908,10 @@ void main(){
       else if (quiet) { if (run) goal = held(round(at)); at = goal; speed = run = 0; }
       else {
         // The picture in which the finger was lifted already has its last way in it, and only the rest of its time to go on.
-        const behind = run === 2 && off, most = max(.195, abs(at - before));
+        const behind = run && off, most = max(.195, abs(at - before));
         if (lifted) { dt = clamp((performance.now() - lifted) / 1000, .001, dt); lifted = 0; }
         if (run) {
-          if (run === 1) { off = raw - at - speed * dt; whole = round(off - sign(speed) * .3); offV = 0; run = 2; } // The first picture without the finger goes on with its speed.
-          else [off, offV] = settle(off, offV, whole, 8, dt); // What is not a whole place is made up on the way.
+          [off, offV] = settle(off, offV, whole, 8, dt); // What is not a whole place is made up on the way.
           at = raw - off;
         } else [at, speed] = settle(at, speed, goal, soft || 8.6 + .9 * abs(goal - at), dt);
         // Never more than the eye can follow from one picture to the next. What the phone is ahead is made up afterwards.
@@ -1112,9 +1111,8 @@ void main(){
       if (h.side !== 'x' && at === goal && !busy) return;
       speed = t - t1 < 60 && t1 > t0 ? clamp((x0 - x1) / max(t1 - t0, 8) * 1000 / pace, -12, 12) * (held(at) === at ? 1 : .3) : 0;
       if (h.side !== 'x') return glide(h.goal !== null && t - h.t < 350 ? h.goal : round(at)); // A tap lets it go on, a longer hold stops it.
-      const quick = abs(speed) * pace > 280;
-      if (!h.mouse && quick && track.scrollLeft !== h.from) { run = 1; rests = 0; last = -1; return begin(); }
-      const v = speed, to = round(at + v * .2); glide(quick && to === round(h.at) ? to + sign(v) : to);
+      const v = speed; glide(abs(v) * pace > 280 ? v > 0 ? Math.ceil(at + v * .02 - .12) : floor(at + v * .02 + .12) : round(at)); // A quick one goes on the way it was going.
+      const way = abs(goal - at); soft = clamp(abs(v) / max(way, .01), 10, 15); if (v * (goal - at) > 0) speed = sign(v) * min(abs(v), soft * way); // Quick enough to stop there, never past it.
     }
     on(window, 'pointermove', e => { if (hand && e.pointerId === hand.id) { if (hand.mouse && !(e.buttons & 1)) drop(e.timeStamp); else drag(e.clientX, e.clientY, e.timeStamp); } });
     on(window, 'pointerup', e => { if (hand && e.pointerId === hand.id) drop(e.timeStamp); });
@@ -1123,7 +1121,7 @@ void main(){
     track.addEventListener('mousedown', e => { if (!e.button) e.preventDefault(); }, { signal: end.signal }); // It takes no focus and selects no words.
     on(track, 'touchmove', e => { const f = e.targetTouches[0]; if (e.touches.length > 1) drop(e.timeStamp); else if (f) drag(f.clientX, f.clientY, e.timeStamp); });
     for (const k of ['touchend', 'touchcancel']) on(track, k, e => drop(e.timeStamp));
-    on(track, 'wheel', e => { if (met && abs(e.deltaX) > abs(e.deltaY) && !run && !hand) { off = track.scrollLeft / pace - at; whole = round(off); offV = 0; run = 2; rests = 0; last = -1; begin(); } });
+    on(track, 'wheel', e => { if (met && abs(e.deltaX) > abs(e.deltaY) && !run && !hand) { off = track.scrollLeft / pace - at; whole = round(off); offV = 0; run = 1; rests = 0; last = -1; begin(); } });
     on(track, 'click', e => { // A tap turns the piece in the middle, or brings the one beside it.
       if (moved) { moved = false; return; }
       const r = track.getBoundingClientRect(), near = held(round(at)), i = stage.classList.contains('is-enlarged') ? near : held(near + round((e.clientX - r.left - r.width / 2) / pace));
