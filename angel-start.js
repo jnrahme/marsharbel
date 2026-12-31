@@ -7,7 +7,7 @@
 
   /* The way from the Earth (0) to his foot (1): a tall stretch of the page, with the picture held behind it. The place depends on nothing but the scroll. The numbers: see there. */
   const PATH = [
-    [0, .43, 0, 1.02, -5.6, 90, .002, .002, 0, 0], [.05, .41, -.05, 1, -5.3, 90, .0025, .006, .08, 0], [.09, .375, -.17, .97, -5, 90, .003, .016, .8, 0], [.155, .30, -.75, .94, -4.5, 90, .004, .055, .9, .15], [.22, .22, -1.75, .89, -3.75, 90, .005, .11, .95, .3],
+    [0, .43, 0, 1.02, -5.6, 90, .002, .002, 0, 0], [.05, .41, -.05, 1, -5.3, 90, .0025, .006, 0, 0], [.09, .375, -.17, .97, -5, 90, .003, .016, .8, 0], [.155, .30, -.75, .94, -4.5, 90, .004, .055, .9, .15], [.22, .22, -1.75, .89, -3.75, 90, .005, .11, .95, .3],
     [.27, .145, -2.8, .81, -2.95, 90, .006, .17, .95, .45], [.33, .06, -3.7, .735, -2.05, 90, .008, .20, .9, .55], [.37, -.02, -4.2, .69, -1.5, 90, .018, .185, .85, .6], [.42, -.13, -4.6, .65, -.95, 90, .07, .14, .8, .7], [.48, -.35, -5, .61, -.35, 90, .17, .075, .7, .8], [.54, -.6, -5.4, .56, .55, 88, .22, .045, .7, .9], [.60, -.8, -6, .54, 1.75, 61, .17, .04, .7, .9],
     [.66, -.8, -6, .56, 3, 29, .13, .05, .7, .9], [.70, -.8, -6, .59, 3.7, 14, .13, .08, .6, .8], [.745, -.8, -6, .64, 4.3, 4, .17, .14, .5, .7], [.79, -.8, -6, .71, 4.8, 0, .24, .22, .4, .6], [.84, -.8, -6, .79, 5.3, 0, .3, .3, .3, .4], [.90, -.8, -6, .86, 5.7, 0, .3, .3, .2, .2], [1, -.8, -6, .73, 5.3, 0, .3, .3, 0, 0]];
   const shape = matchMedia('(min-aspect-ratio:5/4)');
@@ -27,7 +27,7 @@
     earth(p) { const [, y, k] = at(p), s = shape.matches, t = smooth(p / .19); return [s ? .62 + .04 * t : .5, s ? y + .07 * (1 - t) : y, exp(k)]; },
     still(on = true) { on = on && !gone; if (on !== stays) view.querySelectorAll('[data-whole]').forEach(s => { [s.media, s.dataset.whole] = [s.dataset.whole, s.media]; }); stays = on; whole(); },
     // What stands before the reader stays there; Play leads back to where Stop was pressed, else to his foot.
-    open(on) { if (on === !!far) return; const y = scrollY, was = far, p = way.place, s = main.style; if (!on && !y) { s.display = 'none'; main.offsetTop; } main.classList.toggle('is-way', on); size(); walk(); s.display = ''; if (!on) left = y < was ? p : 1; jump(!on ? max(0, y - was) : y > 2 ? y + far : left * far); walk(); },
+    open(on) { if (on === !!far) return; const y = scrollY, was = far, p = way.place, s = main.style; if (!on && y < was) { s.display = 'none'; main.offsetTop; } main.classList.toggle('is-way', on); size(); walk(); s.display = ''; if (!on) left = y < was ? p : 1; jump(!on ? max(0, y - was) : y > 2 ? y + far : left * far); walk(); },
     walk: () => walk()
   };
   const rest = () => { if (far && skip && !main.classList.contains('is-there')) late = max(0, min(2.2, (skip.getBoundingClientRect().bottom + scrollY + 16) / innerHeight - 1)); };
@@ -40,7 +40,7 @@
     const s = first.style, he = whole(), moves = far && p && !he, [x, y, k] = way.earth(min(p, .17)), [a, b] = way.earth(0); if (far) s.opacity = he && p <= .97 ? 0 : '';
     s.transformOrigin = moves ? '0 0' : ''; s.translate = moves ? `${(x - a) * rtl * view.clientWidth}px ${(y - b) * view.clientHeight}px` : ''; s.scale = moves ? k : '';
   };
-  first.addEventListener('load', () => { whole(); walk(); }); first.addEventListener('error', () => { if (stays) { gone = true; way.still(); } }); // Then the Earth stays.
+  first.addEventListener('load', () => { whole(); if (view.classList.contains('is-live')) first.style.opacity = 0; walk(); }); first.addEventListener('error', () => { if (stays) { gone = true; way.still(); } }); // Then the Earth stays.
   size(); if (!far) { main.classList.remove('is-way'); way.still(); } walk();
   addEventListener('scroll', () => { if (!far && scrollY > 2) left = 1; walk(); }, { passive: true });
   if (window.ResizeObserver) new ResizeObserver(walk).observe(open.firstElementChild); // Letters that come late or grow.

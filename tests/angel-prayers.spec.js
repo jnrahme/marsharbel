@@ -366,6 +366,47 @@ test('one missing picture never takes the journey away, and a missing first pict
   await page.route('**/angel-earth-*', r => r.fulfill({ status: 404, body: '' })); await page.goto('/404.html').catch(() => {}); await page.goto(ROUTE); await expect.poll(() => way(page), 'the prayers follow the title').toBe(0); await expect.poll(async () => await shown(page)).toEqual([expect.stringMatching(/^angel-whole-/), true]); await page.waitForTimeout(500); expect(faults).toEqual([]);
 });
 
+test('a picture that is lost once is asked for again, and the journey goes on; what never comes is no error on the page', async ({ page }, info) => {
+  only(info, 'phone'); test.setTimeout(120_000); const faults = []; page.on('pageerror', e => faults.push(e.message)); await paper(page);
+  for (const [name, lost] of [['tall-robe', 1], ['tall-kinds', 1], ['tall-glow', 1], ['tall-below', 1], ['moon', 1], ['earth-720', 2]]) { // The page itself asks for the first Earth, then the scene does.
+    let asked = 0; const cut = r => (++asked === lost ? r.abort() : r.continue().catch(() => {})), url = `**/angel-${name}.*`; await page.route(url, cut); await page.goto(ROUTE); await live(page);
+    await jump(page, await way(page) * .8); await expect.poll(async () => (await state(page)).place, name).toBeCloseTo(.8, 1); await expect(view(page), `${name} was lost once`).toHaveClass(/is-live/, { timeout: 15_000 }); expect((await state(page)).over, name).toBe(false); expect(asked, name).toBeGreaterThan(lost); await page.unroute(url, cut);
+  }
+  await page.route('**/angel-moon.*', r => r.fulfill({ status: 404, body: '' })); await page.goto(ROUTE); await expect.poll(() => way(page), { message: 'without the Moon there is no journey', timeout: 15_000 }).toBe(0); await page.waitForTimeout(300); expect(faults).toEqual([]);
+});
+
+// He was one foot. While one picture fades into the other, both must stand in one place. Every moment is noted in which both can be seen: the four edges of the living foot, and the box of the still picture.
+const both = page => page.addInitScript(() => { window.feet = []; const look = () => { requestAnimationFrame(look); const v = document.querySelector('.angel-view'), c = v?.querySelector('canvas'), img = v?.querySelector('img'); if (!v?.classList.contains('is-live') || !v.classList.contains('is-whole') || !c.scene?.state.foot || +getComputedStyle(c).opacity > .97 || !+getComputedStyle(img).opacity) return; const r = img.getBoundingClientRect(); const { left, right, top, sole } = c.scene.state.foot; feet.push([[left, right, top, sole], r.width / v.clientWidth, r.height / v.clientHeight]); }; requestAnimationFrame(look); });
+for (const how of ['the page is opened again among the prayers', 'one tap leads to the prayers before the scene lives']) test(`his still picture and the living one are one foot: ${how}`, async ({ page }) => {
+  await paper(page); await both(page); let go; const held = new Promise(open => { go = open; }), slow = () => page.route('**/angel-scene.js*', async r => { await held; await r.continue().catch(() => {}); });
+  if (/again/.test(how)) { await page.goto(ROUTE); await live(page); await page.locator('[data-eye] >> nth=3').evaluate(e => { const r = e.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' }); }); await page.waitForTimeout(600); await slow(); await page.reload({ waitUntil: 'commit' }); }
+  else { await slow(); await page.goto(ROUTE, { waitUntil: 'domcontentloaded' }); await page.locator('.angel-skip a').click(); }
+  await expect(view(page), 'he stands there as a still picture').toHaveClass(/is-whole/); go(); await live(page); await page.waitForTimeout(900);
+  const { seen, still } = await page.evaluate(() => { const { scene } = document.querySelector('.angel-view canvas'), seen = feet.slice(); scene.hold(0, 0); const { left, right, top, sole } = scene.state.foot; scene.free(); return { seen, still: [left, right, top, sole] }; });
+  expect(seen.length, 'one fades into the other').toBeGreaterThan(2); for (const [living, w, h] of seen) { for (const [i, edge] of ['left', 'right', 'top', 'sole'].entries()) expect(Math.abs(living[i] - still[i]), `${edge} of the living foot: ${living[i].toFixed(1)}, of the still one: ${still[i].toFixed(1)}`).toBeLessThan(2.5); expect(w, 'the still picture fills the window').toBeGreaterThan(.99); expect(h).toBeGreaterThan(.99); }
+  await expect.poll(() => page.evaluate(() => { const { scene } = document.querySelector('.angel-view canvas'); return Math.abs(scene.state.shown - scene.where()); }), 'then the eye goes on to the prayer').toBeLessThan(.02);
+});
+
+test('a still picture that comes while he already lives is not seen, and it is whole when it is needed', async ({ page }, info) => {
+  only(info, 'phone'); await paper(page); await both(page); let go, start; const held = new Promise(open => { go = open; }), later = new Promise(open => { start = open; });
+  await page.route('**/angel-whole-*', async r => { await held; await r.continue().catch(() => {}); }); await page.route('**/angel-tall-robe.*', async r => { await later; await r.continue().catch(() => {}); });
+  await page.goto(ROUTE); await live(page); await page.addStyleTag({ content: '.angel-view.is-live canvas { transition-duration: 4s !important; }' }); const asked = page.waitForRequest('**/angel-whole-*'); await page.locator('.angel-skip a').click(); await expect(view(page), 'his robe has not come yet').not.toHaveClass(/is-live/); await asked;
+  start(); await live(page); go(); await expect(view(page)).toHaveClass(/is-whole/); await page.waitForTimeout(500);
+  expect(await page.evaluate(() => feet), 'no second foot').toEqual([]);
+  await view(page).locator('canvas').dispatchEvent('webglcontextlost'); await expect(view(page)).not.toHaveClass(/is-live/); await expect(view(page).locator('img')).toHaveCSS('opacity', '1');
+  expect(await page.evaluate(() => { const v = document.querySelector('.angel-view'), r = v.querySelector('img').getBoundingClientRect(); return [r.width / v.clientWidth, r.height / v.clientHeight].map(n => n > .99); })).toEqual([true, true]);
+});
+
+test('a card that is lost on the way shifts nothing', async ({ page }, info) => {
+  only(info, 'phone'); await noted(page); await paper(page); await page.goto(ROUTE); await live(page); await jump(page, await way(page) * .3); await expect.poll(async () => (await state(page)).place).toBeCloseTo(.3, 2); await page.waitForTimeout(600); await page.evaluate(() => { shifts.length = 0; });
+  await view(page).locator('canvas').dispatchEvent('webglcontextlost'); await expect.poll(() => way(page)).toBe(0); await expect.poll(() => shown(page)).toEqual([expect.stringMatching(/^angel-whole-/), true]); await page.waitForTimeout(600); expect(await page.evaluate(() => scrollY)).toBe(0); await expect(page.locator('main h1')).toBeVisible(); expect(await page.evaluate(() => shifts), 'what shifted').toEqual([]);
+});
+
+test('whoever reads a prayer keeps his line when something above him grows, as large letters do that come late', async ({ page, browserName }, info) => {
+  only(info, 'phone'); test.skip(browserName === 'webkit', 'Safari holds no line, on no page'); await paper(page); await page.goto(ROUTE); await live(page); await page.locator('.angel-prayer >> nth=2').evaluate(e => e.scrollIntoView({ behavior: 'instant' })); await page.waitForTimeout(700);
+  const [before, after] = await page.evaluate(async () => { const all = document.querySelectorAll('.angel-prayer'), at = () => all[2].getBoundingClientRect().top, before = at(), box = document.createElement('div'); box.style.height = '120px'; all[0].before(box); await new Promise(go => setTimeout(go, 500)); return [before, at()]; }); expect(Math.abs(after - before)).toBeLessThan(2);
+});
+
 test('where the line breaks for good, the Earth stays behind the prayers and not the dark', async ({ page }, info) => {
   only(info, 'phone'); await paper(page); let broken = false; const kept = new Set(); await page.route('**/media/prayer/angel-*', r => { const url = r.request().url(); broken ||= /angel-moon/.test(url); if (!broken) kept.add(url); return kept.has(url) ? r.continue() : r.abort(); }); // What has come before lies in the browser's own memory.
   await page.goto(ROUTE); await expect.poll(() => broken, { timeout: 15_000 }).toBe(true); await expect.poll(() => way(page), 'without the Moon there is no journey').toBe(0);

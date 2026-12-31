@@ -66,7 +66,7 @@ vec3 way(vec2 t){
 }
 void place(vec2 t){
   vec2 p=uFit.xy+t*uFit.zw,r=p,e=vec2(.0016,0.),X=vec2(dFdx(p.x),0.),Y=vec2(0.,dFdy(p.y)),d=vec2((p.x-uHeart.x)*uShape.x,p.y-uHeart.y),z=p-vec2(uHeart.x+.05,uForm.w);
-  bool tall=uShape.x<1.;float born=rise(44.,14.,uFit.z),below=max(0.,p.y-1.),breath=.5+.5*sin(uT*.55),swell=(.78+.44*breath)*uGlow,beam=0.;
+  bool tall=uShape.x<1.;float born=rise(44.,24.,uFit.z),below=max(0.,p.y-1.),breath=.5+.5*sin(uT*.55),swell=(.78+.44*breath)*uGlow,beam=0.;
   vec3 k=textureGrad(uKinds,p,X,Y).rgb,w=vec3(0.),warm=vec3(1.,.965,.90),c=textureGrad(uBelow,p,X,Y).rgb;float foot=min(1.,(k.r+k.g)*1.6)*step(0.,p.x)*born;
   if(p.y>.97){vec2 g=vec2(1.-p.x,p.y-(tall?.235:.05));g.y=min(g.y,2.-g.y);c=mix(c,textureGrad(uBelow,g,X,Y).rgb,rise(.972,.996,p.y));}c*=c*max(step(0.,min(p.x,p.y)),k.b);
   if(uGlow>0.){ // a little light out of everything
@@ -111,12 +111,12 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     if (!g || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(g.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : g.RENDERER))) return false;
     gl = g; window.scMotion?.(); return true;
   }
-  // Pictures are laid on the card one by one, with a breath between them.
-  const picture = src => fetch(src).then(r => (r.ok ? r.blob() : Promise.reject(Error(src)))).then(b => createImageBitmap(b, { premultiplyAlpha: 'premultiply' }));
+  // Pictures are laid on the card one by one, with a breath between them. A lost one is asked for again.
+  const get = src => fetch(src).then(r => (r.ok ? r.blob() : Promise.reject(Error(src)))), picture = src => get(src).catch(() => rest(700).then(() => get(src))).then(b => createImageBitmap(b, { premultiplyAlpha: 'premultiply' }));
   const load = name => picture(`/media/prayer/angel-${name}.avif`).catch(() => picture(`/media/prayer/angel-${name}.webp`)), breath = () => new Promise(go => requestAnimationFrame(() => setTimeout(go, 0)));
   const shape = matchMedia('(min-aspect-ratio:5/4)'), sideOf = () => (shape.matches ? 'wide' : 'tall'), rest = ms => new Promise(go => setTimeout(go, ms));
   const NAMES = FRAG.match(/\bu[A-Z]\w*(?=[,;[])/g).filter((k, i, all) => all.indexOf(k) === i);
-  const settled = async () => { const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); while (!over && gl.getSyncParameter(f, gl.SYNC_STATUS) !== gl.SIGNALED) await rest(20); gl.deleteSync(f); }; // The card has done all its work: no question has to wait for it.
+  const settled = async () => { const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); while (!over && gl.getSyncParameter(f, gl.SYNC_STATUS) !== gl.SIGNALED) await rest(20); gl.deleteSync(f); }; // The card has done its work.
   async function build() {
     const fast = gl.getExtension('KHR_parallel_shader_compile'), p = gl.createProgram();
     for (const [type, text] of [[gl.VERTEX_SHADER, '#version 300 es\nout vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Position=vec4(s*2.-1.,0,1);s.y=1.-s.y;}'], [gl.FRAGMENT_SHADER, FRAG]]) { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(p, s); }
@@ -126,7 +126,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     if (over) return; if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error('program' + (window.__MARSHARBEL_QA__ ? gl.getShaderInfoLog(gl.getAttachedShaders(p)[1]) : ''));
     // Every question waits for the card's earlier work: ask before the pictures.
     for (const k of NAMES) at[k] = gl.getUniformLocation(p, k);
-    // A card finishes a program only with its first picture, and Safari's page waits for that. So all are drawn aside, and the first is a single point.
+    // The first picture finishes the program, and Safari waits for that: a single point, drawn aside.
     const points = [0, 1, 2, 3, 4, 5].map(i => paint(none(), i)); gl.useProgram(p); ['uBelow', 'uRobe', 'uKinds', 'uBeams', 'uEarth', 'uMoon'].forEach((k, i) => gl.uniform1i(at[k], i));
     sheet(1, 1); gl.viewport(0, 0, 1, 1); tex = points.slice(0, 4); sky = points.slice(4); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.flush(); await rest(240);
   }
@@ -177,7 +177,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     sheet(W, H); gl.viewport(0, 0, W, H); gl.useProgram(prog); [0, 1, 2, 3, 4, 5].forEach(i => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, [...tex, ...sky][i]); });
     // On the way he grows with the Moon under him.
     lie = fit(shown); const mid = (f.foot[0] + f.foot[1]) / 2, x = (mid - lie[0]) / lie[2], end = (f.sole - lie[1]) / lie[3];
-    const [q, , , y, moon, tilt, top, foot, light, glow] = way.at(place, end), [ex, ey, k] = way.earth(place), s = exp(moon - 5.3), low = (f.sole - f.horizon) / lie[3] * s, sink = max(0, tilt) * Math.PI / 180 + Math.atan(low), R = .72 * min(1, a * (tall ? 1 : .62)) * k, yaw = .3 * sin(time * .1), nod = .1 * sin(time * .2), { cos } = Math, z = .0407 * sin(yaw) + .9744 * cos(yaw); // The eye floats around the Earth in a figure of eight: so it never stands still.
+    const [q, , , y, moon, tilt, top, foot, light, glow] = way.at(place, end), [ex, ey, k] = way.earth(place), s = exp(moon - 5.3), low = (f.sole - f.horizon) / lie[3] * s, sink = max(0, tilt) * Math.PI / 180 + Math.atan(low), R = .72 * min(1, a * (tall ? 1 : .62)) * k, yaw = .3 * sin(time * .1), nod = .1 * sin(time * .2), { cos } = Math, z = .0407 * sin(yaw) + .9744 * cos(yaw); // The eye floats around the Earth: it never stands still.
     if (place < 1) lie = [mid - x * lie[2] / s, f.sole - y * lie[3] / s, lie[2] / s, lie[3] / s]; if (q > .89) lie[1] = max(0, lie[1]); // near him nobody sees above the beginning of the robe
     gl.uniform2fv(at.uSide ??= gl.getUniformLocation(prog, 'uSide'), f.sides); u('uFit', ...lie); u('uForm', f.top, f.low, f.horizon, f.sole); u('uShape', f.w / f.h, H / w * view.clientWidth / lie[3], fine); u('uHeart', ...f.light);
     u('uFar', ex, ey, R); u('uTurn', yaw, nod); u('uGoal', x, y, exp(moon), sin(min(Math.PI / 2, sink))); u('uWay', a, place * 5.5, smooth((q - .78) / .11), q < .89 ? q < .58 ? 1 : .5 : 0);
@@ -204,8 +204,9 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   function frame(now) {
     raf = 0; if (!may()) { last = sum = n = 0; return; }
     const live = has(way.place), gap = last ? (now - last) / 1000 : 0; last = live && now;
+    if (live && !view.classList.contains('is-live')) shown = view.classList.contains('is-whole') ? -4 : where(); // At first he stands where his still picture stands.
     if (live) { sum += min(gap || 1 / 60, .2); if (++n === 45 || sum > .8) { judge(sum / n); n = sum = 0; } step(min(gap, .05)); }
-    if (live !== view.classList.contains('is-live')) { view.classList.toggle('is-live', live); way.walk(); } // While a picture is still on its way, the one of the page follows the finger.
+    if (live !== view.classList.contains('is-live')) { view.classList.toggle('is-live', live); way.walk(); } // Else the picture of the page follows the finger.
     raf = requestAnimationFrame(frame);
   }
   const wake = () => { if (!ready) start(); else if (!raf && may()) { last = 0; raf = requestAnimationFrame(frame); } };
@@ -214,7 +215,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     try {
       if (getComputedStyle(view).position !== 'sticky' || !card()) return end();
       built = build(); built.catch(() => {}); const earth = /angel-earth/.test(first.currentSrc); if (way.place < .13 && earth) await hang(0); else await Promise.all([dress(), earth || hang(0, 'earth-720')]); if (over) return; // What is needed first comes first.
-      const later = Promise.all([dress(), hang(1, 'moon').then(() => { moon = true; })]); if (!has(way.place)) await later; await settled(); if (over) return; measure(); place = aim = way.place; shown = where(); draw(); await settled(); ready = true; wake(); // The first picture is drawn unseen.
+      const later = Promise.all([dress(), hang(1, 'moon').then(() => { moon = true; })]); later.catch(() => {}); if (!has(way.place)) await later; await settled(); if (over) return; measure(); place = aim = way.place; draw(); await settled(); ready = true; wake(); // The first picture is drawn unseen.
       await later; if (!/1200/.test(first.currentSrc)) await hang(0, 'earth-1200').catch(() => {}); // Without the finer Earth the first one stays.
     } catch (e) { if (!over) console.warn('angel', e.message); end(); }
   }
@@ -240,6 +241,5 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     return { left: (back ? 1 - r : l) * view.clientWidth, right: (back ? 1 - l : r) * view.clientWidth, top: (f.arch - y) / h * view.clientHeight, sole: (f.sole - y) / h * view.clientHeight };
   };
   canvas.scene = { hold(p, t, q = 1) { held = true; shown = p; time = t; place = aim = q; draw(); }, step(dt) { held = true; step(dt); }, free() { held = false; wake(); }, end, where, get state() { return { ready, drawing: !!raf, shown, time, place, fine, W, H, side, over, fit: lie, foot: side && lie ? foot() : null }; } };
-  // The first picture is seen already; the page's letters may still be on their way.
   first.decode().catch(() => {}).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { shownFirst = true; wake(); })));
 })();
