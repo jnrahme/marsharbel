@@ -282,16 +282,17 @@
 [laptop] › store-light.spec.js › every piece of the shop stands in its own light, in every size and from behind: group 4
 [laptop] › store-live.spec.js › Back restores both collections before the first drawing in chromium
 [laptop] › store-live.spec.js › a direct link to a piece keeps every view of every piece
-[laptop] › store-live.spec.js › a ready photo stays visible until the stand takes over in chromium
-[laptop] › store-live.spec.js › arrival, choice and flip settle within five seconds and stop drawing in clothing
-[laptop] › store-live.spec.js › composited close-ups match the visible photographs in kids at 390
-[laptop] › store-live.spec.js › every enlarged baby back keeps its shoulders and print below the menu on phone
-[laptop] › store-live.spec.js › from near the cloth shows its own print, not what hangs behind it
-[laptop] › store-live.spec.js › hanging sleeves, flat print and two clear neighbours in kids on phone
-[laptop] › store-live.spec.js › on a model the enlarged photograph stays in its frame, and the button that closes it stays free
-[laptop] › store-live.spec.js › returning phone strip hides real lettering behind the bar and gap in chromium
-[laptop] › store-live.spec.js › the cloth resolution follows a fast phone clock
-[laptop] › store-live.spec.js › the hanger stays under the finger, slow, quick, forth and back, in clothing
+[laptop] › store-live.spec.js › a pull that is taken back, and a mouse lost to another window, let go of the line, in clothing
+[laptop] › store-live.spec.js › a swipe stops on the next piece in one direction, soon, and the cloth keeps its shape, in kids
+[laptop] › store-live.spec.js › at rest nothing stands there before its picture has come
+[laptop] › store-live.spec.js › drawn clothing prints match photographs and orientation on laptop
+[laptop] › store-live.spec.js › every point of the black tee clears the stone by 3 to 1 on phone
+[laptop] › store-live.spec.js › from near the eye stays before the cloth: wide
+[laptop] › store-live.spec.js › no message, no hole and no long work during a swipe, also when a new design is on its way, in clothing
+[laptop] › store-live.spec.js › on sale the button of a new design waits until the old print has gone
+[laptop] › store-live.spec.js › switching on data saving leaves only the chosen photograph to load
+[laptop] › store-live.spec.js › the cloth resolution follows a slow phone clock
+[laptop] › store-live.spec.js › the introduction stays clear when a verse disappears at 1366
 [laptop] › store-live.spec.js › the piece that is shown on a model leaves the stand, so nothing looks out from under the photograph
 [laptop] › store-live.spec.js › the two pegs shade the shoulder and leave the print untouched
 [laptop] › store-live.spec.js › two empty outline readbacks leave the page photograph usable
@@ -710,16 +711,17 @@
 [phone] › store-light.spec.js › the first picture of every room is the still under it
 [phone] › store-live.spec.js › a blank outline cannot leave the baby garment behind its hook in chromium
 [phone] › store-live.spec.js › a late baby front installs both photographs after a flip
-[phone] › store-live.spec.js › after the cap a larger piece fits into the picture from the first moment on laptop
-[phone] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 320
-[phone] › store-live.spec.js › drawn kids prints match photographs and orientation on phone
-[phone] › store-live.spec.js › first view and a short scroll keep both live stands asleep on laptop, catalog true
-[phone] › store-live.spec.js › hanging sleeves, flat print and two clear neighbours in clothing on laptop
-[phone] › store-live.spec.js › nothing jumps: a flick, a far tap, two quick taps, a hold in the middle of a glide, in clothing
-[phone] › store-live.spec.js › only the enlarged print holds the native 2700px photograph
-[phone] › store-live.spec.js › the cap retains the photographed crown, badge and visor on phone
-[phone] › store-live.spec.js › the entrance starts at once from beside its place, comes to rest once, and nothing starts it again, in clothing
-[phone] › store-live.spec.js › the margin, menu, printing and accessibility modes stop both drawings
+[phone] › store-live.spec.js › a real touch swipe on the line changes the offer and opens the matching color
+[phone] › store-live.spec.js › an empty frame after Adults recovers the baby and a later toddler in WebKit
+[phone] › store-live.spec.js › composited close-ups match the visible photographs in kids at 320
+[phone] › store-live.spec.js › every enlarged baby back keeps its shoulders and print below the menu on laptop
+[phone] › store-live.spec.js › first view and a short scroll keep both live stands asleep on phone, catalog true
+[phone] › store-live.spec.js › hanging sleeves, flat print and two clear neighbours in kids on laptop
+[phone] › store-live.spec.js › on a model the enlarge button is there and works
+[phone] › store-live.spec.js › repeated mouse brushes cannot fold the hem up the chest
+[phone] › store-live.spec.js › the cloth resolution follows a capped phone clock
+[phone] › store-live.spec.js › the first phone window clears the returning menu and shows the garment, tabs and name
+[phone] › store-live.spec.js › the name belongs to the piece nearest to the middle, and the button waits for it after a far tap, in kids
 [phone] › store-live.spec.js › the sale photograph lasts through a stalled and failed catalog and gives its choice to the stand on retry
 [phone] › store-live.spec.js › turned over while the next design comes round, the scene stays: mouse
 [phone] › store-live.spec.js › when its styles do not come there is no scene, and the page keeps its height: phone
@@ -1176,16 +1178,17 @@
 [small-phone] › store-light.spec.js › the first picture of every room is the still under it
 [small-phone] › store-live.spec.js › Back restores both collections before the first drawing in webkit
 [small-phone] › store-live.spec.js › a fresh design retries a blank texture even when its cut is cached
-[small-phone] › store-live.spec.js › a ready photo stays visible until the stand takes over in webkit
-[small-phone] › store-live.spec.js › at rest nothing stands there before its picture has come
-[small-phone] › store-live.spec.js › drawn clothing prints match photographs and orientation on laptop
-[small-phone] › store-live.spec.js › every point of the black tee clears the stone by 3 to 1 on phone
-[small-phone] › store-live.spec.js › from near the eye stays before the cloth: wide
-[small-phone] › store-live.spec.js › no message, no hole and no long work during a swipe, also when a new design is on its way, in clothing
-[small-phone] › store-live.spec.js › on sale the button of a new design waits until the old print has gone
-[small-phone] › store-live.spec.js › switching on data saving leaves only the chosen photograph to load
-[small-phone] › store-live.spec.js › the cloth resolution follows a slow phone clock
-[small-phone] › store-live.spec.js › the introduction stays clear when a verse disappears at 1366
+[small-phone] › store-live.spec.js › a ready photo stays visible until the stand takes over in chromium
+[small-phone] › store-live.spec.js › a trackpad moves the line, its long tail does not carry it on, and up and down it scrolls the page, in kids
+[small-phone] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 1366
+[small-phone] › store-live.spec.js › drawn kids prints match photographs and orientation on laptop
+[small-phone] › store-live.spec.js › first view and a short scroll keep both live stands asleep on laptop, catalog false
+[small-phone] › store-live.spec.js › from near the word on the back stays in the picture while the air moves
+[small-phone] › store-live.spec.js › nothing is drawn while the photograph of the page is shown instead
+[small-phone] › store-live.spec.js › only a decoded model gets a frame and its messages have an opaque ground
+[small-phone] › store-live.spec.js › the cap retains the photographed crown, badge and visor on laptop
+[small-phone] › store-live.spec.js › the cloth stays behind its hanger, swings through and comes to rest, without a change of its dye, in kids
+[small-phone] › store-live.spec.js › the limestone joins the evening without a bright line, including when the rail falls back
 [small-phone] › store-live.spec.js › the rail and its hangers stop at the heading while the glass remains translucent
 [small-phone] › store-live.spec.js › the washing line goes round without a seam, the rail has two ends that give way and come back
 [small-phone] › store-live.spec.js › what was not chosen leaves the stand when its picture is late, and comes with it
@@ -1619,16 +1622,17 @@
 [tablet] › store-light.spec.js › the product candle rests in under five seconds behind the open sheet
 [tablet] › store-live.spec.js › a cotton tee stays below its hook on the way from Found to Always
 [tablet] › store-live.spec.js › a picture that does not come brings the photograph back, and nobody else waits for it
-[tablet] › store-live.spec.js › an empty frame after Adults recovers the baby and a later toddler in WebKit
-[tablet] › store-live.spec.js › composited close-ups match the visible photographs in kids at 320
-[tablet] › store-live.spec.js › every enlarged baby back keeps its shoulders and print below the menu on laptop
-[tablet] › store-live.spec.js › first view and a short scroll keep both live stands asleep on phone, catalog true
-[tablet] › store-live.spec.js › hanging sleeves, flat print and two clear neighbours in kids on laptop
-[tablet] › store-live.spec.js › on a model the enlarge button is there and works
-[tablet] › store-live.spec.js › repeated mouse brushes cannot fold the hem up the chest
-[tablet] › store-live.spec.js › the cloth resolution follows a capped phone clock
-[tablet] › store-live.spec.js › the first phone window clears the returning menu and shows the garment, tabs and name
-[tablet] › store-live.spec.js › the name belongs to the piece nearest to the middle, and the button waits for it after a far tap, in kids
+[tablet] › store-live.spec.js › a swipe stops on the next piece in one direction, soon, and the cloth keeps its shape, in clothing
+[tablet] › store-live.spec.js › arrival, choice and flip settle within five seconds and stop drawing in kids
+[tablet] › store-live.spec.js › denim is slower than cotton, and the cap hardly gives
+[tablet] › store-live.spec.js › every point of the black tee clears the stone by 3 to 1 on laptop
+[tablet] › store-live.spec.js › from near the eye stays before the cloth: phone
+[tablet] › store-live.spec.js › less motion in the middle of a new design leaves no picture behind on the card
+[tablet] › store-live.spec.js › on sale a late design and fast keyboard choices keep the correct hanger, price and sheet after Back
+[tablet] › store-live.spec.js › returning phone strip hides real lettering behind the bar and gap in firefox
+[tablet] › store-live.spec.js › the cloth resolution follows a loading phone clock
+[tablet] › store-live.spec.js › the hanger stays under the finger, slow, quick, forth and back, in kids
+[tablet] › store-live.spec.js › the page below stays where it is while every piece goes by, in kids
 [tablet] › store-live.spec.js › the trouser clips meet the waistband and the cap has its own hook
 [tablet] › store-live.spec.js › turned over while the next design comes round, the scene stays: touch
 [tablet] › store-live.spec.js › with less motion the next piece stands there, also after a look from near
@@ -2043,16 +2047,17 @@
 [wide-desktop] › store-light.spec.js › a still iron-sharpens-iron-poster can turn over but never rests on edge or twists its straps
 [wide-desktop] › store-live.spec.js › WebKit renders the enlarged Iron print with a delayed front
 [wide-desktop] › store-live.spec.js › a late baby back installs both photographs after a flip
-[wide-desktop] › store-live.spec.js › a repeated frame timestamp never empties the jacket hook
-[wide-desktop] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 1366
-[wide-desktop] › store-live.spec.js › drawn kids prints match photographs and orientation on laptop
-[wide-desktop] › store-live.spec.js › first view and a short scroll keep both live stands asleep on laptop, catalog false
-[wide-desktop] › store-live.spec.js › from near the word on the back stays in the picture while the air moves
-[wide-desktop] › store-live.spec.js › nothing is drawn while the photograph of the page is shown instead
-[wide-desktop] › store-live.spec.js › only a decoded model gets a frame and its messages have an opaque ground
-[wide-desktop] › store-live.spec.js › the cap retains the photographed crown, badge and visor on laptop
-[wide-desktop] › store-live.spec.js › the cloth stays behind its hanger, swings through and comes to rest, without a change of its dye, in kids
-[wide-desktop] › store-live.spec.js › the limestone joins the evening without a bright line, including when the rail falls back
+[wide-desktop] › store-live.spec.js › a ready photo stays visible until the stand takes over in webkit
+[wide-desktop] › store-live.spec.js › after the cap a larger piece fits into the picture from the first moment on phone
+[wide-desktop] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 390
+[wide-desktop] › store-live.spec.js › ended twice before the stone arrives: the late background makes no further uploads
+[wide-desktop] › store-live.spec.js › first view and a short scroll keep both live stands asleep on phone, catalog false
+[wide-desktop] › store-live.spec.js › hanging sleeves, flat print and two clear neighbours in clothing on phone
+[wide-desktop] › store-live.spec.js › nothing jumps: a flick, a far tap, two quick taps, a hold in the middle of a glide, in kids
+[wide-desktop] › store-live.spec.js › pictures are given back after they are on the card, and an ended scene asks for nothing
+[wide-desktop] › store-live.spec.js › the card is lost before the stone arrives: the late background makes no further uploads
+[wide-desktop] › store-live.spec.js › the entrance starts at once from beside its place, comes to rest once, and nothing starts it again, in kids
+[wide-desktop] › store-live.spec.js › the name belongs to the piece nearest to the middle, and the button waits for it after a far tap, in clothing
 [wide-desktop] › store-live.spec.js › the room stays while the photograph of a model gives way to its other side
 [wide-desktop] › store-live.spec.js › the wooden pegs touch both shoulders and the sun casts a shadow on phone
 [wide-desktop] › store-live.spec.js › when its styles come empty there is no scene, and the page keeps its height: wide
