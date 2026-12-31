@@ -39,9 +39,10 @@ float dots(vec2 q,float n,float pass,float often,float size){ // Stars and dust 
   q.y+=(uWay.y+uT*.012)*pass;q*=n;vec2 i=floor(q),f=(fract(q)-.5-.66*(vec2(h2(i),h2(i+31.7))-.5))*uShape.y*uFit.w/n;float w=h2(i+5.1),on=max(0.,w-1.+often)/often;
   return on*on*(.62+.38*sin(uT*(.7+1.9*w)+6.2832*h2(i+9.7)))*exp(-dot(f,f)/size);
 }
-float dust(vec2 q,vec2 X,vec2 Y,float n){ // The Moon looks alike at every size: its own craters return smaller and turned, without the large shadows.
-  float k=exp2(n),r=n*2.4;vec2 u=mat2(cos(r),sin(r),-sin(r),cos(r))*q*k*2.08+n*.37;u+=.1*sin(u.yx*2.3+n);u=vec2(.57,.59)+.12*(abs(fract(u)*2.-1.)*2.-1.);
-  r=textureGrad(uMoon,u,X*k*.5,Y*k*.5).g/max(.12,textureLod(uMoon,u,5.5).g);return r*r;
+float dust(vec2 q,vec2 X,vec2 Y,float n){ // The Moon looks alike at every size: its own craters return smaller, each patch from another place, without the large shadows.
+  float k=exp2(n),r=0.,all=0.;q=q*k*10.+n*.37;
+  for(int i=0;i<4;i++){vec2 c=floor(q)+vec2(i&1,i/2),f=q-c,w=1.-abs(f);w.x*=w.y;w.x*=w.x;w.x*=w.x;f=f*.1+vec2(.52,.62)+vec2(.1,.17)*vec2(h2(c+n*7.),h2(c+n*7.+31.7));all+=w.x;r+=w.x*textureGrad(uMoon,f,X*k*.5,Y*k*.5).g/max(.12,textureLod(uMoon,f,4.5).g);}
+  return r*r/all/all;
 }
 vec3 way(vec2 t){
   vec2 m=vec2(uWay.x,1.),v=(t-uGoal.xy)*m,e=(t-uFar.xy)*m/uFar.z,side=vec2(1.-2.*uFlip,1.);float lod=log2(length(dFdx(e))*600.);
@@ -53,8 +54,8 @@ vec3 way(vec2 t){
   float S=uGoal.w,C=sqrt(1.-S*S),D=S+v.y*C,lies=0.;
   if(D>0.){ // from above the picture of the Moon, from below a plain up to the horizon
     vec2 w=vec2(v.x*S,v.y)/D,q=w*side/uGoal.z*.5,X=dFdx(q),Y=dFdy(q);float r=length(w),far=length(q+vec2(.045,.10)),near=max(0.,-log2(sqrt(length(X)*length(Y))*1000.)-.2),i=floor(near),own=1.-rise(2.,4.,near);
-    vec3 b=textureGrad(uMoon,vec2(.545,.60)+q,X,Y).rgb;b=mix(vec3(.27),b*b*1.25,own)*mix(i<1.?1.:dust(q,X,Y,i),dust(q,X,Y,i+1.),rise(0.,1.,near-i));
-    float ring=fract(r*2.4-uT*.13)-.5;b*=(1.+uLight.y*(vec3(1.6,1.7,1.35)*exp(-r/(.10+min(.35,uGoal.z*.004)))+vec3(.8,.9,.7)*exp(-26.*ring*ring-r*2.6)))/(1.+(1.-own)*r*.22);lies=mix(1.,1.-rise(.452,.462,far),own);c=mix(c*rise(.455,.47,far*own+1.-own),b,lies);
+    vec3 b=textureGrad(uMoon,vec2(.545,.60)+q,X,Y).rgb;b=mix(vec3(.23),b*b,own)*mix(i<1.?1.:dust(q,X,Y,i),dust(q,X,Y,i+1.),rise(0.,1.,near-i));
+    float ring=fract(r*2.4-uT*.13)-.5;b*=(1.+uLight.y*(vec3(1.6,1.7,1.35)*exp(-r/(.10+min(.35,uGoal.z*.004)))+vec3(.8,.9,.7)*exp(-26.*ring*ring-r*2.6)))/(1.+(1.-own)*r*1.7);lies=mix(1.,1.-rise(.452,.462,far),own);c=mix(c*rise(.455,.47,far*own+1.-own),b,lies);
   }
   // One shaft of light: a thread that begins over Lebanon, a ray in which both worlds hang, a pillar on the Moon; from near it is his robe.
   float a=t.y-uBeam.y,b=uGoal.y-t.y,k=a/max(.01,a+b),x=(v.x-(uBeam.x-uGoal.x)*uWay.x*(1.-clamp(k,0.,1.))-(uShape.x<1.?.212:.115)*uWay.x/uFit.z)/max(.0028,mix(uBeam.z,uBeam.w,k));
