@@ -117,8 +117,19 @@ class Doors(unittest.TestCase):
             door = page.select('main > .way-near')
             self.assertEqual(len(door), 1, name)
             self.assertIn('hero', door[0].find_previous_sibling()['class'], name)
-            self.assertEqual(door[0].a['href'], ways.words(ROOT, page.html['lang'])['to-angels'], name)
+            say, links = ways.words(ROOT, page.html['lang']), door[0].select('a')
+            self.assertEqual(links[-1]['href'], say['to-angels'], name)
+            self.assertEqual(clean(links[-1].h2.get_text(strip=True)), clean(say['angels']), name)
+            # The door of the homepage shows the mountain. Where the library of the language has none, the English one can be entered here.
+            library = f'/{name}' == say['to-library']
+            self.assertEqual(len(links), 2 if library else 1, name)
+            if library:
+                self.assertEqual((links[0]['href'], links[0]['hreflang'], links[0].h2.get_text(strip=True)), (ways.LIBRARY, 'en', say['library']), name)
+                self.assertEqual(words_in(links[0]).count(say['note']), 1, name)
         self.assertEqual({page.removesuffix('.html') for page in ways_pages()} - set(ways.ENTRANCES), set(), 'every page of prayers has the door')
+        own = {ways.words(ROOT, lang)['to-library'] for lang in LANGUAGES} - {ways.LIBRARY}
+        self.assertEqual(own - {f'/{name}' for name in ways.ENTRANCES}, set(), 'every library of a language has it')
+        self.assertEqual(len(own), 8)
         self.assertEqual([a['href'] for a in soup('daily-prayer.html').select('main > .way-both > a')], ['/prayer-library', '/angel-prayers'])
 
     def test_every_prayer_of_the_mountain_leads_back(self):
@@ -147,8 +158,7 @@ class Inverse(unittest.TestCase):
             self.assertEqual(ways.finish(ROOT, page), page, path)
             self.assertEqual(ways.strip(bare), bare, path)
             self.assertEqual(ways.strip(page.encode()), bare.encode(), path)
-            self.assertNotIn('class="way-back"', bare)
-            self.assertNotIn('class="way-near"', bare)
+            self.assertNotRegex(bare, 'class="way-(?:back|near)')  # The doors of the homepage belong to its own order.
 
     def test_an_english_page_loses_line_door_and_way_back_and_nothing_else(self):
         for name in ('prayer-library', 'saint-charbel-prayer-for-anxiety', 'angel-prayers', 'daily-prayer', 'miracles/index', 'saint-charbel-prayers', 'store'):

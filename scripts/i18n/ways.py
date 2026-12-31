@@ -8,7 +8,8 @@ registry lists the page.
 
   words()   names and addresses of both places in one language. The homepage takes them from here (home_order.py, home_mirror.py)
   finish()  the last step of a page: the library of the reader's own language and the angels in the menu, the way back on the
-            prayers of the mountain, the door to the angels under the entrance of the pages of prayers
+            prayers of the mountain, the door to the angels under the entrance of the pages of prayers. In a language whose
+            library has no mountain the English mountain has its door there, too
   strip()   takes exactly this off again, before a seal is compared. Whatever differs stays on the page and fails the seal
 
 The English pages have the same from partials/primary-navigation.html and src/pages, except the few that build-international.py
@@ -40,7 +41,7 @@ HERO = re.compile(r'<section class="hero"[^>]*>[\s\S]*?</section>\n?')
 # The twelve caves. Their prayers lead back to the mountain, in every language that has them.
 CAVES = tuple('saint-charbel-' + name for name in ('prayer-for-the-sick', 'prayer-for-healing', 'prayer-for-anxiety', 'prayer-for-depression', 'prayer-for-family', 'prayer-for-a-miracle',
                                                    'prayer-for-students', 'prayer-for-pregnancy', 'prayer-for-addiction', 'novena', 'chaplet')) + ('litany-of-saint-charbel',)
-# The pages of prayers with the door to the angels under their entrance.
+# The pages of prayers with the door to the angels under their entrance. at_entrance() knows which of them is the library of its language.
 ENTRANCES = ('saint-charbel-prayers', 'en/prayers', 'ar/prayer-library', 'ar/prayers', 'de/gebete', 'es/oraciones', 'fr/prieres', 'it/preghiere', 'pl/modlitwy', 'pt/oracoes', 'ru/molitvy')
 
 
@@ -92,27 +93,55 @@ def way_back(say, lang):
     return f'\n      <a class="way-back" href=".{LIBRARY}">{name}</a>' if lang == 'en' else f'\n<a class="way-back" href="{say["to-library"]}">{name}</a>'
 
 
-def _door(place, address, title, arrow, tongue=''):
+def _door(picture, address, title, arrow, tongue=''):
     """One door: the whole picture is the link. The picture has no words of its own."""
-    picture = (f'<source srcset="/media/ways/{place}.avif" type="image/avif"/><img alt="" decoding="async" height="689" loading="lazy" src="/media/ways/{place}.webp" width="1600"/>' if place == 'angel-wide' else
-               f'<source sizes="(min-width: 600px) 20rem, 46vw" srcset="/media/ways/{place}-480.avif 480w, /media/ways/{place}-752.avif 752w" type="image/avif"/>'
-               f'<img alt="" decoding="async" height="1368" loading="lazy" src="/media/ways/{place}-752.webp" width="752"/>')
     return (f'<a class="way-door" href="{address}"{tongue}><div class="way-view"><picture>{picture}</picture></div>'
             f'<div class="way-words"><div class="way-name">{title}</div><span aria-hidden="true" class="way-go">{arrow}</span></div></a>')
 
 
-def door(say):
-    """The door to the angels under the entrance of a page of prayers. It lies, his foot beside the name."""
+def _arch(place):
+    """The tall picture of a place, small: two of them stand side by side."""
+    return (f'<source sizes="(min-width: 600px) 20rem, 41vw" srcset="/media/ways/{place}-480.avif 480w, /media/ways/{place}-752.avif 752w" type="image/avif"/>'
+            f'<img alt="" decoding="async" fetchpriority="low" height="1368" loading="lazy" src="/media/ways/{place}-752.webp" width="752"/>')
+
+
+WIDE = '<source srcset="/media/ways/angel-wide.avif" type="image/avif"/><img alt="" decoding="async" height="689" loading="lazy" src="/media/ways/angel-wide.webp" width="1600"/>'
+
+
+def _low(wide, small):
+    """The picture of a low door: on a phone the small one of the menu."""
+    return (f'<source media="(min-width: 600px)" srcset="/media/ways/{wide}.avif" type="image/avif"/>'
+            f'<img alt="" decoding="async" height="272" loading="lazy" src="/media/menu/{small}.webp" width="480"/>')
+
+
+def _to_angels(say, picture):
     name = escape(say['angels'], quote=False)
     title, tongue = f'<h2>{name}</h2>', ''
     if say['angels in English']:
         title, tongue = f'<h2 dir="ltr" lang="en">{name}</h2> <span class="way-note">{escape(say["note"])}</span>', ' hreflang="en"'  # A class of its own: the signs of english_links.py come off by themselves.
-    return f'<section class="way-near">{_door("angel-wide", say["to-angels"], title, say["arrow"], tongue)}</section>\n'
+    return _door(picture, say['to-angels'], title, say['arrow'], tongue)
+
+
+def door(say):
+    """The door to the angels under the entrance of a page of prayers. It lies, his foot beside the name."""
+    return f'<section class="way-near">{_to_angels(say, WIDE)}</section>\n'
+
+
+def pair(say):
+    """The same place on the library of a language that has no mountain. The door of its homepage shows the mountain, so here it can be entered: in English, beside the angels, both low."""
+    title = f'<h2>{escape(say["library"], quote=False)}</h2> <span class="way-note">{escape(say["note"])}</span>'
+    mountain = _door(_low('mountain-752', 'library'), LIBRARY, title, say['arrow'], ' hreflang="en"')
+    return f'<section class="way-near way-both way-pair">{mountain}{_to_angels(say, _low("angel-wide", "angels"))}</section>\n'
+
+
+def at_entrance(say, name):
+    """What stands under the entrance of this page: name is its address without slashes."""
+    return pair(say) if f'/{name}' == say['to-library'] else door(say)
 
 
 def both(say):
     """Both doors side by side, for the English page of the daily prayer: src/pages/daily-prayer.html."""
-    mountain, angel = (_door(place, say[f'to-{key}'], f'<h2>{escape(say[key], quote=False)}</h2>', say['arrow']) for place, key in (('mountain', 'library'), ('angel', 'angels')))
+    mountain, angel = (_door(_arch(place), say[f'to-{key}'], f'<h2>{escape(say[key], quote=False)}</h2>', say['arrow']) for place, key in (('mountain', 'library'), ('angel', 'angels')))
     return f'<section class="way-near way-both">{mountain}{angel}</section>\n'
 
 
@@ -147,7 +176,7 @@ def finish(root, text):
         hero = HERO.search(text)
         if not hero:
             raise ValueError(f'Ways: {name} has no entrance')
-        text = text[:hero.end()] + door(say) + text[hero.end():]
+        text = text[:hero.end()] + at_entrance(say, name) + text[hero.end():]
     if name in caves(root, lang) and lang != 'en':
         title = TITLE.search(text)
         if not title:
@@ -210,7 +239,7 @@ def strip(raw, root=ROOT):
     title = TITLE.search(bare)
     if title and name in caves(root, lang):
         bare = _without(bare, way_back(say, lang), lambda at: at == title.end())
-    for part in (door(say), both(say)) if lang == 'en' else (door(say),):
+    for part in (door(say), both(say)) if lang == 'en' else (at_entrance(say, name),):
         bare = _without(bare, part, lambda at: '<main' in bare[:at] and '</main>' in bare[at:])
     return raw if bare == text else bare.encode('utf-8') if binary else bare
 

@@ -6,6 +6,7 @@ const LANGS = ['', 'ar', 'fr', 'es', 'pt', 'it', 'de', 'pl', 'ru', 'hi', 'th', '
 const home = lang => (lang ? `/${lang}/` : '/');
 const LIBRARY = { '': '/prayer-library', ar: '/ar/prayer-library', fr: '/fr/prieres', es: '/es/oraciones', pt: '/pt/oracoes', it: '/it/preghiere', de: '/de/gebete', pl: '/pl/modlitwy', ru: '/ru/molitvy' };
 const library = lang => LIBRARY[lang] || '/prayer-library'; // Hindi, Thai and Chinese have no library of their own yet.
+const OWN = Object.keys(LIBRARY).filter(Boolean).map(library); // These have no mountain. A pair of low doors leads to the English one and to the angels.
 const doors = '.home-ways > .way-door', scene = /\/(ways-scene\.js|media\/ways\/(caves|monk)|media\/prayer\/angel-tall)/;
 
 test.use({ serviceWorkers: 'block', launchOptions: async ({ browserName }, use) => {
@@ -26,7 +27,7 @@ test.beforeEach(async ({ context, baseURL }, info) => {
     gl.drawArrays = function (...args) { if (this.canvas.isConnected && this.canvas.closest?.('.way-door')) window.drawn++; return draw.apply(this, args); };
   });
 });
-const shown = img => img.evaluate(i => i.complete && i.naturalWidth > 0 && /\/media\/ways\//.test(i.currentSrc));
+const shown = img => img.evaluate(i => i.complete && i.naturalWidth > 0 && /\/media\/(ways|menu)\//.test(i.currentSrc));
 const near = page => page.evaluate(() => document.querySelector('.home-ways').scrollIntoView({ block: 'center', behavior: 'instant' }));
 
 test('the two doors stand directly under the opening of every homepage, large, and each picture is the link', async ({ page }, info) => {
@@ -114,13 +115,18 @@ test('on a computer the list names both first, and the pictures stand below it w
   }
 });
 
-test('nothing of the moving picture is loaded before the page is there and a door is near', async ({ page }) => {
+test('nothing of the moving picture is loaded before the page is there, somebody moves and a door is near', async ({ page }, info) => {
   const asked = [];
   let loaded = false;
   page.on('request', r => { if (scene.test(r.url())) asked.push([new URL(r.url()).pathname, loaded]); });
   await page.goto('/', { waitUntil: 'load' });
   loaded = true;
   expect(asked, 'before the page is loaded').toEqual([]);
+  // Whoever only looks at the opening pays nothing for it. Where a door already stands in the first window it may begin by itself.
+  const below = await page.locator(doors).first().evaluate(e => e.getBoundingClientRect().top >= innerHeight * .9);
+  if (info.project.name === 'phone') expect(below).toBe(true);
+  await page.waitForTimeout(3500);
+  if (below) expect(asked, 'nobody has moved yet').toEqual([]);
   expect(await page.locator(`${doors} img`).evaluateAll(all => all.map(i => [i.loading, i.getAttribute('fetchpriority')]))).toEqual([['lazy', 'low'], ['lazy', 'low']]);
   await near(page);
   await expect.poll(() => asked.length, { timeout: 30000 }).toBeGreaterThan(0);
@@ -147,16 +153,38 @@ test('the doors live, the stop button holds them, and they go on', async ({ page
   await expect.poll(drawn, { timeout: 30000 }).toBeGreaterThan(held + 5);
 });
 
+// The numbers are the milliseconds between two pictures. The scene stands still here: only the test counts.
+test('a page that stands still for a moment keeps the fine picture; a phone that is really slow gets a lighter one, and at last a still one', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'the same on every size');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const story = async (...runs) => {
+    await page.goto('/', { waitUntil: 'load' });
+    await page.addScriptTag({ url: '/ways-scene.js' });
+    return page.evaluate(runs => runs.map(([pictures, ...gaps]) => { for (let i = 0; i < pictures; i++) window.scWays.judge(gaps[i % gaps.length]); const [door] = window.scWays.state; return door.over ? 'still' : door.level; }), runs);
+  };
+  expect(await story([13, 16.7], [1, 190], [13, 16.7], [1, 900], [140, 16.7]), 'the page was busy twice').toEqual([0, 0, 0, 0, 0]);
+  expect(await story([14, 40], [14, 20], [14 * 10, 16.7], [14 * 12, 16.7]), 'busy for longer: lighter, and after some seconds fine again').toEqual([1, 1, 1, 0]);
+  expect(await story([14, 33.4], [14, 33.4], [140, 33.4]), 'it only saves its battery: fewer points win no time').toEqual([1, 0, 0]);
+  expect(await story([13, 33.4], [1, 190], [14, 33.4], [140, 33.4]), 'the same with a hitch').toEqual([0, 1, 0, 0]);
+  expect(await story([14, 16.7, 50], [14, 16.7, 50], [140, 16.7, 50]), 'one picture quick, one slow').toEqual([1, 0, 0]);
+  expect(await story([14, 60], [14, 30], [14, 30], [140, 20]), 'lighter pictures help').toEqual([1, 2, 1, 1]);
+  expect(await story([14, 250], [14, 250], [14, 250]), 'nothing helps: the finished picture').toEqual([1, 2, 'still']);
+});
+
 for (const [name, prepare] of [
+  ['after the movement was stopped on another page', async page => page.addInitScript(() => localStorage.setItem('scStill', '1'))],
   ['with less motion', async page => page.emulateMedia({ reducedMotion: 'reduce' })],
   ['when somebody saves data', async page => page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true, addEventListener() {} } }))],
   ['without WebGL', async page => page.addInitScript(() => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return /webgl/.test(kind) ? null : get.call(this, kind, ...rest); }; })],
 ]) test(`${name} the doors are complete as still pictures`, async ({ page }) => {
   await prepare(page);
+  const asked = [];
+  page.on('request', r => { if (scene.test(r.url())) asked.push(new URL(r.url()).pathname); });
   await page.goto('/', { waitUntil: 'load' });
   await near(page);
   await page.waitForTimeout(3000);
   await expect(page.locator(`${doors} .way-live`)).toHaveCount(0);
+  if (name !== 'without WebGL') expect(asked, 'and nothing of the scene is loaded').toEqual([]);
   for (const picture of await page.locator(`${doors} img`).all()) {
     await picture.scrollIntoViewIfNeeded();
     await expect.poll(() => shown(picture)).toBe(true);
@@ -176,26 +204,31 @@ test('nothing moves in its place while the doors arrive', async ({ page }, info)
   }
 });
 
-test('the angel stands directly under the mountain and before the finder, and under the entrance of the other libraries', async ({ page }) => {
+test('the angel stands directly under the mountain and before the finder, and under the entrance of the other libraries, with the mountain beside him', async ({ page }) => {
   await page.goto('/prayer-library', { waitUntil: 'load' });
   const order = await page.evaluate(() => ['.prayer-valley', '.way-near', '#find-a-prayer'].map(s => document.querySelector(s).getBoundingClientRect().top + scrollY));
   expect(order).toEqual([...order].sort((a, b) => a - b));
-  for (const path of ['/prayer-library', '/ar/prayer-library', '/fr/prieres', '/de/gebete', '/saint-charbel-prayers', '/en/prayers']) {
+  for (const path of ['/prayer-library', '/saint-charbel-prayers', '/en/prayers', '/ar/prayers', ...OWN]) {
     await page.goto(path, { waitUntil: 'load' });
-    const door = page.locator('.way-near > .way-door');
-    await expect(door).toHaveCount(1);
-    await door.scrollIntoViewIfNeeded();
-    await expect.poll(() => shown(door.locator('img'))).toBe(true);
-    const goal = await door.evaluate(a => a.pathname);
-    await door.click();
-    await page.waitForURL(url => url.pathname === goal);
+    const all = page.locator('.way-near > .way-door'), goals = await all.evaluateAll(all => all.map(a => a.pathname));
+    expect(goals, path).toHaveLength(OWN.includes(path) ? 2 : 1);
+    // The homepage of these languages shows the mountain on the door to their library, so there it can be entered.
+    if (OWN.includes(path)) expect(goals[0], path).toBe('/prayer-library');
+    for (const [index, goal] of goals.entries()) {
+      if (index || !['/fr/prieres', '/ar/prayer-library'].includes(path)) await page.goto(path, { waitUntil: 'load' });
+      await all.nth(index).scrollIntoViewIfNeeded();
+      await expect.poll(() => shown(all.nth(index).locator('img')), path).toBe(true);
+      await all.nth(index).click();
+      await page.waitForURL(url => url.pathname === goal);
+      await expect(page.locator(goal === '/prayer-library' ? '.pv-cave' : '.angel-verse')).toHaveCount(goal === '/prayer-library' ? 12 : 8);
+    }
   }
 });
 
 // How far down the first prayer may begin is asked in prayer-mountain.spec.js (two windows).
 test('the door of the library lies: low on a phone, the whole foot beside the name, and nothing of it runs into its neighbours', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'sizes are set inside the test');
-  for (const path of ['/prayer-library', '/ar/prayer-library', '/ru/molitvy', '/fr/prieres']) {
+  for (const path of ['/prayer-library', '/ar/prayers', '/en/prayers', '/saint-charbel-prayers']) {
     for (const [width, height] of [[320, 568], [375, 548], [360, 640], [390, 664], [390, 844], [430, 932], [820, 1180]]) {
       await page.setViewportSize({ width, height });
       await page.goto(path, { waitUntil: 'load' });
@@ -205,7 +238,7 @@ test('the door of the library lies: low on a phone, the whole foot beside the na
         return { width: d.width, height: d.height, inside: name.top >= d.top && name.bottom <= d.bottom && go.bottom <= d.bottom + 1, clear: go.height < 1 || go.top >= name.bottom - 1 || go.left >= name.right - 1 || go.right <= name.left + 1, above: d.top - box(near.previousElementSibling).bottom, below: box(near.nextElementSibling).top - d.bottom };
       });
       const where = `${path} ${width}x${height}`;
-      expect(at.height, where).toBeGreaterThanOrEqual(height < 650 ? 56 : 132);
+      expect(at.height, where).toBeGreaterThanOrEqual(height < 650 ? 56 : 132); // In a low window it is one line of words, his foot at its end.
       // On the page of the mountain the finder waits below; elsewhere a long note may take one more line.
       expect(at.height, where).toBeLessThan(width >= 600 ? height * .4 : path === '/prayer-library' ? Math.min(200, height * .24) : 200);
       expect(at.width, where).toBeGreaterThan(at.height * 1.7);
@@ -243,6 +276,41 @@ test('on every phone the first prayer ends within two windows, also when the ver
   }
 });
 
+test('the libraries without the mountain: both doors are low and side by side, and the first prayer stays near', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'sizes are set inside the test');
+  test.setTimeout(240000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const first = () => page.locator('main .prayer-grid a, .prayer-finder-card h3 a').first().evaluate(e => e.getBoundingClientRect().bottom + scrollY);
+  for (const path of OWN) {
+    await page.goto(path, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    for (const [width, height] of [[320, 568], [360, 640], [390, 664], [390, 844], [430, 932], [820, 1180], [1366, 768]]) {
+      await page.setViewportSize({ width, height });
+      const { doors: [a, b], above, below } = await page.evaluate(() => {
+        const box = e => e.getBoundingClientRect(), near = document.querySelector('.way-near'), all = [...near.children].map(box);
+        return { doors: all.map(r => ({ left: r.left, right: r.right, top: r.top, bottom: r.bottom, height: r.height })), above: all[0].top - box(near.previousElementSibling).bottom, below: box(near.nextElementSibling).top - all[1].bottom };
+      });
+      const where = `${path} ${width}x${height}`, stacked = path === '/de/gebete' && width < 360; // Its name is one long word.
+      for (const door of [a, b]) {
+        expect(door.left >= 7 && door.right <= width - 7, `${where}: the gold rim stays in the window`).toBe(true);
+        if (width < 600) expect(door.height, where).toBeLessThanOrEqual(190);
+        else expect(door.height, where).toBeLessThanOrEqual(height * .5);
+        expect(door.height, `${where}: a finger finds it`).toBeGreaterThanOrEqual(120);
+      }
+      if (stacked) expect(b.top - a.bottom, where).toBeGreaterThanOrEqual(14);
+      else {
+        expect([b.top, b.height], where).toEqual([a.top, a.height]);
+        expect(Math.max(a.left, b.left) - Math.min(a.right, b.right), `${where}: two rims stand between them`).toBeGreaterThanOrEqual(14);
+      }
+      expect(Math.min(above, below), `${where}: nothing touches the rim`).toBeGreaterThanOrEqual(7);
+      if (width >= 600) continue;
+      const down = await first(), gone = await page.addStyleTag({ content: '.way-near { display: none !important; }' });
+      expect(down - await first(), `${where}: the way to the first prayer grows by this much`).toBeLessThanOrEqual(stacked ? 370 : 215);
+      await gone.evaluate(e => e.remove());
+    }
+  }
+});
+
 test('on the page of the daily prayer both doors stand side by side as arches', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'sizes are set inside the test');
   await page.goto('/daily-prayer', { waitUntil: 'load' });
@@ -253,6 +321,7 @@ test('on the page of the daily prayer both doors stand side by side as arches', 
     expect(b[0], `${width}`).toBeGreaterThan(a[0] + a[2]);
     expect(a[3] / a[2], `${width}: an arch, no slit`).toBeGreaterThan(1.3);
     expect(a[3] / a[2], `${width}: an arch, no slit`).toBeLessThan(1.7);
+    if (width === 390) for (const img of await page.locator('.way-both img').all()) { await img.scrollIntoViewIfNeeded(); await expect.poll(() => shown(img)).toBe(true); expect(await img.evaluate(i => [i.currentSrc.split('/').pop(), i.getAttribute('fetchpriority')]), 'small doors, small pictures, after the picture of the page').toEqual([expect.stringMatching(/-480\.avif$/), 'low']); }
   }
 });
 
@@ -271,6 +340,53 @@ test('every prayer of the mountain has its way back on the first screen', async 
   }
 });
 
+// Thai and Chinese have no spaces between their words, so a new line may begin inside.
+test('no name is torn apart, in no language and with no size of letters, and every door stays in the middle of its phone', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'sizes are set inside the test');
+  test.setTimeout(420000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const pages = [...LANGS.map(lang => [home(lang), doors]), ['/daily-prayer', '.way-both > .way-door'], ...['/prayer-library', '/ar/prayers', ...OWN].map(path => [path, '.way-near > .way-door']),
+    ...['/saint-charbel-prayer-for-anxiety', '/ar/novena', '/de/novene', '/es/novena', '/fr/neuvaine', '/it/novena', '/pl/nowenna', '/pt/novena', '/ru/novena'].map(path => [path, '.way-back'])];
+  const measure = selector => page.evaluate(async selector => {
+    await new Promise(go => requestAnimationFrame(() => { document.getAnimations().filter(a => a instanceof CSSTransition).forEach(a => a.finish()); requestAnimationFrame(go); }));
+    return [...document.querySelectorAll(selector)].map(door => {
+      const box = door.getBoundingClientRect(), area = document.createRange(), walk = document.createTreeWalker(door, NodeFilter.SHOW_TEXT), wrong = [];
+      for (let text; (text = walk.nextNode());) {
+        if (!text.data.trim() || text.parentElement.matches('.way-go')) continue;
+        for (const word of text.data.matchAll(/[^\s\u00a0]+/g)) {
+          area.setStart(text, word.index); area.setEnd(text, word.index + word[0].length);
+          const parts = [...area.getClientRects()];
+          if (!/[\u0e00-\u0e7f\u4e00-\u9fff]/.test(word[0]) && new Set(parts.map(r => Math.round(r.top))).size > 1) wrong.push(`${word[0]} is torn`);
+          if (parts.some(r => r.left < box.left - .5 || r.right > box.right + .5 || r.top < box.top - .5 || r.bottom > box.bottom + .5)) wrong.push(`${word[0]} leaves its door`);
+        }
+      }
+      return { wrong, middle: Math.round((box.left + box.right - innerWidth) / 2), sideways: document.documentElement.scrollWidth > innerWidth };
+    });
+  }, selector);
+  const letters = size => page.evaluate(size => { document.documentElement.style.setProperty('font-size', `${size}%`, 'important'); return document.fonts.ready; }, size);
+  for (const [path, selector] of pages) {
+    await page.goto(path, { waitUntil: 'load' });
+    for (const [width, height, size] of [[320, 568, 100], [320, 568, 150], [320, 568, 200], [390, 844, 150], [390, 844, 200], [600, 900, 200], [820, 1180, 200]]) {
+      await page.setViewportSize({ width, height });
+      await letters(size);
+      const found = await measure(selector), where = `${path} ${width}x${height} ${size}%`;
+      expect(found.length, where).toBe(selector === doors || path === '/daily-prayer' || OWN.includes(path) ? 2 : 1);
+      expect(found.flatMap(door => door.wrong), where).toEqual([]);
+      expect(found.some(door => door.sideways), where).toBe(false);
+      if (selector === doors && width < 600) expect(found.map(door => door.middle), where).toEqual([0, 0]);
+    }
+  }
+  // The menu, with its longest names.
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (const lang of ['de', 'fr', 'ru']) {
+    await page.goto(home(lang), { waitUntil: 'load' });
+    await letters(200);
+    await page.locator('.sc-menu-btn').click();
+    await expect(page.locator('.sc-menu-door')).toHaveCount(2);
+    expect((await measure('.sc-menu-door')).flatMap(door => door.wrong), `menu ${lang}`).toEqual([]);
+  }
+});
+
 test('every name can be read on its picture, and enlarged letters stay inside', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'sizes are set inside the test');
   const light = rgb => rgb.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
@@ -285,7 +401,7 @@ test('every name can be read on its picture, and enlarged letters stay inside', 
     }
     return most;
   }, [[...shot], lines]);
-  for (const [path, part] of [['/', doors], ['/de/', doors], ['/prayer-library', '.way-near > .way-door'], ['/ar/prayer-library', '.way-near > .way-door'], ['/daily-prayer', '.way-near > .way-door']]) {
+  for (const [path, part] of [['/', doors], ['/de/', doors], ['/prayer-library', '.way-near > .way-door'], ['/ar/prayers', '.way-near > .way-door'], ['/ar/prayer-library', '.way-near > .way-door'], ['/de/gebete', '.way-near > .way-door'], ['/daily-prayer', '.way-near > .way-door']]) {
     for (const [width, letters, height = 844] of [[390, 100], [320, 200], [375, 100, 548], [360, 150, 640], [820, 200], [1366, 100]]) {
       await page.setViewportSize({ width, height });
       await page.emulateMedia({ reducedMotion: 'reduce' });

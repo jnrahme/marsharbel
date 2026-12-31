@@ -129,7 +129,7 @@ void main(){
 
   const SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
   let turn = 0, last = 0, until = 0, moved = 0, from = scrollY, speed = 0, line = Promise.resolve();
-  let level = 0, count = 0, sum = 0, slow = 0, sure = false; // Slow pictures: fewer points; where that wins no time the phone only saves its battery, and the fine picture returns.
+  let level = 0, count = 0, sum = 0, slow = 0, sure = false, good = 0, nap = 20; // Slow pictures: fewer points; where that wins no time the phone only saves its battery, and the fine picture returns.
 
   async function build(d) {
     if (d.over || still()) return void (d.asked = false);
@@ -162,10 +162,11 @@ void main(){
     if (!canvas.isConnected) { view.append(canvas); void canvas.offsetWidth; canvas.classList.add('is-live'); }
   }
   const still = () => calm.matches || bare(), may = () => !document.hidden && !still() && !root.classList.contains('sc-menu-open'), here = () => all.filter(d => d.ready && d.seen);
-  function judge(gap) {
-    if (sure || gap > 200) return; sum += gap; if (++count < 14) return; const mean = sum / count; sum = count = 0;
+  function judge(gap) { // The time of fourteen pictures. A page that stands still for a moment counts as 60 ms: that says nothing about the phone.
+    if (sure) return; sum += min(gap, 60); if (++count < 14) return; const mean = sum / count; sum = count = 0;
     if (slow) { if (mean > .86 * slow && mean < 42) { level--; sure = true; } slow = 0; if (sure) return; }
-    if (mean < 25) return; if (level < 2) { slow = mean; level++; } else if (mean > 42) all.forEach(end); else sure = true;
+    if (mean < 25) { if (level && ++good > nap) { good = 0; nap *= 4; level--; } return; } // One that was only busy gets its fine picture back after some seconds, and later asks more rarely.
+    good = 0; if (level < 2) { slow = mean; level++; } else if (mean > 42) all.forEach(end); else sure = true;
   }
   function frame(now) {
     turn = 0; const mine = may() ? here() : []; if (!mine.length || now > until) { last = 0; speed = 0; return; }
@@ -188,12 +189,12 @@ void main(){
   const all = doors.map(el => ({ el, view: el.querySelector('.way-view'), img: el.querySelector('img'), kind: KINDS[el.dataset.way], at: {}, tex: [], men: [0, 0, 0], time: 17, swing: 0, push: 0, wave: 0, full: 0, press: 0 })).filter(d => d.kind);
   const of = x => all.find(d => d.el === x.target), sees = (margin, does) => { const eye = new IntersectionObserver(list => list.forEach(x => { const d = of(x); if (d) does(d, x.isIntersecting); }), { rootMargin: margin }); all.forEach(d => eye.observe(d.el)); };
   sees('100% 0px', (d, on) => { d.near = on; ask(d); });
-  sees('4% 0px', (d, on) => { d.seen = on; if (!on) d.full = 0; wake(); });
+  sees('-2% 0px', (d, on) => { d.seen = on; if (!on) d.full = 0; wake(); });
   ['scroll', 'resize', 'pointermove', 'touchstart'].forEach(n => addEventListener(n, wake, { passive: true })); document.addEventListener('visibilitychange', wake);
   new MutationObserver(wake).observe(root, { attributes: true, attributeFilter: ['class'] });
   const change = () => { if (still()) halt(); else { all.forEach(ask); wake(); } }; [calm, plain, net].forEach(x => x?.addEventListener?.('change', change));
   addEventListener('pageshow', e => { if (e.persisted) { all.forEach(d => { d.held = false; }); wake(); } });
   /* A hand on the door: its light answers at once. The link does what every link does. */
   all.forEach(d => { const hold = on => () => { d.held = on; wake(); }; d.el.addEventListener('pointerdown', hold(true)); ['pointercancel', 'pointerleave'].forEach(n => d.el.addEventListener(n, hold(false))); d.el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold(true)(); }); });
-  window.scWays = { get state() { return all.map(d => ({ way: d.el.dataset.way, ready: !!d.ready, over: !!d.over, asked: !!d.asked, seen: !!d.seen, drawing: !!turn, wave: d.wave, full: d.full, men: d.men, swing: d.swing, time: d.time, level, w: d.canvas?.width || 0, h: d.canvas?.height || 0 })); }, draw(i, set, dt = 0) { const d = all[i]; Object.assign(d, set); draw(d, dt); return d.canvas; } };
+  window.scWays = { get state() { return all.map(d => ({ way: d.el.dataset.way, ready: !!d.ready, over: !!d.over, asked: !!d.asked, seen: !!d.seen, drawing: !!turn, wave: d.wave, full: d.full, men: d.men, swing: d.swing, time: d.time, level, w: d.canvas?.width || 0, h: d.canvas?.height || 0 })); }, draw(i, set, dt = 0) { const d = all[i]; Object.assign(d, set); draw(d, dt); return d.canvas; }, judge };
 })();
