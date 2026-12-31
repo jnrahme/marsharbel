@@ -291,6 +291,19 @@ def home_order_wording(root, file):
         words[last_change.words(copy, date.fromisoformat(day))] += 1
     words[copy['home.his-life-in-brief.story'].split('{history}')[0].strip()] += 1  # The old order keeps the reviewed sentence about his father.
     words[pieces['news-older-title']] += 1
+    # The credit line under the doors: the door names of the page, and keyed names, licence and source.
+    keyed = read_json(root / 'locales/en/home-door-credits-copy.json')['copy']
+    credit = re.findall(r'<p class="doors-credit">.*?</p>', page, re.S)
+    if len(credit) != 1:
+        raise ValueError('The homepage doors have no single credit line')
+    line = extract_html(credit[0])
+    allowed = Counter([keyed['home.doors.credit.licence'], keyed['home.doors.credit.source'], ',', '·'])
+    for door, who in (('life-door', 'annaya'), ('miracles-door', 'annaya'), ('places-door', 'annaya'), ('wider-door', 'harissa')):
+        dot = '' if door == 'life-door' else '· '  # A middle dot stands between one credit and the next.
+        allowed[f"{dot}{pieces[door]}: {keyed[f'home.doors.credit.{who}']},"] += 1
+    if set(line) - set(allowed):
+        raise ValueError(f'The credit line of the doors has other wording: {sorted(set(line) - set(allowed))}')
+    words.update(line)
     if home_order.older_news(pieces['news-older'], pieces['news-older'], copy)['news-older-title'] != pieces['news-older-title']:
         raise ValueError('The title of the older stories differs from their dates')
     if home_order.ANSWER_FAQ in page:  # English only: the Mar Charbel answer line and question.
