@@ -5,10 +5,10 @@
   var panel=root.querySelector('[data-globe-panel]');
   var chips=root.querySelector('[data-globe-chips]');
   var SPR='/media/letters/flags-sprite.webp?v=1',DATA='/media/letters/letters-countries.json?v=1',WORLD='/media/letters/world-110m.json?v=1';
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var calm=window.scMotion&&window.scMotion()||matchMedia('(prefers-reduced-motion: reduce)');
   var conn=navigator.connection||{};
   var saver=conn.saveData===true||/^(slow-2g|2g)$/.test(conn.effectiveType||'');
-  var countries=[],land=[],sprite=null,active=null,rot=[-30,24],drag=null,spin=!reduce,raf=0,visible=false,size=0,dpr=1,ctx=canvas.getContext&&canvas.getContext('2d');
+  var countries=[],land=[],sprite=null,active=null,rot=[-30,24],drag=null,spin=true,raf=0,visible=false,size=0,dpr=1,ctx=canvas.getContext&&canvas.getContext('2d');
   function rad(d){return d*Math.PI/180}
   function project(lon,lat){
     var l=rad(lon+rot[0]),p=rad(lat),r=rad(rot[1]);
@@ -91,10 +91,13 @@
   }
   function frame(){
     raf=0;
-    if(spin&&!drag&&visible&&!document.hidden){rot[0]-=.18;draw()}
-    if(spin&&visible)raf=requestAnimationFrame(frame);
+    if(spin&&!drag&&visible&&!document.hidden&&!calm.matches){rot[0]-=.18;draw()}
+    kick();
   }
-  function kick(){if(!raf&&spin&&visible)raf=requestAnimationFrame(frame)}
+  function kick(){if(!raf&&spin&&visible&&!document.hidden&&!calm.matches)raf=requestAnimationFrame(frame)}
+  if(calm.addEventListener) calm.addEventListener('change',kick);
+  else if(calm.addListener) calm.addListener(kick);
+  document.addEventListener('visibilitychange',kick);
   function show(k){
     active=k;
     if(chips)[].forEach.call(chips.children,function(b){b.setAttribute('aria-pressed',b.dataset.name===k.name?'true':'false')});
@@ -109,7 +112,7 @@
     var cur=rot[0],target=-k.lon,t0=performance.now();
     spin=false;
     (function turn(now){
-      var t=Math.min(1,((now||performance.now())-t0)/(reduce?1:900)),e=1-Math.pow(1-t,3);
+      var t=calm.matches?1:Math.min(1,((now||performance.now())-t0)/900),e=1-Math.pow(1-t,3);
       rot[0]=cur+(target-cur)*e;rot[1]=rot[1]+((k.lat*.8)-rot[1])*e;draw();
       if(t<1)requestAnimationFrame(turn);
     })(t0);

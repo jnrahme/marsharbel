@@ -1,9 +1,11 @@
 /* Print layout for /prayer-library. Loaded with media="print", so it never touches the screen view. */
 @page { size: auto; margin: 16mm 15mm; }
 @media print {
+  .pv-stage > :not(.pv-head), .pv-caption { display: none !important; }
+  .pv-figure { margin: 0; }
   html, body { background: #fff !important; color: #111 !important; font-size: 11pt; }
   body { font-family: Georgia, "Times New Roman", serif; line-height: 1.45; }
-  .skip-link, .topbar, .lang-switcher-slot, .share-bar, .cta-row, .hero-figure,
+  .skip-link, .topbar, .lang-switcher-slot, .share-bar, .share-status, .cta-row, .hero-figure,
   .prayer-page #find-a-prayer, .prayer-page .finder, .footer-locales { display: none !important; }
   .prayer-page .section:has(> .finder) { display: none !important; }
   .prayer-page, .footer .site-shell { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }

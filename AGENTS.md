@@ -82,6 +82,7 @@ No passwords, tokens, keys, or credentials in the repo - ever. The repo is publi
 Joey wants every prayer page and nearly every other page beautifully animated, and the pictures real enough to be photographs. This replaces the older line that prayer pages stand still and that no generated picture stands on a page: scenes *behind* the words may be generated, documentary pictures *in* the pages may not.
 
 - The contract is `docs/specs/vigil-visual-revamp.md`, Parts 6 and 7: which page opens with what is decided by the stylesheet (`--room`, `--sky`), the script only adds light.
+- A scene must read the saved motion preference before its first frame. Check a page where navigation loads before translation with the translation script delayed.
 - Saint Charbel was a real man: he is always painted, never shown in a picture that could pass for a photograph. Unknown monks are seen from behind. The page says that the mountain of caves is a scene of a personal dream. Generated scenes are listed in `docs/seo/photo-rights-registry.md`.
 - The opening is complete before the first paint, without scripts, without a graphics card, with Save-Data and with less motion. When the scene comes, no word moves. A prayer page has its still picture from the start, and the server names it early (`.htaccess`). The skies start with their colors only: a photograph as large as the window becomes the largest paint of every page and is waited for by everybody, also by Google's test, which has no graphics card.
 - Where the stylesheet and a script place the same picture (the lamp in the first window of a laptop), both reckon the same way. Change both, and compare the still and the living picture side by side.
@@ -280,6 +281,20 @@ Check whether a feature is enabled before describing when a third-party check st
 When approved wording moves between a heading and its introduction, update the browser checks for both. Verify the words are present before measuring line breaks and separation from the photograph.
 
 When extending a command in `scripts/qa/run_full_qa.sh`, update the corresponding command in `scripts/qa/shard-manifest.tsv` and run `python3 scripts/qa/test_shard_manifest.py`. Keep measured weights and assignments intact for a command-only update.
+
+## Prayer library mountain
+
+Give each complete prayer card and each novena day its own Amen. The litany and chaplet each have one ending. Test a real cached Back after a small scroll, both with and without an Amen, and a second tab finishing a prayer while someone reads lower down. Opening the library alone must keep the ring empty.
+
+Test a stylesheet that takes effect after the load event. Keep the full blessing while assets continue arriving. Verify the still portrait and verse after eight seconds without progress while the ring is in view. Hold a finger down as the verse appears and check that release preserves the announcement's position, the verse and the replay control.
+
+Keep all twelve cave links, their painted doorways and the text of the verse usable without WebGL or script. The painted figure waits for a completed prayer. Count keyboard stops at each layout and tap the projected doorways on both sides of a rotation, including Firefox. Test a cave press interrupted by a lost context, a preference change and an offscreen pause. Check both sides of the picture breakpoint with a late response and with a failed one.
+
+Check the position of every name between pointer down and release, then verify the destination. Double the type after load with reduced motion. Repeat a return from Amen with the mountain stylesheet, detailed photograph and rim each missing in turn. The twelve links must remain reachable and the finished prayer must still reveal the painted figure.
+
+Turn the device with a missing photograph or rim both during the blessing and after it ends. Check the well across local midnight with drawing suspended and with a replacement image still pending. The invitation must never share the screen with yesterday's painted figure. Hold back Share without the mountain stylesheet and verify that a press still opens the intended prayer at both text sizes.
+
+At 320 px with doubled letters, check the first layout and then scroll down and back up. The floating menu must settle without resize errors, including when the Novena button has room only for the flame.
 
 ## Gallery files and navigation
 

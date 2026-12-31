@@ -1,5 +1,6 @@
 // The room of the prayer pages. Contract: docs/specs/vigil-visual-revamp.md, Part 6.
 const { test, expect, chromium } = require('@playwright/test');
+const arabicLetters = require('./helpers/arabic-letters');
 const { readFileSync, readdirSync, statSync } = require('node:fs');
 const { gzipSync } = require('node:zlib');
 const path = require('node:path');
@@ -15,7 +16,11 @@ const PAGES = ['', 'ar', 'de', 'en', 'es', 'fr', 'hi', 'it', 'pl', 'pt', 'ru', '
 const ROUTES = PAGES.filter(p => p.room).map(p => p.route);
 const wide = page => page.viewportSize().width >= 980, shape = page => { const { width, height } = page.viewportSize(); return width >= 600 || width >= height ? 'wide' : 'tall'; };
 
-test.beforeEach(({ context }) => context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort()));
+test.use({ context: async ({ context }, use) => {
+  await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+  await arabicLetters(context);
+  await use(context);
+} });
 
 // This browser draws in software, which the room refuses. A card made of paper says yes to everything and writes down what is asked of it.
 const paper = page => page.addInitScript(() => {
@@ -38,13 +43,26 @@ const paper = page => page.addInitScript(() => {
 const room = page => page.locator('main > .hero > .prayer-room');
 const drawing = page => page.evaluate(async () => { const a = window.drawn; await new Promise(go => setTimeout(go, 400)); return window.drawn - a; });
 
-test('88 pages open in the room, no page outside prayer does, and the server names the picture of just these', () => {
-  expect(ROUTES.length).toBe(88);
+test('every room and mountain has just its own first picture, with or without .html', () => {
+  const { paths: libraries } = require('./helpers/prayer-valley');
+  expect(ROUTES.length).toBe(88 - libraries.length);
   const rules = [...readFileSync(at('.htaccess'), 'utf8').matchAll(/SetEnvIf Request_URI "([^"]+)" (!?)prayer_room/g)].map(m => [new RegExp(m[1]), !m[2]]);
   expect(rules.length).toBe(2);
   const named = route => rules.reduce((on, [rule, yes]) => rule.test(route) ? yes : on, false);
-  expect(PAGES.filter(p => named(p.route) !== p.room).map(p => p.route)).toEqual([]);
-  expect(PAGES.filter(p => named(p.route + '.html') !== p.room).map(p => p.route)).toEqual([]);
+  const config = readFileSync(at('.htaccess'), 'utf8');
+  const mountain = [...config.matchAll(/SetEnvIf Request_URI "([^"]+)" (!?)prayer_mountain/g)];
+  for (const suffix of ['', '.html']) {
+    const hinted = p => mountain.reduce((on, [, pattern, off]) =>
+      new RegExp(pattern).test(p.route + suffix) ? !off : on, false);
+    expect(PAGES.filter(p => named(p.route + suffix) !== p.room).map(p => p.route)).toEqual([]);
+    expect(PAGES.filter(hinted).map(p => p.route).sort()).toEqual([...libraries].sort());
+    expect(PAGES.filter(p => hinted(p) && named(p.route + suffix))).toEqual([]);
+  }
+  for (const [scene, image] of [['room', 'first-'], ['mountain', 'valley-first-']]) {
+    const paths = [...config.matchAll(/Header add Link "<([^>]+)>; rel=preload; as=image; .*" env=prayer_(room|mountain)/g)]
+      .filter(([, , group]) => group === scene).map(([, path]) => path).sort();
+    expect(paths).toEqual(['tall', 'wide'].map(shape => '/media/prayer/' + image + shape + '.avif'));
+  }
 });
 
 async function settled(row) {
@@ -429,6 +447,7 @@ async function withRoomCard(info, check) {
   const browser = await chromium.launch({ args: [process.platform === 'darwin' ? '--use-angle=metal' : '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist'] });
   try {
     const context = await browser.newContext({ baseURL: info.project.use.baseURL, reducedMotion: 'reduce', serviceWorkers: 'block' });
+    await arabicLetters(context);
     await context.route(u => !['127.0.0.1', 'localhost'].includes(u.hostname), r => r.abort());
     await context.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'test' }; });
     const page = await context.newPage();
@@ -749,14 +768,12 @@ for (let part = 0; part < PARTS; part++) test(`no title and no small line has an
   }
   await browser.close(); expect(seen).toBeGreaterThan(500); expect(bad).toEqual([]);
 });
-// The Arabic letters of the live site (-v3) are not in this repository, so that the host cannot serve them in an old state. The files of the version before (-v2) are the same, byte for byte.
-const arabicLetters = page => page.route(/\/media\/fonts\/noto-(naskh|sans)-arabic-arabic-v3\.woff2/, r => r.fulfill({ contentType: 'font/woff2', body: readFileSync(at('media/fonts', path.basename(new URL(r.request().url()).pathname).replace('-v3', '-v2'))) }));
 const ARABIC = ROUTES.filter(route => route.startsWith('/ar/'));
-test('when a script of the menu is lost, its plain links can be read on the dark rock', async ({ page }, info) => {
+for (const path of ['/saint-charbel-prayer-for-healing', '/prayer-library']) test('when a script of the menu is lost, its plain links can be read on the dark rock ' + path, async ({ page }, info) => {
   test.skip(!['phone', 'laptop'].includes(info.project.name), 'phone and laptop cover it');
   test.setTimeout(90_000); const usual = page.viewportSize();
   for (const lost of [/\/nav\.js/, /\/menu-words\.js/]) for (const size of [usual, { width: 568, height: 320 }, { width: 844, height: 390 }]) { // In a low window the header stands free.
-    await page.setViewportSize(size); await page.route(lost, r => r.abort()); await page.goto('/saint-charbel-prayer-for-healing'); await expect(page.locator('.topbar .links > a').first()).toBeVisible({ timeout: 15_000 }); await page.waitForTimeout(300);
+    await page.setViewportSize(size); await page.route(lost, r => r.abort()); await page.goto(path); await expect(page.locator('.topbar .links > a').first()).toBeVisible({ timeout: 15_000 }); await page.waitForTimeout(300);
     const all = await letters(page, '.topbar :is(.links > a, .nav-parent)'); expect(all.length, String(lost)).toBeGreaterThan(5); expect(letters.bad(all), `${lost} lost, ${size.width}x${size.height}`).toEqual([]); await page.unroute(lost);
   }
 });
