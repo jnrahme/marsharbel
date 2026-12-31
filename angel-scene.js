@@ -11,7 +11,7 @@
 
   const FRAG = `#version 300 es
 precision highp float;in vec2 s;out vec4 o;
-uniform sampler2D uBelow,uRobe,uKinds,uBeams,uEarth,uMoon;uniform vec4 uFit,uForm,uFar,uGoal,uWay,uBeam,uLight;uniform float uT,uGlow,uFlip;uniform vec2 uShape,uHeart,uSide[24];
+uniform sampler2D uBelow,uRobe,uKinds,uBeams,uEarth,uMoon;uniform vec4 uFit,uForm,uFar,uGoal,uWay,uBeam,uLight;uniform float uT,uGlow,uFlip;uniform vec2 uShape,uHeart,uTurn,uSide[24];
 float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float soft(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}
@@ -47,18 +47,18 @@ vec3 way(vec2 t){
   vec2 m=vec2(uWay.x,1.),v=(t-uGoal.xy)*m,e=(t-uFar.xy)*m/uFar.z,side=vec2(1.-2.*uFlip,1.);float lod=log2(length(dFdx(e))*600.);
   vec3 c=vec3(.80,.88,1.)*(dots(t*m,29.,.12,.30,.6)+dots(t*m+7.3,13.,.26,.34,1.)*1.7+dots(t*m+3.1,47.,.05,.34,.4)*.5)*rise(.02,.10,uWay.y+.04*uT);
   if(max(abs(e.x),abs(e.y))<1.){ // a ball that turns; its evening stays where it is
-    vec2 n=e*side/.86;float r=dot(n,n),z=sqrt(max(0.,1.-r)),k=cos(uFar.w),l=sin(uFar.w);vec3 L=vec3(-.422,-.402,.814),b=vec3(n.x*k-z*l,n.y,n.x*l+z*k);
-    float day=(.02+1.12*rise(-.1,.7,dot(vec3(n,z),L)))/(.02+1.12*rise(-.1,.7,dot(b,L)));vec3 g=textureLod(uEarth,.5+.43*(r<1.?b.xy:n),lod).rgb;c=c*step(1.,r)+g*g*(r<1.?clamp(day,.25,3.):1.);
+    vec2 n=e*side/.86;float r=dot(n,n),z=sqrt(max(0.,1.-r));vec2 k=cos(uTurn),l=sin(uTurn);vec3 L=vec3(-.422,-.402,.814),b=vec3(0.,n.y*k.y-z*l.y,n.y*l.y+z*k.y);b.xz=vec2(n.x*k.x-b.z*l.x,n.x*l.x+b.z*k.x);
+    float day=(.02+1.12*rise(-.1,.7,dot(vec3(n,z),L)))/(.02+1.12*rise(-.1,.7,dot(b,L)));vec3 g=textureLod(uEarth,.5+.43*(r<1.?b.xy:n),lod).rgb;c=c*step(1.,r)+g*g*(r<1.?clamp(day,.25,1.6):1.);
   }
   float S=uGoal.w,C=sqrt(1.-S*S),D=S+v.y*C,lies=0.;
   if(D>0.){ // from above the picture of the Moon, from below a plain up to the horizon
     vec2 w=vec2(v.x*S,v.y)/D,q=w*side/uGoal.z*.5,X=dFdx(q),Y=dFdy(q);float r=length(w),far=length(q+vec2(.045,.10)),near=max(0.,-log2(sqrt(length(X)*length(Y))*1000.)-.2),i=floor(near),own=1.-rise(2.,4.,near);
     vec3 b=textureGrad(uMoon,vec2(.545,.60)+q,X,Y).rgb;b=mix(vec3(.27),b*b*1.25,own)*mix(i<1.?1.:dust(q,X,Y,i),dust(q,X,Y,i+1.),rise(0.,1.,near-i));
-    b*=(1.+uLight.y*vec3(1.6,1.7,1.35)*exp(-r/(.10+min(.35,uGoal.z*.004))))/(1.+(1.-own)*r*.22);lies=mix(1.,1.-rise(.452,.462,far),own);c=mix(c*rise(.455,.47,far*own+1.-own),b,lies);
+    float ring=fract(r*2.4-uT*.13)-.5;b*=(1.+uLight.y*(vec3(1.6,1.7,1.35)*exp(-r/(.10+min(.35,uGoal.z*.004)))+vec3(.8,.9,.7)*exp(-26.*ring*ring-r*2.6)))/(1.+(1.-own)*r*.22);lies=mix(1.,1.-rise(.452,.462,far),own);c=mix(c*rise(.455,.47,far*own+1.-own),b,lies);
   }
   // One shaft of light: a thread that begins over Lebanon, a ray in which both worlds hang, a pillar on the Moon; from near it is his robe.
   float a=t.y-uBeam.y,b=uGoal.y-t.y,k=a/max(.01,a+b),x=(v.x-(uBeam.x-uGoal.x)*uWay.x*(1.-clamp(k,0.,1.))-(uShape.x<1.?.212:.115)*uWay.x/uFit.z)/max(.0028,mix(uBeam.z,uBeam.w,k));
-  float go=uWay.y*1.6+uT*.1,n=soft(vec2(x*1.3+3.,t.y*2.2-go))*.6+soft(vec2(x*3.1+9.,t.y*4.6-go*1.7))*.4,f=textureLod(uRobe,vec2(.55+.25*x,.15+.12*sin(t.y*1.5-go*.9)),3.8).g,core=exp(-x*x*6.);
+  float go=uWay.y*1.6+uT*.2,n=soft(vec2(x*1.3+3.,t.y*2.2-go))*.6+soft(vec2(x*3.1+9.,t.y*4.6-go*1.7))*.4,f=textureLod(uRobe,vec2(.55+.25*x,.15+.12*sin(t.y*1.5-go*.9)),3.8).g,core=exp(-x*x*6.);
   c+=uLight.x*rise(-.004,.02,a)*mix(1.,rise(-.03,.05,b),rise(.08,.35,uGoal.z))*(1.-lies*mix(.85,.35,rise(.08,.6,uGoal.z)))*(vec3(1.,.90,.66)*core*(.25+.55*n*n)+vec3(.84,1.,.66)*exp(-x*x*1.5)*f*f*(.10+.95*n)+vec3(.02,.15,.068)*exp(-x*x)*(.35+1.3*n)*(1.-.4*core)
     +exp(-x*x*.9)*vec3(1.,.90,.62)*(dots(t*m+1.7,9.,.9,.75,4.)*1.5+dots(t*m+4.4,5.,1.7,.8,22.)*.8+dots(t*m+8.8,19.,.5,.8,1.6)*1.1));
   n=length(v*vec2(1.,1.4));return c+uLight.y*vec3(1.,.95,.80)*(exp(-n*n*900.)*.8+.22*exp(-n/(.012+.1*min(1.,uGoal.z*2.))));
@@ -172,11 +172,11 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     sheet(W, H); gl.viewport(0, 0, W, H); gl.useProgram(prog); [0, 1, 2, 3, 4, 5].forEach(i => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, [...tex, ...sky][i]); });
     // On the way he grows with the Moon under him.
     lie = fit(shown); const mid = (f.foot[0] + f.foot[1]) / 2, x = (mid - lie[0]) / lie[2], end = (f.sole - lie[1]) / lie[3];
-    const [q, , , y, moon, tilt, top, foot, light, glow] = way.at(place, end), [ex, ey, k] = way.earth(place), s = exp(moon - 5.3), low = (f.sole - f.horizon) / lie[3] * s, sink = max(0, tilt) * Math.PI / 180 + Math.atan(low), R = .72 * min(1, a * (tall ? 1 : .62)) * k, turn = .3 * sin(time * .1);
+    const [q, , , y, moon, tilt, top, foot, light, glow] = way.at(place, end), [ex, ey, k] = way.earth(place), s = exp(moon - 5.3), low = (f.sole - f.horizon) / lie[3] * s, sink = max(0, tilt) * Math.PI / 180 + Math.atan(low), R = .72 * min(1, a * (tall ? 1 : .62)) * k, yaw = .3 * sin(time * .1), nod = .1 * sin(time * .2), { cos } = Math, z = .0407 * sin(yaw) + .9744 * cos(yaw); // The eye floats around the Earth in a figure of eight: so it never stands still.
     if (place < 1) lie = [mid - x * lie[2] / s, f.sole - y * lie[3] / s, lie[2] / s, lie[3] / s]; if (q > .94) lie[1] = max(0, lie[1]); // near him nobody sees above the beginning of the robe
     gl.uniform2fv(at.uSide ??= gl.getUniformLocation(prog, 'uSide'), f.sides); u('uFit', ...lie); u('uForm', f.top, f.low, f.horizon, f.sole); u('uShape', f.w / f.h, H / w * view.clientWidth / lie[3]); u('uHeart', ...f.light);
-    u('uFar', ex, ey, R, turn); u('uGoal', x, y, exp(moon), sin(min(Math.PI / 2, sink))); u('uWay', a, place * 5.5, smooth((q - .86) / .08), q < .94 ? q < .68 ? 1 : 1 - 1e-3 : 0);
-    u('uBeam', ex + (.9744 * sin(turn) - .0407 * Math.cos(turn)) * .86 * R / a * (rtl && !tall ? -1 : 1), ey - .19 * R, top, foot); // Lebanon
+    u('uFar', ex, ey, R, 0); u('uTurn', yaw, nod); u('uGoal', x, y, exp(moon), sin(min(Math.PI / 2, sink))); u('uWay', a, place * 5.5, smooth((q - .86) / .08), q < .94 ? q < .68 ? 1 : 1 - 1e-3 : 0);
+    u('uBeam', ex + (.9744 * sin(yaw) - .0407 * cos(yaw)) * .86 * R / a * (rtl && !tall ? -1 : 1), ey + (z * sin(nod) - .2209 * cos(nod)) * .86 * R, top, foot); // Lebanon
     u('uLight', light, glow, smooth((q - .74) / .11), 1 - smooth((q - .925) / .02)); u('uGlow', smooth((q - .8) / .08)); u('uT', time); u('uFlip', rtl && !tall ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null); gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.NEAREST);
   }
