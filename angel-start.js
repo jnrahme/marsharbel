@@ -26,12 +26,13 @@
     // Whoever wants stillness, or has no card for the scene, has no empty stretch either. What stands before the reader stays before him.
     open(on) { if (on === !!far) return; const y = scrollY, was = far; main.classList.toggle('is-way', on); size(); walk(); jump(on ? y + far : max(0, y - was)); walk(); }
   };
-  const size = () => { far = parseFloat(getComputedStyle(open).marginBlockEnd) || 0; };
+  const size = () => { far = main.classList.contains('is-way') && parseFloat(getComputedStyle(open).marginBlockEnd) || 0; };
   const walk = () => {
     const p = way.place, there = p > .5; main.classList.toggle('is-there', there); // In the second half the title waits under his foot. Both times it stands out of sight when it changes its place.
     const seen = there ? 1 : 1 - smooth((p * 5.5 - .06) / .3); open.style.opacity = seen === 1 ? '' : seen; open.style.pointerEvents = seen < .4 ? 'none' : '';
-    if (there || view.classList.contains('is-live')) return; const [x, y, k] = way.earth(p), [a, b] = way.earth(0); // Until the scene is there, the picture itself follows the finger.
-    first.style.transform = p ? `translate(-50%, -50%) translate(${(x - a) * rtl * view.clientWidth}px, ${(y - b) * view.clientHeight}px) scale(${k})` : '';
+    // Until the scene is there, the picture itself follows the finger.
+    const s = first.style, moves = far && p && !view.classList.contains('is-live'), [x, y, k] = way.earth(p), [a, b] = way.earth(0);
+    s.transformOrigin = moves ? '0 0' : ''; s.translate = moves ? `${(x - a) * rtl * view.clientWidth}px ${(y - b) * view.clientHeight}px` : ''; s.scale = moves ? k : '';
   };
   const calm = window.scMotion?.('read') || matchMedia('(prefers-reduced-motion:reduce)');
   if (!calm.matches && window.WebGL2RenderingContext) { main.classList.add('is-way'); size(); } walk();
@@ -42,7 +43,7 @@
   const tells = window.PerformanceObserver?.supportedEntryTypes?.includes('largest-contentful-paint');
   let asked = false; const scene = () => { if (!asked) document.head.append(Object.assign(document.createElement('script'), { src: '/angel-scene.js?v=20261230-5', onerror() { way.still(); way.open(false); } })); asked = true; };
   if (tells) new PerformanceObserver((list, eye) => { if (list.getEntries().some(e => e.element === first)) { eye.disconnect(); scene(); } }).observe({ type: 'largest-contentful-paint', buffered: true });
-  loaded(() => setTimeout(scene, tells ? 1500 : 300));
+  loaded(() => setTimeout(scene, tells && way.place < .2 ? 1500 : 300));
 
   // The same place stays before the reader, on a turned phone and on a page opened again: on the way the same picture (-1), among the prayers the same line, or the same words where the page has another height.
   let place = null, wide = innerWidth, quiet = 0, own = false, held = false, later = 0;

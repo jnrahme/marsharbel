@@ -40,7 +40,6 @@
 }
 .angel :is(h1, h2, p, blockquote) { margin: 0; color: inherit; }
 .angel :is(h1, .angel-verse) { font-family: 'Cormorant Garamond', 'Noto Naskh Arabic', 'Noto Serif Devanagari', 'Noto Serif Thai', serif; }
-.angel-open .angel-glass { container-type: inline-size; }
 .angel h1 { font-size: min(max(2.25rem, 11.5vw), 16vw, 4.5rem, 19cqi); font-weight: 600; line-height: var(--air-title); letter-spacing: -.01em; text-wrap: balance; }
 .angel blockquote { padding: 0; border: 0; background: none; quotes: none; }
 .angel .angel-verse { font-size: clamp(1.375rem, 6.6vw, 1.875rem); font-weight: 600; line-height: var(--air-verse); }
@@ -50,10 +49,9 @@
 .angel .source-meta { margin-block-start: 16px; color: var(--soft); font-weight: 500; }
 .angel figcaption { margin-block-start: 40px; color: var(--soft); font-weight: 500; }
 .angel-skip { display: none; }
-.angel-open, .angel-open .angel-glass { position: relative; }
-.angel-open { isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - 7.5rem); padding-block: calc(var(--sole) + 20px) 16px; box-sizing: border-box; }
+.angel-open { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - 7.5rem); padding-block: calc(var(--sole) + 20px) 16px; box-sizing: border-box; }
 .angel-open::before { content: ''; position: absolute; inset: 0 calc(50% - 50vw) auto; height: calc(var(--sc-top, 0px) + max(56px, 3.5rem)); background: linear-gradient(rgba(5, 7, 12, .8) 24%, rgba(5, 7, 12, .46) 52%, rgba(5, 7, 12, .14) 78%, transparent); }
-.angel-open .angel-glass { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 8px; }
+.angel-open .angel-glass { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 8px; margin-block-start: 0; container-type: inline-size; }
 .angel-open :is(h1, p) { flex: 1 0 100%; }
 .angel-open p { color: var(--soft); }
 .angel figcaption p + p { margin-block-start: 16px; }
@@ -87,7 +85,6 @@
   }
 }
 @supports (margin: round(1svh, 8px)) { .angel-glass { margin-block-start: round(72svh, 8px); } }
-.angel-open .angel-glass { margin-block-start: 0; }
 .angel .angel-memory > figcaption { margin-block-start: 24px; }
 @media (max-width: 359px) { .angel-glass { padding: 16px; } }
 @media (max-width: 359px), (max-width: 900px) and (min-aspect-ratio: 5/4) { .angel-open :is(.btn, .share-bar button) { padding-inline: 16px; } }
@@ -113,12 +110,13 @@
 /* The way (docs/angel-scene.md). Before it the title floats under the Earth, after it the same title stands under his foot. */
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .is-way { --way: 550svh; }
-  .angel-open { margin-block-end: var(--way, 0px); }
+  .angel-open { margin-block-end: var(--way, 20px); }
   .is-there > .angel-open { transform: translateY(var(--way)); }
   .is-way.is-there > .angel-open::before { content: none; }
-  .angel:not(.is-there) .angel-open .angel-glass { justify-content: center; margin-block-end: -16px; border-color: transparent; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-align: center; }
+  .angel:not(.is-there) .angel-open .angel-glass { margin-block-end: -16px; border-color: transparent; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-align: center; }
   .angel:not(.is-there) .angel-open .angel-glass::before { content: ''; position: absolute; z-index: -1; inset: -13rem -9rem -5rem; background: radial-gradient(closest-side, rgba(4, 6, 10, .86) 45%, transparent); }
   .angel:not(.is-there) .angel-open :is(h1, p, .angel-skip) { transform: translateY(-4rem); }
+  .angel:not(.is-there) .angel-open :is(.read-aloud-btn, .share-bar button) { flex: 0 1 calc(50% - 4px); justify-content: center; }
   .angel:not(.is-there) .angel-skip { display: block; flex: 1 0 100%; height: 0; }
   .angel:not(.is-there) .angel-open .angel-glass::after { content: ''; position: var(--sign, absolute); bottom: var(--low-sign, calc(100% + 4.5rem)); left: calc(50% - 10px); width: 20px; height: 8rem; background: radial-gradient(#fff7e3 1.5px, rgba(211, 178, 110, .5) 3px, transparent 9px) 0 0 / 20px 20px no-repeat, linear-gradient(transparent, #fff7e3) 50% 0 / 2px 5rem no-repeat; animation: angel-sign 2.6s .4s infinite both; }
 }

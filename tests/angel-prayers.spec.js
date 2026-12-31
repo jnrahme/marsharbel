@@ -18,7 +18,7 @@ const live = page => expect(view(page)).toHaveClass(/is-live/, { timeout: 15_000
 const pictures = page => page.evaluate(async () => { const a = card.pictures; await new Promise(go => setTimeout(go, 350)); return card.pictures - a; });
 const state = page => page.evaluate(() => document.querySelector('.angel-view canvas').scene.state);
 const shown = page => page.evaluate(async () => { const img = document.querySelector('.angel-view img'); await img.decode().catch(() => {}); return [img.currentSrc.split('/').pop(), img.naturalWidth > 0]; });
-const way = page => page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.angel-open')).marginBlockEnd) || 0); // How long the way is, in pixels: nothing where nothing moves.
+const way = page => page.evaluate(() => document.querySelector('.angel').classList.contains('is-way') ? parseFloat(getComputedStyle(document.querySelector('.angel-open')).marginBlockEnd) : 0); // How long the way is, in pixels: nothing where nothing moves.
 const jump = (page, y) => page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y);
 const only = (info, name = 'laptop') => test.skip(info.project.name !== name, `runs once, on ${name}`);
 

@@ -216,7 +216,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   // The Earth keeps its frame until the still arrives, and does not come back after a live scene.
   const show = () => {
     if (!first.naturalWidth || !/angel-whole-/.test(first.currentSrc)) return;
-    view.classList.add('is-whole'); first.style.opacity = first.style.transform = '';
+    view.classList.add('is-whole'); first.style.opacity = '';
   };
   first.addEventListener('load', show);
   const whole = () => { if (view.classList.contains('is-live')) first.style.opacity = 0; way.still(); show(); };
