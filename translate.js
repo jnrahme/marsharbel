@@ -2,7 +2,7 @@
 // choice before it knows whether a graphics card is available.
 window.scMotion = (function () {
   var motion, button, ready, stopped = false, late = false, sawStop = false, plain = false;
-  var root = document.documentElement, key = 'scStill', system, colors, news, supportsMenu;
+  var root = document.documentElement, key = 'scStill', system, colors, news, supportsMenu, words;
   function required() {
     // Scenes that gave way to the colors of the system come back with the next page. Until then there is nothing to start.
     plain = plain || colors.matches;
@@ -11,7 +11,8 @@ window.scMotion = (function () {
   }
   function label() {
     if (!button) return;
-    var words = window.SC_MENU_WORDS && window.SC_MENU_WORDS[root.lang];
+    // A browser that translates the page itself names a language the site may not have. Then the last words stay.
+    words = window.SC_MENU_WORDS && window.SC_MENU_WORDS[root.lang] || words;
     var name = words && words[stopped ? 'motion.play' : 'motion.stop'];
     button.hidden = required() || !name;
     if (name) {

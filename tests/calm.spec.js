@@ -137,6 +137,23 @@ test('a stop survives reload, page and language changes, and the system always w
   await expect(page.locator(button)).toBeHidden();
   await expect(page.locator('html')).toHaveAttribute('data-sc-still', '');
 });
+test('a page that the browser itself translates keeps the button and its words', async ({ page }) => {
+  await open(page, '/news');
+  const control = page.locator(button), speak = lang => page.evaluate(lang => { document.documentElement.lang = lang; }, lang);
+  await expect(control).toHaveAccessibleName(labels['motion.stop']);
+  // Chrome writes the language it translates into on the page. The site has no words in Dutch.
+  await speak('nl');
+  await control.click();
+  await expect(control).toBeVisible();
+  await expect(control).toHaveAccessibleName(labels['motion.play']);
+  await control.click();
+  await expect(control).toHaveAccessibleName(labels['motion.stop']);
+  // Arabic is a language of the site whose two words still wait for a native reader. No button there with English words.
+  await speak('ar');
+  await expect(control).toBeHidden();
+  await speak('en');
+  await expect(control).toBeVisible();
+});
 test('the wish of the system arrives also while the scenes keep asking for it', async ({ page }) => {
   await open(page, '/saint-charbel-novena-day-9');
   await expect(page.locator(button)).toBeVisible();
