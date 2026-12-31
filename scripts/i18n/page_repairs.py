@@ -37,7 +37,7 @@ MODULE = 'scripts/i18n/page_repairs.py'
 RECORD = 'scripts/i18n/page_repairs.json'
 WORDS = 'locales/{}/page-repairs.json'
 ENGLISH = 'locales/en/page-repairs-copy.json'
-INPUTS = (MODULE, RECORD, ENGLISH, *(WORDS.format(lang) for lang in ('ar', 'es', 'fr', 'hi', 'pl', 'pt')), 'scripts/i18n/english_links.py',
+INPUTS = (MODULE, RECORD, ENGLISH, *(WORDS.format(lang) for lang in ('ar', 'es', 'fr', 'hi', 'pl', 'pt', 'ru')), 'scripts/i18n/english_links.py',
           'scripts/i18n/thai_lines.py', 'locales/th/keep-together.json', 'scripts/i18n/page_pictures.py', 'locales/guide-pictures.json', 'scripts/i18n/french_lines.py')  # Files that take part in every proof of a sealed page.
 HEADER = re.compile(r'<header\b[\s\S]*?</header>')
 MAIN = re.compile(r'<main\b[\s\S]*?</main>')
