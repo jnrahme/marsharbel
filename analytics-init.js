@@ -27,14 +27,22 @@
   window.gtag('config', 'G-CJX1M0VFKP');
   // Finite event vocabulary. Never copy page URLs, form fields or arbitrary
   // parameters into analytics. QA runs produce no growth events.
+  // The only calendar files the tag may hear of.
+  var calendarPaths = ['/saint-charbel-22nd-2027.ics', '/saint-charbel-nine-days-2026.ics'];
   window.MarGrowth = {
-    event: function (name, method) {
+    event: function (name, method, fields) {
       if (isRobot() || typeof window.gtag !== 'function') return false;
-      if (!['daily_prayer_signup', 'share', 'testimony_submit', 'outbound_youtube'].includes(name)) return false;
+      if (!['daily_prayer_signup', 'share', 'testimony_submit', 'outbound_youtube', 'calendar_download'].includes(name)) return false;
       var params = {};
       if (name === 'share') {
         if (!['native', 'copy', 'facebook', 'x', 'whatsapp', 'telegram', 'viber', 'email', 'pinterest', 'line', 'vk'].includes(method)) return false;
         params.method = method;
+      }
+      if (name === 'calendar_download') {
+        var file = calendarPaths.indexOf(fields && fields.link_path);
+        if (file < 0 || fields.file_name !== calendarPaths[file].slice(1)) return false;
+        params.file_name = calendarPaths[file].slice(1);
+        params.link_path = calendarPaths[file];
       }
       try { window.gtag('event', name, params); return true; } catch (_) { return false; }
     }
@@ -48,6 +56,9 @@
     if ((url.protocol === 'https:' || url.protocol === 'http:') &&
         /^(?:www\.|m\.)?(?:youtube\.com|youtu\.be)$/.test(url.hostname)) {
       window.MarGrowth.event('outbound_youtube');
+    }
+    if (url.origin === location.origin && calendarPaths.indexOf(url.pathname) >= 0) {
+      window.MarGrowth.event('calendar_download', undefined, { file_name: url.pathname.slice(1), link_path: url.pathname });
     }
   });
 })();
