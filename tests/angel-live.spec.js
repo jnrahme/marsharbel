@@ -124,6 +124,18 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
     expect(errors).toEqual([]); await end();
   });
 
+  test('the night beside him stays dark: no speck at the edge of his picture is drawn out into a line', async ({}, info) => {
+    test.setTimeout(60_000); const { page, errors, end } = await open(info, { viewport: { width: 820, height: 1180 }, deviceScaleFactor: 2 }), lines = await page.evaluate(async () => {
+      const canvas = document.querySelector('.angel-view canvas'), c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }), out = [], w = c.width = canvas.width, h = c.height = canvas.height;
+      for (let i = 76; i <= 90; i++) { // a level line in the dark that begins at the side of the window: lighter than six rows above it and below it
+        canvas.scene.hold(0, 9, i / 100); g.drawImage(canvas, 0, 0); const d = g.getImageData(0, 0, w, h).data, v = (x, y) => { const k = (y * w + x) * 4; return (d[k] + d[k + 1] + d[k + 2]) / 3; };
+        for (const x of [k => k, k => w - 1 - k]) for (let y = 6; y < h - 6; y++) { let k = 0; for (; k < w; k++) { const by = Math.max(v(x(k), y - 6), v(x(k), y + 6)); if (by > 16 || v(x(k), y) - by < 1.5) break; } if (k > w * .04) out.push(`at .${i}, ${y} of ${h} down, ${k} points long`); }
+        await new Promise(go => setTimeout(go));
+      } return out;
+    });
+    expect(lines).toEqual([]); expect(errors).toEqual([]); await end();
+  });
+
   test('the live picture begins where the still picture ends, in windows of every shape', async ({}, info) => {
     test.setTimeout(120_000);
     for (const [width, height] of [[390, 844], [320, 568], [360, 640], [768, 1024], [820, 1180], [1366, 768], [1920, 950], [1024, 900]]) {
