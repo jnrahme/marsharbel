@@ -2889,7 +2889,7 @@ test('after a reload the place of the grotto is dark at once, before a candle is
   let come;
   const later = new Promise(done => { come = done; });
   await page.route('**/vigil-candles.js*', async r => { await later; await r.fallback(); });
-  await page.reload();
+  await page.reload({ waitUntil: 'commit' }); // On a busy computer the page asks for the candles before it has loaded, and then it would wait for them.
   await lit(page);
   await expect.poll(() => dark(page), { timeout: 20000 }).toBe('dark');
   await expect(page.locator('.vg-dusk')).toHaveCount(0);
