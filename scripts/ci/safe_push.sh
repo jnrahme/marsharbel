@@ -22,6 +22,6 @@ if [[ "$(git config --get core.hooksPath || true)" != .githooks || ! -x .githook
 fi
 # UI and layout changes run their browser-quality specs here, hooks or not. The pre-push hook runs the
 # same script, and parts that passed on this commit are not run twice.
-bash scripts/ci/ui_gate.sh
+bash scripts/ci/ui_gate.sh "$remote"
 # Explicit refspec: a branch tracking origin/stage with push.default=upstream must not move stage.
 exec git push --set-upstream "$remote" "refs/heads/$branch:refs/heads/$branch"

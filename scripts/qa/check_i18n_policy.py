@@ -384,6 +384,47 @@ def candle_template_errors(root):
             if text != '{{name}} · {{line}}' and not re.fullmatch(r'\{\{[a-z]+\}\}', text)]
 
 
+MONTHLY_PAGES = ('saint-charbel-christmas-week.html', 'saint-charbel-novena-day-9.html')
+
+
+def monthly_calendar_wording(root, file):
+    """Jan 22 spec 3.6 step 7: (old calendar words this page may still answer for, new words admitted)."""
+    from i18n import christmas_nine_days_calendar as calendar
+    path = Path(root) / file
+    if file not in MONTHLY_PAGES or not path.exists():
+        return Counter(), Counter()
+    data = path.read_bytes()
+    christmas = file == calendar.PATH
+    if christmas:
+        if calendar.restore(file, data) == data:
+            return Counter(), Counter()
+    elif data.count(calendar.NEW_BLOCK) != 1 or calendar.BLOCK in data:
+        return Counter(), Counter()
+    shared = read_json(Path(root) / 'locales/en/christmas-nine-days-calendar-copy.json')['values'][file]
+    new = Counter(extract_html(calendar.NEW_BLOCK.decode()))
+    if christmas:
+        new += Counter(extract_html(calendar.NEW_NOTE.decode()))
+    return Counter(shared), new
+
+
+def monthly_calendar_errors(root):
+    """Jan 22 spec 3.6 step 8: the served pages, read before any restoration."""
+    from i18n import christmas_nine_days_calendar as calendar
+    errors = []
+    christmas, day9 = (Path(root) / name for name in MONTHLY_PAGES)
+    if not christmas.exists() or not day9.exists():
+        return ['monthly calendar: a served page is missing']
+    data = christmas.read_bytes()
+    if (data.count(calendar.NEW_BLOCK + calendar.FREE_BOOKS_INSERT) != 1 or data.count(calendar.NEW_BLOCK) != 1
+            or data.count(calendar.NEW_NOTE) != 1 or calendar.BLOCK in data or calendar.OLD_NOTE in data
+            or b'/saint-charbel-nine-days-2026.ics' in data):
+        errors.append(f'{christmas.name}: the monthly calendar block or note is not the reviewed one')
+    data = day9.read_bytes()
+    if data.count(calendar.NEW_BLOCK) != 1 or calendar.BLOCK in data:
+        errors.append(f'{day9.name}: the monthly calendar block is not the reviewed one')
+    return errors
+
+
 def check(root=ROOT):
     baseline = read_json(root/'locales/legacy-text-baseline.json')
     errors = []
@@ -393,6 +434,8 @@ def check(root=ROOT):
         errors.append(str(exc))
         english_first_pages = {}
     errors.extend(check_registered_feature(root))
+    if root == ROOT or any((root/name).exists() for name in MONTHLY_PAGES):
+        errors.extend(monthly_calendar_errors(root))
     errors.extend(candle_template_errors(root))
     error_404_path = root / "404.html"
     error_404_rendered = render_error_404(root) if error_404_path.exists() else None
@@ -629,7 +672,9 @@ def check(root=ROOT):
         stale_free_books = free_books - Counter(values)
         if stale_free_books:
             errors.append(f'{file}: free-books admitted link missing from the page: {sorted(stale_free_books)}')
-        stale_scripture = Counter(scripture_catalog.get(lfile, {})) - Counter(values)
+        restored_old, monthly_new = monthly_calendar_wording(root, file)
+        additions -= monthly_new
+        stale_scripture = Counter(scripture_catalog.get(lfile, {})) - Counter(values) - restored_old
         if stale_scripture:
             errors.append(f'{file}: scripture-copy catalog entries missing from the page: {sorted(stale_scripture)[:3]}')
         stale_rosary_mysteries = Counter(rosary_mysteries_catalog.get(lfile, {})) - Counter(values)
