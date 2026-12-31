@@ -131,23 +131,27 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
     next.forEach(equip);
     if (next.length) idle(prepare);
   }
-  function dress(book) {
-    if (book.real) return;
-    if (!book.host) equip(book);
-    book.real = true;
-    book.last = '';
-    book.card.classList.add('is-real');
-    look(book.row);
-    goal(book, book.host.getBoundingClientRect(), 0);
-    pose(book); // The first picture with its thickness is right already.
+  // First everything is written, then measured once, then posed: the page is laid out one time and not once for every book.
+  function dress(list) {
+    list = list.filter(book => !book.real);
+    for (const book of list) {
+      if (!book.host) equip(book);
+      book.real = true; book.last = '';
+      book.card.classList.add('is-real');
+    }
+    rows.forEach(look);
+    list.map(book => [book, book.host.getBoundingClientRect()]).forEach(([book, box]) => { goal(book, box, 0); pose(book); });
+  }
+  function stay(book) {
+    if (book.leaving) book.cover.style.viewTransitionName = '';
+    book.leaving = false;
   }
   function undress(book) {
     if (!book.real) return;
     book.real = false;
     book.mount.style.transform = '';
     book.open = book.speed = 0;
-    book.held = book.over = book.leaving = false;
-    book.out = false;
+    book.held = book.over = book.out = false;
     book.card.classList.remove('is-real', 'is-aside');
   }
   // Everything is measured from the upper left corner of the closed cover, in points of the screen. A book that is read from
@@ -269,9 +273,10 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
     for (const { target, isIntersecting } of entries) {
       const book = books.get(target);
       if (target === sky) skyVisible = isIntersecting;
-      else if (isIntersecting) { near.add(book); if (!still()) dress(book); paint(book); book.focus = book.link.matches(':focus-visible'); }
+      else if (isIntersecting) { near.add(book); paint(book); book.focus = book.link.matches(':focus-visible'); }
       else { near.delete(book); undress(book); }
     }
+    if (!still()) dress([...near]);
     wake();
   }, { rootMargin: '15% 20%' });
   shelf.querySelectorAll('.shelf-section .promo-grid').forEach(grid => {
@@ -304,6 +309,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
         book.leaving = true; wake();
         // The browser carries the cover over to a reader that begins with the same closed book.
         cover.style.viewTransitionName = 'sc-book';
+        setTimeout(() => { stay(book); wake(); }, 6000); // No network: the book closes again.
         try { sessionStorage.setItem('scBook', JSON.stringify({ href: link.href, at: Date.now() })); } catch { /* Storage is optional. */ }
       });
     });
@@ -315,21 +321,22 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
       const { grid } = row, style = getComputedStyle(grid), shown = row.books.filter(book => book.card.offsetWidth);
       if (!shown.length) continue;
       row.swipe = style.display === 'flex';
-      row.pitch = shown[0].card.offsetWidth;
+      row.pitch = Math.min(...shown.map(book => book.card.offsetWidth)); // One book may have the room of two.
       row.side = parseFloat(style.paddingInlineStart) + row.pitch / 2;
       row.columns = Math.round(grid.clientWidth / row.pitch);
       // The place of a book in its row, from where one begins to read.
-      for (const { card, id } of shown) row.books[id - row.books[0].id].column = Math.round((rtl ? grid.clientWidth - card.offsetLeft - card.offsetWidth : card.offsetLeft) / row.pitch);
+      for (const book of shown) { const { offsetLeft: x, offsetWidth: wide } = book.card; book.column = Math.round((rtl ? grid.clientWidth - x - wide : x) / row.pitch); }
     }
     wake();
   }
   function sync() {
     cancel();
     for (const book of books.values()) {
-      book.leaving = book.held = false; book.finger = 0; book.cover.style.viewTransitionName = '';
+      stay(book);
+      book.held = false; book.finger = 0; book.focus = book.link.matches(':focus-visible');
       if (still()) undress(book);
-      else if (near.has(book)) { dress(book); book.focus = book.link.matches(':focus-visible'); }
     }
+    if (!still()) dress([...near]);
     fly(still() ? 1 : age / FLIGHT);
     wake();
     idle(prepare);
