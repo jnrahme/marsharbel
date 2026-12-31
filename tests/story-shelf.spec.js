@@ -448,7 +448,7 @@ test('the edge of the cover goes with the mouse, closes on leave, and search kee
   await expect(page.locator(book+':visible')).toHaveCount(40);
 });
 
-test('stop while open, continue, print and reopen the stopped shelf',async({page})=>{
+test('stop while open, continue, print and reopen the stopped shelf',async({page},info)=>{
   await open(page);
   await shelf(page);
   const card=first(page), stop=page.locator('.sc-motion');
@@ -472,6 +472,9 @@ test('stop while open, continue, print and reopen the stopped shelf',async({page
   await page.emulateMedia({media:'print'});
   await expect.poll(()=>angle(first(page))).toBe(0);
   expect(await drawn(first(page))).toBe('none');
+  // On paper no row is swiped, no book is cut by the end of a sheet, and the shadow of the case does not cover the first row.
+  if(info.project.name==='laptop') expect(await page.locator('.promo-grid').first().evaluate(e=>[getComputedStyle(e).display,[...e.children].every(card=>card.getBoundingClientRect().right<=e.getBoundingClientRect().right+1),
+    getComputedStyle(e.children[0]).breakInside,getComputedStyle(e.previousElementSibling,'::after').display])).toEqual(['grid',true,'avoid','none']);
 });
 
 test('the shelf is complete while its script is delayed or refused, and nothing moves when it comes',async({page})=>{

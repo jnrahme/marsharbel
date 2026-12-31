@@ -102,7 +102,7 @@ body.is-story-shelf .promo-card picture::before {
 }
 body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card picture img {
   position: relative; flex: none; box-sizing: border-box; width: min(100% - 14px, var(--cover) * .84 * var(--r, 1.5)); height: auto; aspect-ratio: auto var(--r, 1.5); object-fit: contain;
-  border: 1px solid #0006; border-radius: var(--arch, 1px); box-shadow: 0 0 0 2px var(--gold), 0 -1px 2px 3px #0005, 0 1px 1px 3px #ffffff30; transform: none; transition: none;
+  color: var(--gold); border: 1px solid #0006; border-radius: var(--arch, 1px); box-shadow: 0 0 0 2px var(--gold), 0 -1px 2px 3px #0005, 0 1px 1px 3px #ffffff30; transform: none; transition: none;
 }
 body.is-story-shelf .promo-card picture[data-title]::after {
   content: attr(data-title); content: attr(data-title) / ''; position: relative; flex: 1; display: grid; place-content: center; padding: .25em .4em 0; text-align: center; text-wrap: balance;
@@ -137,7 +137,7 @@ body.is-story-shelf .promo-card:nth-child(5n) { --at: 4; }
 @media (max-width: 700px) {
   body.is-story-shelf .shelf-jump { justify-content: start; margin-inline: calc(50% - 50vw); padding-inline: 1.2rem; }
 }
-@media print { body.is-story-shelf .shelf-section { --pitch: 23vw; --flight: 0px; } body.is-story-shelf .promo-card picture::after { color: #000 !important; } }
+@media print { body.is-story-shelf .shelf-section { --pitch: 23vw; --flight: 0px; } body.is-story-shelf .shelf-head::after { display: none; } body.is-story-shelf .promo-card { break-inside: avoid; } body.is-story-shelf .promo-card picture::after { color: #000 !important; } }
 @media screen and (min-width: 1001px) {
   body.is-story-shelf .shelf-section { --part: .82; --pitch: calc((min(1180px, 100vw - 2.4rem) - 30px) / var(--row, 5)); }
   body.is-story-shelf :is(#shelf-lebanon, #shelf-jesus, #shelf-modern) { --row: 4; }
