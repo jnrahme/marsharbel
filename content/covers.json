@@ -1,5 +1,5 @@
 {
-  "note": "The binding of each book, chosen in the spirit of its story. The shelf and the reader show the same cover. cloth: colour of the boards. gold: colour of the stamped title and lines. binding: linen, leather or half (linen boards with a leather spine in the colour of spine). arch: the painting ends in an arch that is this many per cent of its height; its frame follows it.",
+  "note": "The binding of each book, chosen in the spirit of its story. The shelf and the reader show the same cover. cloth: colour of the boards. gold: colour of the stamped title and lines. binding: linen, leather or half (linen boards with a leather spine in the colour of spine). arch: the painting ends in an arch that is this many per cent of its height; its frame follows it. living: true as soon as the reader of this book begins with the closed book; then the shelf hands it over closed.",
   "covers": {
     "joyful-annunciation": { "cloth": "#24507c", "gold": "#f0d08a", "binding": "linen" },
     "joyful-visitation": { "cloth": "#9a454f", "gold": "#f8e2b0", "binding": "linen" },

@@ -231,7 +231,8 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
     if (book.over) ask = Math.max(16, Math.acos(clamp(book.reach, 0, 1)) * 57.3 * .92); // The edge of the cover goes with the mouse.
     if (book.focus) ask = Math.max(ask, 46);
     if (book.held) ask = Math.max(ask, 58);
-    if (book.leaving) ask = 82;
+    // A story whose reader begins with the closed book gets it closed and turned to the front; into the others it opens wide.
+    if (book.leaving) ask = book.living ? 0 : 82;
     book.ex = innerWidth / 2 - box.left;
     book.ey = clamp(middle * .92 - box.top, -box.height * .35, box.height * .8);
     return book.painted ? ask : 0;
@@ -251,6 +252,8 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
     rows.forEach(look);
     for (const [book, box] of boxes) {
       const target = goal(book, box, now);
+      book.front += ((book.leaving && book.living ? 1 : 0) - book.front) * (1 - Math.exp(-dt / 60));
+      book.yaw *= 1 - book.front;
       // A spring: soft at the beginning, soft at the end, at rest after about 300 ms.
       const stiff = book.held || book.leaving ? 210 : 300, damp = 2 * Math.sqrt(stiff) * .92;
       for (let rest = dt; rest > 0; rest -= 8) {
@@ -261,7 +264,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
       if (Math.abs(target - book.open) < .05 && Math.abs(book.speed) < .6) { book.open = target; book.speed = 0; }
       else more = true;
       book.open = clamp(book.open, 0, 88);
-      if (book.finger && !book.held) more = true;
+      if ((book.finger && !book.held) || book.front % 1 > .01) more = true;
       if (pose(book)) more = true;
     }
     if (more) wake();
@@ -284,7 +287,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
     rows.push(row);
     grid.querySelectorAll('.promo-card').forEach(card => {
       const cover = card.querySelector('picture'), link = card.querySelector('.promo-link');
-      const book = { id: books.size, row, card, cover, link, image: cover.querySelector('img'), open: 0, speed: 0 };
+      const book = { id: books.size, row, card, cover, link, image: cover.querySelector('img'), living: 'living' in card.dataset, open: 0, speed: 0, front: 0 };
       books.set(card, card.book = book);
       row.books.push(book);
       const free = () => { book.finger = 0; book.held = false; wake(); };

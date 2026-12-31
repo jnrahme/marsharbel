@@ -204,7 +204,7 @@ def _card_html(book, title, summary, listen, rtl, first, lang, root):
         name = keep_names(root, name)
     look = f"--r:{round(ratio, 3):g};--type:{cover_type(name, ratio, lang)};--cloth:{bound['cloth']};--gold:{bound['gold']}" + (f";--spine:{bound['spine']}" if 'spine' in bound else '') + (f";--arch:50% 50% 1px 1px/{bound['arch']}% {bound['arch']}% 1px 1px" if 'arch' in bound else '')
     return (
-        f'<article class="promo-card reveal" data-binding="{bound["binding"]}" style="{look}">\n'
+        f'<article class="promo-card reveal" data-binding="{bound["binding"]}"{" data-living" if bound.get("living") else ""} style="{look}">\n'
         '<picture data-title="' + escape(name, quote=True) + '"><img src="' + escape(src, quote=True) + '" width="' + str(cover['width'])
         + '" height="' + str(cover['height']) + '" alt=""' + (' fetchpriority="high"' if first else ' loading="lazy"')
         + ' decoding="async" /></picture>\n'

@@ -52,7 +52,7 @@ function card(id, first) {
   if (!bound) throw new Error(`${b.slug}: content/covers.json needs its binding`);
   const name = coverTitle(t.title), ratio = cover.width / cover.height;
   const look = `--r:${+ratio.toFixed(3)};--type:${coverType(name, ratio)};--cloth:${bound.cloth};--gold:${bound.gold}${bound.spine ? `;--spine:${bound.spine}` : ''}${bound.arch ? `;--arch:50% 50% 1px 1px/${bound.arch}% ${bound.arch}% 1px 1px` : ''}`;
-  return `<article class="promo-card reveal" data-keywords="${esc(t.keywords.join(' '))}" data-binding="${bound.binding}" style="${look}">
+  return `<article class="promo-card reveal" data-keywords="${esc(t.keywords.join(' '))}" data-binding="${bound.binding}"${bound.living ? ' data-living' : ''} style="${look}">
           <picture data-title="${esc(name)}"><img src="./${cover.path}" width="${cover.width}" height="${cover.height}" alt="${esc(t.coverAlt)}" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" /></picture>
           <div class="promo-body">${t.kicker ? `<span class="promo-kicker">${esc(t.kicker)}</span>` : ''}<h4>${esc(t.title)}</h4>
             <p>${esc(t.summary)}</p>
