@@ -49,8 +49,9 @@
     drawn = now;
   }
   // A child touches a crane: it flies a short round and comes back. Links and fields keep every touch of their own.
-  shelf.addEventListener('click', e => {
-    if (still() || !scene || age < FLIGHT || e.target.closest('a,button,input,label')) return;
+  // The window listens: on the page itself some screen readers would call everything clickable.
+  addEventListener('click', e => {
+    if (still() || !scene || age < FLIGHT || e.target.closest?.('a,button,input,label')) return;
     const box = sky.getBoundingClientRect(), bird = scene.find(e.clientX - box.left, e.clientY - box.top);
     if (bird && !bird.trip) { bird.trip = .001; wake(); }
   });
