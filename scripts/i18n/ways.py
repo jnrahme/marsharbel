@@ -48,18 +48,19 @@ ENTRANCES = ('saint-charbel-prayers', 'en/prayers', 'ar/prayer-library', 'ar/pra
 def words(root, lang):
     """Names and addresses of both places. None for a language that is only being prepared."""
     from i18n.prayer_need import PAGES
-    folder, registry = root / 'locales' / lang, read_json(root / 'locales/registry.json')
-    if not (folder / 'home-copy.json').is_file() or FAMILY not in registry.get('pageMirrors', {}) or lang not in registry['locales']:
+    here = lambda name: root / name if (root / name).is_file() else ROOT / name  # A test copies a few pages into a folder of its own. Their names are those of the site.
+    registry, home = read_json(here('locales/registry.json')), here(f'locales/{lang}/home-copy.json')
+    if not home.is_file() or lang not in registry['locales'] or FAMILY not in registry.get('pageMirrors', {}):
         return None
-    home, family = read_json(folder / 'home-copy.json'), registry['pageMirrors'][FAMILY]
+    home, family = read_json(home), registry['pageMirrors'][FAMILY]
     published = lang == 'en' or lang in family['renderLocales']
     page = PAGES.get(lang, '').removesuffix('.html')  # In these languages the page of prayers is the library. Arabic has the library itself.
     return {
         'prayer': home['home.header.prayer'], 'library': home['home.header.prayer-library'],
         'to-library': '/ar/prayer-library' if lang == 'ar' else f'/{page}' if page else LIBRARY, 'page of prayers': bool(page) and lang != 'ar',
-        'angels': read_json(root / f'locales/{lang if published else "en"}/{FAMILY}-copy.json')[NAME],
+        'angels': read_json(here(f'locales/{lang if published else "en"}/{FAMILY}-copy.json'))[NAME],
         'to-angels': family['routes'][lang] if published and lang != 'en' else ANGELS, 'angels in English': not published,
-        'note': '' if lang == 'en' else read_json(folder / 'encyclopedia-trail.json')['englishQualifier'], 'arrow': '\u2190' if registry['locales'][lang]['direction'] == 'rtl' else '\u2192',
+        'note': '' if lang == 'en' else read_json(here(f'locales/{lang}/encyclopedia-trail.json'))['englishQualifier'], 'arrow': '\u2190' if registry['locales'][lang]['direction'] == 'rtl' else '\u2192',
     }
 
 
@@ -69,7 +70,8 @@ def caves(root, lang):
     if lang == 'en':
         return frozenset(CAVES)
     from i18n.page_mirror import twin_routes
-    twins = twin_routes(read_json(root / 'locales/registry.json'), lang)
+    registry = root / 'locales/registry.json'
+    twins = twin_routes(read_json(registry if registry.is_file() else ROOT / 'locales/registry.json'), lang)
     return frozenset(twins[f'/{name}'].strip('/') for name in CAVES if f'/{name}' in twins)
 
 

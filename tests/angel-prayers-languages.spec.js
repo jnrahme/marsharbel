@@ -85,8 +85,11 @@ test('without scripts every language is one step away', async ({ browser }, info
   await context.close();
 });
 
-test('the Arabic prayer library leads to the Arabic page, or says nothing of it until there is one', async ({ page }, info) => {
+test('the Arabic prayer library leads to the Arabic page, or until there is one to the English page and says so', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop', 'runs once'); await page.goto('/ar/prayer-library');
-  if (!ROUTES.ar) { await expect(page.locator('#p-st-michael')).toBeVisible(); await expect(page.locator('main [href*="angel-prayers"], main [src*="angel-card"]')).toHaveCount(0); return; }
-  const links = page.locator(`main a[href="${ROUTES.ar}"]`); await expect(links).toHaveCount(2); for (const a of await links.all()) { await expect(a).toBeVisible(); expect(await a.getAttribute('hreflang')).toBe(null); }
+  if (!ROUTES.ar) { // One door under the entrance, with published words only (scripts/i18n/ways.py). The card and the link in the text wait for a native reader.
+    await expect(page.locator('#p-st-michael')).toBeVisible(); await expect(page.locator('main [src*="angel-card"]')).toHaveCount(0);
+    const door = page.locator('main [href*="angel-prayers"]'); await expect(door).toHaveCount(1); await expect(door).toHaveAttribute('hreflang', 'en'); await expect(door.locator('h2')).toHaveAttribute('lang', 'en'); await expect(door).toContainText('بالإنجليزية'); return;
+  }
+  const links = page.locator(`main a[href="${ROUTES.ar}"]`); await expect(links).toHaveCount(3); for (const a of await links.all()) { await expect(a).toBeVisible(); expect(await a.getAttribute('hreflang')).toBe(null); }
 });

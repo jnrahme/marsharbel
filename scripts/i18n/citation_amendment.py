@@ -332,7 +332,7 @@ def _prove_degraded(root,s):
             else:
                 def msha(x):return hashlib.sha256(re.search(rb'<main\b[\s\S]*?</main>',x)[0]).hexdigest()
                 from i18n.portrait import strip as _portrait_strip  # the words at the best-known portrait; the pin stays on the reviewed ones
-                if e['newSha256']!=msha(_portrait_strip((Path(root)/m).read_bytes())):raise ValueError('citation: degraded contract new pin mismatch '+m)
+                if e['newSha256']!=msha(_portrait_strip(_store_strip((Path(root)/m).read_bytes()))):raise ValueError('citation: degraded contract new pin mismatch '+m)
                 if cc['files'][m][e['field']]!=e['newSha256']:raise ValueError('citation: degraded contract field mismatch '+rel)
     return {'mode':'degraded-no-git','base':s['base'],'commands':[],
             'contract':EXPORT_CONTRACT}

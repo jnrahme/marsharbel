@@ -163,7 +163,9 @@ function measure(open) {
   }
   if (phone) {
     const first = $('.prayer-finder-card h3 a');
-    if (scale === 16 && box(first).bottom > 2 * innerHeight) problems.push(['finder too far', box(first).bottom]);
+    // The door to the angel stands between the mountain and the finder (docs/home-doors.md). It takes less than one window.
+    const door = $('.way-near'), style = getComputedStyle(door), taken = box(door).height + parseFloat(style.marginTop) + parseFloat(style.marginBottom);
+    if (scale === 16 && (taken > innerHeight || box(first).bottom - taken > 2 * innerHeight)) problems.push(['finder too far', box(first).bottom, taken]);
     // At enlarged sizes the full caption can take a screen of its own. The first
     // prayer must still be directly reachable by its matching cave above it.
     const shortcut = links.find(a => a.href === first.href);

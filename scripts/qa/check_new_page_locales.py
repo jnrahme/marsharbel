@@ -82,6 +82,8 @@ def film_shell_coverage(root,page,family,contract,soup,uncovered):
         counts.update({json.loads((root/'locales/en/travel.json').read_text())['hubLabel']:1})
     from i18n.store_nav import wording as store_nav_wording
     counts.update(store_nav_wording(root,soup))
+    from i18n.ways import wording as ways_wording
+    counts.update(ways_wording(root,soup))
     if Counter(uncovered)!=counts:raise ValueError('film new-page exact uncovered/catalog counter mismatch')
     return True
 

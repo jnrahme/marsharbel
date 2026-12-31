@@ -2,12 +2,14 @@ import importlib.util,json,sys,tempfile,unittest,shutil
 from pathlib import Path
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'scripts'))
 spec=importlib.util.spec_from_file_location('prepare_hero',ROOT/'scripts/i18n/prepare_annaya_tour_hero.py');mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
 class AnnayaHeroPreparation(unittest.TestCase):
     def test_bounded_preparation_preserves_pins_copy_and_existing_sources(self):
         updates=mod.prepare(ROOT)
         self.assertEqual(len(updates),7)
-        master=BeautifulSoup((ROOT/'annaya-tour.html').read_text(),'html.parser')
+        from i18n.ways import strip as without_ways  # The line of the angels in the menu came after these bindings.
+        master=BeautifulSoup(without_ways((ROOT/'annaya-tour.html').read_text()),'html.parser')
         for family,codes in mod.FAMILIES.items():
             path=ROOT/f'locales/en/{family}-bindings.json';old=json.loads(path.read_text());new=updates[path]
             for field in ('masterSha256','sourceRevision','master'):self.assertEqual(new[field],old[field])
