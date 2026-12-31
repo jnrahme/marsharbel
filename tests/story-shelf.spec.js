@@ -1,4 +1,7 @@
-const { test, expect, chromium, firefox, webkit } = require('@playwright/test');
+const { test, expect: ask, chromium, firefox, webkit } = require('@playwright/test');
+// The build server has no graphics card and shares its processor. What a shelf does stays the same there, only the patience is
+// longer. SOFT_CARD=1 does the same on a Mac (see calm.spec.js).
+const soft = process.platform !== 'darwin' || !!process.env.SOFT_CARD, wait = ms => soft ? ms * 5 : ms, expect = soft ? ask.configure({ timeout: 30000 }) : ask;
 const arabicLetters = require('./helpers/arabic-letters');
 const letters = require('./helpers/letters');
 const { existsSync, readFileSync } = require('node:fs');
@@ -8,7 +11,14 @@ const { gzipSync } = require('node:zlib');
 test.use({serviceWorkers:'block'});
 test.beforeEach(async ({context,baseURL},info)=>{
   test.skip(!['phone','laptop'].includes(info.project.name),'The shelf is a swipe row or grid. Other sizes are explicit below.');
-  await context.addInitScript(()=>{window.__MARSHARBEL_QA__={runner:'books'};});
+  test.setTimeout(soft?180000:60000);
+  await context.addInitScript(()=>{
+    window.__MARSHARBEL_QA__={runner:'books'};
+    // The shelf only asks whether there is a graphics card and draws nothing with it. Where there is none this one stands in:
+    // drawing the page with a card in software would take a second for each picture.
+    const get=HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext=function(kind,...rest){return get.call(this,kind,...rest) || (kind==='webgl2'?{getExtension:()=>null}:null);};
+  });
   await context.route(u=>/^https?:/.test(u.protocol) && u.origin!==new URL(baseURL).origin,r=>r.abort());
   await arabicLetters(context);
 });
@@ -17,7 +27,7 @@ const book='.shelf-section .promo-card';
 const first=page=>page.locator(book).first();
 async function open(page,route='/stories') {
   await page.goto(route);
-  await expect(page.locator('.shelf-flight')).toHaveAttribute('aria-hidden','true',{timeout:9000});
+  await expect(page.locator('.shelf-flight')).toHaveAttribute('aria-hidden','true',{timeout:wait(9000)});
   await page.evaluate(()=>document.fonts.ready);
 }
 // The first case with its books in the middle of the window.
@@ -34,8 +44,21 @@ async function named(page) {
 // How far a cover stands open, in degrees, as the script holds it and draws it.
 const angle=card=>card.evaluate(e=>e.book?.open||0);
 const drawn=card=>card.evaluate(e=>{const mount=e.shadowRoot?.querySelector('.mount');return mount?getComputedStyle(mount).transform:'none';});
+// The words under a book, as they are seen: 1 whole, 0 gone.
+const words=page=>page.locator(book+' .promo-body').evaluateAll(all=>all.map(e=>+getComputedStyle(e).opacity));
 // Where the three paper cranes are and how large: [x, y, size] in points of their canvas.
 const flight=page=>page.locator('.shelf-flight').evaluate(e=>JSON.stringify(e.birds?.map(b=>b.at?.map(v=>+v.toFixed(2)))||null));
+const landed=page=>page.locator('.shelf-flight').evaluate(e=>e.birds.every(({at:[,y,size]})=>Math.abs(y+size*.26-e.clientHeight)<2));
+// At rest nothing asks for another frame. How many are asked for while two whole frames pass, however long these take, and a moment more?
+const asked=page=>page.evaluate(()=>new Promise(done=>{
+  const ask=window.requestAnimationFrame;
+  let n=0;
+  window.requestAnimationFrame=f=>{n++;return ask(f);};
+  ask(()=>ask(()=>setTimeout(()=>{window.requestAnimationFrame=ask;done(n);},200)));
+}));
+const rested=page=>expect.poll(()=>asked(page),{timeout:wait(11000)}).toBe(0);
+// After a scroll the books are drawn again in the next frame.
+const next=page=>page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
 // Every frame: which books stand open, and how far.
 const watch=page=>page.evaluate(()=>{
   window.seen=[];
@@ -52,9 +75,8 @@ test('morning unfolds over the first case and settles with no work left running'
   expect(JSON.parse(a)).toHaveLength(3);
   await expect.poll(()=>flight(page)).not.toBe(a);
   // Down on the board: each keel (a quarter of its size under its middle) touches the lower edge of the sky.
-  const landed=()=>page.locator('.shelf-flight').evaluate(e=>e.birds.every(({at:[,y,size]})=>Math.abs(y+size*.26-e.clientHeight)<2));
-  await expect.poll(landed,{timeout:11000}).toBe(true);
-  await page.waitForTimeout(400);
+  await rested(page);
+  expect(await landed(page)).toBe(true);
   const end=await flight(page);
   // The sky is painted, and no word of the page lies in it.
   expect(await page.locator('.shelf-flight').evaluate(e=>{const d=e.getContext('2d').getImageData(0,0,e.width,e.height).data;let n=0;for(let i=3;i<d.length;i+=4*97)if(d[i])n++;return n;})).toBeGreaterThan(50);
@@ -69,8 +91,7 @@ test('morning unfolds over the first case and settles with no work left running'
   const ink=await letters(page,'.hero h1,.hero .kicker,.shelf>h2,.shelf-head h3');
   expect(ink.length).toBeGreaterThan(0);
   expect(letters.bad(ink)).toEqual([]);
-  // At rest nothing asks for another frame.
-  expect(await page.evaluate(()=>new Promise(done=>{let n=0;const ask=window.requestAnimationFrame;window.requestAnimationFrame=f=>{n++;return ask(f);};setTimeout(()=>{window.requestAnimationFrame=ask;done(n);},400);}))).toBe(0);
+  expect(await asked(page)).toBe(0);
   for (const file of ['shelf.js','shelf-birds.js','stories-shelf.css']) {
     expect(gzipSync(readFileSync(require.resolve('../'+file))).length,file).toBeLessThan(file==='shelf.js'?8192:4096);
   }
@@ -78,14 +99,23 @@ test('morning unfolds over the first case and settles with no work left running'
 
 test('a crane that is touched flies a short round and sits down again, and no button loses its touch',async({page},info)=>{
   await open(page);
-  await expect.poll(()=>page.locator('.shelf-flight').evaluate(e=>e.birds?.every(({at})=>at&&Math.abs(at[1]+at[2]*.26-e.clientHeight)<2)),{timeout:11000}).toBe(true);
-  await page.waitForTimeout(400);
+  await expect.poll(()=>flight(page)).toMatch(/^\[\[/);
+  await rested(page);
+  expect(await landed(page)).toBe(true);
   const home=await flight(page), [,[x,y]]=JSON.parse(home), box=await page.locator('.shelf-flight').boundingBox();
   if(info.project.name==='phone') await page.touchscreen.tap(box.x+x,box.y+y);
   else await page.mouse.click(box.x+x,box.y+y);
   await expect.poll(async()=>y-JSON.parse(await flight(page))[1][1]).toBeGreaterThan(18);
-  await expect.poll(()=>flight(page),{timeout:9000}).toBe(home);
+  await expect.poll(()=>flight(page),{timeout:wait(9000)}).toBe(home);
   await expect(page).toHaveURL(/\/stories$/);
+  // Who stops the movement in the middle of a round finds every crane on the board, not hanging in the air.
+  if(info.project.name==='phone') await page.touchscreen.tap(box.x+x,box.y+y);
+  else await page.mouse.click(box.x+x,box.y+y);
+  await expect.poll(async()=>y-JSON.parse(await flight(page))[1][1]).toBeGreaterThan(18);
+  await page.locator('.sc-motion').evaluate(e=>e.click());
+  await expect.poll(()=>landed(page)).toBe(true);
+  await page.locator('.sc-motion').evaluate(e=>e.click());
+  await expect.poll(()=>flight(page)).toBe(home);
   // The way to a shelf still works where the sky lies behind it.
   await page.locator('.shelf-jump a').first().click();
   await expect(page).toHaveURL(/#shelf-mysteries$/);
@@ -104,18 +134,24 @@ test('the first book looks in under the birds, and the words for grown-ups come 
   expect((await page.evaluate(()=>shifts)).filter(([value])=>value>.001)).toEqual([]);
   const at=await page.evaluate(()=>{
     const top=e=>e.getBoundingClientRect().top+scrollY, p=[...document.querySelectorAll('main p')], says=start=>p.find(e=>e.textContent.startsWith(start));
-    const covers=[...document.querySelectorAll('.promo-card picture')];
-    return {cover:top(covers[0]),tall:covers[0].offsetHeight,window:innerHeight,title:top(document.querySelector('h1')),
+    const covers=[...document.querySelectorAll('.promo-card picture')], part=id=>top(document.querySelector('#shelf-'+id+' .shelf-head'));
+    return {ages:says('Read-aloud storybooks')?.textContent,agesAt:top(says('Read-aloud storybooks')),
+      between:part('lebanon')-Math.max(...[...document.querySelectorAll('#shelf-mysteries .promo-link')].map(e=>top(e)+e.offsetHeight)),jesus:part('jesus'),cover:top(covers[0]),tall:covers[0].offsetHeight,window:innerHeight,title:top(document.querySelector('h1')),
       short:says('Short answer:')?.textContent.trim(),shortAt:top(says('Short answer:')),last:top(covers.at(-1)),
-      every:says('Every saint here')?.textContent.trim(),everyAt:top(says('Every saint here')),saints:top(document.querySelector('#shelf-lebanon'))};
+      every:says('Every saint here')?.textContent.trim(),everyAt:top(says('Every saint here')),saints:part('lebanon')};
   });
   expect(at.title).toBeLessThan(at.cover);
   // At least half of the first cover, with its painting.
   expect(at.window-at.cover).toBeGreaterThan(at.tall*.5);
   expect(at.shortAt).toBeGreaterThan(at.last);
-  // "Choose a story below" still stands above the saints.
-  expect(at.everyAt).toBeGreaterThan(at.cover);
-  expect(at.everyAt).toBeLessThan(at.saints);
+  // One sentence stands after the first case, the others after the second, and "Choose a story below" still has stories below.
+  // All of them together filled half a phone: nobody saw that another shelf follows.
+  expect(at.agesAt).toBeGreaterThan(at.cover);
+  expect(at.agesAt).toBeLessThan(at.saints);
+  expect(at.everyAt).toBeGreaterThan(at.saints);
+  expect(at.everyAt).toBeLessThan(at.jesus);
+  expect(at.between).toBeLessThan(at.window*.4);
+  expect(at.ages).toBe('Read-aloud storybooks for ages 6-12, with gentle narration on every page.');
   expect(at.every).toBe('Every saint here has their own storybook - their own story, their own pictures, their own voice reading aloud. Choose a story below, gather the children, and press play. Each book opens with the first page and reads to the end, page by page.');
   expect(at.short).toBe('Short answer: Saint Storybooks are illustrated, read-aloud stories about the saints for children ages 6 to 12, to enjoy with a trusted adult. Choose from forty storybooks, including Saint Charbel, Saint Therese, Saint Francis, Padre Pio and Mother Teresa. Each has narration, so families can read together or listen together.');
 });
@@ -148,6 +184,56 @@ test('the books stand on wood, each in a binding of its own, with its whole pain
   }
   await expect.poll(()=>new Set(wood.filter(([,status])=>status===200).map(([name])=>name)).size).toBeGreaterThanOrEqual(4);
   expect(wood.filter(([,status])=>status>=400)).toEqual([]);
+  expect(['board','wall','linen','leather'].reduce((sum,name)=>sum+readFileSync(require.resolve(`../media/shelf/${name}.webp`)).length,0)).toBeLessThan(100*1024);
+});
+
+// Every book brings the wood behind it, so that both are swiped together. From book to book it has to go on without a cut, and a
+// row has to be full of it from one end to the other. This names each place where a board is cut or missing.
+const cuts=page=>page.evaluate(()=>{
+  const out=[];
+  for(const grid of document.querySelectorAll('.shelf-section:not([hidden])>.promo-grid')) {
+    const style=getComputedStyle(grid), box=grid.getBoundingClientRect(), swipe=style.display==='flex', rows=new Map();
+    for(const card of grid.children) {
+      if(!card.offsetWidth) continue;
+      const r=card.getBoundingClientRect(), wood=getComputedStyle(card,'::before'), left=r.left+parseFloat(wood.left);
+      // The second picture is the long board under the books. It repeats after five of them.
+      const board=left+parseFloat(wood.backgroundPosition.split(', ')[1]), top=Math.round(r.top);
+      if(!rows.has(top)) rows.set(top,[]);
+      rows.get(top).push({left,right:r.right-parseFloat(wood.right),board,pitch:r.width});
+    }
+    for(const row of rows.values()) {
+      const whole=row[0].pitch*5, name=grid.parentNode.id+' ';
+      row.slice(1).forEach(({board},i)=>{const step=Math.abs(board-row[i].board)%whole, off=Math.min(step,whole-step);if(off>1) out.push(name+(i+2)+': '+off.toFixed(1));});
+      const from=Math.min(...row.map(w=>w.left)), to=Math.max(...row.map(w=>w.right));
+      const [first,last]=swipe?[row[0],row.at(-1)].map(w=>w.left).sort((a,b)=>a-b):[box.left,box.right];
+      if(swipe ? to-from<row.length*row[0].pitch+2*parseFloat(style.paddingLeft)-1 || Math.abs(from-first)>1 || !last : from>first+1 || to<last-1) out.push(name+'is not full');
+    }
+  }
+  return out;
+});
+
+test('the wood goes on from book to book, also when the search takes some away and where a book stands alone',async({page},info)=>{
+  for (const route of ['/stories','/ar/stories','/ru/stories']) {
+    await page.goto(route);
+    await page.evaluate(()=>document.fonts.ready);
+    expect(await cuts(page),route).toEqual([]);
+    if(route!=='/stories') continue;
+    for(const word of ['charbel','glorious','teresa']) {
+      await page.locator('#shelf-q').fill(word);
+      await expect(page.locator(book+':visible')).not.toHaveCount(40);
+      expect(await cuts(page),word).toEqual([]);
+    }
+  }
+  // Each case is made of other boards than its neighbour.
+  await page.goto('/stories');
+  const starts=await page.locator('.shelf-section>.promo-grid').evaluateAll(all=>all.map(e=>getComputedStyle(e).getPropertyValue('--start')));
+  starts.slice(1).forEach((start,i)=>expect(start,'case '+(i+2)).not.toBe(starts[i]));
+  // The shadow of a book lies on the wood of its neighbour.
+  expect(await first(page).evaluate(e=>+getComputedStyle(e,'::before').zIndex<+getComputedStyle(e,'::after').zIndex)).toBe(true);
+  // The one book of a shelf stands in the middle of its case.
+  await page.goto('/ru/stories');
+  const [middle,center]=await first(page).evaluate(e=>[e,e.parentNode].map(q=>{const r=q.getBoundingClientRect();return r.left+r.width/2;}));
+  expect(Math.abs(middle-center)).toBeLessThan(2);
 });
 
 test('a book opens with the scroll as it comes to the middle, and closes on the way back',async({page},info)=>{
@@ -172,7 +258,7 @@ test('a book opens with the scroll as it comes to the middle, and closes on the 
   }
   // On a laptop the five books of a row take turns in reading order while the row goes by, and back.
   await watch(page);
-  const pass=async (from,to)=>{for(let i=0;i<=24;i++){await page.evaluate(part=>{const r=document.querySelector('.promo-card picture').getBoundingClientRect();scrollTo({top:scrollY+r.top+r.height/2-innerHeight*part,behavior:'instant'});},from+(to-from)*i/24);await page.waitForTimeout(90);}};
+  const pass=async (from,to)=>{for(let i=0;i<=24;i++){await page.evaluate(part=>{const r=document.querySelector('.promo-card picture').getBoundingClientRect();scrollTo({top:scrollY+r.top+r.height/2-innerHeight*part,behavior:'instant'});},from+(to-from)*i/24);await page.waitForTimeout(wait(90));}};
   const most=()=>page.evaluate(()=>{const order=[];for(const frame of window.seen){const row=frame.filter(([i,open])=>i<5&&open>14).sort((a,b)=>b[1]-a[1])[0];if(row&&order.at(-1)!==row[0])order.push(row[0]);}const crowd=Math.max(...window.seen.map(f=>f.filter(([i,open])=>i<5&&open>14).length));window.seen=[];return [order,crowd];});
   await pass(.95,.05);
   const [down,crowd]=await most();
@@ -193,7 +279,11 @@ test('a finger that scrolls opens nothing by itself; a finger that rests opens t
   const touch=(type,points=[])=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:points});
   const record=()=>page.evaluate(()=>{window.line=[];window.on=true;requestAnimationFrame(function at(t){if(!window.on)return;const b=document.querySelector('.promo-card').book;window.line.push([t,b.open,b.held]);requestAnimationFrame(at);});});
   const line=()=>page.evaluate(()=>{window.on=false;return window.line;});
-  // The page goes up under a finger that began on the book.
+  // The page goes up under a finger that began on the book. How long did it lie still before its way was seen?
+  await page.evaluate(()=>{
+    addEventListener('pointerdown',()=>{window.came=performance.now();},{capture:true,once:true});
+    for(const name of ['pointermove','pointercancel']) addEventListener(name,()=>{window.went??=performance.now();},{capture:true});
+  });
   await record();
   await touch('touchStart',[{x:200,y:520}]);
   for(let i=1;i<=14;i++){await touch('touchMove',[{x:200,y:520-i*16}]);await page.waitForTimeout(16);}
@@ -201,8 +291,13 @@ test('a finger that scrolls opens nothing by itself; a finger that rests opens t
   await page.waitForTimeout(300);
   const scrolled=await line();
   expect(await page.evaluate(()=>scrollY)).toBeGreaterThan(0);
-  expect(scrolled.some(([,,held])=>held)).toBe(false);
-  expect(Math.max(...scrolled.map(([,open])=>open))).toBeLessThan(33);
+  // On a slow computer that is sometimes longer than the rest that opens a book, and then the book may open.
+  const quick=await page.evaluate(()=>window.went-window.came<90);
+  expect(quick || soft).toBe(true);
+  if(quick) {
+    expect(scrolled.some(([,,held])=>held)).toBe(false);
+    expect(Math.max(...scrolled.map(([,open])=>open))).toBeLessThan(33);
+  }
   // A finger rests: at least a tenth of a second passes before the cover follows, and no frame makes it jump.
   await shelf(page);
   await expect.poll(()=>angle(card)).toBeGreaterThan(28);
@@ -210,8 +305,12 @@ test('a finger that scrolls opens nothing by itself; a finger that rests opens t
   await record();
   await touch('touchStart',[{x:box.x+box.width/2,y:box.y-140}]);
   await expect.poll(()=>angle(card)).toBeGreaterThan(55);
+  // The menu that a browser opens for a long press would lie over the open book. Otherwise the menu of a link is as everywhere.
+  const menu=()=>card.locator('.promo-link').evaluate(e=>e.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true})));
+  expect(await menu()).toBe(false);
   await touch('touchCancel');
   await expect.poll(()=>angle(card)).toBeLessThan(33);
+  expect(await menu()).toBe(true);
   await expect(page).toHaveURL(/\/stories$/);
   const rested=await line();
   // Degrees for each millisecond, so that a slow machine is no jump.
@@ -231,7 +330,8 @@ test('a frame of the movement changes no style attribute in the page, only what 
       scrollTo({top:scrollY+12,behavior:'instant'});
       grid.scrollLeft+=9;
       await new Promise(done=>requestAnimationFrame(done));
-      before.add(Object.values(document.querySelector('.is-real>picture').getBoundingClientRect().toJSON()).join());
+      // What the script draws, not the place in the window: that one changes with every scroll by itself.
+      before.add(getComputedStyle(document.querySelector('.is-real').shadowRoot.querySelector('.mount')).transform);
     }
     watch.disconnect();
     return {seen:[...seen],moved:before.size};
@@ -247,9 +347,9 @@ test('a book whose painting comes late waits for it before it opens',async({page
   await page.goto('/stories',{waitUntil:'commit'});
   await expect(page.locator('.promo-body').first()).toBeVisible();
   release();
-  await expect(page.locator('.shelf-flight')).toHaveCount(1,{timeout:9000});
+  await expect(page.locator('.shelf-flight')).toHaveCount(1,{timeout:wait(9000)});
   await first(page).locator('a').focus();
-  await expect.poll(()=>angle(first(page)),{timeout:9000}).toBeGreaterThan(15);
+  await expect.poll(()=>angle(first(page)),{timeout:wait(9000)}).toBeGreaterThan(15);
   expect(await first(page).locator('img').evaluate(i=>i.naturalWidth)).toBeGreaterThan(0);
   // The link never waits.
   await first(page).locator('a').click();
@@ -286,7 +386,7 @@ async function stuck(page,baseURL,run) {
       });
     });
     await page.goto(site+'/stories',{waitUntil:'commit'});
-    await expect(page.locator('.shelf-flight')).toHaveAttribute('aria-hidden','true',{timeout:9000});
+    await expect(page.locator('.shelf-flight')).toHaveAttribute('aria-hidden','true',{timeout:wait(9000)});
     await page.evaluate(()=>document.getElementById('later').remove());
     await shelf(page);
     await expect.poll(()=>first(page).locator('img').evaluate(i=>i.naturalWidth)).toBeGreaterThan(0);
@@ -359,6 +459,7 @@ test('a word that cannot be broken does not widen the card',async({page})=>{
 
 for (const type of [chromium,firefox,webkit]) test('with letters twice as large every Thai name stays whole inside its card in '+type.name(),async({baseURL},info)=>{
   test.skip(info.project.name!=='phone' || !existsSync(type.executablePath()),'Small screens are explicit, in the engines that are there');
+  test.skip(type===firefox && process.platform==='linux','Firefox does not start as root in the container of the build server');
   const browser=await type.launch();
   try {
     const page=await browser.newPage({baseURL,serviceWorkers:'block'});
@@ -375,7 +476,51 @@ for (const type of [chromium,firefox,webkit]) test('with letters twice as large 
         const a=word.getBoundingClientRect(), b=word.closest('h4').getBoundingClientRect();
         return [word.textContent,Math.round(Math.max(a.right-b.right,b.left-a.left))];
       }).filter(([,out])=>out>1)),`${width} px`).toEqual([]);
+      // The gold title of a cover is drawn by the stylesheet. The same letters in an element show where its lines end.
+      expect(await page.locator('.promo-card picture[data-title]').evaluateAll(covers=>covers.flatMap(cover=>{
+        const look=getComputedStyle(cover,'::after'), copy=document.createElement('span'), text=document.createTextNode(cover.dataset.title), cut=[];
+        for(const key of ['position','flex','display','place-content','padding','text-align','white-space','text-wrap','font-family','font-size','font-weight','line-height']) copy.style.setProperty(key,look.getPropertyValue(key));
+        copy.append(text);
+        cover.append(copy);
+        for(const name of new Set([...cover.parentNode.querySelectorAll('h4 thai-word')].map(word=>word.textContent))) {
+          const from=text.data.indexOf(name), r=document.createRange();
+          if(from<0) { cut.push('not whole: '+name); continue; }
+          r.setStart(text,from); r.setEnd(text,from+name.length);
+          if(new Set([...r.getClientRects()].filter(b=>b.width>1).map(b=>Math.round(b.top))).size>1) cut.push('torn: '+name);
+        }
+        if(copy.scrollWidth>copy.clientWidth+1 || copy.offsetWidth>cover.offsetWidth) cut.push('too wide: '+text.data);
+        copy.remove();
+        return cut;
+      })),`cover, ${width} px`).toEqual([]);
     }
+  } finally { await browser.close(); }
+});
+
+test('the light of the sun leaves no coloured specks in the sky of Safari',async({baseURL},info)=>{
+  test.skip(info.project.name!=='phone' || !existsSync(webkit.executablePath()),'One small screen is enough, where WebKit is there');
+  const browser=await webkit.launch();
+  try {
+    const page=await browser.newPage({baseURL,serviceWorkers:'block',viewport:{width:390,height:844},deviceScaleFactor:2});
+    await page.addInitScript(()=>{window.__MARSHARBEL_QA__={runner:'books'};});
+    await page.route(u=>/^https?:/.test(u.protocol) && u.origin!==new URL(baseURL).origin,r=>r.abort());
+    // The Thai title is short: there the sun stands highest in the light of the page.
+    await page.goto('/th/stories');
+    const sky=page.locator('.shelf-flight');
+    await expect.poll(()=>sky.evaluate(e=>!!e.birds)).toBe(true);
+    await rested(page);
+    await sky.evaluate(e=>scrollTo({top:scrollY+e.getBoundingClientRect().bottom-400,behavior:'instant'}));
+    const picture=(await page.screenshot({clip:{x:0,y:0,width:390,height:400}})).toString('base64');
+    // Where red has gone beyond its end it begins again at nothing: a green of [0, 232, 176]. No crane has it.
+    expect(await page.evaluate(async picture=>{
+      const image=new Image(), canvas=document.createElement('canvas'), pen=canvas.getContext('2d');
+      image.src='data:image/png;base64,'+picture;
+      await image.decode();
+      canvas.width=image.width; canvas.height=image.height; pen.drawImage(image,0,0);
+      const {data}=pen.getImageData(0,0,canvas.width,canvas.height);
+      let specks=0;
+      for(let i=0;i<data.length;i+=4) if(data[i]<70 && data[i+1]>200) specks++;
+      return specks;
+    },picture)).toBe(0);
   } finally { await browser.close(); }
 });
 
@@ -421,7 +566,7 @@ test('the edge of the cover goes with the mouse, closes on leave, and search kee
   const to=x=>page.mouse.move(box.x+box.width*x,box.y+box.height*.5,{steps:4});
   await to(.95);
   await expect.poll(()=>angle(card)).toBeGreaterThan(15.5);
-  await page.waitForTimeout(300);
+  await expect.poll(()=>card.evaluate(e=>e.book.speed)).toBe(0);
   const near=await angle(card);
   await to(.4);
   await expect.poll(()=>angle(card)).toBeGreaterThan(near+25);
@@ -433,7 +578,8 @@ test('the edge of the cover goes with the mouse, closes on leave, and search kee
   await page.locator('#shelf-q').fill('charbel');
   await expect(page.locator('.shelf-count')).toBeInViewport();
   // The books that were found come next, not the words for grown-ups.
-  await expect(page.locator('.shelf-words')).toBeHidden();
+  await expect(page.locator('.shelf-words')).toHaveCount(2);
+  await expect(page.locator('.shelf-words:visible')).toHaveCount(0);
   const chosen=page.locator(book+':visible').first();
   await chosen.locator('a').focus();
   await expect.poll(()=>angle(chosen)).toBeGreaterThan(43);
@@ -446,6 +592,255 @@ test('the edge of the cover goes with the mouse, closes on leave, and search kee
   await expect(page.locator('.shelf-empty')).toBeVisible();
   await page.locator('[data-shelf-clear]').click();
   await expect(page.locator(book+':visible')).toHaveCount(40);
+});
+
+test('the first books rise softly out of their still picture',async({page},info)=>{
+  const one=info.project.name==='phone'?0:4;
+  await page.addInitScript(one=>{
+    window.turns=[];
+    requestAnimationFrame(function look(t){
+      const book=document.querySelectorAll('.promo-card')[one]?.book;
+      if(book?.real) window.turns.push([t,book.yaw]);
+      if(window.turns.length<80) requestAnimationFrame(look);
+    });
+  },one);
+  await open(page);
+  await expect.poll(()=>page.evaluate(()=>window.turns.length),{timeout:wait(9000)}).toBe(80);
+  const turns=await page.evaluate(()=>window.turns);
+  // It begins as flat as the picture that stood there, turns a good way, and no frame makes it jump.
+  expect(Math.abs(turns[0][1])).toBeLessThan(2.5);
+  expect(Math.abs(turns.at(-1)[1])).toBeGreaterThan(6);
+  expect(Math.max(...turns.slice(1).map(([t,yaw],i)=>Math.abs(yaw-turns[i][1])/Math.max(16,t-turns[i][0])))).toBeLessThan(.3);
+});
+
+test('the first leaf bears the painting of the cover, the right way round in both directions',async({page})=>{
+  await named(page);
+  for (const route of ['/stories','/ar/stories']) {
+    await open(page,route);
+    await shelf(page);
+    const card=first(page);
+    await card.locator('a').focus();
+    await expect.poll(()=>angle(card)).toBeGreaterThan(40);
+    expect(await card.evaluate(e=>{
+      const print=e.shadowRoot.querySelector('.page b'), leaf=print.parentNode, over=q=>new DOMMatrix(getComputedStyle(q).transform).m11;
+      return [getComputedStyle(print).backgroundImage.includes(e.querySelector('img').currentSrc),over(print)*over(leaf)>0,
+        getComputedStyle(print).visibility,print.offsetWidth>e.querySelector('picture').offsetWidth*.6];
+    }),route).toEqual([true,true,'visible',true]);
+  }
+});
+
+test('a tap leaves no frame around the book, the keyboard draws one',async({page},info)=>{
+  await open(page);
+  await shelf(page);
+  const card=first(page), link=card.locator('.promo-link');
+  await page.evaluate(()=>addEventListener('click',e=>e.preventDefault(),true));
+  const box=await card.locator('.promo-body').boundingBox();
+  if(info.project.name==='phone') await page.touchscreen.tap(box.x+box.width/2,box.y-120);
+  else await page.mouse.click(box.x+box.width/2,box.y-120);
+  await expect(link).toBeFocused();
+  await expect(card).toHaveCSS('outline-style','none');
+  await expect(card).toHaveCSS('box-shadow','none');
+  // The blue flash of the browser was as large as the whole card.
+  expect(await link.evaluate(e=>getComputedStyle(e).getPropertyValue('-webkit-tap-highlight-color'))).toBe('rgba(0, 0, 0, 0)');
+  await page.keyboard.press('Tab');
+  await expect(page.locator(book).nth(1).locator('.promo-link')).toBeFocused();
+  await expect(page.locator(book).nth(1)).toHaveCSS('outline-style','solid');
+});
+
+test('the search shows exactly the books that it counts',async({page})=>{
+  await open(page);
+  const field=page.locator('#shelf-q'), shown=page.locator(book+':visible');
+  for (const word of ['charbel','joyful','padre pio','rafqa']) {
+    await field.fill(word);
+    const count=async()=>+(await page.locator('#shelf-count').textContent()).match(/\d+/)[0];
+    await expect.poll(count).toBeLessThan(21);
+    expect(await count(),word).toBeGreaterThan(0);
+    await expect(shown,word).toHaveCount(await count());
+    expect(await shown.evaluateAll((all,word)=>all.every(e=>(e.dataset.keywords+' '+e.textContent).toLowerCase().includes(word.split(' ').at(-1))),word),word).toBe(true);
+    // The first of them stands where one begins to read.
+    const [left,start]=await shown.first().evaluate(e=>[e.getBoundingClientRect().left,e.parentNode.getBoundingClientRect().left+parseFloat(getComputedStyle(e.parentNode).paddingLeft)]);
+    expect(Math.abs(left-start),word).toBeLessThan(2);
+  }
+  await field.fill('');
+  await expect(shown).toHaveCount(40);
+});
+
+test('who comes back from a story finds its book again',async({page},info)=>{
+  for (const [route,card] of [['/stories','#shelf-centuries .promo-card:nth-child(4)'],['/fr/stories','#shelf-sorrowful .promo-card:nth-child(3)']]) {
+    const chosen=page.locator(card), way=new RegExp(route+'$');
+    const place=async label=>{
+      await expect(page).toHaveURL(way);
+      const at=()=>chosen.evaluate(e=>{const r=e.getBoundingClientRect();return [Math.abs(r.top+r.height/2-innerHeight/2)/innerHeight,Math.abs(r.left+r.width/2-innerWidth/2)];});
+      await expect.poll(async()=>(await at())[0],label).toBeLessThan(.12);
+      // On a phone also in the middle of the row that was swiped.
+      if(info.project.name==='phone') expect((await at())[1],label).toBeLessThan(3);
+    };
+    await open(page,route);
+    await chosen.evaluate(e=>e.scrollIntoView({block:'center',inline:'center',behavior:'instant'}));
+    await chosen.locator('.promo-link').click();
+    await expect(page.locator('#story-next')).toBeVisible();
+    await page.locator('.story-shelf-link').first().click();
+    await place('button of the story');
+    await page.goBack();
+    await expect(page.locator('#story-next')).toBeVisible();
+    await page.goBack();
+    await place('back in the browser');
+  }
+  // Who comes from elsewhere begins at the top, and a link to one case still leads there.
+  await page.goto('/');
+  await page.goto('/stories');
+  expect(await page.evaluate(()=>scrollY)).toBe(0);
+  await page.goto('/pio-story');
+  await page.evaluate(()=>{location.href='/stories#shelf-jesus';});
+  await expect(page).toHaveURL(/#shelf-jesus$/);
+  await expect(page.locator('#shelf-jesus .shelf-head')).toBeInViewport();
+});
+
+test('a page that the browser translates stands still with all its words, and lives again',async({page},info)=>{
+  test.skip(info.project.name!=='phone','Where the words of the neighbours wait');
+  await open(page);
+  await shelf(page);
+  await expect.poll(async()=>(await words(page)).filter(v=>v===0).length).toBeGreaterThan(0);
+  // The new language has no words for the stop button: without it nothing moves, and nothing may stay away.
+  await page.evaluate(()=>{document.documentElement.lang='sv';});
+  await expect(page.locator('.is-real,.is-aside')).toHaveCount(0);
+  await expect.poll(async()=>new Set(await words(page)).size).toBe(1);
+  expect(await words(page)).not.toContain(0);
+  await page.evaluate(()=>{document.documentElement.lang='en';});
+  await expect(page.locator('.is-real').first()).toBeAttached();
+  await expect.poll(()=>angle(first(page))).toBeGreaterThan(20);
+});
+
+test('words wait only beside the window: not after two fingers enlarge the page, not after the phone becomes a wide window',async({page},info)=>{
+  if(info.project.name==='laptop') {
+    await page.setViewportSize({width:900,height:1100});
+    // Safari takes the zoom of two fingers off innerWidth and innerHeight. The page is laid out as before.
+    await page.addInitScript(()=>{for(const side of ['innerWidth','innerHeight']) {
+      const whole=Object.getOwnPropertyDescriptor(window,side).get;
+      Object.defineProperty(window,side,{configurable:true,get:()=>whole.call(window)/3});
+    }});
+    await open(page);
+    await page.locator('.promo-grid').first().evaluate(async e=>{e.scrollIntoView({block:'center',behavior:'instant'});for(let i=0;i<12;i++){e.scrollLeft+=30;await new Promise(done=>requestAnimationFrame(done));}});
+    await expect(page.locator('.is-real').first()).toBeAttached();
+    await page.waitForTimeout(400);
+    await expect(page.locator('.is-aside')).toHaveCount(0);
+    return;
+  }
+  await open(page);
+  await shelf(page);
+  await expect(page.locator('.is-aside')).not.toHaveCount(0);
+  await page.setViewportSize({width:1440,height:900});
+  await shelf(page);
+  await expect(page.locator('.is-aside')).toHaveCount(0);
+  await expect.poll(async()=>(await words(page)).every(v=>v===1)).toBe(true);
+});
+
+test('on a phone the book in the middle has its words, a neighbour gets them when it comes there',async({page},info)=>{
+  test.skip(info.project.name!=='phone','A row that is swiped');
+  await open(page);
+  await shelf(page);
+  const two=async()=>(await words(page)).slice(0,2);
+  await expect.poll(two).toEqual([1,0]);
+  await page.locator('.promo-grid').first().evaluate(e=>e.scrollBy({left:e.firstElementChild.offsetWidth,behavior:'instant'}));
+  await expect.poll(two).toEqual([0,1]);
+});
+
+test('when the page of a story does not come, the book closes again and its cover gives its name back',async({page},info)=>{
+  await page.route('**/joyful-annunciation',r=>r.abort('aborted'));
+  await open(page);
+  await shelf(page);
+  await watch(page);
+  const card=first(page), box=await card.locator('.promo-body').boundingBox(), name=()=>card.locator('picture').evaluate(e=>e.style.viewTransitionName);
+  if(info.project.name==='phone') await page.touchscreen.tap(box.x+box.width/2,box.y-120);
+  else await page.mouse.click(box.x+box.width/2,box.y-120);
+  expect(await name()).toBe('sc-book');
+  await page.mouse.move(3,3);
+  // Two covers with one name: the browser would carry none of them over.
+  await expect.poll(name,{timeout:wait(9000)}).toBe('');
+  await expect.poll(()=>angle(card)).toBeLessThan(40);
+  // Meanwhile it stood wide open.
+  expect(await page.evaluate(()=>Math.max(...window.seen.flat().filter(([i])=>i===0).map(([,open])=>open)))).toBeGreaterThan(60);
+  await expect(page).toHaveURL(/\/stories$/);
+});
+
+test('the last book of a row opens as wide as the first, and its light makes no row longer',async({page},info)=>{
+  test.skip(info.project.name!=='phone','A row that is swiped');
+  await open(page);
+  const row=page.locator('#shelf-jesus .promo-grid'), last=row.locator('.promo-card').last();
+  await row.evaluate(e=>{e.scrollIntoView({block:'center',behavior:'instant'});e.scrollTo({left:9999,behavior:'instant'});});
+  await shelf(page,last);
+  await expect.poll(()=>angle(last)).toBeGreaterThan(28);
+  // Measured again while the light of the open book reaches beyond the end of the row.
+  const far=()=>last.evaluate(e=>{const {grid,far}=e.book.row, s=getComputedStyle(grid);return Math.abs(far-(grid.children.length*e.offsetWidth+2*parseFloat(s.paddingLeft)-grid.clientWidth));});
+  await page.evaluate(()=>{const e=document.querySelector('#shelf-modern .promo-card');e.hidden=true;});
+  await page.waitForTimeout(300);
+  expect(await far()).toBeLessThan(1);
+  expect(await angle(last)).toBeGreaterThan(28);
+});
+
+test('a mouse finds a bar under every row that goes on beside the window',async({page},info)=>{
+  const phone=info.project.name==='phone';
+  if(!phone) await page.setViewportSize({width:900,height:900});
+  await page.goto('/stories');
+  const row=page.locator('.promo-grid').first();
+  await expect(row).toHaveCSS('display','flex');
+  await expect(row).toHaveCSS('scrollbar-width',phone?'none':'thin');
+});
+
+test('every sentence under a book is whole, no name is torn, and the arrow follows the last word',async({page})=>{
+  for (const route of ['/stories','/pl/stories','/de/stories','/pt/stories','/ar/stories','/th/stories']) {
+    await page.goto(route);
+    await page.evaluate(()=>document.fonts.ready);
+    expect(await page.locator(book).evaluateAll(cards=>cards.flatMap(card=>{
+      const out=[], name=card.querySelector('h4'), link=card.querySelector('.promo-link');
+      for(const e of card.querySelectorAll('.promo-body p,.promo-body h4')) if(e.scrollHeight>e.clientHeight+3 || e.scrollWidth>e.clientWidth+1) out.push('cut: '+e.textContent);
+      // Every line of the label, without the arrow and without what only the ear is told.
+      const lines=[], walk=document.createTreeWalker(link,NodeFilter.SHOW_TEXT);
+      while(walk.nextNode()) if(walk.currentNode.data.trim() && !walk.currentNode.parentNode.closest('[aria-hidden],.shelf-said')) { const r=document.createRange(); r.selectNodeContents(walk.currentNode); lines.push(...[...r.getClientRects()].filter(b=>b.width>2)); }
+      const end=lines.sort((a,b)=>a.top-b.top).at(-1), arrow=link.querySelector('[aria-hidden]').getBoundingClientRect(), rtl=document.dir==='rtl';
+      const gap=rtl?end.left-arrow.right:arrow.left-end.right;
+      if(Math.abs((arrow.top+arrow.bottom)/2-(end.top+end.bottom)/2)>8 || gap<-1 || gap>16) out.push('arrow: '+link.textContent.trim()+' '+Math.round(gap));
+      if(document.documentElement.lang!=='th') {
+        const names=document.createTreeWalker(name,NodeFilter.SHOW_TEXT);
+        while(names.nextNode()) for(const m of names.currentNode.data.matchAll(/[\p{L}\p{M}]{3,}/gu)) {
+          const r=document.createRange(); r.setStart(names.currentNode,m.index); r.setEnd(names.currentNode,m.index+m[0].length);
+          if(new Set([...r.getClientRects()].filter(b=>b.width>1).map(b=>Math.round(b.top))).size>1) out.push('torn: '+m[0]);
+        }
+      }
+      return out;
+    })),route).toEqual([]);
+  }
+});
+
+test('a cover is carried over only to a reader that begins with the closed book',async({page})=>{
+  // Without such a reader the browser tried it at every press and reported an error.
+  const rule=()=>page.evaluate(()=>[...document.styleSheets].some(sheet=>{try{return [...sheet.cssRules].some(r=>r.cssText.startsWith('@view-transition'));}catch{return false;}}));
+  let living=false;
+  await page.route('**/stories',async r=>{
+    const answer=await r.fetch(), body=(await answer.text()).replaceAll(' data-living','');
+    await r.fulfill({response:answer,body:living?body.replace('<article class="promo-card reveal"','<article data-living class="promo-card reveal"'):body});
+  });
+  await open(page);
+  expect(await rule()).toBe(false);
+  living=true;
+  await open(page);
+  expect(await rule()).toBe(true);
+});
+
+test('a browser that cannot say whether scripts run shows no empty strip of sky and no empty place for the search',async({browser,baseURL},info)=>{
+  test.skip(info.project.name!=='phone','One size is enough');
+  const context=await browser.newContext({baseURL,javaScriptEnabled:false,serviceWorkers:'block',viewport:{width:390,height:844}});
+  try {
+    const page=await context.newPage();
+    await page.route(u=>/^https?:/.test(u.protocol) && u.origin!==new URL(baseURL).origin,r=>r.abort());
+    await page.route('**/stories-shelf.css*',async r=>{const answer=await r.fetch();await r.fulfill({response:answer,body:(await answer.text()).replaceAll('(scripting: enabled)','(something-new: enabled)')});});
+    await page.goto('/stories');
+    expect(await page.evaluate(()=>{
+      const top=document.querySelector('.shelf-head').getBoundingClientRect().top;
+      const above=Math.max(...[...document.querySelectorAll('.shelf>h2,.shelf-jump a')].map(e=>e.getBoundingClientRect().bottom));
+      return [top-above<48,document.querySelector('.shelf-tools').offsetHeight];
+    })).toEqual([true,0]);
+  } finally { await context.close(); }
 });
 
 test('stop while open, continue, print and reopen the stopped shelf',async({page},info)=>{
@@ -481,7 +876,7 @@ test('the shelf is complete while its script is delayed or refused, and nothing 
   let release;
   const gate=new Promise(resolve=>{release=resolve;});
   await page.route('**/shelf.js',async r=>{await gate;await r.continue();});
-  const requested=page.waitForRequest('**/shelf.js',{timeout:9000});
+  const requested=page.waitForRequest('**/shelf.js',{timeout:wait(9000)});
   await page.goto('/stories');
   await requested;
   await page.evaluate(()=>document.fonts.ready);
@@ -516,6 +911,7 @@ for (const [route,width,height] of [['/ar/stories',320,568],['/de/stories',320,5
       await card.locator('a').focus();
       await shelf(page);
       await expect.poll(()=>angle(card)).toBeGreaterThan(43);
+      await next(page);
       const shape=await card.evaluate(e=>{
         const cover=e.querySelector('picture'), r=cover.getBoundingClientRect(), grid=e.parentNode.getBoundingClientRect(), rtl=document.dir==='rtl';
         const hinge=e.getBoundingClientRect().left+cover.offsetLeft+(rtl?cover.offsetWidth:0);

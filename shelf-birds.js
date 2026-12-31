@@ -70,7 +70,7 @@ window.scShelfSky = canvas => {
   function cloud(x, y, r) {
     for (const [dx, dy, k] of [[-.95, .06, .5], [-.45, -.12, .72], [.1, -.2, .9], [.62, -.06, .68], [1.05, .08, .45]]) {
       const g = pen.createRadialGradient(x + dx * r, y + dy * r, 0, x + dx * r, y + dy * r, r * k);
-      g.addColorStop(0, 'rgba(255,253,244,.62)'); g.addColorStop(.55, 'rgba(255,250,232,.34)'); g.addColorStop(1, 'rgba(255,248,224,0)');
+      g.addColorStop(0, 'rgba(252,253,244,.62)'); g.addColorStop(.55, 'rgba(252,250,232,.34)'); g.addColorStop(1, 'rgba(252,248,224,0)');
       pen.fillStyle = g; pen.beginPath(); pen.ellipse(x + dx * r, y + dy * r, r * k * 1.25, r * k * .62, 0, 0, 7); pen.fill();
     }
   }
@@ -110,19 +110,20 @@ window.scShelfSky = canvas => {
     // time: the arrival from 0 to 1; lean: where the shelf stands in the window, from -1 to 1
     draw(time, lean = 0) {
       pen.clearRect(0, 0, w, air + h);
+      // No red of 255 in light that is half clear: Safari's rounding can go beyond it, and the pixel turns green.
       const sunrise = smooth(time * 1.1), sx = w * .57, sy = air + h * mix(1.3, .62, sunrise), r = h * .36;
       let g = pen.createRadialGradient(sx, sy, 0, sx, sy, r * 4.6);
-      g.addColorStop(0, 'rgba(255,253,236,.95)'); g.addColorStop(.2, 'rgba(255,240,178,.72)'); g.addColorStop(.5, 'rgba(255,226,140,.26)'); g.addColorStop(1, 'rgba(255,220,130,0)');
+      g.addColorStop(0, 'rgba(252,253,236,.95)'); g.addColorStop(.2, 'rgba(252,240,178,.72)'); g.addColorStop(.5, 'rgba(252,226,140,.26)'); g.addColorStop(1, 'rgba(252,220,130,0)');
       pen.fillStyle = g; pen.fillRect(0, 0, w, air + h);
       g = pen.createRadialGradient(sx, sy, r * .5, sx, sy, r);
-      g.addColorStop(0, '#fffef2'); g.addColorStop(.82, '#fff8d2'); g.addColorStop(1, 'rgba(255,246,200,0)');
+      g.addColorStop(0, '#fcfcf0'); g.addColorStop(.82, '#fcf6d0'); g.addColorStop(1, 'rgba(252,246,200,0)');
       pen.fillStyle = g; pen.beginPath(); pen.arc(sx, sy, r, 0, 7); pen.fill();
       puffs.forEach(([x, y, k]) => cloud(w * (x + sunrise * .03 + lean * .012), air + h * y, Math.min(h * .46, Math.max(26, w * k * .5))));
       for (const bird of birds) {
         const rest = flight(bird, time, lean), pose = bird.trip ? round(bird, rest) : rest;
         bird.at = [pose.x, pose.y, pose.size];
         const off = clamp((air + h - pose.y) / h);   // the closer, the darker the shadow on the board
-        if (off < .7) { pen.fillStyle = `rgba(70,30,6,${.34 * (1 - off / .7)})`; pen.beginPath(); pen.ellipse(pose.x, air + h - .5, pose.size * .62, 2.2, 0, 0, 7); pen.fill(); }
+        if (off < .3) { pen.fillStyle = `rgba(70,30,6,${.34 * (1 - off / .3)})`; pen.beginPath(); pen.ellipse(pose.x, air + h - .5, pose.size * .62, 2.2, 0, 0, 7); pen.fill(); }
         crane(pose, PAPER[bird.i]);
       }
     },

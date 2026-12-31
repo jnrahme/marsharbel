@@ -57,6 +57,16 @@ def cluster(registry):
     return rows
 
 
+def binding(bindings, slug):
+    """What a book is bound in. Without its cloth or its gold it would stand on the shelf without a cover: the build stops."""
+    bound = bindings.get(slug) or {}
+    needed = ('cloth', 'gold', 'binding') + (('spine',) if bound.get('binding') == 'half' else ())
+    missing = [key for key in needed if not bound.get(key)]
+    if missing:
+        raise ValueError(f'content/covers.json: {slug} needs {", ".join(missing)}')
+    return bound
+
+
 def translated_books(root, registry, lang):
     cfg = registry['pageMirrors']
     bindings = read_json(root / 'content/covers.json')['covers']
@@ -81,7 +91,7 @@ def translated_books(root, registry, lang):
                 'slug': slug,
                 'route': family_cfg['routes'][lang],
                 'cover': cover,
-                'binding': bindings[slug],
+                'binding': binding(bindings, slug),
                 'section': slug.split('-')[0] if slug.split('-')[0] in SETS else SAINTS,
             })
     return books
@@ -159,39 +169,38 @@ def cover_title(title):
     return re.split(r'\s*[:\uff1a]', title)[0]
 
 
-def keep_names(root, title):
-    """A Thai name is not cut on its cover. The gold title is drawn by the stylesheet, where no element can hold it together;
-    nobody copies it and no screen reader says it, so here invisible signs may do what thai_lines.py does with elements:
-    word joiners inside a name (never between a letter and its mark), a permitted break before and after it."""
-    def whole(name):
-        letters = ''.join(sign if unicodedata.category(sign) == 'Mn' else '\u2060' + sign for sign in name[0])
-        return '\u200b' + letters.lstrip('\u2060') + '\u200b'
-    return thai_lines.words(root)[0].sub(whole, title)
-
-
-def cover_type(title, ratio, lang):
-    """The largest letters, as a part of the cover's width, that hold the longest word and leave the painting its room
-    (scripts/books/shelf.mjs reckons the same way for the English shelf)."""
-    high = 1.35 if lang in ('ar', 'th', 'hi') else 1.02
+def cover_words(root, title, lang):
+    """The parts of a cover title that no line may cut: words, Chinese signs, and in Thai, which has no spaces between its
+    words, the names of thai_lines.py and whatever stands between two of them."""
     if lang == 'zh-Hans':
-        words, gap, wide = [1] * len(title), 0, 1.0
-    elif lang == 'th':  # The names of keep_names() are its words; signs above and below a letter take no room.
-        words, gap, wide = [sum(unicodedata.category(sign) == 'Lo' for sign in word) for word in title.split('\u200b') if word.strip()], 0, .62
-    else:
-        words, gap, wide = [len(word) for word in title.split()], 1, .47
+        return list(title)
+    if lang == 'th':
+        return [part for part in thai_lines.words(root)[0].sub(lambda name: f'\n{name[0]}\n', title).split('\n') if part]
+    return title.split()
+
+
+def cover_type(words, ratio, lang):
+    """The largest letters, as a part of the cover's width, that hold the longest word and leave the painting its room
+    (scripts/books/shelf.mjs reckons the same way for the English shelf), and the lines that the words fill in them."""
+    high = 1.35 if lang in ('ar', 'th', 'hi') else 1.02
+    gap, wide = {'zh-Hans': (0, 1.0), 'th': (0, .62)}.get(lang, (1, .47))
+    # Thai signs above and below a letter take no room.
+    long = [sum(unicodedata.category(sign) == 'Lo' for sign in word) if lang == 'th' else len(word) for word in words]
     most = 3 if lang == 'th' else 5
     free = 1.163 - min(.84, .76 / ratio)
     for step in range(8):
         size = .12 - .005 * step
-        room, lines, line = (.835 - .8 * size) / (wide * size), 1, -gap
-        for word in words:
-            if line + gap + word > room:
-                lines, line = lines + 1, word
+        room, lines, line = (.835 - .8 * size) / (wide * size), [[]], -gap
+        for word, letters in zip(words, long):
+            if line + gap + letters > room:
+                lines.append([word])
+                line = letters
             else:
-                line += gap + word
-        if max(words) * 1.07 <= room and lines <= most and lines * high * size + .25 * size <= free:
-            return f'{size:.3f}'.rstrip('0')
-    return '.08'
+                lines[-1].append(word)
+                line += gap + letters
+        if max(long) * 1.07 <= room and len(lines) <= most and len(lines) * high * size + .25 * size <= free:
+            return f'{size:.3f}'.rstrip('0'), lines
+    return '.08', lines
 
 
 def _card_html(book, title, summary, listen, rtl, first, lang, root):
@@ -200,9 +209,10 @@ def _card_html(book, title, summary, listen, rtl, first, lang, root):
     arrow = ARROW[rtl]
     src = '/' + cover['path'].lstrip('/')
     name, ratio = cover_title(title), cover['width'] / cover['height']
-    if lang == 'th':
-        name = keep_names(root, name)
-    look = f"--r:{round(ratio, 3):g};--type:{cover_type(name, ratio, lang)};--cloth:{bound['cloth']};--gold:{bound['gold']}" + (f";--spine:{bound['spine']}" if 'spine' in bound else '') + (f";--arch:50% 50% 1px 1px/{bound['arch']}% {bound['arch']}% 1px 1px" if 'arch' in bound else '')
+    size, lines = cover_type(cover_words(root, name, lang), ratio, lang)
+    if lang == 'th':  # The gold title is drawn by the stylesheet, where no element can keep a name whole: its lines are set here.
+        name = '\n'.join(filter(None, (''.join(line).strip() for line in lines)))
+    look = f"--r:{round(ratio, 3):g};--type:{size};--cloth:{bound['cloth']};--gold:{bound['gold']}" + (f";--spine:{bound['spine']}" if 'spine' in bound else '') + (f";--arch:50% 50% 1px 1px/{bound['arch']}% {bound['arch']}% 1px 1px" if 'arch' in bound else '')
     return (
         f'<article class="promo-card reveal" data-binding="{bound["binding"]}"{" data-living" if bound.get("living") else ""} style="{look}">\n'
         '<picture data-title="' + escape(name, quote=True) + '"><img src="' + escape(src, quote=True) + '" width="' + str(cover['width'])

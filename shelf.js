@@ -23,14 +23,15 @@
   const rtl = document.dir === 'rtl', way = rtl ? -1 : 1;
 
   const style = document.createElement('style');
-  style.textContent = `
-@view-transition{navigation:auto}
+  style.textContent = `${shelf.querySelector('[data-living]') ? '@view-transition{navigation:auto}' : ''}
 .shelf-flight{position:absolute;z-index:-1;bottom:100%;left:calc(50% - 50vw);width:100vw;height:calc(var(--flight) * 1.7);pointer-events:none}
 @media print{.shelf-flight{display:none}}
 [data-binding=leather]{--stuff:url(/media/shelf/leather.webp)}
 .promo-card>.promo-body{transition:opacity .22s}
 .is-aside>.promo-body{opacity:0}
-.promo-card.promo-card.promo-card.is-real>picture{box-shadow:inset 0 0 0 1px #0003,inset 0 1px #ffffff40!important}`;
+.promo-card.promo-card.promo-card.is-real>picture{box-shadow:inset 0 0 0 1px #0003,inset 0 1px #ffffff40!important}
+.wakes>picture{transition:box-shadow .3s}
+@media(hover:none){.is-real .promo-link{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}}`;
   document.head.append(style);
 
   /* ---------- the morning over the first case: /shelf-birds.js ---------- */
@@ -43,7 +44,8 @@
   function fly() {
     if (!scene || !sky.clientWidth) return;
     const box = sky.getBoundingClientRect(), rest = still();
-    lean = rest ? 0 : clamp((box.bottom / innerHeight - .55) * 2, -1, 1);
+    if (rest) for (const bird of scene.birds) bird.trip = 0; // Who stops the movement finds no crane hanging in the air.
+    lean = rest ? 0 : clamp((box.bottom / root.clientHeight - .55) * 2, -1, 1);
     const now = [rest ? 1 : age / FLIGHT, lean, ...scene.birds.map(bird => bird.trip)].map(v => v.toFixed(3)).join();
     if (now !== drawn) scene.draw(rest ? 1 : age / FLIGHT, lean);
     drawn = now;
@@ -71,15 +73,15 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
 .back{border-radius:2px 5px 5px 2px;background:linear-gradient(90deg,#0000 60%,#0006),var(--cloth);box-shadow:14px 10px 24px #120500b8}
 .spine,.joint{background:linear-gradient(90deg,#0009,#fff1 38%,#0000 60%,#0007),var(--stuff,url(/media/shelf/linen.webp)) 0 0/200px,var(--spine,var(--cloth));background-blend-mode:normal,hard-light,normal}
 .fore{background:linear-gradient(90deg,#5a340f80,#0000 22%,#0000 70%,#3a1f0899),linear-gradient(#5a340f66,#0000 6% 94%,#5a340f99),repeating-linear-gradient(90deg,#fbf0d0 0 1px,#dcc290 1px 2px,#f1e0b4 2px 3px)}
-.top{background:linear-gradient(#0000,#3a1f0880),repeating-linear-gradient(#f8ebc8 0 1px,#d2b67e 1px 2px)}
+.top{clip-path:inset(0 4px 0 6%);background:linear-gradient(#ecd9aa,#8d6a3a)}
 .page,.lit{clip-path:inset(3.5px 4px 3.5px 6%)}
 .page{background:linear-gradient(90deg,#8a5a26 6%,#d9b478 10%,#0000 26%,#0000 84%,#b98a4a66),url(/media/shelf/leather.webp) 0 0/150px,#f7ead0;background-blend-mode:normal,soft-light,normal}
-.lit{background:radial-gradient(105% 80% at 6% 48%,#fffdf2,#ffefb8e6 40%,#ffd77a99 68%,#ffb84d33 90%,#ffb84d00)}
+.page b{position:absolute;inset:7% 17% 8% 14%;background:50% 40%/contain no-repeat;transform:scaleX(var(--way))}
+.lit{background:radial-gradient(105% 80% at 6% 48%,#fffdf29e,#ffefb82b 26%,#ffd77a1a 66%,#ffb84d00)}
 .rim{z-index:4;width:4px;height:calc(100% - 5px);background:linear-gradient(90deg,var(--cloth) 45%,#ffd98c)}
 .joint{z-index:5;clip-path:inset(0 92.4% 0 0);background-image:linear-gradient(90deg,#0006,#ffffff38 2.4%,#0000 4.4%,#0007 6.7%,#fff3 7.6%),var(--stuff,url(/media/shelf/linen.webp));border-radius:2px}
 .bloom{z-index:6;transform-origin:50% 50%;background:radial-gradient(closest-side,#ffe7a8b8,#ffc65c45 50%,#ffb03c00)}
-</style><span class="parts" aria-hidden="true">` + ['spill in', 'foot', 'back', 'spine', 'fore', 'top', 'page in', 'page in', 'page in', 'lit in', 'rim', 'joint', 'bloom in'].map(name => `<i class="${name}"></i>`).join('') +
-    '</span><div class="mount"><slot name="cover"></slot></div><slot></slot>';
+</style><span class="parts" aria-hidden="true"><i class="spill in"></i><i class="foot"></i><i class="back"></i><i class="spine"></i><i class="fore"></i><i class="top"></i><i class="page in"></i><i class="page in"></i><i class="page in"><b></b></i><i class="lit in"></i><i class="rim"></i><i class="joint"></i><i class="bloom in"></i></span><div class="mount"><slot name="cover"></slot></div><slot></slot>`;
   const books = new Map(), near = new Set(), rows = [];
   function equip(book) {
     const tree = book.card.attachShadow({ mode: 'open' });
@@ -96,16 +98,28 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
     next.forEach(equip);
     if (next.length) idle(prepare);
   }
+  // The window as it is laid out: Safari takes the zoom of two fingers off innerWidth, and reading asks for no enlarged shelf.
+  let wide = 0, tall = 0;
+  function measure(list) {
+    wide = root.clientWidth; tall = root.clientHeight;
+    rows.forEach(look);
+    return list.map(book => [book, book.host.getBoundingClientRect()]);
+  }
   // First everything is written, then measured once, then posed: the page is laid out one time and not once for every book.
+  // The first books are seen while they get up: they begin as flat as their still picture and turn softly.
+  let awake = false;
   function dress(list) {
     list = list.filter(book => !book.real);
+    list.forEach(book => book.host || equip(book));
+    if (!awake && list[0]) getComputedStyle(list[0].cover).boxShadow; // Now the painted edge can fade into the real one.
     for (const book of list) {
-      if (!book.host) equip(book);
       book.real = true; book.last = '';
+      book.front = awake ? 0 : 1;
       book.card.classList.add('is-real');
+      book.card.classList.toggle('wakes', !awake);
     }
-    rows.forEach(look);
-    list.map(book => [book, book.host.getBoundingClientRect()]).forEach(([book, box]) => { goal(book, box, 0); pose(book); });
+    awake ||= list.length > 0;
+    measure(list).forEach(([book, box]) => { goal(book, box, 0); book.yaw *= 1 - book.front; pose(book); });
   }
   function stay(book) {
     if (book.leaving) book.cover.style.viewTransitionName = '';
@@ -132,28 +146,32 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
       spine.style.width = fore.style.width = top.style.height = t + 'px';
       fore.style.height = h - 7 + 'px';
     }
-    const far = w * 5.4, board = 3.5, hinge = w * .075, flip = rtl ? `translateX(${w}px) scaleX(-1) ` : '';
-    const eye = `${flip}translate(${ex}px,${ey}px) perspective(${far}px) translate(${-ex}px,${-ey}px) translate3d(${w / 2}px,0,${-t / 2}px) rotateY(${yaw}deg) translate3d(${-w / 2}px,0,${t / 2}px) `;
-    const turn = (angle, z = 0) => `${eye}translate3d(${hinge}px,0,${z}px) rotateY(${-angle}deg) translateX(${-hinge}px)`, cover = turn(open);
-    book.mount.style.transform = cover + ' ' + flip;
+    const far = w * 5.4, board = 3.5, hinge = w * .075, flip = rtl ? `translateX(${w}px)scaleX(-1)` : '';
+    const eye = `${flip}translate(${ex}px,${ey}px)perspective(${far}px)translate(${-ex}px,${-ey}px)translate3d(${w / 2}px,0,${-t / 2}px)rotateY(${yaw}deg)translate3d(${-w / 2}px,0,${t / 2}px)`;
+    const turn = (angle, z = 0) => `${eye}translate3d(${hinge}px,0,${z}px)rotateY(${-angle}deg)translateX(${-hinge}px)`, cover = turn(open);
+    book.mount.style.transform = cover + flip;
     joint.style.transform = eye;
-    foot.style.transform = `${cover} translate3d(0,${h}px,0) rotateX(90deg) translateY(-24px)`;
-    rim.style.transform = `${cover} translate(${w - .7}px,2.5px) rotateY(90deg)`;
+    foot.style.transform = `${cover}translate3d(0,${h}px,0)rotateX(90deg)translateY(-24px)`;
+    rim.style.transform = `${cover}translate(${w - .7}px,2.5px)rotateY(90deg)`;
     back.style.transform = `${eye}translateZ(${board - t}px)`;
     spine.style.transform = `${eye}rotateY(90deg)`;
-    fore.style.transform = `${eye}translate(${w - 4}px,3.5px) rotateY(90deg)`;
-    top.style.transform = `${eye}translateY(3.5px) rotateX(-90deg)`;
+    fore.style.transform = `${eye}translate(${w - 4}px,3.5px)rotateY(90deg)`;
+    top.style.transform = `${eye}translateY(3.5px)rotateX(-90deg)`;
     // What lies between the boards is hidden while they are closed.
     const ajar = open > .4, shine = smooth(open / 30);
-    if (ajar !== book.ajar) book.host.classList.toggle('is-open', book.ajar = ajar);
+    if (ajar !== book.ajar) {
+      book.host.classList.toggle('is-open', book.ajar = ajar);
+      // The first leaf bears the painting of the cover, which has come long since.
+      leaf2.firstChild.style.backgroundImage = `url("${book.image.currentSrc}")`;
+    }
     if (!ajar) return true;
     page.style.transform = `${eye}translateZ(${-board}px)`;
     leaf.style.transform = turn(open * .16, -board + .4);
     leaf2.style.transform = lit.style.transform = turn(open * .4, -board + .8); // The light lies on the first leaf.
     lit.style.opacity = spill.style.opacity = shine;
     bloom.style.opacity = shine * .8;
-    spill.style.transform = `translateX(${way * w * .5}px) scale(${way * (.8 + shine * .6)},${.9 + shine * .3})`;
-    bloom.style.transform = `translateX(${way * w * (Math.cos(open / 57.3) - .32)}px) scale(.5,1)`;
+    spill.style.transform = `translateX(${way * w * .5}px)scale(${way * (.8 + shine * .6)},${.9 + shine * .3})`;
+    bloom.style.transform = `translateX(${way * w * (Math.cos(open / 57.3) - .32)}px)scale(.5,1)`;
     return true;
   }
 
@@ -170,53 +188,52 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
   // Where the eye rests in a row that is swiped: on the first book at its beginning, on the last one at its end.
   function look(row) {
     if (!row.swipe) return;
-    const { grid } = row, far = grid.scrollWidth - grid.clientWidth, side = grid.clientWidth / 2 - row.side;
-    row.focus = way * side * (far > 0 ? 2 * Math.abs(grid.scrollLeft) / far - 1 : -1);
+    const { grid, far } = row, side = grid.clientWidth / 2 - row.side;
+    row.focus = way * side * (far > 0 ? 2 * clamp(Math.abs(grid.scrollLeft) / far) - 1 : -1);
   }
   function goal(book, box, now) {
-    const middle = innerHeight * .5, center = box.left + box.width / 2 - innerWidth / 2;
+    const middle = tall / 2, center = box.left + box.width / 2 - wide / 2;
     const row = book.row, height = box.top + box.height * .5;
     book.w = box.width; book.h = box.height;
     const place = (height - middle) / middle;                  // 1: at the lower edge of the window, -1: at the upper one
-    let ask;
+    let ask, out = false;
     if (row.swipe) {
       const aside = (center - row.focus) / row.pitch;
       // On a phone the words of the neighbours are cut by the window: they wait until their book is in the middle.
-      const out = row.pitch * 1.6 > innerWidth && Math.abs(aside) > .55 && !book.focus;
-      if (out !== book.out) book.card.classList.toggle('is-aside', book.out = out);
+      out = row.pitch * 1.6 > wide && Math.abs(aside) > .55 && !book.focus;
       book.yaw = -clamp(aside, -1.5, 1.5) * 20 - way * 8;
       ask = 32 * smooth(1.16 - Math.abs(place) * 1.25) * smooth(1.12 - Math.abs(aside) * 1.75);
     } else {
       // On a wide screen the books of a row take turns as the row goes by, in reading order.
-      book.yaw = -center / innerWidth * 20 - way * 6;
+      book.yaw = -center / wide * 20 - way * 6;
       const turn = .46 - .92 * book.column / Math.max(1, row.columns - 1);
       ask = 30 * smooth(1.05 - Math.abs(place - turn) * 2.9);
     }
+    if (out !== book.out) book.card.classList.toggle('is-aside', book.out = out);
     if (book.finger && now - book.finger > 95) book.held = true;
     if (book.over) ask = Math.max(16, Math.acos(clamp(book.reach, 0, 1)) * 57.3 * .92); // The edge of the cover goes with the mouse.
     if (book.focus) ask = Math.max(ask, 46);
     if (book.held) ask = Math.max(ask, 58);
     // A story whose reader begins with the closed book gets it closed and turned to the front; into the others it opens wide.
     if (book.leaving) ask = book.living ? 0 : 82;
-    book.ex = innerWidth / 2 - box.left;
+    book.ex = wide / 2 - box.left;
     book.ey = clamp(middle * .92 - box.top, -box.height * .35, box.height * .8);
     return book.painted ? ask : 0;
   }
   function step(now) {
     frame = 0;
     if (hidden() || still()) return;
-    const dt = last ? Math.min(50, now - last) : 16;
+    // The flight keeps its time also where few pictures a second are drawn. The books move in small steps.
+    const past = last ? Math.min(200, now - last) : 16, dt = Math.min(50, past);
     last = now;
     let more = false;
     if (scene && skyVisible) {
-      age = Math.min(age + dt, FLIGHT);
-      for (const bird of scene.birds) if (bird.trip) { bird.trip += dt / ROUND; if (bird.trip >= 1) bird.trip = 0; else more = true; }
+      age = Math.min(age + past, FLIGHT);
+      for (const bird of scene.birds) if (bird.trip) { bird.trip += past / ROUND; if (bird.trip >= 1) bird.trip = 0; else more = true; }
       fly();
       more ||= age < FLIGHT;
     }
-    const boxes = [...near].filter(book => book.real).map(book => [book, book.host.getBoundingClientRect()]);
-    rows.forEach(look);
-    for (const [book, box] of boxes) {
+    for (const [book, box] of measure([...near].filter(book => book.real))) {
       const target = goal(book, box, now);
       book.front += ((book.leaving && book.living ? 1 : 0) - book.front) * (1 - Math.exp(-dt / 60));
       book.yaw *= 1 - book.front;
@@ -248,7 +265,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
     if (!still()) dress([...near]);
     wake();
   }, { rootMargin: '15% 20%' });
-  shelf.querySelectorAll('.shelf-section .promo-grid').forEach(grid => {
+  shelf.querySelectorAll('.shelf-section>.promo-grid').forEach(grid => {
     const row = { grid, focus: 0, books: [] };
     rows.push(row);
     grid.querySelectorAll('.promo-card').forEach(card => {
@@ -271,6 +288,8 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
       card.addEventListener('pointerleave', () => { book.over = false; free(); });
       card.addEventListener('pointerup', free);
       card.addEventListener('pointercancel', free);
+      // A finger that rests looks into the book. The menu of the browser would lie over it.
+      card.addEventListener('contextmenu', e => { if (book.held) e.preventDefault(); });
       link.addEventListener('focus', () => { book.focus = link.matches(':focus-visible'); wake(); });
       link.addEventListener('blur', () => { book.focus = false; wake(); });
       link.addEventListener('click', e => {
@@ -291,6 +310,8 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
       row.swipe = style.display === 'flex';
       row.pitch = Math.min(...shown.map(book => book.card.offsetWidth)); // One book may have the room of two.
       row.side = parseFloat(style.paddingInlineStart) + row.pitch / 2;
+      // How far the row can be swiped. Not scrollWidth: the light of an open book at its end makes that larger.
+      row.far = shown.reduce((sum, book) => sum + book.card.offsetWidth, 2 * row.side - row.pitch - grid.clientWidth);
       row.columns = Math.round(grid.clientWidth / row.pitch);
       // The place of a book in its row, from where one begins to read.
       for (const book of shown) { const { offsetLeft: x, offsetWidth: wide } = book.card; book.column = Math.round((rtl ? grid.clientWidth - x - wide : x) / row.pitch); }
@@ -299,6 +320,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
   }
   function sync() {
     cancel();
+    if (still()) awake = false;
     for (const book of books.values()) {
       stay(book);
       book.held = false; book.finger = 0; book.focus = book.link.matches(':focus-visible');
@@ -315,7 +337,9 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
   shelf.addEventListener('scroll', wake, { capture: true, passive: true }); // The rows under a finger.
   addEventListener('scroll', wake, { passive: true });
   new ResizeObserver(size).observe(shelf);
-  new MutationObserver(() => hidden() ? cancel() : wake()).observe(root, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(size).observe(shelf, { subtree: true, attributeFilter: ['hidden'] }); // The search takes books out of their row.
+  new MutationObserver(() => hidden() ? cancel() : wake()).observe(root, { attributeFilter: ['class'] });
+  new MutationObserver(sync).observe(root, { attributeFilter: ['lang'] }); // The browser translated the page: perhaps without words for the stop button.
   document.addEventListener('visibilitychange', () => hidden() ? cancel() : wake());
   addEventListener('pageshow', sync);
   motion.addEventListener('change', sync);

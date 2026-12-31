@@ -57,6 +57,8 @@ The push hook executes each Python test file directly. Keep the guarded `unittes
 
 When running the full QA suite and the pre-push hook on the same commit, run them in separate clean worktrees or one after the other. The citation check deliberately changes a tracked history file for one test before restoring it. A concurrent reader can fail on those temporary bytes.
 
+Never run the tests with `GIT_DIR` or `GIT_WORK_TREE` set, or in a copy whose git folder uses the shared store. Some tests make a repository and name its author; in such a copy they write both into the `.git/config` of every checkout. `scripts/qa/run_test_files.sh` takes these variables away.
+
 For a sealed English page, check the original fingerprint through the same restoration steps as the production reader. Test the exact permitted change independently and reject altered or duplicate tags. Keep the reviewed fingerprint intact.
 
 ## Embedded-player focus and header menus

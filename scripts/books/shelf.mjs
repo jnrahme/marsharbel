@@ -50,6 +50,7 @@ function card(id) {
   const bound = bindings[b.slug];
   if (!t.linkLabel) throw new Error(`${b.slug}: en.json needs linkLabel`);
   if (!bound) throw new Error(`${b.slug}: content/covers.json needs its binding`);
+  for (const key of ['cloth', 'gold', 'binding', ...(bound.binding === 'half' ? ['spine'] : [])]) if (!bound[key]) throw new Error(`${b.slug}: content/covers.json needs "${key}"`);
   const name = coverTitle(t.title), ratio = cover.width / cover.height;
   const look = `--r:${+ratio.toFixed(3)};--type:${coverType(name, ratio)};--cloth:${bound.cloth};--gold:${bound.gold}${bound.spine ? `;--spine:${bound.spine}` : ''}${bound.arch ? `;--arch:50% 50% 1px 1px/${bound.arch}% ${bound.arch}% 1px 1px` : ''}`;
   return `<article class="promo-card reveal" data-keywords="${esc(t.keywords.join(' '))}" data-binding="${bound.binding}"${bound.living ? ' data-living' : ''} style="${look}">
@@ -70,7 +71,7 @@ ${s.books.map(card).join('\n')}
         <p class="shelf-note">${esc(s.description)}</p>
       </section>`);
 const out = fs.readFileSync(R('templates/books/shelf-page.html'), 'utf8')
-  .replace(/@@count@@/g, String(total)).replace('@@countWord@@', WORDS[total]).replace('@@hreflang@@', () => hreflang()).replace('@@jump@@', () => jump).replace('@@first@@', () => sections[0]).replace('@@sections@@', () => sections.slice(1).join('\n'));
+  .replace(/@@count@@/g, String(total)).replace('@@countWord@@', WORDS[total]).replace('@@hreflang@@', () => hreflang()).replace('@@jump@@', () => jump).replace('@@first@@', () => sections[0]).replace('@@second@@', () => sections[1]).replace('@@sections@@', () => sections.slice(2).join('\n'));
 const file = R('src/pages/stories.html');
 if (mode === 'build') { fs.writeFileSync(file, out); console.log('stories shelf: written'); }
 else if (fs.readFileSync(file, 'utf8') !== out) { console.error('differs: src/pages/stories.html (run npm run books:pages)'); process.exit(1); }
