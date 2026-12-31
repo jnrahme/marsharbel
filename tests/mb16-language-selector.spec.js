@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./helpers/signup-turnstile');
 const registry=require('../locales/registry.json');
 const homes=registry.homePublicationLocales.map(c=>[c,registry.locales[c].home]);
 for(const [code,home] of homes){

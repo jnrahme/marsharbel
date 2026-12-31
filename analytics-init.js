@@ -27,14 +27,30 @@
   window.gtag('config', 'G-CJX1M0VFKP');
   // Finite event vocabulary. Never copy page URLs, form fields or arbitrary
   // parameters into analytics. QA runs produce no growth events.
+  // The only shop addresses the tag may hear of. Add a piece here when it gets a link to the shop.
+  var shopPaths = [
+    'ave-maria-mug', 'ave-maria-tote-bag', 'iron-sharpens-iron-gift-bag',
+    'iron-sharpens-iron-mug-black', 'iron-sharpens-iron-mug-white', 'iron-sharpens-iron-poster',
+    'iron-sharpens-iron-sticker', 'jesus-saves-mug', 'jesus-saves-tote-bag',
+    'pray-for-us-tumbler', 'saint-charbel-classic-t-shirt-coming-soon', 'saint-charbel-organic-tote-bag',
+    'saint-charbel-prayer-mug', 'saint-charbel-winter-chapel-mug'
+  ].map(function (handle) { return '/products/' + handle; }).concat('/collections/all', '/policies/refund-policy',
+    '/policies/shipping-policy', '/policies/privacy-policy', '/policies/terms-of-service', '/checkout');
   window.MarGrowth = {
-    event: function (name, method) {
+    event: function (name, method, fields) {
       if (isRobot() || typeof window.gtag !== 'function') return false;
-      if (!['daily_prayer_signup', 'share', 'testimony_submit', 'outbound_youtube'].includes(name)) return false;
+      if (!['daily_prayer_signup', 'share', 'testimony_submit', 'outbound_youtube', 'outbound_shopify'].includes(name)) return false;
       var params = {};
       if (name === 'share') {
         if (!['native', 'copy', 'facebook', 'x', 'whatsapp', 'telegram', 'viber', 'email', 'pinterest', 'line', 'vk'].includes(method)) return false;
         params.method = method;
+      }
+      if (name === 'outbound_shopify') {
+        var at = shopPaths.indexOf(fields && fields.link_path);
+        if (at < 0) return false;
+        params.link_domain = 'aca2dx-ts.myshopify.com';
+        params.link_path = shopPaths[at];
+        if (fields.transport_type === 'beacon') params.transport_type = 'beacon';
       }
       try { window.gtag('event', name, params); return true; } catch (_) { return false; }
     }
@@ -48,6 +64,9 @@
     if ((url.protocol === 'https:' || url.protocol === 'http:') &&
         /^(?:www\.|m\.)?(?:youtube\.com|youtu\.be)$/.test(url.hostname)) {
       window.MarGrowth.event('outbound_youtube');
+    }
+    if (url.protocol === 'https:' && url.hostname === 'aca2dx-ts.myshopify.com') {
+      window.MarGrowth.event('outbound_shopify', undefined, { link_path: url.pathname });
     }
   });
 })();

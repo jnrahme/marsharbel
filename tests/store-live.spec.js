@@ -2516,7 +2516,7 @@ test('the sale photograph lasts through a stalled and failed catalog and gives i
     await expect(page.locator('#store-shut')).toBeVisible({ timeout: 10000 });
     await expect(photo).toHaveCSS('opacity', '1');
     await expect(section.locator('.collection-offer')).toBeHidden();
-    await expect(page.locator('#store-shut a')).toHaveAttribute('href', /\/collections\/all$/);
+    await expect(page.locator('#store-shut a')).toHaveAttribute('href', 'https://aca2dx-ts.myshopify.com/collections/all?utm_source=marsharbel&utm_medium=referral&utm_campaign=store&utm_content=collections-all');
     state.down = false;
     await page.locator('#store-again').click();
     await section.evaluate(e => e.scrollIntoView({ behavior: 'instant' }));

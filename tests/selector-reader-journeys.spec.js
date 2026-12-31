@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./helpers/signup-turnstile');
 const routes={home:{en:'/',ar:'/ar/',fr:'/fr/',es:'/es/'},saint:{en:'/saint-of-the-day',ar:'/ar/saint-of-the-day',fr:'/fr/saint-of-the-day',es:'/es/saint-of-the-day'},prayer:{en:'/saint-charbel-prayers',ar:'/ar/prayers',fr:'/fr/prieres',es:'/es/oraciones'}};
 for(const [name,paths] of Object.entries(routes))for(const code of ['ar','fr','es'])test(`selector ${name} EN to ${code} and back`,async({page})=>{
  await page.goto(paths.en);await expect(page.locator('#sc-language-select')).toHaveCount(1);
