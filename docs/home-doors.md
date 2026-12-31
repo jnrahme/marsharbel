@@ -38,7 +38,7 @@ A name in a door is never torn apart. The letters grow with the settings of the 
 
 It lies, and his foot stands beside the name (`media/ways/angel-wide.*`). On a phone it is low, 130 to 190 px: the mountain keeps its rule that the first prayer of the finder ends within two windows (`tests/prayer-mountain.spec.js`, and with the windows that real phones leave `tests/ways.spec.js`). For that the finder is compact on every phone, up to 480 px (`prayer-valley.css`). In windows lower than 650 px the door is one line with his foot at its end, and lower than 700 px while the verse of the mountain is open (`[data-well]`), which takes some of the room. Both forms count with the small height of the window (`svh`), so nothing changes when the bars of a browser come and go. Under the mountain, in windows lower than 540 px, there is no room for it: there the list of the finder and the menu lead to the angels.
 
-The pair of the other libraries takes less than 215 px from the way to their first prayer (in German on the narrowest phones the doors stand one below the other). The rule of the two windows belongs to the mountain: in Arabic the first prayer begins at two windows, because the entrance is long there.
+The pair of the other libraries takes its own height and 20 px of air from the way to their first prayer, nothing else: 175 to 220 px on a phone, 231 in Russian on the narrowest one (in German the doors stand one below the other there). The rule of the two windows belongs to the mountain: in Arabic the first prayer begins at two windows, because the entrance is long there.
 
 ## A third door
 

@@ -5,7 +5,9 @@ Visitors and the owner did not find [the prayer library](https://marsharbel.com/
 - All twelve homepages: two doors directly under the opening, and both names in the foot of the page.
 - The menu of every page: "Prayer" begins with the library, then the angels, then the search by intention. On about 470 translated pages and 200 English ones this is a new internal link to the page of the angels in the reader's own language (Arabic, German and Russian: the English page, marked as such).
 - German, Spanish, French, Italian, Polish, Portuguese and Russian: "Prayer" in the menu now leads to the library of the language (for example `/fr/prieres`) and no longer to the English one.
-- The door to the angel stands under the mountain in `/prayer-library`, and under the entrance of `/ar/prayer-library`, `/ar/prayers`, `/de/gebete`, `/es/oraciones`, `/fr/prieres`, `/it/preghiere`, `/pl/modlitwy`, `/pt/oracoes`, `/ru/molitvy`, `/saint-charbel-prayers` and `/en/prayers`. `/daily-prayer` has both doors.
+- The door to the angel stands under the mountain in `/prayer-library`, and under the entrance of `/ar/prayers`, `/saint-charbel-prayers` and `/en/prayers`.
+- The libraries of eight other languages have no mountain of their own. Under their entrance stand two low doors side by side: the mountain, marked as English, and the angel (`/ar/prayer-library`, `/de/gebete`, `/es/oraciones`, `/fr/prieres`, `/it/preghiere`, `/pl/modlitwy`, `/pt/oracoes`, `/ru/molitvy`). So each of them links to `/prayer-library` with its picture.
+- `/daily-prayer` has both doors, as arches side by side.
 - The twelve prayers of the caves, their Arabic versions and the translated novenas have a way back to their library above the first words.
 - How it is built: [home-doors.md](../../home-doors.md). Pictures: [rights registry](../photo-rights-registry.md).
 
