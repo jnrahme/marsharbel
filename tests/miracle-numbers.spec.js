@@ -18,3 +18,14 @@ for (const address of ['/miracles/', '/ar/miracles/', '/de/miracles/']) {
     expect(await numbers.evaluateAll(all => all.map(el => el.textContent))).toEqual(expect.arrayContaining(['1965', '1977', '1898', '29,680+']));
   });
 }
+
+// Search and answer engines may read the page without running a script. A zero there would say that no miracle was accepted.
+for (const address of ['/miracles/', '/ar/miracles/', '/de/miracles/']) {
+  test(`${address} holds the true numbers without any script`, async ({ request }, info) => {
+    test.skip(info.project.name !== 'phone', 'the size of the window plays no part');
+    const html = await (await request.get(address)).text();
+    const numbers = [...html.matchAll(/data-count="(\d+)"[^>]*>([^<]*)</g)];
+    expect(numbers).toHaveLength(6);
+    for (const [, count, seen] of numbers) expect(seen.replace(/\D/g, '')).toBe(count);
+  });
+}

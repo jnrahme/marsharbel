@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from datetime import date
+from i18n.archive_links import linked_summary
 
 def merge_daily_history(root=ROOT,check=False):
     """Admit the exact reviewed daily pack before rendering, without deleting history."""
@@ -45,7 +46,7 @@ def render_block(root=ROOT):
             <article class="news-row update reveal" id="saint-day-{d}">
               <p class="news-lead-kicker"><time datetime="{d}">{label}</time> <span class="news-meta">{esc(pack["calendar"])}</span></p>
               <h3 class="news-lead-title"><a href="{esc(entry["infoUrl"])}">{esc(pack["name"])}</a></h3>
-              <p class="news-lead-summary">{esc(pack["story"])}</p>
+              <p class="news-lead-summary">{linked_summary(d, esc(pack["story"]))}</p>
               <p class="news-meta">{esc(pack["provenance"])}</p>
               <a class="news-lead-cta" href="{esc(entry["infoUrl"])}">{esc(pack["infoCta"])}</a>
             </article>

@@ -1,5 +1,9 @@
 // The control lives in the same header on very different pages. Everything stays local.
-const { test, expect } = require('@playwright/test');
+const { test, expect: ask } = require('@playwright/test');
+// The build server has no graphics card. It runs the real shaders in software, many times slower, and shares its processor.
+// What a page does stays the same there, only the patience is longer.
+// SOFT_CARD=1 does the same on a Mac.
+const soft = process.platform !== 'darwin' || !!process.env.SOFT_CARD, wait = ms => soft ? ms * 5 : ms, expect = soft ? ask.configure({ timeout: 30000 }) : ask;
 const arabicLetters = require('./helpers/arabic-letters');
 const labels = require('../locales/en/common.json');
 const urls = ['/', '/ar/', '/saint-charbel-novena-day-9', '/ar/novena', '/history', '/saints', '/news', '/ar/news',
@@ -7,12 +11,12 @@ const urls = ['/', '/ar/', '/saint-charbel-novena-day-9', '/ar/novena', '/histor
 const button = '.sc-motion';
 test.use({ serviceWorkers: 'block', launchOptions: async ({ browserName }, use) => {
   if (browserName !== 'chromium') return use({});
-  await use({ args: process.platform === 'darwin'
-    ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  await use({ args: soft
+    ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
 } });
 test.beforeEach(async ({ context, baseURL }, info) => {
   test.skip(!['phone', 'laptop'].includes(info.project.name), 'The tests also check four widths and two text sizes.');
-  test.setTimeout(60000);
+  test.setTimeout(soft ? 180000 : 60000);
   await context.route(u => /^https?:/.test(u.protocol) && u.origin !== new URL(baseURL).origin, route => route.abort());
   await arabicLetters(context);
   await context.addInitScript(() => {
@@ -47,6 +51,17 @@ async function open(page, path) {
   await page.goto(path);
   await expect(page.locator(button)).toHaveCount(1);
   await page.evaluate(() => document.fonts.ready);
+}
+// A picture that arrives late is painted into a still scene once. On a computer without a graphics card seconds can lie between two of them.
+const quiet = page => page.waitForLoadState('networkidle', { timeout: wait(8000) }).catch(() => {});
+async function rested(read) {
+  let was = await read(), since = Date.now();
+  await expect.poll(async () => {
+    const count = await read();
+    if (count !== was) { was = count; since = Date.now(); }
+    return Date.now() - since;
+  }, { timeout: 90000, intervals: [120] }).toBeGreaterThan(soft ? 6000 : 1200);
+  return was;
 }
 for (const path of urls) test('one clear, named target on ' + path, async ({ page }) => {
   await open(page, path);
@@ -135,8 +150,8 @@ test('the wish of the system arrives also while the scenes keep asking for it', 
   });
   for (const still of [true, false, true, false]) {
     await page.emulateMedia({ reducedMotion: still ? 'reduce' : 'no-preference' });
-    await expect(page.locator(button)).toBeVisible({ visible: !still, timeout: 2000 });
-    await expect(page.locator('html[data-sc-still]')).toHaveCount(still ? 1 : 0, { timeout: 2000 });
+    await expect(page.locator(button)).toBeVisible({ visible: !still, timeout: wait(2000) });
+    await expect(page.locator('html[data-sc-still]')).toHaveCount(still ? 1 : 0, { timeout: wait(2000) });
   }
   expect(await page.evaluate(() => window.heard)).toEqual([true, false, true, false]);
 });
@@ -192,7 +207,7 @@ test('a printed candle hears a stop that is pressed in another window', async ({
     const other = await context.newPage();
     await other.goto('/robots.txt');
     await other.evaluate(() => localStorage.setItem('scStill', '1'));
-    await expect(flame, name).toHaveCSS('animation-name', 'none', { timeout: 2000 });
+    await expect(flame, name).toHaveCSS('animation-name', 'none', { timeout: wait(2000) });
     await other.evaluate(() => localStorage.removeItem('scStill'));
     await other.close();
     await expect(flame, 'and it does not begin anew').toHaveCSS('animation-name', 'none');
@@ -202,7 +217,7 @@ test('the angel lands at once when stopped and skips the journey on a return vis
   const view = page.locator('.angel-view');
   const state = () => view.locator('canvas').evaluate(el => el.scene.state);
   await open(page, '/angel-prayers');
-  await expect(view).toHaveClass(/is-live/, { timeout: 15000 });
+  await expect(view).toHaveClass(/is-live/, { timeout: wait(15000) });
   const start = await state();
   expect(start.time).toBeLessThan(start.way);
   await page.locator(button).click();
@@ -220,7 +235,7 @@ test('the angel lands at once when stopped and skips the journey on a return vis
   expect((await state()).ready).toBe(false);
   expect(await page.evaluate(() => Object.keys(window.draws))).toEqual([]);
   await page.locator(button).click();
-  await expect(view).toHaveClass(/is-live/, { timeout: 15000 });
+  await expect(view).toHaveClass(/is-live/, { timeout: wait(15000) });
   const moving = await state();
   expect(moving.time).toBeGreaterThanOrEqual(moving.way);
   await expect.poll(async () => (await state()).time).toBeGreaterThan(moving.time + .3);
@@ -241,7 +256,7 @@ test('a late translation script cannot start a sky before the remembered stop', 
     release();
   }
   await expect(page.locator(button)).toHaveAccessibleName(labels['motion.play']);
-  await expect(page.locator('.living-sky')).toHaveClass(/is-lit/, { timeout: 15000 });
+  await expect(page.locator('.living-sky')).toHaveClass(/is-lit/, { timeout: wait(15000) });
   await page.waitForTimeout(500);
   const still = await page.evaluate(() => window.draws);
   await page.waitForTimeout(500);
@@ -262,7 +277,7 @@ for (const path of ['/', '/saint-charbel-novena-day-9', '/news', '/store', '/ang
     await open(page, path);
     if (path === '/testimonies') await page.locator('[data-letters-globe]').scrollIntoViewIfNeeded();
     const count = () => page.evaluate(() => Object.values(window.draws).reduce((a, b) => a + b, 0));
-    await expect.poll(count, { timeout: 10000 }).toBeGreaterThan(8);
+    await expect.poll(count, { timeout: wait(10000) }).toBeGreaterThan(8);
     const control = page.locator(button);
     await control.evaluate(el => el.click());
     await page.waitForTimeout(500);
@@ -272,7 +287,7 @@ for (const path of ['/', '/saint-charbel-novena-day-9', '/news', '/store', '/ang
     expect(await page.evaluate(() => window.draws)).toEqual(still);
     const before = await count();
     await control.evaluate(el => el.click());
-    await expect.poll(count, { timeout: 8000 }).toBeGreaterThan(before + 3);
+    await expect.poll(count, { timeout: wait(8000) }).toBeGreaterThan(before + 3);
   });
 }
 
@@ -281,18 +296,18 @@ for (const [path, section] of [['/', '#monthly-prayer'], ['/store', '#candleligh
     await page.setViewportSize({ width: 390, height: 664 });
     await open(page, path);
     const count = () => page.evaluate(() => Object.values(window.draws).reduce((a, b) => a + b, 0));
-    await expect.poll(count, { timeout: 10000 }).toBeGreaterThan(8);
+    await expect.poll(count, { timeout: wait(10000) }).toBeGreaterThan(8);
     const control = page.locator(button);
     await control.click();
     await page.locator(section).evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     // A new section can paint its finished picture once.
     await page.waitForTimeout(800);
-    const still = await count();
+    const still = await rested(count);
     await page.mouse.move(135, 322);
     await page.waitForTimeout(600);
     expect(await count()).toBe(still);
     await control.evaluate(el => el.click());
-    await expect.poll(count, { timeout: 10000 }).toBeGreaterThan(still + 3);
+    await expect.poll(count, { timeout: wait(10000) }).toBeGreaterThan(still + 3);
   });
 }
 
@@ -305,13 +320,13 @@ test('the real rack settles even mid-glide and the same clothes still turn', asy
   await page.route('https://cdn.shopify.com/**', r => r.fulfill({ path: 'media/store/vespers/StillT.webp', contentType: 'image/webp' }));
   await open(page, '/store');
   await page.locator('#vespers').scrollIntoViewIfNeeded();
-  await expect(page.locator('#vespers')).toHaveClass(/rail-live/, { timeout: 15000 });
+  await expect(page.locator('#vespers')).toHaveClass(/rail-live/, { timeout: wait(15000) });
   const count = () => page.evaluate(() => window.draws['rail-canvas'] || 0);
   await expect.poll(count).toBeGreaterThan(10);
   await page.locator('.rail-next').click();
   await page.locator(button).evaluate(el => el.click());
   await page.waitForTimeout(500);
-  const rest = await count();
+  const rest = await rested(count);
   const rail = page.locator('#vespers .rail');
   await rail.hover();
   await expect(rail).toHaveCSS('cursor', 'pointer');
@@ -359,13 +374,20 @@ for (const [route, room, flame] of [['/news', false, false], ['/saint-charbel-no
     await page.waitForFunction(() => window.samples.length > 1);
     await page.waitForFunction(() => performance.now() >= window.samples[0].t + 5150);
     const frames = () => page.evaluate(() => window.samples.length);
+    const drift = room ? 'uDrift' : 'uTime';
+    // Slow pictures: wait for the scene's own clock, not for ours.
+    const steady = () => soft && (flame ? page.waitForFunction(key => {
+      const tail = window.samples.slice(-6);
+      return tail.length > 5 && tail.every(one => one[key][0] === tail[0][key][0]);
+    }, drift, { timeout: 90000 }) : rested(frames));
+    await steady();
     const before = await frames();
     await page.mouse.move(50, 165);
-    await page.waitForTimeout(1300);
+    await page.waitForTimeout(wait(1300));
     const result = await page.evaluate(() => window.samples);
     const first = result[0], atRest = result[before - 1], last = result.at(-1);
-    const drift = room ? 'uDrift' : 'uTime';
-    expect(atRest[drift][0]).toBeGreaterThan(first[drift][0] + 1);
+    // The clock of a scene takes at most a twentieth of a second from one picture. Slow pictures bring it less far in the same time.
+    expect(atRest[drift][0]).toBeGreaterThan(first[drift][0] + (soft ? .3 : 1));
     expect(last[drift]).toEqual(atRest[drift]);
     if (flame) {
       expect(last.uTime[0]).toBeGreaterThan(atRest.uTime[0] + .6);
@@ -381,7 +403,8 @@ for (const [route, room, flame] of [['/news', false, false], ['/saint-charbel-no
     expect(await frames()).toBe(away);
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await expect.poll(frames).toBeGreaterThan(away + 3);
-    await page.waitForTimeout(2600);
+    await page.waitForTimeout(wait(2600));
+    await steady();
     const again = await page.evaluate(d => window.samples.at(-1)[d], drift);
     expect(again[0]).toBeGreaterThan(last[drift][0]);
     await page.waitForTimeout(400);
@@ -447,18 +470,19 @@ test('the shared vigil script keeps its 100 byte allowance under the 24.5 KiB li
 
 for (const path of ['/art', '/art/lebanese-saints']) {
   test('stopping in a gallery keeps the room and picture controls on ' + path, async ({ page }) => {
+    test.setTimeout(180000);
     await open(page, path);
     const gallery = page.locator('[data-gallery]'), canvas = gallery.locator('canvas');
     const next = page.locator('.gallery-go'), room = page.locator('.gallery-words p');
     const draws = () => page.evaluate(() => window.draws['gallery-scene'] || 0);
-    await expect(canvas).toBeVisible({ timeout: 20000 });
+    await expect(canvas).toBeVisible({ timeout: wait(20000) });
     await next.click();
     await expect(gallery).toHaveClass(/is-inside/);
     await expect.poll(draws).toBeGreaterThan(20);
     const position = await room.innerText();
     await page.locator(button).evaluate(el => el.click());
-    await page.waitForTimeout(500);
-    const stopped = await draws();
+    await quiet(page);
+    const stopped = await rested(draws);
     await page.mouse.move(183, 216);
     await page.waitForTimeout(650);
     expect(await draws()).toBe(stopped);
@@ -467,8 +491,7 @@ for (const path of ['/art', '/art/lebanese-saints']) {
     await next.click();
     await expect(room).not.toHaveText(position);
     await expect.poll(draws).toBeGreaterThan(stopped);
-    await page.waitForTimeout(500);
-    const second = await draws();
+    const second = await rested(draws);
     await page.waitForTimeout(500);
     expect(await draws()).toBe(second);
     await page.locator(button).evaluate(el => el.click());
@@ -477,13 +500,15 @@ for (const path of ['/art', '/art/lebanese-saints']) {
 }
 
 test.describe('reading after a stop', () => {
+  // The whole opening of the homepage on a software card.
+  test.beforeEach(() => test.setTimeout(soft ? 240000 : 150000));
   const clickMotion = page => page.locator(button).evaluate(el => el.click());
   const at = (page, top) => page.evaluate(top => scrollTo({ top, behavior: 'instant' }), top);
   const y = page => page.evaluate(() => scrollY);
   for (const lost of [false, true]) test('resizing and reading on after a ' + (lost ? 'lost sky' : 'stop') + ' updates the saved place', async ({ page }) => {
     await open(page, '/');
     const sky = page.locator('.vg-sky');
-    await expect(sky).toBeAttached({timeout:15000});
+    await expect(sky).toBeAttached({timeout:wait(15000)});
     await at(page, 700);
     if (lost) await sky.evaluate(el => el.dispatchEvent(new Event('webglcontextlost')));
     else await clickMotion(page);
@@ -504,7 +529,7 @@ test.describe('reading after a stop', () => {
   });
   test('play after turning the phone preserves the new reading position', async ({ page }) => {
     await open(page, '/');
-    await expect(page.locator('.vg-sky')).toBeAttached({ timeout: 15000 });
+    await expect(page.locator('.vg-sky')).toBeAttached({ timeout: wait(15000) });
     await clickMotion(page);
     const { width, height } = page.viewportSize();
     await page.setViewportSize({ width: height, height: width });
@@ -525,7 +550,7 @@ test.describe('reading after a stop', () => {
     }));
     const before = await reading();
     await clickMotion(page);
-    await expect(page.locator('.vg-sky')).toBeAttached({timeout:15000});
+    await expect(page.locator('.vg-sky')).toBeAttached({timeout:wait(15000)});
     await page.waitForTimeout(850);
     const after = await reading();
     expect(Math.abs(after.top - before.top), JSON.stringify({ before, after })).toBeLessThan(60);
@@ -541,10 +566,10 @@ test.describe('reading after a stop', () => {
     });
     try {
       await open(page, '/');
-      await expect.poll(() => requests, {timeout:15000}).toBe(1);
+      await expect.poll(() => requests, {timeout:wait(15000)}).toBe(1);
       await clickMotion(page);
       await clickMotion(page);
-      await expect(page.locator('.vg-sky')).toBeAttached({timeout:10000});
+      await expect(page.locator('.vg-sky')).toBeAttached({timeout:wait(10000)});
       await page.waitForTimeout(3200);
       unlock();
       await expect.poll(() => page.evaluate(() => window.starts || 0)).toBeGreaterThan(0);
@@ -555,6 +580,8 @@ test.describe('reading after a stop', () => {
   test('play never repeats the rosary entrance', async ({page}) => {
     await open(page, '/');
     const beads = page.locator('.vg-deep').first();
+    // A computer without a graphics card may leave the beads out for good.
+    if (soft) test.skip(!await beads.waitFor({ timeout: 45000 }).then(() => true, () => false), 'no beads on a slow card');
     await expect(beads).toBeVisible({timeout:15000});
     await expect(beads).toHaveCSS('opacity','1');
     await clickMotion(page);
@@ -585,7 +612,7 @@ test.describe('header safeguards', () => {
     });
     await page.goto('/saint-charbel-novena-day-9');
     await expect(page.locator('html')).toHaveClass(/sc-vigil/);
-    await page.waitForLoadState('networkidle');
+    await quiet(page);
     await expect(page.locator('.sc-menu-btn, .sc-motion')).toHaveCount(0);
     await expect(page.locator('.topbar .links')).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('data-sc-still','');
@@ -603,7 +630,7 @@ test.describe('header safeguards', () => {
     try {
       await page.goto('/store',{waitUntil:'domcontentloaded'});
       await expect(page.locator('html')).toHaveAttribute('data-sc-still','');
-      await expect(page.locator('.topbar .links')).toBeVisible({timeout:7000});
+      await expect(page.locator('.topbar .links')).toBeVisible({timeout:wait(7000)});
       await expect(page.locator('.topbar .links a').first()).toBeVisible();
     } finally { free(); }
   });
@@ -642,7 +669,7 @@ test.describe('header safeguards', () => {
         };
       });
       await page.goto(path);
-      await page.waitForFunction(() => window.refused,null,{timeout:10000});
+      await page.waitForFunction(() => window.refused,null,{timeout:wait(10000)});
       await expect(page.locator('.sc-menu-btn')).toBeVisible();
       await expect(page.locator(button)).toBeHidden();
     });
