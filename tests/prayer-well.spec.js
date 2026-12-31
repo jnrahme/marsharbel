@@ -133,6 +133,21 @@ test('the already-open mountain hears Amen locally, including from a novena day'
   } finally { await tab.close(); }
 });
 
+// The style sheet gives a card with one prayer the look of a page from a prayer book. Amen comes into the same card later and must not take it away.
+for (const slug of ['pregnancy', 'the-sick']) test('a prayer keeps its ivory page when Amen comes into it: ' + slug, async ({ page }) => {
+  await page.goto('/saint-charbel-prayer-for-' + slug);
+  await expect(labels(page).first()).toBeVisible();
+  const look = () => page.locator('.card.story').evaluateAll(cards => cards.filter(card => card.querySelectorAll(':scope > p').length === 1 && card.querySelector(':scope > p > em:only-child')).map(card => {
+    const paper = getComputedStyle(card), words = getComputedStyle(card.querySelector('p'));
+    return { paper: paper.backgroundColor, corner: paper.borderTopLeftRadius, frame: paper.outlineWidth, letters: words.fontFamily, size: words.fontSize };
+  }));
+  const finished = await look();
+  expect(finished).toHaveLength(2);
+  for (const card of finished) expect(card).toMatchObject({ corner: '18px', frame: '1px', letters: expect.stringContaining('Cormorant') });
+  await page.locator('.prayer-amen').evaluateAll(all => all.forEach(ending => ending.remove()));
+  expect(await look()).toEqual(finished);
+});
+
 test('blocked storage or a bare fragment cannot make a figure appear', async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(window, 'sessionStorage', { get() { throw Error('private'); } });
