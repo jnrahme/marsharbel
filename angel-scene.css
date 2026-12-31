@@ -111,16 +111,16 @@
 .angel-page > .footer a, .angel-page > .footer .notranslate a { color: #d3b26e; overflow-wrap: anywhere; hyphens: auto; line-height: max(24px, 1.4em); }
 @media (scripting: none) { .angel .btn.read-aloud-btn { display: none; } }
 /* The way (docs/angel-scene.md). Before it the title floats under the Earth, after it the same title stands under his foot. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .is-way { --way: 550svh; }
   .angel-open { margin-block-end: var(--way, 0px); }
   .is-there > .angel-open { transform: translateY(var(--way)); }
-  .is-there > .angel-open::before { content: none; }
+  .is-way.is-there > .angel-open::before { content: none; }
   .angel:not(.is-there) .angel-open .angel-glass { justify-content: center; margin-block-end: -16px; border-color: transparent; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-align: center; }
-  .angel:not(.is-there) .angel-glass::before { content: ''; position: absolute; z-index: -1; inset: -13rem -9rem -5rem; background: radial-gradient(closest-side, rgba(4, 6, 10, .86) 45%, transparent); }
+  .angel:not(.is-there) .angel-open .angel-glass::before { content: ''; position: absolute; z-index: -1; inset: -13rem -9rem -5rem; background: radial-gradient(closest-side, rgba(4, 6, 10, .86) 45%, transparent); }
   .angel:not(.is-there) .angel-open :is(h1, p, .angel-skip) { transform: translateY(-4rem); }
   .angel:not(.is-there) .angel-skip { display: block; flex: 1 0 100%; height: 0; }
-  .angel:not(.is-there) .angel-glass::after { content: ''; position: var(--sign, absolute); bottom: var(--low-sign, calc(100% + 4.5rem)); left: calc(50% - 10px); width: 20px; height: 8rem; background: radial-gradient(#fff7e3 1.5px, rgba(211, 178, 110, .5) 3px, transparent 9px) 0 0 / 20px 20px no-repeat, linear-gradient(transparent, #fff7e3) 50% 0 / 2px 5rem no-repeat; animation: angel-sign 2.6s .4s infinite both; }
+  .angel:not(.is-there) .angel-open .angel-glass::after { content: ''; position: var(--sign, absolute); bottom: var(--low-sign, calc(100% + 4.5rem)); left: calc(50% - 10px); width: 20px; height: 8rem; background: radial-gradient(#fff7e3 1.5px, rgba(211, 178, 110, .5) 3px, transparent 9px) 0 0 / 20px 20px no-repeat, linear-gradient(transparent, #fff7e3) 50% 0 / 2px 5rem no-repeat; animation: angel-sign 2.6s .4s infinite both; }
 }
 @keyframes angel-sign { from { background-position: 0 -20px, 50% -5.4rem; } 60% { opacity: 1; } 85%, to { background-position: 0 8rem, 50% 3.4rem; opacity: 0; } }
 /* A phone on its side. */

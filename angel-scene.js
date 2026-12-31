@@ -173,7 +173,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     // On the way he grows with the Moon under him.
     lie = fit(shown); const mid = (f.foot[0] + f.foot[1]) / 2, x = (mid - lie[0]) / lie[2], end = (f.sole - lie[1]) / lie[3];
     const [q, , , y, moon, tilt, top, foot, light, glow] = way.at(place, end), [ex, ey, k] = way.earth(place), s = exp(moon - 5.3), low = (f.sole - f.horizon) / lie[3] * s, sink = max(0, tilt) * Math.PI / 180 + Math.atan(low), R = .72 * min(1, a * (tall ? 1 : .62)) * k, turn = .3 * sin(time * .1);
-    if (place < 1) lie = [mid - x * lie[2] / s, f.sole - y * lie[3] / s, lie[2] / s, lie[3] / s];
+    if (place < 1) lie = [mid - x * lie[2] / s, f.sole - y * lie[3] / s, lie[2] / s, lie[3] / s]; if (q > .94) lie[1] = max(0, lie[1]); // near him nobody sees above the beginning of the robe
     gl.uniform2fv(at.uSide ??= gl.getUniformLocation(prog, 'uSide'), f.sides); u('uFit', ...lie); u('uForm', f.top, f.low, f.horizon, f.sole); u('uShape', f.w / f.h, H / w * view.clientWidth / lie[3]); u('uHeart', ...f.light);
     u('uFar', ex, ey, R, turn); u('uGoal', x, y, exp(moon), sin(min(Math.PI / 2, sink))); u('uWay', a, place * 5.5, smooth((q - .86) / .08), q < .94 ? q < .68 ? 1 : 1 - 1e-3 : 0);
     u('uBeam', ex + (.9744 * sin(turn) - .0407 * Math.cos(turn)) * .86 * R / a * (rtl && !tall ? -1 : 1), ey - .19 * R, top, foot); // Lebanon
