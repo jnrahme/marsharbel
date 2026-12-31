@@ -1,31 +1,4 @@
 {
-  "2026-12-28": {
-    "heading": "Santo del giorno",
-    "calendar": "Calendario maronita",
-    "name": "L’Adorazione dei Magi",
-    "story": "Il 28 dicembre la Chiesa maronita ricorda la visita dei Magi. Matteo racconta che seguirono una stella, trovarono il bambino Gesù con Maria e gli offrirono doni. La loro visita ci invita a chiederci che cosa possiamo offrire a Dio oggi.",
-    "provenance": "Da Matteo 2,1–12.",
-    "infoCta": "Leggi il racconto della visita dei Magi",
-    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
-  },
-  "2026-12-29": {
-    "heading": "Santo del giorno",
-    "calendar": "Calendario maronita",
-    "name": "La Fuga in Egitto e i bambini di Betlemme",
-    "story": "Il 29 dicembre il calendario maronita ricorda la fuga della Santa Famiglia in Egitto e i bambini uccisi a Betlemme. Nel Vangelo di Matteo, Giuseppe porta Maria e Gesù al sicuro dopo un avvertimento in sogno. Oggi possiamo pregare per i bambini e le famiglie costretti a lasciare la propria casa.",
-    "provenance": "Da Matteo 2,13–18.",
-    "infoCta": "Leggi il racconto della fuga in Egitto",
-    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
-  },
-  "2026-12-30": {
-    "heading": "Santo del giorno",
-    "calendar": "Calendario maronita",
-    "name": "Il Ritorno dall’Egitto",
-    "story": "Il 30 dicembre la Chiesa maronita ricorda il ritorno della Santa Famiglia dall’Egitto. Matteo racconta che Giuseppe seppe in sogno di poter tornare con Gesù e Maria. Possiamo pregare per le famiglie che attendono di tornare a casa in sicurezza.",
-    "provenance": "Da Matteo 2,19–21.",
-    "infoCta": "Leggi il racconto del ritorno dall’Egitto",
-    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
-  },
   "2026-12-31": {
     "heading": "Santo del giorno",
     "calendar": "Calendario maronita",
@@ -69,6 +42,33 @@
     "story": "Il 4 gennaio il calendario maronita ricorda santa Elisabetta Anna Seton. Nata a New York il 28 agosto 1774, rimase vedova, abbracciò la fede cattolica e, con le Suore della Carità di San Giuseppe da lei fondate, si dedicò all’istruzione delle ragazze e al sostegno dei bambini poveri. Morì nel 1821 e fu canonizzata da papa Paolo VI il 14 settembre 1975. La sua vita ci invita a prenderci cura dei bambini nel bisogno.",
     "provenance": "Breve profilo basato sulla biografia del Dicastero delle Cause dei Santi e su Vatican News.",
     "infoCta": "Leggi di santa Elisabetta Anna Seton",
+    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+  },
+  "2027-01-05": {
+    "heading": "Santo del giorno",
+    "calendar": "Calendario maronita",
+    "name": "Vigilia della Gloriosa Epifania del Signore",
+    "story": "Il 5 gennaio il calendario maronita celebra la Vigilia della Gloriosa Epifania del Signore, il giorno prima della festa. Il calendario ricorda separatamente in questa data anche san Paolo, primo eremita, santa Sincletica di Alessandria e san Giovanni Neumann. Alla vigilia della festa possiamo preparare il cuore ad accogliere Cristo.",
+    "provenance": "Il calendario da tavolo eparchiale 2027 nomina la vigilia. Paolo, Sincletica e Giovanni Neumann sono voci distinte.",
+    "infoCta": "Leggi il racconto di Luca su Giovanni il Battista",
+    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+  },
+  "2027-01-06": {
+    "heading": "Santo del giorno",
+    "calendar": "Calendario maronita",
+    "name": "La Gloriosa Epifania del Signore",
+    "story": "Il 6 gennaio la Chiesa maronita celebra la Gloriosa Epifania del Signore, festa di precetto. La festa ricorda il battesimo del Signore nel Giordano, narrato dal Vangelo di Luca letto in questo giorno. È un giorno per ricordare il nostro battesimo e ringraziarne Dio.",
+    "provenance": "Da Luca 3,15-22.",
+    "infoCta": "Leggi il racconto di Luca sul battesimo del Signore",
+    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+  },
+  "2027-01-07": {
+    "heading": "Santo del giorno",
+    "calendar": "Calendario maronita",
+    "name": "Le Lodi di san Giovanni Battista",
+    "story": "Il 7 gennaio, il giorno dopo la Gloriosa Epifania, il calendario maronita celebra le Lodi di san Giovanni Battista. Giovanni preparò la via del Signore e lo battezzò nel Giordano. Il suo esempio ci invita a indicare Cristo agli altri.",
+    "provenance": "L’OCA descrive l’usanza di onorare il Precursore il giorno dopo la Teofania.",
+    "infoCta": "Leggi di san Giovanni Battista",
     "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
   }
 }
