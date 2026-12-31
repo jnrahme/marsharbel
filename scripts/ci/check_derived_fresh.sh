@@ -27,6 +27,7 @@ fi
   }
 
   run_check "home.css is stale (edit styles.css, then regen)" node scripts/build-home-css.mjs --check
+  run_check "store-tote.js is stale (edit scripts/store-tote.src.js or the build tool, then npm run build:store-tote)" node scripts/build-store-tote.mjs --check
   run_check "shared navigation is stale" node scripts/sync-navigation.mjs --check
   run_check "keyed English master digest check failed" python3 scripts/qa/check_master_digests.py --base "${DERIVED_FRESH_BASE:-origin/stage}"
   run_check "sitemap.xml lastmod is stale" python3 scripts/sitemap_lastmod.py --check

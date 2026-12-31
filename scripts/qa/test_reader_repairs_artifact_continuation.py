@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
+from i18n.label_in_name_artifact_continuation import label_in_name_preimage
 from i18n.reader_repairs_artifact_continuation import EDITS, SUMS, reader_repairs_preimage
 from i18n.resume_prompt_reader_artifact_continuation import CANDIDATE_SHA256, resume_prompt_reader_preimage
 from i18n.shared_reader_artifact_continuation import artifact_preimage
@@ -27,14 +28,14 @@ class ReaderRepairsArtifactContinuation(unittest.TestCase):
         self.assertEqual(set(EDITS), set(SUMS))
         self.assertEqual(SUMS['storybook.js'][0], CANDIDATE_SHA256)
         for name, (before, now) in SUMS.items():
-            raw = (ROOT / name).read_bytes()
+            raw = label_in_name_preimage(name, (ROOT / name).read_bytes())  # The later name fix is taken back first.
             self.assertEqual(digest(raw), now, name)
             self.assertEqual(digest(reader_repairs_preimage(name, raw)), before, name)
             self.seal(name, raw)
 
     def test_a_missing_doubled_or_other_edit_fails_the_seal(self):
         for name, edits in EDITS.items():
-            raw = (ROOT / name).read_bytes()
+            raw = label_in_name_preimage(name, (ROOT / name).read_bytes())  # The later name fix is taken back first.
             for before, now in edits:
                 missing = raw.replace(now.encode(), before.encode(), 1)
                 if len(edits) == 1:
