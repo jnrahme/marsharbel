@@ -4785,6 +4785,9 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-sheet { --sc-row: clamp(2.875rem, (100dvh - 16.5rem) / 8, 5.5rem); --sc-words: 24rem; --sc-air: 4rem; padding-inline: max(6.6vw, 50% - 56rem) max(4.4vw, 50% - 56rem); }
   .sc-menu-wide[dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-sheet { padding-inline: max(6.6vw, 50% - 56rem) max(4.4vw, 50% - 56rem); }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-view { width: 35rem; max-height: 60rem; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-doors { grid-template-columns: repeat(2, minmax(0, 17rem)); }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-door { min-height: 152px; padding-block-start: 116px; font-size: 1.0625rem; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-scene { height: 124px; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-sub a { font-size: 1.1875rem; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-group:not(:has(.nav-sub > :nth-child(9))) > .nav-sub a { font-size: 1.4375rem; }
 }
