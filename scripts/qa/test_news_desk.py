@@ -621,10 +621,10 @@ class NewsMetadataTests(unittest.TestCase):
     # Authored content revision and actual regenerated sitemap day are distinct.
     # Keep both exact; the sitemap generator's one-day skew is not a backdate.
     # On Dec 26 the gallery headline, summary and credit were corrected to describe the portrait.
-    SITEMAP_REVISION = '2026-12-26'
+    SITEMAP_REVISION = '2026-12-30'
     # The Arabic movie twin link changed on Nov28; editorial revision stays Nov17.
     # On Dec26 the page got one spelling of the village and its signs for links into English.
-    AR_SITEMAP_REVISION = '2026-12-26'
+    AR_SITEMAP_REVISION = '2026-12-30'
 
     def assert_news_metadata(self, html, lastmod, revision=None):
         if revision is None:
