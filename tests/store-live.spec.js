@@ -2177,7 +2177,7 @@ for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
   });
 }
 // ---- The weight of the cloth. Two cross-sections of the mesh that goes to the card, picture by picture, while the line glides one place on.
-// The hanger alone drives them: the cloth stays behind when it starts, swings through when it stops, the hem later and wider than the shoulders.
+// The hanger alone drives them: a piece leans back as one whole when it is pulled, and sways out once, a little, when it stops. More than that looked like rubber (Joey, 31 December 2026).
 for (const [hash, going] of [['kids', ['love', 'always']], ['clothing', ['crew', 'denim']]]) {
   test('the cloth stays behind its hanger, swings through and comes to rest, without a change of its dye, in ' + hash, async ({}, info) => {
     const at = await open(info, PHONE, hash, { before:steadyClock });
@@ -2250,15 +2250,17 @@ for (const [hash, going] of [['kids', ['love', 'always']], ['clothing', ['crew',
       }, [kids,going]);
       for (const t of traces) {
         console.log('swing',JSON.stringify(t));
-        expect.soft(t.frames,t.id).toBeGreaterThan(50);
-        expect.soft(t.hem,t.id + ': the hem stays behind').toBeGreaterThan(3);
-        expect.soft(t.hem,t.id).toBeLessThan(18);
-        expect.soft(t.hem - t.shoulders,t.id + ': wider than the shoulders').toBeGreaterThan(1);
+        expect.soft(t.frames,t.id).toBeGreaterThan(38);
+        expect.soft(t.hem,t.id + ': the hem stays behind').toBeGreaterThan(.8);
+        expect.soft(t.hem,t.id + ': only a little').toBeLessThan(5);
+        expect.soft(t.hem - t.shoulders,t.id + ': wider than the shoulders').toBeGreaterThan(.08);
+        expect.soft(t.hem - t.shoulders,t.id + ': but in one piece with them').toBeLessThan(1.2);
         expect.soft(t.delay,t.id + ': and later').toBeGreaterThanOrEqual(32);
         expect.soft(t.delay,t.id).toBeLessThan(300);
         expect.soft(t.start,t.id + ': at once, without a wait').toBeLessThan(420);
-        expect.soft(t.back,t.id + ': swings through').toBeLessThan(-.8);
-        expect.soft(t.quiet,t.id + ': quiet 1.2 seconds after the line').toBeLessThan(.65);
+        expect.soft(t.back,t.id + ': sways out').toBeLessThan(-.05);
+        expect.soft(t.back,t.id + ': once, softly').toBeGreaterThan(-1.2);
+        expect.soft(t.quiet,t.id + ': quiet 1.2 seconds after the line').toBeLessThan(.3);
         expect.soft(t.tint,t.id).toBeLessThan(.04);
         expect.soft(t.drift,t.id).toBeLessThan(.025);
       }
@@ -2595,6 +2597,30 @@ for (const hash of ['clothing', 'kids']) test('the hanger stays under the finger
       console.log(hash, name, { pictures: held.length, finger: Math.max(...held.map(p => Math.abs(p.tip - first.tip))), away: +Math.max(...away).toFixed(2) });
       expect(held.length).toBeGreaterThan(8);
       expect(Math.max(...away), name + ': pixels between the hanger and the finger').toBeLessThanOrEqual(3);
+    }
+    expect(at.errors).toEqual([]);
+  } finally { await at.end(); }
+});
+
+// Joey, 31 December 2026: the movement "looks extremely bad". A swipe goes on in its own direction, stops on a piece without passing it, soon, and no print is bent on the way.
+for (const hash of ['clothing', 'kids']) test('a swipe stops on the next piece in one direction, soon, and the cloth keeps its shape, in ' + hash, async ({}, info) => {
+  const at = await glass(info, hash), { page, section, pace, middle: m, y } = at;
+  try {
+    let from = 0;
+    for (const [name, places, ms, want] of [['short', -.55, 170, [1]], ['back', .55, 170, [-1]], ['long', -1.1, 330, [1, 2]], ['hard flick', -1.2, 110, [1, 2]]]) {
+      const half = Math.round(places * pace / 2), way = Math.sign(-places);
+      await section.evaluate(e => { e.shape = []; e.still = false; (function look() { const s = e.wardrobe.state; e.shape.push([performance.now(), s.turnAt, Math.max(...s.items.map(g => Math.abs(g[11]))) * 180 / Math.PI, Math.max(...s.items.map(g => Math.abs(g[11] - g[10]))) * 180 / Math.PI]); if (!e.still) requestAnimationFrame(look); })(); });
+      let up; await at.watch(async () => { await finger(page, stroke([m - half, y], [m + half, y], ms)); up = await page.evaluate(() => performance.now()); }, 1600);
+      const seen = await section.evaluate(e => { e.still = true; return e.shape; }), end = seen.at(-1)[1], free = seen.filter(p => p[0] > up);
+      const back = Math.max(0, ...seen.slice(1).map((p, i) => (seen[i][1] - p[1]) * way)), past = Math.max(...seen.map(p => (p[1] - end) * way)), rest = Math.max(0, ...free.filter(p => Math.abs(p[1] - end) > .01).map(p => p[0] - up));
+      console.log(hash, name, { places: end - from, back: +back.toFixed(3), past: +past.toFixed(3), rest: Math.round(rest), lean: +Math.max(...seen.map(p => p[2])).toFixed(1), bent: +Math.max(...seen.map(p => p[3])).toFixed(1) });
+      expect.soft(want, name + ' ends on').toContain(end - from);
+      expect.soft(back, name + ': never backwards').toBeLessThan(.02);
+      expect.soft(past, name + ': never past its place').toBeLessThan(.02);
+      expect.soft(rest, name + ': ms until it stands').toBeLessThan(800);
+      expect.soft(Math.max(...seen.map(p => p[2])), name + ': degrees of the hem').toBeLessThan(6);
+      expect.soft(Math.max(...seen.map(p => p[3])), name + ': degrees between shoulders and hem').toBeLessThan(2);
+      from = end;
     }
     expect(at.errors).toEqual([]);
   } finally { await at.end(); }

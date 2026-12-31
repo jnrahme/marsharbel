@@ -26,7 +26,7 @@
   };
 
   // How it sways on its hanger: sways in a second, how soon they die away, the widest lean while it is pulled along.
-  const sway = k => k.hat ? [2.2, .7, .03] : [2 - .8 * k.heavy, .62 + .1 * k.heavy, .08 - .045 * k.heavy];
+  const sway = k => k.hat ? [1.7, .5, .03] : [1.6 - .55 * k.heavy, .4 + .14 * k.heavy, .085 - .055 * k.heavy];
 
   // ---- The net of one kind of garment, cut from the outline of its photograph.
   const FINE = 128;
