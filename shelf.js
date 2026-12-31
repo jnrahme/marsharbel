@@ -1,5 +1,6 @@
-// Only the shelf decorates its pictures. A book is still the original
-// stretched link. Even the last, wide turn never holds up navigation.
+// The shelf comes to life: every book near the window gets its thickness, turns with the row under the finger and opens
+// with the scroll, in both directions. Nothing here runs by a clock but the birds, which fly once.
+// The whole card stays one plain link that is never held up.
 (() => {
   const shelf = document.querySelector('body.is-story-shelf>main');
   if (!shelf || !window.scMotion) return;
@@ -17,250 +18,287 @@
   const button = () => !!window.SC_MENU_WORDS?.[root.lang]?.['motion.stop'];
   const still = () => motion.matches || print.matches || !card || !button();
   const hidden = () => document.hidden || root.classList.contains('sc-menu-open');
-  const clamp = v => Math.max(0, Math.min(1,v));
-  const smooth = v => v*v*(3-2*v);
+  const clamp = (v, low = 0, high = 1) => Math.max(low, Math.min(high, v));
+  const smooth = v => (v = clamp(v)) * v * (3 - 2 * v);
+  const rtl = document.dir === 'rtl', way = rtl ? -1 : 1;
+
+  /* ---------- the morning over the first case ---------- */
   function svg(parent, name, attrs) {
     const el = document.createElementNS('http://www.w3.org/2000/svg', name);
     for (const key in attrs) el.setAttribute(key, attrs[key]);
     parent.append(el);
     return el;
   }
-  function piece(parent,d,fill) { return svg(parent,'path',{d,fill}); }
-  function halo(defs,id,center,rim) {
-    const gradient = svg(defs,'radialGradient',{id});
-    svg(gradient,'stop',{'stop-color':center});
-    svg(gradient,'stop',{offset:1,'stop-color':rim,'stop-opacity':0});
-    return 'url(#'+id+')';
-  }
-  const sky = svg(shelf.querySelector('.hero'),'svg',{'aria-hidden':true, class:'shelf-flight'});
-  const defs = svg(sky,'defs',{});
-  const dawn = svg(sky,'g',{});
-  svg(dawn,'circle',{r:122, fill:halo(defs,'shelf-dawn','#fff','#ffbb38')});
-  svg(dawn,'circle',{r:33, fill:'#fffbd6'});
-  for (let i=0; i<15; i++) {
-    piece(dawn,'M-1,40L0,61L1,40Z','#fff8c2').setAttribute('transform',`rotate(${24*i})`);
-  }
-  const clouds = [0,1,2,3].map(() => piece(sky,
-    'M0,0Q8,-9,27,-9Q43,-30,70,-21Q93,-50,119,-18Q145,-23,151,-9Q177,-9,187,0Z','#fff9e7ac'));
-  const birds = [['#bd5120','#ffac44'],['#227282','#78c4bb'],['#a64133','#f07747']].map(([ink,fold]) => {
-    const bird = svg(sky,'g',{class:'paper-bird'});
-    const back = svg(bird,'g',{});
-    piece(back,'M-18,-9L16,-59L9,-14Z',fold);
-    piece(back,'M-18,-9L7,-35L9,-14Z',ink);
-    piece(bird,'M-17,-10L-55,-31L-25,-4L-5,0Z',fold);
-    piece(bird,'M-55,-31L-22,-9L-14,-10Z','#fff7d6');
-    piece(bird,'M-27,-16L-10,0L9,0L23,-13Z',ink);
-    piece(bird,'M-25,-15L-7,-4L18,-13Z',fold);
-    piece(bird,'M7,0L27,-35L35,-34L21,-11Z',fold);
-    piece(bird,'M7,0L26,-34L19,-11Z','#fff1b4');
-    piece(bird,'M27,-35L37,-35L46,-26L33,-30Z',ink);
-    const wing = svg(bird,'g',{});
-    piece(wing,'M-8,-3L-37,-61L12,-15Z','#fffef2');
-    piece(wing,'M-8,-3L-37,-61L-6,-21Z','#ffe4a3');
-    piece(wing,'M-8,-3L-6,-21L12,-15Z',fold);
-    piece(wing,'M-6,-21L-37,-61L12,-15Z','#fff8df');
-    return {bird,back,wing};
+  const piece = (parent, d, fill) => svg(parent, 'path', { d, fill });
+  const sky = svg(shelf.querySelector('.shelf-section'), 'svg', { 'aria-hidden': true, class: 'shelf-flight' });
+  const glow = svg(svg(sky, 'defs', {}), 'radialGradient', { id: 'shelf-dawn' });
+  svg(glow, 'stop', { 'stop-color': '#fff' });
+  svg(glow, 'stop', { offset: .45, 'stop-color': '#fff2b8', 'stop-opacity': .75 });
+  svg(glow, 'stop', { offset: 1, 'stop-color': '#ffe27d', 'stop-opacity': 0 });
+  const dawn = svg(sky, 'g', {});
+  svg(dawn, 'circle', { r: 122, fill: 'url(#shelf-dawn)' });
+  svg(dawn, 'circle', { r: 33, fill: '#fffbd6' });
+  for (let i = 0; i < 15; i++) piece(dawn, 'M-1,40L0,61L1,40Z', '#fff8c2').setAttribute('transform', `rotate(${24 * i})`);
+  const clouds = [0, 1, 2, 3].map(() => piece(sky, 'M0,0Q8,-9,27,-9Q43,-30,70,-21Q93,-50,119,-18Q145,-23,151,-9Q177,-9,187,0Z', '#fff9e7ac'));
+  const birds = [['#bd5120', '#ffac44'], ['#227282', '#78c4bb'], ['#a64133', '#f07747']].map(([ink, fold]) => {
+    const bird = svg(sky, 'g', { class: 'paper-bird' });
+    const back = svg(bird, 'g', {});
+    piece(back, 'M-18,-9L16,-59L9,-14Z', fold);
+    piece(back, 'M-18,-9L7,-35L9,-14Z', ink);
+    piece(bird, 'M-17,-10L-55,-31L-25,-4L-5,0Z', fold);
+    piece(bird, 'M-55,-31L-22,-9L-14,-10Z', '#fff7d6');
+    piece(bird, 'M-27,-16L-10,0L9,0L23,-13Z', ink);
+    piece(bird, 'M-25,-15L-7,-4L18,-13Z', fold);
+    piece(bird, 'M7,0L27,-35L35,-34L21,-11Z', fold);
+    piece(bird, 'M7,0L26,-34L19,-11Z', '#fff1b4');
+    piece(bird, 'M27,-35L37,-35L46,-26L33,-30Z', ink);
+    const wing = svg(bird, 'g', {});
+    piece(wing, 'M-8,-3L-37,-61L12,-15Z', '#fffef2');
+    piece(wing, 'M-8,-3L-37,-61L-6,-21Z', '#ffe4a3');
+    piece(wing, 'M-8,-3L-6,-21L12,-15Z', fold);
+    piece(wing, 'M-6,-21L-37,-61L12,-15Z', '#fff8df');
+    return { bird, back, wing };
   });
-  let w=0,h=0,age=0, skyVisible=false;
+  const FLIGHT = 4700;
+  let w = 0, h = 0, age = 0, drawn = 0, skyVisible = false;
   function fly(time) {
-    const unit = Math.min(w/465,h/115);
-    const t = smooth(time);
-    dawn.setAttribute('transform',`translate(${w*.57} ${h*(.95-t*.48)}) scale(${h/120})`);
-    clouds.forEach((cloud,i) => {
-      const x=w*([.005,.27,.53,.72][i]+t*.024);
-      cloud.setAttribute('transform',`translate(${x} ${h*(.63+i%2*.22)}) scale(${Math.min(w/740,unit)*[.98,.67,.85,.98][i]})`);
+    const unit = Math.min(w / 465, h / 115), t = smooth(time);
+    dawn.setAttribute('transform', `translate(${w * .57} ${h * (1.2 - t * .5)}) scale(${h / 100})`);
+    clouds.forEach((cloud, i) => {
+      const x = w * ([.005, .27, .53, .72][i] + t * .024);
+      cloud.setAttribute('transform', `translate(${x} ${h * (.63 + i % 2 * .22)}) scale(${Math.min(w / 740, unit) * [.98, .67, .85, .98][i]})`);
     });
-    birds.forEach(({bird,wing,back},i) => {
-      const v=clamp((time-.048*i)/.90), u=smooth(v);
-      const s = unit*[.72,1.04,.8][i], a=Math.sin(2*Math.PI*v);
-      const x = w*(.105+i*.242+.236*u+.064*a);
-      const lift=(1-u)*(.21+.25*Math.sin(Math.PI*v)**2+.035*a);
-      const y=h*(1-lift)-1;
-      const bank = Math.sin(v*5*Math.PI)*(1-u);
-      bird.setAttribute('transform',`translate(${x} ${y}) rotate(${bank*11}) scale(${s})`);
-      const beat = Math.sin(v*Math.PI*9+i)*Math.sin(Math.PI*v);
-      back.setAttribute('transform',`translate(0,-12),scale(1,${.76-beat*.57}) translate(0 12)`);
-      wing.setAttribute('transform',`translate(-7,-10),skewX(${beat*23}) scale(1 ${.74+beat*.66}) translate(7 10)`);
+    birds.forEach(({ bird, wing, back }, i) => {
+      const v = clamp((time - .048 * i) / .90), u = smooth(v);
+      const a = Math.sin(2 * Math.PI * v), x = w * (.105 + i * .242 + .236 * u + .064 * a);
+      const y = h * (1 - (1 - u) * (.21 + .25 * Math.sin(Math.PI * v) ** 2 + .035 * a)) - 1;
+      bird.setAttribute('transform', `translate(${x} ${y}) rotate(${Math.sin(v * 5 * Math.PI) * (1 - u) * 11}) scale(${unit * [.72, 1.04, .8][i]})`);
+      const beat = Math.sin(v * Math.PI * 9 + i) * Math.sin(Math.PI * v);
+      back.setAttribute('transform', `translate(0,-12),scale(1,${.76 - beat * .57}) translate(0 12)`);
+      wing.setAttribute('transform', `translate(-7,-10),skewX(${beat * 23}) scale(1 ${.74 + beat * .66}) translate(7 10)`);
     });
   }
 
-  // Mount only when the picture is in sight. The paper catches light at
-  // the fore edge, where five bits of gold rise as the cover swings clear.
-  // Faint lines of writing and the fold make a page of it.
-  function decorate(book) {
-    const light = book.light = svg(book.picture,'svg',{class:'book-light','aria-hidden':true,viewBox:'0 0 200 150',preserveAspectRatio:'none'});
-    const fill = halo(svg(light,'defs',{}),'book-sun-'+book.id,'#fffef3','#ffbe1d');
-    const page = svg(light,'g',{fill:'none',stroke:'#a8702c','stroke-opacity':.3,'stroke-width':1.7,'stroke-linecap':'round'});
-    svg(page,'path',{d:'M50,12Q45,75,50,138','stroke-width':8,'stroke-opacity':.17});
-    svg(page,'path',{d:'M88,34H168M88,48H172M62,62H170M62,76H166M62,90H172M62,104H169M62,118H128'});
-    svg(page,'path',{d:'M62,31H78V51H62ZM70,35V47M66,39H74','stroke-width':2.2,stroke:'#b04a2c','stroke-opacity':.55});
-    svg(light,'ellipse',{cx:138,cy:80,rx:70,ry:87,fill,'fill-opacity':.88});
-    book.stars = [0,1,2,3,4].map(i=>{
-      const star = svg(light,'g',{});
-      piece(star,'M0,-10Q1,-1,7,0Q1,1,0,10Q-1,1,-7,0Q-1,-1,0,-10','#c27314');
-      piece(star,'M0,-8Q1,-1,5,0Q1,1,0,8Q-1,1,-5,0Q-1,-1,0,-8','#fffde3');
-      return star;
+  /* ---------- a book with its thickness ---------- */
+  const PARTS = ['spill', 'foot', 'back', 'spine', 'fore', 'top', 'page', 'leaf', 'leaf', 'lit', 'rim', 'joint', 'bloom'];
+  const books = new Map(), near = new Set();
+  function dress(book) {
+    if (book.parts) return;
+    // Fractions of a point count here: the edge of a board has to meet its cover.
+    const box = book.card.getBoundingClientRect(), at = book.cover.getBoundingClientRect();
+    book.w = at.width; book.h = at.height; book.x = at.left - box.left; book.y = at.top - box.top;
+    book.thick = at.width * (.125 + book.id * 7 % 5 * .012);
+    book.parts = PARTS.map(name => {
+      const part = document.createElement('i');
+      part.className = 'book-part book-' + name;
+      part.setAttribute('aria-hidden', 'true');
+      const { w, h, thick } = book, size = { spine: [thick, h], fore: [thick, h - 7], top: [w, thick], rim: [4, h - 5], foot: [w, 46] }[name] || [w, h];
+      part.style.cssText = `left:${book.x}px;top:${book.y}px;width:${size[0]}px;height:${size[1]}px`;
+      book.card.append(part);
+      return part;
     });
+    book.card.classList.add('is-real');
+    book.last = '';
   }
-  function turn(book, angle) {
-    if (book.angle===angle) return;
-    if (!book.light && angle) decorate(book);
-    if ((book.angle>0) !== (angle>0)) book.picture.classList.toggle('book-open', angle>0);
-    book.angle=angle;
-    if (!angle) book.picture.style.removeProperty('--open');
-    else book.picture.style.setProperty('--open',angle.toFixed(2)+'deg');
-    if (!book.light) return;
-    book.light.style.opacity=clamp(angle/25);
-    if (angle) book.stars.forEach((star,i)=>{
-      const t = angle/80;
-      const x = 191-(i%3)*5-clamp((t-.4)*3)*(i%2 ? 24 : 9);
-      const y = 119-i*18-28*t;
-      star.setAttribute('transform',`translate(${x} ${y}) scale(${(.45+i%3*.18)*clamp(t*3)})`);
-    });
+  function undress(book) {
+    book.parts?.forEach(part => part.remove());
+    book.parts = null;
+    book.open = book.speed = 0;
+    book.held = book.over = book.leaving = false;
+    book.cover.style.transform = '';
+    book.card.classList.remove('is-real');
   }
-  let frame=0, last=0, current=null, next=0;
-  const visible = new Set(), boards=new Map(), books=new Map();
-  function wake() {
-    if (!frame && !hidden() && !still()) frame=requestAnimationFrame(step);
+  // Everything is measured from the upper left corner of the closed cover, in points of the screen.
+  function pose(book) {
+    const { w, h, thick: t, parts, open, yaw, ex, ey } = book;
+    const now = [open, yaw, ex, ey].map(v => v.toFixed(2)).join();
+    if (now === book.last) return false;
+    book.last = now;
+    const [spill, foot, back, spine, fore, top, page, leaf, leaf2, lit, rim, joint, bloom] = parts, far = w * 5.4, board = 3.5;
+    const hinge = w * (rtl ? .925 : .075), edge = rtl ? 0 : w;
+    const eye = `translate(${ex}px,${ey}px) perspective(${far}px) translate(${-ex}px,${-ey}px) translate3d(${w / 2}px,0,${-t / 2}px) rotateY(${yaw}deg) translate3d(${-w / 2}px,0,${t / 2}px) `;
+    const turn = (angle, z = 0) => `${eye}translate3d(${hinge}px,0,${z}px) rotateY(${-way * angle}deg) translateX(${-hinge}px)`;
+    book.cover.style.transform = turn(open);
+    joint.style.transform = eye;
+    foot.style.transform = `${turn(open)} translate3d(0,${h}px,0) rotateX(90deg) translateY(-24px)`;
+    rim.style.transform = `${turn(open)} translate(${edge - way * .7}px,2.5px) rotateY(90deg)`;
+    back.style.transform = `${eye}translateZ(${board - t}px)`;
+    spine.style.transform = `${eye}translateX(${w - edge}px) rotateY(90deg)`;
+    fore.style.transform = `${eye}translate3d(${rtl ? 4 : w - 4}px,3.5px,0) rotateY(90deg)`;
+    top.style.transform = `${eye}translateY(3.5px) rotateX(-90deg)`;
+    page.style.transform = `${eye}translateZ(${-board}px)`;
+    leaf.style.transform = turn(open * .16, -board + .4);
+    leaf2.style.transform = lit.style.transform = turn(open * .4, -board + .8); // The light lies on the first leaf.
+    const shine = smooth(open / 30);
+    lit.style.opacity = shine;
+    spill.style.opacity = shine;
+    bloom.style.opacity = shine * .8;
+    spill.style.transform = `translateX(${way * w * .5}px) scale(${.8 + shine * .6},${.9 + shine * .3})`;
+    bloom.style.transform = `translateX(${way * w * (Math.cos(open / 57.3) - .32)}px) scale(.5,1)`;
+    book.card.classList.toggle('is-open', open > .4);
+    return true;
   }
-  // A painting counts when all of it has come, is decoded and had a frame to appear in.
+
+  /* ---------- what the finger, the mouse and the scroll ask for ---------- */
+  let frame = 0, last = 0;
+  function wake() { if (!frame && !hidden() && !still()) frame = requestAnimationFrame(step); }
+  function cancel() { cancelAnimationFrame(frame); frame = last = 0; }
+  // A painting counts when all of it has come, is decoded and had a frame to appear in. No blank cover opens.
   function paint(book) {
-    const image=book.image;
+    const image = book.image;
     if (book.painted || !image.complete || !image.naturalWidth) return;
-    image.decode().then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{ book.painted=true;wake(); })),()=>{});
+    image.decode().then(() => requestAnimationFrame(() => requestAnimationFrame(() => { book.painted = true; wake(); })), () => {});
   }
-  function cancel() { cancelAnimationFrame(frame);frame=last=0; }
+  function goal(book, box, now) {
+    const middle = innerHeight * .5, center = box.left + box.width / 2 - innerWidth / 2;
+    const row = book.row, height = box.top + book.y + book.h * .5;
+    const place = (height - middle) / middle;                  // 1: at the lower edge of the window, -1: at the upper one
+    let ask;
+    if (row.swipe) {
+      const aside = center / box.width;
+      book.yaw = -clamp(aside, -1.5, 1.5) * 20 - way * 8;
+      ask = 32 * smooth(1.16 - Math.abs(place) * 1.25) * smooth(1.12 - Math.abs(aside) * 1.75);
+    } else {
+      // On a wide screen the books of a row take turns as the row goes by, in reading order.
+      book.yaw = -center / innerWidth * 20 - way * 6;
+      const turn = .46 - .92 * book.column / Math.max(1, row.columns - 1);
+      ask = 30 * smooth(1.05 - Math.abs(place - turn) * 2.9);
+    }
+    if (book.finger && now - book.finger > 95) book.held = true;
+    if (book.over) ask = Math.max(16, Math.acos(clamp(book.reach, 0, 1)) * 57.3 * .92); // The edge of the cover goes with the mouse.
+    if (book.focus) ask = Math.max(ask, 46);
+    if (book.held) ask = Math.max(ask, 58);
+    if (book.leaving) ask = 82;
+    book.ex = innerWidth / 2 - box.left - book.x;
+    book.ey = clamp(middle * .92 - box.top - book.y, -book.h * .35, book.h * .8);
+    return book.painted ? ask : 0;
+  }
   function step(now) {
-    frame=0;
+    frame = 0;
     if (hidden() || still()) return;
-    if (last && now-last<33) { wake(); return; }
-    const dt=last?Math.min(85,now-last):34;
-    let more=false;
-    if (skyVisible && age<4700) {
-      age=Math.min(age+dt,4700);fly(age/4700);more=age<4700;
+    const dt = last ? Math.min(50, now - last) : 16;
+    last = now;
+    let more = false;
+    if (skyVisible && age < FLIGHT) {
+      age = Math.min(age + dt, FLIGHT);
+      if (now - drawn > 30 || age === FLIGHT) { drawn = now; fly(age / FLIGHT); }
+      more = age < FLIGHT;
     }
-    for (const [board,t] of boards) {
-      const progress=clamp((t+dt)/4600);
-      board.style.setProperty('--sun', (9+smooth(progress)*82)+'%');
-      if (progress===1) boards.delete(board);
-      else { boards.set(board,t+dt);more=true; }
-    }
-    const held=[...visible].some(b=>b.painted && (b.press||b.hover||b.focus));
-    if (!current && !held && ![...visible].some(b=>b.angle)) {
-      // DOM order follows the reading direction even on Arabic shelves.
-      // A book takes its turn while a child can see it: whole, and painted. The row waits
-      // three seconds for a late painting, then passes it over and never calls the eye back.
-      const row=[...visible].filter(b=>b.whole && !b.done && !b.passed).sort((a,b)=>a.id-b.id);
-      const at=row.findIndex(b=>b.painted || now<b.until);
-      if (row[at]?.painted) {
-        current=row[at];
-        row.slice(0,at).forEach(b=>{ b.passed=true; });
-      } else if (row[at]) more=true;
-      next=0;
-    }
-    for (const book of visible) {
-      // No blank cover opens, not even under a finger. The link never waits.
-      const target=!book.painted ? 0 : book.press ? 78 : book.hover||book.focus ? 54 : 0;
-      if (current===book && !held) {
-        next+=dt;
-        turn(book, next>=1100 ? 0 : 39*Math.sin(Math.PI*next/1100)**1.45);
-        if (next>=1100) { book.done=true;current=null; }
-        more=true;
-      } else {
-        if (current===book) { current=null;book.done=true; }
-        if (target) book.done=true;
-        if (book.angle!==target) {
-          const delta=target-book.angle;
-          turn(book, Math.abs(delta)<.4 ? target : book.angle+delta*(1-Math.exp(-dt/92)));
-          more=true;
-        }
+    const boxes = [...near].map(book => [book, book.card.getBoundingClientRect()]);
+    for (const [book, box] of boxes) {
+      const target = goal(book, box, now);
+      // A spring: soft at the beginning, soft at the end, at rest after about 300 ms.
+      const stiff = book.held || book.leaving ? 210 : 300, damp = 2 * Math.sqrt(stiff) * .92;
+      for (let rest = dt; rest > 0; rest -= 8) {
+        const s = Math.min(8, rest) / 1000;
+        book.speed += ((target - book.open) * stiff - book.speed * damp) * s;
+        book.open += book.speed * s;
       }
+      if (Math.abs(target - book.open) < .05 && Math.abs(book.speed) < .6) { book.open = target; book.speed = 0; }
+      else more = true;
+      book.open = clamp(book.open, 0, 88);
+      if (book.finger && !book.held) more = true;
+      if (pose(book)) more = true;
     }
-    last=more?now:0;
     if (more) wake();
+    else last = 0;
   }
-  function close(book) {
-    if (book===current) current=null;
-    book.press=book.hover=book.focus=false;
-    turn(book,0);
-  }
-  function observe(entries) {
-    for (const {target,intersectionRatio,isIntersecting,intersectionRect:seen,boundingClientRect:box} of entries) {
-      const book=books.get(target);
-      if (target===sky) skyVisible=isIntersecting;
-      else if (!book) {
-        if (isIntersecting && !target.style.getPropertyValue('--sun')) boards.set(target,0);
-        else if (!isIntersecting) { boards.delete(target);target.style.removeProperty('--sun'); }
-      } else if (isIntersecting && intersectionRatio>=.16) {
-        visible.add(book);
-        book.until ??= performance.now()+3000;
-        paint(book);
-        book.whole=seen.width>=box.width*.94 && seen.height>=Math.min(box.height*.7,innerHeight*.45);
-        book.focus=book.link.matches(':focus-visible');
-      } else {
-        visible.delete(book);
-        book.passed=false;
-        close(book);
-      }
+
+  /* ---------- who is near, who touches ---------- */
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      const book = books.get(target);
+      if (target === sky) skyVisible = isIntersecting;
+      else if (isIntersecting) { near.add(book); if (!still()) dress(book); paint(book); book.focus = book.link.matches(':focus-visible'); }
+      else { near.delete(book); undress(book); }
     }
     wake();
-  }
-  const observer=new IntersectionObserver(observe,{threshold:[0,.16,.3,.45,.6,.7,.8,.9,.95,1]});
-  observer.observe(sky);
-  shelf.querySelectorAll('.shelf-section').forEach(section=>{
-    const board=document.createElement('span');
-    board.setAttribute('aria-hidden','true');
-    board.className='shelf-glint';
-    section.append(board);
-    observer.observe(board);
-  });
-  shelf.querySelectorAll('.promo-card>picture').forEach((picture,id)=>{
-    const card=picture.closest('.promo-card'),link=card.querySelector('.promo-link');
-    const image=picture.querySelector('img'), book={id,picture,link,image,angle:0};
-    books.set(picture,book);
-    observer.observe(picture);
-    function press() {
-      if (hidden() || still() || !visible.has(book)) return;
-      book.press=true;
-      if (book.painted) turn(book,78);
-      wake();
-    }
-    function release() { book.press=false;wake(); }
-    card.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch') { book.hover=true;wake(); }});
-    card.addEventListener('pointerleave',()=>{book.hover=false;release();});
-    card.addEventListener('pointerdown',e=>{if(e.button===0)press();});
-    card.addEventListener('pointerup',release);
-    card.addEventListener('pointercancel',release);
-    link.addEventListener('focus',()=>{book.focus=link.matches(':focus-visible');wake();});
-    link.addEventListener('blur',()=>{book.focus=false;release();});
-    link.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='enter')press();});
-    link.addEventListener('keyup',release);
+  }, { rootMargin: '18% 35%' });
+  shelf.querySelectorAll('.shelf-section .promo-grid').forEach(grid => {
+    const row = { grid };
+    grid.querySelectorAll('.promo-card').forEach(card => {
+      const cover = card.querySelector('picture'), link = card.querySelector('.promo-link');
+      const book = { id: books.size, row, card, cover, link, image: cover.querySelector('img'), open: 0, speed: 0, yaw: 0, ex: 0, ey: 0 };
+      books.set(card, book);
+      const free = () => { book.finger = 0; book.held = false; wake(); };
+      card.addEventListener('pointerdown', e => {
+        if (e.button) return;
+        book.finger = performance.now(); book.from = [e.clientX, e.clientY]; wake();
+      });
+      // A finger that scrolls the page or the row wants no book.
+      card.addEventListener('pointermove', e => {
+        if (e.pointerType === 'mouse') {
+          const box = card.getBoundingClientRect(), x = e.clientX - box.left - (card.offsetWidth - cover.offsetWidth) / 2;
+          book.over = true; book.reach = (rtl ? cover.offsetWidth - x : x) / cover.offsetWidth; wake();
+        } else if (book.finger && Math.hypot(e.clientX - book.from[0], e.clientY - book.from[1]) > 9) free();
+      });
+      card.addEventListener('pointerleave', () => { book.over = false; free(); });
+      card.addEventListener('pointerup', free);
+      card.addEventListener('pointercancel', free);
+      link.addEventListener('focus', () => { book.focus = link.matches(':focus-visible'); wake(); });
+      link.addEventListener('blur', () => { book.focus = false; wake(); });
+      link.addEventListener('click', e => {
+        if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        book.leaving = true; wake();
+        // The browser carries the cover over to a reader that begins with the same closed book.
+        cover.style.viewTransitionName = 'sc-book';
+        try { sessionStorage.setItem('scBook', JSON.stringify({ href: link.href, at: Date.now() })); } catch { /* Storage is optional. */ }
+      });
+    });
   });
   function size() {
-    w=sky.clientWidth; h=sky.clientHeight;
-    fly(still()?1:age/4700);
+    w = sky.clientWidth; h = sky.clientHeight;
+    fly(still() ? 1 : age / FLIGHT);
+    for (const book of books.values()) {
+      const { row } = book;
+      row.swipe = getComputedStyle(row.grid).display === 'flex';
+      row.columns = row.swipe ? 1 : Math.max(1, Math.round(row.grid.clientWidth / book.card.offsetWidth));
+      book.column = Math.round((rtl ? row.grid.clientWidth - book.card.offsetLeft - book.card.offsetWidth : book.card.offsetLeft) / Math.max(1, book.card.offsetWidth));
+    }
+    for (const book of near) if (book.parts) { const { open } = book; undress(book); dress(book); book.open = open; }
+    wake();
   }
   function sync() {
     cancel();
-    if (still()) {
-      visible.forEach(close);
-      shelf.querySelectorAll('.shelf-glint').forEach(b=>b.style.removeProperty('--sun'));
-    } else {
-      for (const book of visible) {
-        book.focus=book.link.matches(':focus-visible');
-        book.hover=matchMedia('(hover:hover)').matches && book.picture.closest('.promo-card').matches(':hover');
-      }
+    for (const book of books.values()) {
+      book.leaving = book.held = false; book.finger = 0; book.cover.style.viewTransitionName = '';
+      if (still()) undress(book);
+      else if (near.has(book)) { dress(book); book.focus = book.link.matches(':focus-visible'); }
     }
-    size();
+    fly(still() ? 1 : age / FLIGHT);
     wake();
   }
-  shelf.addEventListener('load',()=>visible.forEach(paint),true); // A late painting still gets its turn.
-  new ResizeObserver(size).observe(sky);
-  new MutationObserver(()=>hidden()?cancel():wake()).observe(root,{attributes:true,attributeFilter:['class']});
-  document.addEventListener('visibilitychange',()=>hidden()?cancel():wake());
-  addEventListener('pagehide',()=>{cancel();visible.forEach(close);});
-  addEventListener('pageshow',sync);
-  motion.addEventListener('change',sync);
-  print.addEventListener('change',sync);
+  observer.observe(sky);
+  books.forEach((book, card) => observer.observe(card));
+  shelf.addEventListener('load', () => near.forEach(paint), true); // A late painting still gets its turn.
+  shelf.addEventListener('scroll', wake, { capture: true, passive: true }); // The rows under a finger.
+  addEventListener('scroll', wake, { passive: true });
+  new ResizeObserver(size).observe(shelf);
+  new MutationObserver(() => hidden() ? cancel() : wake()).observe(root, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', () => hidden() ? cancel() : wake());
+  addEventListener('pageshow', sync);
+  motion.addEventListener('change', sync);
+  print.addEventListener('change', sync);
+  const style = document.createElement('style');
+  style.textContent = `
+.is-real>picture{will-change:transform;transform-origin:0 0;box-shadow:inset 0 0 0 1px #0003,inset 0 1px #ffffff40!important}
+.book-part{position:absolute;display:block;z-index:1;pointer-events:none;transform-origin:0 0}
+.promo-card.promo-card.promo-card.is-real>picture{z-index:3}
+.book-spill{z-index:0;opacity:0;transform-origin:50% 50%;background:radial-gradient(46% 7% at 46% 98%,#ffe3a2d9,#ffc46a00),radial-gradient(closest-side,#ffd27fe6,#ffad4a7a 38%,#ff9a3026 70%,#ff932800)}
+.book-foot{z-index:0;background:radial-gradient(50% 50%,#0d0300cc,#0d030066 50%,#0d030000)}
+.book-back{border-radius:2px 5px 5px 2px;background:linear-gradient(90deg,#0000 60%,#0006),var(--cloth);box-shadow:14px 10px 24px #120500b8}
+.book-spine{background:linear-gradient(90deg,#0009,#fff1 38%,#0000 60%,#0007),var(--stuff,url(/media/shelf/linen.webp)) 0 0/200px,var(--spine,var(--cloth));background-blend-mode:normal,hard-light,normal}
+.book-fore{background:linear-gradient(90deg,#5a340f80,#0000 22%,#0000 70%,#3a1f0899),linear-gradient(#5a340f66,#0000 6% 94%,#5a340f99),repeating-linear-gradient(90deg,#fbf0d0 0 1px,#dcc290 1px 2px,#f1e0b4 2px 3px)}
+.book-top{background:linear-gradient(#0000,#3a1f0880),repeating-linear-gradient(#f8ebc8 0 1px,#d2b67e 1px 2px)}
+.book-page,.book-lit,.book-leaf{clip-path:inset(3.5px 4px 3.5px 6%);visibility:hidden}
+.book-page,.book-leaf{background:linear-gradient(90deg,#8a5a26 6%,#d9b478 10%,#0000 26%,#0000 84%,#b98a4a66),url(/media/shelf/leather.webp) 0 0/150px,#f7ead0;background-blend-mode:normal,soft-light,normal}
+.book-lit{background:radial-gradient(105% 80% at 6% 48%,#fffdf2,#ffefb8e6 40%,#ffd77a99 68%,#ffb84d33 90%,#ffb84d00)}
+.book-rim{z-index:4;background:linear-gradient(90deg,var(--cloth) 45%,#ffd98c)}
+.book-joint{z-index:5;clip-path:inset(0 92.4% 0 0);background:linear-gradient(90deg,#0006,#ffffff38 32%,#0000 58%,#0007 88%,#fff3) 0/7.6% 100% no-repeat,url(/media/shelf/linen.webp) 0 0/200px,var(--spine,var(--cloth));background-blend-mode:normal,hard-light,normal;border-radius:2px}
+.book-bloom{z-index:6;opacity:0;visibility:hidden;transform-origin:50% 50%;background:radial-gradient(closest-side,#ffe7a8b8,#ffc65c45 50%,#ffb03c00)}
+.is-open>:is(.book-page,.book-lit,.book-leaf,.book-bloom){visibility:visible}
+[data-binding=leather]{--stuff:url(/media/shelf/leather.webp)}`;
+  document.head.append(style);
+  size();
   sync();
 })();

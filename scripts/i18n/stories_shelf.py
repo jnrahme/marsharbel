@@ -15,6 +15,7 @@ translation. config/locale-mirror-policy.json therefore counts these pages as mi
 from html import escape
 import json
 import re
+import unicodedata
 from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 from i18n.catalog import read_json
@@ -57,6 +58,7 @@ def cluster(registry):
 
 def translated_books(root, registry, lang):
     cfg = registry['pageMirrors']
+    bindings = read_json(root / 'content/covers.json')['covers']
     books = []
     for shelf in read_json(root / 'content/shelves.json')['shelves']:
         for book_id in shelf['books']:
@@ -78,6 +80,7 @@ def translated_books(root, registry, lang):
                 'slug': slug,
                 'route': family_cfg['routes'][lang],
                 'cover': cover,
+                'binding': bindings[slug],
                 'section': slug.split('-')[0] if slug.split('-')[0] in SETS else SAINTS,
             })
     return books
@@ -150,14 +153,41 @@ def _relabel_shelf_nav(text, twin, heading):
     return text[:header.start()] + mark_current(block, twin) + text[header.end():]
 
 
-def _card_html(book, title, summary, listen, rtl, first):
+def cover_title(title):
+    """The cover bears the name alone; what follows a colon stands under the book."""
+    return re.split(r'\s*[:\uff1a]', title)[0]
+
+
+def cover_type(title, ratio, lang):
+    """The largest letters, as a part of the cover's width, that hold the longest word and leave the painting its room
+    (scripts/books/shelf.mjs reckons the same way for the English shelf)."""
+    high, wide = 1.35 if lang in ('ar', 'th', 'hi') else 1.02, 1.0 if lang == 'zh-Hans' else .47
+    letters = [1 for sign in title if unicodedata.category(sign) != 'Mn']  # A line may end nearly everywhere.
+    words, gap = (letters, 0) if lang in ('th', 'zh-Hans') else ([len(word) for word in title.split()], 1)
+    free = 1.163 - min(.84, .76 / ratio)
+    for step in range(11):
+        size = .135 - .005 * step
+        room, lines, line = (.835 - .8 * size) / (wide * size), 1, -gap
+        for word in words:
+            if line + gap + word > room:
+                lines, line = lines + 1, word
+            else:
+                line += gap + word
+        if max(words) <= room and lines * high * size + .25 * size <= free:
+            return f'{size:.3f}'.rstrip('0')
+    return '.08'
+
+
+def _card_html(book, title, summary, listen, rtl, first, lang):
     """The heading names the book. The picture stays silent and the link says its name only to those who listen."""
-    cover = book['cover']
+    cover, bound = book['cover'], book['binding']
     arrow = ARROW[rtl]
     src = '/' + cover['path'].lstrip('/')
+    name, ratio = cover_title(title), cover['width'] / cover['height']
+    look = f"--r:{round(ratio, 3):g};--type:{cover_type(name, ratio, lang)};--cloth:{bound['cloth']};--gold:{bound['gold']}" + (f";--spine:{bound['spine']}" if 'spine' in bound else '')
     return (
-        '<article class="promo-card reveal">\n'
-        '<picture><img src="' + escape(src, quote=True) + '" width="' + str(cover['width'])
+        f'<article class="promo-card reveal" data-binding="{bound["binding"]}" style="{look}">\n'
+        '<picture data-title="' + escape(name, quote=True) + '"><img src="' + escape(src, quote=True) + '" width="' + str(cover['width'])
         + '" height="' + str(cover['height']) + '" alt=""' + (' fetchpriority="high"' if first else ' loading="lazy"')
         + ' decoding="async" /></picture>\n'
         '<div class="promo-body"><h4>' + escape(title) + '</h4>\n'
@@ -183,7 +213,7 @@ def _section_html(name, heading, cards):
 def _description(lead, titles):
     """Names as many books as a search engine shows. A Rosary title says its place after a colon; the name is enough.
     A dot between the names needs no comma, colon or full stop, which differ from script to script."""
-    names = [re.split(r'\s*[:\uff1a]', title)[0] for title in titles]
+    names = [cover_title(title) for title in titles]
     text = lead + ' \u00b7 ' + names[0]
     for name in names[1:]:
         if len(text) + len(name) + 3 > DESCRIPTION_LENGTH:
@@ -217,7 +247,7 @@ def render_locale(root, registry, lang, rendered=None):
         if lang == 'fr':
             title, summary = _set_french(title), _set_french(summary)
         titles.append(title)
-        cards.setdefault(book['section'], []).append(_card_html(book, title, summary, reader['listen'], rtl, first=len(titles) == 1))
+        cards.setdefault(book['section'], []).append(_card_html(book, title, summary, reader['listen'], rtl, first=len(titles) == 1, lang=lang))
     headings = {SAINTS: home['home.header.saints']}
     if set(cards) - {SAINTS}:
         rosary = read_json(root / f'locales/{lang}/pages.json')['rosary']['sections']
