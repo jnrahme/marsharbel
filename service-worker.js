@@ -1,9 +1,9 @@
 const CACHE_NAME = 'st-charbel-pwa-v6';
 const OFFLINE_URL = '/';  // Not /index.html: that answer was redirected, and browsers refuse it for a page.
 const PRECACHE_URLS = [
-  '/',
-  '/styles.css?v=20260922-1',
-  '/menu-words.js',
+  '/styles.css?v=20261230-4',
+  '/menu-words.js?v=20261230-4',
+  '/letters-globe.js?v=20261230-4', // Letters that were saved with the version before ask for this one.
   '/media/fonts/cormorant-garamond-latin-v1.woff2',
   '/media/fonts/manrope-latin-v1.woff2',
   '/manifest.webmanifest',
@@ -12,17 +12,47 @@ const PRECACHE_URLS = [
   '/pwa/apple-touch-icon.png'
 ];
 
+// The reviewed headers use several older addresses for the same files.
+// Give those exact requests a fresh network and offline address together.
+// Leave other query strings alone, including versions from a later release.
+const sharedCode = new Map([
+  ['/app.js', ['']],
+  ['/media-motion.js', ['']],
+  ['/scene-clock.js', ['']],
+  ['/menu-words.js', ['']],
+  ['/angel-start.js', ['']],
+  ['/angel-scene.js', ['']],
+  ['/translate.js', ['20260922-1', '20261002-share-2']],
+  ['/nav.js', ['20260922-1', '20261002-share-2']],
+  ['/letters-globe.js', ['2']],
+  ['/home.css', ['20261003-1']],
+  ['/styles.css', ['20260922-1', '20260923-1', '20260925-1', '20261002-share-2', '20261002-locale-exact-1',
+    '20261003-1', '20261008-1', '20261013-art-1', '20261013-face-crop-1', '20261013-movie-1', '20261209-heading']]
+]);
+const codeAddress = url => {
+  if (url.pathname === '/vigil.js' && /^\?v=[12]$/.test(url.search)) return url.origin + '/vigil.js?v=3';
+  if (url.pathname === '/vigil.css' && url.search === '?v=1') return url.origin + '/vigil.css?v=2';
+  const versions = sharedCode.get(url.pathname);
+  return versions && (url.search === '?v=20261230-1' || versions.some(v => url.search === (v ? '?v=' + v : '')))
+    ? url.origin + url.pathname + '?v=20261230-4' : url.href;
+};
+
 // The styles and scripts of the homepage are read from the homepage. A list by hand named an older version of them, and without
 // a network the homepage came as a bare list of links.
 const saveHomepage = async cache => {
-  const page = await (await cache.match(OFFLINE_URL)).text();
+  const home = await fetch(OFFLINE_URL);
+  if (!home.ok || home.redirected) throw new Error(OFFLINE_URL);
+  const page = await home.clone().text();
   const names = [...page.matchAll(/<(?:link|script)\b[^>]*\b(?:href|src)="([^"]+\.(?:css|js)(?:\?[^"]*)?)"/g)].map(found => new URL(found[1], self.location.origin + OFFLINE_URL));
-  await Promise.all(names.filter(name => name.origin === self.location.origin).map(name => cache.add(name.href).catch(() => {})));
+  // One failed file must leave the earlier worker and its complete set in charge.
+  const assets = names.filter(name => name.origin === self.location.origin).map(codeAddress);
+  await cache.addAll([...new Set([...PRECACHE_URLS.map(path => self.location.origin + path), ...assets])]);
+  await cache.put(OFFLINE_URL, home);
 };
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(PRECACHE_URLS).then(() => saveHomepage(cache))).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(saveHomepage).then(() => self.skipWaiting())
   );
 });
 
@@ -36,20 +66,24 @@ const privateAddress = url => {
   return /\/(?:account|submit-testimony|testimony-review|feedback|feedback-review|daily-prayer|daily-prayer-admin|daily-prayer-result|404)(?:\.html)?\/?$/i.test(path);
 };
 
+// Copies from before the stop button move without asking whether the reader wants it. They are not kept: without a network such a
+// scene stands still until its new script has come once.
+const deaf = url => /^\/(?:letters-globe|media-motion|angel-(?:start|scene)|art-gallery|store(?:3d|-rail)?)\.js$/.test(url.pathname) &&
+  url.search !== '?v=20261230-4';
+
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const older = (await caches.keys()).filter(key => key.startsWith('st-charbel-pwa-') && key !== CACHE_NAME);
     await Promise.all(older.map(key => caches.delete(key)));
     const cache = await caches.open(CACHE_NAME);
-    const stale = (await cache.keys()).filter(req => privateAddress(new URL(req.url)));
+    const stale = (await cache.keys()).filter(req => { const url = new URL(req.url); return privateAddress(url) || deaf(url); });
     await Promise.all(stale.map(req => cache.delete(req)));
     await self.clients.claim();
   })());
 });
 
 // The browser's HTTP cache and the worker's offline copies are independent.
-const remember = (event, response) => {
-  const req = event.request;
+const remember = (event, response, req = event.request) => {
   const discard = /(?:^|,)\s*no-store\s*(?:,|$)/i.test(response.headers.get('Cache-Control') || '') ||
     (response.url && privateAddress(new URL(response.url)));
   if (discard || (response.ok && response.status !== 206)) {
@@ -86,7 +120,7 @@ const offlineAsset = async (req, url) => {
   if (url.pathname === '/analytics-init.js' || url.pathname === '/feedback.js' || legacyLetter) {
     return new Response('', { headers: { 'Content-Type': 'application/javascript' } });
   }
-  return await saved(req) || Response.error();
+  return await saved(req) || (url.href !== req.url && await saved(url.href)) || Response.error();
 };
 
 self.addEventListener('fetch', event => {
@@ -116,11 +150,13 @@ self.addEventListener('fetch', event => {
 
   if (isVersionSensitiveAsset) {
     const isCode = url.pathname.endsWith('.js') || url.pathname.endsWith('.css');
+    const address = isCode ? codeAddress(url) : req.url;
+    const asset = address === req.url ? req : new Request(address, req);
     event.respondWith(
-      (isCode ? currentCopy(req).catch(() => null) : Promise.resolve(null))
-        .then(copy => copy || fetch(req))
-        .then(response => remember(event, response))
-        .catch(() => offlineAsset(req, url))
+      (isCode ? currentCopy(asset).catch(() => null) : Promise.resolve(null))
+        .then(copy => copy || fetch(asset))
+        .then(response => remember(event, response, asset))
+        .catch(() => offlineAsset(asset, url))
     );
     return;
   }

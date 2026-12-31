@@ -53,7 +53,7 @@ const animateCounter = el => {
   const start = performance.now();
 
   const step = now => {
-    const progress = Math.min((now - start) / duration, 1);
+    const progress = document.documentElement.hasAttribute('data-sc-still') ? 1 : Math.min((now - start) / duration, 1);
     const eased = 1 - Math.pow(1 - progress, 3);
     const value = Math.floor(target * eased);
     el.textContent = `${written(value)}${el.dataset.suffix || ''}`;
@@ -180,4 +180,11 @@ if (hasLentCountdown) {
 
   updateCountdown();
   setInterval(updateCountdown, 1000);
+}
+
+// The well is available only on the English library while the translated wording is in review.
+if (document.documentElement.lang === 'en' && /^\/(?:saint-charbel-prayer-for-(?:the-sick|healing|anxiety|depression|family|a-miracle|students|pregnancy|addiction)|saint-charbel-(?:novena|chaplet)|litany-of-saint-charbel|novena)(?:\.html)?\/?$/.test(location.pathname)) {
+  const amen = document.createElement('script');
+  amen.src = '/prayer-amen.js';
+  document.head.append(amen);
 }

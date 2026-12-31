@@ -283,3 +283,52 @@ test('a photograph that never answers does not keep the rack dark, and a finger 
   expect(await page.evaluate(([a, b]) => window.apart(a, b), [front, back]), 'the printed surface changes when turned').toBeGreaterThan(12);
   expect(wrong).toEqual([]);
 });
+
+for (const handle of ['saint-charbel-organic-tote-bag','iron-sharpens-iron-poster']) {
+  test('a still '+handle+' can turn over but never rests on edge or twists its straps', async ({page}) => {
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.route('**/store3d.js',async route => {
+      const response = await route.fetch();
+      // Read the actual angle without changing the model or its public interface.
+      const body = (await response.text()).replace('api.turn =', "api.angle = () => yaw - side('front'); api.turn =");
+      await route.fulfill({response,body});
+    });
+    const errors = await bench(page);
+    const result = await page.evaluate(async handle => {
+      const item = window.scStore3D.thing(window.canvas(120,150),{handle});
+      if (!await item.ready()) throw Error(handle);
+      const turn = async by => { item.turn(by,0); await window.next(); await new Promise(r => setTimeout(r,300)); return item.angle(); };
+      const far = await turn(30);
+      item.side('front'); await window.next();
+      const edge = await turn(Math.PI/2);
+      item.side('front'); await window.next();
+      for (let i=0;i<10;i++) item.turn(Math.PI/10,0);
+      await window.next();
+      const back = item.angle();
+      item.destroy();
+      return {far,edge,back};
+    },handle);
+    expect(errors).toEqual([]);
+    if (handle.includes('tote')) expect(Math.abs(result.far)).toBeLessThanOrEqual(3.401);
+    expect(Math.abs(Math.cos(result.edge))).toBeGreaterThan(.57);
+    expect(Math.cos(result.back)).toBeLessThan(-.99);
+  });
+}
+
+test('the product candle rests in under five seconds behind the open sheet', async ({page}) => {
+  const errors = await bench(page);
+  expect(await page.evaluate(async () => {
+    const products = await (await fetch('/media/store/products.json')).json();
+    const handle = Object.keys(products).find(key => products[key].room === 'candle');
+    window.item = window.scStore3D.thing(window.canvas(120,150),{handle});
+    return window.item.ready();
+  })).toBe(true);
+  await draws(page);
+  await page.waitForTimeout(5000);
+  // Its clock takes a small step from each picture. Without a graphics card the pictures are few and it needs longer.
+  if (process.platform === 'darwin') expect(await framesIn(page,500)).toBe(0); else await rests(page);
+  await page.evaluate(() => window.item.turn(.25,0));
+  await draws(page);
+  await page.evaluate(() => window.item.destroy());
+  expect(errors).toEqual([]);
+});

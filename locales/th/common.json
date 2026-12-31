@@ -41,6 +41,8 @@
   "navigation.beginNovena": "เริ่มพิธีนพวาร",
   "navigation.languageShort": "ไทย",
   "navigation.toteEmpty": "ร้านค้า: กระเป๋าของคุณว่างอยู่",
+  "motion.stop": "หยุดการเคลื่อนไหว",
+  "motion.play": "ให้เคลื่อนไหวอีกครั้ง",
   "navigation.toteCount": "กระเป๋าของคุณ จำนวนสินค้า: {count}",
   "rosaryVideo.heading": "ภาวนาร่วมกัน: สายประคำประจำวันบน YouTube",
   "rosaryVideo.sub": "วิดีโอแนะนำธรรมล้ำลึกของแต่ละวัน เผยแพร่ทีละวัน วิดีโอที่ฝังใช้ youtube-nocookie.com - YouTube จะไม่บันทึกคุกกี้จนกว่าคุณจะกดเล่น",

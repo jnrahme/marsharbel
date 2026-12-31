@@ -1,4 +1,4 @@
-/* Store layout. The shared header lives in styles.css. See AGENTS.md for /store. */
+/* Store. Shared header in styles.css. */
 .store-page {
   --ink: #231d16; --soft: #473325; --gold: #705427; --lamp: #d3b26e; --ivory: #fff7e3; --page: #f3ede3; --night: #171411;
   --hair: rgba(143, 114, 84, .34); --wash: rgba(143, 114, 84, .12);

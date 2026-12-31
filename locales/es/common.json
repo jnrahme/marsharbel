@@ -41,6 +41,8 @@
   "navigation.beginNovena": "Comienza la novena",
   "navigation.languageShort": "ES",
   "navigation.toteEmpty": "Tienda: tu bolsa está vacía",
+  "motion.stop": "Detener el movimiento",
+  "motion.play": "Reanudar el movimiento",
   "navigation.toteCount": "Tu bolsa, artículos: {count}",
   "rosaryVideo.heading": "Reza con nosotros: el rosario diario en YouTube",
   "rosaryVideo.sub": "Un video guiado para los misterios de cada día, publicado día a día. Los videos se insertan con youtube-nocookie.com: YouTube no guarda cookies hasta que pulses reproducir.",

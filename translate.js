@@ -1,3 +1,116 @@
+// Scenes share one media-query-like signal. The angel can read the saved
+// choice before it knows whether a graphics card is available.
+window.scMotion = (function () {
+  var motion, button, ready, stopped = false, late = false, sawStop = false, plain = false;
+  var root = document.documentElement, key = 'scStill', system, colors, news, supportsMenu;
+  function required() {
+    // Scenes that gave way to the colors of the system come back with the next page. Until then there is nothing to start.
+    plain = plain || colors.matches;
+    return !supportsMenu || late || plain || document.body.classList.contains('sc-plain') ||
+      system.matches || !!(navigator.connection && navigator.connection.saveData);
+  }
+  function label() {
+    if (!button) return;
+    var words = window.SC_MENU_WORDS && window.SC_MENU_WORDS[root.lang];
+    var name = words && words[stopped ? 'motion.play' : 'motion.stop'];
+    button.hidden = required() || !name;
+    if (name) {
+      button.title = name;
+      button.setAttribute('aria-label', name);
+    }
+  }
+  function update() {
+    var still = motion.matches;
+    var changed = root.hasAttribute('data-sc-still') !== still || (sawStop && !still);
+    sawStop = still;
+    if (still) root.setAttribute('data-sc-still', '');
+    else root.removeAttribute('data-sc-still');
+    label();
+    if (changed) motion.dispatchEvent(new Event('change'));
+  }
+  function read() {
+    try { stopped = localStorage.getItem(key) === '1'; } catch (_) { /* Storage is optional. */ }
+    update();
+  }
+  function join() {
+    var toggle = document.querySelector('#sc-bar .sc-menu-btn');
+    if (!toggle) return;
+    ready.disconnect();
+    var start = document.createElement('div'), focused = document.activeElement === toggle;
+    start.className = 'sc-menu-start';
+    button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'sc-motion';
+    button.addEventListener('click', function () {
+      if (required()) return;
+      stopped = !stopped;
+      try {
+        if (stopped) localStorage.setItem(key, '1');
+        else localStorage.removeItem(key);
+      } catch (_) { /* Keep the choice in memory. */ }
+      update();
+    });
+    late = false;
+    update();
+    toggle.before(start);
+    start.append(toggle, button);
+    if (focused) toggle.focus({ preventScroll: true });
+    new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  }
+  function listen(media) {
+    if (media && media.addEventListener) media.addEventListener('change', update);
+    else if (media && media.addListener) media.addListener(update);
+  }
+  function init() {
+    motion = document.createTextNode('');
+    system = matchMedia('(prefers-reduced-motion:reduce)');
+    colors = matchMedia('(forced-colors:active)');
+    supportsMenu = matchMedia('(scripting:enabled)').matches;
+    Object.defineProperty(motion, 'matches', { get: function () {
+      // A frame can see a stop before the media event arrives. Even if that
+      // event never comes, the scene will need the next signal to resume.
+      var still = required() || stopped;
+      if (still) sawStop = true;
+      return still;
+    } });
+    read();
+    // Chromium says nothing to a list that somebody has read between the change and its news, and the scenes read `system` in every
+    // frame. So the news comes to lists that nobody reads.
+    news = ['(prefers-reduced-motion:reduce)', '(forced-colors:active)'].map(function (q) { return matchMedia(q); });
+    news.forEach(listen);
+    listen(navigator.connection);
+    addEventListener('storage', function (e) { if (e.key === key || e.key === null) read(); });
+    addEventListener('pageshow', function (e) { if (e.persisted) read(); });
+    new MutationObserver(update).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    // When the plain links return without the menu, let the scene rest too.
+    setTimeout(function () {
+      if (!document.querySelector('#sc-bar .sc-menu-btn')) { late = true; update(); }
+    }, 4000);
+  }
+  return function (readOnly) {
+    if (!motion) init();
+    if (!readOnly && supportsMenu && !ready) {
+      ready = new MutationObserver(join);
+      var bar = document.querySelector('.topbar');
+      if (bar) ready.observe(bar, { childList: true, subtree: true });
+      join();
+    }
+    return motion;
+  };
+})();
+
+// A saved stop also holds where no scene asks for it, because its script is missing or the page has none: the cards of such a page
+// still come in with a movement of the style sheet.
+(function () {
+  function hold() {
+    try { if (localStorage.getItem('scStill') === '1') window.scMotion('read'); } catch (_) { /* Storage is optional. */ }
+  }
+  if (document.body) hold();
+  else document.addEventListener('DOMContentLoaded', hold);
+  window.addEventListener('storage', hold);
+  window.addEventListener('pageshow', hold);
+})();
+
 (function () {
   if (window.__scTranslateInitialized) return;
   window.__scTranslateInitialized = true;

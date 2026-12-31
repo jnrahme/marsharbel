@@ -100,7 +100,7 @@
     'el,la,los,las,un,una,de,del,en,por,para,con,y,o,mi,su,sus,tu,quien,que,cuando,donde,como,cual,es,era,fue,le,les,une,des,du,au,aux,pour,par,avec,et,ou,mon,ma,mes,son,sa,ses,qui,quand,comment,est,quel,quelle,' +
     'der,die,das,den,dem,ein,eine,einen,einem,einer,im,am,auf,zu,zum,zur,fur,mit,und,oder,mein,meine,meinen,meiner,sein,seine,ist,war,wer,wann,wo,wie,warum,il,lo,gli,di,della,al,per,mio,mia,suo,sua,chi,che,dove,come,' +
     'os,as,um,uma,do,da,dos,das,em,no,na,com,meu,minha,seu,quem,onde,foi,w,z,i,dla,moj,moja,jego,jest,byl,kto,co,kiedy,gdzie,jak,в,на,с,о,и,для,мой,моя,его,кто,что,когда,где,как,был,это,من,في,علي,الي,عن,متي,اين,كيف,هو,ما,هل,' +
-    'saint,sainte,st,sw,san,santo,santa,sao,mar,sankt,heilige,heiliger,heiligen,swiety,swietego,святой,святого,مار,القديس,قديس'
+    'wadi,saint,sainte,st,sw,san,santo,santa,sao,mar,sankt,heilige,heiliger,heiligen,swiety,swietego,святой,святого,مار,القديس,قديس'
   ).split(',').forEach(function (w) { LITTLE[fold(w)] = 1; });
 
   // Where a word stands in a field: at the start of a word if possible. In alphabets with

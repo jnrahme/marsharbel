@@ -1,7 +1,7 @@
 /* The same Shopify records supply the rail, detail sheet and tote.
    store-rack.js draws the clothes; without it the photographs hang here as plain pictures. */
 (() => {
-  const section = document.querySelector('#vespers'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const section = document.querySelector('#vespers'), calm = window.scMotion?.() || matchMedia('(prefers-reduced-motion: reduce)');
   if (!section) return;
   const find = s => section.querySelector(s), rail = find('.rail'), item = find('template'), link = find('.rail-link');
   const prev = find('.rail-prev'), next = find('.rail-next'), flip = find('.rail-flip'), pick = find('.rail-pick'), sorry = find('.rail-sorry'), told = find('.rail-told'), tones = find('.rail-tones');
@@ -124,7 +124,7 @@
     held = { id: e.pointerId, x: e.clientX, y: e.clientY, from: rail.scrollLeft, trail: [[e.timeStamp, e.clientX]] };
   });
   rail.addEventListener('pointermove', e => {
-    if (!held) { if (e.pointerType === 'mouse' && rack) { const i = rack.over(...at(e)); rail.style.cursor = i >= 0 ? 'pointer' : ''; } return; }
+    if (!held) { if (e.pointerType === 'mouse' && rack) { const i = calm.matches ? rack.pick(...at(e)) : rack.over(...at(e)); rail.style.cursor = i >= 0 ? 'pointer' : ''; } return; }
     if (e.pointerId !== held.id) return;
     if (!(e.buttons & 1)) return letGo(e); // It let go somewhere else.
     if (Math.abs(e.clientY - held.y) > 8) { caught ||= 'mouse'; resume = null; }
@@ -189,7 +189,7 @@
     rack = made; section.prepend(canvas); section.classList.add('rail-drawn'); slots.forEach((slot, i) => { if (slot.front) rack.turn(i, true); }); fit(start); active = start; slots[start].el.classList.add('chosen'); align(); label(); stay();
     const until = moves, settle = () => { if (rack && moves === until) { fit(start); align(); } }; requestAnimationFrame(() => requestAnimationFrame(settle)); setTimeout(settle, 140); // A scroll of the plain rail may still run on.
     new IntersectionObserver(l => { const e = l.at(-1); inView = e.intersectionRatio > .3 || e.intersectionRect.height > innerHeight * .4; rack?.look(e.isIntersecting); greet(); }, { threshold: [0, .1, .2, .3, .4, .5] }).observe(section);
-    calm.addEventListener('change', () => rack?.redraw()); document.addEventListener('visibilitychange', () => { if (!document.hidden) rack?.redraw(); });
+    calm.addEventListener('change', () => { if (calm.matches) { rack?.over(null); if (glide.on) glide(goal); } rack?.redraw(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) rack?.redraw(); });
   }
 
   window.storeRail = (products, sized) => {

@@ -24,6 +24,24 @@ class LastingRulesTest(unittest.TestCase):
     def test_the_design_keeps_its_rules(self):
         self.assertEqual(guard.lasting(ROOT), [])
 
+    def test_shared_feature_queries_keep_their_contents_under_review(self):
+        for question in ('selector(&) and (animation-composition: add)', 'not selector(&)', 'not selector(:nth-child(1 of a))'):
+            with self.subTest(question=question):
+                start = '@supports ' + question + ' { '
+                self.assertEqual(guard.css_problems(start + 'p { margin: 0; } }'), [])
+                self.assertTrue(guard.css_problems(start + 'p { color: red; } }'))
+        self.assertTrue(guard.css_problems('@supports selector(&) { p { margin: 0; } }'))
+        self.assertTrue(guard.css_problems('p { color: selector(&); }'))
+
+    def test_only_the_two_plain_header_feature_checks_are_known(self):
+        for query in ('&', ':nth-child(1 of a)'):
+            header = '@supports not selector(' + query + ')'
+            self.assertEqual(guard.css_problems(header + ' { main { margin: 0; } }'), [])
+            self.assertTrue(guard.css_problems(header + ' { main { color: red; } }'))
+            self.assertTrue(guard.css_problems(header + ' { main { color: unknown(1); } }'))
+        self.assertTrue(guard.css_problems('@supports not selector(x) { main { margin: 0; } }'))
+        self.assertTrue(guard.css_problems('main { --x: selector(&); }'))
+
     def test_hidden_faded_and_moving_words_are_found(self):
         for rule in ('main p { display: none; }', 'main p { DISPLAY: NONE; }', '@media print { main p { display: none } }', 'main p { visibility: hidden; }', 'main p { opacity: 0; }',
                      'main p { opacity: .3; }', 'main p { font-size: 0; }', 'main { direction: ltr; }', 'main { unicode-bidi: bidi-override; }', 'main p { font: 1rem Arial; }',
@@ -35,6 +53,15 @@ class LastingRulesTest(unittest.TestCase):
         self.assertTrue(guard.word_problems('.sc-vigil[data-vigil="full"] main h2 { transition: color 1s; }', False))
         self.assertTrue(guard.css_problems('main { --c1: red; }'))
         self.assertTrue(guard.script_problems('el.animate([], 100)'))
+
+    def test_the_stop_button_goes_only_when_the_device_asks_for_less_motion(self):
+        rule = '#sc-bar#sc-bar#sc-bar .sc-motion.sc-motion { display: none; }'
+        self.assertEqual(guard.STOP_BUTTON_AWAY, '@media (prefers-reduced-motion: reduce) { ' + rule + ' }')
+        self.assertEqual(guard.menu_look_problems(guard.STOP_BUTTON_AWAY), [])
+        for other in (rule, '@media (prefers-reduced-motion: no-preference) { ' + rule + ' }', '@media (max-width: 400px) { ' + rule + ' }',
+                      guard.STOP_BUTTON_AWAY.replace('motion.sc-motion', 'menu-place'), guard.STOP_BUTTON_AWAY.replace(' {', ', #sc-bar .sc-menu-btn {', 1).replace('reduce), ', 'reduce) ').replace('.sc-motion.sc-motion', '.sc-motion.sc-motion, #sc-bar .sc-menu-btn'),
+                      guard.STOP_BUTTON_AWAY + ' ' + guard.STOP_BUTTON_AWAY):
+            self.assertTrue(guard.menu_look_problems(other), other)
 
     def test_the_menu_may_close_its_header_and_nothing_else(self):
         for rule in ('main p { display: none; }', 'main p { color: #231d16; }', '.footer a { visibility: hidden; }', '.topbar a, main a { display: none; }', '.topbar a { content: "Menu"; }',
@@ -63,10 +90,61 @@ class LastingRulesTest(unittest.TestCase):
                      '&:hover { filter: brightness(1.12); }', '> .cta-row { transform: translateY(min(14px, .875rem)); }', ":root:lang(ar) & > h1 { font-family: 'Noto Naskh Arabic', 'Room Naskh', 'Room Naskh Apple', serif; }", ":root:lang(ar) & > h1::after { font-family: 'Room Naskh'; }"):
             self.assertEqual(guard.room_look_problems(rule), [], rule)
 
+    def test_the_mountain_moves_only_the_picture_and_uses_its_own_palette(self):
+        for rule in (
+            'main p { color: #fff8e6; }', '.pv-cave, .prayer-room { color: #fff8e6; }',
+            '.pv-cave { color: #12ab34; }', '.pv-head { color: red; }', '.pv-head { color: hsl(41 90% 76%); }',
+            '.pv-verse { opacity: .5; }', '.pv-cave span { opacity: 0; }', '.pv-head { visibility: hidden; }',
+            '.pv-caption { display: none; }', '.pv-stage > :not(.pv-head), .pv-caption { display: none !important; }',
+            '.pv-wide-only { display: none; }', '.pv-flow-only { display: none; }', '.pv-verse { display: none; }',
+            '.pv-head h1 { max-height: 0; }', '.pv-head h1 { line-clamp: 1; }', '.pv-verse { font-size: 0; }',
+            '.pv-head { color: transparent; }', '.pv-head { color: #fff7e300; }', '.pv-cave { font-family: Arial; }', '.pv-head { text-transform: uppercase; }',
+            '.pv-verse { text-indent: -999px; }', '.pv-verse { letter-spacing: .1em; }', '.pv-head { direction: rtl; }',
+            '.pv-blessing { order: 2; }', '.pv-cave::before { content: "Peace"; }', '@import "a.css";',
+            '.pv-picture { background: url(https://example.org/a.avif); }', '.pv-stage { --first: url(/media/prayer/first-tall.avif); }',
+            '.pv-cave { background: url(/media/prayer/valley-first-wide.avif); }', '.pv-head { filter: url(#pv-evening); }',
+            '.pv-cave { --ink: attr(data-ink); }', '.pv-cave { mask-image: none; }', '.pv-head { transform: translate(0,1px); }', '.pv-head { translate: 0 1px; }',
+            '.pv-cave { transform: var(--drift); }', '.pv-stage.is-live .pv-canvas, .pv-cave { transition: opacity .45s ease-out; }',
+            '.pv-stage.can-fade .pv-plate { transition: opacity 1s; }', '.pv-cave { transition: opacity .38s; }',
+            '.pv-cave { mix-blend-mode: screen; }', '.pv-plate { -webkit-animation: pan 1s; }', '@keyframes pan { to { opacity: 1; } }',
+        ):
+            with self.subTest(rule=rule):
+                self.assertTrue(guard.valley_look_problems(rule))
+        for rule in (
+            '.pv-picture { background: url(/media/prayer/valley-first-wide.avif); }',
+            '@media (max-height: 439px), (max-height: 559px) and (orientation: landscape) { .pv-art { order: 1; } }',
+            '.pv-stage.can-fade .pv-plate { transition: opacity .38s; }', '.pv-head { color: #fff8e6; }',
+            '.is-live .pv-cave i { transform: var(--drift); }',
+        ):
+            with self.subTest(rule=rule):
+                self.assertEqual(guard.valley_look_problems(rule), [])
+                self.assertTrue(guard.paper_look_problems(rule))
+        for rule in ('.pv-head { color: #fff8e6; }', '.pv-stage.can-fade .pv-plate { transition: opacity .38s; }'):
+            self.assertTrue(guard.look_problems(rule))
+            self.assertTrue(guard.room_look_problems(rule))
+            self.assertTrue(guard.menu_look_problems(rule))
+
+    def test_only_the_name_crossed_by_the_blessing_recedes_and_returns(self):
+        script = (ROOT / 'prayer-well.js').read_text()
+        self.assertEqual(guard.valley_fade_problems(script), [])
+        for before, after in (
+            ('show(again, 850)', 'show(label, 850)'), ('{ opacity: 0 }', '{ transform: 0 }'),
+            ('W05', 'W03'), ('T11', 'T09'), ('W05] span', 'W05]'), ('age > 3.5', 'age > 2'), ('age < 8.2', 'age < 12'),
+            ("=== 'absolute'", "=== 'relative'"), (' / .3,', ' / 2,'), (' / .6)', ' / 8)'),
+            ("bright.style.removeProperty('opacity')", 'null'), ('letters(time);', 'letters(6);'),
+        ):
+            with self.subTest(before=before):
+                self.assertIn(before, script)
+                self.assertTrue(guard.valley_fade_problems(script.replace(before, after)))
+
     def test_the_whole_guard_asks_these_rules(self):
         """Each break stands in a copy of the real stylesheet; everything else is the real folder."""
         css, sky = (ROOT / 'styles.css').read_text(), 'media/sky/heaven-wide.webp'
         breaks = {
+            'a disabled header fallback': ('animation-duration: .01ms !important;', 'animation: none !important;'),
+            'a lost stop mark': ('/* calm:start */', ''),
+            'motion while stopped': ('/* calm:end */', 'html[data-sc-still] body { animation: spin 1s; }\n/* calm:end */'),
+            'a global stop': ('html[data-sc-still] body *::after {', 'body *::after {'),
             'a word hidden in the room': ('/* room:end */', 'main > .hero > h1 { visibility: hidden; }\n/* room:end */'), 'a color behind a nested block': ("@media (width >= 22.1em) { --fit: 8.51; }", "@media (width >= 22.1em) { --fit: 8.51; } color: black;"),
             'a word hidden on paper': ('/* paper:end */', '@media print { main p { display: none; } }\n/* paper:end */'), 'a lost mark': ('/* room:end */\n', ''), 'a lost paper mark': ('/* paper:start */\n', ''),
             'a missing picture': ('--first: url(/media/prayer/first-tall.webp);', '--first: url(/media/prayer/first-gone.webp);'), 'Latin fonts for Arabic titles': ("font-family: 'Noto Naskh Arabic', 'Room Naskh', 'Room Naskh Apple', serif; ", ''), 'a second room': ('/* heaven:end */', '/* room:start */\nmain p { opacity: 0; }\n/* room:end */\n/* heaven:end */'),
@@ -74,11 +152,17 @@ class LastingRulesTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             copy = Path(folder)
             for one in ROOT.iterdir():
-                if one.name not in ('styles.css', 'media'):
+                if one.name not in ('styles.css', 'media', 'prayer-valley.css'):
                     os.symlink(one, copy / one.name)
             for name in {'prayer', 'sky', 'menu'}:
                 shutil.copytree(ROOT / 'media' / name, copy / 'media' / name)
             (copy / 'styles.css').write_text(css)
+            valley = (ROOT / 'prayer-valley.css').read_text()
+            for wrong in ('', valley + valley, valley + 'main { color: red; }',
+                          valley.replace('/* valley:end */', '.pv-cave { display: none; }\n/* valley:end */')):
+                (copy / 'prayer-valley.css').write_text(wrong)
+                self.assertTrue(guard.lasting(copy), 'the mountain stylesheet must stay complete and confined')
+            (copy / 'prayer-valley.css').write_text(valley)
             self.assertEqual(guard.lasting(copy), [])
             for name, (old, new) in breaks.items():
                 self.assertEqual(css.count(old), 1, name)
@@ -97,9 +181,11 @@ class LastingRulesTest(unittest.TestCase):
         for rule in ('main p { color: #e6c98d; }', 'main { background: url(/media/prayer/first-tall.webp); }', 'main > .prayer-room { transition: opacity .9s; }'):
             self.assertTrue(guard.look_problems(rule), rule)
         look = (ROOT / 'styles.css').read_text()
-        for name in ('room', 'paper'):
+        for name in ('room', 'paper', 'valley'):
             for mark in ('start', 'end'):
-                self.assertEqual(look.count(f'/* {name}:{mark} */\n'), 1, f'{name}:{mark}')
+                block = f'/* {name}:{mark} */\n'
+                self.assertEqual(look.count(block), int(name != 'valley'), block)
+                self.assertEqual((ROOT / 'prayer-valley.css').read_text().count(block), int(name == 'valley'), block)
 
     def test_paper_is_only_made_plain(self):
         for rule in ('main p { color: #000; }', '@media screen { main p { color: #000; } }', '@media print { main p { display: none; } }', '@media print { main p { display: none !important; } }', '@media print { main p { color: #fff7e3; } }', '@media print { main p { font-size: 1px; } }', '@media print { main p { color: #000; } } main p { color: #000; }'):
