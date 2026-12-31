@@ -47,7 +47,7 @@
 .angel .source-meta { margin-block-start: 16px; color: var(--soft); font-weight: 500; }
 .angel figcaption { margin-block-start: 40px; color: var(--soft); font-weight: 500; }
 .angel-skip { display: none; }
-.angel .angel-skip .btn { border-color: var(--gold); }
+.angel .angel-skip .btn { border-color: var(--gold); transition: none; }
 .angel-open { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - 7.5rem); padding-block: calc(var(--sole) + 20px) 16px; box-sizing: border-box; }
 .angel-open::before { content: ''; position: absolute; inset: 0 calc(50% - 50vw) auto; height: calc(var(--sc-top, 0px) + max(56px, 3.5rem)); background: linear-gradient(rgba(5, 7, 12, .8) 24%, rgba(5, 7, 12, .6) 52%, rgba(5, 7, 12, .16) 78%, transparent); }
 .angel-open .angel-glass { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 8px; margin-block-start: 0; container-type: inline-size; }
