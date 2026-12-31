@@ -11,3 +11,7 @@ verify_jwt = false
 [functions.check-worker-heartbeats]
 # Protected with a separate scheduler secret; ops-only alerts, no PII.
 verify_jwt = false
+
+[functions.unsubscribe-prayer]
+# Opened from email links and one-click unsubscribe, which carry no sign-in; the signed token is the check.
+verify_jwt = false

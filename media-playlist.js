@@ -80,8 +80,26 @@
       else player.loadVideoById(d.yt);
     });
   }
+  // The spoken name holds the words on the button, in their order, so that saying them presses it.
+  // The page's own verb ("Play", "Lire") stays in front; the title it ends with gives way to the whole row.
+  function nameByWords(button) {
+    var name = button.getAttribute('aria-label') || '';
+    var number = button.querySelector('.track-num');
+    // The place in the list is drawn by the stylesheet, so that it is not one of the button's words.
+    if (number) { number.setAttribute('data-n', number.textContent.trim()); number.textContent = ''; }
+    var lines = button.querySelectorAll('.track-text > *, .track-tag');
+    // Title and line under it are two words apart on screen; keep them so in the text as well.
+    Array.prototype.forEach.call(lines, function (line) { line.parentNode.insertBefore(document.createTextNode(' '), line); });
+    var parts = Array.prototype.map.call(lines, function (part) { return part.textContent.replace(/\s+/g, ' ').trim(); });
+    var words = parts.join(' ');
+    if (!words || name.indexOf(words) >= 0) return;
+    var title = parts.concat((parts[1] || '').split(' · ')[0]).filter(function (t) { return t && name.slice(-t.length) === t; })[0];
+    button.setAttribute('aria-label', title ? name.slice(0, -title.length) + words : name + ': ' + words);
+  }
   items.forEach(function (li, i) {
-    li.querySelector('.track-play').addEventListener('click', function () { play(i); });
+    var button = li.querySelector('.track-play');
+    nameByWords(button);
+    button.addEventListener('click', function () { play(i); });
   });
   el('[data-next]').addEventListener('click', function () { if (index < items.length - 1) play(index + 1); });
   el('[data-prev]').addEventListener('click', function () { if (index > 0) play(index - 1); });
