@@ -732,6 +732,7 @@ void main(){
         const open = foot.t-q.b > rock+evening*.7;
         put(open,2,row,altar,foot.t-rock,q,q,W/altar+.1,pool);
         dusk.style = open ? 'top:'+(foot.t-rock-evening)+'px;height:'+(rock+evening)+'px;--vg-dusk:'+evening+'px' : '';
+        dusk.classList.add('vg-set');
         life.dusk = open && foot.t-rock-.75*evening;
         life.wax = open && foot.t-pool-.8*altar-.93*H;
         groups = found;

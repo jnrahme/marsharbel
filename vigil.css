@@ -129,9 +129,10 @@
 .sc-vigil :is(.vg-dusk, .vg-ground), .sc-vigil.vg-wax .footer[style*="--vg-room"]::before { background: linear-gradient(transparent, rgba(212, 181, 142, .3) calc(var(--vg-dusk) * .17), rgba(112, 84, 39, .36) calc(var(--vg-dusk) * .32), rgba(71, 51, 37, .7) calc(var(--vg-dusk) * .5), rgba(71, 51, 37, .9) calc(var(--vg-dusk) * .68), #1c150e var(--vg-dusk), #120e0b); }
 .sc-vigil .vg-candles { position: absolute; z-index: 0; top: 0; left: 0; width: 100%; height: 160vh; }
 .sc-vigil.vg-wax .footer[style*="--vg-room"] { padding-top: 20px; border-top-color: transparent; background: linear-gradient(180deg, #120e0b, #171411); box-shadow: 0 1px #171411; } /* The shadow: no light line under it where the page ends within a pixel. */
-/* After a reload its place is dark at once, until the dusk itself is there. */
+/* After a reload its place is dark at once, until the dusk itself is there. It says so with a class:
+   when a rule asks for [style] inside :has(), Chrome goes through the whole page at every step of every scene. */
 .sc-vigil.vg-wax .footer[style*="--vg-room"]::before { inset: calc(-1 * var(--vg-room)) 0 100%; }
-.sc-vigil.vg-wax body:has(> .vg-dusk[style]) > .footer::before { background: none; }
+.sc-vigil.vg-wax body:has(> .vg-set) > .footer::before { background: none; }
 .sc-vigil.vg-near { cursor: pointer; }
 /* Free sky above a page, for the cave and for the candles. It opens only where nobody sees it, and never on paper. */
 .sc-vigil [style*="--vg-room"] { margin-top: var(--vg-room) !important; }

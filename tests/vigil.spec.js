@@ -2693,6 +2693,20 @@ test('less motion, or a lost engine, gives the page back as it was', async ({ pa
   }
 });
 
+test('no rule asks for inline styles inside :has()', async ({}, info) => {
+  test.skip(info.project.name !== 'laptop', 'Once is enough.');
+  // One such rule, for the dusk above the footer, cost a slow phone with Chrome a third of every picture in which a scene moved anything.
+  const fs = require('fs'), home = require('path').join(__dirname, '..'), found = [];
+  const files = fs.readdirSync(home).filter(name => name.endsWith('.css'));
+  expect(files).toContain('vigil.css');
+  for (const name of files) for (const part of fs.readFileSync(home + '/' + name, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').split(':has(').slice(1)) {
+    let deep = 1, end = 0;
+    while (deep && end < part.length) deep += { '(': 1, ')': -1 }[part[end++]] || 0;
+    if (part.slice(0, end).includes('[style')) found.push(name + ' :has(' + part.slice(0, end));
+  }
+  expect(found).toEqual([]);
+});
+
 test('the file for the browser is made from its readable source', async ({}, info) => {
   test.skip(info.project.name !== 'laptop', 'Once is enough.');
   const run = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, '../scripts/build-vigil-candles.mjs'), '--check'], { encoding: 'utf8' });
