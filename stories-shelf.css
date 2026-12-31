@@ -25,15 +25,11 @@ body.is-story-shelf .shelf-more { margin-top: 3rem; }
 body.is-story-shelf .shelf-more p { position: relative; width: fit-content; max-width: 100%; margin: 1.1rem 0 0; }
 body.is-story-shelf .shelf-more .promo-link { gap: .45rem; border-radius: 1.6rem; }
 
-/* Morning. The birds land on the first case. */
+/* Morning. */
 body.is-story-shelf {
   --way: 1; --face: 'Cormorant Garamond';
   --pitch: min(clamp(73vw, 15rem, 92vw), 20rem, 56vh);
-  --cover: calc(var(--pitch) * .84);
-  --tall: calc(var(--cover) * 4 / 3);
   --air: 34px;
-  --base: calc(var(--air) + var(--tall));
-  --deep: calc(var(--base) + 52px);
   --flight: clamp(78px, 11vw, 128px);
   background: radial-gradient(ellipse 75% 310px at 70% 80px, #fffbe2, transparent 70%),
     linear-gradient(#f6c376, #ffe6ac 150px, #fff3d6 430px, #fcf0d8 780px);
@@ -49,12 +45,12 @@ body.is-story-shelf .shelf-search input { min-height: 48px; padding-inline: 2.7r
 [dir=rtl] body.is-story-shelf .shelf-search input { background-position-x: calc(100% - 1rem); }
 body.is-story-shelf .shelf-count { min-height: 0; margin: 0 auto; }
 body.is-story-shelf .shelf-search-label, body.is-story-shelf .shelf-tools:has(input:placeholder-shown) .shelf-count { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
-body.is-story-shelf .shelf-jump { justify-content: center; margin: .55rem 0 0; scroll-padding: 1.2rem; }
-body.is-story-shelf .shelf-jump a { font-size: .84rem; padding-inline: .75rem; gap: .4rem; }
+body.is-story-shelf .shelf-jump { justify-content: center; gap: .45rem; margin: .55rem 0 0; scroll-padding: 1.2rem; }
+body.is-story-shelf .shelf-jump a { font-size: .82rem; padding-inline: .7rem; gap: .4rem; }
 body.is-story-shelf .shelf-n { padding-inline-start: .4rem; }
 
-/* A case: its name, the panel in the shade, the board. */
-body.is-story-shelf .shelf-section { margin-top: 3rem; padding: 0; scroll-margin-top: 5rem; }
+/* A case. */
+body.is-story-shelf .shelf-section { --cover: calc(var(--pitch) * var(--part, .84)); --tall: calc(var(--cover) * 4 / 3); --base: calc(var(--air) + var(--tall)); --deep: calc(var(--base) + 52px); margin-top: 3rem; padding: 0; scroll-margin-top: 5rem; }
 body.is-story-shelf .shelf-jump ~ .shelf-section:not(.shelf-section ~ .shelf-section), body.is-story-shelf .shelf > h2 + .shelf-section { margin-top: calc(var(--flight) + .3rem); }
 body.is-story-shelf .shelf-section::after { content: none; }
 body.is-story-shelf .shelf-head {
@@ -84,7 +80,7 @@ body.is-story-shelf .shelf-section .promo-card::after {
   background: radial-gradient(closest-side, #140500e0, #14050080 55%, #0000);
 }
 
-/* A book: cloth or leather, a groove at the spine, the uncut painting, title and lines in gold. */
+/* A book. */
 body.is-story-shelf .shelf-section .promo-card picture {
   --turn: 90deg; --stuff: url(/media/shelf/linen.webp);
   position: relative; z-index: 1; align-self: center; box-sizing: border-box; width: var(--cover); height: var(--tall); margin: var(--air) 0 52px;
@@ -140,10 +136,10 @@ body.is-story-shelf .promo-card:nth-child(5n) { --at: 4; }
 @media (max-width: 700px) {
   body.is-story-shelf .shelf-jump { justify-content: start; margin-inline: calc(50% - 50vw); padding-inline: 1.2rem; }
 }
-/* A row that is swiped would lose its books on paper. */
-@media print { body.is-story-shelf .shelf-section { --pitch: 30vw; } body.is-story-shelf .shelf-section .promo-grid { display: flex; flex-wrap: wrap; overflow: visible; } body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card { flex: 0 0 var(--pitch); break-inside: avoid; } }
+/* On paper a row that is swiped would lose its books. */
+@media print { body.is-story-shelf .shelf-section { --pitch: 23vw; --flight: 0px; } body.is-story-shelf .shelf-section .promo-grid { display: flex; flex-wrap: wrap; overflow: visible; } body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card { flex: 0 0 var(--pitch); break-inside: avoid; } body.is-story-shelf .promo-card picture::after { color: #000 !important; } }
 @media screen and (min-width: 1001px) {
-  body.is-story-shelf .shelf-section { --pitch: calc((min(1180px, 100vw - 2.4rem) - 30px) / var(--row, 5)); --cover: calc(var(--pitch) * .82); --tall: calc(var(--cover) * 4 / 3); --base: calc(var(--air) + var(--tall)); --deep: calc(var(--base) + 52px); }
+  body.is-story-shelf .shelf-section { --part: .82; --pitch: calc((min(1180px, 100vw - 2.4rem) - 30px) / var(--row, 5)); }
   body.is-story-shelf :is(#shelf-lebanon, #shelf-jesus, #shelf-modern) { --row: 4; }
   body.is-story-shelf .shelf-head { margin-inline: -9px; }
   body.is-story-shelf .shelf-head::after { inset-inline: 9px; }
@@ -153,4 +149,5 @@ body.is-story-shelf .promo-card:nth-child(5n) { --at: 4; }
   body.is-story-shelf .shelf-section .promo-grid::before, body.is-story-shelf .shelf-section .promo-grid::after { content: ''; position: absolute; z-index: 7; inset: 0 auto 0 0; width: 15px; background: linear-gradient(90deg, #ffe3b059, #0000 30% 62%, #12050099), url(/media/shelf/wall.webp) -14px 0 / 900px; box-shadow: 0 0 9px #120500a6; }
   body.is-story-shelf .shelf-section .promo-grid::after { inset: 0 0 0 auto; }
 }
+@media (scripting: none) { body.is-story-shelf { --flight: 1rem; } }
 @media (scripting: enabled) { body.is-story-shelf { --sc-scene: shelf; } }

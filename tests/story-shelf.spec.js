@@ -33,7 +33,7 @@ async function named(page) {
 }
 // How far a cover stands open, in degrees, as the script holds it and draws it.
 const angle=card=>card.evaluate(e=>e.book?.open||0);
-const drawn=card=>card.locator('picture').evaluate(e=>getComputedStyle(e).transform);
+const drawn=card=>card.evaluate(e=>{const mount=e.shadowRoot?.querySelector('.mount');return mount?getComputedStyle(mount).transform:'none';});
 const flight=page=>page.locator('.paper-bird').first().getAttribute('transform');
 // Every frame: which books stand open, and how far.
 const watch=page=>page.evaluate(()=>{
@@ -202,7 +202,7 @@ test('a frame of the movement changes no style attribute in the page, only what 
       scrollTo({top:scrollY+12,behavior:'instant'});
       grid.scrollLeft+=9;
       await new Promise(done=>requestAnimationFrame(done));
-      before.add(getComputedStyle(document.querySelector('.is-real>picture')).transform);
+      before.add(Object.values(document.querySelector('.is-real>picture').getBoundingClientRect().toJSON()).join());
     }
     watch.disconnect();
     return {seen:[...seen],moved:before.size};
@@ -373,7 +373,7 @@ test('focus, a press and a real story page turn keep the same link and return ro
   else await page.mouse.click(box.x+40,box.y+50);
   await expect(page).toHaveURL(/\/joyful-annunciation$/);
   expect(await page.evaluate(()=>sessionStorage.getItem('shelf-default'))).toBe('true');
-  await expect(page.locator('.book-parts,.shelf-flight')).toHaveCount(0);
+  await expect(page.locator('.is-real,.shelf-flight')).toHaveCount(0);
   await expect(page.locator('#story-step')).toContainText('Page 1');
   await page.locator('#story-next').click();
   await expect(page.locator('#story-step')).toContainText('Page 2');

@@ -780,3 +780,12 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - A mock set on one page does not cover a second tab. Put shop mocks on the browser context, so that no test can reach the real shop.
 - A new folder of public pages is invisible to the checks until `public_html_files` in `scripts/i18n/catalog.py` names it, and `apply_seo_tags.py` gives its pages the default picture unless it knows them. Run the SEO check and the tagger as soon as the first page exists.
 - Every new public page needs all required languages or an English-only release that Joey has approved and that is on record in `locales/english-first-saint-books.json`. That `/store` is English does not cover new pages below it. Ask before building, and never write the approval yourself.
+
+## The shelf of real books (2026-12-30)
+
+- One change of a `style` attribute anywhere in a page made the browser recalculate 926 elements, because of the `:has()` rules in `styles.css`: 15 to 48 ms for every frame on a slow phone. The script itself took one. A paused animation that is moved with `effect.setKeyframes()`, or elements in a shadow root, cost one to three elements. Rule: what moves in every frame changes no `style` attribute in the page. `tests/story-shelf.spec.js` watches this for the shelf; count the elements with a trace (`UpdateLayoutTree`, `elementCount`) before you make a script shorter.
+- Mistake: I believed a measurement of 3 ms and said so. The parts had never been made, because an `<i>` cannot hold a shadow root, and nothing had moved. The picture beside the number showed it. Rule: a measurement of movement also counts how many different positions were drawn, and stops at the first error of the page.
+- Playwright's WebKit loses the perspective of CSS 3D in its pictures, even of one plain board. Its geometry is right: compare `getBoundingClientRect()` of the moved element with Chromium before you change anything.
+- `aspect-ratio: auto` in a stylesheet takes away the room that `width` and `height` of an `<img>` reserve until the picture has come, and the words below it jump. Give it the real ratio (`auto var(--r)`).
+- A row that is swiped on a small window loses its books on paper: `@media print` is as wide as a tablet. Swipe rows belong in `@media screen`.
+- "The text moves further down" also has to stay true there. "Choose a story below" may not stand under the last story. Read every moved sentence again at its new place.

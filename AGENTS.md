@@ -107,6 +107,8 @@ Re-derive factual claims from primary sources before shipping (Holy See, whc.une
 
 The `/stories` shelf and every storybook reader should be easy for a child to navigate and feel warm and happy to look at. Keep large illustrated shelf cards, clear whole-card click targets, a direct return route to the shelf, visible next/previous controls and generous readable story text. Use the shared `storybook-joy.css` on each new book, with `is-story-page` on its body. Keep one shared player; do not add a parallel control. After changes, inspect desktop and phone pixels and exercise card, page-turn and return interactions. Keep each painting whole inside its frame and let the original shelf link navigate immediately, including during a cover turn.
 
+Since 2026-12-30 the shelf is a wooden case with real books. `content/covers.json` holds the binding of each book (colour of the cloth, of the gold, material); the shelf and the reader show the same cover, three to four, and the build stops when a book has none. The books come right after the title; words for grown-ups stand below the first shelf or later. A book opens with the scroll, in both directions, and under a finger that rests; a finger that scrolls opens nothing. Nothing on the shelf runs by a clock except the birds, once.
+
 ## Localization and mirrors
 
 All user-facing wording lives under `locales/<language>/` with stable message IDs (see the mandatory localization rule below). For mirrored pages (locale versions of English pages):
