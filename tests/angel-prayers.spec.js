@@ -30,9 +30,9 @@ test('every word stands as it is written in the catalog, and every Psalm names i
   const said = await page.locator('main article').evaluateAll(all => all.map(e => [e.querySelector('h2').textContent.trim(), (e.querySelector('blockquote') || e.querySelector('.angel-verse')).textContent.trim(), e.querySelector('.source-meta').textContent.trim()]));
   expect(said).toEqual(['guard', 'encamp', 'bless', 'praise', 'heavens', 'sight', 'guardian', 'michael'].map(k => [COPY[k + '.title'], COPY[k + '.text'], COPY[k + '.source']]));
   for (const [, , source] of said.slice(0, 6)) expect(source).toMatch(/^Psalm \d+:\d+.*Douay-Rheims$/);
-  // The prayer to Saint Michael has the same words as in the prayer library.
-  await page.goto('/prayer-library'); const flat = s => s.replace(/\s+/g, ' ').replace(/[’]/g, "'").trim();
-  expect(flat(await page.locator('#p-st-michael').innerText())).toContain(flat(COPY['michael.text']));
+  // The prayer to Saint Michael has the same words as in the prayer library. Commas, capitals and "St." follow the print that each page uses.
+  await page.goto('/prayer-library'); const words = s => s.replace(/\bSt\.(?= Michael)/g, 'Saint').toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+  expect(words(await page.locator('#p-st-michael').innerText())).toContain(words(COPY['michael.text']));
 });
 
 test('the scene is a memory: one foot, no wings, no face, nothing to look up to, no miracle is promised', async ({ page }, info) => {

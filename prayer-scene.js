@@ -89,6 +89,7 @@
     const images = [plate, rim].map((img, i) => {
       if (shown === next || !pair) return img;
       const candidate = img.cloneNode();
+      candidate.removeAttribute('src'); // Or Firefox decodes the old one.
       candidate.style.visibility = '';
       candidate.src = sources[i][next];
       return candidate;
@@ -106,7 +107,7 @@
     });
     if (shown) scene?.wake();
   }
-  const state = { live: false, mode: '', resScale: 1, fps: 0, frameMs: 0, monkCount: 0, litCaves: 0, blessing: 0, entering: false, lost: false, hasGodRays: true, foliageCount: 0 };
+  const state = { live: false, mode: '', resScale: 1, frameMs: 0, monkCount: 0, litCaves: 0, blessing: 0, entering: false, lost: false, foliageCount: 0 };
   Object.defineProperty(window, '__VALLEY_STATE__', { get: () => ({ ...state }), configurable: true });
 
   const HEAD = '#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2D;\nfloat rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}\n';
@@ -195,8 +196,7 @@ void main(){
 }`
   ];
 
-  // A stop disposes one renderer completely. Photo selection and the
-  // prayer receipt outlive it, including when the visitor chooses Play.
+  // A stop disposes one renderer. Photo selection and the prayer receipt outlive it.
   function sync() {
     const still = isCalm() || saveData();
     stage.classList.toggle('can-fade', !still);
@@ -331,7 +331,6 @@ void main(){
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
       if (mips) gl.generateMipmap(gl.TEXTURE_2D);
       release(img); return t;
@@ -369,12 +368,14 @@ void main(){
           if (stale()) release(b); else images.push(b);
           return b;
         })]);
+        // Safari empties the photographs in display().
+        await Promise.all(photos.map(i => i.complete || i.decode()));
         if (stale()) return;
-        if (!photos || !fits(depth, next) || !fits(mask, next)) return stop();
+        if (!fits(depth, next) || !fits(mask, next)) return stop();
+        for (const k of ['plate', 'depth', 'mask', 'rim']) if (T[k]) gl.deleteTexture(T[k]);
+        T.plate = makeTex(0, photos[0], true); T.depth = makeTex(1, depth); T.mask = makeTex(2, mask);
+        T.rim &&= makeTex(6, photos[1]);
         display(next, photos);
-        for (const k of ['plate', 'depth', 'mask']) if (T[k]) gl.deleteTexture(T[k]);
-        if (T.rim) { gl.deleteTexture(T.rim); T.rim = null; }
-        T.plate = makeTex(0, plate, true); T.depth = makeTex(1, depth); T.mask = makeTex(2, mask);
         pilgrims.trace(gl, P, m.caves);
         caveStates = m.caves.map((c, i) => {
           const seed = i * .618 % 1, height = .87 * c.h;
@@ -448,7 +449,7 @@ void main(){
       if (sun) gl.uniform4fv(p.u.uSun, sun);
       const r = mode.ring, a = min(10, well.time);
       if (p.u.uRim) {
-        if (!T.rim) T.rim = makeTex(6, rim);
+        if (rim.complete) T.rim ||= makeTex(6, rim);
         gl.uniform1i(p.u.uRim, 6); gl.uniform4fv(p.u.uRimBox, mode.rimBox);
       }
       if (p.u.uBasin) gl.uniform4f(p.u.uBasin, r.cx, r.cy, r.w, r.h);
@@ -549,7 +550,7 @@ void main(){
       worst = max(worst, min(ms, 200));
       if (++frames === 12) {
         const avg = (total - worst) / (frames - 1);
-        state.frameMs = Math.round(avg * 10) / 10; state.fps = Math.round(1000 / avg);
+        state.frameMs = Math.round(avg * 10) / 10;
         steady = avg < 22 ? steady + total : 0;
         frames = total = worst = 0;
         // A system frame cap is unchanged by a smaller canvas.
