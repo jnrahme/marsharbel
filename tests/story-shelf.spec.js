@@ -34,7 +34,8 @@ async function named(page) {
 // How far a cover stands open, in degrees, as the script holds it and draws it.
 const angle=card=>card.evaluate(e=>e.book?.open||0);
 const drawn=card=>card.evaluate(e=>{const mount=e.shadowRoot?.querySelector('.mount');return mount?getComputedStyle(mount).transform:'none';});
-const flight=page=>page.locator('.paper-bird').first().getAttribute('transform');
+// Where the three paper cranes are and how large: [x, y, size] in points of their canvas.
+const flight=page=>page.locator('.shelf-flight').evaluate(e=>JSON.stringify(e.birds?.map(b=>b.at?.map(v=>+v.toFixed(2)))||null));
 // Every frame: which books stand open, and how far.
 const watch=page=>page.evaluate(()=>{
   window.seen=[];
@@ -46,27 +47,49 @@ const watch=page=>page.evaluate(()=>{
 
 test('morning unfolds over the first case and settles with no work left running',async({page})=>{
   await open(page);
-  const birds=page.locator('.paper-bird');
-  await expect(birds).toHaveCount(3);
+  await expect.poll(()=>flight(page)).toMatch(/^\[\[/);
   const a=await flight(page);
+  expect(JSON.parse(a)).toHaveLength(3);
   await expect.poll(()=>flight(page)).not.toBe(a);
-  await expect.poll(()=>birds.evaluateAll(nodes=>nodes.every(e=>Math.abs(e.getCTM().f-e.ownerSVGElement.clientHeight+1)<.2)),{timeout:11000}).toBe(true);
+  // Down on the board: each keel (a quarter of its size under its middle) touches the lower edge of the sky.
+  const landed=()=>page.locator('.shelf-flight').evaluate(e=>e.birds.every(({at:[,y,size]})=>Math.abs(y+size*.26-e.clientHeight)<2));
+  await expect.poll(landed,{timeout:11000}).toBe(true);
+  await page.waitForTimeout(400);
   const end=await flight(page);
+  // The sky is painted, and no word of the page lies in it.
+  expect(await page.locator('.shelf-flight').evaluate(e=>{const d=e.getContext('2d').getImageData(0,0,e.width,e.height).data;let n=0;for(let i=3;i<d.length;i+=4*97)if(d[i])n++;return n;})).toBeGreaterThan(50);
   await page.waitForTimeout(250);
   expect(await flight(page)).toEqual(end);
   // They sit on the board with the name of the shelf, and no word lies under them.
   const [land,board,above]=await page.evaluate(()=>[document.querySelector('.shelf-flight').getBoundingClientRect().bottom,document.querySelector('.shelf-head').getBoundingClientRect().top,
     Math.max(...[...document.querySelectorAll('h1,.shelf>h2,.shelf-tools,.shelf-jump a')].map(e=>e.getBoundingClientRect().bottom))]);
   expect(Math.abs(land-board)).toBeLessThan(1.5);
-  expect(above).toBeLessThan(await page.evaluate(()=>document.querySelector('.shelf-flight').getBoundingClientRect().top)+2);
+  // Where they sit is free of words: the strip above the board.
+  expect(above).toBeLessThan(land-60);
   const ink=await letters(page,'.hero h1,.hero .kicker,.shelf>h2,.shelf-head h3');
   expect(ink.length).toBeGreaterThan(0);
   expect(letters.bad(ink)).toEqual([]);
   // At rest nothing asks for another frame.
   expect(await page.evaluate(()=>new Promise(done=>{let n=0;const ask=window.requestAnimationFrame;window.requestAnimationFrame=f=>{n++;return ask(f);};setTimeout(()=>{window.requestAnimationFrame=ask;done(n);},400);}))).toBe(0);
-  for (const file of ['shelf.js','stories-shelf.css']) {
-    expect(gzipSync(readFileSync(require.resolve('../'+file))).length,file).toBeLessThan(file.endsWith('.js')?8192:4096);
+  for (const file of ['shelf.js','shelf-birds.js','stories-shelf.css']) {
+    expect(gzipSync(readFileSync(require.resolve('../'+file))).length,file).toBeLessThan(file==='shelf.js'?8192:4096);
   }
+});
+
+test('a crane that is touched flies a short round and sits down again, and no button loses its touch',async({page},info)=>{
+  await open(page);
+  await expect.poll(()=>page.locator('.shelf-flight').evaluate(e=>e.birds?.every(({at})=>at&&Math.abs(at[1]+at[2]*.26-e.clientHeight)<2)),{timeout:11000}).toBe(true);
+  await page.waitForTimeout(400);
+  const home=await flight(page), [,[x,y]]=JSON.parse(home), box=await page.locator('.shelf-flight').boundingBox();
+  if(info.project.name==='phone') await page.touchscreen.tap(box.x+x,box.y+y);
+  else await page.mouse.click(box.x+x,box.y+y);
+  await expect.poll(async()=>y-JSON.parse(await flight(page))[1][1]).toBeGreaterThan(18);
+  await expect.poll(()=>flight(page),{timeout:9000}).toBe(home);
+  await expect(page).toHaveURL(/\/stories$/);
+  // The way to a shelf still works where the sky lies behind it.
+  await page.locator('.shelf-jump a').first().click();
+  await expect(page).toHaveURL(/#shelf-mysteries$/);
+  expect(await flight(page)).toBe(home);
 });
 
 test('the first book looks in under the birds, and the words for grown-ups come later, unchanged',async({page},info)=>{

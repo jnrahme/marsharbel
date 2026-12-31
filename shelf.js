@@ -25,8 +25,7 @@
   const style = document.createElement('style');
   style.textContent = `
 @view-transition{navigation:auto}
-.shelf-flight{position:absolute;z-index:-1;bottom:100%;left:0;width:100%;height:var(--flight);overflow:visible;pointer-events:none}
-[dir=rtl] .shelf-flight{transform:scaleX(-1)}
+.shelf-flight{position:absolute;z-index:-1;bottom:100%;left:calc(50% - 50vw);width:100vw;height:calc(var(--flight) * 1.7);pointer-events:none}
 @media print{.shelf-flight{display:none}}
 [data-binding=leather]{--stuff:url(/media/shelf/leather.webp)}
 .promo-card>.promo-body{transition:opacity .22s}
@@ -34,62 +33,27 @@
 .promo-card.promo-card.promo-card.is-real>picture{box-shadow:inset 0 0 0 1px #0003,inset 0 1px #ffffff40!important}`;
   document.head.append(style);
 
-  /* ---------- the morning over the first case ---------- */
-  function svg(parent, name, attrs) {
-    const el = document.createElementNS('http://www.w3.org/2000/svg', name);
-    for (const key in attrs) el.setAttribute(key, attrs[key]);
-    parent.append(el);
-    return el;
+  /* ---------- the morning over the first case: /shelf-birds.js ---------- */
+  const FLIGHT = 4700, ROUND = 2300;
+  const sky = document.createElement('canvas');
+  sky.className = 'shelf-flight';
+  sky.setAttribute('aria-hidden', 'true');
+  shelf.querySelector('.shelf-section').prepend(sky);
+  let scene = null, age = 0, lean = 0, drawn = '', skyVisible = false;
+  function fly() {
+    if (!scene || !sky.clientWidth) return;
+    const box = sky.getBoundingClientRect(), rest = still();
+    lean = rest ? 0 : clamp((box.bottom / innerHeight - .55) * 2, -1, 1);
+    const now = [rest ? 1 : age / FLIGHT, lean, ...scene.birds.map(bird => bird.trip)].map(v => v.toFixed(3)).join();
+    if (now !== drawn) scene.draw(rest ? 1 : age / FLIGHT, lean);
+    drawn = now;
   }
-  const piece = (parent, d, fill) => svg(parent, 'path', { d, fill });
-  const sky = svg(shelf.querySelector('.shelf-section'), 'svg', { 'aria-hidden': true, class: 'shelf-flight' });
-  const glow = svg(svg(sky, 'defs', {}), 'radialGradient', { id: 'shelf-dawn' });
-  svg(glow, 'stop', { 'stop-color': '#fff' });
-  svg(glow, 'stop', { offset: .45, 'stop-color': '#fff2b8', 'stop-opacity': .75 });
-  svg(glow, 'stop', { offset: 1, 'stop-color': '#ffe27d', 'stop-opacity': 0 });
-  const dawn = svg(sky, 'g', {});
-  svg(dawn, 'circle', { r: 122, fill: 'url(#shelf-dawn)' });
-  svg(dawn, 'circle', { r: 33, fill: '#fffbd6' });
-  for (let i = 0; i < 15; i++) piece(dawn, 'M-1,40L0,61L1,40Z', '#fff8c2').setAttribute('transform', `rotate(${24 * i})`);
-  const clouds = [0, 1, 2, 3].map(() => piece(sky, 'M0,0Q8,-9,27,-9Q43,-30,70,-21Q93,-50,119,-18Q145,-23,151,-9Q177,-9,187,0Z', '#fff9e7ac'));
-  const birds = [['#bd5120', '#ffac44'], ['#227282', '#78c4bb'], ['#a64133', '#f07747']].map(([ink, fold]) => {
-    const bird = svg(sky, 'g', { class: 'paper-bird' });
-    const back = svg(bird, 'g', {});
-    piece(back, 'M-18,-9L16,-59L9,-14Z', fold);
-    piece(back, 'M-18,-9L7,-35L9,-14Z', ink);
-    piece(bird, 'M-17,-10L-55,-31L-25,-4L-5,0Z', fold);
-    piece(bird, 'M-55,-31L-22,-9L-14,-10Z', '#fff7d6');
-    piece(bird, 'M-27,-16L-10,0L9,0L23,-13Z', ink);
-    piece(bird, 'M-25,-15L-7,-4L18,-13Z', fold);
-    piece(bird, 'M7,0L27,-35L35,-34L21,-11Z', fold);
-    piece(bird, 'M7,0L26,-34L19,-11Z', '#fff1b4');
-    piece(bird, 'M27,-35L37,-35L46,-26L33,-30Z', ink);
-    const wing = svg(bird, 'g', {});
-    piece(wing, 'M-8,-3L-37,-61L12,-15Z', '#fffef2');
-    piece(wing, 'M-8,-3L-37,-61L-6,-21Z', '#ffe4a3');
-    piece(wing, 'M-8,-3L-6,-21L12,-15Z', fold);
-    piece(wing, 'M-6,-21L-37,-61L12,-15Z', '#fff8df');
-    return { bird, back, wing };
+  // A child touches a crane: it flies a short round and comes back. Links and fields keep every touch of their own.
+  shelf.addEventListener('click', e => {
+    if (still() || !scene || age < FLIGHT || e.target.closest('a,button,input,label')) return;
+    const box = sky.getBoundingClientRect(), bird = scene.find(e.clientX - box.left, e.clientY - box.top);
+    if (bird && !bird.trip) { bird.trip = .001; wake(); }
   });
-  const FLIGHT = 4700;
-  let w = 0, h = 0, age = 0, drawn = 0, skyVisible = false;
-  function fly(time) {
-    const unit = Math.min(w / 465, h / 115), t = smooth(time);
-    dawn.setAttribute('transform', `translate(${w * .57} ${h * (1.2 - t * .5)}) scale(${h / 100})`);
-    clouds.forEach((cloud, i) => {
-      const x = w * ([.005, .27, .53, .72][i] + t * .024);
-      cloud.setAttribute('transform', `translate(${x} ${h * (.63 + i % 2 * .22)}) scale(${Math.min(w / 740, unit) * [.98, .67, .85, .98][i]})`);
-    });
-    birds.forEach(({ bird, wing, back }, i) => {
-      const v = clamp((time - .048 * i) / .90), u = smooth(v);
-      const a = Math.sin(2 * Math.PI * v), x = w * (.105 + i * .242 + .236 * u + .064 * a);
-      const y = h * (1 - (1 - u) * (.21 + .25 * Math.sin(Math.PI * v) ** 2 + .035 * a)) - 1;
-      bird.setAttribute('transform', `translate(${x} ${y}) rotate(${Math.sin(v * 5 * Math.PI) * (1 - u) * 11}) scale(${unit * [.72, 1.04, .8][i]})`);
-      const beat = Math.sin(v * Math.PI * 9 + i) * Math.sin(Math.PI * v);
-      back.setAttribute('transform', `translate(0,-12),scale(1,${.76 - beat * .57}) translate(0 12)`);
-      wing.setAttribute('transform', `translate(-7,-10),skewX(${beat * 23}) scale(1 ${.74 + beat * .66}) translate(7 10)`);
-    });
-  }
 
   /* ---------- a book with its thickness ---------- */
   // Rules of the site watch the attribute "style" of everything in the page: one change of it makes the browser look at 926
@@ -243,10 +207,11 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
     const dt = last ? Math.min(50, now - last) : 16;
     last = now;
     let more = false;
-    if (skyVisible && age < FLIGHT) {
+    if (scene && skyVisible) {
       age = Math.min(age + dt, FLIGHT);
-      if (now - drawn > 30 || age === FLIGHT) { drawn = now; fly(age / FLIGHT); }
-      more = age < FLIGHT;
+      for (const bird of scene.birds) if (bird.trip) { bird.trip += dt / ROUND; if (bird.trip >= 1) bird.trip = 0; else more = true; }
+      fly();
+      more ||= age < FLIGHT;
     }
     const boxes = [...near].filter(book => book.real).map(book => [book, book.host.getBoundingClientRect()]);
     rows.forEach(look);
@@ -318,8 +283,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
     });
   });
   function size() {
-    w = sky.clientWidth; h = sky.clientHeight;
-    fly(still() ? 1 : age / FLIGHT);
+    if (scene) { scene.size(); drawn = ''; fly(); }
     for (const row of rows) {
       const { grid } = row, style = getComputedStyle(grid), shown = row.books.filter(book => book.card.offsetWidth);
       if (!shown.length) continue;
@@ -340,7 +304,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
       if (still()) undress(book);
     }
     if (!still()) dress([...near]);
-    fly(still() ? 1 : age / FLIGHT);
+    fly();
     wake();
     idle(prepare);
   }
@@ -357,4 +321,8 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
   print.addEventListener('change', sync);
   size();
   sync();
+  const cranes = document.createElement('script');
+  cranes.src = '/shelf-birds.js';
+  cranes.onload = () => { scene = window.scShelfSky?.(sky); sky.birds = scene?.birds; size(); };
+  document.head.append(cranes);
 })();
