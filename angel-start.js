@@ -1,11 +1,11 @@
-/* What the angel prayers need at once: the way under the finger, the moment for their scene, the reader's place. See docs/angel-scene.md. */
+/* The way under the finger, the moment for the scene, the reader's place: docs/angel-scene.md. */
 (() => {
   const main = document.querySelector('.angel'), view = main?.querySelector('.angel-view'), first = view?.querySelector('img'); if (!first) return;
   const open = main.querySelector('.angel-open'), skip = open.querySelector('[href="#prayers"]'), words = [...main.querySelectorAll('[data-eye]')], { min, max, exp, abs } = Math, clamp = v => max(0, min(1, v)), smooth = v => { v = clamp(v); return v * v * (3 - 2 * v); };
   const loaded = go => { if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); };
-  const jump = y => { if (abs(y - scrollY) > .5) { scrollTo({ top: y, behavior: 'instant' }); dispatchEvent(new Event('vg-go')); } }; // The event tells the menu that this scroll was ours.
+  const jump = y => { if (abs(y - scrollY) > .5) scrollTo({ top: y, behavior: 'instant' }); dispatchEvent(new Event('vg-go')); }; // The menu learns: this was us.
 
-  /* The way from the Earth (0) to his foot (1): a tall stretch of the page, with the picture held behind it. The place depends on nothing but the scroll. The numbers: see there. */
+  /* The way from the Earth (0) to his foot (1): a tall stretch of the page, with the picture held behind it. The place depends on the scroll alone. The numbers: see there. */
   const PATH = [
     [0, .43, 0, 1.02, -5.6, 90, .002, .002, 0, 0], [.05, .41, -.05, 1, -5.3, 90, .0025, .006, 0, 0], [.09, .375, -.17, .97, -5, 90, .003, .016, .8, 0], [.155, .30, -.75, .94, -4.5, 90, .004, .055, .9, .15], [.22, .22, -1.75, .89, -3.75, 90, .005, .11, .95, .3],
     [.27, .145, -2.8, .81, -2.95, 90, .006, .17, .95, .45], [.33, .06, -3.7, .735, -2.05, 90, .008, .20, .9, .55], [.37, -.02, -4.2, .69, -1.5, 90, .018, .185, .85, .6], [.42, -.13, -4.6, .65, -.95, 90, .07, .14, .8, .7], [.48, -.35, -5, .61, -.35, 90, .17, .075, .7, .8], [.54, -.6, -5.4, .56, .55, 88, .22, .045, .7, .9], [.60, -.8, -6, .54, 1.75, 61, .17, .04, .7, .9],
@@ -26,8 +26,8 @@
     at, get place() { return far ? clamp(scrollY / far) : 1; },
     earth(p) { const [, y, k] = at(p), s = shape.matches, t = smooth(p / .19); return [s ? .62 + .04 * t : .5, s ? y + .07 * (1 - t) : y, exp(k)]; },
     still(on = true) { on = on && !gone; if (on !== stays) view.querySelectorAll('[data-whole]').forEach(s => { [s.media, s.dataset.whole] = [s.dataset.whole, s.media]; }); stays = on; whole(); },
-    // What stands before the reader stays there; Play leads back to where Stop was pressed, else to his foot.
-    open(on) { if (on === !!far) return; const y = scrollY, was = far, p = way.place, s = main.style; if (!on && y < was) { s.display = 'none'; main.offsetTop; } main.classList.toggle('is-way', on); size(); walk(); s.display = ''; if (!on) left = y < was ? p : 1; jump(!on ? max(0, y - was) : y > 2 ? y + far : left * far); walk(); },
+    // What stands before the reader stays there; Play leads back to where Stop was pressed, else to his foot. If the system closed the way first, the last place counts.
+    open(on) { if (on === !!far) return; const was = far, s = main.style, y = on || !place || parseFloat(getComputedStyle(open).marginBlockEnd) ? scrollY : place[0] < 0 ? place[1] * was : was + place[2], p = clamp(y / was); if (!on && y < was) { s.display = 'none'; main.offsetTop; } main.classList.toggle('is-way', on); size(); walk(); s.display = ''; if (!on) left = y < was ? p : 1; jump(!on ? max(0, y - was) : y > 2 ? y + far : left * far); walk(); },
     walk: () => walk()
   };
   const rest = () => { if (far && skip && !main.classList.contains('is-there')) late = max(0, min(2.2, (skip.getBoundingClientRect().bottom + scrollY + 16) / innerHeight - 1)); };
@@ -45,7 +45,7 @@
   addEventListener('scroll', () => { if (!far && scrollY > 2) left = 1; walk(); }, { passive: true });
   if (window.ResizeObserver) new ResizeObserver(walk).observe(open.firstElementChild); // Letters that come late or grow.
 
-  // The scene is asked for when the first picture is on the screen, or, where no browser tells that, a moment after loading.
+  // The scene is asked for when the first picture is on the screen, or a moment after loading.
   const tells = window.PerformanceObserver?.supportedEntryTypes?.includes('largest-contentful-paint');
   let asked = false; const scene = () => { if (!asked) document.head.append(Object.assign(document.createElement('script'), { src: '/angel-scene.js?v=20261231-1', onerror() { way.still(); way.open(false); } })); asked = true; };
   if (tells) new PerformanceObserver((list, eye) => { if (list.getEntries().some(e => e.element === first)) { eye.disconnect(); scene(); } }).observe({ type: 'largest-contentful-paint', buffered: true });
@@ -59,11 +59,11 @@
   addEventListener('scroll', () => { if (held && !own && ++tries < 12) return back(); // Who goes on moving is the reader.
     if (innerWidth === wide && performance.now() > quiet) place = spot(); clearTimeout(later); later = setTimeout(save, 400); }, { passive: true });
   addEventListener('resize', () => { const was = far; if (was) size(); if (innerWidth === wide && far === was) return; wide = innerWidth; own = false; quiet = performance.now() + 700; back(); setTimeout(back, 120); setTimeout(back, 600); }, { passive: true });
-  for (const t of ['wheel', 'touchmove', 'keydown']) addEventListener(t, () => { own = true; quiet = 0; }, { passive: true }); // Whoever moves on is not taken back.
+  for (const t of ['wheel', 'touchmove', 'keydown']) addEventListener(t, () => { own = true; quiet = 0; }, { passive: true }); // Whoever moves on, goes.
   addEventListener('click', e => { const to = held && e.target.closest('[href^="#"]')?.hash; if (to) { document.querySelector(to)?.scrollIntoView({ behavior: 'instant' }); own = false; place = spot(); } }); // Then its goal is the place that is held.
   let paper = 0; addEventListener('beforeprint', () => { paper = scrollY; }); addEventListener('afterprint', () => { setTimeout(() => jump(paper), 120); }); // The sheet is shorter than the page.
   addEventListener('pagehide', save);
-  // Some browsers put a page back once more when it has loaded: the place is held until every letter is there.
+  // Some browsers put a page back once more: the place is held until every letter is there.
   try { if (/reload|back/.test(performance.getEntriesByType('navigation')[0]?.type)) place = JSON.parse(sessionStorage.getItem(entry())); } catch { /* as above */ }
   if (place) { held = true; back(); loaded(() => document.fonts.ready.then(() => setTimeout(() => { back(); held = false; }, 120))); }
 })();

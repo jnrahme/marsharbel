@@ -77,9 +77,10 @@ test('the scene is asked for when the first picture is on the screen, and it als
   await page.waitForTimeout(1600); expect(await page.evaluate(() => document.querySelectorAll('script[src*="angel-scene"]').length), 'once').toBe(1);
 });
 
-// The free room beside him or below him is worked out in angel-scene.css, and where he stands in fit() of angel-scene.js. Here both are laid on each other.
+// The free room beside him or below him is worked out in angel-scene.css, and where he stands in fit() of angel-scene.js. Here both are laid on each other, at the end of the way.
 const WINDOWS = [[320, 568], [360, 640], [390, 664], [412, 915], [568, 320], [667, 375], [844, 390], [604, 640], [700, 600], [768, 768], [820, 1180], [725, 500], [800, 640], [883, 640], [1000, 800], [1000, 900], [1024, 768], [1180, 745], [1366, 768], [1920, 1080]];
-const laid = async (page, width, height) => { await page.setViewportSize({ width, height }); await expect.poll(async () => (await state(page)).side).toBe(width / height >= 1.25 ? 'wide' : 'tall'); await page.evaluate(() => new Promise(go => requestAnimationFrame(() => requestAnimationFrame(go)))); return onHim(page); };
+const landed = async page => { await jump(page, await way(page)); await expect(page.locator('.angel')).toHaveClass(/is-there/); await page.evaluate(() => new Promise(go => requestAnimationFrame(() => requestAnimationFrame(go)))); };
+const laid = async (page, width, height) => { await page.setViewportSize({ width, height }); await expect.poll(async () => (await state(page)).side).toBe(width / height >= 1.25 ? 'wide' : 'tall'); await landed(page); return onHim(page); };
 for (const [language, route] of Object.entries(ROUTES)) test(`${language}: the first words stand beside him or below him, never on him`, async ({ page }, info) => {
   only(info); test.setTimeout(60_000); await paper(page); await page.goto(route); await live(page); await page.evaluate(() => document.fonts.ready); const bad = [];
   for (const [width, height] of WINDOWS) { const [skin, silk] = await laid(page, width, height); if (skin > 1.2 || silk > 1.2) bad.push(`${width}x${height}: ${skin} % on his foot, ${silk} % on the silk`); }
@@ -97,7 +98,7 @@ test('they leave him free with letters of 200 % and from right to left, too', as
 test('letters that grow after the landing push the words down, not onto him', async ({ page }, info) => {
   only(info); await paper(page); await page.goto(ROUTE); await live(page); const bad = [];
   for (const [width, height] of [[320, 568], [390, 844], [768, 768], [1024, 768]]) for (const letters of ['', '150%', '200%', '']) {
-    await page.setViewportSize({ width, height }); await page.evaluate(letters => { document.documentElement.style.fontSize = letters; }, letters);
+    await page.setViewportSize({ width, height }); await page.evaluate(letters => { document.documentElement.style.fontSize = letters; }, letters); await landed(page);
     await expect.poll(async () => { const [skin, silk] = await onHim(page); return skin <= 2 && silk <= 1.5; }, { message: `${width}x${height}, letters ${letters || '100%'}`, timeout: 3000 }).toBe(true).catch(e => bad.push(e.message.split('\n')[0]));
   }
   expect(bad).toEqual([]);
@@ -363,7 +364,7 @@ test('the scene does not wait for the letters of a page: on a slow line it lives
 
 test('one missing picture never takes the journey away, and a missing first picture is no error', async ({ page }, info) => {
   only(info, 'phone'); const faults = []; page.on('pageerror', e => faults.push(e.message)); await paper(page); let refused = 0; await page.route('**/angel-earth-1200.*', r => { refused++; return r.fulfill({ status: 404, body: '' }); });
-  await page.goto(ROUTE); await live(page); await expect.poll(() => refused, 'both forms of the finer Earth were asked for').toBe(2); await page.waitForTimeout(500); expect((await state(page)).over).toBe(false); expect(await way(page)).toBeGreaterThan(1000); await jump(page, await way(page) * .5); await expect.poll(async () => (await state(page)).place).toBeCloseTo(.5, 2); await expect(view(page)).toHaveClass(/is-live/);
+  await page.goto(ROUTE); await live(page); await expect.poll(() => refused, 'both forms of the finer Earth were asked for, each twice').toBe(4); await page.waitForTimeout(500); expect(refused, 'and then no more').toBe(4); expect((await state(page)).over).toBe(false); expect(await way(page)).toBeGreaterThan(1000); await jump(page, await way(page) * .5); await expect.poll(async () => (await state(page)).place).toBeCloseTo(.5, 2); await expect(view(page)).toHaveClass(/is-live/);
   await page.route('**/angel-earth-*', r => r.fulfill({ status: 404, body: '' })); await page.goto('/404.html').catch(() => {}); await page.goto(ROUTE); await expect.poll(() => way(page), 'the prayers follow the title').toBe(0); await expect.poll(async () => await shown(page)).toEqual([expect.stringMatching(/^angel-whole-/), true]); await page.waitForTimeout(500); expect(faults).toEqual([]);
 });
 
@@ -552,8 +553,8 @@ test('the Earth does not reappear after a live scene loses its graphics context'
 test('with less motion his foot stands still, also when that is asked for midway', async ({ page }) => {
   await paper(page); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto(ROUTE); await expect.poll(() => page.evaluate(() => !!document.querySelector('.angel-view canvas').scene), { timeout: 8000 }).toBe(true); await page.waitForTimeout(500);
   expect(await page.evaluate(() => card.asked)).toBe(0); expect(await shown(page)).toEqual([expect.stringMatching(/^angel-whole-(tall|wide)\.webp$/), true]);
-  await page.emulateMedia({ reducedMotion: 'no-preference' }); await live(page); await expect.poll(() => pictures(page)).toBeGreaterThan(3);
-  await page.emulateMedia({ reducedMotion: 'reduce' }); await expect.poll(() => pictures(page)).toBe(0); const s = await state(page); expect(s.place, 'his foot is there').toBe(1); expect(await way(page), 'and no empty stretch').toBe(0); expect(s.drawing).toBe(false); expect(await page.evaluate(() => card.lost)).toBe(0);
+  await page.emulateMedia({ reducedMotion: 'no-preference' }); await live(page); await expect.poll(() => pictures(page)).toBeGreaterThan(3); await jump(page, await way(page) + 700); await page.waitForTimeout(200);
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await expect.poll(() => pictures(page)).toBe(0); expect(await page.evaluate(() => scrollY), 'the words stay before the reader').toBeCloseTo(700, -1); const s = await state(page); expect(s.place, 'his foot is there').toBe(1); expect(await way(page), 'and no empty stretch').toBe(0); expect(s.drawing).toBe(false); expect(await page.evaluate(() => card.lost)).toBe(0);
 });
 
 test('without a card, with Save-Data, with forced colours and after a lost card the still picture stays, and no word moves', async ({ browser }, info) => {
@@ -572,7 +573,7 @@ test('without a card, with Save-Data, with forced colours and after a lost card 
       await expect(view(page)).not.toHaveClass(/is-live/); await expect.poll(() => shown(page), { timeout: 8000 }).toEqual([expect.stringMatching(/^angel-whole-/), true]);
       if (over && kind !== 'none') { await expect.poll(async () => (await state(page)).over).toBe(true); expect(await pictures(page)).toBe(0); }
     };
-    if (['card', 'lost', 'save later', 'forced later'].includes(kind)) { await live(page); if (kind !== 'card') { const far = await way(page); expect(far).toBeGreaterThan(1000); await jump(page, far + 700); } } else { await expect.poll(async () => (await shown(page))[0], { timeout: 8000 }).toMatch(/^angel-whole-/); await page.waitForTimeout(400); await stays(); }
+    if (['card', 'lost', 'save later', 'forced later'].includes(kind)) { await live(page); if (kind !== 'card') { const far = await way(page); expect(far).toBeGreaterThan(1000); await jump(page, far + 700); await page.waitForTimeout(200); } } else { await expect.poll(async () => (await shown(page))[0], { timeout: 8000 }).toMatch(/^angel-whole-/); await page.waitForTimeout(400); await stays(); }
     if (kind === 'lost') await page.evaluate(() => document.querySelector('.angel-view canvas').dispatchEvent(new Event('webglcontextlost')));
     if (kind === 'save later') await page.evaluate(() => { navigator.connection.saveData = true; navigator.connection.dispatchEvent(new Event('change')); });
     if (kind === 'forced later') await page.emulateMedia({ forcedColors: 'active' });

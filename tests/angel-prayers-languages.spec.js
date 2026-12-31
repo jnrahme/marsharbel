@@ -9,7 +9,7 @@ const { bindings } = require('../locales/en/angel-prayers-master-bindings.json')
 const catalog = l => require(`../locales/${l}/angel-prayers-master-copy.json`), ENGLISH = catalog('en');
 const social = page => page.locator('meta[property="og:locale:alternate"]').evaluateAll(all => all.map(e => e.content).sort()), others = l => Object.keys(ROUTES).filter(k => k !== l).map(k => locales[k].ogLocale).sort();
 const plain = s => s.replace(/[\u2066-\u2069]/g, '').replace(/\s+/g, ' ').trim();
-const inMain = bindings.filter(b => b.kind === 'text' && b.selector.startsWith('#main-content'));
+const inMain = bindings.filter(b => b.kind === 'text' && /^#(main-content|prayers)\b/.test(b.selector)); // The first Psalm has an address of its own.
 const languages = Object.entries(ROUTES).slice(1);
 // docs/angel-prayers-sources.md says who approved each print and where it was read.
 const BIBLE = { fr: 'Bible Glaire', es: 'Torres Amat, París 1836', pt: 'Figueiredo, São Paulo, 1950', it: 'Bibbia Martini, 1835', de: 'Allioli-Arndt, 1914', pl: 'Biblia Jakuba Wujka, Warszawa 1886',
