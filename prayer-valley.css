@@ -221,7 +221,7 @@
     @media (min-width: 1088px), (min-width: 896px) and (orientation: landscape) {
       @container valley (min-width: 31em) {
         .pv-figure { container-type: inline-size; }
-        .pv-cave:not(.pv-flow-only) i::after { content: none; }
+        .pv-cave:not(.pv-flow-only) i::after { content: ""; padding: 0; }
         .pv-stage {
           --slack: calc(7.65vw - var(--sc-top, 28px) - 2px);
           --art-height: max(50vw, 56.28vw - max(0px, var(--slack)));
@@ -302,7 +302,7 @@
     .prayer-valley ~ .section .prayer-grid > .prayer-card { min-inline-size: 0; overflow-wrap: anywhere; }
     #main-content:has(> .prayer-valley) {
       #find-a-prayer { margin-inline: -8px; padding-top: 4px; }
-      #find-a-prayer h2 { font-size: 1.45rem; line-height: 1.08; &::before, &::after { content: none; } }
+      #find-a-prayer h2 { font-size: 1.45rem; line-height: 1.08; &::before, &::after { background: none; box-shadow: none; } }
       #find-a-prayer .coach-grid { margin-bottom: 6px; gap: 4px; }
       #find-a-prayer .section-sub { margin-block: 4px 6px; line-height: 1.2; font-size: .8125rem; }
       #prayer-finder-grid { margin-top: 4px; }

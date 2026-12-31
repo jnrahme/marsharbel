@@ -1236,7 +1236,9 @@ test('each extra lamp names its doorway on focus, hover and press', async ({ pag
     // A name that stands in the picture is not written a second time.
     for (const a of await page.locator(width === 390 ? '.pv-cave:not(.pv-wide-only)' : '.pv-cave:not(.pv-flow-only)').all()) {
       await a.focus();
-      expect(await a.locator('i').evaluate(e => getComputedStyle(e, '::after').content), await a.textContent()).toBe('none');
+      const [words, size] = await a.locator('i').evaluate(e => { const plate = getComputedStyle(e, '::after'); return [plate.content, parseFloat(plate.height) + parseFloat(plate.paddingTop) || 0]; });
+      expect(['none', '""'], await a.textContent()).toContain(words);
+      expect(size, await a.textContent()).toBe(0);
     }
     for (const a of await group.all()) {
       const name = (await a.locator('span').textContent()).trim(), door = a.locator('i');
@@ -1267,7 +1269,7 @@ test('the golden thread above the next title stays clear of the words under the 
       const title = document.querySelector('#find-a-prayer > h2'), bead = getComputedStyle(title, '::after'), range = document.createRange();
       range.selectNodeContents(document.querySelector('.pv-caption'));
       const top = title.getBoundingClientRect().top + parseFloat(bead.top);
-      return [bead.content === 'none' ? null : top, Math.max(...[...range.getClientRects()].map(r => r.bottom))];
+      return [bead.backgroundImage === 'none' && bead.boxShadow === 'none' ? null : top, Math.max(...[...range.getClientRects()].map(r => r.bottom))];
     });
     if (thread !== null) expect(thread - words, width + 'x' + height).toBeGreaterThan(8);
   }
