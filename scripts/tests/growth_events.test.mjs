@@ -104,6 +104,19 @@ test('form hooks are downstream of confirmed accepted responses, never home draf
   assert.equal(readFileSync('home-letter.js', 'utf8').includes("event('testimony_submit'"), false);
 });
 
+test('calendar_download names only the two listed calendar files, once per click, never for robots', () => {
+  const click = (s, href) => s.listeners.click({ target: { closest: () => ({ href }) }, button: 0 });
+  const s = setup();
+  for (const file of ['saint-charbel-22nd-2027.ics', 'saint-charbel-nine-days-2026.ics']) click(s, 'https://marsharbel.com/' + file);
+  click(s, 'https://marsharbel.com/other.ics');
+  click(s, 'https://example.com/saint-charbel-22nd-2027.ics');
+  assert.equal(s.window.MarGrowth.event('calendar_download', undefined, { file_name: 'other.ics', link_path: '/saint-charbel-22nd-2027.ics' }), false);
+  assert.equal(s.window.MarGrowth.event('calendar_download'), false);
+  assert.deepEqual(s.events(), ['saint-charbel-22nd-2027.ics', 'saint-charbel-nine-days-2026.ics'].map(file => ['calendar_download', { file_name: file, link_path: '/' + file }]));
+  const robot = setup(true);
+  click(robot, 'https://marsharbel.com/saint-charbel-22nd-2027.ics');
+  assert.equal(robot.events().length, 0);
+});
 test('outbound_shopify sends only a listed shop path, never a cart address or a query', () => {
   const s = setup();
   const send = link_path => s.window.MarGrowth.event('outbound_shopify', undefined, { link_path });
