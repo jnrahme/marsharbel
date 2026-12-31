@@ -100,6 +100,16 @@ class RosaryGeneratedExemptionTests(unittest.TestCase):
             self.assertEqual(rosary_generated_names(root), ())
 
 
+class CountedNumberTests(unittest.TestCase):
+    def test_only_a_number_equal_to_its_own_count_is_no_wording(self):
+        count = check_i18n_policy.counted_numbers
+        self.assertEqual(dict(count('<div data-count="1965">1965</div><div data-count="29680" data-suffix="+">29,680+</div>')),
+                         {'1965': 1, '29,680+': 1})
+        for wrong in ('<div data-count="3">4</div>', '<div data-count="3">3 miracles</div>', '<div data-count="1965">1,965</div>',
+                      '<div data-count="29680" data-suffix="+">29,680</div>', '<div>3</div>'):
+            self.assertFalse(count(wrong), wrong)
+
+
 class CatalogTests(unittest.TestCase):
     def test_english_monasteries_share_navigation_renderer(self):
         import re

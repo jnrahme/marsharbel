@@ -5,7 +5,8 @@ const { default: AxeBuilder } = require('@axe-core/playwright');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const { TEE, ROOT, WORDS, say, SHOP, mug, CATALOG, COLLECTIONS, picture, id, shop, visit, ready, wideScreen, only, line, card, tote, openTote, sheet, bag, goOn } = require('./helpers/shop');
+const { TEE, ROOT, WORDS, say, SHOP, mug, CATALOG, COLLECTIONS, picture, id, shop, visit, ready, wideScreen, only, line, card, tote, openTote, sheet, toPicture, bag, goOn } = require('./helpers/shop');
+const { finger, stroke } = require('./helpers/finger');
 test.use({ serviceWorkers: 'block' });
 
 /* ---- The shop itself ---- */
@@ -227,6 +228,8 @@ test('the photographs belong to the chosen size and begin with the motif', async
   await expect(photos.first()).toHaveAttribute('alt', say('sheet.photo', { name: 'Ave Maria Mug', n: 1, all: 3 }));
   await sheet(page).getByLabel('15 oz').check();
   await expect(photos.first()).toHaveAttribute('src', /15-oz-handle-on-left/);
+  await expect(sheet(page).getByLabel('15 oz')).toBeChecked();
+  await toPicture(page);
   await sheet(page).locator('.stage-modes button').click();
   await expect(photos.first()).toBeVisible();
   await sheet(page).locator('.stage-arrow.is-next').click();
@@ -450,7 +453,14 @@ test('the shop goes away while someone is choosing: nothing is lost', async ({ p
   await expect(page, 'nobody is sent to a broken checkout').toHaveURL(/#bag$/);
   await page.reload();
   await expect(bag(page).locator('.bag-line'), 'remembered on this device').toHaveCount(1);
+  const retry = bag(page).getByRole('button', { name: WORDS['trouble.again'] });
+  await expect(retry).toBeVisible();
+  await expect(bag(page).locator('.bag-price')).toBeEmpty();
+  await expect(bag(page).locator('.bag-sum')).toBeHidden();
+  await expect(page.locator('#store-checkout')).toBeDisabled();
   s.down = false;
+  await retry.click();
+  await ready(page);
   await bag(page).locator('#store-checkout').click();
   await expect(page).toHaveURL(/\/cart\/c\/1/, { timeout: 10000 });
   expect(s.bought()).toEqual({ 'jesus-saves-tote-bag': 1 });
@@ -465,7 +475,7 @@ test('without JavaScript the page says how to reach the shop, and every piece is
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(WORDS['opening.title']);
   await expect(page.locator('.strip-rooms a[href="#vespers"]')).toHaveText(WORDS['strip.adults']);
   await expect(page.locator('.strip-rooms a[href="#kids"]')).toHaveText(WORDS['strip.kids']);
-  await expect(page.locator('#kids .room-kicker')).toHaveText(WORDS['preview.kids.status']);
+  await expect(page.locator('#kids .room-kicker')).toHaveText(WORDS['clothing.kids']);
   await expect(page.locator('#store-plain')).toContainText(WORDS['all.plain']);
   await expect(page.locator('#store-plain a')).toHaveAttribute('href', `${SHOP}/collections/all`);
   await expect(page.locator('.line-look:visible')).toHaveCount(14);
@@ -680,6 +690,48 @@ test('large letters on a small phone cut no word', async ({ page }, info) => {
   expect(await cut()).toEqual([]);
 });
 
+test('the room links stay put as the header takes the tote', async ({ page }, info) => {
+  only(info, 'small-phone', 'phone', 'tablet');
+  await shop(page);
+  let release;
+  const words = new Promise(resolve => { release = resolve; });
+  await page.route('**/menu-words.js', async route => { await words; await route.continue(); });
+  const positions = () => page.locator('.strip-rooms a').evaluateAll(links => links.map(link => {
+    const { x, y } = link.getBoundingClientRect();
+    return [x, y];
+  }));
+  let before;
+  try {
+    await page.goto('/store', { waitUntil: 'domcontentloaded' });
+    // WebKit holds document.fonts.ready until the delayed script completes.
+    await page.locator('.strip-rooms a').first().evaluate(async link => {
+      const { fontWeight, fontSize, fontFamily } = getComputedStyle(link);
+      await document.fonts.load([fontWeight, fontSize, fontFamily].join(' '));
+    });
+    await expect(tote(page)).toHaveCount(0);
+    await expect(page.locator('#store-tote')).toBeHidden();
+    before = await positions();
+  } finally { release(); }
+  await expect(tote(page)).toBeVisible();
+  expect(await positions()).toEqual(before);
+});
+
+test('the strip tote works when the menu or its words never arrive', async ({ page }, info) => {
+  only(info, 'phone');
+  await shop(page);
+  for (const script of ['**/menu-words.js', '**/nav.js*']) {
+    await page.route(script, route => route.abort());
+    await page.goto('/store');
+    await ready(page);
+    await expect(tote(page)).toHaveCount(0);
+    const fallback = page.locator('#store-tote');
+    await expect(fallback).toBeVisible({ timeout: 7000 });
+    await fallback.click();
+    await expect(bag(page)).toBeVisible();
+    await page.unroute(script);
+  }
+});
+
 test('the page stands still while it loads', async ({ page }, info) => {
   only(info, 'phone', 'laptop', 'tablet');
   const s = await shop(page);
@@ -722,6 +774,7 @@ test('stills first; then the light lives, rests under a sheet, and falls back wi
   expect((await log(page, 'thing', 'light')).at(-1)[2], 'a piece stands in the light of its room').toBe(1);
   await sheet(page).getByLabel('20 oz').check();
   expect(await log(page, 'thing', 'size', '20 oz')).toHaveLength(1);
+  await toPicture(page);
   await sheet(page).getByRole('button', { name: WORDS['sheet.back'] }).click();
   expect(await log(page, 'thing', 'side', 'back')).toHaveLength(1);
   const canvas = sheet(page).locator('.stage-canvas'), entries = () => page.evaluate(() => [localStorage, sessionStorage].map(s => Object.entries(s).sort())), before = await entries();
@@ -928,6 +981,37 @@ test('one bar on the way down; on the way up the strip stands below the bar of t
   gaps.forEach((gap, i) => { expect(gap.words, `room ${i + 1}: words, then pieces`).toBeLessThan(info.project.name === 'phone' ? 60 : 110); expect(gap.next, `after room ${i + 1}`).toBeLessThan(info.project.name === 'phone' ? 110 : 180); });
 });
 
+test('no line of text shows between the returning bar and the names of the rooms over either clothing preview', async ({ page }, info) => {
+  only(info, 'phone', 'small-phone');
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  const strip = page.locator('.strip');
+  // A fixed page offset lands on the original Vespers rack. Put the actual introduction under the gap.
+  for (const id of ['clothing', 'kids']) {
+    const intro = page.locator('#' + id + ' .collection-heading p:last-child');
+    await intro.evaluate(el => scrollBy({ top: el.getBoundingClientRect().top + 118, behavior: 'instant' }));
+    for (let i = 0; i < 6; i++) { await page.waitForTimeout(80); await page.evaluate(() => scrollBy({ top: -30, behavior: 'instant' })); }
+    await expect(page.locator('html')).toHaveClass(/sc-menu-afloat/);
+    await expect(strip).toBeVisible();
+    await expect.poll(() => intro.evaluate(el => {
+      const strip = document.querySelector('.strip'), veil = getComputedStyle(strip, '::after');
+      const bar = document.querySelector('#sc-bar .nav').getBoundingClientRect(), { top, width, bottom } = strip.getBoundingClientRect();
+      const text = el.getBoundingClientRect(), [, , , alpha = 1] = veil.backgroundColor.match(/[\d.]+/g).map(Number);
+      return {
+        behind: text.top < bottom && text.bottom > bar.bottom,
+        covered: top + 4 > bar.bottom && top + parseFloat(veil.top) < bar.bottom - 4,
+        fullWidth: Math.round(parseFloat(veil.width)) === Math.round(width),
+        opaque: veil.content !== 'none' && alpha > .98
+      };
+    }), { message: id }).toEqual({ behind: true, covered: true, fullWidth: true, opaque: true });
+  }
+  await page.locator('#vespers').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+  await expect(page.locator('html')).toHaveClass(/sc-menu-afloat/);
+  await expect(strip).toBeVisible();
+  await expect.poll(() => strip.evaluate(el => getComputedStyle(el, '::after').content)).toBe('none');
+});
+
 test('the keyboard never lands under the bar or the names of the rooms', async ({ page }, info) => {
   only(info, 'phone', 'tablet', 'laptop');
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -1039,8 +1123,11 @@ test('the standard shop events carry names and prices only', async ({ page }, in
   ]);
   await bag(page).locator('.sheet-close').click();
   await sheet(page).locator('.sheet-close').click();
-  await page.locator('#store-grid').scrollIntoViewIfNeeded();
-  await expect.poll(async () => (await counted(page)).filter(([name]) => name === 'view_item_list').length, 'once, when it is seen').toBe(1);
+  /* A closing sheet brings the page back to its place a moment later, on a slow machine after our scroll. A shopper scrolls again. */
+  const lists = async () => { await page.locator('#store-grid').scrollIntoViewIfNeeded(); return (await counted(page)).filter(([name]) => name === 'view_item_list').length; };
+  await expect.poll(lists, 'once, when it is seen').toBe(1);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(150);
+  expect(await lists(), 'and not again when it is seen again').toBe(1);
   const list = (await counted(page)).find(([name]) => name === 'view_item_list')[1];
   expect(list.items).toHaveLength(14);
   expect(Object.keys(list.items[0])).toEqual(['item_name', 'price', 'quantity']);
@@ -1133,7 +1220,7 @@ test('on a small screen the printed preview address clears the no-script header'
   } finally { await page.close(); }
 });
 
-/* The lookbook is an illustrated preview, separate from garments for sale. */
+/* The stands still work when the catalog has no matching garments. */
 test('deep links stay on their heading after late styles and leave the visitor free to move', async ({ page }, info) => {
   only(info, 'phone', 'laptop');
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -1184,8 +1271,18 @@ test('the new clothing shares six designs without changing the tote', async ({ p
   await expect(image).toHaveAttribute('src', './media/store/collection/crew-charbel-front.webp');
   await expect(adult.locator('.collection-flip')).toBeHidden();
   await expect(adult.locator('select option')).toHaveCount(6);
-  const views = [];
-  page.on('request', request => { if (request.url().includes('/media/store/collection/')) views.push(request.url()); });
+  const loaded = design => expect.poll(() => adult.evaluate((e, pattern) => {
+    const rack = e.wardrobe;
+    if (!rack) return true;
+    return rack.state.items.every(([kind, key, , , , , sides]) =>
+      key === kind + '/' + pattern && sides[0] && (!['pants', 'high-neck'].includes(kind) || sides[1]));
+  }, design), { timeout: 12000 }).toBe(true);
+  await loaded('charbel');
+  const views = new Set();
+  page.on('request', request => {
+    const url = request.url();
+    if (/\/media\/store\/collection\/(denim|crew|high-neck|pants|caps)-/.test(url)) views.add(url);
+  });
   for (const [piece, side] of [['crew', 'front'], ['denim', 'back'], ['high-neck', 'back'], ['pants', 'front'], ['caps', 'front']]) {
     await adult.locator('button[data-piece="' + piece + '"]').click();
     await adult.locator('select').selectOption('still');
@@ -1198,7 +1295,11 @@ test('the new clothing shares six designs without changing the tote', async ({ p
       await expect(image).toHaveAttribute('data-view', 'front');
     }
   }
-  expect(views.length, 'changing pieces does not preload the whole collection').toBeLessThan(12);
+  await loaded('still');
+  const bytes = [...views].reduce((sum,url) => sum + fs.statSync(path.join(ROOT, new URL(url).pathname)).size, 0);
+  console.log('adult photographs', views.size, 'unique file bytes', bytes);
+  expect(views.size, 'all six adult photographs requested').toBeGreaterThanOrEqual(6);
+  expect(views.size, 'changing pieces does not preload the whole collection').toBeLessThan(12);
   await expect(adult.locator('a, form, [data-handle], [data-preview]')).toHaveCount(0);
   expect(shopState.carts.size).toBe(0);
   expect(shopState.checkouts).toBe(0);
@@ -1606,13 +1707,11 @@ test('preview handles stay off the sales floor even in a mixed Shopify result', 
   only(info, 'laptop', 'phone');
   const source = fs.readFileSync(path.join(ROOT, 'store.html'), 'utf8');
   const blocked = source.match(/data-previews="([^"]+)"/)[1].split(' ');
-  expect(new Set(blocked).size).toBe(50);
+  expect(new Set(blocked).size).toBe(32); // Six retired joggers, and 26 pieces that are sold in a later release.
   const retired = blocked.filter(h => h.endsWith('-embroidered-joggers'));
   expect(retired).toHaveLength(6);
-  for (const h of retired) expect(blocked).toContain(h.replace('-embroidered-joggers', '-mens-printed-joggers'));
-  expect(blocked).toContain('i-am-with-you-always-baby-one-piece');
   const extra = [...blocked, 'ms-art-ic-01-christ', 'ms-candle-mary'].map(handle => [handle, handle, { 'S / White': 49 }, ['MS-design-tone_white-front.png', 'MS-design-tone_white-back.png'], ['vespers']]);
-  const store = await shop(page, { rows: [...extra, ...CATALOG], page: 13 });
+  const store = await shop(page, { rows: [...extra, ...CATALOG], page: 13, held: true });
   store.collections = [...COLLECTIONS, ['vespers', 'Vespers']];
   const errors = await visit(page, '/store#' + blocked[0]);
   await ready(page);
@@ -1735,8 +1834,12 @@ test('what a visitor downloads stays small', async ({}, info) => {
   expect(size('store-tote.js'), 'the tote itself, and until March 2027 one more for windows that still have the version before').toBeLessThanOrEqual(5.25 * 1024);
   expect(size('store.css')).toBeLessThanOrEqual(12 * 1024);
   expect(size('store-candles.css')).toBeLessThanOrEqual(3 * 1024);
-  expect(size('store-collection.css')).toBeLessThanOrEqual(3 * 1024);
-  expect(size('store-collection.js')).toBeLessThanOrEqual(3 * 1024);
+  expect(size('store-collection.css')).toBeLessThanOrEqual(3.4 * 1024);
+  expect(size('store-collection.js'), 'two more KiB for both live panels, clothing filters, photos and structured data').toBeLessThanOrEqual(5 * 1024);
+  expect(size('store-live.css'), 'fetched with the live clothes').toBeLessThanOrEqual(2 * 1024);
+  expect(size('store-wardrobe.js'), 'two whole scenes, fetched only when the clothes come near').toBeLessThanOrEqual(30 * 1024);
+  const pictures = ['room', 'garden'].flatMap(dir => fs.readdirSync(path.join(ROOT, 'media/store', dir)).map(f => path.join(ROOT, 'media/store', dir, f)));
+  expect(pictures.reduce((bytes, file) => bytes + fs.statSync(file).size, 0)).toBeLessThanOrEqual(450 * 1024);
   expect(size('store-rail.css')).toBeLessThanOrEqual(4 * 1024);
   expect(size('store-rail.js')).toBeLessThanOrEqual(6 * 1024);
   expect(size('store-rack.js'), 'fetched only when the clothes come near').toBeLessThanOrEqual(13 * 1024);
@@ -2044,4 +2147,335 @@ test('Vespers browses both faces and sold-out colors without enabling checkout',
   await page.locator('dialog[open] label').filter({ hasText: 'Navy Blazer' }).click();
   await expect(page.locator('dialog[open] img[src*="navy_blazer"]')).toHaveCount(2);
   await expect(page.locator('dialog[open] .buy-add')).toBeDisabled();
+});
+
+/* ---- The live clothes (store-wardrobe.js). A stand-in keeps the book of what the drawing is told; the drawing itself needs a graphics card. */
+const liveBook = page => page.addInitScript(() => {
+  window.told = {};
+  const stand = (canvas, { garden, count, line, onReady, onLost, onPaint }) => {
+    const name = garden ? 'kids' : 'clothing', book = window.told[name] = { count, wear: {}, faces: {}, lose: onLost, calls: 0, at: 0 }, section = document.getElementById(name);
+    setTimeout(onReady, 30);
+    let last = 0;
+    requestAnimationFrame(function picture(t) { // It asks for the place of the line in every picture, and writes down whatever would stand beside a wrong name.
+      const gap = last ? Math.min(.05, (t - last) / 1000) : .016; last = t;
+      if (book.seen && gap > 0) {
+        const before = book.at, near = i => garden ? (Math.round(i) % count + count) % count : Math.min(count - 1, Math.max(0, Math.round(i)));
+        book.at = line(gap, false);
+        if (!window.touching) book.step = Math.max(book.step || 0, Math.abs(book.at - before));
+        const img = section.querySelector('.collection-stage img').dataset, named = garden ? [...section.querySelector('select').options].findIndex(o => o.value === img.pattern) : [...section.querySelectorAll('.collection-pieces button')].findIndex(b => b.dataset.piece === img.piece);
+        onPaint();
+        if (near(book.at) !== named && !section.classList.contains('is-changing')) (book.wrong ||= []).push([book.at, named]);
+      }
+      requestAnimationFrame(picture);
+    });
+    if (!window.touching) for (const [k, v] of [['pointerdown', true], ['pointerup', false], ['touchend', false]]) addEventListener(k, () => { window.touching = v; }, true);
+    return {
+      get front() { const w = book.wear[book.chosen] || [, '', []]; return { key: w[1], sides: w[2], stands: true, aligned: true }; }, fill(i, img, key) { if (img && book.wear[i]?.[1] === key) book.wear[i][2][1] = true; }, missing(keys) { book.missing = keys; },
+      size(box, frame, words, pace) { Object.assign(book, { box, frame, words, pace }); }, wear(i, kind, photos, { key, twirl }) { book.calls++; book.wear[i] = [kind, key, photos.map((p, j) => !!p || (book.wear[i]?.[1] === key && book.wear[i][2][j])), twirl]; },
+      choose(i) { book.chosen = i; }, face(i, back) { book.faces[i] = back; }, near(z) { book.near = z; }, look(on) { book.seen = on; }, push() { book.pushed = true; }, touch() {}, wake() {}, paint() {}, destroy() {}
+    };
+  };
+  Object.defineProperty(window, 'scWardrobe', { get: () => stand, set() {} });
+});
+const book = (page, name) => page.evaluate(n => { const b = window.told[n]; return b && JSON.parse(JSON.stringify(b)); }, name);
+
+// Reviewed against the designs, including the two medals, small wordmarks and six jogger models.
+// Keep this independent of the renderer and the page builder. Review replacements before updating a pin.
+test('the live clothes match all 76 reviewed photographs by piece, design and side', async ({}, info) => {
+  only(info, 'laptop');
+  const { createHash } = require('node:crypto'), dir = path.join(ROOT, 'media/store/collection');
+  const photos = {
+    'baby-always-back': '289b611cd49d3c5e853809e5921e9defd93aad1349a93af2e9eb334928415df9',
+    'baby-always-front': 'cf140386515bfd41c2bf2fed26dc409116d8335787c6cd9b504d64b52fb7820f',
+    'baby-charbel-back': '1c031066cf82923c145b6d271f5e17939431b7b6ef3811f6daaef78fe09bf734',
+    'baby-charbel-front': '8231bd3f186e7b7d5fe134c6e7cc9a10ad50418351a10a769ed05bfade14ade4',
+    'baby-found-back': '590cbfe6860e857ffaa237923f7f15ccd48f98ffe6769646f4eb30843d656ed5',
+    'baby-found-front': '49bc2d503949c7f4d3954decb0f36b9ab1d6fa129764185ed8d7400bbf65a2e8',
+    'baby-iron-back': '195bd345a3ef16cf97db59afa599c342e963022190a93e1cc594afd3c7b50417',
+    'baby-iron-front': 'a83121b02fb5e7634734d1ce5aa164b21062b3ad564b4a9b8cf97a8829e4a0a9',
+    'baby-love-back': '8d2f469660efaecd3a521ebae546cc2c8f096e1d154be37ee1fa20e372979e56',
+    'baby-love-front': 'ccb93325bf8cb5e65852d3d5a297b3c7734ec1f8c8ed5894f5fccca9b4d6bab9',
+    'baby-michael-back': 'bf01deb0ee558f4931ce2e8f51a31f2c73dea8fbb65c0eed24d6dacefd6d413f',
+    'baby-michael-front': 'a394eb9a7d2ca03aff1814950a63eed6b48567c768d622cddd04d8cd7be3d631',
+    'baby-still-back': '00e6fb56b950902bbfb0e577976da0721140e324ab87b91bce5afd89f79e3a50',
+    'baby-still-front': 'a9ce90e8190fb2b287f1882cecc99a0996beaa27258ae23e5c92b077a3444a5d',
+    'caps-charbel-front': '400f97889702b6551f3928078a823733a216da48fdc42bcc7c957c41dcc1af85',
+    'caps-crown-front': '0f35c26370f3579721bf5c0d734da7f03f1670ca9b417730e833ba1bfbc297b2',
+    'caps-found-front': '222772a2200a3ea2400c7902a4e6a2cc58a05e8ae5767075e77ab83e2ecac624',
+    'caps-iron-front': '5854ac1bb91009ee1836f9d1b91f4d0a8043027c62aeda778a35fa3cdc4f1b3e',
+    'caps-michael-front': 'f7535e8835d78ab53f334eadce63f4f3ebf029e24c7d43290b7caf6d688e9d19',
+    'caps-still-front': 'a9baad54478d2fb248efb3651f830987f5e90ded9cee1fd39936433bbda1c251',
+    'crew-charbel-front': 'ce05a028524e244bab1e585c76ea261020b9352fd22a5bc2d6176808e2bafcde',
+    'crew-crown-front': '96316c681de8282caffc96078d9edc46a1121d533127b00cb89ceaa301bf19dc',
+    'crew-found-front': '3b68486e4fd37b3d434bd4c7c2746a888f72ee91d7848861ee2fdea32659cc0b',
+    'crew-iron-front': '9c2a66dac496c89383364544526f1800914a4a7be9ffce434b4debbba879275c',
+    'crew-michael-front': '016dcce39752065191eba1bb77e9b74ff677204f4daa3577fead4df555315700',
+    'crew-still-front': '42b594840d25f5e310a30691c0ddb621a0c49cbc42ed2726e572c411f13d6ed1',
+    'denim-charbel-back': 'b6c41bdfa91aab08c4f3fb08408c14d6bcc8179ef74e0e156858a54cfcb2e55d',
+    'denim-crown-back': 'b14346d08fe0dc3592a8d7a7970826cf5a0594bf1b38b5cad2b39d71c48646fb',
+    'denim-found-back': 'dde0cb852c7b528b0a181eeca24fb9ead5c14cd93da9288720e0f3b08b9fc099',
+    'denim-iron-back': 'b7ed5a511d206c5ced53c05684ec9ed286143fe6bae9ab44b80c3150c202508e',
+    'denim-michael-back': 'fe42956c2993ede355ca06e7f12770cda4823f8e301096a2adb8eded8d3a7450',
+    'denim-still-back': 'e642e5157776eb418953ce9094b9c202c945d9202e03a0cf4354fab575e61b16',
+    'high-neck-charbel-back': '6bb4bb10a4636a54865e20ea8401c5d4d9be6f25e8524d9ad85021a768342fbe',
+    'high-neck-charbel-front': 'a7355d71dbbdfc7b0ac55668a755040d0e613e34cb6bd2181d689b532f70f4df',
+    'high-neck-crown-back': '16c18e5f1edaf6916942a6a63102ff8d1e76c96ec49b0faab66da09382bc9794',
+    'high-neck-crown-front': '0df6b1159e179f8c61eb0228ff882094e491eeb6751efb69e874eac206eb1b55',
+    'high-neck-found-back': '85f5750b495f5ae8df44bab18a52e00fa43364e20e10194e8ef95a346b774584',
+    'high-neck-found-front': 'cae0b079063ff2c4a3cab0baf453b35ed8c00922a5b49fb02e6e2648382fa334',
+    'high-neck-iron-back': '833c2a6b36c9e9652781588daa5c767350a93277c34bd68173688ec5f4d1995c',
+    'high-neck-iron-front': 'dd4ba86d22407ac820aded5aa527e2f5b545b2fb8bf08f02fcfca51c92c5ff1f',
+    'high-neck-michael-back': 'aefda0ee60b0636fdd9be95a48f361cfa7c1c4ac2cb2a0ac06aa24e1026f96aa',
+    'high-neck-michael-front': '241ec631a012149f2fcf243d1839634d8425fb78ee79b44118f56e779b6b5e6d',
+    'high-neck-still-back': '428ac97dc3c1f6c5ff7a2b4c16b1ca97fd35e7b73e47475f9efbdc92c62efadf',
+    'high-neck-still-front': '2862636635c8c81bb3750e21d7b83c200415534d970e3f8b25ce7606490feea6',
+    'pants-charbel-back': 'b112c54937f0a9c9184c2551e78ee40644696442446ab2e21b22298d110797c9',
+    'pants-charbel-front': '1c5cc9f08cc811a2823911905759d7b2b77616d07050a37280efc07fdd7429ca',
+    'pants-charbel-model': '1f8b11fade55b937b1bf819959940e091988cadf1156baf0baedda2170e67607',
+    'pants-crown-back': '64b0fd5a501b5d4651ef79661b34d83055826ad1ce4e96bfa141b5306917bac6',
+    'pants-crown-front': '7e525a002d7b4eb56addcc9f5d96ebec2df969594f3213a542bb7f18f52399b2',
+    'pants-crown-model': '1fd6676197b17d88222537c559f7cce18ba5f0347776354cfd18aaf91e17acd6',
+    'pants-found-back': 'd9df7087c7d01da063c535b3f247fb788c501245f811a10e7009a0961d05adf5',
+    'pants-found-front': '4f44866648a547b611a2473a75f9a1e2dd531c78671c2bbe7cca5cc5a336f44a',
+    'pants-found-model': '3583cf2c19d64a4b107df3382ec2cdcbf98882a2b969465a957d91136283e2f3',
+    'pants-iron-back': '015beeec37b18df1ef4719c29139b1b493ae1846c1b827cf435ee55c3690d8e4',
+    'pants-iron-front': '8d52a424e22783d3cbf0d8d14083b2b21c5e0c8871d342b74c7fbc3b8b39daa3',
+    'pants-iron-model': 'fbff89e02500a39ef8747f49b3775ffb5ac78f434c435b288e117a4b03418331',
+    'pants-michael-back': 'ad3fb88e50a336e2f655127b472b43f5071d768c5204ed35fe91db2ec79714cd',
+    'pants-michael-front': 'b28040df7a3e978bc48fef43d14a7a7633ae62aad0ce0776b1bd94d0d3bce6a3',
+    'pants-michael-model': '75257d2479a39a828247d8e653c62f3c07869db21b16d22ceba6c3680d36c285',
+    'pants-still-back': 'a8c8a0c84384d7f83b26d4d8a63c22b5374e4a9095f305605bfc3c32e93da3a5',
+    'pants-still-front': 'cd901216988dcfef4a76ec34ea999cb2b54469534e7090c531fa0e23c03e2dd5',
+    'pants-still-model': '74290a1f1113ee12c967c6c0397f1de811fc174513d9d3c1e70f33b6e93877fc',
+    'toddler-always-back': '5cd6a1eada749b3ddec588e8c0e4de305ba6217df2d0e7e3fec8cbd83ad2bc26',
+    'toddler-always-front': '6e3d5aa89283240e18338a22e75be0a7b21af98c1b4c344ec889b6d352876bb0',
+    'toddler-charbel-back': '911ae67bdcf628f0d256173ad6eb834b1f6961f844f92f3d6e8f6e92bce088ca',
+    'toddler-charbel-front': 'a81175d746bdaf3f8234b75f2587a52bba56a932bf207ee8b35bb0d975d11ffa',
+    'toddler-found-back': '5454c0b039435d062967f9968bae5b919973a8b7d7fb92aa9ea7b556b118bd8d',
+    'toddler-found-front': 'a9930b2206bedde4291eee00babb875b2ce9a1e1bb5e5500e2d93d3fd17aa8d0',
+    'toddler-iron-back': 'e6274e26fd7e0f99f63c5efff1fc46698c929dd6a0a445427610ef816b0987bf',
+    'toddler-iron-front': '42ef1878a6dd35b672b38a62c2706ec574202ab78e5a41e35554dab7357a3db0',
+    'toddler-love-back': '333e5e9b5575dcc638e28724436a7d2698350c1d78f4500cd884b93177818c64',
+    'toddler-love-front': 'f766f718fbbaeb2d95093c78ccaff01bc0c57629d8d431898f3d802ff4bc8c9f',
+    'toddler-michael-back': 'a90eb14ca3c402deab17d7dd5c51e6c5f3df3c7eb9f5e162e4b9847d5e23c598',
+    'toddler-michael-front': '8cd2edf471fa1bff193c488c457e95479fadce23aae0957ec304c9f9429fe0b5',
+    'toddler-still-back': 'e1bb23dc8db3eb94a80e2249db629cc1b656a939c596e2e75613998c915192d1',
+    'toddler-still-front': 'fcf1da792b6f500e27ba3cae8e6db1ca4b57c3a185bc3dd4ed034327e13b4314',
+  };
+  const files = fs.readdirSync(dir).filter(f => f.endsWith('.webp')).sort();
+  expect(files).toHaveLength(76);
+  expect(files).toEqual(Object.keys(photos).map(key => key + '.webp').sort());
+  const html = fs.readFileSync(path.join(ROOT, 'store.html'), 'utf8');
+  const views = [...html.matchAll(/<img data-piece="([^"]+)" data-pattern="([^"]+)" data-view="([^"]+)" src="([^"]+)"/g)];
+  expect(views.map(([, piece, design, side]) => [piece, design, side].join('-')).sort()).toEqual(Object.keys(photos).sort());
+  for (const [, piece, design, side, src] of views) {
+    const key = [piece, design, side].join('-');
+    expect(src).toBe('./media/store/collection/' + key + '.webp');
+    expect(createHash('sha256').update(fs.readFileSync(path.join(ROOT, src))).digest('hex'), key).toBe(photos[key]);
+  }
+});
+
+test('the live clothes wear what the page has chosen, side for side', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await liveBook(page);
+  await shop(page);
+  const errors = await visit(page, '/store#clothing');
+  const adult = page.locator('#clothing'), pieces = ['denim', 'crew', 'high-neck', 'pants', 'caps'];
+  await expect(adult).toHaveClass(/is-live/);
+  await expect.poll(async () => Object.keys((await book(page, 'clothing'))?.wear || {}).length).toBe(5);
+  for (const [i, kind] of pieces.entries()) expect((await book(page, 'clothing')).wear[i].slice(0, 2)).toEqual([kind, kind + '/charbel']);
+  // Only a garment that has two printed views can show the other side; the rest never gets an invented one.
+  expect((await book(page, 'clothing')).wear[0][2]).toEqual([true, false]);
+  await expect.poll(async () => (await book(page, 'clothing')).wear[2][2], 'its other side follows when there is time').toEqual([true, true]);
+  await adult.locator('button[data-piece="high-neck"]').click();
+  await expect.poll(async () => (await book(page, 'clothing')).chosen).toBe(2);
+  await adult.getByRole('button', { name: WORDS['preview.front'] }).click();
+  await expect.poll(async () => (await book(page, 'clothing')).faces[2]).toBe(true);
+  await adult.locator('select').selectOption('iron');
+  await expect.poll(async () => Object.values((await book(page, 'clothing')).wear).map(w => w[1])).toEqual(pieces.map(kind => kind + '/iron'));
+  await adult.locator('.collection-zoom').click();
+  await expect(adult.locator('.collection-zoom')).toBeFocused();
+  await expect.poll(async () => !!(await book(page, 'clothing')).near).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect.poll(async () => (await book(page, 'clothing')).near).toBe(0);
+  // The picture on a model is a photograph and is shown as one.
+  await adult.locator('button[data-piece="pants"]').click();
+  await adult.getByRole('button', { name: WORDS['preview.model'] }).click();
+  await expect(adult).toHaveClass(/is-photo/);
+  await expect(adult.locator('.collection-stage img')).toHaveCSS('opacity', '1');
+  await adult.getByRole('button', { name: WORDS['preview.back'] }).click();
+  await expect(adult).not.toHaveClass(/is-photo/);
+  await expect(adult.locator('.collection-stage img')).toHaveAttribute('alt', /./);
+  await page.locator('#kids').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+  const kids = page.locator('#kids'), designs = await kids.locator('select option').evaluateAll(all => all.map(o => o.value));
+  await expect.poll(async () => Object.values((await book(page, 'kids'))?.wear || {}).map(w => w[1])).toEqual(designs.map(d => 'baby/' + d));
+  await kids.locator('button[data-piece="toddler"]').click();
+  await expect.poll(async () => Object.values((await book(page, 'kids')).wear).map(w => w[1])).toEqual(designs.map(d => 'toddler/' + d));
+  await kids.locator('select').selectOption('found');
+  await expect.poll(async () => (await book(page, 'kids')).chosen).toBe(designs.indexOf('found'));
+  expect(errors).toEqual([]);
+});
+
+test('a hand on the live clothes: the line stays under it, a tap turns the piece, and the page still scrolls', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  test.setTimeout(90000); // Ten ways of the line, each to its rest. A busy computer needs its time for them.
+  const touch = info.project.name === 'phone', live = { timeout: 20000 };
+  await liveBook(page);
+  await shop(page);
+  await visit(page, '/store#clothing');
+  const adult = page.locator('#clothing'), kids = page.locator('#kids'), pressed = piece => expect(adult.locator('button[data-piece="' + piece + '"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(adult).toHaveClass(/is-live/, live);
+  const track = adult.locator('.collection-track');
+  await expect(track, 'sideways it lends its momentum, up and down it scrolls the page').toHaveCSS('touch-action', 'manipulation');
+  await expect(track).toHaveAttribute('aria-hidden', 'true');
+  await expect(track).toHaveAttribute('tabindex', '-1');
+  const at = async name => (await book(page, name)).at, rests = (name, place) => expect.poll(() => at(name), { message: name + ' comes to rest', timeout: 15000 }).toBe(place);
+  const middle = async section => {
+    await section.locator('.collection-stage').evaluate(el => { const r = el.getBoundingClientRect(); scrollBy({ top: r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' }); });
+    const r = await section.locator('.collection-stage').boundingBox();
+    return [r.x + r.width / 2, r.y + r.height * .45];
+  };
+  // The hand comes down, goes sideways, and says where the line stands before it lets go.
+  async function pull([x, y], way) {
+    const from = [x - way / 2, y], to = [x + way / 2, y], read = async () => { const b = await book(page, name); return [b.at, b.pace]; }, name = pull.on, [start] = await read();
+    let up;
+    if (touch) up = await finger(page, stroke(from, to, 420), { hold: 160, lift: false });
+    else {
+      await page.mouse.move(...from); await page.mouse.down();
+      for (let i = 1; i <= 24; i++) await page.mouse.move(from[0] + way * i / 24, y);
+      await page.waitForTimeout(160); up = () => page.mouse.up();
+    }
+    const [place, pace] = await read();
+    await up();
+    return { gone: (place - start) * pace, pace, place };
+  }
+  pull.on = 'clothing';
+  let spot = await middle(adult);
+  await rests('clothing', 0);
+  let { pace } = await book(page, 'clothing');
+  const first = await pull(spot, -.8 * pace);
+  expect(Math.abs(first.gone - Math.round(.8 * pace)), 'the hanger is still under the hand').toBeLessThanOrEqual(3);
+  await pressed('crew');
+  await rests('clothing', 1);
+  await pull(spot, .8 * pace);
+  await rests('clothing', 0);
+  const end = await pull(spot, .9 * pace);
+  expect(end.place, 'the end of the rail gives way a little').toBeLessThan(-.05);
+  expect(end.place).toBeGreaterThan(-.5);
+  await rests('clothing', 0);
+  await pressed('denim');
+  // A tap beside the middle brings that piece, a tap in the middle turns it.
+  const tap = (x, y) => touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y);
+  await tap(spot[0] + pace, spot[1]);
+  await pressed('crew');
+  await rests('clothing', 1);
+  await adult.locator('button[data-piece="high-neck"]').click();
+  await rests('clothing', 2);
+  spot = await middle(adult);
+  const photo = adult.locator('.collection-stage img');
+  await expect(photo).toHaveAttribute('data-view', 'back');
+  await tap(...spot);
+  await expect(photo).toHaveAttribute('data-view', 'front');
+  if (touch) { // That finger scrolls the page.
+    const y = await page.evaluate(() => scrollY);
+    await finger(page, stroke([spot[0], spot[1] + 60], [spot[0] + 14, spot[1] - 140], 260));
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(y + 120);
+    expect(await at('clothing')).toBe(2);
+    await pressed('high-neck');
+  }
+  // The washing line goes round in both directions.
+  pull.on = 'kids';
+  await kids.evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+  await expect(kids).toHaveClass(/is-live/, live);
+  spot = await middle(kids);
+  await rests('kids', 0);
+  ({ pace } = await book(page, 'kids'));
+  const designs = await kids.locator('select option').evaluateAll(all => all.map(o => o.value));
+  await pull(spot, .8 * pace);
+  await rests('kids', -1);
+  await expect(kids.locator('select')).toHaveValue(designs.at(-1));
+  for (const place of [0, 1]) { await pull(spot, -.8 * pace); await rests('kids', place); }
+  await expect(kids.locator('select')).toHaveValue(designs[1]);
+  for (const name of ['clothing', 'kids']) expect((await book(page, name)).wrong, name + ': a name beside the wrong piece').toBeUndefined();
+});
+
+test('who catches the live clothes on their way to a named piece chooses with the hand', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  test.setTimeout(60000);
+  await liveBook(page);
+  await shop(page);
+  await visit(page, '/store#clothing');
+  const adult = page.locator('#clothing');
+  await expect(adult).toHaveClass(/is-live/, { timeout: 20000 });
+  await expect.poll(async () => (await book(page, 'clothing')).at, { timeout: 15000 }).toBe(0);
+  // The name asks for the cap, four places away. The hand comes in on the way, holds the line and lets go: counted in pictures, not in milliseconds.
+  const seen = await page.evaluate(() => new Promise(done => {
+    const section = document.querySelector('#clothing'), track = section.querySelector('.collection-track'), pieces = [...section.querySelectorAll('.collection-pieces button')], line = window.told.clothing, r = track.getBoundingClientRect(), log = [];
+    const send = (type, dx) => (type === 'pointerdown' ? track : window).dispatchEvent(new PointerEvent(type, { pointerId: 9, pointerType: 'mouse', isPrimary: true, button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, clientX: r.left + r.width / 2 + dx, clientY: r.top + r.height * .4 }));
+    let n = 0;
+    pieces[4].click();
+    requestAnimationFrame(function look() {
+      if (n || line.at > 1.3) n++;
+      if (n === 1) send('pointerdown', 0);
+      else if (n > 1 && n < 12) send('pointermove', n * 3);
+      else if (n === 30) send('pointerup', 33);
+      if (n > 13) log.push([line.at, pieces.findIndex(b => b.getAttribute('aria-pressed') === 'true'), section.classList.contains('is-changing'), n < 30]);
+      if (n < 75) requestAnimationFrame(look); else done(log);
+    });
+  }));
+  for (const [at, named, waits, held] of seen) {
+    if (held) expect([named, waits], 'held at ' + at).toEqual([Math.round(at), false]);
+    else expect(waits || named === Math.round(at), 'after the hand, at ' + at + ' named ' + named).toBe(true);
+  }
+  expect((await book(page, 'clothing')).wrong, 'a name beside the wrong piece').toBeUndefined();
+});
+
+test('the live clothes never lie over the words, and the stage keeps its size when they come', async ({ page }, info) => {
+  await liveBook(page);
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  const place = () => page.evaluate(() => ['clothing', 'kids'].map(id => { const r = document.querySelector('#' + id + ' .collection-stage').getBoundingClientRect(); return [r.width, r.height].map(Math.round); }));
+  const before = await place();
+  for (const id of ['clothing', 'kids']) {
+    await page.locator('#' + id).evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+    await expect(page.locator('#' + id)).toHaveClass(/is-live/);
+    const { words, box, frame } = await book(page, id), told = await page.evaluate(id => {
+      const r = document.querySelector('#' + id).getBoundingClientRect(), of = s => { const b = document.querySelector('#' + id + ' ' + s).getBoundingClientRect(); return { left: b.left - r.left, right: b.right - r.left, bottom: b.bottom - r.top }; };
+      return { head: of('.collection-heading'), pick: of('.collection-choices'), side: innerWidth > 860 };
+    }, id);
+    expect(frame.w).toBeGreaterThan(200);
+    expect(box.width).toBe(await page.evaluate(() => document.documentElement.clientWidth));
+    if (!told.side) expect(words.top).toBeGreaterThanOrEqual(told.head.bottom - 17);
+    else if (id === 'kids') expect(words.right).toBeLessThanOrEqual(told.pick.left + 15);
+    else expect(words.left).toBeGreaterThanOrEqual(Math.max(told.pick.right, told.head.right) - 15);
+  }
+  expect(await place()).toEqual(before);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('when the drawing is lost, saved or impossible, the photographs are simply there', async ({ page, browser, baseURL }, info) => {
+  only(info, 'phone', 'laptop');
+  await liveBook(page);
+  await shop(page);
+  await visit(page, '/store#clothing');
+  const adult = page.locator('#clothing'), photo = adult.locator('.collection-stage img');
+  await expect(adult).toHaveClass(/is-live/);
+  await page.evaluate(() => window.told.clothing.lose());
+  await expect(adult).not.toHaveClass(/is-live/);
+  await expect(adult.locator('canvas')).toHaveCount(0);
+  await expect(photo).toHaveCSS('opacity', '1');
+  await adult.locator('button[data-piece="crew"]').click();
+  await expect(photo).toHaveAttribute('src', './media/store/collection/crew-charbel-front.webp');
+  // Somebody who saves data never downloads the drawing.
+  const context = await browser.newContext({ baseURL, serviceWorkers: 'block' }), other = await context.newPage(), asked = [];
+  await other.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true, addEventListener() {} } }));
+  other.on('request', r => { if (/store-(wardrobe|live)|garden/.test(r.url())) asked.push(r.url()); });
+  await shop(other);
+  await visit(other, '/store#kids');
+  await expect(other.locator('#kids .collection-stage img')).toBeVisible();
+  await other.waitForTimeout(500);
+  expect(asked).toEqual([]);
+  await expect(other.locator('canvas.collection-live')).toHaveCount(0);
+  await context.close();
 });

@@ -47,6 +47,7 @@
     return piece.pictures.filter(url => url.includes(tag));
   };
   function photographs(piece, variant) {
+    if (piece.garment) return piece.garment(variant);
     if (variant.picks.Color) return window.storeColors(piece, variant.picks.Color);
     const mine = sizes(variant).map(sign), others = piece.variants.flatMap(v => sizes(v).map(sign)).filter(s => !mine.includes(s));
     const order = url => (/handle-on-left/.test(url) ? 0 : /-(wo)?man-/.test(url) ? 2 : 1), fit = piece.pictures.filter(url => !others.some(s => url.includes(`-${s}-`)));
@@ -72,7 +73,7 @@
     page: $('.line-look', el).getAttribute('href'), shows: el.dataset.shows, shot: `/media/store/shots/${el.dataset.handle}.webp`, variants: [], pictures: [], options: []
   }]));
   let pieces = new Map(), collections = [], chosen = '', failed = false;
-  const pieceOf = handle => pieces.get(handle) || (art || !pieces.size) && known.get(handle), handlesOf = name => collections.find(c => c.handle === name)?.handles;
+  const pieceOf = handle => failed && pieces.get(handle)?.garment ? null : pieces.get(handle) || (art || !pieces.size) && known.get(handle), handlesOf = name => collections.find(c => c.handle === name)?.handles;
 
   async function ask(query, variables = {}) {
     for (let round = 0; ; round++) {
@@ -96,13 +97,13 @@
     collections(first: 30) { nodes { handle title products(first: 100) { nodes { handle } } } }
     products(first: 100, after: $after, query: "-tag:marsharbel-art") {
       pageInfo { hasNextPage endCursor }
-      nodes { handle title onlineStoreUrl availableForSale images(first: 40) { nodes { url } } variants(first: 100) { nodes { id sku availableForSale price { amount currencyCode } selectedOptions { name value } } } }
+      nodes { handle title onlineStoreUrl availableForSale images(first: 40) { nodes { url } } variants(first: 100) { nodes { id sku availableForSale image { url } price { amount currencyCode } selectedOptions { name value } } } }
     }
   }`;
   const codes = new Map(), identified = v => !!v.id && codes.get(v.sku) === v.id;
   const amount = m => (/^\d{1,9}(\.\d\d?0*)?$/.test(m?.amount) ? +m.amount : NaN);
   const option = v => ({
-    id: v.id, sku: v.sku, open: v.availableForSale === true && identified(v) && amount(v.price) >= 0, price: amount(v.price), currency: v.price?.currencyCode,
+    id: v.id, sku: v.sku, image: v.image?.url, open: v.availableForSale === true && identified(v) && amount(v.price) >= 0, price: amount(v.price), currency: v.price?.currencyCode,
     picks: Object.fromEntries(v.selectedOptions.filter(o => o.value !== 'Default Title').map(o => [o.name, o.value]))
   });
   function read(product) {
@@ -122,24 +123,23 @@
   const count = window.storeCount || (() => {});
   const counted = (piece, variant, quantity = 1) => ({ name: piece.name, price: variant.price, currency: variant.currency, quantity });
 
-  /* The tote itself is store-tote.js. Here it is shown. Every press on the checkout asks for a new cart of just these lines and compares. */
   const ORDER = `mutation($input: CartInput) { change: cartCreate(input: $input) { cart { id checkoutUrl cost { subtotalAmount { amount currencyCode } } lines(first: 250) { pageInfo { hasNextPage } nodes { quantity merchandise { ... on ProductVariant { id sku availableForSale price { amount currencyCode } selectedOptions { name value } product { handle } } } } } } userErrors { message } } }`;
   const kept = window.storeTote, choice = kept.choice, full = l => [l.name, l.size].filter(Boolean).join(', '), cents = n => Math.round(n * 100);
-  const bare = at => at.split('?')[0]; // A cart's name, and its address, without the key.
+  const bare = at => at.split('?')[0];
   let attempt = 0, strange = false;
-  const seen = () => kept.lines().filter(l => l.quantity); // The tote as it stands there now.
+  const seen = () => kept.lines().filter(l => l.quantity);
   const mark = () => JSON.stringify(seen().map(l => [l.key, l.name, l.size, l.price, l.cost, l.currency, l.quantity, l.asks && kept.named(l)]).sort());
-  function load() { // As another window may have left it.
-    check(); // The shop is no other window.
+  function load() {
+    check();
     const before = mark();
     kept.load();
     check();
-    if (bag.open && before !== mark()) strange = true; // He was looking at another one.
+    if (bag.open && before !== mark()) strange = true;
   }
-  function check(anew) { // Against the catalog.
+  function check(anew) {
     if (pieces.size && !failed) kept.lines().filter(l => anew || !l.heard).forEach(l => { const p = pieces.get(l.handle); kept.hear(l.key, p?.open && p.variants.find(v => v.id === l.id), undefined, anew); });
   }
-  function news() { // What he has not seen yet, in words. Nothing, when he may go on.
+  function news() {
     const all = kept.lines().filter(l => l.asks), text = all.filter(l => l.quantity < l.wanted).map(l => say(l.quantity ? 'trouble.fewer' : 'trouble.gone', { name: full(l), n: l.quantity }));
     if (seen().length && (all.length || strange)) text.push(grid?.dataset.review);
     return text.join(' ');
@@ -150,20 +150,20 @@
     if (grid) open(); // What he has seen here may be old.
   }
   const halt = () => { attempt++; checkout.classList.remove('is-done'); };
-  function own(act) { // What he changes himself, on the tote as it is now.
+  function own(act) {
     load();
     act();
     halt();
     draw();
   }
-  async function settle() { // A paid order takes its pieces out of the tote, whichever window began it.
+  async function settle() { // What is paid leaves the tote.
     const ids = kept.open();
     if (!ids.length) return;
     const all = await ask(`query StoreCart(${ids.map((_, n) => `$c${n}: ID!`)}) { ${ids.map((_, n) => `c${n}: cart(id: $c${n}) { id }`)} }`, Object.fromEntries(ids.map((id, n) => ['c' + n, id])));
     const done = ids.filter((_, n) => all['c' + n] === null);
-    if (ids.some((id, n) => !done.includes(id) && bare(all['c' + n].id) !== bare(id))) throw all; // Only a plain no means gone, only its own number still there.
+    if (ids.some((id, n) => !done.includes(id) && bare(all['c' + n].id) !== bare(id))) throw all; // Only a plain no means gone.
     if (!done.length) return;
-    load(); // What other windows did meanwhile is strange to him; what he paid is not.
+    load(); // Other windows are strange to him, what he paid is not.
     kept.paid(done);
     draw();
   }
@@ -177,10 +177,14 @@
     if (!n) return;
     window.storeGlide?.(from, sheet.open ? sheet : document.body, sheet.open ? $('.buy-tote') : tote(), calm.matches);
     count('add_to_cart', [counted(piece, variant, n)]);
-    own(() => { kept.take(key, now); kept.hear(key, variant); kept.add(one, n); }); // What the shop refused does not come back with a new choice.
+    own(() => { kept.take(key, now); kept.hear(key, variant); kept.add(one, n); }); // What was refused does not come back.
   }
 
   const bag = $('#store-bag'), sheet = $('#store-piece'), list = $('.bag-lines', bag), checkout = $('.bag-checkout', bag);
+  const sum = $('.bag-sum', bag), pending = make('div', 'bag-ships');
+  pending.role = 'status';
+  sum.before(pending);
+  let priced = false;
   function draw() {
     const all = seen(), n = all.reduce((sum, l) => sum + l.quantity, 0), foot = $('.bag-foot', bag), held = bag.contains(document.activeElement);
     $$('[data-tote]').forEach(el => {
@@ -194,7 +198,7 @@
     const shown = new Map($$('.bag-line', list).map(el => [el.dataset.id, el]));
     all.forEach(l => {
       let el = shown.get(l.key);
-      if (el && el.dataset.choice !== looks(l)) { // Keeps the focus.
+      if (el && el.dataset.choice !== looks(l)) {
         const at = $$('button', el).indexOf(document.activeElement), fresh = row(l);
         el.replaceWith(fresh);
         el = fresh;
@@ -204,21 +208,23 @@
       shown.delete(l.key);
       const output = $('output', el), less = $('[data-step="-1"]', el), more = $('[data-step="1"]', el), most = l.quantity >= l.most;
       if (output.textContent !== String(l.quantity)) output.textContent = l.quantity;
-      if (l.quantity < 2 && less.matches(':focus')) more.focus(); // A button that goes to sleep hands the focus on.
+      if (l.quantity < 2 && less.matches(':focus')) more.focus();
       if (most && more.matches(':focus')) less.focus();
       less.disabled = l.quantity < 2;
       more.disabled = most;
-      $('.bag-price', el).textContent = money(l.cost / 100, l.currency);
+      $('.bag-price', el).textContent = priced ? money(l.cost / 100, l.currency) : '';
       if (!el.isConnected) list.append(el);
     });
     shown.forEach(el => el.remove());
-    if (n) $('.bag-sum strong', bag).textContent = all.every(l => l.currency === all[0].currency) ? money(all.reduce((sum, l) => sum + l.cost, 0) / 100, all[0].currency) : '';
+    sum.hidden = !priced;
+    if (!priced) pending.replaceChildren(failed ? saying(grid.dataset.unpriced, open) : grid.dataset.checking);
+    if (priced && n) $('strong', sum).textContent = all.every(l => l.currency === all[0].currency) ? money(all.reduce((sum, l) => sum + l.cost, 0) / 100, all[0].currency) : '';
     const lost = held && (!bag.contains(document.activeElement) || !n && foot.contains(document.activeElement));
     $('.bag-empty', bag).hidden = !!n;
     $('.bag-made', bag).hidden = foot.hidden = !n;
     $('.bag-unsafe', bag).hidden = !n || kept.safe();
-    if (lost) next().focus(); // What had the focus is gone.
-    if (told) { // Until all has found its place.
+    if (lost) next().focus();
+    if (told) {
       const eye = new ResizeObserver(inSight);
       for (const el of $('.bag-trouble', bag).parentNode.children) eye.observe(el);
       setTimeout(() => eye.disconnect(), 600);
@@ -241,14 +247,14 @@
     $('.quiet', el).addEventListener('click', () => takeOut(l.key, el));
     return el;
   }
-  function lookFirst() { // Until the visitor has seen what changed and said so, nothing goes to the checkout.
-    const text = news(), some = seen().length, box = $('.bag-trouble', bag), old = $('.is-review', box), shown = text + !some;
-    checkout.setAttribute('aria-disabled', String(!!text && !!some));
-    if (old?.dataset.shown === shown) return; // Not said twice; the focus stays.
+  function lookFirst() { // Nothing goes to the checkout before the visitor has agreed.
+    const text = priced && news(), some = seen().length, box = $('.bag-trouble', bag), old = $('.is-review', box), shown = text + !some;
+    checkout.setAttribute('aria-disabled', String(!priced || !!text && !!some));
+    if (old?.dataset.shown === shown) return; // Not said twice.
     const held = old?.contains(document.activeElement);
     old?.remove();
     if (!text) return held && checkout.focus();
-    const born = Date.now(), el = saying(text, () => { // A second tap of the same finger has read nothing.
+    const born = Date.now(), el = saying(text, () => { // A second tap has read nothing.
       load();
       if (there === mark() && Date.now() - born > 500) agree();
       draw();
@@ -259,11 +265,11 @@
     $('button', el).textContent = say('tote.reviewed');
     box.replaceChildren(el);
     if (held) (look() || $('h2', bag)).focus();
-    if (!bag.open && some) note(text); // An empty tote tells it when it is opened.
+    if (!bag.open && some) note(text);
     return true;
   }
   const look = () => $('.is-review button', bag), next = () => look() || (seen().length ? checkout : $('.bag-browse', bag));
-  let pressed = '', there = '', lifted = 0; // What was in sight when a finger or a key went down, and then at the click.
+  let pressed = '', there = '', lifted = 0; // In sight at the press, then at the click.
   function takeOut(key, el) {
     load();
     const l = seen().find(l => l.key === key), out = part('.bag-out');
@@ -272,7 +278,7 @@
     let gone;
     $('span', out).textContent = text;
     $('button', out).addEventListener('click', () => {
-      const same = $$('.bag-line', list).find(x => x.dataset.id === key), again = same || row(l); // Another window may have brought it back.
+      const same = $$('.bag-line', list).find(x => x.dataset.id === key), again = same || row(l);
       if (same) out.remove(); else out.replaceWith(again);
       $('.quiet', again).focus();
       own(() => kept.back(gone));
@@ -381,7 +387,7 @@
     $$('.room').forEach(room => {
       const box = $('.lines', room);
       $$('.is-new', box).forEach(el => el.remove());
-      (handlesOf(room.dataset.collection) || []).filter(h => !known.has(h)).forEach(h => {
+      (handlesOf(room.dataset.collection) || []).filter(h => !known.has(h) && !pieces.get(h).garment).forEach(h => {
         const el = lines[0].cloneNode(true);
         el.classList.add('is-new');
         el.hidden = false;
@@ -438,6 +444,7 @@
     const shut = $('#store-shut');
     $('#store-plain').hidden = shut.hidden = true;
     grid.hidden = failed = false;
+    if (!priced && bag.open) draw();
     grid.setAttribute('aria-busy', 'true');
     grid.replaceChildren(...Array.from({ length: 8 }, () => part('.is-waiting')));
     tell(say('all.wait'), $('#store-found'));
@@ -455,11 +462,13 @@
       }
       const before = pieces, at = [...known.keys()], order = p => (p.open ? 0 : 1e6) + (at.includes(p.handle) ? at.indexOf(p.handle) : 1e3);
       pieces = new Map(all.filter(p => p.variants.nodes.length && !preview(p.handle)).map(read).sort((a, b) => order(a) - order(b)).map(p => [p.handle, p]));
-      before.forEach((old, handle) => { // What was chosen stays chosen, also when it has sold out since.
+      if (!pieces.size) throw all;
+      before.forEach((old, handle) => { // A choice stays, also when it has sold out.
         const piece = pieces.get(handle), { picks } = old.last || first(old);
         if (piece) piece.last = piece.variants.find(v => Object.keys({ ...picks, ...v.picks }).every(k => v.picks[k] === picks[k])) || { picks };
       });
       collections = data.collections.nodes.filter(c => !/^(frontpage|home-gifts)$/.test(c.handle)).map(c => ({ ...c, handles: c.products.nodes.map(p => p.handle).filter(h => pieces.has(h)) })).filter(c => c.handles.length);
+      window.storeCollection?.(pieces, collections, money, go);
       window.storeRail?.((handlesOf('vespers') || []).map(h => pieces.get(h)), cdn);
       cards.clear();
       drawLists();
@@ -468,10 +477,14 @@
       names();
       load();
       check(true);
-      draw(); // The lines of the tote get their photographs.
+      priced = true;
+      pending.remove();
+      draw();
       watch([grid], {}, (el, on) => { if (on) listed(); });
     } catch {
       failed = true;
+      if (!priced && bag.open) draw();
+      window.storeCollection?.();
       grid.hidden = true;
       grid.replaceChildren();
       $('#store-shut').hidden = false;
@@ -682,7 +695,7 @@
     if (!again) {
       still.onerror = () => { still.removeAttribute('src'); piece.shot = ''; modes(); if (!held) mode('photos'); };
       if (piece.shot) still.src = piece.shot; else still.removeAttribute('src');
-      $('.sheet-scroll', sheet).scrollTop = 0;
+      scroll.scrollTop = 0;
     }
     $('.piece-picks', sheet).replaceChildren(...picks(piece, variant, next => {
       hold.variant = next;
@@ -710,18 +723,29 @@
     showModel(piece);
     if (live && variant.id) count('view_item', [counted(piece, variant)]);
   }
-  const title = $('.piece-with-title', sheet);
+  const title = $('.piece-with-title', sheet), scroll = $('.sheet-scroll', sheet), bar = buy.parentNode;
   function clear() {
+    if (!sheet.open) return;
+    const height = bar.offsetHeight, end = height * 3 > sheet.clientHeight;
+    if (end !== (bar.parentNode === scroll)) {
+      if (end) scroll.append(bar); else $('.piece-many', sheet).after(bar);
+    }
+    scroll.style.setProperty('--buy', end || !height ? '0px' : height + 8 + 'px');
     const { style } = title;
     style.marginTop = '';
-    const more = buy.parentNode.offsetTop - title.offsetTop;
+    if (end) return;
+    const more = bar.offsetTop - title.offsetTop;
     if (more > 0 && more < title.nextElementSibling.offsetHeight + 40) style.marginTop = `${more + 48}px`;
   }
-  new ResizeObserver(() => requestAnimationFrame(clear)).observe($('.sheet-words', sheet));
+  const layout = new ResizeObserver(() => requestAnimationFrame(clear));
+  for (const el of [scroll, bar, title.parentNode]) layout.observe(el);
+  scroll.addEventListener('focusin', ({ target }) => {
+    if (target.closest('.piece-picks,.piece-many')) target.scrollIntoView({ block: 'nearest' });
+  });
   buy.onclick = () => place(hold.piece, hold.variant, hold.quantity, buy);
   counter(sheet, by => { hold.quantity = within(hold.quantity + by, 1, 20); showSize(); });
   function turned(name) {
-    stage.classList.add('is-known'); // The hint has done its work.
+    stage.classList.add('is-known');
     press(sides, b => b.dataset.side === name);
   }
   stage.addEventListener('click', e => {
@@ -739,13 +763,18 @@
     } catch {}
   });
 
-  let opener = null;
-  const now = () => (bag.open ? 'bag' : sheet.open ? sheet.dataset.handle : '');
-  function go(name) {
+  let from = {}, due;
+  const here = () => from.hash === location.hash, stay = () => { if (here()) scrollTo({ top: from.y, behavior: 'instant' }); };
+  function home() {
+    stay();
+    (here() && from.el.isConnected && from.el !== document.body ? from.el : tote()).focus({ preventScroll: true });
+  }
+  const up = d => d.matches('[open]:not(.is-leaving)'), now = () => (up(bag) ? 'bag' : up(sheet) ? sheet.dataset.handle : '');
+  function go(name, el = document.activeElement) {
     if (name === now()) return;
-    if (!now()) opener = document.activeElement;
+    if (!now()) from = { el, y: scrollY, hash: location.hash };
     if (!name) { if (history.state?.store) history.back(); else plain(); return; }
-    if (sheet.open && name !== 'bag') history.replaceState(history.state, '', `#${name}`); else history.pushState({ store: (history.state?.store || 0) + 1 }, '', `#${name}`);
+    if (up(sheet) && name !== 'bag') history.replaceState(history.state, '', `#${name}`); else history.pushState({ store: (history.state?.store || 0) + 1 }, '', `#${name}`);
     route();
   }
   function plain() { history.replaceState(null, '', location.pathname + location.search); route(); }
@@ -755,10 +784,10 @@
     if ((art || name !== 'bag') && !pieceOf(name)) name = '';
     if (name === now()) { if (fresh && sheet.open) showPiece(name, true); return; }
     const next = name === 'bag' ? bag : name ? sheet : null;
-    art?.change(name);
+    if (art?.change(name)) from.y = undefined;
     note('');
     [sheet, bag].forEach(d => { if (d.open && d !== next) shut(d, !next); });
-    if (!next) return;
+    if (!next) return requestAnimationFrame(stay);
     next.classList.remove('is-leaving');
     load();
     if (!next.open) next.showModal();
@@ -779,14 +808,21 @@
       dialog.classList.remove('is-leaving');
       dialog.close();
       if (dialog === sheet) { dropModel(); hold = null; }
-      if (last) (opener?.isConnected && opener !== document.body ? opener : tote()).focus({ preventScroll: true });
+      if (last) { home(); due = calm.matches; }
     };
     dialog.classList.add('is-leaving');
     if (dialog === bag) halt();
     if (last) { root.classList.remove('store-open'); alive().forEach(one => one.play()); }
     if (calm.matches || !last) end(); else setTimeout(end, 200);
   }
-  ['popstate', 'hashchange'].forEach(type => addEventListener(type, () => route()));
+  ['popstate', 'hashchange'].forEach(type => addEventListener(type, () => {
+    const was = now();
+    route();
+    if (was) return;
+    if (now()) from = history.state?.store ? from : {}; // Forward finds the opener again.
+    else if (due && here() && [document.body, from.el].includes(document.activeElement)) home(); // Chrome has moved both once more.
+    due = false;
+  }));
   [sheet, bag].forEach(dialog => {
     dialog.addEventListener('cancel', e => { e.preventDefault(); go(''); });
     dialog.addEventListener('click', e => { if (e.target === dialog || e.target.closest('.sheet-close')) go(''); });
@@ -802,10 +838,10 @@
     }
     if (e.metaKey || e.ctrlKey || e.shiftKey || name !== 'bag' && !pieceOf(name)) return;
     e.preventDefault();
-    go(name);
+    go(name, e.target.closest('a,button') || undefined);
   });
   $('.bag-browse', bag).addEventListener('click', () => {
-    const back = history.state?.store, there = () => { plain(); setTimeout(() => $('#everything').scrollIntoView(), 220); };
+    const back = history.state?.store, there = () => { plain(); setTimeout(() => { $('#all-title').focus({ preventScroll: true }); $('#everything').scrollIntoView(); }, 220); };
     if (back) { addEventListener('popstate', there, { once: true }); history.go(-back); } else there();
   });
   for (const type of ['pointerdown', 'keydown']) bag.addEventListener(type, e => {
@@ -818,14 +854,14 @@
   checkout.addEventListener('click', async e => {
     e.preventDefault();
     e.stopPropagation();
-    if (art || checkout.matches('.is-done')) return;
+    if (art || !priced || checkout.matches('.is-done')) return;
     load();
     const asked = mark();
     if (there !== asked) strange = true; // The tote changed under the finger.
-    if (news() || !seen().length) { draw(); next().focus(); return; } // Another window may have emptied it.
+    if (news() || !seen().length) { draw(); next().focus(); return; }
     trouble('');
     checkout.classList.add('is-done');
-    const mine = ++attempt, still = () => { load(); return mine === attempt && bag.open && !bag.matches('.is-leaving') && mark() === asked && !news(); };
+    const mine = ++attempt, still = () => { load(); return mine === attempt && up(bag) && mark() === asked && !news(); };
     let message = grid.dataset.review;
     try {
       if (loading) await loading;
@@ -841,7 +877,7 @@
           else all.forEach(l => { if (cart || lost(l)) kept.hear(l.key, line(l) && option(line(l).merchandise), line(l)?.quantity < l.quantity ? line(l).quantity : 99, true); });
           if (message !== grid.dataset.code && !news() && nodes.length === all.length && cart.lines.pageInfo?.hasNextPage === false && nodes.every(({ quantity, merchandise: v }) => all.some(l => l.id === v.id && l.quantity === quantity && l.handle === v.product.handle)) &&
             amount(total) >= 0 && cents(amount(total)) <= sum && all.every(l => l.currency === total.currencyCode) && /^gid:\/\/shopify\/Cart\/./.test(cart.id) && bare(cart.checkoutUrl) === bare(cart.id).replace('gid://shopify/Cart', shop + '/cart/c')) { // Its own address, in our shop.
-            await settle(); // Last of all: was one of them paid meanwhile, in another window?
+            await settle(); // Paid meanwhile?
             if (still()) {
               count('begin_checkout', all);
               kept.begin(cart.id);
@@ -871,7 +907,7 @@
   addEventListener('pagehide', halt);
   addEventListener('pageshow', e => { if (e.persisted) { load(); draw(); settle().catch(() => {}); } });
   let soon = 0;
-  addEventListener('storage', e => { // Another window changed the tote.
+  addEventListener('storage', e => {
     if (e.key && !/^(cartId|store(Piece|Order|Tote|Checkout))/.test(e.key)) return;
     kept.forget(e.key, e.newValue, e.oldValue);
     clearTimeout(soon);
