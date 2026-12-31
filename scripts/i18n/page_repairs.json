@@ -59,6 +59,42 @@
     "description.young-charbel": "jako młodym Charbelem i ojcem"
    }
   },
+  "saint-charbel-chaplet": {
+   "notes": [
+    [
+     "<a href=\"https://battlebeads.com/stchar.html\"",
+     "<a href=\"https://web.archive.org/web/20251208110522/https://battlebeads.com/stchar.html\""
+    ]
+   ]
+  },
+  "feedback": {
+   "words": {
+    "category.suggestion": "A suggestion - something to add or change",
+    "category.bug": "Something is broken or wrong",
+    "category.question": "A question about the faith or the site",
+    "category.praise": "A word of encouragement",
+    "category.other": "Something else"
+   }
+  },
+  "lebanese-mountain-prayers": {
+   "words": {
+    "description": "with labeled translations. Excerpt; full text coming.",
+    "excerpt": "Excerpt - full text coming.",
+    "lines": "Only the confirmed lines are published below. A few lines of the source recording are still being transcribed and checked, and we do not guess at missing words. When the full text is verified, this page will be completed and this note removed.",
+    "second-line": "My Lord and my God, I stand in awe of You. The one who fears You was afraid; the one who does not fear You was afraid. (Literal wording; the intended dialectal meaning needs review.)"
+   }
+  },
+  "gallery": {
+   "words": {
+    "code.sepiaPortrait": "user-link-3.jpg"
+   }
+  },
+  "powerful-secret-prayers": {
+   "words": {
+    "intro": "The Lebanese mountain prayers are published as an excerpt while the transcription is completed.",
+    "excerpt": "Published as an excerpt while the full text is transcribed; we do not guess at missing lines."
+   }
+  },
   "ar/22nd-of-the-month": {
    "menuLinks": {
     "/ar/stories": "/stories"
@@ -82,6 +118,7 @@
   },
   "ar/biography": {
    "menu": {
+    "header.prayer-library": "مكتبة الصلوات",
     "header.gallery": "Gallery"
    },
    "menuLinks": {
@@ -125,6 +162,14 @@
    },
    "steps": {
     "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/gallery": {
+   "words": {
+    "code.sepiaPortrait": "⁨user-link-3.jpg⁩"
+   },
+   "steps": {
+    "/ar/encyclopedia": "/saint-charbel-encyclopedia"
    }
   },
   "ar/glorious-ascension": {
@@ -258,14 +303,19 @@
    }
   },
   "ar/lebanese-mountain-prayers": {
-   "menuLinks": {
-    "/ar/stories": "/stories"
-   },
    "words": {
     "description": "مع ترجمات موسومة. مقتطف؛ النص الكامل قادم.",
     "excerpt": "مقتطف - النص الكامل قادم.",
     "lines": "تُنشر أدناه الأسطر المؤكَّدة فقط. لا تزال بضعة أسطر من التسجيل الأصلي قيد التفريغ والتحقق، ونحن لا نخمّن الكلمات الناقصة. وحين يكتمل النص موثَّقًا، تُستكمل هذه الصفحة ويُرفع هذا التنويه."
    },
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/litany-of-saint-charbel": {
    "steps": {
     "/ar/prayer-library": "/prayer-library"
    }
@@ -431,15 +481,15 @@
    }
   },
   "ar/powerful-secret-prayers": {
+   "words": {
+    "intro": "صلوات الجبل نُنشر كمقتطف إلى أن يكتمل التفريغ.",
+    "excerpt": "تُنشر كمقتطف ريثما يُفرَّغ النص كاملًا؛ فنحن لا نخمّن الأسطر الناقصة."
+   },
    "menuLinks": {
     "/ar/stories": "/stories"
    },
    "steps": {
     "/ar/prayer-library": "/prayer-library"
-   },
-   "words": {
-    "intro": "صلوات الجبل نُنشر كمقتطف إلى أن يكتمل التفريغ.",
-    "excerpt": "تُنشر كمقتطف ريثما يُفرَّغ النص كاملًا؛ فنحن لا نخمّن الأسطر الناقصة."
    }
   },
   "ar/prayers": {
@@ -586,6 +636,51 @@
     "/ar/stories": "/stories"
    }
   },
+  "ar/saint-charbel-prayer-for-a-miracle": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-addiction": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-anxiety": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-depression": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-family": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-healing": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-pregnancy": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-students": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-the-sick": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
   "ar/sorrowful-agony-garden": {
    "menuLinks": {
     "/ar/stories": "/stories"
@@ -659,6 +754,11 @@
     "/ar/prayer-library": "/prayer-library"
    }
   },
+  "ar/testimonies": {
+   "steps": {
+    "/ar/miracles/": "/miracles/"
+   }
+  },
   "ar/travel": {
    "menu": {
     "header.bekaa-kafra": "بقاع كفرا",
@@ -698,8 +798,14 @@
     ]
    }
   },
+  "ar/voice-testimony": {
+   "steps": {
+    "/ar/miracles/": "/miracles/"
+   }
+  },
   "de/annaya-tour": {
    "menu": {
+    "header.prayer-library": "Gebetssammlung",
     "header.media": "Media",
     "header.music": "Music"
    },
@@ -717,6 +823,7 @@
   },
   "de/bekaa-kafra": {
    "menu": {
+    "header.prayer-library": "Gebetssammlung",
     "header.media": "Media",
     "header.music": "Music"
    },
@@ -726,6 +833,7 @@
   },
   "de/biografie": {
    "menu": {
+    "header.prayer-library": "Gebetssammlung",
     "header.gallery": "Gallery"
    },
    "menuLinks": {
@@ -756,6 +864,7 @@
   },
   "de/bkerke-maronite-patriarchate": {
    "menu": {
+    "header.prayer-library": "Gebetssammlung",
     "header.media": "Media",
     "header.music": "Music"
    },
@@ -765,6 +874,7 @@
   },
   "de/cedars-of-god-lebanon": {
    "menu": {
+    "header.prayer-library": "Gebetssammlung",
     "header.media": "Media",
     "header.music": "Music"
    },
@@ -784,6 +894,9 @@
    }
   },
   "de/gedenktag": {
+   "menu": {
+    "header.prayer-library": "Gebetssammlung"
+   },
    "menuLinks": {
     "/de/stories": "/stories"
    },
@@ -1086,6 +1199,7 @@
   },
   "de/our-lady-of-lebanon-harissa": {
    "menu": {
+    "header.prayer-library": "Gebetssammlung",
     "header.media": "Media",
     "header.music": "Music"
    },
@@ -1150,6 +1264,7 @@
   },
   "de/qadisha-valley": {
    "menu": {
+    "header.prayer-library": "Gebetssammlung",
     "header.media": "Media",
     "header.music": "Music"
    },
@@ -1159,6 +1274,7 @@
   },
   "de/qannoubine-monastery": {
    "menu": {
+    "header.prayer-library": "Gebetssammlung",
     "header.media": "Media",
     "header.music": "Music"
    },
@@ -1168,6 +1284,7 @@
   },
   "de/qozhaya-monastery": {
    "menu": {
+    "header.prayer-library": "Gebetssammlung",
     "header.media": "Media",
     "header.music": "Music"
    },
@@ -1182,6 +1299,7 @@
   },
   "de/saint-charbel-hermitage": {
    "menu": {
+    "header.prayer-library": "Gebetssammlung",
     "header.media": "Media",
     "header.music": "Music"
    },
@@ -1191,6 +1309,7 @@
   },
   "de/saint-charbel-places-lebanon": {
    "menu": {
+    "header.prayer-library": "Gebetssammlung",
     "header.media": "Media",
     "header.music": "Music"
    },
@@ -1200,6 +1319,7 @@
   },
   "de/saint-charbel-trail": {
    "menu": {
+    "header.prayer-library": "Gebetssammlung",
     "header.media": "Media",
     "header.music": "Music"
    },
@@ -1274,6 +1394,7 @@
   },
   "de/travel": {
    "menu": {
+    "header.prayer-library": "Gebetssammlung",
     "header.media": "Media",
     "header.music": "Music"
    },
@@ -1878,14 +1999,14 @@
    }
   },
   "fr/lebanese-mountain-prayers": {
-   "menuLinks": {
-    "/fr/stories": "/stories"
-   },
    "words": {
     "description": "avec traductions étiquetées. Extrait ; texte intégral à venir.",
     "excerpt": "Extrait - texte intégral à venir.",
     "lines": "Seules les lignes confirmées sont publiées ci-dessous. Quelques lignes de l'enregistrement source sont encore en cours de transcription et de vérification, et nous ne devinons pas les mots manquants. Quand le texte intégral sera vérifié, cette page sera complétée et cette note retirée.",
     "second-line": "Mon Seigneur et mon Dieu, je Te crains. Fais craindre celui qui Te craint, et fais craindre celui qui ne Te craint pas."
+   },
+   "menuLinks": {
+    "/fr/stories": "/stories"
    }
   },
   "fr/luminous-baptism": {
@@ -2047,12 +2168,12 @@
    }
   },
   "fr/powerful-secret-prayers": {
-   "menuLinks": {
-    "/fr/stories": "/stories"
-   },
    "words": {
     "intro": "Les prières de la montagne sont publiées en extrait jusqu’à la fin de la transcription.",
     "excerpt": "Publiées en extrait pendant la transcription du texte intégral ; nous ne devinons pas les lignes manquantes."
+   },
+   "menuLinks": {
+    "/fr/stories": "/stories"
    }
   },
   "fr/prieres": {
@@ -2494,6 +2615,9 @@
   },
   "it/preghiere": {
    "headline": "Saint Charbel Prayer Library",
+   "menu": {
+    "header.prayer-library": "Raccolta di preghiere"
+   },
    "menuLinks": {
     "/it/stories": "/stories"
    }
@@ -2570,6 +2694,7 @@
   },
   "it/travel": {
    "menu": {
+    "header.prayer-library": "Raccolta di preghiere",
     "header.music": "Music"
    },
    "menuLinks": {
@@ -3087,6 +3212,7 @@
     "harissa": "Matka Boża Libanu w Harissie"
    },
    "menu": {
+    "header.prayer-library": "Zbiór modlitw",
     "header.visiting-annaya": "Zwiedzanie Annaya",
     "header.bekaa-kafra": "Bekaa Kafra",
     "header.qadisha-valley": "Dolina Qadisha",
@@ -3541,6 +3667,9 @@
    }
   },
   "ru/annaya-tour": {
+   "menu": {
+    "header.prayer-library": "Сборник молитв"
+   },
    "menuLinks": {
     "/ru/stories": "/stories"
    }
@@ -3574,6 +3703,9 @@
    }
   },
   "ru/bekaa-kafra": {
+   "menu": {
+    "header.prayer-library": "Сборник молитв"
+   },
    "menuLinks": {
     "/ru/stories": "/stories"
    }
@@ -3598,6 +3730,7 @@
     ]
    ],
    "menu": {
+    "header.prayer-library": "Сборник молитв",
     "header.gallery": "Gallery"
    },
    "menuLinks": {
@@ -3627,17 +3760,26 @@
    }
   },
   "ru/bkerke-maronite-patriarchate": {
+   "menu": {
+    "header.prayer-library": "Сборник молитв"
+   },
    "menuLinks": {
     "/ru/stories": "/stories"
    }
   },
   "ru/cedars-of-god-lebanon": {
+   "menu": {
+    "header.prayer-library": "Сборник молитв"
+   },
    "menuLinks": {
     "/ru/stories": "/stories"
    }
   },
   "ru/molitvy": {
    "headline": "Saint Charbel Prayer Library",
+   "menu": {
+    "header.prayer-library": "Сборник молитв"
+   },
    "menuLinks": {
     "/ru/stories": "/stories"
    }
@@ -3648,6 +3790,9 @@
    }
   },
   "ru/our-lady-of-lebanon-harissa": {
+   "menu": {
+    "header.prayer-library": "Сборник молитв"
+   },
    "menuLinks": {
     "/ru/stories": "/stories"
    }
@@ -3708,36 +3853,57 @@
    }
   },
   "ru/qadisha-valley": {
+   "menu": {
+    "header.prayer-library": "Сборник молитв"
+   },
    "menuLinks": {
     "/ru/stories": "/stories"
    }
   },
   "ru/qannoubine-monastery": {
+   "menu": {
+    "header.prayer-library": "Сборник молитв"
+   },
    "menuLinks": {
     "/ru/stories": "/stories"
    }
   },
   "ru/qozhaya-monastery": {
+   "menu": {
+    "header.prayer-library": "Сборник молитв"
+   },
    "menuLinks": {
     "/ru/stories": "/stories"
    }
   },
   "ru/saint-charbel-hermitage": {
+   "menu": {
+    "header.prayer-library": "Сборник молитв"
+   },
    "menuLinks": {
     "/ru/stories": "/stories"
    }
   },
   "ru/saint-charbel-places-lebanon": {
+   "menu": {
+    "header.prayer-library": "Сборник молитв"
+   },
    "menuLinks": {
     "/ru/stories": "/stories"
    }
   },
   "ru/saint-charbel-trail": {
+   "menu": {
+    "header.prayer-library": "Сборник молитв"
+   },
    "menuLinks": {
     "/ru/stories": "/stories"
    }
   },
   "ru/travel": {
+   "menu": {
+    "header.prayer-library": "Сборник молитв"
+   },
    "menuLinks": {
     "/ru/stories": "/stories"
    }
@@ -3782,8 +3948,14 @@
     ]
    }
   },
+  "zh-Hans/pilgrimage": {
+   "steps": {
+    "/zh-Hans/travel": "/travel"
+   }
+  },
   "zh-Hans/saint-charbel-places-lebanon": {
    "menu": {
+    "header.prayer-library": "祈祷文库",
     "header.gallery": "Gallery"
    },
    "menuLinks": {
@@ -3801,115 +3973,6 @@
       0
      ]
     ]
-   }
-  },
-  "saint-charbel-chaplet": {
-   "notes": [
-    [
-     "<a href=\"https://battlebeads.com/stchar.html\"",
-     "<a href=\"https://web.archive.org/web/20251208110522/https://battlebeads.com/stchar.html\""
-    ]
-   ]
-  },
-  "feedback": {
-   "words": {
-    "category.suggestion": "A suggestion - something to add or change",
-    "category.bug": "Something is broken or wrong",
-    "category.question": "A question about the faith or the site",
-    "category.praise": "A word of encouragement",
-    "category.other": "Something else"
-   }
-  },
-  "lebanese-mountain-prayers": {
-   "words": {
-    "description": "with labeled translations. Excerpt; full text coming.",
-    "excerpt": "Excerpt - full text coming.",
-    "lines": "Only the confirmed lines are published below. A few lines of the source recording are still being transcribed and checked, and we do not guess at missing words. When the full text is verified, this page will be completed and this note removed.",
-    "second-line": "My Lord and my God, I stand in awe of You. The one who fears You was afraid; the one who does not fear You was afraid. (Literal wording; the intended dialectal meaning needs review.)"
-   }
-  },
-  "gallery": {
-   "words": {
-    "code.sepiaPortrait": "user-link-3.jpg"
-   }
-  },
-  "ar/gallery": {
-   "words": {
-    "code.sepiaPortrait": "⁨user-link-3.jpg⁩"
-   },
-   "steps": {
-    "/ar/encyclopedia": "/saint-charbel-encyclopedia"
-   }
-  },
-  "ar/litany-of-saint-charbel": {
-   "steps": {
-    "/ar/prayer-library": "/prayer-library"
-   }
-  },
-  "ar/saint-charbel-prayer-for-a-miracle": {
-   "steps": {
-    "/ar/prayer-library": "/prayer-library"
-   }
-  },
-  "ar/saint-charbel-prayer-for-addiction": {
-   "steps": {
-    "/ar/prayer-library": "/prayer-library"
-   }
-  },
-  "ar/saint-charbel-prayer-for-anxiety": {
-   "steps": {
-    "/ar/prayer-library": "/prayer-library"
-   }
-  },
-  "ar/saint-charbel-prayer-for-depression": {
-   "steps": {
-    "/ar/prayer-library": "/prayer-library"
-   }
-  },
-  "ar/saint-charbel-prayer-for-family": {
-   "steps": {
-    "/ar/prayer-library": "/prayer-library"
-   }
-  },
-  "ar/saint-charbel-prayer-for-healing": {
-   "steps": {
-    "/ar/prayer-library": "/prayer-library"
-   }
-  },
-  "ar/saint-charbel-prayer-for-pregnancy": {
-   "steps": {
-    "/ar/prayer-library": "/prayer-library"
-   }
-  },
-  "ar/saint-charbel-prayer-for-students": {
-   "steps": {
-    "/ar/prayer-library": "/prayer-library"
-   }
-  },
-  "ar/saint-charbel-prayer-for-the-sick": {
-   "steps": {
-    "/ar/prayer-library": "/prayer-library"
-   }
-  },
-  "ar/testimonies": {
-   "steps": {
-    "/ar/miracles/": "/miracles/"
-   }
-  },
-  "ar/voice-testimony": {
-   "steps": {
-    "/ar/miracles/": "/miracles/"
-   }
-  },
-  "zh-Hans/pilgrimage": {
-   "steps": {
-    "/zh-Hans/travel": "/travel"
-   }
-  },
-  "powerful-secret-prayers": {
-   "words": {
-    "intro": "The Lebanese mountain prayers are published as an excerpt while the transcription is completed.",
-    "excerpt": "Published as an excerpt while the full text is transcribed; we do not guess at missing lines."
    }
   }
  }

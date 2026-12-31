@@ -776,3 +776,14 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - A mock set on one page does not cover a second tab. Put shop mocks on the browser context, so that no test can reach the real shop.
 - A new folder of public pages is invisible to the checks until `public_html_files` in `scripts/i18n/catalog.py` names it, and `apply_seo_tags.py` gives its pages the default picture unless it knows them. Run the SEO check and the tagger as soon as the first page exists.
 - Every new public page needs all required languages or an English-only release that Joey has approved and that is on record in `locales/english-first-saint-books.json`. That `/store` is English does not cover new pages below it. Ask before building, and never write the approval yourself.
+
+## 2026-12-30 — Ways to pages that nobody found
+
+- Two of the most beautiful pages were finished, correct and linked, and the owner could not find them: one card among twenty-three was the only link to one of them. A page is not ready until a stranger reaches it from the homepage with one tap and from any page through the menu. Walk that way on a phone before calling it done.
+- One place needs one name, one picture and one address. The menus of six languages had two names for the library, and in seven languages the menu led to the English one although a library in the language existed.
+- `nav.js` knew the place "Prayer" by the English word in its address. With the address of the French library the word went to the end of the menu and lost its picture. Recognise a part of the page by what is in it, not by an address that a language may change.
+- What the last build step adds to a page is on the disk when the next build compares the page with the disk. The first build passed and the second one stopped. Take the addition off both sides (`ways.strip`), and always build twice.
+- The style sheet of the homepage is cut to what the page uses. A rule for a plain tag (`canvas`) that only a script creates is cut away without a word, and the new layer lay unstyled behind the picture. Give such parts a class and name it in `scripts/build-home-css.mjs`.
+- `naturalWidth` of a picture with `srcset` and widths is its width on the page, not that of the file. Read `currentSrc` instead.
+- An English name on an Arabic page took the wrong letters and the wrong side. Test every door with a name in another script.
+
