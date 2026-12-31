@@ -1,12 +1,12 @@
 // The shelf comes to life: every book near the window gets its thickness, turns with the row under the finger and opens
-// with the scroll, in both directions. Nothing here runs by a clock but the birds, which fly once.
+// with the scroll, in both directions. No clock moves a book; the birds fly once.
 // The whole card stays one plain link that is never held up.
 (() => {
   const shelf = document.querySelector('body.is-story-shelf>main');
   if (!shelf || !window.scMotion) return;
   const root = document.documentElement;
   const motion = window.scMotion(), print = matchMedia('print');
-  // Where graphics are switched off the shelf stands still. The interface alone proves nothing.
+  // Without graphics the shelf stands still. The interface alone proves nothing.
   const card = (() => {
     try {
       const gl = window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2');
@@ -14,9 +14,11 @@
       return !!gl;
     } catch { return false; }
   })();
-  // No movement without a button that stops it. Its words may still be missing in a language.
+  // No movement without a button that stops it. Its words may be missing in a language.
   const button = () => !!window.SC_MENU_WORDS?.[root.lang]?.['motion.stop'];
-  const still = () => motion.matches || print.matches || !card || !button();
+  // Chromium reports no change of a medium that a frame has just read: whoever asks notices it.
+  let calm;
+  const still = () => { if (calm === !(calm = motion.matches || print.matches || !card || !button())) queueMicrotask(sync); return calm; };
   const hidden = () => document.hidden || root.classList.contains('sc-menu-open');
   const clamp = (v, low = 0, high = 1) => Math.max(low, Math.min(high, v));
   const smooth = v => (v = clamp(v)) * v * (3 - 2 * v);
@@ -50,8 +52,8 @@
     if (now !== drawn) scene.draw(rest ? 1 : age / FLIGHT, lean);
     drawn = now;
   }
-  // A child touches a crane: it flies a short round and comes back. Links and fields keep every touch of their own.
-  // The window listens: on the page itself some screen readers would call everything clickable.
+  // A child touches a crane: it flies a short round. Links and fields keep every touch.
+  // The window listens: on the page some screen readers would call everything clickable.
   addEventListener('click', e => {
     if (still() || !scene || age < FLIGHT || e.target.closest?.('a,button,input,label')) return;
     const box = sky.getBoundingClientRect(), bird = scene.find(e.clientX - box.left, e.clientY - box.top);
@@ -60,13 +62,13 @@
 
   /* ---------- a book with its thickness ---------- */
   // Rules of the site watch the attribute "style" of everything in the page: one change makes the browser look at 926 elements
-  // again. So a card gets a shadow tree with the parts of the book and a mount that turns the cover; the picture, the words
-  // and the link stay where they are in the page. Parts of the class "in" lie between the boards.
+  // again. So a card gets a shadow tree with the parts of the book and a mount that turns the cover; picture, words and link
+  // stay where they are. Parts of the class "in" lie between the boards.
   const PARTS = `<style>
 .parts{position:absolute;display:none;left:calc(50% - var(--cover) / 2);top:var(--air);width:var(--cover);height:var(--tall);pointer-events:none}
 .mount{align-self:center;position:relative;z-index:1;transform-origin:0 var(--air);pointer-events:none}
 :host(.is-real) .parts{display:block}:host(.is-real) .mount{z-index:3;will-change:transform}
-i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none;transform-origin:0 0}
+i{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;transform-origin:0 0}
 .in{visibility:hidden}.is-open .in{visibility:visible}
 .spill{z-index:0;transform-origin:50% 50%;background:radial-gradient(46% 7% at 46% 98%,#ffe3a2d9,#ffc46a00),radial-gradient(closest-side,#ffd27fe6,#ffad4a7a 38%,#ff9a3026 70%,#ff932800)}
 .foot{z-index:0;height:46px;background:radial-gradient(50% 50%,#0d0300cc,#0d030066 50%,#0d030000)}
@@ -91,25 +93,26 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
     book.mount = tree.querySelector('.mount');
     book.cover.slot = 'cover';
   }
-  // Four at a time while nothing else is to do, so that no swipe has to wait for a whole row.
+  // Four at a time, when nothing else is to do: no swipe waits for a whole row.
   const idle = window.requestIdleCallback || (work => setTimeout(work, 90));
   function prepare() {
     const next = still() ? [] : [...books.values()].filter(book => !book.host).slice(0, 4);
     next.forEach(equip);
     if (next.length) idle(prepare);
   }
-  // The window as it is laid out: Safari takes the zoom of two fingers off innerWidth, and reading asks for no enlarged shelf.
+  // The window as it is laid out: Safari takes the zoom of two fingers off innerWidth.
   let wide = 0, tall = 0;
   function measure(list, soft = 1) {
     wide = root.clientWidth; tall = root.clientHeight;
     rows.forEach(row => look(row, soft));
     return list.map(book => [book, book.host.getBoundingClientRect()]);
   }
-  // First everything is written, then measured once, then posed: one layout, not one for every book.
-  // The first books are seen while they get up: they begin as flat as their still picture and turn softly.
+  // First everything is written, then measured once, then posed: one layout for all books.
+  // The first books are seen while they get up: they begin as flat as their still picture.
   let awake = false;
-  function dress(list) {
-    list = list.filter(book => !book.real);
+  function dress() {
+    if (still()) return;
+    const list = [...near].filter(book => !book.real);
     list.forEach(book => book.host || equip(book));
     if (!awake && list[0]) getComputedStyle(list[0].cover).boxShadow; // Now the painted edge can fade into the real one.
     for (const book of list) {
@@ -133,8 +136,8 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
     book.held = book.over = book.out = false;
     book.card.classList.remove('is-real', 'is-aside');
   }
-  // Everything is measured from the upper left corner of the closed cover, in points of the screen. A book read from right to
-  // left is the same book in a mirror; only its cover, with the painting and the title, is mirrored once more.
+  // Everything is measured from the upper left corner of the closed cover. A book read from right to left is the same book in a
+  // mirror; only its cover, with the painting and the title, is mirrored once more.
   function pose(book) {
     const { w, h, parts, open } = book, t = w * (.125 + book.id * 7 % 5 * .012), ex = rtl ? w - book.ex : book.ex, ey = book.ey, yaw = way * book.yaw;
     const now = [open, yaw, ex, ey].map(v => v.toFixed(2)).join();
@@ -157,11 +160,10 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
     spine.style.transform = `${eye}rotateY(90deg)`;
     fore.style.transform = `${eye}translate(${w - 4}px,3.5px)rotateY(90deg)`;
     top.style.transform = `${eye}translateY(3.5px)rotateX(-90deg)`;
-    // What lies between the boards is hidden while they are closed.
     const ajar = open > .4, shine = smooth(open / 30);
     if (ajar !== book.ajar) {
       book.host.classList.toggle('is-open', book.ajar = ajar);
-      // The first leaf bears the painting of the cover, which has come long since.
+      // The first leaf bears the painting of the cover.
       leaf2.firstChild.style.backgroundImage = `url("${book.image.currentSrc}")`;
     }
     if (!ajar) return true;
@@ -170,7 +172,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
     leaf2.style.transform = lit.style.transform = turn(open * .4, -board + .8); // The light lies on the first leaf.
     lit.style.opacity = spill.style.opacity = shine;
     bloom.style.opacity = shine * .8;
-    // The light of the last book ends where its row ends: a row that grew with it would snap to and fro and never rest.
+    // The light of the last book ends with its row: a row that grew with it would snap to and fro and never rest.
     const long = .8 + shine * .6;
     spill.style.transform = `translateX(${way * Math.min(w * .5, book.room + w * (1 - long) / 2)}px)scale(${way * long},${.9 + shine * .3})`;
     bloom.style.transform = `translateX(${way * Math.min(w * (Math.cos(open / 57.3) - .32), book.room + w * .25)}px)scale(.5,1)`;
@@ -181,14 +183,14 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
   let frame = 0, last = 0;
   function wake() { if (!frame && !hidden() && !still()) frame = requestAnimationFrame(step); }
   function cancel() { cancelAnimationFrame(frame); frame = last = 0; }
-  // A painting counts when all of it has come, is decoded and had a frame to appear in. No blank cover opens.
+  // A painting counts when it has come, is decoded and had a frame to appear in: no blank cover opens.
   function paint(book) {
     const image = book.image;
     if (book.painted || !image.complete || !image.naturalWidth) return;
     image.decode().then(() => requestAnimationFrame(() => requestAnimationFrame(() => { book.painted = true; wake(); })), () => {});
   }
-  // Where the eye rests in a row that is swiped: on the first book at its beginning, on the last one at its end. It goes there
-  // softly: some rows end after 27 points. Reckoned from the row: Safari's zoom of two fingers moves it with its books.
+  // Where the eye rests in a row that is swiped: from its first book to its last. It goes there softly: some rows end after 27
+  // points. Reckoned from the row: Safari's zoom of two fingers moves it with its books.
   function look(row, soft) {
     const { grid, far } = row, side = grid.clientWidth / 2 - row.side;
     row.middle = grid.getBoundingClientRect().left + grid.clientWidth / 2;
@@ -202,12 +204,12 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
     let ask, out = false;
     if (row.swipe) {
       const aside = (center - row.focus) / row.pitch;
-      // On a phone the words of the neighbours are cut by the window: they wait until their book is in the middle.
+      // On a phone the window cuts the words of the neighbours: they wait until their book is in the middle.
       out = row.pitch * 1.6 > wide && Math.abs(aside) > .55 && !book.focus;
       book.yaw = -clamp(aside, -1.5, 1.5) * 20 - way * 8;
       ask = 32 * smooth(1.16 - Math.abs(place) * 1.25) * smooth(1.12 - Math.abs(aside) * 1.75);
     } else {
-      // On a wide screen the books of a row take turns as the row goes by, in reading order.
+      // On a wide screen the books of a row take turns, in reading order.
       book.yaw = -center / wide * 20 - way * 6;
       const turn = .46 - .92 * book.column / Math.max(1, row.columns - 1);
       ask = 30 * smooth(1.05 - Math.abs(place - turn) * 2.9);
@@ -217,7 +219,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
     if (book.over) ask = Math.max(16, Math.acos(clamp(book.reach, 0, 1)) * 57.3 * .92); // The edge of the cover goes with the mouse.
     if (book.focus) ask = Math.max(ask, 46);
     if (book.held) ask = Math.max(ask, 58);
-    // A story whose reader begins with the closed book gets it closed and turned to the front; into the others it opens wide.
+    // A reader that begins with the closed book gets it closed and turned to the front; into the others it opens wide.
     if (book.leaving) ask = book.living ? 0 : 82;
     book.ex = wide / 2 - box.left;
     book.ey = clamp(middle * .92 - box.top, -box.height * .35, box.height * .8);
@@ -226,7 +228,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
   function step(now) {
     frame = 0;
     if (hidden() || still()) return;
-    // The flight keeps its time also where few pictures a second are drawn. The books move in small steps.
+    // The flight keeps its time where few pictures a second are drawn; the books move in small steps.
     const past = last ? Math.min(200, now - last) : 16, dt = Math.min(50, past);
     last = now;
     let more = false;
@@ -240,7 +242,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
       const target = goal(book, box, now);
       book.front += ((book.leaving && book.living ? 1 : 0) - book.front) * (1 - Math.exp(-dt / 60));
       book.yaw *= 1 - book.front;
-      // A spring: soft at the beginning, soft at the end, at rest after about 300 ms.
+      // A spring: soft at both ends, at rest after about 300 ms.
       const stiff = book.held || book.leaving ? 210 : 300, damp = 2 * Math.sqrt(stiff) * .92;
       for (let rest = dt; rest > 0; rest -= 8) {
         const s = Math.min(8, rest) / 1000;
@@ -265,7 +267,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
       else if (isIntersecting) { near.add(book); paint(book); book.focus = book.link.matches(':focus-visible'); }
       else { near.delete(book); undress(book); }
     }
-    if (!still()) dress([...near]);
+    dress();
     wake();
   }, { rootMargin: '15% 20%' });
   shelf.querySelectorAll('.shelf-section>.promo-grid').forEach(grid => {
@@ -298,7 +300,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
       link.addEventListener('click', e => {
         if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         book.leaving = true; wake();
-        // The browser carries the cover over to a reader that begins with the same closed book.
+        // The browser carries the cover over to such a reader.
         cover.style.viewTransitionName = 'sc-book';
         setTimeout(() => { stay(book); wake(); }, 6000); // No network: the book closes again.
         try { sessionStorage.setItem('scBook', JSON.stringify({ href: link.href, at: Date.now() })); } catch { /* Storage is optional. */ }
@@ -316,7 +318,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
       // How far the row can be swiped.
       row.far = shown.reduce((sum, book) => sum + book.card.offsetWidth, 2 * row.side - row.pitch - grid.clientWidth);
       row.columns = Math.round(grid.clientWidth / row.pitch);
-      // The place of a book in its row, from where one begins to read.
+      // The place of a book in its row, as one reads.
       for (const book of shown) {
         const { offsetLeft: x, offsetWidth: wide } = book.card;
         book.column = Math.round((rtl ? grid.clientWidth - x - wide : x) / row.pitch);
@@ -333,7 +335,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
       book.held = false; book.finger = 0; book.focus = book.link.matches(':focus-visible');
       if (still()) undress(book);
     }
-    if (!still()) dress([...near]);
+    dress();
     fly();
     wake();
     idle(prepare);
@@ -345,16 +347,15 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;
   addEventListener('scroll', wake, { passive: true });
   new ResizeObserver(size).observe(shelf);
   new MutationObserver(size).observe(shelf, { subtree: true, attributeFilter: ['hidden'] }); // The search takes books out of their row.
-  new MutationObserver(() => hidden() ? cancel() : wake()).observe(root, { attributeFilter: ['class'] });
-  new MutationObserver(sync).observe(root, { attributeFilter: ['lang'] }); // The browser translated the page: perhaps without words for the stop button.
-  document.addEventListener('visibilitychange', () => hidden() ? cancel() : wake());
+  const pause = () => hidden() ? cancel() : wake();
+  new MutationObserver(pause).observe(root, { attributeFilter: ['class'] });
+  new MutationObserver(sync).observe(root, { attributeFilter: ['lang'] }); // A translated page may lack the words of the stop button.
+  document.addEventListener('visibilitychange', pause);
   addEventListener('pageshow', sync);
   motion.addEventListener('change', sync);
   print.addEventListener('change', sync);
+  const load = (src, onload) => document.head.append(Object.assign(document.createElement('script'), { src, onload }));
   size();
   sync();
-  const cranes = document.createElement('script');
-  cranes.src = '/shelf-birds.js';
-  cranes.onload = () => { scene = window.scShelfSky?.(sky); sky.birds = scene?.birds; size(); };
-  document.head.append(cranes);
+  load('/shelf-birds.js', () => { scene = window.scShelfSky?.(sky); sky.birds = scene?.birds; size(); });
 })();

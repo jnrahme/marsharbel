@@ -889,6 +889,26 @@ test('stop while open, continue, print and reopen the stopped shelf',async({page
     getComputedStyle(e.children[0]).breakInside,getComputedStyle(e.previousElementSibling,'::after').display])).toEqual(['grid',true,'avoid','none']);
 });
 
+// Chromium reports no change of a medium that a frame has just read, and a book that moves asks in every frame. So the medium
+// is changed without page.emulateMedia: that records a picture, the browser looks at the medium earlier, and nothing is missed.
+for (const [name,change] of [['paper',{media:'print'}],['a new wish for less motion',{features:[{name:'prefers-reduced-motion',value:'reduce'}]}]]) {
+  test(`${name}: also a book that is just opening closes at once, and opens again afterwards`,async({page})=>{
+    const chrome=await page.context().newCDPSession(page);
+    await open(page);
+    await shelf(page);
+    await first(page).locator('a').focus();
+    for (let round=1;round<4;round++) {
+      await page.waitForFunction(()=>document.querySelector('.promo-card').book.open>40);
+      await chrome.send('Emulation.setEmulatedMedia',change);
+      await new Promise(done=>setTimeout(done,wait(400)));
+      expect(await angle(first(page)),`round ${round}`).toBe(0);
+      await expect(page.locator('.is-real')).toHaveCount(0);
+      await chrome.send('Emulation.setEmulatedMedia',{media:'',features:[]});
+    }
+    await expect.poll(()=>angle(first(page))).toBeGreaterThan(40);
+  });
+}
+
 test('the shelf is complete while its script is delayed or refused, and nothing moves when it comes',async({page})=>{
   let release;
   const gate=new Promise(resolve=>{release=resolve;});
