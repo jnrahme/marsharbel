@@ -767,3 +767,5 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - `git grep -E '\bword\b'` finds nothing on a Mac, without an error. Use `git grep -P`. Before you believe that a search found nothing, let it find something that you know is there.
 - archive.org can answer 200 with a page picture that is cut off in the middle. Look at the picture, and ask for another width.
 - The proofs of sealed pages compare with the last commit. Commit a change of `scripts/i18n/page_repairs.json` first, then run them.
+- The first test for Protestant prints knew "Wujka 1923" and passed two pages that said "Wujka, wyd. 1923" and "Figueiredo, 1866". Give a pattern the exact line of the page that it must refuse, and see it fail there before you believe it.
+- After the blocks with a source line, read the paragraphs. A verse in the middle of a sentence had the words of the NIV on one page and no name of a Bible on another, and three more Arabic pages opened with Van Dyck's words under the name Douay-Rheims.

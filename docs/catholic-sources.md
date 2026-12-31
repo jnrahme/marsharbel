@@ -11,8 +11,9 @@ from a Catholic or Maronite source.
    read the picture. Three dots stand where words are left out. Changed spelling is said on the page.
 5. New Arabic and German words wait for a native reader (`AGENTS.md`, Editorial review).
 
-`scripts/qa/test_catholic_sources.py` looks for the names of other Bibles and prayer books on every page. It cannot see
-a verse that follows one of them without its name, and it cannot see our own translation. Only a comparison can.
+`scripts/qa/test_catholic_sources.py` looks for the names of other Bibles and prayer books on every page, and for the
+English Bible on translated pages, where it means a translation of our own. It cannot see a verse that follows another
+Bible without its name. Only a comparison can.
 
 ## What looks Catholic and is not
 
@@ -21,6 +22,8 @@ a verse that follows one of them without its name, and it cannot see our own tra
   approval (imprimatur) on the first pages.
 - **The right label over other words.** The Arabic library named the Douay-Rheims Bible over verses of the Protestant
   Van Dyck Bible.
+- **A verse inside a sentence.** Two English pages had a verse in the middle of a paragraph without the name of a Bible, one
+  of them in the words of the New International Version. Name the Bible there too.
 - **Prayers from Anglican books** that Catholics know too: the Creed of 1662, Cranmer's prayer of Saint John Chrysostom,
   Pusey's Augustine. The Catechism, the Holy See or an eparchy prints each of them.
 - **The Russian Synodal Bible** in its own print is Orthodox. Take the words from the Catholic print of Brussels.
@@ -41,6 +44,9 @@ a verse that follows one of them without its name, and it cannot see our own tra
 | Hindi | New Testament of Bulcke, Ranchi 1980; Psalms from the Hindi Catholic Bible of jayesu.com | Archbishop of Ranchi, 27 December 1978 (New Testament). None shown for the Psalms | [the print of 1980](https://archive.org/details/MPOH_naya-vidhan-new-testament-trans-by-kamil-bulke-s-j-1980-dharmik-sahitya-samiti-ranchi), [jayesu.com](https://www.jayesu.com/HindiBible/mainpage.htm) |
 | Thai | The Catholic Bible, complete version, 2014 | published by the commission of the bishops' conference; the page with the imprimatur was not seen | [thaicatholicbible.com](https://www.thaicatholicbible.com/main/) |
 | Chinese | 思高圣经, Studium Biblicum Franciscanum, Hong Kong | an institute of the Franciscans; the page with the imprimatur was not seen | [sbofmhk.org](http://www.sbofmhk.org/pub/body/cpray/c1_online_bible/sindex.html) |
+
+The Holy See also prints the [New American Bible](https://www.vatican.va/archive/ENG0839/_INDEX.HTM). Most readings of the
+Rosary and the verses in the store follow it. It is protected: one verse at a time, with its name.
 
 One Bible for each language, so that a verse has the same words on every page. The Russian, Hindi, Thai and Chinese ones
 are modern and protected: quote a few verses, whole and with the source. The Psalms are numbered like the Latin in the

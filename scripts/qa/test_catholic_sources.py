@@ -21,10 +21,10 @@ LATIN = '|'.join((
     r'World English Bible|Book of Common Prayer|Cranmer|Pusey|Nicene and Post-Nicene|Bible Society',
     r'Louis Segond|Segond ?(?:19|21)\d*|Ostervald|Darby',
     r'Reina[- ]Valera|Nueva Versión Internacional',
-    r'Ferreira de Almeida|Almeida (?:Revista|Corrigida|Atualizada)|Nova Versão Internacional|Figueiredo, Lond(?:on|res)',
+    r'Ferreira de Almeida|Almeida (?:Revista|Corrigida|Atualizada)|Nova Versão Internacional|Figueiredo[^<\n]{0,20}(?:1866|Lond(?:on|res))',
     r'Diodati|Riveduta',
     r'Lutherbibel|Luther ?(?:19|20)\d\d|Elberfelder|Schlachter',
-    r'Bibli[ai] Gdańsk(?:a|iej)|Bibli[ai] Warszawsk(?:a|iej)|Wujka?,? 1923'))
+    r'Bibli[ai] Gdańsk(?:a|iej)|Bibli[ai] Warszawsk(?:a|iej)|Wuj(?:ek|ka)[^<\n]{0,20}1923'))
 OTHER = r'فان ?د[اي]ي?ك|ڤان|Синодальн|和合本|พระคริสตธรรม|ฉบับมาตรฐาน|भारतीय बाइब'
 PROTESTANT = re.compile(rf'(?<![^\W\d_])(?:{LATIN})(?![^\W\d_])|{OTHER}')
 
@@ -47,6 +47,21 @@ REPAIRED = {
         'https://ukrcatholic.org/our-faith/our-spirituality/liturgy-and-prayer/the-divine-liturgy-of-st-john-chrysostom'],
 }
 
+# Two English pages had a verse inside a text without the name of a Bible, one of them in the words of a Protestant one.
+VERSES = {
+    'all-saints-and-all-souls.html': '“a great multitude, which no man could number, of all nations and tribes and peoples '
+                                     'and tongues, standing before the throne” (Revelation 7:9, Douay-Rheims)',
+    'st-augustine-of-hippo.html': '“put ye on the Lord Jesus Christ: and make not provision for the flesh in its '
+                                  'concupiscences” (Romans 13:14, Douay-Rheims)',
+}
+
+# The English Bible named on a translated page: the verse there is a translation of ours, and it waits for the words of the
+# Catholic Bible of that language. No page may be added. The first two only give the older number of a psalm.
+ENGLISH_BIBLE = re.compile(r'Douay|Дуэ-|دواي|الدووي|杜埃')
+THROUGH_ENGLISH = {'pl/pielgrzymka.html', 'pt/peregrinacao.html',
+                   *(f'{lang}/index.html' for lang in ('ar', 'de', 'es', 'fr', 'hi', 'it', 'pl', 'pt', 'ru', 'th', 'zh-Hans')),
+                   'ar/testimonies.html', 'ru/palomnichestvo.html', 'zh-Hans/saint-charbel-hermitage.html'}
+
 
 class CatholicSources(unittest.TestCase):
     def test_no_page_in_any_language_names_a_protestant_bible_or_prayer_book(self):
@@ -63,7 +78,8 @@ class CatholicSources(unittest.TestCase):
     def test_the_names_are_known_and_catholic_editions_are_not_taken_for_them(self):
         for text in ('Psalm 27:4 (NIV)', 'John 3:16, NKJV', 'the 1662 Book of Common Prayer', 'Louis Segond 1910', 'Segond 21',
                      'Reina-Valera 1960', 'Almeida Corrigida', 'Figueiredo, Londres 1866', 'Diodati', 'Luther 1912',
-                     'Biblii Gdańskiej', 'Biblia Wujka 1923', 'ترجمة فان دايك', 'Синодальный перевод', '和合本', 'พระคริสตธรรมคัมภีร์'):
+                     'Biblii Gdańskiej', 'Biblia Wujka 1923', 'Biblia Jakuba Wujka, wyd. 1923', 'Figueiredo, London 1866',
+                     'António Pereira de Figueiredo, 1866, ortografia atualizada', 'ترجمة فان دايك', 'Синодальный перевод', '和合本', 'พระคริสตธรรมคัมภีร์'):
             with self.subTest(other=text):
                 self.assertRegex(text, PROTESTANT)
         for text in ('Douay-Rheims', 'RSV-CE', 'NRSV-CE', 'NRSVCE', 'NABRE', 'Bible Glaire', 'Torres Amat', 'Bibbia Martini, 1835',
@@ -79,6 +95,20 @@ class CatholicSources(unittest.TestCase):
                 with self.subTest(page=page, source=source):
                     self.assertEqual(html.count(f'<li><a href="{source}" '), 1)
 
+    def test_a_verse_inside_a_text_has_the_words_and_the_name_of_a_catholic_bible(self):
+        for page, verse in VERSES.items():
+            with self.subTest(page=page):
+                self.assertEqual((ROOT / page).read_text().count(verse), 1)
+
+    def test_no_further_page_translates_a_verse_from_the_english_bible(self):
+        found = set()
+        for file in public_html_files(ROOT):
+            page = file.relative_to(ROOT).as_posix()
+            lang = page.split('/')[0]
+            if '/' in page and lang != 'en' and (ROOT / 'locales' / lang).is_dir() and ENGLISH_BIBLE.search(file.read_text()):
+                found.add(page)
+        self.assertEqual(found, THROUGH_ENGLISH)
+
     def test_the_russian_hermitage_quotes_the_bible_that_it_names(self):
         words = json.loads((ROOT / 'locales/ru/page-repairs.json').read_text())['ru/saint-charbel-hermitage']
         self.assertIn('Брюссель, 1973', words['quoteCite'])
@@ -88,7 +118,7 @@ class CatholicSources(unittest.TestCase):
                 self.assertEqual(html.count(text), 1)
 
 
-class ArabicLibrary(unittest.TestCase):
+class ArabicPages(unittest.TestCase):
     """New Arabic words wait for a native reader. Until then, what has no Catholic source in Arabic is not on the page."""
 
     @classmethod
@@ -104,6 +134,15 @@ class ArabicLibrary(unittest.TestCase):
         for gone in ('class="scripture-quote"', 'دواي', *arabic.CARDS):
             self.assertNotIn(gone, self.page)
         self.assertLessEqual(set(re.findall(r'href="#([^"]+)"', self.page)), set(re.findall(r'\bid="([^"]+)"', self.page)))
+
+    def test_three_pages_wait_for_their_verse(self):
+        waiting = {'ar/gallery.html', 'ar/miracles/index.html', 'ar/saints.html'}
+        with_verse = {'ar/index.html', 'ar/pilgrimage.html', 'ar/testimonies.html'}
+        for file in ROOT.glob('ar/**/*.html'):
+            page, html = file.relative_to(ROOT).as_posix(), file.read_text()
+            with self.subTest(page=page):
+                self.assertEqual(html.count('<figure class="scripture-quote">'), page in with_verse)
+                self.assertEqual(html.count('<!-- The verse waits for a native reader: docs/arabic-library-sources.md -->'), page in waiting)
 
     def test_a_part_that_is_missing_or_there_twice_stops_the_build(self):
         with self.assertRaises(ValueError):
