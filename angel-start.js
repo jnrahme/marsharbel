@@ -17,7 +17,7 @@
     return b.map((v, k) => { const m = (c[k] - a[k]) / (c[0] - a[0]) * h, n = (d[k] - v) / (d[0] - b[0]) * h; return (2 * t ** 3 - 3 * t * t + 1) * v + (t ** 3 - 2 * t * t + t) * m + (3 * t * t - 2 * t ** 3) * c[k] + (t ** 3 - t * t) * n; });
   };
   const rtl = document.documentElement.dir === 'rtl' ? -1 : 1;
-  let far = 0, late = 0, left = 0, stays = false, gone = false; // its length; how much later large letters leave; where Stop was pressed; the still picture is asked for; it does not come
+  let far = 0, late = 0, left = 1, stays = false, gone = false; // its length; how much later large letters leave; where Stop was pressed, else his foot; the still picture is asked for; it does not come
   const whole = () => { // Each picture has a box of its own as soon as it is there: so nothing shifts.
     const s = first.style, was = view.classList.contains('is-whole'), is = first.complete && first.naturalWidth ? /angel-whole-/.test(first.currentSrc) : was; if (is !== was) { s.display = 'none'; first.offsetTop; view.classList.toggle('is-whole', is); s.display = ''; }
     if (is || gone) s.opacity = ''; return is;
@@ -26,8 +26,8 @@
     at, get place() { return far ? clamp(scrollY / far) : 1; },
     earth(p) { const [, y, k] = at(p), s = shape.matches, t = smooth(p / .19); return [s ? .62 + .04 * t : .5, s ? y + .07 * (1 - t) : y, exp(k)]; },
     still(on = true) { on = on && !gone; if (on !== stays) view.querySelectorAll('[data-whole]').forEach(s => { [s.media, s.dataset.whole] = [s.dataset.whole, s.media]; }); stays = on; whole(); },
-    // Without the scene there is no empty stretch either. What stands before the reader stays there; Play leads back to where Stop was pressed.
-    open(on) { if (on === !!far) return; const y = scrollY, was = far, p = way.place; main.classList.toggle('is-way', on); size(); walk(); if (!on) left = y < was ? p : 0; jump(!on ? max(0, y - was) : y > 2 ? y + far : left * far); walk(); }
+    // Without the scene there is no empty stretch either. What stands before the reader stays there; Play leads back to where Stop was pressed, else to his foot.
+    open(on) { if (on === !!far) return; const y = scrollY, was = far, p = way.place; main.classList.toggle('is-way', on); size(); walk(); if (!on) left = y < was ? p : 1; jump(!on ? max(0, y - was) : y > 2 ? y + far : left * far); walk(); }
   };
   const rest = () => { if (far && skip && !main.classList.contains('is-there')) late = max(0, min(2.2, (skip.getBoundingClientRect().bottom + scrollY + 16) / innerHeight - 1)); };
   const size = () => { far = main.classList.contains('is-way') && parseFloat(getComputedStyle(open).marginBlockEnd) || 0; rest(); };
@@ -41,7 +41,7 @@
   };
   first.addEventListener('load', () => { whole(); walk(); }); first.addEventListener('error', () => { if (stays) { gone = true; way.still(); } }); // Then the Earth stays.
   size(); if (!far) { main.classList.remove('is-way'); way.still(); } walk();
-  addEventListener('scroll', () => { if (!far && scrollY > 2) left = 0; walk(); }, { passive: true });
+  addEventListener('scroll', () => { if (!far && scrollY > 2) left = 1; walk(); }, { passive: true });
   if (window.ResizeObserver) new ResizeObserver(() => { rest(); walk(); }).observe(open.firstElementChild); // Letters that come late or grow.
 
   // The scene would hold back the first words and the first picture on a slow phone. So it is asked for when the picture is on the screen, or, where no browser tells that, a moment after loading.
