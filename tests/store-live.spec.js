@@ -2840,6 +2840,74 @@ for (const id of ['clothing', 'kids']) test('the entrance starts at once from be
   } finally { await at.end(); }
 });
 
+// One thing in every picture, made inside the page, so that the time between two of them is that of the screen: a wheel step, a move of the hand, or nothing (0).
+async function perPicture(section, list, kind = 'wheel') {
+  return section.evaluate(async (e, { list, kind }) => {
+    const track = e.querySelector('.collection-track'), seen = [], picture = () => new Promise(requestAnimationFrame), r = track.getBoundingClientRect(), y = r.top + r.height * .45; let x = r.left + r.width / 2;
+    const hand = type => (type === 'pointerdown' ? track : window).dispatchEvent(new PointerEvent(type, { pointerId: 7, pointerType: 'mouse', isPrimary: true, button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerup' ? 0 : 1, clientX: x, clientY: y, bubbles: true, cancelable: true }));
+    await picture(); if (kind === 'hand') hand('pointerdown');
+    for (const by of list) {
+      if (kind === 'hand') { x -= by; hand('pointermove'); } else if (by) track.dispatchEvent(new WheelEvent('wheel', { deltaX: by, clientX: x, clientY: y, bubbles: true, cancelable: true }));
+      await picture(); seen.push(e.wardrobe.state.turnAt);
+    }
+    if (kind === 'hand') hand('pointerup');
+    const held = seen.length; for (let i = 0; i < 90; i++) { await picture(); seen.push(e.wardrobe.state.turnAt); }
+    return { held: seen.slice(0, held), free: seen.slice(held - 1) };
+  }, { list, kind });
+}
+const many = (n, by) => Array(n).fill(by), sum = list => list.reduce((a, b) => a + b, 0), widest = list => Math.max(...list.slice(1).map((v, i) => Math.abs(v - list[i])));
+
+for (const hash of ['clothing', 'kids']) test('a pull that turns, a late picture, a mouse wheel and a quick hand just past a piece, in ' + hash, async ({}, info) => {
+  const at = await open(info, WIDE, hash), { page, section } = at;
+  try {
+    await expect(section).toHaveClass(/is-live/, { timeout: 12000 });
+    await section.locator('.collection-stage').evaluate(e => { const r = e.getBoundingClientRect(); scrollBy({ top: r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' }); });
+    const place = () => section.evaluate(e => { const s = e.wardrobe.state; return s.awake ? null : s.turnAt; }), { pace } = await at.state();
+    await expect.poll(place, { timeout: 12000 }).toBe(0);
+    const past = await perPicture(section, many(19, 1.05 * pace / 19), 'hand'); // Let go .05 past the first piece, with more than three places a second.
+    expect(Math.min(...past.free.slice(1).map((v, i) => v - past.free[i])), 'it goes on and does not slide back').toBeGreaterThan(-.003);
+    expect(past.free[2] - past.free[0], 'and does not stand still at once').toBeGreaterThan(.02);
+    await expect.poll(place, { timeout: 8000 }).toBe(2);
+    const turn = [...many(8, 12), ...many(70, -3)], turned = await perPicture(section, turn);
+    expect(Math.abs(turned.held.at(-1) - 2 - sum(turn) / pace), 'the slow way back is the way of the hand').toBeLessThan(.05);
+    await expect.poll(async () => Number.isInteger(await place()), { timeout: 8000 }).toBe(true);
+    let from = await place(); const late = [...many(20, 4), 0, 0, 0, 16, ...many(20, 4)], pulled = await perPicture(section, late);
+    expect(Math.abs(pulled.held.at(-1) - from - sum(late) / pace), 'one late picture does not end the pull').toBeLessThan(.03);
+    await expect.poll(async () => Number.isInteger(await place()), { timeout: 8000 }).toBe(true);
+    from = await place(); const notch = await perPicture(section, [-120]);
+    expect(widest([from, ...notch.held, ...notch.free]), 'a notch of the wheel is a glide').toBeLessThan(.2);
+    await expect.poll(place, { timeout: 8000 }).toBe(from - 1);
+    expect(at.errors).toEqual([]);
+  } finally { await at.end(); }
+});
+
+for (const hash of ['clothing', 'kids']) test('a phone that is turned and a scene that is stopped while a finger holds the line, in ' + hash, async ({}, info) => {
+  const at = await glass(info, hash), { page, section, middle: m, y } = at, whole = () => section.evaluate(e => { const s = e.wardrobe?.state; return !s || !s.awake && Number.isInteger(s.turnAt); });
+  try {
+    let lift = await finger(page, stroke([m + 30, y], [m - 40, y], 200), { lift: false });
+    await page.setViewportSize({ width: 844, height: 390 }); await page.waitForTimeout(400); await lift();
+    await page.setViewportSize(PHONE.viewport); await expect.poll(whole, { timeout: 8000 }).toBe(true); await expect(section).toHaveClass(/is-live/);
+    await section.locator('.collection-stage').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await page.waitForTimeout(600);
+    const r = await section.locator('.collection-stage').boundingBox(), Y = Math.round(r.y + r.height * .45);
+    lift = await finger(page, stroke([m + 30, Y], [m - 40, Y], 200), { lift: false });
+    await page.locator('.sc-motion').evaluate(b => b.click()); await page.waitForTimeout(300); await lift();
+    await expect.poll(whole, { timeout: 8000 }).toBe(true); expect(at.errors).toEqual([]);
+  } finally { await at.end(); }
+});
+
+test('without the shared movement the photographs stay, and a page without a price row keeps its pickers', async ({}, info) => {
+  const cases = { 'no store-sway.js': { '**/store-sway.js*': r => r.abort() }, 'no price row': { '**/store': async r => { const page = await r.fetch(), body = (await page.text()).replace(/<div class="collection-offer"[^]*?<\/div>/g, ''); expect(body).not.toContain('class="collection-offer"'); return r.fulfill({ response: page, body }); } } };
+  for (const [name, routes] of Object.entries(cases)) {
+    const at = await open(info, PHONE, 'clothing', { routes }), { section, page } = at;
+    try {
+      await page.waitForTimeout(1500); if (/sway/.test(name)) await expect(section.locator('canvas'), name).toHaveCount(0);
+      await section.locator('button[data-piece="crew"]').click(); await section.locator('select').selectOption('found');
+      const image = section.locator('.collection-stage img'); await expect(image, name).toHaveAttribute('data-piece', 'crew'); await expect(image, name).toHaveAttribute('data-pattern', 'found');
+      await expect(section.locator('.collection-info [data-piece="crew"] h3'), name).toBeVisible(); expect(at.errors, name).toEqual([]);
+    } finally { await at.end(); }
+  }
+});
+
 for (const id of ['clothing', 'kids']) test('the page below stays where it is while every piece goes by, in ' + id, async ({}, info) => {
   test.slow();
   for (const [width, letters] of [[320, 200], [360, 100], [360, 150], [390, 100], [390, 150], [430, 100], [430, 150], [1366, 100]]) {

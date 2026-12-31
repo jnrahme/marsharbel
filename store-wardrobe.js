@@ -896,7 +896,7 @@ void main(){
       if (hand) at = hand.to;
       else if (quiet) { at = goal; speed = run = 0; }
       else {
-        // The picture in which the finger was lifted already has its last way in it, and only the rest of its time to go on.
+        // The picture in which the finger was lifted already has its last way in it.
         const most = max(.195, abs(at - before));
         if (lifted) { dt = clamp((performance.now() - lifted) / 1000, .001, dt); lifted = 0; }
         [at, speed] = settle(at, speed, goal, soft || 8.6 + .9 * abs(goal - at), dt);
@@ -938,7 +938,7 @@ void main(){
       if (going !== undefined && going !== clear) inner.style.setProperty('--glass', (clear = going) ? 'none' : ''); // See the wall in the shader.
       // A frame can observe the new preference before the media change is delivered.
       if (paper.matches || calm.matches || waiting() || navigator.connection?.saveData) return watch();
-      // The button waits until its piece hangs in the middle. When the line rests and a picture is late, the photograph of the page stands in for it.
+      // The button waits for its piece. When a picture is late, the photograph of the page stands in for it.
       const ready = right(), wait = !ready && !moving(), sold = !!offer && !offer.hidden, tardy = wait && performance.now() > patience && !api.front.old; // Never while the print of the design before is still there.
       section.classList.toggle('is-changing', leads || sold && !ready && !tardy);
       section.classList.toggle('is-late', tardy);
@@ -1096,7 +1096,7 @@ void main(){
     // Let go quickly it goes on to the next piece. Let go slowly the piece it was pulled towards comes; who pulls back gets the nearest.
     function release(v, from) {
       const way = sign(v), pulled = at - from; let to = round(at);
-      if (abs(v) * pace > 280) { to = way * Math.ceil(at * way + abs(v) * .02 - .12); if (to === round(from) && (to - at) * way <= 0) to += way; }
+      if (abs(v) * pace > 280) { to = way * Math.ceil(at * way + abs(v) * .02 - .12); if ((to - at) * way <= 0) to += way; }
       else if (abs(pulled) > .2 && v * sign(pulled) > -.3) to = round(at + sign(pulled) * .3);
       glide(to + 0); // Never minus zero.
       const far = abs(goal - at); run = 1; soft = clamp(abs(v) / max(far, .01), 10, 15);
@@ -1126,18 +1126,23 @@ void main(){
     on(window, 'pointercancel', e => { if (hand && e.pointerId === hand.id) drop(e.timeStamp); }); // The browser scrolls or enlarges the page now.
     on(window, 'blur', () => { if (hand && !hand.wheel) drop(performance.now()); });
     track.addEventListener('mousedown', e => { if (!e.button) e.preventDefault(); }, { signal: end.signal }); // It takes no focus and selects no words.
-    // A trackpad sends its push in small steps and then a long tail of its own; the tail is not waited for.
-    let peak = 0, felt = 0;
+    // A trackpad sends a long tail after its push; it is not waited for. The speed tells, as a late picture brings several steps in one. A wheel goes piece by piece.
+    let peak = 0, felt = 0, turned = 0;
     track.addEventListener('wheel', e => {
       if (!shown || !met || e.ctrlKey || abs(e.deltaX) <= abs(e.deltaY)) return;
       e.preventDefault(); // Or the browser goes back a page.
       if (hand && !hand.wheel) return;
-      const by = e.deltaX * (e.deltaMode ? 16 : 1) / pace, gap = e.timeStamp - felt, tail = gap < 140 && (by * peak > 0 ? abs(by) < abs(peak) * .7 : abs(by) < .02); felt = e.timeStamp; // Steps can come two and three at once.
-      if (tail && !hand) peak *= exp(-gap / 550); // A tail fades quicker than this. What does not fade is a hand.
-      if (!hand) { if (tail) return; hand = { wheel: true, side: 'x', at, to: at, way: at, goal, t: felt }; peak = 0; trail = []; run = speed = 0; }
-      const mine = hand; mine.way += by; pull(mine.way); if (abs(by) > abs(peak)) peak = by; trail.push([felt, by]); while (felt - trail[0][0] > 90) trail.shift(); begin();
+      const by = e.deltaX * (e.deltaMode ? 40 : 1) / pace, gap = e.timeStamp - felt, rate = by / (gap < 140 ? max(gap, 8) : 16); felt = e.timeStamp;
+      turned = by * peak < 0 ? turned + abs(by) : 0;
+      if (gap > 140 || turned > .02) peak = 0; // It turned.
+      if (!hand) {
+        if (!peak && gap > 30 && abs(by) * pace > 80) return glide(goal + sign(by));
+        if (peak && rate / peak < .7) { peak *= exp(-gap / 550); return; } // What does not fade is a hand.
+        hand = { wheel: true, side: 'x', at, to: at, way: at, goal, t: felt }; peak = 0; trail = []; run = speed = 0;
+      }
+      const mine = hand; mine.way += by; pull(mine.way); if (abs(rate) > abs(peak)) peak = rate; trail.push([felt, by]); while (felt - trail[0][0] > 90) trail.shift(); begin();
       const go = () => { if (hand !== mine) return; const span = felt - trail[0][0], v = span > 20 ? trail.slice(1).reduce((sum, p) => sum + p[1], 0) / span * 1000 : 0; hand = null; at = mine.to; release(clamp(v, -11, 11) * (held(at) === at ? 1 : 0), mine.at); };
-      clearTimeout(idle); if (abs(by) < abs(peak) * .3) go(); else idle = setTimeout(go, 90);
+      clearTimeout(idle); if (!turned && rate / peak < .3) go(); else idle = setTimeout(go, 90);
     }, { passive: false, signal: end.signal });
     on(track, 'click', e => { // A tap turns the piece in the middle, or brings the one beside it.
       if (moved) { moved = false; return; }

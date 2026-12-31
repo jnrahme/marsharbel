@@ -106,13 +106,13 @@ window.storeGlide = (from, place, bag, still) => {
     });
 
     const panel = section.collectionPanel = (card = find('.collection-info'), piece = image.dataset.piece, option = pattern.selectedOptions[0]) => {
-      const offer = find('.collection-offer', card), status = find('[role="status"]', card), [price, action] = offer.children;
+      const offer = find('.collection-offer', card), status = find('[role="status"]', card), [price, action] = offer?.children || [];
       card.querySelectorAll('[data-pattern]').forEach(el => { el.hidden = el.dataset.pattern !== option.value; });
       card.querySelectorAll('[data-piece]').forEach(el => {
         el.hidden = el.dataset.piece !== piece;
         el.id = el.hidden ? '' : section.id + '-selection';
       });
-      if (!catalog) return;
+      if (!offer || !catalog) return;
       const el = find('div:not([hidden])', card), [title, , sizes] = el.children, [name, , range] = words[piece], handle = slug(option, el), product = catalog.get(handle), soon = !product && later?.includes(handle);
       title.textContent = product?.name || name;
       const choices = product?.open ? available(product) : [], values = [...new Set(choices.map(v => v.picks.Size))];
