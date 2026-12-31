@@ -108,7 +108,7 @@ window.storeTote = (() => {
     const id = stored(GONE), o = order(ORDER + id);
     if (shared && !shared.paid && !stored(KEY) && (!id || id === shared.id)) return;
     shared = null;
-    if (!o || o.paid || !o.pieces.length || bare(stored(KEY)) !== bare(id) || stored(COPY) !== text || text === '[]') return;
+    if (!o?.pieces.length || o.paid || bare(stored(KEY)) !== bare(id) || stored(COPY) !== text || text === '[]') return;
     if (o.pieces.every(k => items.has(k))) {
       shared = {
         id, at: o.at, keys: o.pieces, text,
@@ -164,8 +164,10 @@ window.storeTote = (() => {
       return paid([id]);
     }
     const last = observed?.id || initial?.id || acknowledged?.id || pending?.id || shared?.id;
-    paused = !!(!settling && !paused && last && !stored(KEY) && !order(ORDER + last)?.paid &&
-      (!stored(GONE) || stored(GONE) === last));
+    // A local storage clear sends no event to this tab. Only pause for a
+    // checkout that still has an unpaid order while an older tab removes its keys.
+    const previous = !settling && !paused && last && !stored(KEY) && order(ORDER + last);
+    paused = !!(previous && !previous.paid && (!stored(GONE) || stored(GONE) === last));
     if (paused) {
       pieces = find(read);
       return;
@@ -273,7 +275,7 @@ window.storeTote = (() => {
     const uncertain = stored(NEW) === '2'; // Only the shared flag belongs here. A window can still be waiting for its own confirmation.
     const list = [...all.values()], text = JSON.stringify(list.map((i, n) => ({ ...i, id: (uncertain || held.has(lineOf(i)) ? '!' : '') + i.id, of: n || what(list) })));
     // Do not replace an unchanged legacy list or restart its wait while its completion is still in flight.
-    if (observed && !observed._done && observed.id && observed.id === stored(GONE) &&
+    if (observed?.id && !observed._done && observed.id === stored(GONE) &&
         bare(stored(KEY)) === bare(observed.id) && !uncertain && !held.size && stored(COPY) === observed.text) {
       const old = rows(observed.text);
       if (old.length === list.length && old.every(p => {

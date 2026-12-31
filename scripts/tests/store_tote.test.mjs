@@ -98,6 +98,35 @@ test('missing keys are not payment and do not imply consent', () => {
   assert.deepEqual(lines(tote), ['M1?', 'S1?', 'XL1?']);
 });
 
+test('clearing site data in this tab leaves a new checkout independent of the last one', () => {
+  for (const size of ['M', 'XL']) {
+    const storage = memory(), tote = open(storage);
+    tote.add(garment('M'), 2);
+    tote.begin(cart);
+    assert.equal(read(storage, order).pieces.length, 2);
+
+    // A local clear sends no storage event to this document. It stays open
+    // when the checkout handoff is canceled and the next visit changes only the hash.
+    clear(storage, ...Object.keys(storage));
+    tote.load();
+    assert.deepEqual(lines(tote), []);
+    tote.add(garment(size), 2);
+    prices(tote);
+    for (let i = 0; i < 4; i++) {
+      tote.load();
+      assert.deepEqual(lines(tote), [size + '2']);
+    }
+    assert.equal(read(storage, order), null);
+    assert.deepEqual(Array.from(tote.open()), []);
+    const next = cart + '3';
+    tote.begin(next);
+    const saved = read(storage, 'storeOrder:' + next);
+    assert.equal(saved.pieces.length, 2);
+    assert.deepEqual(saved.pieces.map(at => read(storage, at).size), [size, size]);
+    assert.equal(storage.getItem(checkout), next);
+  }
+});
+
 test('a removal between the two halves of payment is respected', () => {
   const { storage, tote } = started('M', 'S');
   tote.add(garment('XL'));
