@@ -27,24 +27,10 @@
 @view-transition{navigation:auto}
 .shelf-flight{position:absolute;z-index:-1;bottom:100%;left:0;width:100%;height:var(--flight);overflow:visible;pointer-events:none}
 [dir=rtl] .shelf-flight{transform:scaleX(-1)}
-.is-real>picture{will-change:transform;transform-origin:0 0;box-shadow:inset 0 0 0 1px #0003,inset 0 1px #ffffff40!important}
-.book-part{position:absolute;display:block;z-index:1;pointer-events:none;transform-origin:0 0}
-.promo-card.promo-card.promo-card.is-real>picture{z-index:3}
-.book-spill{z-index:0;opacity:0;transform-origin:50% 50%;background:radial-gradient(46% 7% at 46% 98%,#ffe3a2d9,#ffc46a00),radial-gradient(closest-side,#ffd27fe6,#ffad4a7a 38%,#ff9a3026 70%,#ff932800)}
-.book-foot{z-index:0;background:radial-gradient(50% 50%,#0d0300cc,#0d030066 50%,#0d030000)}
-.book-back{border-radius:2px 5px 5px 2px;background:linear-gradient(90deg,#0000 60%,#0006),var(--cloth);box-shadow:14px 10px 24px #120500b8}
-.book-spine{background:linear-gradient(90deg,#0009,#fff1 38%,#0000 60%,#0007),var(--stuff,url(/media/shelf/linen.webp)) 0 0/200px,var(--spine,var(--cloth));background-blend-mode:normal,hard-light,normal}
-.book-fore{background:linear-gradient(90deg,#5a340f80,#0000 22%,#0000 70%,#3a1f0899),linear-gradient(#5a340f66,#0000 6% 94%,#5a340f99),repeating-linear-gradient(90deg,#fbf0d0 0 1px,#dcc290 1px 2px,#f1e0b4 2px 3px)}
-.book-top{background:linear-gradient(#0000,#3a1f0880),repeating-linear-gradient(#f8ebc8 0 1px,#d2b67e 1px 2px)}
-.book-page,.book-lit,.book-leaf{clip-path:inset(3.5px 4px 3.5px 6%)}
-.book-page,.book-lit,.book-leaf,.book-bloom,.book-spill{visibility:hidden}
-.book-page,.book-leaf{background:linear-gradient(90deg,#8a5a26 6%,#d9b478 10%,#0000 26%,#0000 84%,#b98a4a66),url(/media/shelf/leather.webp) 0 0/150px,#f7ead0;background-blend-mode:normal,soft-light,normal}
-.book-lit{background:radial-gradient(105% 80% at 6% 48%,#fffdf2,#ffefb8e6 40%,#ffd77a99 68%,#ffb84d33 90%,#ffb84d00)}
-.book-rim{z-index:4;background:linear-gradient(90deg,var(--cloth) 45%,#ffd98c)}
-.book-joint{z-index:5;clip-path:inset(0 92.4% 0 0);background:linear-gradient(90deg,#0006,#ffffff38 32%,#0000 58%,#0007 88%,#fff3) 0/7.6% 100% no-repeat,url(/media/shelf/linen.webp) 0 0/200px,var(--spine,var(--cloth));background-blend-mode:normal,hard-light,normal;border-radius:2px}
-.book-bloom{z-index:6;opacity:0;transform-origin:50% 50%;background:radial-gradient(closest-side,#ffe7a8b8,#ffc65c45 50%,#ffb03c00)}
-.is-open>.book-part{visibility:visible}
-[data-binding=leather]{--stuff:url(/media/shelf/leather.webp)}`;
+[data-binding=leather]{--stuff:url(/media/shelf/leather.webp)}
+.book-parts{position:absolute;display:none;left:calc(50% - var(--cover) / 2);top:var(--air);width:var(--cover);height:var(--tall);pointer-events:none}
+.is-real>.book-parts{display:block}
+.promo-card.promo-card.promo-card.is-real>picture{z-index:3;will-change:transform;transform-origin:0 0;box-shadow:inset 0 0 0 1px #0003,inset 0 1px #ffffff40!important}`;
   document.head.append(style);
 
   /* ---------- the morning over the first case ---------- */
@@ -105,62 +91,91 @@
   }
 
   /* ---------- a book with its thickness ---------- */
-  const PARTS = ['spill', 'foot', 'back', 'spine', 'fore', 'top', 'page', 'leaf', 'leaf', 'lit', 'rim', 'joint', 'bloom'];
-  const books = new Map(), near = new Set();
+  // Some rule of the site watches the attribute "style" of everything on the page: one change of it in the page makes the browser
+  // look at 926 elements again, in every frame. So the parts stand in a shadow tree and the cover is moved by a paused animation.
+  // Parts of the class "in" lie between the boards.
+  const PARTS = `<style>
+i{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none;transform-origin:0 0}
+.in{visibility:hidden}:host(.is-open) .in{visibility:visible}
+.spill{z-index:0;transform-origin:50% 50%;background:radial-gradient(46% 7% at 46% 98%,#ffe3a2d9,#ffc46a00),radial-gradient(closest-side,#ffd27fe6,#ffad4a7a 38%,#ff9a3026 70%,#ff932800)}
+.foot{z-index:0;height:46px;background:radial-gradient(50% 50%,#0d0300cc,#0d030066 50%,#0d030000)}
+.back{border-radius:2px 5px 5px 2px;background:linear-gradient(90deg,#0000 60%,#0006),var(--cloth);box-shadow:14px 10px 24px #120500b8}
+.spine,.joint{background:linear-gradient(90deg,#0009,#fff1 38%,#0000 60%,#0007),var(--stuff,url(/media/shelf/linen.webp)) 0 0/200px,var(--spine,var(--cloth));background-blend-mode:normal,hard-light,normal}
+.fore{background:linear-gradient(90deg,#5a340f80,#0000 22%,#0000 70%,#3a1f0899),linear-gradient(#5a340f66,#0000 6% 94%,#5a340f99),repeating-linear-gradient(90deg,#fbf0d0 0 1px,#dcc290 1px 2px,#f1e0b4 2px 3px)}
+.top{background:linear-gradient(#0000,#3a1f0880),repeating-linear-gradient(#f8ebc8 0 1px,#d2b67e 1px 2px)}
+.page,.lit{clip-path:inset(3.5px 4px 3.5px 6%)}
+.page{background:linear-gradient(90deg,#8a5a26 6%,#d9b478 10%,#0000 26%,#0000 84%,#b98a4a66),url(/media/shelf/leather.webp) 0 0/150px,#f7ead0;background-blend-mode:normal,soft-light,normal}
+.lit{background:radial-gradient(105% 80% at 6% 48%,#fffdf2,#ffefb8e6 40%,#ffd77a99 68%,#ffb84d33 90%,#ffb84d00)}
+.rim{z-index:4;width:4px;height:calc(100% - 5px);background:linear-gradient(90deg,var(--cloth) 45%,#ffd98c)}
+.joint{z-index:5;clip-path:inset(0 92.4% 0 0);background-image:linear-gradient(90deg,#0006,#ffffff38 2.4%,#0000 4.4%,#0007 6.7%,#fff3 7.6%),var(--stuff,url(/media/shelf/linen.webp));border-radius:2px}
+.bloom{z-index:6;transform-origin:50% 50%;background:radial-gradient(closest-side,#ffe7a8b8,#ffc65c45 50%,#ffb03c00)}
+</style>` + ['spill in', 'foot', 'back', 'spine', 'fore', 'top', 'page in', 'page in', 'page in', 'lit in', 'rim', 'joint', 'bloom in'].map(name => `<i class="${name}"></i>`).join('');
+  const books = new Map(), near = new Set(), rows = [];
+  // A whole row gets its parts at once, before a child swipes it.
+  function equip(row) {
+    if (row.equipped) return;
+    row.equipped = true;
+    for (const book of row.books) {
+      const host = document.createElement('span');
+      host.className = 'book-parts';
+      host.setAttribute('aria-hidden', 'true');
+      host.attachShadow({ mode: 'open' }).innerHTML = PARTS;
+      book.parts = [...host.shadowRoot.querySelectorAll('i')];
+      book.card.append(book.host = host);
+    }
+  }
   function dress(book) {
-    if (book.parts) return;
-    // Fractions of a point count here: the edge of a board has to meet its cover.
-    const box = book.card.getBoundingClientRect(), at = book.cover.getBoundingClientRect();
-    book.w = at.width; book.h = at.height; book.x = at.left - box.left; book.y = at.top - box.top;
-    book.thick = at.width * (.125 + book.id * 7 % 5 * .012);
-    book.parts = PARTS.map(name => {
-      const part = document.createElement('i');
-      part.className = 'book-part book-' + name;
-      part.setAttribute('aria-hidden', 'true');
-      const { w, h, thick } = book, size = { spine: [thick, h], fore: [thick, h - 7], top: [w, thick], rim: [4, h - 5], foot: [w, 46] }[name] || [w, h];
-      part.style.cssText = `left:${book.x}px;top:${book.y}px;width:${size[0]}px;height:${size[1]}px`;
-      book.card.append(part);
-      return part;
-    });
+    if (book.turning) return;
+    equip(book.row);
+    book.turning = book.cover.animate({ transform: ['none', 'none'] }, { duration: 1, fill: 'both' });
+    book.turning.pause();
+    book.last = '';
     book.card.classList.add('is-real');
-    book.last = ''; book.ajar = false;
+    look(book.row);
+    goal(book, book.host.getBoundingClientRect(), 0);
+    pose(book); // The first picture with its thickness is right already.
   }
   function undress(book) {
-    book.parts?.forEach(part => part.remove());
-    book.parts = null;
+    book.turning?.cancel();
+    book.turning = null;
     book.open = book.speed = 0;
     book.held = book.over = book.leaving = false;
-    book.cover.style.transform = '';
-    book.card.classList.remove('is-real', 'is-open');
+    book.card.classList.remove('is-real');
   }
-  // Everything is measured from the upper left corner of the closed cover, in points of the screen.
+  // Everything is measured from the upper left corner of the closed cover, in points of the screen. A book that is read from
+  // right to left is the same book in a mirror; only its cover, with the painting and the title, is mirrored once more.
   function pose(book) {
-    const { w, h, thick: t, parts, open, yaw, ex, ey } = book;
+    const { w, h, parts, open } = book, t = w * (.125 + book.id * 7 % 5 * .012), ex = rtl ? w - book.ex : book.ex, ey = book.ey, yaw = way * book.yaw;
     const now = [open, yaw, ex, ey].map(v => v.toFixed(2)).join();
     if (now === book.last) return false;
     book.last = now;
-    const [spill, foot, back, spine, fore, top, page, leaf, leaf2, lit, rim, joint, bloom] = parts, far = w * 5.4, board = 3.5;
-    const hinge = w * (rtl ? .925 : .075), edge = rtl ? 0 : w;
-    const eye = `translate(${ex}px,${ey}px) perspective(${far}px) translate(${-ex}px,${-ey}px) translate3d(${w / 2}px,0,${-t / 2}px) rotateY(${yaw}deg) translate3d(${-w / 2}px,0,${t / 2}px) `;
-    const turn = (angle, z = 0) => `${eye}translate3d(${hinge}px,0,${z}px) rotateY(${-way * angle}deg) translateX(${-hinge}px)`;
-    book.cover.style.transform = turn(open);
+    const [spill, foot, back, spine, fore, top, page, leaf, leaf2, lit, rim, joint, bloom] = parts;
+    if (book.sized !== w) {
+      book.sized = w;
+      spine.style.width = fore.style.width = top.style.height = t + 'px';
+      fore.style.height = h - 7 + 'px';
+    }
+    const far = w * 5.4, board = 3.5, hinge = w * .075, flip = rtl ? `translateX(${w}px) scaleX(-1) ` : '';
+    const eye = `${flip}translate(${ex}px,${ey}px) perspective(${far}px) translate(${-ex}px,${-ey}px) translate3d(${w / 2}px,0,${-t / 2}px) rotateY(${yaw}deg) translate3d(${-w / 2}px,0,${t / 2}px) `;
+    const turn = (angle, z = 0) => `${eye}translate3d(${hinge}px,0,${z}px) rotateY(${-angle}deg) translateX(${-hinge}px)`, cover = turn(open);
+    book.turning.effect.setKeyframes({ transform: [cover + ' ' + flip, cover + ' ' + flip] });
     joint.style.transform = eye;
-    foot.style.transform = `${turn(open)} translate3d(0,${h}px,0) rotateX(90deg) translateY(-24px)`;
-    rim.style.transform = `${turn(open)} translate(${edge - way * .7}px,2.5px) rotateY(90deg)`;
+    foot.style.transform = `${cover} translate3d(0,${h}px,0) rotateX(90deg) translateY(-24px)`;
+    rim.style.transform = `${cover} translate(${w - .7}px,2.5px) rotateY(90deg)`;
     back.style.transform = `${eye}translateZ(${board - t}px)`;
-    spine.style.transform = `${eye}translateX(${w - edge}px) rotateY(90deg)`;
-    fore.style.transform = `${eye}translate3d(${rtl ? 4 : w - 4}px,3.5px,0) rotateY(90deg)`;
+    spine.style.transform = `${eye}rotateY(90deg)`;
+    fore.style.transform = `${eye}translate(${w - 4}px,3.5px) rotateY(90deg)`;
     top.style.transform = `${eye}translateY(3.5px) rotateX(-90deg)`;
     // What lies between the boards is hidden while they are closed.
     const ajar = open > .4, shine = smooth(open / 30);
-    if (ajar !== book.ajar) book.card.classList.toggle('is-open', book.ajar = ajar);
+    if (ajar !== book.ajar) book.host.classList.toggle('is-open', book.ajar = ajar);
     if (!ajar) return true;
     page.style.transform = `${eye}translateZ(${-board}px)`;
     leaf.style.transform = turn(open * .16, -board + .4);
     leaf2.style.transform = lit.style.transform = turn(open * .4, -board + .8); // The light lies on the first leaf.
     lit.style.opacity = spill.style.opacity = shine;
     bloom.style.opacity = shine * .8;
-    spill.style.transform = `translateX(${way * w * .5}px) scale(${.8 + shine * .6},${.9 + shine * .3})`;
+    spill.style.transform = `translateX(${way * w * .5}px) scale(${way * (.8 + shine * .6)},${.9 + shine * .3})`;
     bloom.style.transform = `translateX(${way * w * (Math.cos(open / 57.3) - .32)}px) scale(.5,1)`;
     return true;
   }
@@ -175,14 +190,20 @@
     if (book.painted || !image.complete || !image.naturalWidth) return;
     image.decode().then(() => requestAnimationFrame(() => requestAnimationFrame(() => { book.painted = true; wake(); })), () => {});
   }
+  // Where the eye rests in a row that is swiped: on the first book at its beginning, on the last one at its end.
+  function look(row) {
+    if (!row.swipe) return;
+    const { grid } = row, far = grid.scrollWidth - grid.clientWidth, side = grid.clientWidth / 2 - row.side;
+    row.focus = way * side * (far > 0 ? 2 * Math.abs(grid.scrollLeft) / far - 1 : -1);
+  }
   function goal(book, box, now) {
     const middle = innerHeight * .5, center = box.left + box.width / 2 - innerWidth / 2;
-    const row = book.row, height = box.top + book.y + book.h * .5;
+    const row = book.row, height = box.top + box.height * .5;
+    book.w = box.width; book.h = box.height;
     const place = (height - middle) / middle;                  // 1: at the lower edge of the window, -1: at the upper one
     let ask;
     if (row.swipe) {
-      // Where the eye rests: on the first book at the beginning of a row, on the last one at its end.
-      const aside = (center - row.focus) / box.width;
+      const aside = (center - row.focus) / row.pitch;
       book.yaw = -clamp(aside, -1.5, 1.5) * 20 - way * 8;
       ask = 32 * smooth(1.16 - Math.abs(place) * 1.25) * smooth(1.12 - Math.abs(aside) * 1.75);
     } else {
@@ -196,8 +217,8 @@
     if (book.focus) ask = Math.max(ask, 46);
     if (book.held) ask = Math.max(ask, 58);
     if (book.leaving) ask = 82;
-    book.ex = innerWidth / 2 - box.left - book.x;
-    book.ey = clamp(middle * .92 - box.top - book.y, -book.h * .35, book.h * .8);
+    book.ex = innerWidth / 2 - box.left;
+    book.ey = clamp(middle * .92 - box.top, -box.height * .35, box.height * .8);
     return book.painted ? ask : 0;
   }
   function step(now) {
@@ -211,11 +232,8 @@
       if (now - drawn > 30 || age === FLIGHT) { drawn = now; fly(age / FLIGHT); }
       more = age < FLIGHT;
     }
-    const boxes = [...near].map(book => [book, book.card.getBoundingClientRect()]);
-    for (const row of rows) if (row.swipe) {
-      const far = row.grid.scrollWidth - row.grid.clientWidth, side = row.grid.clientWidth / 2 - row.side;
-      row.focus = way * side * (far > 0 ? 2 * Math.abs(row.grid.scrollLeft) / far - 1 : -1);
-    }
+    const boxes = [...near].filter(book => book.turning).map(book => [book, book.host.getBoundingClientRect()]);
+    rows.forEach(look);
     for (const [book, box] of boxes) {
       const target = goal(book, box, now);
       // A spring: soft at the beginning, soft at the end, at rest after about 300 ms.
@@ -245,13 +263,14 @@
     }
     wake();
   }, { rootMargin: '15% 20%' });
-  const rows = [...shelf.querySelectorAll('.shelf-section .promo-grid')].map(grid => ({ grid, focus: 0 }));
-  rows.forEach(row => {
-    const { grid } = row;
+  shelf.querySelectorAll('.shelf-section .promo-grid').forEach(grid => {
+    const row = { grid, focus: 0, books: [] };
+    rows.push(row);
     grid.querySelectorAll('.promo-card').forEach(card => {
       const cover = card.querySelector('picture'), link = card.querySelector('.promo-link');
-      const book = { id: books.size, row, card, cover, link, image: cover.querySelector('img'), open: 0, speed: 0, yaw: 0, ex: 0, ey: 0 };
+      const book = { id: books.size, row, card, cover, link, image: cover.querySelector('img'), open: 0, speed: 0 };
       books.set(card, card.book = book);
+      row.books.push(book);
       const free = () => { book.finger = 0; book.held = false; wake(); };
       card.addEventListener('pointerdown', e => {
         if (e.button) return;
@@ -281,15 +300,16 @@
   function size() {
     w = sky.clientWidth; h = sky.clientHeight;
     fly(still() ? 1 : age / FLIGHT);
-    for (const book of books.values()) {
-      const { row } = book;
-      const style = getComputedStyle(row.grid);
+    for (const row of rows) {
+      const { grid } = row, style = getComputedStyle(grid), shown = row.books.filter(book => book.card.offsetWidth);
+      if (!shown.length) continue;
       row.swipe = style.display === 'flex';
-      row.side = parseFloat(style.paddingInlineStart) + book.card.offsetWidth / 2;
-      row.columns = row.swipe ? 1 : Math.max(1, Math.round(row.grid.clientWidth / book.card.offsetWidth));
-      book.column = Math.round((rtl ? row.grid.clientWidth - book.card.offsetLeft - book.card.offsetWidth : book.card.offsetLeft) / Math.max(1, book.card.offsetWidth));
+      row.pitch = shown[0].card.offsetWidth;
+      row.side = parseFloat(style.paddingInlineStart) + row.pitch / 2;
+      row.columns = Math.round(grid.clientWidth / row.pitch);
+      // The place of a book in its row, from where one begins to read.
+      for (const { card, id } of shown) row.books[id - row.books[0].id].column = Math.round((rtl ? grid.clientWidth - card.offsetLeft - card.offsetWidth : card.offsetLeft) / row.pitch);
     }
-    for (const book of near) if (book.parts) { const { open } = book; undress(book); dress(book); book.open = open; }
     wake();
   }
   function sync() {

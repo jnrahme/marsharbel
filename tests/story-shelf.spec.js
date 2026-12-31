@@ -189,6 +189,28 @@ test('a finger that scrolls opens nothing by itself; a finger that rests opens t
   expect(Math.max(...rested.slice(1).map(([t,open],i)=>Math.abs(open-rested[i][1])/Math.max(16,t-rested[i][0])))).toBeLessThan(.45);
 });
 
+test('a frame of the movement changes no style attribute in the page, only what lies inside the books',async({page})=>{
+  // One such change makes the browser look at the whole page again: 926 elements, 40 ms on a slow phone, in every frame.
+  await open(page);
+  await expect(page.locator('.is-real').first()).toBeAttached();
+  const changes=await page.evaluate(async ()=>{
+    const seen=new Set(), before=new Set();
+    const watch=new MutationObserver(list=>list.forEach(m=>seen.add(m.target.tagName+'.'+m.target.className)));
+    watch.observe(document.querySelector('.shelf'),{subtree:true,attributes:true,attributeFilter:['style']});
+    const grid=document.querySelector('.promo-grid');
+    for(let i=0;i<20;i++) {
+      scrollTo({top:scrollY+12,behavior:'instant'});
+      grid.scrollLeft+=9;
+      await new Promise(done=>requestAnimationFrame(done));
+      before.add(getComputedStyle(document.querySelector('.is-real>picture')).transform);
+    }
+    watch.disconnect();
+    return {seen:[...seen],moved:before.size};
+  });
+  expect(changes.moved).toBeGreaterThan(5);
+  expect(changes.seen).toEqual([]);
+});
+
 test('a book whose painting comes late waits for it before it opens',async({page})=>{
   let release;
   const gate=new Promise(done=>{release=done;});
@@ -351,7 +373,7 @@ test('focus, a press and a real story page turn keep the same link and return ro
   else await page.mouse.click(box.x+40,box.y+50);
   await expect(page).toHaveURL(/\/joyful-annunciation$/);
   expect(await page.evaluate(()=>sessionStorage.getItem('shelf-default'))).toBe('true');
-  await expect(page.locator('.book-part,.shelf-flight')).toHaveCount(0);
+  await expect(page.locator('.book-parts,.shelf-flight')).toHaveCount(0);
   await expect(page.locator('#story-step')).toContainText('Page 1');
   await page.locator('#story-next').click();
   await expect(page.locator('#story-step')).toContainText('Page 2');
@@ -404,7 +426,7 @@ test('stop while open, continue, print and reopen the stopped shelf',async({page
   await stop.evaluate(e=>e.click());
   await expect.poll(()=>angle(card)).toBe(0);
   expect(await drawn(card)).toBe('none');
-  await expect(page.locator('.book-part')).toHaveCount(0);
+  await expect(page.locator('.is-real')).toHaveCount(0);
   const atRest=await flight(page);
   await page.waitForTimeout(200);
   expect(await flight(page)).toBe(atRest);
@@ -491,7 +513,7 @@ for (const mode of ['forced','reduced','saveData','no WebGL2','no graphics card'
       await card.locator('a').focus();
       await page.waitForTimeout(250);
       expect(await drawn(card)).toBe('none');
-      await expect(page.locator('.book-part')).toHaveCount(0);
+      await expect(page.locator('.is-real')).toHaveCount(0);
       await expect(card.locator('img')).toHaveCSS('object-fit','contain');
       await expect(card.locator('a')).toBeVisible();
       if(mode!=='forced') expect(await card.locator('picture').evaluate(e=>[getComputedStyle(e).backgroundImage.includes('linen'),getComputedStyle(e,'::after').content])).toEqual([true,'"The Annunciation"']);

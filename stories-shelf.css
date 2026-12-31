@@ -9,6 +9,7 @@ body.is-story-shelf .promo-link span[aria-hidden] { flex: none; }
 
 /* Signs above and below the line need room; at 1.5 a cut fourth line still showed them. */
 html:is([lang=ar], [lang=th], [lang=hi]) body.is-story-shelf { --lead: 1.3; }
+html[dir=rtl] body.is-story-shelf { --way: -1; }
 html:is([lang=ar], [lang=th], [lang=hi]) body.is-story-shelf main :is(h1, h2, .shelf-head h3, .shelf-section .promo-body h4) { line-height: 1.35; }
 html[lang=ar] body.is-story-shelf { --face: 'Noto Naskh Arabic', 'Noto Sans Arabic'; }
 html[lang=th] body.is-story-shelf { --face: 'Noto Serif Thai'; }
@@ -26,7 +27,7 @@ body.is-story-shelf .shelf-more .promo-link { gap: .45rem; border-radius: 1.6rem
 
 /* Morning. The birds land on the first case. */
 body.is-story-shelf {
-  --face: 'Cormorant Garamond';
+  --way: 1; --face: 'Cormorant Garamond';
   --pitch: min(clamp(73vw, 15rem, 92vw), 20rem, 56vh);
   --cover: calc(var(--pitch) * .84);
   --tall: calc(var(--cover) * 4 / 3);
@@ -69,8 +70,8 @@ body.is-story-shelf .shelf-head::after {
 body.is-story-shelf .shelf-section .promo-grid,
 body.is-story-shelf .shelf-section .promo-card::before {
   background: linear-gradient(#a9713a, #6b3f1b 7px, #0000 7px) no-repeat, linear-gradient(#120500b0, #0000 74px) 0 7px no-repeat,
-    url(/media/shelf/board.webp) calc(var(--from, 0px) - var(--at, 0) * var(--pitch)) calc(var(--base) - 18px) / calc(var(--pitch) * 5) 70px repeat-x,
-    url(/media/shelf/wall.webp) calc(var(--from, 0px) - var(--at, 0) * var(--pitch)) 0 / calc(var(--pitch) * 8 / 3) calc(var(--base) - 17px) repeat-x;
+    url(/media/shelf/board.webp) calc(var(--from, 0px) - var(--way) * var(--at, 0) * var(--pitch)) calc(var(--base) - 18px) / calc(var(--pitch) * 5) 70px repeat-x,
+    url(/media/shelf/wall.webp) calc(var(--from, 0px) - var(--way) * var(--at, 0) * var(--pitch)) 0 / calc(var(--pitch) * 8 / 3) calc(var(--base) - 17px) repeat-x;
 }
 body.is-story-shelf .shelf-section .promo-grid { position: relative; gap: 0; margin: 0; padding: 0; isolation: isolate; align-items: start; }
 body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card {
@@ -85,7 +86,7 @@ body.is-story-shelf .shelf-section .promo-card::after {
 
 /* A book: cloth or leather, a groove at the spine, the uncut painting, title and lines in gold. */
 body.is-story-shelf .shelf-section .promo-card picture {
-  --way: 1; --turn: 90deg; --stuff: url(/media/shelf/linen.webp);
+  --turn: 90deg; --stuff: url(/media/shelf/linen.webp);
   position: relative; z-index: 1; align-self: center; box-sizing: border-box; width: var(--cover); height: var(--tall); margin: var(--air) 0 52px;
   display: flex; flex-direction: column; align-items: center; overflow: visible; pointer-events: none;
   padding: calc(var(--cover) * .1) calc(var(--cover) * .05) calc(var(--cover) * .07); padding-inline-start: calc(var(--cover) * .115);
@@ -96,7 +97,7 @@ body.is-story-shelf .shelf-section .promo-card picture {
   --edge: calc(var(--way) * 1px);
   box-shadow: inset 0 0 0 1px #0003, inset 0 1px #ffffff40, calc(4 * var(--edge)) 0 0 -3px #f7e8c2, calc(5 * var(--edge)) 0 0 -3px #cbb07a, calc(6 * var(--edge)) 0 0 -3px #f7e8c2, calc(7 * var(--edge)) 0 0 -3px #cbb07a, calc(8 * var(--edge)) 0 0 -3px #f1dfb2, calc(9 * var(--edge)) 0 0 -3px #b99c66, calc(8 * var(--edge)) 0 var(--cloth), calc(9 * var(--edge)) 1px #0007, 18px 12px 24px #120500c4;
 }
-html[dir=rtl] body.is-story-shelf .shelf-section .promo-card picture { --way: -1; --turn: 270deg; border-radius: 5px 2px 2px 5px; }
+html[dir=rtl] body.is-story-shelf .shelf-section .promo-card picture { --turn: 270deg; border-radius: 5px 2px 2px 5px; }
 body.is-story-shelf .shelf-section [data-binding=leather] picture { --stuff: url(/media/shelf/leather.webp); }
 body.is-story-shelf .shelf-section [data-binding=half] picture { background-image: linear-gradient(105deg, #fff3d033, #0000 42%, #12050057), linear-gradient(var(--turn), #0005, #ffffff2e 2.4%, #0000 4.4%, #0000004d 6.6%, #ffffff2b 8.2%, #0000 10.5%), var(--stuff), linear-gradient(var(--turn), var(--spine) 10.6%, #0006 10.7%, #0000 12.5%); }
 body.is-story-shelf .promo-card picture::before {
@@ -131,7 +132,8 @@ body.is-story-shelf .promo-card:nth-child(5n) { --at: 4; }
   body.is-story-shelf :is(.shelf-head, .shelf-section .promo-grid) { margin-inline: calc(50% - 50vw); border-radius: 0; }
   body.is-story-shelf .shelf-section .promo-grid { display: flex; padding-inline: var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0; scrollbar-width: none; overscroll-behavior-x: contain; }
   body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card { flex: 0 0 var(--pitch); scroll-snap-align: center; }
-  body.is-story-shelf .shelf-section .promo-card:first-child::before { --from: var(--pad); inset-inline-start: calc(var(--pad) * -1); }
+  body.is-story-shelf .shelf-section .promo-card:first-child::before { inset-inline-start: calc(var(--pad) * -1); }
+  html:not([dir=rtl]) body.is-story-shelf .promo-card:first-child, html[dir=rtl] body.is-story-shelf .promo-card:last-child { --from: var(--pad); }
   body.is-story-shelf .shelf-section .promo-card:last-child::before { inset-inline-end: calc(var(--pad) * -1); }
 }
 @media (min-width: 701px) and (max-width: 1000px) { body.is-story-shelf { --pad: 1.6rem; } }
