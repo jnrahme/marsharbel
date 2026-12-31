@@ -18,10 +18,18 @@ window.storeProductPage = (piece, shop, failed) => {
   return (failed && piece.kind || !piece.kind && !piece.soon && piece.url === url) && url;
 };
 
+// Every way out to the shop says where it came from. The address keeps each byte it already had.
+window.storeCampaign = (address, content) => {
+  const [head, ...fragment] = address.split('#');
+  if (/[?&]utm_source=/.test(head)) return address;
+  const join = !head.includes('?') ? '?' : /[?&]$/.test(head) ? '' : '&';
+  return [`${head}${join}utm_source=marsharbel&utm_medium=referral&utm_campaign=store&utm_content=${content}`, ...fragment].join('#');
+};
+
 window.storeDetailLink = (sheet, url) => {
   const more = sheet.querySelector('.piece-elsewhere'), link = more.querySelector('a');
   more.hidden = !url;
-  if (url) link.href = url; else link.removeAttribute('href');
+  if (url) link.href = window.storeCampaign(url, new URL(url, document.baseURI).pathname.split('/').pop()); else link.removeAttribute('href');
   sheet.querySelector('.piece-made').hidden = !url && !sheet.querySelector('.piece-facts ul');
 };
 

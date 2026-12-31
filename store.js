@@ -881,7 +881,9 @@
             if (still()) {
               count('begin_checkout', all);
               kept.begin(cart.id);
-              window.location.href = cart.checkoutUrl;
+              // The tag keeps only the word /checkout, never the cart's own address.
+              window.MarGrowth?.event('outbound_shopify', undefined, { link_path: '/checkout', transport_type: 'beacon' });
+              window.location.href = window.storeCampaign(cart.checkoutUrl, 'checkout');
               return;
             }
           }

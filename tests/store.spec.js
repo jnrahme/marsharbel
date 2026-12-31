@@ -93,10 +93,10 @@ test('the filters count what is there, and an empty collection does not show', a
   await hoodie.getByLabel('Sand').check();
   await expect(hoodie.locator('.card-add')).toHaveText(/\$60$/);
   await hoodie.locator('.card-look').click();
-  await expect(sheet(page).locator('.piece-elsewhere a')).toHaveAttribute('href', `${SHOP}/products/noah-ark-hoodie?variant=71234567890123`);
+  await expect(sheet(page).locator('.piece-elsewhere a')).toHaveAttribute('href', `${SHOP}/products/noah-ark-hoodie?variant=71234567890123&utm_source=marsharbel&utm_medium=referral&utm_campaign=store&utm_content=noah-ark-hoodie`);
   await expect(sheet(page).locator('.stage-photos img')).toHaveCount(1);
   await sheet(page).getByLabel('S', { exact: true }).check();
-  await expect(sheet(page).locator('.piece-elsewhere a')).toHaveAttribute('href', /variant=71234567890124$/);
+  await expect(sheet(page).locator('.piece-elsewhere a')).toHaveAttribute('href', `${SHOP}/products/noah-ark-hoodie?variant=71234567890124&utm_source=marsharbel&utm_medium=referral&utm_campaign=store&utm_content=noah-ark-hoodie`);
 });
 
 test('one hundred and forty pieces arrive in order', async ({ page }, info) => {
@@ -404,7 +404,7 @@ test('the shop does not answer: every piece still has a way, and trying again wo
   const errors = await visit(page);
   await expect(page.locator('#store-shut')).toBeVisible({ timeout: 10000 });
   await expect(page.locator('#store-shut')).toContainText(WORDS['trouble.shop']);
-  await expect(page.locator('#store-shut').getByRole('link')).toHaveAttribute('href', `${SHOP}/collections/all`);
+  await expect(page.locator('#store-shut').getByRole('link')).toHaveAttribute('href', `${SHOP}/collections/all?utm_source=marsharbel&utm_medium=referral&utm_campaign=store&utm_content=collections-all`);
   await expect(page.locator('.line')).toHaveCount(14);
   await expect(line(page, 'Ave Maria Mug').locator('.line-look')).toHaveAttribute('href', '/store/ave-maria-mug');
   s.down = false;
@@ -477,10 +477,10 @@ test('without JavaScript the page says how to reach the shop, and every piece is
   await expect(page.locator('.strip-rooms a[href="#kids"]')).toHaveText(WORDS['strip.kids']);
   await expect(page.locator('#kids .room-kicker')).toHaveText(WORDS['clothing.kids']);
   await expect(page.locator('#store-plain')).toContainText(WORDS['all.plain']);
-  await expect(page.locator('#store-plain a')).toHaveAttribute('href', `${SHOP}/collections/all`);
+  await expect(page.locator('#store-plain a')).toHaveAttribute('href', `${SHOP}/collections/all?utm_source=marsharbel&utm_medium=referral&utm_campaign=store&utm_content=collections-all`);
   await expect(page.locator('.line-look:visible')).toHaveCount(14);
   const ways = await page.locator('.line-look').evaluateAll(all => all.map(a => [a.closest('.line').dataset.handle, a.getAttribute('href')]));
-  for (const [handle, href] of ways) expect(href).toBe(/coming-soon/.test(handle) ? `${SHOP}/products/${handle}` : `/store/${handle}`);
+  for (const [handle, href] of ways) expect(href).toBe(/coming-soon/.test(handle) ? `${SHOP}/products/${handle}?utm_source=marsharbel&utm_medium=referral&utm_campaign=store&utm_content=${handle}` : `/store/${handle}`);
   await expect(page.locator('.line-add:visible, [data-tote]:visible, dialog:visible')).toHaveCount(0);
   await context.close();
 });
@@ -1687,7 +1687,7 @@ test('garment details stay here and only verified Shopify pages get a size link'
       await expect(dialog.locator('.buy-fact')).toBeInViewport({ ratio: 1 });
       if (handle === found) {
         await expect(link).toBeVisible();
-        await expect(link).toHaveAttribute('href', SHOP + '/products/' + found + '?variant=' + variantIds[found + '/' + size].split('/').pop());
+        await expect(link).toHaveAttribute('href', SHOP + '/products/' + found + '?variant=' + variantIds[found + '/' + size].split('/').pop() + '&utm_source=marsharbel&utm_medium=referral&utm_campaign=store&utm_content=' + found);
       } else {
         await expect(link).toBeHidden();
         expect(await link.getAttribute('href')).toBeNull();
