@@ -34,6 +34,20 @@ async function amen(page, prefix = '', index = 0) {
   await expect(link).toBeFocused();
   return link;
 }
+// The frame of the keyboard focus stands out from the ground beside it, on ivory paper as on the dark band of the novena.
+async function framed(page, thing, where) {
+  await thing.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const { x, y, height } = await thing.boundingBox();
+  const shot = await page.screenshot({ clip: { x: x - 9, y: y + height / 2, width: 9, height: 1 } });
+  const contrast = await page.evaluate(async src => {
+    const image = new Image(); image.src = src; await image.decode();
+    const c = new OffscreenCanvas(image.width, 1), g = c.getContext('2d'); g.drawImage(image, 0, 0);
+    const light = ([r, g, b]) => [r, g, b].map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+    const row = Array.from({ length: image.width }, (_, i) => light(g.getImageData(i, 0, 1, 1).data) + .05);
+    return Math.max(...row.map(v => Math.max(v / row[0], row[0] / v))); // The first point is bare ground.
+  }, 'data:image/png;base64,' + shot.toString('base64'));
+  expect(contrast, where + ': the frame of the focus').toBeGreaterThan(3);
+}
 test('all twelve endings work in engines without relational selectors', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop', 'one full tour of the twelve pages');
   test.setTimeout(90000);
@@ -75,7 +89,11 @@ async function checkEndings(page, prefix, slug) {
     expect(end.last).toMatch(prefix ? /آمين[."]*$/ : /Amen[."]*$/);
     expect(end.day).toBe(count === 9 ? 'day-' + (i + 1) : '');
     expect(end.fits, path + ' ' + JSON.stringify(end)).toBe(true);
-    await amen(page, prefix, i);
+    if (!i) await page.keyboard.press('Tab'); // From here on the browser shows where the keyboard stands.
+    if (!i) await labels(page).first().focus();
+    if (!i) await framed(page, labels(page).first(), path + ' Amen');
+    const link = await amen(page, prefix, i);
+    if (!i) await framed(page, link, path + ' link');
     expect((await record(page)).page).toBe(path + (end.day ? '#' + end.day : ''));
   }
   await page.evaluate(k => sessionStorage.removeItem(k), key);

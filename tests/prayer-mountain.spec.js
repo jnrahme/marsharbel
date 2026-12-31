@@ -1715,6 +1715,7 @@ test('the mountain stays in the picture when an iPhone is turned, with the offli
       for (const [frame, views] of Object.entries(seen)) for (const name of ['rock', 'stones']) {
         const light = views.map(v => v[name]);
         expect(Math.min(...light) / Math.max(...light), when + ', ' + frame + ', light of the ' + name + ': ' + light).toBeGreaterThan(.7);
+        expect(Math.min(...light), when + ', ' + frame + ', the ' + name + ' never black: ' + light).toBeGreaterThan(30);
       }
     }
   }, { ...phone, serviceWorkers: 'allow' });

@@ -28,6 +28,7 @@
     text-decoration: underline;
     text-underline-offset: .2em;
   }
-  .prayer-amen :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-  .prayer-amen button:focus-visible { outline-color: #ac7841; }
+  /* Stronger than the shared frame of styles.css, which is made for ivory and cannot be seen on the dark band of the novena. */
+  .prayer-amen:not(#_) :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .prayer-amen:not(#_) button:focus-visible { outline-color: #ac7841; }
 }
