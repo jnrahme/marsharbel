@@ -9,7 +9,10 @@ async function local(ctx) {
   await ctx.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'look' }; });
   await ctx.route(url => url.hostname !== '127.0.0.1', r => r.abort());
 }
-test.beforeEach(async ({ context }) => local(context));
+test.beforeEach(async ({ context }, info) => {
+  test.skip(!['phone', 'laptop'].includes(info.project.name), 'finger and mouse are the two kinds that differ');
+  await local(context);
+});
 function terms(prefix) {
   return require('../locales/' + (prefix ? 'ar' : 'en') + '/prayer-well.json');
 }
@@ -156,6 +159,7 @@ test('blocked storage or a bare fragment cannot make a figure appear', async ({ 
 for (const type of [chromium, firefox, webkit]) {
   test(type.name() + ' follows the ending, return and still blessing', async ({ baseURL }, info) => {
     test.skip(info.project.name !== 'laptop', 'each engine varies the screen itself');
+    test.skip(type === firefox && process.platform === 'linux', 'Firefox does not start as root in the container of the build server');
     test.setTimeout(160000);
     const browser = await type.launch();
     try {
