@@ -3,7 +3,7 @@
 // accessibility-gate.spec.js. Phone only, offline, any axe violation fails.
 const fs = require('fs');
 const path = require('path');
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/signup-turnstile');
 const AxeBuilder = require('@axe-core/playwright').default;
 
 const LOCALES = ['ar', 'de', 'en', 'es', 'fr', 'it', 'pl', 'pt'];

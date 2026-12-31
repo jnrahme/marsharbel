@@ -194,6 +194,29 @@
 <p><a class="btn subtle" href="/saint-charbel-nine-days-2026.ics" download>Add our nine days to your calendar</a></p>
 <p>One file with nine morning reminders, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.</p>
 </div>
+<section class="section site-shell inline-signup" aria-labelledby="inline-signup-title">
+  <article class="card form-card">
+    <h2 id="inline-signup-title">Receive the daily prayer</h2>
+    <p>Saint Charbel's daily prayer is a free email at 6 AM: one short prayer, the day's rosary, and a prayer asking his intercession. You confirm by email, and every message has a one-tap unsubscribe.</p>
+    <div class="security-note" role="note"><strong>Free, always.</strong><span>No account, no password. Your email is used only for the daily prayer, and every email carries a one-tap unsubscribe.</span></div>
+    <p id="subscribe-availability" class="submit-status warn" role="status" hidden></p>
+    <form id="subscribe-form" class="testimony-form">
+      <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label>Your email address
+        <input type="email" name="email" maxlength="254" autocomplete="email" required aria-describedby="email-help email-error" placeholder="you@example.com" />
+      </label>
+      <p id="email-help" class="source-meta">We send one confirmation email first. Your subscription begins only after you tap the link inside it.</p>
+      <p id="email-error" class="submit-status warn" hidden></p>
+      <div class="human-verification"><h3>Human verification</h3><p>Complete the security check, then subscribe.</p><div id="turnstile-slot"></div></div>
+      <div id="submit-readiness" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div class="cta-row">
+        <button id="subscribe-btn" aria-describedby="submit-readiness" class="btn primary" style="min-height:44px" type="submit" disabled>Send me the daily prayer</button>
+      </div>
+    </form>
+    <p id="submit-status" class="submit-status" role="status" aria-live="polite" tabindex="-1"></p>
+    <p class="cta-row"><a class="btn subtle" href="/saint-of-the-day"><strong>Today&#x27;s Saint of the Day</strong></a></p>
+  </article>
+</section>
 <section aria-labelledby="sources"><h2 id="sources">Sources</h2><p>The prayer for this day is the traditional prayer published by the <a href="https://saintcharbel.com/novena-of-saint-charbel-en/">Monastery of Saint Maron, Annaya</a>. The reflection draws on these sources:</p><ul><li><a href="https://saintcharbel.com/novena-of-saint-charbel-en/">Monastery of Saint Maron, Annaya: Novena of Saint Charbel</a></li><li><a href="https://saintcharbel.com/saint-charbel-biography/">Monastery of Saint Maron, Annaya: Saint Charbel Biography</a></li><li><a href="https://www.vatican.va/content/paul-vi/fr/homilies/1977/documents/hf_p-vi_hom_19771009.html">Pope Paul VI, canonization homily, October 9, 1977 (French original)</a></li><li><a href="https://saintcharbel.com/monastery/">Monastery of Saint Maron, Annaya: Monastery and Sanctuary of Saint Charbel</a></li></ul><p>Marsharbel.com is an independent devotional site, not run by the monastery or the Lebanese Maronite Order. The official site of the Sanctuary of Saint Charbel at Annaya is <a href="https://saintcharbel.com">saintcharbel.com</a>, where you will find the monastery's Mass schedule and its own biography.</p></section>
 
 <nav class="nd-prevnext" aria-label="More days of the novena"><a class="btn subtle" href="/saint-charbel-novena-day-7">← Previous: Day 7 — Turning Back to God</a><a class="btn subtle" href="/saint-charbel-novena-day-9">Next: Day 9 — Trust to the End →</a></nav>
@@ -203,6 +226,10 @@
     <div class="site-shell">Day 8 of the Saint Charbel novena: an intention for a life centered on God, a reflection on his hermitage years, with a link to the prayer for that day. Author: Please pray for the person who made this website.</div>
   </footer>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4" integrity="sha384-AkNSQdptcXlJ0/NBZc4qGk86cDVXcCevwoWgEKIpHOEfbvlXGLlIkimQtONt8KNf" crossorigin="anonymous"></script>
+<script defer src="testimony-config.js?v=20260923-1"></script>
+<script defer src="testimony-client.js?v=20261228-1"></script>
+<script defer src="daily-prayer.js?v=20261008-1"></script>
 <script defer src="./app.js"></script>
 <script defer src="./locale-routes.js"></script>
 <script defer src="./translate.js?v=20260922-1"></script>

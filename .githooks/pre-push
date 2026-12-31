@@ -29,6 +29,8 @@ if ! REGEN_CHECKED_COMMIT_FILE="$checked_commit_file" npm run regen -- --check; 
   echo '[prepush] Run npm run regen to inspect repairable output; review and commit fixes before retrying.' >&2
   exit 1
 fi
+# The same browser gate as npm run push. SKIP_PREPUSH does not skip it.
+[[ ! -f "$root/scripts/ci/ui_gate.sh" ]] || bash "$root/scripts/ci/ui_gate.sh"
 [[ "${SKIP_PREPUSH:-}" != "1" ]] || exit 0
 # prepush.sh leaves out the checks that have just passed on this commit. It is loaded, not started: the
 # commit id then stays inside this process, and nothing outside it can claim that a commit was checked.
