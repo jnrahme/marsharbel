@@ -296,6 +296,17 @@ jobs:
         run: bash scripts/ci/timed.sh "Shared derived artifact contract" python3 -m unittest discover -s scripts/qa -p 'test_shared_derived_artifact.py'
 
       # These gates are not part of run_full_qa.sh. They run once, in parallel with the shards.
+      - name: Branch guard tests
+        run: bash scripts/ci/timed.sh "Branch guard tests" python3 -m unittest discover -s scripts/qa -p 'test_branch_guard.py'
+
+      # A pull request that is behind stage fails the required qa check. Re-running
+      # reads stage again, because this checkout fetches every branch.
+      - name: Branch contains the current stage
+        if: github.event_name == 'pull_request' && github.base_ref == 'stage'
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 scripts/ci/branch_guard.py --base origin/stage --head "$PR_HEAD"
+
       - name: New-page locale key gate tests
         run: bash scripts/ci/timed.sh "New-page locale key gate tests" python3 -m unittest discover -s scripts/qa -p 'test_new_page_locales.py'
 
