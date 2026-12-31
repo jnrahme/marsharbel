@@ -2626,6 +2626,26 @@ for (const hash of ['clothing', 'kids']) test('a swipe stops on the next piece i
   } finally { await at.end(); }
 });
 
+// The rail of the adults did not leave its first place under a trackpad.
+for (const hash of ['clothing', 'kids']) test('a trackpad moves the line, its long tail does not carry it on, and up and down it scrolls the page, in ' + hash, async ({}, info) => {
+  const at = await open(info, WIDE, hash), { page, section } = at;
+  try {
+    await expect(section).toHaveClass(/is-live/, { timeout: 12000 });
+    await section.locator('.collection-stage').evaluate(e => { const r = e.getBoundingClientRect(); scrollBy({ top: r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' }); });
+    const place = () => section.evaluate(e => { const s = e.wardrobe.state; return s.awake ? null : s.turnAt; }), top = () => page.evaluate(() => scrollY), { pace } = await at.state();
+    await expect.poll(place, { timeout: 12000 }).toBe(0);
+    const { x, y, width, height } = await section.locator('.collection-stage').boundingBox(); await page.mouse.move(x + width / 2, y + height * .45);
+    const before = await top();
+    for (const [way, want] of [[1, 1], [1, 2], [-1, 1], [-1, 0]]) {
+      for (const part of [.05, .12, .16, .16, .12, .04, .03, .02, .02, .015, .01, .01, .008, .006]) { await page.mouse.wheel(way * part * pace, 0); await page.waitForTimeout(12); }
+      await expect.poll(place, { timeout: 8000 }).toBe(want);
+    }
+    expect(await top(), 'sideways the page stands still').toBe(before);
+    await page.mouse.wheel(0, 240); await expect.poll(top).toBeGreaterThan(before + 100);
+    expect((await at.state()).turnAt).toBe(0); expect(at.errors).toEqual([]);
+  } finally { await at.end(); }
+});
+
 for (const hash of ['clothing', 'kids']) test('nothing jumps: a flick, a far tap, two quick taps, a hold in the middle of a glide, in ' + hash, async ({}, info) => {
   const at = await glass(info, hash), { page, section, pace, middle: m, y } = at, kids = hash === 'kids';
   const press = k => section.evaluate((e, k) => { if (e.id === 'kids') { const s = e.querySelector('select'); s.selectedIndex = k; s.dispatchEvent(new Event('change')); } else e.querySelectorAll('.collection-pieces button')[k].click(); }, k);

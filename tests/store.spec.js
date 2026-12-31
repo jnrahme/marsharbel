@@ -2362,7 +2362,7 @@ test('a hand on the live clothes: the line stays under it, a tap turns the piece
   const adult = page.locator('#clothing'), kids = page.locator('#kids'), pressed = piece => expect(adult.locator('button[data-piece="' + piece + '"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(adult).toHaveClass(/is-live/, live);
   const track = adult.locator('.collection-track');
-  await expect(track, 'sideways it lends its momentum, up and down it scrolls the page').toHaveCSS('touch-action', 'manipulation');
+  await expect(track, 'sideways the hand has it, up and down it scrolls the page').toHaveCSS('touch-action', 'pan-y pinch-zoom');
   await expect(track).toHaveAttribute('aria-hidden', 'true');
   await expect(track).toHaveAttribute('tabindex', '-1');
   const at = async name => (await book(page, name)).at, rests = (name, place) => expect.poll(() => at(name), { message: name + ' comes to rest', timeout: 15000 }).toBe(place);

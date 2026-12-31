@@ -886,43 +886,32 @@ void main(){
     section.prepend(canvas);
 
     // ---- The line. A finger or a mouse holds it one to one. Let go, it glides on from the place and with the speed it has to the next piece, a hard flick
-    // to the one after it, and stops there without going past. Only a trackpad scrolls a track that nobody sees, and its steps are the steps of the line:
-    // nothing writes to it while it runs. The rail has two ends; the washing line goes round and round.
-    const n = garden ? designs.length : kinds.length, HOME = 20, track = document.createElement('div');
-    let at = 0, shownAt = 0, speed = 0, lifted = 0, goal = 0, soft = 0, hand = null, run = 0, off = 0, offV = 0, whole = 0, last = 0, rests = 0, pace = 150, named = 0, leads = false, moved = false, refit = false, busy = false, drawn = false, patience = 0;
+    // to the one after it, and stops there without going past. A trackpad holds it in the same way and lets go when its push fades.
+    // The rail has two ends; the washing line goes round and round.
+    const n = garden ? designs.length : kinds.length, track = document.createElement('div');
+    let at = 0, shownAt = 0, speed = 0, lifted = 0, goal = 0, soft = 0, hand = null, run = 0, pace = 150, named = 0, leads = false, moved = false, refit = false, busy = false, drawn = false, patience = 0;
     track.className = 'collection-track'; track.tabIndex = -1; track.setAttribute('aria-hidden', 'true');
-    track.style.cssText = 'position:absolute;inset:0;visibility:hidden;display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent'; track.style.scrollSnapType = 'x mandatory';
-    for (let i = garden ? 2 * HOME : n - 1; i >= 0; i--) track.appendChild(document.createElement('i')).style.cssText = `flex:0 0 ${i ? 'var(--pace)' : '100%'};scroll-snap-align:start`;
-    const wrap = i => (i % n + n) % n, held = i => garden ? i : clamp(i, 0, n - 1), moving = () => hand || run || at !== goal;
-    const seat = to => { const x = (garden ? HOME : to) * pace; if (track.scrollLeft !== x) track.scrollLeft = x; };
+    track.style.cssText = 'position:absolute;inset:0;visibility:hidden;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent';
+    const wrap = i => (i % n + n) % n, held = i => garden ? i : clamp(i, 0, n - 1), moving = () => hand || at !== goal;
     const glide = to => { goal = held(to); run = soft = 0; begin(); };
     const begin = () => { busy = true; api.wake(.3); };
-    function rest() { busy = false; seat(goal); if (refit) { refit = false; resize = requestAnimationFrame(fit); } }
+    function rest() { busy = false; if (refit) { refit = false; resize = requestAnimationFrame(fit); } }
     // A spring without a bounce, exact for any length of a picture: [place, speed] after dt.
     const settle = (x, v, to, w, dt) => { const a = x - to, b = v + w * a, e = exp(-w * dt); return [to + (a + b * dt) * e, (b - w * (a + b * dt)) * e]; };
     function move(gap, quiet) {
       let dt = gap;
-      const before = shownAt, raw = track.scrollLeft / pace;
+      const before = shownAt;
       if (!met) { leads = !quiet; return shownAt = at = quiet ? goal : goal - .9; } // It waits beside its place until it is seen.
       if (hand) at = hand.to;
-      else if (quiet) { if (run) goal = held(round(at)); at = goal; speed = run = 0; }
+      else if (quiet) { at = goal; speed = run = 0; }
       else {
         // The picture in which the finger was lifted already has its last way in it, and only the rest of its time to go on.
-        const behind = run && off, most = max(.195, abs(at - before));
+        const most = max(.195, abs(at - before));
         if (lifted) { dt = clamp((performance.now() - lifted) / 1000, .001, dt); lifted = 0; }
-        if (run) {
-          [off, offV] = settle(off, offV, whole, 8, dt); // What is not a whole place is made up on the way.
-          at = raw - off;
-        } else [at, speed] = settle(at, speed, goal, soft || 8.6 + .9 * abs(goal - at), dt);
-        // Never more than the eye can follow from one picture to the next. What the phone is ahead is made up afterwards.
-        if (abs(at - before) > most) { at = before + sign(at - before) * most; off = raw - at; offV = behind && (off - behind) / dt; }
-        if (run) {
-          speed = (at - before) / gap; rests = raw === last ? rests + dt : 0;
-          if (!garden && (min(raw, at) <= .001 && speed < 0 || max(raw, at) >= n - 1.001 && speed > 0) || rests > .09) { goal = held(round(raw - whole)); run = 0; speed = clamp(speed, -7, 7); }
-        }
-        else if (abs(goal - at) < .0015 && abs(speed) < .03) { at = goal; speed = soft = 0; }
+        [at, speed] = settle(at, speed, goal, soft || 8.6 + .9 * abs(goal - at), dt);
+        if (abs(at - before) > most) at = before + sign(at - before) * most; // Never more than the eye can follow from one picture to the next.
+        if (abs(goal - at) < .0015 && abs(speed) < .03) { at = goal; speed = soft = run = 0; }
       }
-      last = raw;
       if (!moving()) { if (busy) rest(); } else if (!hand) api.wake(.1);
       // The name follows the piece that is nearest to the middle. Chosen by its name, the piece comes to the name.
       const near = held(round(at));
@@ -1000,7 +989,7 @@ void main(){
       const changed = piece !== was.piece || pattern !== was.pattern || key !== was.key;
       was = { piece, pattern, view, key }; named = here;
       if (!brought && (first || here !== wrap(goal) || moving())) {
-        hand = null; glide(garden ? round(at + ((here - at) % n + n * 1.5) % n - n / 2) : here); seat(goal);
+        hand = null; glide(garden ? round(at + ((here - at) % n + n * 1.5) % n - n / 2) : here);
         leads = met && drawn && round(at) !== goal;
       }
       if (changed) patience = brought ? 0 : performance.now() + 300;
@@ -1042,7 +1031,7 @@ void main(){
       const high = r.height, x = s.left - r.left + (side && !garden ? r.width * .028 : 0), middle = x + s.width / 2, right = side && garden ? head.left - r.left - 5 : r.width + 200;
       canvas.style.height = high + 'px';
       pace = round(garden && min(innerWidth, innerHeight) >= 600 ? min(middle - 103, r.width - middle - 103, right - middle - 103, .62 * s.width) : (side ? .435 : .43) * s.width);
-      track.style.setProperty('--pace', pace + 'px'); seat(goal);
+      
       api.size({ width: r.width, height: high }, { x, y: s.top - r.top, w: s.width, h: s.height }, {
         left: side && !garden ? head.right - r.left + 4 : -200, right,
         top: side ? -200 : head.bottom - r.top - 16, bottom: head.bottom - r.top - 8,
@@ -1058,7 +1047,6 @@ void main(){
       drawn = shown && !photo && visible && !document.hidden && !document.documentElement.classList.contains('sc-menu-open'); api.look(drawn);
       if (drawn || !met) return;
       // Out of sight the line is where it was going, and the button is there.
-      if (run) goal = held(round(at));
       hand = null; at = goal; speed = run = 0; leads = false; if (busy) rest();
     }
     const wide = new ResizeObserver(() => { cancelAnimationFrame(resize); resize = requestAnimationFrame(fit); });
@@ -1088,19 +1076,24 @@ void main(){
     on(track, 'pointerdown', e => {
       if (!shown || !met || !e.isPrimary || e.button) return;
       const mouse = e.pointerType === 'mouse';
-      if (moving()) { begin(); if (!garden) seat(held(round(at))); }
-      hand = { id: e.pointerId, mouse, x: e.clientX, y: e.clientY, at, to: at, from: track.scrollLeft, goal: run ? null : goal, t: e.timeStamp };
+      if (moving()) begin();
+      hand = { id: e.pointerId, mouse, x: e.clientX, y: e.clientY, at, to: at, goal, t: e.timeStamp };
       moved = abs(speed) > .8; trail = [[e.timeStamp, e.clientX]]; run = speed = 0;
       if (mouse) track.style.cursor = 'grabbing';
     });
+    function pull(to) { const past = to - held(to); hand.to = past ? held(to) + sign(past) * 2.3 * (1 - 1 / (abs(past) * .24 + 1)) : to; } // The ends give way like rubber.
+    // Let go with a speed: on in that direction to the next piece, quick enough to stop there and never past it.
+    function release(v, from) {
+      glide(abs(v) * pace > 280 ? v > 0 ? Math.ceil(at + v * .02 - .12) : floor(at + v * .02 + .12) : abs(at - from) > .2 ? round(at + sign(at - from) * .3) : round(at));
+      const way = abs(goal - at); run = 1; soft = clamp(abs(v) / max(way, .01), 10, 15); speed = v * (goal - at) > 0 ? sign(v) * min(abs(v), soft * way) : v;
+    }
     function drag(x, y, t) {
       if (!hand) return;
       const dx = x - hand.x, dy = y - hand.y;
-      if (!hand.side && max(abs(dx), abs(dy)) > (hand.mouse ? 4 : 9)) hand.side = abs(dx) > abs(dy) || track.scrollLeft !== hand.from ? 'x' : 'y';
+      if (!hand.side && max(abs(dx), abs(dy)) > (hand.mouse ? 4 : 9)) hand.side = abs(dx) > abs(dy) ? 'x' : 'y';
       if (hand.side === 'y' && !hand.mouse) return drop(t);
       if (!hand.side && abs(dx) < abs(dy)) return;
-      const to = hand.at - dx / pace, past = to - held(to);
-      hand.to = past ? held(to) + sign(past) * 2.3 * (1 - 1 / (abs(past) * .24 + 1)) : to; // The ends give way like rubber.
+      pull(hand.at - dx / pace);
       if (hand.side) moved = true;
       trail.push([t, x]); while (t - trail[0][0] > 90) trail.shift();
       begin();
@@ -1110,9 +1103,8 @@ void main(){
       const h = hand, [t0, x0] = trail[0], [t1, x1] = trail.at(-1); hand = null; at = h.to; lifted = t1; track.style.cursor = '';
       if (h.side !== 'x' && at === goal && !busy) return;
       speed = t - t1 < 60 && t1 > t0 ? clamp((x0 - x1) / max(t1 - t0, 8) * 1000 / pace, -12, 12) * (held(at) === at ? 1 : .3) : 0;
-      if (h.side !== 'x') return glide(h.goal !== null && t - h.t < 350 ? h.goal : round(at)); // A tap lets it go on, a longer hold stops it.
-      const v = speed; glide(abs(v) * pace > 280 ? v > 0 ? Math.ceil(at + v * .02 - .12) : floor(at + v * .02 + .12) : round(at)); // A quick one goes on the way it was going.
-      const way = abs(goal - at); soft = clamp(abs(v) / max(way, .01), 10, 15); if (v * (goal - at) > 0) speed = sign(v) * min(abs(v), soft * way); // Quick enough to stop there, never past it.
+      if (h.side !== 'x') return glide(t - h.t < 350 ? h.goal : round(at)); // A tap lets it go on, a longer hold stops it.
+      release(speed, h.at);
     }
     on(window, 'pointermove', e => { if (hand && e.pointerId === hand.id) { if (hand.mouse && !(e.buttons & 1)) drop(e.timeStamp); else drag(e.clientX, e.clientY, e.timeStamp); } });
     on(window, 'pointerup', e => { if (hand && e.pointerId === hand.id) drop(e.timeStamp); });
@@ -1121,7 +1113,18 @@ void main(){
     track.addEventListener('mousedown', e => { if (!e.button) e.preventDefault(); }, { signal: end.signal }); // It takes no focus and selects no words.
     on(track, 'touchmove', e => { const f = e.targetTouches[0]; if (e.touches.length > 1) drop(e.timeStamp); else if (f) drag(f.clientX, f.clientY, e.timeStamp); });
     for (const k of ['touchend', 'touchcancel']) on(track, k, e => drop(e.timeStamp));
-    on(track, 'wheel', e => { if (met && abs(e.deltaX) > abs(e.deltaY) && !run && !hand) { off = track.scrollLeft / pace - at; whole = round(off); offV = 0; run = 1; rests = 0; last = -1; begin(); } });
+// A trackpad sends its push in small steps and then a long tail of its own; the tail is not waited for.
+    let push = 0, felt = 0, idle = 0;
+    track.addEventListener('wheel', e => {
+      if (!shown || !met || e.ctrlKey || abs(e.deltaX) <= abs(e.deltaY)) return;
+      e.preventDefault(); // Or the browser goes back a page.
+      if (hand && !hand.wheel) return;
+      const by = e.deltaX * (e.deltaMode ? 16 : 1) / pace, gap = e.timeStamp - felt, on_ = gap < 140 && abs(by) < abs(push) * 1.5 + .01; felt = e.timeStamp; push = by;
+      if (!hand) { if (on_) return; hand = { wheel: true, side: 'x', at, to: at, way: at, goal, t: felt, most: 0 }; trail = []; run = speed = 0; }
+      const mine = hand; mine.way += by; pull(mine.way); mine.most = max(mine.most, abs(by)); trail.push([felt, by]); while (felt - trail[0][0] > 90) trail.shift(); begin();
+      const go = quick => { if (hand !== mine) return; const span = felt - trail[0][0], v = quick && span > 20 ? trail.slice(1).reduce((sum, p) => sum + p[1], 0) / span * 1000 : 0; hand = null; at = mine.to; release(clamp(v, -11, 11) * (held(at) === at ? 1 : 0), mine.at); };
+      clearTimeout(idle); if (abs(by) < mine.most * .3) go(true); else idle = setTimeout(go, 90);
+    }, { passive: false, signal: end.signal });
     on(track, 'click', e => { // A tap turns the piece in the middle, or brings the one beside it.
       if (moved) { moved = false; return; }
       const r = track.getBoundingClientRect(), near = held(round(at)), i = stage.classList.contains('is-enlarged') ? near : held(near + round((e.clientX - r.left - r.width / 2) / pace));
@@ -1132,7 +1135,7 @@ void main(){
     section.wardrobe = api;
   }
   if (navigator.connection?.saveData) return;
-  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=7' });
+  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=8' });
   if (catalog) new IntersectionObserver(l => catalog.classList.toggle('is-near', l.at(-1).isIntersecting), { rootMargin: '1500px' }).observe(catalog);
   sheet.onload = () => sheet.sheet.cssRules.length && document.querySelectorAll('.store-page .collection').forEach((section, i) => setTimeout(() => { // Without its styles a canvas would push the page apart.
     const pending = new AbortController();
