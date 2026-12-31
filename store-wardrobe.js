@@ -25,8 +25,8 @@
     toddler: { top: .129, low: .869, peg: .18, drop: 0, size: .80, ink: [.157, .64], shoulder: [.30, .184, .744, .288, .404, .24], thick: .004, loft: .024, heavy: .34, zoom: [2.15, .36], front: [2.85, .31], back: [2.15, .35], medal: [2.15, .37] }
   };
 
-  // How it swings on its hanger: swings in a second, how soon they die away, the widest lean, how easily it gives.
-  const sway = k => k.hat ? [2.3, .6, .075, .4] : [2.15 - 1.1 * k.heavy, .29 + .15 * k.heavy, .27 - .2 * k.heavy, .95 - .55 * k.heavy];
+  // How it sways on its hanger: sways in a second, how soon they die away, the widest lean while it is pulled along.
+  const sway = k => k.hat ? [2.2, .7, .03] : [2 - .8 * k.heavy, .62 + .1 * k.heavy, .08 - .045 * k.heavy];
 
   // ---- The net of one kind of garment, cut from the outline of its photograph.
   const FINE = 128;
@@ -367,7 +367,7 @@ void main(){
     let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, cast, box = null, frame_ = { x: 0, y: 0, w: 300, h: 300 }, keep = [0, 1e5, 1e5, 1], rod = [0, 0], words = { left: 0, right: 1e5, top: 0, glass: [0, 0, 0, 0] }, fine = 1, busy = false, tick = 0, was = 0, time = 0, awake = 0, span = 1;
     // The line stands at turnAt, a fraction between two pieces. One place is as wide at every depth, so the hanger stays under the finger.
     const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }, rope = { y: 0, v: 0 }; let detail, near = 0, F = 1000, pace = 150, far = EYE, room = [[400, 0], [400, 0]], turnAt = 0, turnV = 0, front = 0, apart = 0, offered, doubt = 0;
-    const make = i => ({ i, kind: null, key: '', art: [null, null], net: null, fit: 1, yaw: 0, spin: 0, spinV: 0, r: 0, w: 0, a: 0, b: 0, bv: 0, h: 0, hv: 0, lean: 0, stir: 0, face: 0, swap: 0, lift: 0, hx: 0, hy: 0, hz: 0, flat: 1, scale: 1, fade: 0, seed: i * 2.399, sway: sway({ heavy: .2 }) });
+    const make = i => ({ i, kind: null, key: '', art: [null, null], net: null, fit: 1, yaw: 0, spin: 0, spinV: 0, w: 0, a: 0, b: 0, bv: 0, h: 0, hv: 0, lean: 0, stir: 0, face: 0, swap: 0, lift: 0, hx: 0, hy: 0, hz: 0, flat: 1, scale: 1, fade: 0, seed: i * 2.399, sway: sway({ heavy: .2 }) });
     const items = Array.from({ length: N }, (_, i) => make(i)), spare = garden ? [] : [make(-1), make(N)]; // The rail ends with an empty hanger on each side.
     const bent = d => garden ? ((d % N) + N * 1.5) % N - N / 2 : d; // The line goes round, the rail has two ends.
 
@@ -578,8 +578,8 @@ void main(){
       g.visible = soft ? ease(end, end - soft, abs(X)) : abs(X) < end ? 1 : 0;
       g.hz = garden ? 0 : -.165 * edge;
       g.hx = X * (cam.z - g.hz) / F;
-      g.scale = g.fit * (1 - .25 * edge);
-      g.yaw = g.spin + .51 * sin(PI * g.swap) ** 2 * (1 - edge) - (garden ? .17 : .5) * sign(d) * edge;
+      g.scale = g.fit * (1 - .2 * edge);
+      g.yaw = g.spin + .51 * sin(PI * g.swap) ** 2 * (1 - edge) - (garden ? .12 : .3) * sign(d) * edge;
       if (!garden) return;
       // Use the chord between the actual two bites of the pegs, even on the reverse.
       const k = KINDS[g.kind], x = clamp(g.hx / span, -1.4, 1.4), r = k.peg * k.size * g.scale, step = r * cos(g.yaw) / span, a = lineY(x - step), b = lineY(x + step);
@@ -603,16 +603,15 @@ void main(){
       }
       g.fresh = true;
     }
-    // ---- Weight. The hanger goes where the line goes, the cloth would rather stay where it is. r is how far the body is behind its hanger, w its own speed,
-    // both in places; b is the hem, which follows the body, and h its turn, which follows the hook. The way of the hanger alone drives them.
-    const calmDown = g => Object.assign(g, { r: 0, w: 0, a: 0, b: 0, bv: 0, hv: 0, lean: 0, stir: 0 });
+    // ---- Weight. A piece hangs from its hook as one whole: pulled along it leans back a little, and when the line stops it sways out once.
+    // a is its lean and w the speed of that; b is the hem, a moment later, and h its turn. Neither has a bounce of its own, or the cloth looks like rubber.
+    const calmDown = g => Object.assign(g, { w: 0, a: 0, b: 0, bv: 0, hv: 0, lean: 0, stir: 0 });
     function swing(g, v, dt) {
-      const [hz, damp, most, gives] = g.sway, w = 2 * PI * hz, twist = garden ? .1 : .42;
-      g.w -= (w * w * g.r + 2 * damp * w * (g.w - .55 * v)) * dt;
-      g.r += (g.w - v) * dt;
-      g.a = most * Math.tanh(gives * g.r / most); g.lean = g.a * .55;
-      spring(g, 'b', 'bv', g.a * 1.08, hz * 1.6, .36, dt);
-      spring(g, 'h', 'hv', g.yaw, garden ? 3 : 2.3, .4, dt); g.h = clamp(g.h, g.yaw - twist, g.yaw + twist);
+      const [hz, damp, most] = g.sway, twist = garden ? .03 : .1, hem = g.b;
+      spring(g, 'a', 'w', -most * Math.tanh(v * .24), hz, damp, dt);
+      g.lean = g.a * .9;
+      g.b += (g.a * 1.12 - g.b) * (1 - exp(-dt * 20)); g.bv = (g.b - hem) / dt;
+      spring(g, 'h', 'hv', g.yaw, 3, 1, dt); g.h = clamp(g.h, g.yaw - twist, g.yaw + twist);
     }
     // One picture. The line says where it stands; its way is gone in small even steps, so the weight is the same on every screen.
     function step(gap) {
@@ -624,7 +623,7 @@ void main(){
           time += dt;
           for (const a of ['x', 'y', 'z']) spring(cam, a, 'v' + a, go[a], .95, 1, dt);
           apart += ((near ? 1 : 0) - apart) * (1 - exp(-dt * 7));
-          spring(rope, 'y', 'v', .0022 * min(6, abs(speed)), 2.3, .2, dt); // The line tightens while it is pulled and gives again when it stops.
+          spring(rope, 'y', 'v', .0016 * min(6, abs(speed)), 2.3, .9, dt); // The line tightens while it is pulled and gives again when it stops.
         }
         for (const g of items) if (g.kind) turn(g, quiet, speed, dt, n === times && gap);
         for (const g of spare) { hang(g); if (quiet) calmDown(g); else swing(g, -speed, dt); }
@@ -653,7 +652,7 @@ void main(){
       }
       hang(g); swing(g, -speed, dt);
       if (!gap) return;
-      const moving = max(abs(speed) * .4, abs(g.w + speed), abs(g.r) * 5, abs(g.bv), abs(g.b) * 4, abs(g.hv) * .5, abs(g.h - g.yaw) * 3, abs(g.spinV), g.swap), flat = named ? ease(.16, .01, moving) * (1 - g.edge) : 0;
+      const moving = max(abs(speed) * .4, abs(g.w), abs(g.a) * 4, abs(g.bv), abs(g.b) * 4, abs(g.hv) * .5, abs(g.h - g.yaw) * 3, abs(g.spinV), g.swap), flat = named ? ease(.16, .01, moving) * (1 - g.edge) : 0;
       g.stir += (min(.02, .006 * abs(g.bv) + .004 * abs(g.hv)) - g.stir) * (1 - exp(-gap * 12));
       g.flat += (flat - g.flat) * (1 - exp(-gap * (g.flat > flat ? 13 : 5)));
       g.fade += (fade - g.fade) * (1 - exp(-gap * 12));
@@ -851,11 +850,11 @@ void main(){
         return [frame_.x + frame_.w / 2 + (at(0) - cam.x) / z, frame_.y + frame_.h / 2 - (at(1) - cam.y) / z];
       },
       look(on) { if (seen_ === on) return; seen_ = on; if (on) wake(); else { cancelAnimationFrame(raf); raf = last = 0; } },
-      push(dx) { items[front].w += dx * .05; wake(.4); },
+      push(dx) { const g = items[front]; g.w += dx * .25 * g.sway[2]; wake(.4); },
       touch(x, y, vx, vy) { // A hand that brushes over the piece in front.
         const g = items[front], k = (cam.z - g.hz) / F; if (!g.net || still()) return;
         const X = (cam.x + (x - frame_.x - frame_.w / 2) * k - g.hx) / g.scale, low = clamp((g.hy - cam.y + (y - frame_.y - frame_.h / 2) * k) / g.scale - KINDS[g.kind].drop, 0, .7), by = exp(-X * X * 9) * low * clamp(vx, -30, 30);
-        g.w = clamp(g.w + by * .06, -1.6, 1.6); g.hv = clamp(g.hv - by * X * .5, -2, 2);
+        g.w = clamp(g.w + by * .4 * g.sway[2], -.6, .6); g.hv = clamp(g.hv - by * X * .3, -1, 1);
         if (vx || vy) wake(.4);
       },
       wake, paint, ready: null,
