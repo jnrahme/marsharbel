@@ -1,5 +1,5 @@
 // The photograph and all links must work independently of the enhanced WebGL scene.
-const { test: base, expect, chromium, firefox, webkit } = require('@playwright/test');
+const { test: base, expect, chromium, firefox, webkit, devices } = require('@playwright/test');
 const { readFileSync, statSync, existsSync } = require('node:fs');
 const { gzipSync } = require('node:zlib');
 const { join } = require('node:path');
@@ -301,7 +301,10 @@ function instrument({ parallel = false, save = false, held = false, replay = fal
         if (name === 'getUniformLocation' && !busy) glState.events.push('late uniform');
         if (name === 'drawArrays') glState.draws++;
         if (name === 'frontFace') glState.front = args[0];
-        if (name === 'texImage2D') glState.photo = args.at(-1).currentSrc || glState.photo;
+        if (name === 'texImage2D') {
+          glState.photo = args.at(-1).currentSrc || glState.photo;
+          if (args.at(-1).complete === false) glState.events.push('empty photograph');
+        }
       };
     }
   });
@@ -1249,6 +1252,22 @@ test('each extra lamp names its doorway on focus, hover and press', async ({ pag
 });
 
 // The shared frame is made for ivory paper: dark brown. On the dark band of the mountain it could not be seen (2.6 to 1).
+test('the golden thread above the next title stays clear of the words under the mountain', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [width, height] of sizes) {
+    await page.setViewportSize({ width, height });
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    const [thread, words] = await page.evaluate(() => {
+      const title = document.querySelector('#find-a-prayer > h2'), bead = getComputedStyle(title, '::after'), range = document.createRange();
+      range.selectNodeContents(document.querySelector('.pv-caption'));
+      const top = title.getBoundingClientRect().top + parseFloat(bead.top);
+      return [bead.content === 'none' ? null : top, Math.max(...[...range.getClientRects()].map(r => r.bottom))];
+    });
+    if (thread !== null) expect(thread - words, width + 'x' + height).toBeGreaterThan(8);
+  }
+});
+
 test('the frame of the keyboard focus is bright on the dark mountain', async ({ page }) => {
   for (const [width, height] of [[390, 844], [640, 360], [1366, 768]]) {
     await page.setViewportSize({ width, height });
@@ -1608,6 +1627,87 @@ for (const failure of ['missing', 'wrong shape', 'wrong rim', 'missing rim']) {
     }
   });
 }
+
+// Safari loads a photograph once more when it is put into the page, and until then it is empty. With the offline worker running
+// this lasted long enough for the card to take nothing: after turning an iPhone the mountain was black.
+for (const early of [false, true]) test('the card gets whole photographs when a phone is turned ' + (early ? 'before the scene is ready' : 'and turned back'), async ({ page }) => {
+  await page.addInitScript(() => {
+    const put = Element.prototype.replaceChildren;
+    HTMLPictureElement.prototype.replaceChildren = function (...images) {
+      put.apply(this, images);
+      for (const img of images) {
+        const decode = img.decode.bind(img), whole = new Promise(go => setTimeout(go, 250));
+        Object.defineProperty(img, 'complete', { configurable: true, value: false });
+        whole.then(() => { delete img.complete; });
+        img.decode = () => whole.then(decode);
+        // A scene that was waiting for its programs goes on while the photographs are empty.
+        window.card.ready = true;
+      }
+    };
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  const stage = page.locator('.pv-stage'), views = [[844, 390, 'wide'], [390, 844, 'tall'], [844, 390, 'wide']];
+  if (early) {
+    await page.addInitScript(instrument, { held: true });
+    await page.goto(route);
+    await expect.poll(() => page.evaluate(() => card.links)).toBe(5);
+  } else await running(page);
+  for (const [width, height, frame] of views) {
+    await page.setViewportSize({ width, height });
+    await expect(stage).toHaveAttribute('data-frame', frame);
+    await page.locator('.pv-art').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await expect(stage).toHaveClass(/is-live/);
+    await moving(page);
+    expect(await page.evaluate(() => [card.photo.split('/').pop(), card.events])).toEqual(['valley-' + frame + '.webp', []]);
+  }
+});
+test('the mountain stays in the picture when an iPhone is turned, with the offline worker running', async ({ baseURL }, info) => {
+  test.skip(info.project.name !== 'laptop', 'starts its own engine');
+  test.setTimeout(90000);
+  const { defaultBrowserType, ...phone } = devices['iPhone 13'];
+  const ran = await withCard(webkit, baseURL, async page => {
+    const stage = page.locator('.pv-stage');
+    for (const done of [false, true]) {
+      const when = done ? 'after a prayer' : 'on arrival', seen = { tall: [], wide: [] };
+      await page.setViewportSize({ width: 390, height: 664 });
+      await page.goto(route);
+      await page.waitForFunction(() => navigator.serviceWorker.controller);
+      await expect(stage).toHaveClass(/is-live/, { timeout: 15000 });
+      if (done) {
+        // The saint stays after the blessing. The stones in front of him are a photograph of their own.
+        await page.evaluate(prayerCompleted, true);
+        await expect.poll(() => page.evaluate(() => window.__VALLEY_STATE__.well), { timeout: 25000 }).toBeGreaterThanOrEqual(10);
+      }
+      for (const frame of ['tall', 'wide', 'tall', 'wide', 'tall']) {
+        await page.setViewportSize(frame === 'tall' ? { width: 390, height: 664 } : { width: 750, height: 342 });
+        await expect(stage).toHaveAttribute('data-frame', frame);
+        const art = page.locator('.pv-art');
+        await expect.poll(async () => {
+          await art.evaluate(el => el.scrollIntoView({ block: 'end', behavior: 'instant' }));
+          await page.waitForTimeout(200);
+          return art.evaluate(el => el.getBoundingClientRect().bottom - innerHeight);
+        }, 'the well is in the window').toBeLessThan(2);
+        await expect(stage).toHaveClass(/is-live/, { timeout: 15000 });
+        await page.waitForTimeout(700);
+        const { x, y, width, height } = await art.boundingBox(), light = {};
+        for (const [name, left, top, right, bottom] of [['rock', .3, .45, .9, .75], ['stones', .3, .86, .6, .98]]) {
+          const clip = { x: x + width * left, y: y + height * top, width: width * (right - left), height: height * (bottom - top) };
+          const pixels = await sample(page, await page.screenshot({ clip }));
+          light[name] = Math.round(pixels.reduce((sum, n) => sum + n, 0) / pixels.length);
+        }
+        seen[frame].push(light);
+      }
+      info.annotations.push({ type: 'light', description: when + ' ' + JSON.stringify(seen) });
+      if (process.env.MOUNTAIN_REVIEW) console.log(when, JSON.stringify(seen));
+      // The camera, the lamps and the water move a little. Without its photograph the rock had a fifth of its light.
+      for (const [frame, views] of Object.entries(seen)) for (const name of ['rock', 'stones']) {
+        const light = views.map(v => v[name]);
+        expect(Math.min(...light) / Math.max(...light), when + ', ' + frame + ', light of the ' + name + ': ' + light).toBeGreaterThan(.7);
+      }
+    }
+  }, { ...phone, serviceWorkers: 'allow' });
+  test.skip(!ran, 'Safari\u2019s engine has no card here');
+});
 
 for (const kind of ['plate', 'rim', 'depth', 'mask']) {
   test('rotation refuses a wrong-shaped ' + kind, async ({ page }) => {
