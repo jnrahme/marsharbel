@@ -18,7 +18,7 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
   test.beforeEach(({}, info) => { test.skip(info.project.name !== 'laptop', 'opens its own windows'); test.skip(!browser, `${kind} is not installed`); test.skip(!real, 'needs a real graphics card'); });
 
   // fresh: the programs are changed by a hair, so that no browser takes them from its memory, as on a first visit.
-  async function open(info, size, { fresh = false, route = ROUTES.en } = {}) {
+  async function open(info, size, { fresh = false, route = ROUTES.en, code = '' } = {}) {
     const context = await browser.newContext({ ...size, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }), errors = [];
     await context.addInitScript(() => {
       window.__MARSHARBEL_QA__ = { runner: 'test' }; window.seen = { asked: 0, shift: 0, paint: 0, silent: 0 };
@@ -28,6 +28,7 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
       let last = performance.now(); setInterval(() => { const now = performance.now(); if (seen.asked) seen.silent = Math.max(seen.silent, now - Math.max(last, seen.asked)); last = now; }, 4);
     });
     await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+    if (code) await context.route('**/angel-scene.js*', r => r.fulfill({ body: code, contentType: 'text/javascript' }));
     if (fresh) { const n = String(Math.floor(Math.random() * 9e5) + 1e5), code = readFileSync(path.join(__dirname, '..', 'angel-scene.js'), 'utf8').replaceAll('o=vec4(', `o=1.00${n}*vec4(`); await context.route('**/angel-scene.js*', r => r.fulfill({ body: code, contentType: 'text/javascript' })); }
     const page = await context.newPage(); page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (/^angel /.test(m.text())) errors.push(m.text()); });
     await page.goto(route, { waitUntil: 'load' }); await expect(page.locator('.angel-view')).toHaveClass(/is-live/, { timeout: 25_000 }); await page.waitForFunction(() => { const s = document.querySelector('.angel-view canvas').scene.state; return s.side; }, null, { timeout: 25_000 });
@@ -61,6 +62,13 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
       for (let i = 2; i < steps.length - 2; i++) { const near = [steps[i - 2], steps[i - 1], steps[i + 1], steps[i + 2]].sort((a, b) => a - b); expect(steps[i] / Math.max(.5, (near[1] + near[2]) / 2), `${size.viewport.width} px wide, at ${(i / 250).toFixed(3)}`).toBeLessThan(1.6); }
       await end();
     }
+  });
+
+  test('a card that draws fewer points shows the same craters', async ({}, info) => {
+    const code = readFileSync(path.join(__dirname, '..', 'angel-scene.js'), 'utf8'), opened = code.replace('let fine = 1,', 'let fine = 1; window.fewer = v => { fine = v; }; let '); expect(opened).not.toBe(code);
+    const { page, errors, end } = await open(info, PHONE, { code: opened });
+    for (const p of [.54, .60, .66]) { await page.evaluate(() => fewer(1)); const all = await at(page, p); await page.evaluate(() => fewer(.5)); const half = await at(page, p), grey = c => (c[0] + c[1] + c[2]) / 3; expect(all.reduce((n, c, i) => n + Math.abs(grey(c) - grey(half[i])), 0) / all.length, `at ${p}`).toBeLessThan(6); }
+    expect(errors).toEqual([]); await end();
   });
 
   test('a turned phone and a turned tablet get the picture for their new shape', async ({}, info) => {

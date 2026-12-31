@@ -11,7 +11,7 @@
 
   const FRAG = `#version 300 es
 precision highp float;in vec2 s;out vec4 o;
-uniform sampler2D uBelow,uRobe,uKinds,uBeams,uEarth,uMoon;uniform vec4 uFit,uForm,uGoal,uWay,uBeam,uLight;uniform vec3 uFar;uniform float uT,uGlow,uFlip;uniform vec2 uShape,uHeart,uTurn,uSide[24];
+uniform sampler2D uBelow,uRobe,uKinds,uBeams,uEarth,uMoon;uniform vec4 uFit,uForm,uGoal,uWay,uBeam,uLight;uniform vec3 uFar,uShape;uniform float uT,uGlow,uFlip;uniform vec2 uHeart,uTurn,uSide[24];
 float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float soft(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}
@@ -39,7 +39,7 @@ float dots(vec2 q,float n,float pass,float often,float size){ // Stars and dust 
   q.y+=(uWay.y+uT*.012)*pass;q*=n;vec2 i=floor(q),f=(fract(q)-.5-.66*(vec2(h2(i),h2(i+31.7))-.5))*uShape.y*uFit.w/n;float w=h2(i+5.1),on=max(0.,w-1.+often)/often;
   return on*on*(.62+.38*sin(uT*(.7+1.9*w)+6.2832*h2(i+9.7)))*exp(-dot(f,f)/size);
 }
-float dust(vec2 q,vec2 X,vec2 Y,float n){ // its own craters, smaller, each patch from another place
+float dust(vec2 q,vec2 X,vec2 Y,float n){
   float k=exp2(n),r=0.,all=0.;q=q*k*10.+n*.37;
   for(int i=0;i<4;i++){vec2 c=floor(q)+vec2(i&1,i/2),f=q-c,w=1.-abs(f);w.x*=w.y;w.x*=w.x;w.x*=w.x;f=f*.1+vec2(.52,.62)+vec2(.1,.17)*vec2(h2(c+n*7.),h2(c+n*7.+31.7));all+=w.x;r+=w.x*textureGrad(uMoon,f,X*k*.5,Y*k*.5).g/max(.12,textureLod(uMoon,f,4.5).g);}
   return r*r/all/all;
@@ -53,7 +53,7 @@ vec3 way(vec2 t){
   }
   float S=uGoal.w,C=sqrt(1.-S*S),D=S+v.y*C,lies=0.;
   if(D>0.){ // from above the picture of the Moon, from below a plain up to the horizon
-    vec2 w=vec2(v.x*S,v.y)/D,q=w*side/uGoal.z*.5,X=dFdx(q),Y=dFdy(q);float r=length(w),far=length(q+vec2(.045,.10)),near=max(0.,-log2(sqrt(length(X)*length(Y))*1000.)-.2),wide=rise(0.,.7,D/S),i=floor(near),own=1.-rise(2.,4.,near);
+    vec2 w=vec2(v.x*S,v.y)/D,q=w*side/uGoal.z*.5,X=dFdx(q),Y=dFdy(q);float r=length(w),far=length(q+vec2(.045,.10)),near=max(0.,-log2(sqrt(length(X)*length(Y))*uShape.z*1000.)-.2),wide=rise(0.,.7,D/S),i=floor(near),own=1.-rise(2.,4.,near);
     vec3 b=textureGrad(uMoon,vec2(.545,.60)+q,X,Y).rgb;b=mix(.3,1.,wide)*mix(vec3(.23),b*b,own*mix(.45,1.,wide))*mix(i<1.?1.:dust(q,X,Y,i),dust(q,X,Y,i+1.),rise(0.,1.,near-i));
     float ring=fract(r*2.4-uT*.13)-.5;b*=(1.+uLight.y*(vec3(1.6,1.7,1.35)*exp(-r/(.10+min(.35,uGoal.z*.004)))+vec3(.8,.9,.7)*exp(-26.*ring*ring-r*2.6)))/(1.+(1.-own)*r*1.7);lies=mix(1.,1.-rise(.452,.462,far),own);c=mix(c*rise(.455,.47,far*own+1.-own),b,lies);
   }
@@ -68,13 +68,13 @@ void place(vec2 t){
   vec2 p=uFit.xy+t*uFit.zw,r=p,e=vec2(.0016,0.),X=vec2(dFdx(p.x),0.),Y=vec2(0.,dFdy(p.y)),d=vec2((p.x-uHeart.x)*uShape.x,p.y-uHeart.y),z=p-vec2(uHeart.x+.05,uForm.w);
   bool tall=uShape.x<1.;float born=rise(44.,14.,uFit.z),below=max(0.,p.y-1.),breath=.5+.5*sin(uT*.55),swell=(.78+.44*breath)*uGlow,beam=0.;
   vec3 k=textureGrad(uKinds,p,X,Y).rgb,w=vec3(0.),warm=vec3(1.,.965,.90),c=textureGrad(uBelow,p,X,Y).rgb;float foot=min(1.,(k.r+k.g)*1.6)*step(0.,p.x)*born;
-  if(p.y>.97){vec2 g=vec2(1.-p.x,p.y-(tall?.235:.05));g.y=min(g.y,2.-g.y);c=mix(c,textureGrad(uBelow,g,X,Y).rgb,rise(.972,.996,p.y));}c*=c; // below the picture its ground goes on
+  if(p.y>.97){vec2 g=vec2(1.-p.x,p.y-(tall?.235:.05));g.y=min(g.y,2.-g.y);c=mix(c,textureGrad(uBelow,g,X,Y).rgb,rise(.972,.996,p.y));}c*=c;
   if(uGlow>0.){ // a little light out of everything; from afar nobody could see it
     float glow=textureLod(uKinds,p-vec2(0.,.012),5.2).r*.55+textureLod(uKinds,p-vec2(0.,.03),6.4).r*.75,by=min(1.,glow*1.5+.12),plane=1./max(p.y-uForm.z,.012),wave=length(vec2((p.x-uHeart.x)*uShape.x*1.4,.0)*plane+vec2(0.,plane-1./(uForm.w-uForm.z))*.12),ring=fract(wave*.16-uT*.045)-.5;ring=exp(-25.*ring*ring);
     w=textureGrad(uBeams,p,X,Y).rgb;w*=w;beam=w.r*stream(d)*swell;
     c*=1.+textureLod(uKinds,p,4.5).r*(.03+.13*breath)*uGlow*(1.-rise(.45,.95,dot(c,vec3(.3,.59,.11)))); // the skin gives light and keeps its form
     c+=uGlow*(warm*glow*k.b*(.05+.05*breath)*(.35+2.*c));
-    c+=warm*k.b*swell*(w.b*(.02+.36*c)+c*ring*.24*exp(-wave*.10)); // it goes out over the ground in slow waves
+    c+=warm*k.b*swell*(w.b*(.02+.36*c)+c*ring*.24*exp(-wave*.10));
     c+=uGlow*(c*k.b*(.05+.10*soft(p*vec2(9.,30.)+vec2(uT*.05,0.)))+warm*(k.r+k.g)*glow*.05*(.6+.4*breath));
     c+=uGlow*(vec3(.20,.52,.28)*foot*c*textureLod(uRobe,clamp(vec2(p.x,(p.y-.05)/uForm.x),0.,1.),5.).a*.24+vec3(1.,.985,.95)*sparks(p)*(k.r*.6+k.g*(1.-rise(uForm.w-.075,uForm.w-.045,p.y))+k.b*(.10+1.1*by*by+.9*ring)));
     c+=vec3(1.,.985,.93)*(beam*(k.b*(.035+.26*c)+(1.-k.b)*.42*beam)+w.g*(1.-k.b)*.08*swell)*(1.-foot); // beams
@@ -179,7 +179,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     lie = fit(shown); const mid = (f.foot[0] + f.foot[1]) / 2, x = (mid - lie[0]) / lie[2], end = (f.sole - lie[1]) / lie[3];
     const [q, , , y, moon, tilt, top, foot, light, glow] = way.at(place, end), [ex, ey, k] = way.earth(place), s = exp(moon - 5.3), low = (f.sole - f.horizon) / lie[3] * s, sink = max(0, tilt) * Math.PI / 180 + Math.atan(low), R = .72 * min(1, a * (tall ? 1 : .62)) * k, yaw = .3 * sin(time * .1), nod = .1 * sin(time * .2), { cos } = Math, z = .0407 * sin(yaw) + .9744 * cos(yaw); // The eye floats around the Earth in a figure of eight: so it never stands still.
     if (place < 1) lie = [mid - x * lie[2] / s, f.sole - y * lie[3] / s, lie[2] / s, lie[3] / s]; if (q > .89) lie[1] = max(0, lie[1]); // near him nobody sees above the beginning of the robe
-    gl.uniform2fv(at.uSide ??= gl.getUniformLocation(prog, 'uSide'), f.sides); u('uFit', ...lie); u('uForm', f.top, f.low, f.horizon, f.sole); u('uShape', f.w / f.h, H / w * view.clientWidth / lie[3]); u('uHeart', ...f.light);
+    gl.uniform2fv(at.uSide ??= gl.getUniformLocation(prog, 'uSide'), f.sides); u('uFit', ...lie); u('uForm', f.top, f.low, f.horizon, f.sole); u('uShape', f.w / f.h, H / w * view.clientWidth / lie[3], fine); u('uHeart', ...f.light);
     u('uFar', ex, ey, R); u('uTurn', yaw, nod); u('uGoal', x, y, exp(moon), sin(min(Math.PI / 2, sink))); u('uWay', a, place * 5.5, smooth((q - .78) / .11), q < .89 ? q < .58 ? 1 : .5 : 0);
     u('uBeam', ex + (.9744 * sin(yaw) - .0407 * cos(yaw)) * .86 * R / a * (rtl && !tall ? -1 : 1), ey + (z * sin(nod) - .2209 * cos(nod)) * .86 * R, top, foot); // Lebanon
     u('uLight', light, glow, smooth((q - .57) / .08), 1 - smooth((q - .86) / .03)); u('uGlow', smooth((q - .7) / .1)); u('uT', time); u('uFlip', rtl && !tall ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -197,14 +197,16 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     else if (old = 0, a > .036 || !lv) good = 0;
     else if (++good > nap) { nap *= 4; points(lv - 1, 0); }
   }
-  let moon = false; const has = p => p < .13 || side && (p > .89 || moon); // Is there everything that this place needs?
-  const may = () => ready && seen && !held && !over && !printing && !still && !document.hidden && (raf || has(way.place) || view.classList.contains('is-live')) && !root.classList.contains('sc-menu-open');
+  let moon = false; const has = p => p < .13 || !!side && (p > .89 || moon); // Is there everything that this place needs?
+  const may = () => ready && seen && !held && !over && !printing && !still && !document.hidden && !root.classList.contains('sc-menu-open');
   // The picture follows the finger; after a jump it is there at once.
-  function step(dt) { const to = has(way.place) ? way.place : place, leap = abs(to - aim) > .12, d = to - place; aim = to; place = !dt || leap || abs(d) < 2e-5 ? to : to - clamp(d * exp(-dt / (d > 0 ? .047 : .023)), -.12, .12); time += dt; shown += (where() - shown) * (1 - exp(-dt / .32)); draw(); }
+  function step(dt) { const to = way.place, leap = abs(to - aim) > .12, d = to - place; aim = to; place = !dt || leap || abs(d) < 2e-5 ? to : to - clamp(d * exp(-dt / (d > 0 ? .047 : .023)), -.12, .12); time += dt; shown += (where() - shown) * (1 - exp(-dt / .32)); draw(); }
   function frame(now) {
     raf = 0; if (!may()) { last = sum = n = 0; return; }
-    const gap = last ? (now - last) / 1000 : 0; last = now; sum += min(gap || 1 / 60, .2); if (++n === 45 || sum > .8) { judge(sum / n); n = sum = 0; }
-    step(min(gap, .05)); view.classList.add('is-live'); raf = requestAnimationFrame(frame);
+    const live = has(way.place), gap = last ? (now - last) / 1000 : 0; last = live && now;
+    if (live) { sum += min(gap || 1 / 60, .2); if (++n === 45 || sum > .8) { judge(sum / n); n = sum = 0; } step(min(gap, .05)); }
+    if (live !== view.classList.contains('is-live')) { view.classList.toggle('is-live', live); way.walk(); } // While a picture is still on its way, the one of the page follows the finger.
+    raf = requestAnimationFrame(frame);
   }
   const wake = () => { if (!ready) start(); else if (!raf && may()) { last = 0; raf = requestAnimationFrame(frame); } };
   async function start() {
@@ -212,7 +214,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     try {
       if (getComputedStyle(view).position !== 'sticky' || !card()) return end();
       built = build(); built.catch(() => {}); const earth = /angel-earth/.test(first.currentSrc); if (way.place < .13 && earth) await hang(0); else await Promise.all([dress(), earth || hang(0, 'earth-720')]); if (over) return; // What is needed first comes first.
-      const later = Promise.all([dress(), hang(1, 'moon').then(() => { moon = true; wake(); })]); if (!has(way.place)) await later; await settled(); if (over) return; measure(); place = aim = way.place; shown = where(); draw(); await settled(); ready = true; wake(); // The first picture is drawn unseen.
+      const later = Promise.all([dress(), hang(1, 'moon').then(() => { moon = true; })]); if (!has(way.place)) await later; await settled(); if (over) return; measure(); place = aim = way.place; shown = where(); draw(); await settled(); ready = true; wake(); // The first picture is drawn unseen.
       await later; if (!/1200/.test(first.currentSrc)) await hang(0, 'earth-1200').catch(() => {}); // Without the finer Earth the first one stays.
     } catch (e) { if (!over) console.warn('angel', e.message); end(); }
   }

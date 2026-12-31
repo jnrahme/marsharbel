@@ -232,6 +232,12 @@ for (const how of ['the movement was stopped', 'data are saved', 'no card can dr
   await short('opened again among the prayers', y);
 });
 
+// Whether a card is there is only known when one is asked for. Google's test has none.
+test('where the card turns out to be missing the page grows short, and nothing jumps', async ({ page }) => {
+  await noted(page); await page.addInitScript(() => { const real = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return kind === 'webgl2' ? null : real.call(this, kind, ...rest); }; });
+  await page.goto(ROUTE); await expect.poll(() => way(page), 'no empty stretch').toBe(0); await expect.poll(() => shown(page)).toEqual([expect.stringMatching(/^angel-whole-/), true]); await page.waitForTimeout(600); await expect(page.locator('main h1')).toBeVisible(); expect(await page.evaluate(() => shifts), 'what shifted').toEqual([]);
+});
+
 test('nothing of the way plays by itself, and wherever the finger rests everything goes on living', async ({ page }) => {
   await paper(page); await page.goto(ROUTE); await live(page); const far = await way(page);
   for (const p of [0, .33, .85]) { await jump(page, p * far); const [y, place] = await rested(page), { time } = await state(page); expect(place).toBeCloseTo(p, 2); await expect.poll(async () => (await state(page)).time, { message: 'it lives', timeout: 15_000 }).toBeGreaterThan(time + 1); expect((await state(page)).place, `at ${p}`).toBe(place); expect(await page.evaluate(() => scrollY)).toBe(y); expect(await pictures(page)).toBeGreaterThan(3); }
@@ -263,6 +269,20 @@ test('one tap leads to the prayers at once, the way back leads to the Earth, and
   await page.goto('/404.html').catch(() => {}); await page.goto(`${ROUTE}#prayers`); await live(page); await there(); expect((await state(page)).place).toBe(1);
 });
 
+for (const how of ['opened again', 'come back to']) test(`a tap on the way to the prayers counts at once, also while a page that was ${how} is still loading`, async ({ page }) => {
+  await paper(page); await page.goto(ROUTE); await live(page); await page.waitForTimeout(600); if (how === 'come back to') await page.goto('/404.html').catch(() => {});
+  let go; const held = new Promise(open => { go = open; }); await page.route('**/same-page-manifest.js*', async r => { await held; await r.continue().catch(() => {}); });
+  await (how === 'opened again' ? page.reload({ waitUntil: 'commit' }) : page.goBack({ waitUntil: 'commit' })); await page.waitForFunction(() => document.querySelector('.angel-view')?.way?.place === 0 && performance.getEntriesByType('paint').length); const height = page.viewportSize().height, top = () => page.locator('#prayers').evaluate(e => e.getBoundingClientRect().top);
+  await page.locator('.angel-skip a').click(); await expect.poll(top, 'the first prayer').toBeLessThan(height * .6); await page.waitForTimeout(200); const y = await page.evaluate(() => scrollY); expect(await page.evaluate(() => document.readyState), 'the page is still loading').not.toBe('complete'); expect(await top()).toBeGreaterThan(40); expect(y).toBeGreaterThan(await way(page));
+  go(); await page.waitForLoadState('load'); await page.waitForTimeout(700); expect(await page.evaluate(() => scrollY), 'nobody is thrown back when it has loaded').toBeCloseTo(y, -1); await expect(page).toHaveURL(/#prayers$/);
+});
+
+test('whoever goes on moving with the bar of the window is not held at the old place while a page is still loading', async ({ page }, info) => {
+  only(info); await paper(page); await page.goto(ROUTE); await live(page); await page.waitForTimeout(600); let go; const held = new Promise(open => { go = open; }); await page.route('**/same-page-manifest.js*', async r => { await held; await r.continue().catch(() => {}); });
+  await page.reload({ waitUntil: 'commit' }); await page.waitForFunction(() => document.querySelector('.angel-view')?.way?.place === 0 && performance.getEntriesByType('paint').length);
+  expect(await page.evaluate(async () => { for (let i = 1; i <= 40; i++) { scrollTo({ top: i * 30, behavior: 'instant' }); await new Promise(next => requestAnimationFrame(next)); } return scrollY; }), 'no tap, no wheel, no key: only a scroll that goes on').toBe(1200); go();
+});
+
 test('one title: it leaves with the finger, waits out of sight, and stands under his foot when we have landed', async ({ page }) => {
   await paper(page); await page.goto(ROUTE); await live(page); await page.evaluate(() => document.fonts.ready); await expect(page.locator('h1')).toHaveCount(1); const far = await way(page), { height } = page.viewportSize();
   const seen = await page.evaluate(async ([far, height]) => { const out = [], glass = document.querySelector('.angel-open .angel-glass'); for (let y = 0; y <= far + 200; y += 40) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(go => requestAnimationFrame(() => requestAnimationFrame(go))); const r = glass.getBoundingClientRect(); out.push([y, r.top, r.bottom, +getComputedStyle(glass.parentElement).opacity, getComputedStyle(glass.parentElement).pointerEvents]); } return out; }, [far, height]);
@@ -279,6 +299,15 @@ test('with enlarged letters and in a tiny window the title and the way to the pr
     const seen = await page.evaluate(async far => { const out = [], open = document.querySelector('.angel-open'), link = open.querySelector('.angel-skip a'); for (let y = 0; y < far * .5; y += 24) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(go => requestAnimationFrame(() => requestAnimationFrame(go))); out.push([y, link.getBoundingClientRect().bottom, +getComputedStyle(open).opacity, getComputedStyle(open).pointerEvents]); } return out; }, far);
     const there = seen.find(s => s[1] <= height); expect(there, `${where}: the link comes into the window`).toBeTruthy(); expect(there[2], `${where}: it can be read then`).toBeGreaterThan(.9); expect(there[3], `${where}: and pressed`).toBe('auto');
     for (let i = 1; i < seen.length; i++) expect(seen[i][2], `${where}: it leaves once`).toBeLessThanOrEqual(seen[i - 1][2]); expect(seen.at(-1)[2], `${where}: and then it is gone`).toBe(0);
+  }
+});
+
+test('a page that opens with letters of twice the size lets the way to the prayers be read, too', async ({ page }, info) => {
+  only(info, 'phone'); test.setTimeout(120_000); await paper(page); await page.route(url => url.pathname === ROUTE, async r => { const answer = await r.fetch(); await r.fulfill({ response: answer, body: (await answer.text()).replace('</head>', '<style>html { font-size: 200% !important; }</style></head>') }); });
+  for (const [width, height] of [[844, 390], [852, 393], [932, 430], [740, 360], [390, 844], [320, 568]]) {
+    await page.setViewportSize({ width, height }); await page.goto('about:blank'); await page.goto(ROUTE); await live(page); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(500); const where = `${width}x${height}`;
+    const seen = await page.evaluate(async far => { const out = [], open = document.querySelector('.angel-open'), link = open.querySelector('.angel-skip a'); for (let y = 0; y < far * .5; y += 24) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(next => requestAnimationFrame(() => requestAnimationFrame(next))); out.push([y, link.getBoundingClientRect().bottom, +getComputedStyle(open).opacity, getComputedStyle(open).pointerEvents]); } return out; }, await way(page));
+    const there = seen.find(s => s[1] <= height); expect(there, `${where}: the link comes into the window`).toBeTruthy(); expect(there[2], `${where}: it can be read then`).toBeGreaterThan(.9); expect(there[3], `${where}: and pressed`).toBe('auto'); expect(seen.at(-1)[2], `${where}: and then it is gone`).toBe(0);
   }
 });
 
@@ -305,7 +334,7 @@ test('before the scene is there the picture itself follows the finger, and witho
   const shape = () => page.locator('.angel-view img').evaluate(e => { const r = e.getBoundingClientRect(); return [r.width / r.height * e.naturalHeight / e.naturalWidth, +getComputedStyle(e).opacity]; });
   let fail; const held = new Promise(go => { fail = go; }); await page.route('**/angel-scene.js*', async r => { await held; await r.abort(); }); await paper(page); await page.goto(ROUTE, { waitUntil: 'domcontentloaded' }); await shown(page); const far = await way(page), earth = () => page.locator('.angel-view img').evaluate(e => { const r = e.getBoundingClientRect(); return [r.width, r.top + r.height / 2]; });
   expect(far).toBeGreaterThan(1000); const start = await earth(); await jump(page, far * .2); await expect.poll(async () => (await earth())[0]).toBeLessThan(start[0] * .5); expect((await earth())[1], 'it goes up with the finger').toBeLessThan(start[1]); await jump(page, 0); await expect.poll(async () => (await earth())[0]).toBeCloseTo(start[0], 0);
-  for (const p of [.3, .5, .8]) { await jump(page, far * p); await expect.poll(async () => { const [w, y] = await earth(), [, o] = await shape(), h = page.viewportSize().height; return o === 1 && w > start[0] * .3 && y > h * .1 && y < h * .6; }, `at ${p} the small Earth waits in the sky, nobody stands before the dark`).toBe(true); }
+  for (const p of [.3, .5, .8, .93]) { await jump(page, far * p); await expect.poll(async () => { const [w, y] = await earth(), [, o] = await shape(), h = page.viewportSize().height; return o === 1 && w > start[0] * .3 && y > h * .1 && y < h * .6; }, `at ${p} the small Earth waits in the sky, nobody stands before the dark`).toBe(true); expect((await shown(page))[0], `at ${p} his foot is still larger than on his still picture: two of them would lie on each other when the scene comes`).toMatch(/^angel-earth-/); }
   await jump(page, far * .1); await page.waitForTimeout(100); const small = await earth(); await view(page).evaluate(e => e.classList.add('is-live')); await jump(page, far * .12); await page.waitForTimeout(100); expect(await earth(), 'no large Earth looks through while the scene comes').toEqual(small); await view(page).evaluate(e => e.classList.remove('is-live'));
   for (const turn of ['first', 'second']) { // Whoever begins at the prayers sees him behind them, not the dark; on the way there is no still foot.
     await jump(page, far + 500); await expect.poll(async () => (await shown(page))[0], `${turn}: behind the prayers`).toMatch(/^angel-whole-/); await expect.poll(async () => { const [own, seen] = await shape(); return [Math.abs(own - 1) < .02, seen]; }, 'he keeps his own shape').toEqual([true, 1]);
@@ -314,6 +343,16 @@ test('before the scene is there the picture itself follows the finger, and witho
   }
   await jump(page, far + 500); fail(); await expect.poll(() => way(page)).toBe(0); expect(await page.evaluate(() => scrollY), 'the words stay before the reader').toBeCloseTo(500, -1); await expect.poll(async () => (await shown(page))[0]).toMatch(/^angel-whole-/);
   await jump(page, 0); await expect.poll(async () => Math.abs((await shape())[0] - 1) < .02, 'also under the title he is not pressed into the square of the Earth').toBe(true); await expect(view(page)).toHaveClass(/is-whole/);
+});
+
+for (const late of ['the Moon', 'his foot']) test(`while ${late} is still on its way the picture goes on following the finger, and then the scene is there at once`, async ({ page }) => {
+  let go; const held = new Promise(open => { go = open; }); await page.route(late === 'the Moon' ? '**/angel-moon.*' : /angel-(tall|wide)-below/, async r => { await held; await r.continue().catch(() => {}); }); await paper(page); await page.goto(ROUTE); await live(page);
+  const far = await way(page), { height } = page.viewportSize(), earth = () => page.locator('.angel-view img').evaluate(e => { const r = e.getBoundingClientRect(); return [r.width, r.top + r.height / 2, +getComputedStyle(e).opacity]; }), whole = await earth();
+  await jump(page, far * .1); await expect.poll(async () => (await state(page)).place, 'the Earth itself is there').toBeCloseTo(.1, 2); await expect(view(page)).toHaveClass(/is-live/);
+  for (const p of [.3, .6]) { await jump(page, far * p); await expect(view(page), `at ${p} no old picture stands still`).not.toHaveClass(/is-live/); await expect.poll(async () => { const [w, y, o] = await earth(); return o === 1 && w < whole[0] * .6 && y > height * .1 && y < height * .6; }, `at ${p} the small Earth waits in the sky`).toBe(true); }
+  await jump(page, far + 300); if (late === 'his foot') { await expect(view(page)).not.toHaveClass(/is-live/); await expect.poll(async () => (await shown(page))[0], 'behind the prayers he stands still').toMatch(/^angel-whole-/); }
+  await jump(page, 0); await live(page); await expect.poll(async () => (await state(page)).place, 'back at the Earth it lives').toBe(0);
+  await jump(page, far * .5); await expect(view(page)).not.toHaveClass(/is-live/); go(); await live(page); expect((await state(page)).place, 'the scene does not run after the finger').toBeCloseTo(.5, 2); await expect.poll(async () => (await pictures(page))).toBeGreaterThan(3);
 });
 
 test('the scene does not wait for the letters of a page: on a slow line it lives before everything has loaded', async ({ page }) => {
