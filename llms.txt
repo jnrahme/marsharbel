@@ -14,6 +14,7 @@
 ## Prayers
 - [Saint Charbel Prayers](https://marsharbel.com/en/prayers): the curated collection of prayers for intercession and daily devotion.
 - [Prayer Library](https://marsharbel.com/prayer-library) — Find Catholic and Maronite prayers by intention, including illness, family and anxiety. Each entry explains its purpose and source. See also the [Arabic prayer library](https://marsharbel.com/ar/prayer-library).
+- [Praying with the Angels](https://marsharbel.com/angel-prayers) — Six Psalm passages about the angels (Douay-Rheims), the Guardian Angel prayer and the Prayer to Saint Michael, each with its source. The moving picture is an artistic scene of a personal memory, not Church teaching.
 - [Prayer for a sick loved one](https://marsharbel.com/saint-charbel-prayer-for-healing) — The site offers original prayers for a loved one and guidance on including the person’s name. It makes no promise of a cure.
 
 ## Novena
@@ -41,7 +42,7 @@
 
 <!-- store:start -->
 ## Store
-- [The Saint Charbel store](https://marsharbel.com/store) — Shop Saint Charbel tees, hoodies and gifts in the US. Preview adult clothing, baby one-pieces, toddler tees, prayer candles and sacred art prints.
+- [The Saint Charbel store](https://marsharbel.com/store) — Shop Saint Charbel gifts and clothing for adults in the US. Preview baby one-pieces, toddler tees, prayer candles and sacred art prints.
 - [Sacred art](https://marsharbel.com/art) — Walk through sacred art, find Saint Charbel and the saints of Lebanon, or preview prints, framed prints and canvas. Search by saint, scene or style.
 - [Lebanese and Maronite saints](https://marsharbel.com/art/lebanese-saints) — Find the 1950 Annaya photograph and portraits of Saint Charbel, Saint Rafqa, Saint Nimatullah and other saints connected to Lebanon.
 <!-- store:end -->

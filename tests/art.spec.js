@@ -731,6 +731,38 @@ test('short scrolls follow the wall and a trackpad gesture moves just one pictur
   await expect(walk.locator('.gallery-right')).toHaveAttribute('aria-pressed', 'true');
 });
 
+test('after walking in the viewer the wall keeps the last picture, also through the first small scroll', async ({ page }, info) => {
+  test.skip(!['phone', 'laptop'].includes(info.project.name));
+  test.slow();
+  await page.goto(url);
+  await page.locator('.gallery-go').click({ timeout: 45000 });
+  const walk = page.locator('.gallery-scene'), title = walk.locator('.gallery-words p'), sheet = page.locator('#store-piece');
+  await walk.locator('.gallery-left').click();
+  await expect(walk.locator('.art-neighbour:visible')).toHaveCount(2);
+  const first = await title.textContent();
+  await walk.locator('.gallery-go').click();
+  await expect(sheet).toBeVisible();
+  for (let n = 0; n < 3; n++) {
+    const before = await sheet.locator('h2').textContent();
+    if (info.project.name === 'phone') await sheet.locator('.is-next').tap(); else await page.keyboard.press('ArrowRight');
+    await expect(sheet.locator('h2')).not.toHaveText(before);
+  }
+  const last = await sheet.locator('h2').textContent();
+  expect(last).not.toBe(first);
+  if (info.project.name === 'phone') await sheet.locator('.sheet-close').tap(); else await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+  await page.waitForTimeout(700);
+  await expect(title).toHaveText(last);
+  await walk.locator('canvas').hover();
+  await page.waitForTimeout(300);
+  await expect(title).toHaveText(last);
+  const y = await page.evaluate(() => scrollY);
+  await page.mouse.wheel(0, 8);
+  await page.waitForTimeout(500);
+  await expect(title).toHaveText(last);
+  expect(Math.abs(await page.evaluate(() => scrollY) - y - 8)).toBeLessThan(3);
+});
+
 test('long captions on a short phone keep the actual portraits in view on both walls', async ({ page }, info) => {
   test.skip(info.project.name !== 'small-phone');
   test.slow();

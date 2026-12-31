@@ -78,7 +78,8 @@ jobs:
     defaults:
       run:
         shell: bash
-    timeout-minutes: 40
+    # Full shards ran 37 to 40 minutes on 30 December 2026 and two were cancelled with every test passing.
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -161,13 +162,9 @@ jobs:
     if: ${{ always() && !cancelled() }}
     needs: [dispatch-gate, browser-quality-shard]
     runs-on: ubuntu-24.04
-    # Shared with every ci-ok reporter for this SHA. Queued before a runner
-    # is assigned, and not cancelled, so the last finisher sees the others
-    # completed. This stays on the aggregate job: a new job would change the
-    # push job-name multiset deploy admission compares exactly.
-    concurrency:
-      group: ci-ok-${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
-      cancel-in-progress: false
+    # No job-level concurrency on a required check. A group holds one running
+    # and one waiting job, so a newer waiter cancels this one and the required
+    # context reads cancelled. ci-ok.yml re-reads after this workflow finishes.
     permissions:
       checks: read
       contents: read

@@ -97,7 +97,16 @@ try {
 const rows = [];
 const flakyTests = [];
 const failedTests = [];
+const reasons = [];
 const counted = { expected: 0, unexpected: 0, flaky: 0, skipped: 0 };
+// Why a test failed stands thousands of lines above the end of the log. Whoever reads only the end finds it here.
+const reasonOf = (name, test) => {
+  const last = (test.results || []).at(-1);
+  const error = last?.error || last?.errors?.[0] || {};
+  const at = error.location ? ` (${path.basename(error.location.file)}:${error.location.line})` : '';
+  const text = String(error.message || last?.status || 'no message').replace(/\u001b\[[0-9;]*m/g, '');
+  return `${name}${at}\n${text.split('\n').slice(0, 20).map((l) => `    ${l.slice(0, 300)}`).join('\n')}`;
+};
 const walk = (suite, prefix) => {
   const here = suite.title ? [...prefix, suite.title] : prefix;
   for (const spec of suite.specs || []) {
@@ -109,7 +118,10 @@ const walk = (suite, prefix) => {
       rows.push([ms, name]);
       if (Object.prototype.hasOwnProperty.call(counted, test.status)) counted[test.status] += 1;
       if (test.status === 'flaky') flakyTests.push(name);
-      if (test.status === 'unexpected') failedTests.push(name);
+      if (test.status === 'unexpected') {
+        failedTests.push(name);
+        reasons.push(reasonOf(name, test));
+      }
     }
   }
   for (const child of suite.suites || []) walk(child, here);
@@ -142,6 +154,7 @@ const totals = [
 console.log(totals);
 if (flakyTests.length) console.log(`[pw-timings] flaky tests:\n${flakyTests.slice(0, 30).join('\n')}`);
 if (failedTests.length) console.log(`[pw-timings] failed tests:\n${failedTests.slice(0, 30).join('\n')}`);
+if (reasons.length) console.log(`[pw-timings] why they failed:\n${reasons.slice(0, 12).join('\n')}`);
 
 if (process.env.GITHUB_STEP_SUMMARY) {
   const top = rows.slice(0, 60).map(([ms, n]) => `${ms}\t${n}`).join('\n');

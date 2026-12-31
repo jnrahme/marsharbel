@@ -17,6 +17,8 @@ SPONSOR_COPY = json.loads((ROOT / "locales/en/sponsors-copy.json").read_text(enc
 # Text-led editorial pages whose social image is the established site image;
 # an incidental archive photo is not the feature's social image.
 TEXT_LED_PAGES = ("news.html", "saint-charbel-movie.html", "charbel-film-premiere.html", "saint-of-the-day.html")
+# The featured picture of these pages is a live scene, not a hero <img>; src/pages names its still.
+SCENE_PAGES = ("angel-prayers.html",)
 # The site publishes under its own name; no personal or organizational credentials are claimed.
 PUBLISHER = {"@type": "Organization", "name": "marsharbel.com", "url": f"{SITE}/"}
 CHARBEL_ALIASES = ["Mar Charbel", "Saint Charbel Makhlouf", "Sharbel", "St Charbel", "Saint Sharbel", "Charbel Makhlouf"]
@@ -39,6 +41,7 @@ NOINDEX = {
 }
 
 DESCRIPTIONS = {
+    "angel-prayers.html": json.loads((ROOT / "locales/en/angel-prayers-copy.json").read_text(encoding="utf-8"))["copy"]["description"],
     "sponsors.html": SPONSOR_COPY["aiswarm.thanks"],
     "art/lebanese-saints.html": ART_COPY["originals.description"],
     "art.html": ART_COPY["description"],
@@ -140,6 +143,7 @@ BREADCRUMBS = {
     'mary-who-goes-ahead-prayer.html': ("prayer", 'Mary Who Goes Ahead'),
     'lebanese-mountain-prayers.html': ("prayer", 'Prayers from the Lebanese Mountains'),
     'terco-da-batalha.html': ("prayer", 'Terço da Batalha (Rosary of Battle)'),
+    "angel-prayers.html": ("prayer", "Praying with the Angels"),
     "saint-charbel-prayers.html": ("prayer", "Saint Charbel Prayers"),
     "saint-charbel-novena.html": ("prayer", "Saint Charbel Novena"),
     "saint-charbel-chaplet.html": ("prayer", "Saint Charbel Chaplet"),
@@ -199,6 +203,11 @@ def breadcrumb_for(path: Path, title: str) -> dict | None:
                 {'@type':'ListItem','position':1,'name':'Home','item':SITE+'/'},
                 {'@type':'ListItem','position':2,'name':'Travel','item':SITE+travel['hub']},
                 {'@type':'ListItem','position':3,'name':heading_label(path,title),'item':path_to_url(path)}]}
+    if rel.startswith("store/"):
+        return {'@type':'BreadcrumbList','itemListElement':[
+            {'@type':'ListItem','position':1,'name':'Home','item':SITE+'/'},
+            {'@type':'ListItem','position':2,'name':'Store','item':SITE+'/store'},
+            {'@type':'ListItem','position':3,'name':heading_label(path,title),'item':path_to_url(path)}]}
     if rel.startswith("mysteries/"):
         section, label = "rosary", mystery_name(title).split(" - ")[0]
     elif rel in BREADCRUMBS:
@@ -348,6 +357,8 @@ def og_image_for(path: Path, html: str = "") -> str:
     authored = composed_social_image(path)
     if authored:
         return authored
+    if path.relative_to(ROOT).as_posix().startswith("store/"):
+        return f"{SITE}/media/store/shots/{path.stem}.webp"
     if path.relative_to(ROOT).as_posix() in TEXT_LED_PAGES:
         return DEFAULT_IMAGE
     # pio-story.html renders its cover via storybook.js (no static hero <img>),
@@ -459,7 +470,7 @@ def article_schema(path: Path, html: str) -> dict | None:
     authored = composed_social_image(path)
     if path.relative_to(ROOT).as_posix() in TEXT_LED_PAGES:
         image = authored or DEFAULT_IMAGE
-    elif hero:
+    elif hero or path.relative_to(ROOT).as_posix() in SCENE_PAGES:
         image = authored or hero
     else:
         image = None
@@ -749,6 +760,7 @@ def update_file(path: Path) -> bool:
 def main() -> None:
     files = [Path(p) for p in glob.glob(str(ROOT / "*.html"))]
     files += ROOT.glob("art/*.html")
+    files += ROOT.glob("store/*.html")
     files += [Path(p) for p in glob.glob(str(ROOT / "mysteries" / "*.html"))]
     files += [ROOT / "miracles" / "index.html"]
 

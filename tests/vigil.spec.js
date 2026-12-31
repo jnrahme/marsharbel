@@ -251,7 +251,7 @@ test('reduced motion ignores the pointer', async ({ page }, info) => {
 });
 
 test('on content pages the design adds and changes nothing inside the main part', async ({ page }) => {
-  for (const route of ['/history', '/ar/novena', '/saints', '/de/gedenktag', '/visit-annaya']) {
+  for (const route of ['/history', '/ar/biography', '/saints', '/de/gedenktag', '/visit-annaya']) { // A prayer page has its room: prayer-room.spec.js.
     await page.goto(route);
     await lit(page);
     await page.waitForTimeout(500);
@@ -259,7 +259,7 @@ test('on content pages the design adds and changes nothing inside the main part'
   }
 });
 
-test('content and prayer pages stay still', async ({ page }) => {
+test('content pages stay still, and so do prayer pages where the card is too weak for their room', async ({ page }) => {
   test.setTimeout(90_000);
   await countFrames(page);
   const asked = [], moving = new Map();
@@ -325,18 +325,23 @@ test('the first thing to do is right for each page', async ({ page }) => {
   await expect(trailer).toHaveCSS('color', 'rgb(255, 247, 227)');
   await page.goto('/saint-charbel-prayer-for-healing');
   await lit(page);
-  await expect(page.locator('.read-aloud-btn')).toHaveCSS('color', /^rgb\((44, 37, 30|35, 29, 22|255, 247, 227)\)$/);
+  const glass = page.viewportSize().width >= 980;
+  const ink = glass ? 'rgb(23, 18, 13)' : 'rgb(255, 247, 227)';
+  const gradient = glass ? 'linear-gradient(rgb(236, 210, 154), rgb(203, 167, 95))' : 'linear-gradient(rgb(125, 92, 47), rgb(92, 65, 29))';
   // Keep the native button and keyboard path, without playing speech during QA.
   await page.evaluate(() => {
     window.speechSynthesis.speak = () => {};
     window.speechSynthesis.cancel = () => {};
   });
   const reader = page.locator('.read-aloud-btn');
-  const idle = await reader.evaluate(button => getComputedStyle(button).backgroundColor);
+  await expect(reader).toHaveCSS('color', ink);
+  await expect(reader).toHaveCSS('background-image', gradient);
   expect((await reader.boundingBox()).height).toBeGreaterThanOrEqual(44);
   await reader.press('Enter');
   await expect(reader).toHaveAttribute('aria-pressed', 'true');
-  await expect(reader).not.toHaveCSS('background-color', idle);
+  await expect(reader).toHaveCSS('background-image', 'none');
+  await expect(reader).toHaveCSS('background-color', 'rgb(71, 51, 37)');
+  await expect(reader).toHaveCSS('color', 'rgb(255, 247, 227)');
   await expect(reader).toHaveCSS('outline-style', 'solid');
   const viewport = page.viewportSize();
   await page.setViewportSize({ width: 320, height: 720 });
@@ -346,8 +351,9 @@ test('the first thing to do is right for each page', async ({ page }) => {
   )).toBe(true);
   await reader.press('Space');
   await expect(reader).toHaveAttribute('aria-pressed', 'false');
-  await expect(reader).toHaveCSS('background-color', idle);
   await page.setViewportSize(viewport);
+  await expect(reader).toHaveCSS('background-image', gradient);
+  await expect(reader).toHaveCSS('color', ink);
   await page.goto('/saint-charbel-oil');
   await lit(page);
   await expect(page.locator('.hero .cta-row a[href*="healing"]')).toHaveCSS('color', /^rgb\((44, 37, 30|35, 29, 22|255, 247, 227)\)$/);
@@ -367,6 +373,9 @@ test('visitors reach the letter, the search and the prayer quickly on a phone', 
     await page.goto(route);
     await lit(page);
     await page.waitForTimeout(300);
+    const target = page.locator(selector).first();
+    await expect(target, route).toBeVisible();
+    await expect.poll(() => target.evaluate(el => el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))).toBe(true);
     expect(await top(selector) / 844, route).toBeLessThan(screens);
   }
 });
