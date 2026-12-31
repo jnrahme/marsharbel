@@ -228,6 +228,7 @@ test('a lost context tells the page, and one canvas serves many pieces', async (
 /* The clothes rack (store-rack.js): drawn from photographs that may come late or not at all. */
 test('the clothes rack hangs without a photograph that fails, rests when nothing moves and says when it is lost', async ({ page }) => {
   const wrong = await bench(page, { block: ['**/missing-*.webp'] });
+  await page.addScriptTag({ url: '/store-sway.js' });
   await page.addScriptTag({ url: '/store-rack.js' });
   await page.evaluate(() => {
     const c = window.canvas(360, 420), shots = ['CharbelH', 'IronT', 'StillT'], said = window.said = [], bad = window.bad = [];
@@ -252,6 +253,7 @@ test('the clothes rack hangs without a photograph that fails, rests when nothing
 test('a photograph that never answers does not keep the rack dark, and a finger touches the garment it sees', async ({ page }) => {
   const wrong = await bench(page);
   await page.route('**/silent-*', () => {});
+  await page.addScriptTag({ url: '/store-sway.js' });
   await page.addScriptTag({ url: '/store-rack.js' });
   await page.evaluate(() => {
     const c = window.canvas(700, 420), list = ['a-tee', 'b-hoodie', 'c-tee', 'd-hoodie', 'e-tee'].map((handle, i) => ({ handle, pictures: i === 1 ? ['silent-back', 'silent-front'] : handle.endsWith('tee') ? ['IronT', 'StillT'] : ['CharbelH', 'CharbelH'] }));

@@ -78,7 +78,7 @@
       <div class="doors-grid">
       <details class="doors-card">
         <summary class="doors-photo">
-          <img src="./media/annaya/annaya-church-dusk-entrance.webp" alt="" loading="lazy" style="object-position:center 60%">
+          <img src="./media/saint-charbel/annaya-church-monastery-2009.webp" alt="" loading="lazy" style="object-position:center 60%">
           <h3>[[life-door]]</h3>
         </summary>
         <ul class="doors-links">
@@ -87,7 +87,7 @@
       </details>
       <details class="doors-card">
         <summary class="doors-photo">
-          <img src="./media/optimized/saint-charbel-v1.webp" alt="" loading="lazy" style="object-position:center 30%">
+          <img src="./media/saint-charbel/annaya-in-winter-2012.webp" alt="" loading="lazy" style="object-position:center 30%">
           <h3>[[miracles-door]]</h3>
         </summary>
         <ul class="doors-links">
@@ -95,7 +95,7 @@
       </details>
       <details class="doors-card">
         <summary class="doors-photo">
-          <img src="./gallery/charbel-rendition-01-faithful.webp" alt="" loading="lazy" style="object-position:center 18%">
+          <img class="doors-prayer-portrait" src="./media/saint-charbel/charbel-portrait-before-1898.webp" alt="" loading="lazy">
           <h3>[[prayer-door]]</h3>
         </summary>
         <ul class="doors-links">
@@ -104,7 +104,7 @@
       </details>
       <details class="doors-card">
         <summary class="doors-photo">
-          <img src="./media/tour/annaya-night-aerial.webp" alt="" loading="lazy" style="object-position:center 45%">
+          <img src="./media/saint-charbel/annaya-church-monastery-2009.webp" alt="" loading="lazy" style="object-position:center 45%">
           <h3>[[places-door]]</h3>
         </summary>
         <ul class="doors-links">
@@ -119,6 +119,7 @@
 [[wider-links]]        </ul>
       </details>
       </div>
+      <p class="doors-credit">[[life-door]]: paul saad, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Pan_Annaya_Church_And_Monastry.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> · [[miracles-door]]: paul saad, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Pan_Annaya_in_Winter.JPG" target="_blank" rel="noopener">Wikimedia Commons</a> · [[places-door]]: paul saad, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Pan_Annaya_Church_And_Monastry.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> · [[wider-door]]: Choinowski, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Our_Lady_of_Lebanon2019.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> · <span lang="en" dir="ltr">Photos resized and cropped.</span></p>
     </section>
 
 <div class="home-pair">
