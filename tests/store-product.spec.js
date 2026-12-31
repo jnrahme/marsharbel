@@ -98,7 +98,7 @@ test('without the shop the page stays whole and offers nothing it cannot know', 
   await page.goto('/store/saint-charbel-prayer-mug');
   await expect(page.locator('.product-price')).toHaveText(WORDS['trouble.shop']);
   await expect(page.locator('.product-buy a')).toBeVisible();
-  await expect(page.locator('.product-elsewhere a')).toHaveAttribute('href', `${SHOP}/products/saint-charbel-prayer-mug`);
+  await expect(page.locator('.product-elsewhere a')).toHaveAttribute('href', `${SHOP}/products/saint-charbel-prayer-mug?utm_source=marsharbel&utm_medium=referral&utm_campaign=store&utm_content=saint-charbel-prayer-mug`);
   expect(await data(page)).toEqual([]);
 });
 
