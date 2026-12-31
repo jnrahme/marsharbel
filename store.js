@@ -881,7 +881,7 @@
             if (still()) {
               count('begin_checkout', all);
               kept.begin(cart.id);
-              window.location.href = cart.checkoutUrl;
+              window.location.href = (window.storeLeave || String)(cart.checkoutUrl);
               return;
             }
           }

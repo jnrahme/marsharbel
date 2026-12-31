@@ -2,7 +2,8 @@
 // One seed is one story. Two rules are watched: only what the visitor saw is ordered, and what he paid is never ordered again. And nothing he chose gets lost.
 // With `before` one more window is open in which the version before still runs: the real code of its cart, from tests/fixtures. There he adds, takes out and goes to the checkout as well.
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
-const SOURCE = path.resolve(__dirname, '..', '..', 'store-tote.js'), BEFORE = path.resolve(__dirname, '..', 'fixtures', 'store-before-2026-12-29.js'), PIECE = 'storePiece:';
+// The simulation adds a private view of the pieces. The store tests check the browser file against this exact source.
+const SOURCE = path.resolve(__dirname, '..', '..', 'scripts', 'store-tote.src.js'), BEFORE = path.resolve(__dirname, '..', 'fixtures', 'store-before-2026-12-29.js'), PIECE = 'storePiece:';
 
 let cart = '';
 function cartBefore(world) { // From the names of its keys to the end of follow(). Only `await` is another word here: the story decides when the shop answers.
