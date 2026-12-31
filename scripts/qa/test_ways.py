@@ -158,6 +158,11 @@ class Inverse(unittest.TestCase):
             self.assertEqual(store_nav.strip(page), store_nav.strip(bare), name)
         self.assertNotIn('active', re.search(r'<nav class="links"[\s\S]*?</nav>', ways.strip((ROOT / 'angel-prayers.html').read_text()))[0])
 
+    def test_the_source_of_a_sealed_page_loses_its_way_back_too(self):
+        source = (ROOT / 'src/pages/saint-charbel-chaplet.html').read_text()
+        self.assertEqual(ways.strip(source), source.replace(ways.way_back({**ways.words(ROOT, 'en'), **ways.IN_SOURCE}, 'en'), ''))
+        self.assertIn('class="way-back"', source)
+
     def test_whatever_differs_stays_and_fails_the_seal(self):
         page = (ROOT / 'ar/saint-charbel-prayer-for-anxiety.html').read_text()
         say = ways.words(ROOT, 'ar')

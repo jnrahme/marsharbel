@@ -5193,15 +5193,15 @@ body.layout-open > main.site-shell > .home-ways { --h: max(22rem, min(80vh, 54re
 .way-near:not(.way-both) { --w: 100%; margin-block: 3rem; }
 .way-near:not(.way-both) > .way-door { min-height: clamp(18rem, 36vw, 27rem); border-radius: 2rem; }
 .way-near:not(.way-both) .way-view img { object-position: 100% 60%; }
-.way-near:not(.way-both) .way-words { align-self: stretch; align-content: end; justify-content: start; gap: 1rem 1.6rem; box-sizing: border-box; width: 44%; padding: 2rem 2.4rem 2.2rem; border-start-start-radius: 2rem; border-end-start-radius: 2rem; border-start-end-radius: 0; border-end-end-radius: 0; background: linear-gradient(90deg, rgba(13, 12, 12, .8), rgba(13, 12, 12, 0)); }
-[dir="rtl"] .way-near:not(.way-both) .way-words { background: linear-gradient(270deg, rgba(13, 12, 12, .8), rgba(13, 12, 12, 0)); }
+.way-near:not(.way-both) .way-words { align-self: stretch; align-content: end; justify-content: start; gap: 1rem 1.6rem; box-sizing: border-box; width: 44%; padding: 2rem 2.4rem 2.2rem; border-start-start-radius: 2rem; border-end-start-radius: 2rem; border-start-end-radius: 0; border-end-end-radius: 0; background: linear-gradient(90deg, rgba(18, 14, 11, .8), rgba(18, 14, 11, 0)); }
+[dir="rtl"] .way-near:not(.way-both) .way-words { background: linear-gradient(270deg, rgba(18, 14, 11, .8), rgba(18, 14, 11, 0)); }
 [dir="rtl"] .way-near:not(.way-both) .way-view img { transform: scaleX(-1); } /* As on his own page: the name begins on the right, so he stands on the left. */
 .way-near:not(.way-both) .way-name { flex: 0 1 auto; max-inline-size: 5.3em; font-size: clamp(1.9rem, 4.2vw, 3.2rem); }
 }
 @media screen and (min-width: 821px) { body.layout-open > main.site-shell > .home-ways { margin-block-start: max(-2.4rem, -6vh); } } /* They look in from below and stay clear of the cross. */
 @media screen and (hover: hover) {
 .way-door:hover .way-go { background: #fff7e3; }
-.way-back:hover { background: #fffdf6; border-color: #705427; }
+.way-back:hover { background: #ffffff; border-color: #705427; }
 }
 @supports (height: 1svh) {
 @media screen { body.layout-open > main.site-shell > .home-ways { --h: min(75svh, 1.9 * var(--w)); } .way-near > .way-door { min-height: min(62svh, 27rem); } }

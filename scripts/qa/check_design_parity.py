@@ -36,6 +36,8 @@ ADDED = NEW | {
 }
 # One small and one tall copy of a photograph that the site already shows, for every place, with the most bytes each may have.
 MENU_PHOTOS = {f'media/menu/{place}{form}.webp': most for place in ('prayer', 'miracles', 'encyclopedia', 'saints', 'travel', 'news', 'music', 'store') for form, most in (('-round', 8_000), ('', 80_000))}
+# The two places of prayer with a picture in the menu, and the light of a cave beside the way back to the mountain (docs/home-doors.md).
+MENU_PHOTOS.update({'media/menu/library.webp': 30_000, 'media/menu/angels.webp': 30_000, 'media/menu/library-round.webp': 8_000})
 MENU_FILES = {'menu-words.js', 'scripts/i18n/menu_words.py', 'tests/floating-menu.spec.js'} | set(MENU_PHOTOS)
 # The menu keeps to its own marked parts in nav.js, styles.css and vigil.css.
 MENU = re.compile(r'[ \t]*/\* menu:start \*/\n.*?/\* menu:end \*/\n?', re.S)
@@ -51,6 +53,8 @@ CALM = re.compile(r'/\* calm:start \*/\s*(?:/\*[^*]*\*/\s*)?'
                   r'/\* calm:end \*/')
 PAPER = re.compile(r'[ \t]*/\* paper:start \*/\n.*?/\* paper:end \*/\n?', re.S)
 VALLEY = re.compile(r'[ \t]*/\* valley:start \*/\n.*?/\* valley:end \*/\n?', re.S)
+# The doors to the mountain and to the angel stand behind the design block, with the order of the homepage.
+WAYS = re.compile(r'/\* ways:start \*/\n.*?/\* ways:end \*/\n?', re.S)
 # The approved loader, byte for byte. Only the documented switch may read true or false.
 BLOCK = '''
 /* Vigil: decorative light. Set VIGIL_ON to false to switch it off everywhere.
@@ -442,6 +446,7 @@ HIDDEN_IN_LINE = (
     (r'\.sc-menu-short', 'two letters beside the globe; the whole name of the language stands at the end of the menu'),
     (r'\.sc-menu-sheet|\.nav-sub', 'opened by its button, see MUST_OPEN'),
     (r'\.sc-menu-(tiles|face|view)', 'the form for the other size of window'),
+    (r'\.sc-menu-doors(\.sc-menu-full)?', 'the first two lines of the list of prayers lead to the same places'),
     (r'\.enc-language|\.launch-english-qualifier', 'said again beside it, and kept for those who listen'),
 )
 # The button that stops the scenes goes the moment the device asks for less motion: there is nothing left to stop.
@@ -551,6 +556,20 @@ def menu_motion_problems(part):
             turns = re.search(r's \S+ (\d+)$', step.strip())
             if 'infinite' in step or not (flame and turns and time * int(turns[1]) < 60) and time > (.4 if soft else .25):
                 found.append(f'moves too long: {prop}: {value}')
+    return found
+
+
+def ways_problems(css):
+    """The doors to the places of prayer: the colors of the site, no movement (that is ways-scene.js, which the stop button holds), one small picture."""
+    parts = WAYS.findall(css)
+    if len(parts) != 1 or css.count('ways:start') != 1 or css.index('ways:start') < css.index('heaven:end'):
+        return ['the part of the doors is missing, not alone or not behind the design block']
+    bare = re.sub(r'/\*.*?\*/', '', parts[0], flags=re.S)
+    found = [f'color #{value} is not in the site palette' for value in sorted(colors(bare) - PALETTE)]
+    if re.search(r'(?<![-\w])(?:animation|transition|offset|filter)[-\w]*\s*:|@keyframes|@import|@font-face|mix-blend|line-clamp|text-overflow|text-transform', bare):
+        found.append('moves, cuts words or loads something')
+    if set(re.findall(r'url\(([^)]*)\)', bare)) != {'"/media/menu/library-round.webp"'}:
+        found.append('needs exactly one picture, the light of a cave')
     return found
 
 
@@ -664,6 +683,7 @@ def lasting(root):
                 problems.append(f'prayer-valley.css: {picture} is not a still AVIF')
     well = root / 'prayer-well.js'
     problems += [f'prayer-well.js: {why}' for why in valley_fade_problems(well.read_text() if well.is_file() else '')]
+    problems += [f'styles.css ways: {why}' for why in ways_problems((root / 'styles.css').read_text())]
     problems += [f'styles.css room block: {why}' for part in room for why in room_look_problems(part)]
     problems += [f'styles.css paper block: {why}' for part in paper for why in paper_look_problems(part)]
     # The rooms name fonts for their titles. The Arabic pages keep their own letters, and the lists for them must be there.
