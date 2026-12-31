@@ -2434,6 +2434,37 @@ test('a hand on the live clothes: the line stays under it, a tap turns the piece
   for (const name of ['clothing', 'kids']) expect((await book(page, name)).wrong, name + ': a name beside the wrong piece').toBeUndefined();
 });
 
+test('who catches the live clothes on their way to a named piece chooses with the hand', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  test.setTimeout(60000);
+  await liveBook(page);
+  await shop(page);
+  await visit(page, '/store#clothing');
+  const adult = page.locator('#clothing');
+  await expect(adult).toHaveClass(/is-live/, { timeout: 20000 });
+  await expect.poll(async () => (await book(page, 'clothing')).at, { timeout: 15000 }).toBe(0);
+  // The name asks for the cap, four places away. The hand comes in on the way, holds the line and lets go: counted in pictures, not in milliseconds.
+  const seen = await page.evaluate(() => new Promise(done => {
+    const section = document.querySelector('#clothing'), track = section.querySelector('.collection-track'), pieces = [...section.querySelectorAll('.collection-pieces button')], line = window.told.clothing, r = track.getBoundingClientRect(), log = [];
+    const send = (type, dx) => (type === 'pointerdown' ? track : window).dispatchEvent(new PointerEvent(type, { pointerId: 9, pointerType: 'mouse', isPrimary: true, button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, clientX: r.left + r.width / 2 + dx, clientY: r.top + r.height * .4 }));
+    let n = 0;
+    pieces[4].click();
+    requestAnimationFrame(function look() {
+      if (n || line.at > 1.3) n++;
+      if (n === 1) send('pointerdown', 0);
+      else if (n > 1 && n < 12) send('pointermove', n * 3);
+      else if (n === 30) send('pointerup', 33);
+      if (n > 13) log.push([line.at, pieces.findIndex(b => b.getAttribute('aria-pressed') === 'true'), section.classList.contains('is-changing'), n < 30]);
+      if (n < 75) requestAnimationFrame(look); else done(log);
+    });
+  }));
+  for (const [at, named, waits, held] of seen) {
+    if (held) expect([named, waits], 'held at ' + at).toEqual([Math.round(at), false]);
+    else expect(waits || named === Math.round(at), 'after the hand, at ' + at + ' named ' + named).toBe(true);
+  }
+  expect((await book(page, 'clothing')).wrong, 'a name beside the wrong piece').toBeUndefined();
+});
+
 test('the live clothes never lie over the words, and the stage keeps its size when they come', async ({ page }, info) => {
   await liveBook(page);
   await shop(page);

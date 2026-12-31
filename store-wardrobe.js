@@ -25,7 +25,7 @@
     toddler: { top: .129, low: .869, peg: .18, drop: 0, size: .80, ink: [.157, .64], shoulder: [.30, .184, .744, .288, .404, .24], thick: .004, loft: .024, heavy: .34, zoom: [2.15, .36], front: [2.85, .31], back: [2.15, .35], medal: [2.15, .37] }
   };
 
-  // How it swings on its hanger: how often in a second, how soon the air takes it away, the widest lean and how easily it gives. Denim hangs heavy and slow, a baby's cotton is light, the cap hardly gives.
+  // How it swings on its hanger: swings in a second, how soon they die away, the widest lean, how easily it gives.
   const sway = k => k.hat ? [2.3, .6, .075, .4] : [2.15 - 1.1 * k.heavy, .29 + .15 * k.heavy, .27 - .2 * k.heavy, .95 - .55 * k.heavy];
 
   // ---- The net of one kind of garment, cut from the outline of its photograph.
@@ -365,7 +365,7 @@ void main(){
 }`];
 
     let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, cast, box = null, frame_ = { x: 0, y: 0, w: 300, h: 300 }, keep = [0, 1e5, 1e5, 1], rod = [0, 0], words = { left: 0, right: 1e5, top: 0, glass: [0, 0, 0, 0] }, fine = 1, busy = false, tick = 0, was = 0, time = 0, awake = 0, span = 1;
-    // The line stands at turnAt: a fraction hangs between two pieces. One place has the same number of pixels for every piece and at every depth, so the hanger stays under the finger.
+    // The line stands at turnAt, a fraction between two pieces. One place is as wide at every depth, so the hanger stays under the finger.
     const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }, rope = { y: 0, v: 0 }; let detail, near = 0, F = 1000, pace = 150, far = EYE, room = [[400, 0], [400, 0]], turnAt = 0, turnV = 0, front = 0, apart = 0, offered, doubt = 0;
     const make = i => ({ i, kind: null, key: '', art: [null, null], net: null, fit: 1, yaw: 0, spin: 0, spinV: 0, r: 0, w: 0, a: 0, b: 0, bv: 0, h: 0, hv: 0, lean: 0, stir: 0, face: 0, swap: 0, lift: 0, hx: 0, hy: 0, hz: 0, flat: 1, scale: 1, fade: 0, seed: i * 2.399, sway: sway({ heavy: .2 }) });
     const items = Array.from({ length: N }, (_, i) => make(i)), spare = garden ? [] : [make(-1), make(N)]; // The rail ends with an empty hanger on each side.
@@ -566,7 +566,7 @@ void main(){
     }
     function fit(g) {
       const n = g.net = nets[g.kind]; if (!n) return;
-      g.sway = sway(KINDS[g.kind]);
+      g.sway = sway(KINDS[g.kind]); g.sway[0] *= 1 + .07 * sin(g.seed); // No two pieces keep the same time.
       g.p = new Float32Array(n.n * 4); if (g.tex) gl.deleteTexture(g.tex); g.tex = texture(5, g.p, { inner: gl.RGBA32F, form: gl.RGBA, type: gl.FLOAT, w: n.nx, h: n.ny, mips: false, near: true });
       hang(g); g.h = g.yaw; pose(g);
     }
@@ -588,7 +588,7 @@ void main(){
       g.tilt = Math.atan((b - a) / (2 * r));
     }
 
-    // The two plies move together. Lean and turn travel from the shoulders down each row; loose sleeves swing on a little further.
+    // Lean and turn travel from the shoulders down each row; loose sleeves swing on a little further.
     function pose(g) {
       const { nx, ny, body, free, low } = g.net, p = g.p, slack = (g.b - g.lean) * .3;
       for (let j = 0; j < ny; j++) {
@@ -616,7 +616,7 @@ void main(){
     }
     // One picture. The line says where it stands; its way is gone in small even steps, so the weight is the same on every screen.
     function step(gap) {
-      const calm_ = still(), quiet = calm_ || !awake, from = turnAt, to = line(gap, calm_), times = quiet ? 1 : max(1, Math.ceil(gap / .0085)), dt = gap / times, speed = quiet ? 0 : (to - from) / gap;
+      const serene = still(), quiet = serene || !awake, from = turnAt, to = line(gap, serene), times = quiet ? 1 : max(1, Math.ceil(gap / .0085)), dt = gap / times, speed = quiet ? 0 : (to - from) / gap;
       for (let n = 1; n <= times; n++) {
         turnAt = mix(from, to, n / times);
         if (quiet) { apart = near ? 1 : 0; rope.y = rope.v = 0; Object.assign(cam, go, { vx: 0, vy: 0, vz: 0 }); }
@@ -713,7 +713,7 @@ void main(){
     }
     function paint() {
       if (!ready || dead || !seen_ || document.hidden || !box || gl.isContextLost()) return;
-      const px = min(4096 / box.height, clamp(devicePixelRatio || 1, 1.5, 2) * (awake > 0 ? fine : 1)), W = max(2, round(box.width * px)), H = max(2, round(box.height * px)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+      const going = awake > 0 && !still(), px = min(4096 / box.height, clamp(devicePixelRatio || 1, 1.5, 2) * (going ? fine : 1)), W = max(2, round(box.width * px)), H = max(2, round(box.height * px)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
       { const q = W / box.width; keep = [words.left * q - 1, words.right * q + 1, H - max(words.top, mix(-200, frame_.y - 8, apart)) * q + 1, 10 * q]; }
       gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
       const bind = (slot, t) => { gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, t); };
@@ -724,12 +724,12 @@ void main(){
       gl.viewport(0, 0, W, H); gl.clear(gl.DEPTH_BUFFER_BIT); e = eye(false);
       gl.disable(gl.DEPTH_TEST);
       const { glass } = words, q = W / box.width;
-      put(P.room, { ...e, uGlass: awake > 0 ? [glass[0] * q, glass[1] * q, H - glass[3] * q, H - glass[2] * q] : [1, 0, 1, 0], uBox: [frame_.w / box.width, frame_.h / box.height, box.width / box.height, phone ? 1 : 0] }); draw(M.page);
+      put(P.room, { ...e, uGlass: going ? [glass[0] * q, glass[1] * q, H - glass[3] * q, H - glass[2] * q] : [1, 0, 1, 0], uBox: [frame_.w / box.width, frame_.h / box.height, box.width / box.height, phone ? 1 : 0] }); draw(M.page);
       gl.enable(gl.DEPTH_TEST);
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); // Only where a piece fades before the words.
       put(P.solid, e); solids(); put(P.cloth, e); cloths(false);
       gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); gl.depthMask(false); cloths(false, true);
-      gl.disable(gl.BLEND); gl.depthMask(true); onPaint?.(awake > 0);
+      gl.disable(gl.BLEND); gl.depthMask(true); onPaint?.(going);
     }
     // Positive trial = time before a cut. Negative = testing a recovery.
     let level = 0, limit = 0, trial = 0, fast = 0, skip = false, gain = false, threshold = .024;
@@ -780,7 +780,7 @@ void main(){
       }
       return [-(k.drop + high / 2) + (garden ? .028 : .034), max((high + (garden ? .145 : .258)) / frame_.h, wide / frame_.w)];
     }
-    // The eye stands still while the pieces go by: each one brings its own size with it. The longest piece says how high the rail is, so it is the same rail for all.
+    // The eye stands still while the pieces go by, each with its own size. The longest one says how high the rail is.
     function aim() {
       const g = items[front], kind = g.kind || (garden ? 'baby' : 'denim'), base = view(garden ? 'baby' : 'high-neck')[1], [mid, unit] = view(garden ? kind : 'pants');
       F = 1.02 / max(.0001, max(1.23 / frame_.h, 1 / frame_.w)) * EYE * (phone ? 1.02 : 1); // The lens stays; the eye walks.
@@ -800,7 +800,7 @@ void main(){
     const api = {
       size(b, f, w, step_) {
         const first = !box, middle = f.x + f.w / 2, right = b.width - middle; box = b; frame_ = f; words = w; pace = step_;
-        // Where the line ends for the eye, in pixels from the middle: at its rings, at the rail's foot beside the words, or outside the window.
+        // Where the line ends for the eye, in pixels from the middle.
         const half = min(middle, right, w.right - middle) - 28, out = x => [min(x + pace * .65, pace * 1.95), 0], ring = [half, pace * .3];
         room = garden ? phone ? [out(middle), out(right)] : [ring, ring] : [w.left > 0 ? [middle - w.left - 26, pace * .32] : out(middle), out(right)];
         rod = [max(6, w.left + 18) - middle, w.left > 0 ? 0 : right - 6];
@@ -861,7 +861,7 @@ void main(){
       wake, paint, ready: null,
       destroy() { if (dead) return; dead = true; cancelAnimationFrame(raf); gl.getExtension('WEBGL_lose_context')?.loseContext(); onLost?.(); },
       missing(keys) { items.forEach((g, i) => { g.gone = !!g.kind && (g.next ?? g).key !== keys[i]; }); wake(1); }, // What was not chosen does not stay on the rail when its picture is late.
-      get front() { const g = items[front], wrong = offered && g.key !== offered; return { key: !wrong && g.art[g.face] ? g.key : '', sides: g.art.map(Boolean), stands: !g.next && !wrong && !!shown(g), aligned: abs(bent(g.i - turnAt)) < .1 && cos(g.spin - g.face * PI) > .98 && g.fade < .1 && !g.swap }; },
+      get front() { const g = items[front], wrong = offered && g.key !== offered; return { key: !wrong && g.art[g.face] ? g.key : '', old: !!wrong && !!shown(g), sides: g.art.map(Boolean), stands: !g.next && !wrong && !!shown(g), aligned: abs(bent(g.i - turnAt)) < .1 && cos(g.spin - g.face * PI) > .98 && g.fade < .1 && !g.swap }; },
       get state() { const k = items[front].fit; return { ready, awake, flat: items[front].flat, fine, busy, pace, turnAt, turnV, want: round(turnAt + bent(front - turnAt)), cam: { x: cam.x, y: cam.y / k, z: cam.z / k, vx: cam.vx, vy: cam.vy / k, vz: cam.vz / k }, items: items.map(g => [g.kind, g.key, g.spin, g.lift, !!g.net, g.fade, g.art.map(Boolean), !!shown(g) && (!offered || g.i !== front || g.key === offered), g.yaw, g.d * pace, g.lean, g.b]) }; }
     };
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead) { dead = true; cancelAnimationFrame(raf); onLost?.(); } });
@@ -892,13 +892,13 @@ void main(){
     const n = garden ? designs.length : kinds.length, HOME = 20, track = document.createElement('div');
     let at = 0, shownAt = 0, speed = 0, lifted = 0, goal = 0, soft = 0, hand = null, run = 0, off = 0, offV = 0, whole = 0, last = 0, rests = 0, pace = 150, named = 0, leads = false, moved = false, refit = false, busy = false, drawn = false, patience = 0;
     track.className = 'collection-track'; track.tabIndex = -1; track.setAttribute('aria-hidden', 'true');
-    track.style.cssText = 'position:absolute;inset:0;visibility:hidden;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:manipulation';
+    track.style.cssText = 'position:absolute;inset:0;visibility:hidden;display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent'; track.style.scrollSnapType = 'x mandatory';
     for (let i = garden ? 2 * HOME : n - 1; i >= 0; i--) track.appendChild(document.createElement('i')).style.cssText = `flex:0 0 ${i ? 'var(--pace)' : '100%'};scroll-snap-align:start`;
     const wrap = i => (i % n + n) % n, held = i => garden ? i : clamp(i, 0, n - 1), moving = () => hand || run || at !== goal;
-    const seat = () => { const x = (garden ? HOME : goal) * pace; if (track.scrollLeft !== x) track.scrollLeft = x; };
+    const seat = to => { const x = (garden ? HOME : to) * pace; if (track.scrollLeft !== x) track.scrollLeft = x; };
     const glide = to => { goal = held(to); run = soft = 0; begin(); };
     const begin = () => { busy = true; api.wake(.3); };
-    function rest() { busy = false; seat(); if (refit) { refit = false; resize = requestAnimationFrame(fit); } }
+    function rest() { busy = false; seat(goal); if (refit) { refit = false; resize = requestAnimationFrame(fit); } }
     // A spring without a bounce, exact for any length of a picture: [place, speed] after dt.
     const settle = (x, v, to, w, dt) => { const a = x - to, b = v + w * a, e = exp(-w * dt); return [to + (a + b * dt) * e, (b - w * (a + b * dt)) * e]; };
     function move(gap, quiet) {
@@ -920,7 +920,7 @@ void main(){
         if (abs(at - before) > most) { at = before + sign(at - before) * most; off = raw - at; offV = behind && (off - behind) / dt; }
         if (run) {
           speed = (at - before) / gap; rests = raw === last ? rests + dt : 0;
-          if (!garden && (raw <= .001 && speed < 0 || raw >= n - 1.001 && speed > 0) || rests > .09) { goal = held(round(raw - whole)); run = 0; speed = clamp(speed, -7, 7); }
+          if (!garden && (min(raw, at) <= .001 && speed < 0 || max(raw, at) >= n - 1.001 && speed > 0) || rests > .09) { goal = held(round(raw - whole)); run = 0; speed = clamp(speed, -7, 7); }
         }
         else if (abs(goal - at) < .0015 && abs(speed) < .03) { at = goal; speed = soft = 0; }
       }
@@ -928,7 +928,8 @@ void main(){
       if (!moving()) { if (busy) rest(); } else if (!hand) api.wake(.1);
       // The name follows the piece that is nearest to the middle. Chosen by its name, the piece comes to the name.
       const near = held(round(at));
-      if (leads) leads = near !== goal; else if (wrap(near) !== named) pick(wrap(near));
+      if (leads) leads = near !== goal && !(hand && (hand.side || performance.now() - hand.t > 350)); // Whoever catches it on the way chooses with the hand.
+      if (!leads && wrap(near) !== named) pick(wrap(near));
       return shownAt = at;
     }
     const choose = i => { if (garden) { select.selectedIndex = i; select.dispatchEvent(new Event('change')); } else buttons[i].click(); };
@@ -937,8 +938,8 @@ void main(){
     const api = window.scWardrobe(canvas, { garden, count: n, line: move, still: () => calm.matches, covered: () => section.classList.contains('is-photo'), onLost: plain, onPaint: check, onReady() { shown = true; follow(); watch(); greet(); } });
     if (!api) { canvas.remove(); return; }
     stage.prepend(track);
-    // The browser works out the whole product grid anew with every word that changes here, a third of the work of that picture. Out of sight it may rest.
-    setTimeout(() => { if (catalog?.offsetHeight) catalog.style.cssText = 'content-visibility: auto; contain-intrinsic-size: auto ' + catalog.offsetHeight + 'px'; }, 400);
+    // Every word that changes here makes the browser lay out the whole product grid. Out of sight it may rest.
+    setTimeout(() => { if (catalog?.offsetHeight) Object.assign(catalog.style, { contentVisibility: 'auto', containIntrinsicSize: `auto ${catalog.offsetHeight}px` }); }, 400);
     function plain() {
       if (end.signal.aborted) return;
       end.abort(); cancelAnimationFrame(resize); shown = false; asked++; clearTimeout(late); clearTimeout(gaps); watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo', 'is-changing', 'is-late'); canvas.remove(); track.remove(); delete section.wardrobe; api?.destroy();
@@ -959,9 +960,9 @@ void main(){
       // A frame can observe the new preference before the media change is delivered.
       if (paper.matches || calm.matches || waiting() || navigator.connection?.saveData) return watch();
       // The button waits until its piece hangs in the middle. When the line rests and a picture is late, the photograph of the page stands in for it.
-      const ready = right(), wait = !ready && !moving(), sold = !!offer && !offer.hidden, late_ = wait && performance.now() > patience;
-      section.classList.toggle('is-changing', leads || sold && !ready && !late_);
-      section.classList.toggle('is-late', sold && late_);
+      const ready = right(), wait = !ready && !moving(), sold = !!offer && !offer.hidden, tardy = wait && performance.now() > patience && !api.front.old; // Never while the print of the design before is still there.
+      section.classList.toggle('is-changing', leads || sold && !ready && !tardy);
+      section.classList.toggle('is-late', sold && tardy);
       if (ready) { clearTimeout(late); late = 0; returning = false; section.classList.add('is-live'); }
       else if (wait && section.classList.contains('is-live')) late ||= setTimeout(() => { late = 0; if (shown && !right()) photo(); }, 700);
       if (section.classList.contains('is-photo')) stage.querySelector('img').style.translate = at === goal ? '' : (named - at) * pace + 'px';
@@ -1001,7 +1002,7 @@ void main(){
       const changed = piece !== was.piece || pattern !== was.pattern || key !== was.key;
       was = { piece, pattern, view, key }; named = here;
       if (!brought && (first || here !== wrap(goal) || moving())) {
-        hand = null; glide(garden ? round(at + ((here - at) % n + n * 1.5) % n - n / 2) : here); seat();
+        hand = null; glide(garden ? round(at + ((here - at) % n + n * 1.5) % n - n / 2) : here); seat(goal);
         leads = met && drawn && round(at) !== goal;
       }
       if (changed) patience = brought ? 0 : performance.now() + 300;
@@ -1039,15 +1040,15 @@ void main(){
       if (busy && drawn) { refit = true; return; } // Not while somebody swipes.
       const r = section.getBoundingClientRect(), s = stage.getBoundingClientRect();
       const head = section.querySelector('.collection-heading').getBoundingClientRect(), side = head.right <= s.left || head.left >= s.right;
-      const card = section.querySelector('.collection-choices').getBoundingClientRect(), words_ = section.querySelector('.collection-info').getBoundingClientRect();
+      const card = section.querySelector('.collection-choices').getBoundingClientRect(), info = section.querySelector('.collection-info').getBoundingClientRect();
       const high = r.height, x = s.left - r.left + (side && !garden ? r.width * .028 : 0), middle = x + s.width / 2, right = side && garden ? head.left - r.left - 5 : r.width + 200;
       canvas.style.height = high + 'px';
       pace = round(garden && min(innerWidth, innerHeight) >= 600 ? min(middle - 103, r.width - middle - 103, right - middle - 103, .62 * s.width) : (side ? .435 : .43) * s.width);
-      track.style.setProperty('--pace', pace + 'px'); seat();
+      track.style.setProperty('--pace', pace + 'px'); seat(goal);
       api.size({ width: r.width, height: high }, { x, y: s.top - r.top, w: s.width, h: s.height }, {
         left: side && !garden ? head.right - r.left + 4 : -200, right,
         top: side ? -200 : head.bottom - r.top - 16, bottom: head.bottom - r.top - 8,
-        glass: side ? [card.left - r.left - 24, card.right - r.left + 24, card.top - r.top + 16, words_.bottom - r.top + 24] : [card.left - r.left - 8, card.right - r.left + 8, card.top - r.top, high]
+        glass: side ? [card.left - r.left - 24, card.right - r.left + 24, card.top - r.top + 16, info.bottom - r.top + 24] : [card.left - r.left - 8, card.right - r.left + 8, card.top - r.top, high]
       }, pace);
     }
     let resize = 0, visible = false;
@@ -1076,7 +1077,7 @@ void main(){
     on(document, 'visibilitychange', watch); on(calm, 'change', watch); on(paper, 'change', watch);
     if (navigator.connection?.addEventListener) on(navigator.connection, 'change', watch);
     watch();
-    // The hand on the line. The track below scrolls with it and only lends its momentum afterwards. A finger that goes up or down scrolls the page, and the line goes on.
+    // The hand on the line. A finger that goes up or down scrolls the page, and the line goes on.
     let over = null, trail = [];
     on(stage, 'click', () => {
       if (!section.classList.contains('is-live') || !stage.classList.contains('is-enlarged')) return;
@@ -1088,8 +1089,11 @@ void main(){
     on(stage, 'pointermove', e => { if (e.pointerType !== 'mouse' || !shown || hand) return; const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (over) api.touch(x, y, x - over[0], y - over[1]); over = [x, y]; }); on(stage, 'pointerleave', () => { over = null; });
     on(track, 'pointerdown', e => {
       if (!shown || !met || !e.isPrimary || e.button) return;
-      hand = { id: e.pointerId, mouse: e.pointerType === 'mouse', x: e.clientX, y: e.clientY, at, to: at, from: track.scrollLeft, goal: run ? null : goal, t: e.timeStamp };
-      moved = abs(speed) > .8; trail = [[e.timeStamp, e.clientX]]; run = speed = 0; begin();
+      const mouse = e.pointerType === 'mouse';
+      if (moving()) { begin(); if (!garden) seat(held(round(at))); }
+      hand = { id: e.pointerId, mouse, x: e.clientX, y: e.clientY, at, to: at, from: track.scrollLeft, goal: run ? null : goal, t: e.timeStamp };
+      moved = abs(speed) > .8; trail = [[e.timeStamp, e.clientX]]; run = speed = 0;
+      if (mouse) track.style.cursor = 'grabbing';
     });
     function drag(x, y, t) {
       if (!hand) return;
@@ -1101,12 +1105,13 @@ void main(){
       hand.to = past ? held(to) + sign(past) * 2.3 * (1 - 1 / (abs(past) * .24 + 1)) : to; // The ends give way like rubber.
       if (hand.side) moved = true;
       trail.push([t, x]); while (t - trail[0][0] > 90) trail.shift();
-      api.wake(.3);
+      begin();
     }
     function drop(t) {
       if (!hand) return;
-      const h = hand, [t0, x0] = trail[0], [t1, x1] = trail.at(-1); hand = null; at = h.to; lifted = t1;
-      speed = t - t1 < 60 && t1 > t0 ? clamp((x0 - x1) / max(t1 - t0, 8) * 1000 / pace, -12, 12) : 0;
+      const h = hand, [t0, x0] = trail[0], [t1, x1] = trail.at(-1); hand = null; at = h.to; lifted = t1; track.style.cursor = '';
+      if (h.side !== 'x' && at === goal && !busy) return;
+      speed = t - t1 < 60 && t1 > t0 ? clamp((x0 - x1) / max(t1 - t0, 8) * 1000 / pace, -12, 12) * (held(at) === at ? 1 : .3) : 0;
       if (h.side !== 'x') return glide(h.goal !== null && t - h.t < 350 ? h.goal : round(at)); // A tap lets it go on, a longer hold stops it.
       const quick = abs(speed) * pace > 280;
       if (!h.mouse && quick && track.scrollLeft !== h.from) { run = 1; rests = 0; last = -1; return begin(); }
@@ -1126,7 +1131,7 @@ void main(){
       if (i !== near) choose(wrap(i)); else if (!flip.hidden) flip.click(); else api.push(22);
     });
     // Nobody buys what he does not see: until the named piece is the nearest, the button does nothing.
-    section.addEventListener('click', e => { if (section.classList.contains('is-changing') && e.target.closest('.collection-offer button')) { e.preventDefault(); e.stopPropagation(); } }, { capture: true, signal: end.signal });
+    offer?.addEventListener('click', e => { if (section.classList.contains('is-changing')) { e.preventDefault(); e.stopPropagation(); } }, { capture: true, signal: end.signal });
     section.wardrobe = api;
   }
   if (navigator.connection?.saveData) return;
