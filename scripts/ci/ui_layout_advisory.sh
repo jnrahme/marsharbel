@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Run the UI layout advisory checks inside the pinned Playwright image.
 # Called only after ui_changed_files.py marks the diff relevant, so a docs-only
-# pull request does not pull the image. The image digest is fixed here and in
-# the workflow env; a floating tag is refused.
+# pull request does not pull the image. The image is the one for the Playwright
+# version in package-lock.json; any other is refused.
 set -euo pipefail
 
-expected="mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27"
+expected="$(python3 "$(dirname "$0")/playwright_image.py")"
 image="${UI_PLAYWRIGHT_IMAGE:-}"
 if [ "$image" != "$expected" ]; then
   echo "ui-layout: refusing an unpinned Playwright image" >&2
