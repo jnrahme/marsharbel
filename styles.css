@@ -3913,8 +3913,8 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
   :root:has(> head > link[hreflang="en"][href$="/saint-charbel-novena"]) main:not(#_#_) .prayer-grid > .prayer-card { position: relative; padding-block-start: 7.6rem; }
   :root:has(> head > link[hreflang="en"][href$="/saint-charbel-novena"]) main:not(#_#_) .prayer-grid > .prayer-card::before { content: ""; position: absolute; inset-inline-start: 1.9rem; inset-block-start: 3.7rem; width: 15px; height: 3.1rem; border-radius: 3px 3px 2px 2px; background: linear-gradient(90deg, #bda98f, #fff7e3 45%, #bda98f); }
   :root:has(> head > link[hreflang="en"][href$="/saint-charbel-novena"]) main:not(#_#_) .prayer-grid > .prayer-card::after { content: ""; position: absolute; inset-inline-start: calc(1.9rem - 2.6rem); inset-block-start: .25rem; width: calc(5.2rem + 15px); height: 5.2rem; background: radial-gradient(5px 12px at 50% 2.6rem, #fff7e3 45%, transparent), radial-gradient(9px 18px at 50% 2.45rem, #d3b26e 40%, transparent), radial-gradient(circle closest-side, rgba(211, 178, 110, .5), transparent); }
-  :root:has(> head > link[hreflang="en"][href*="/saint-charbel-prayer-for"]) main:not(#_) .card.story:has(> p:only-child > em:only-child) { padding: min(2.3rem, 9vw) min(2.1rem, 7vw); overflow-wrap: break-word; border: 1px solid rgba(143, 114, 84, .34); border-radius: 18px; outline: 1px solid rgba(143, 114, 84, .5); outline-offset: -10px; background: var(--panel); box-shadow: 0 18px 44px rgba(143, 114, 84, .16); }
-  :root:has(> head > link[hreflang="en"][href*="/saint-charbel-prayer-for"]):is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) main:not(#_) .card.story > p:only-child:has(> em:only-child) { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.5; color: var(--theme-ink); }
+  :root:has(> head > link[hreflang="en"][href*="/saint-charbel-prayer-for"]) main:not(#_) .card.story:not(:has(> :not(p, .prayer-amen))):has(> p:only-of-type > em:only-child) { padding: min(2.3rem, 9vw) min(2.1rem, 7vw); overflow-wrap: break-word; border: 1px solid rgba(143, 114, 84, .34); border-radius: 18px; outline: 1px solid rgba(143, 114, 84, .5); outline-offset: -10px; background: var(--panel); box-shadow: 0 18px 44px rgba(143, 114, 84, .16); }
+  :root:has(> head > link[hreflang="en"][href*="/saint-charbel-prayer-for"]):is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) main:not(#_) .card.story:not(:has(> :not(p, .prayer-amen))) > p:only-of-type:has(> em:only-child) { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.5; color: var(--theme-ink); }
   :root:has(> head > link[hreflang="en"][href$="/saint-charbel-novena"]) main:not(#_#_) .prayer-grid:has(> :nth-child(9)) { grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 19rem), calc(33.3% - 1.2rem)), 1fr)); } /* Three beside each other at most, one where the letters are large. */
   main:not(#_#_) #nine-days > nav.cta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(5.2rem, min(calc(33.3% - .6rem), calc((52rem - 100%) * 999))), 1fr)); gap: .6rem; } /* Three in a row, or all nine from 52rem on. */
   main:not(#_) #nine-days > nav.cta-row > .btn { min-width: 0; padding-inline: .4rem; text-align: center; }
@@ -3922,7 +3922,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 }
 /* Long words with very large letters: they break instead of pushing the page apart. */
 .footer a { max-inline-size: 100%; overflow-wrap: anywhere; }
-main :is(.mini-section, .mini-item, .mini-item > *) { min-inline-size: 0; overflow-wrap: anywhere; }
+main :is(.mini-section, .mini-item, .mini-item > *, .step-list > li) { min-inline-size: 0; overflow-wrap: anywhere; }
 /* Let calendar columns and policy cards yield to enlarged text. */
 @media screen {
   main :is(.policy-card, .policy-card > *, .policy-list > *, .cw-split > *, .cw-sec, .cw-sec *, .cw-cal > *, .cw-legend > *) { min-inline-size: 0; overflow-wrap: anywhere; }
@@ -4157,7 +4157,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 /* Words that were faded to look quiet on black must stay readable on ivory. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell :is(figcaption, .cw-n, .cw-note, .cw-week li) { opacity: 1; }
 /* The mark of the keyboard focus must be seen on ivory and on night alike. */
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > :not(.hero, .sc-doors, .letters-globe) :focus-visible { outline-color: #705427; }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > :not(.hero, .sc-doors, .letters-globe, .prayer-valley) :focus-visible { outline-color: #705427; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > :is(.section:nth-of-type(5n), .letters-globe) :focus-visible, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero :focus-visible { outline-color: #473325; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .shelf-search input:focus-visible, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .shelf-jump a:focus-visible, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .shelf-book a:focus-visible { outline-color: #705427; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell :is(.bead-numbers, .bead-labels) { overflow-wrap: normal; }
@@ -4552,7 +4552,8 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar > .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0; width: auto; min-height: calc(var(--sc-top) - env(safe-area-inset-top)); margin: 0; padding: 0; }
   :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar > .nav > * { pointer-events: auto; }
   :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar > .nav > :is(.links, .scs-trigger, .lang-switcher, .sc-install-app-btn) { position: absolute; visibility: hidden; animation: sc-menu-late 0s 4s forwards; }
-  :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar .brand { display: flex; flex: none; align-items: center; justify-content: center; min-width: min-content; min-height: 44px; gap: 0; color: var(--sc-ink); font-size: min(1.625rem, 6.9vw); font-weight: 700; line-height: 1.05; letter-spacing: normal; text-align: center; white-space: nowrap; overflow-wrap: normal; }
+  /* The name is a signature in a line of fixed height. A browser's own text size ("aA" in Safari) enlarges the words of the page, not the signature: in two lines it would be cut at the top of the window. */
+  :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar .brand { display: flex; flex: none; align-items: center; justify-content: center; min-width: min-content; min-height: 44px; gap: 0; color: var(--sc-ink); font-size: min(1.625rem, 6.9vw); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-weight: 700; line-height: 1.05; letter-spacing: normal; text-align: center; white-space: nowrap; overflow-wrap: normal; }
   :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar :is(.brand-mark, .lang-switcher-slot) { display: none; }
   :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a):not(:lang(hi), :lang(th)) > .topbar .brand, #sc-bar#sc-bar#sc-bar:not(:lang(hi), :lang(th)) :is(.sc-menu-place, .sc-menu-way) > .sc-menu-name, .sc-menu-wide #sc-bar#sc-bar#sc-bar:not(:lang(hi), :lang(th)) .sc-menu-btn { font-family: 'Cormorant Garamond', 'Noto Naskh Arabic', serif; }
   /* The sky of a text page begins behind the line. */
@@ -4585,6 +4586,18 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   #sc-bar#sc-bar#sc-bar > .nav { -webkit-tap-highlight-color: rgba(211, 178, 110, .24); position: absolute; inset: env(safe-area-inset-top) 0 auto; box-sizing: border-box; display: grid; grid-template: 100% / minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); height: calc(var(--sc-top) - env(safe-area-inset-top)); min-height: 0; padding-inline: 7px; }
   #sc-bar#sc-bar#sc-bar :is(.sc-menu-btn, .scs-trigger, .lang-switcher) { appearance: none; position: relative; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 7px; width: auto; min-width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 0 10px; border: 0; border-radius: 22px; background: none; box-shadow: none; color: var(--sc-ink); font-size: .875rem; font-weight: 700; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   #sc-bar#sc-bar#sc-bar > .nav > *, #sc-bar#sc-bar#sc-bar .lang-switcher, #sc-bar#sc-bar#sc-bar .scs-trigger { grid-area: auto; }
+  /* The first column already reserves as much room as the two tools opposite.
+     Keep all four targets separate, including when the bar comes down to follow the reader. */
+  #sc-bar#sc-bar#sc-bar .sc-menu-start { display: flex; align-items: center; justify-self: start; flex: none; }
+  html:not(.sc-menu-wide) #sc-bar#sc-bar#sc-bar .sc-menu-start + .brand { white-space: normal; text-wrap: balance; }
+  #sc-bar#sc-bar#sc-bar .sc-motion:not([hidden]) { appearance: none; box-sizing: border-box; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin: 0; border: 0; border-radius: 50%; color: var(--sc-ink); background: transparent; box-shadow: none; cursor: pointer; }
+  #sc-bar#sc-bar#sc-bar .sc-motion::before, #sc-bar#sc-bar#sc-bar .sc-motion::after { content: ""; grid-area: 1 / 1; box-sizing: border-box; }
+  #sc-bar#sc-bar#sc-bar .sc-motion::before { width: 32px; height: 32px; border: 1.5px solid currentColor; border-radius: 50%; background: var(--sc-on); }
+  #sc-bar#sc-bar#sc-bar .sc-motion::after { width: 10px; height: 12px; border-inline: 3px solid; }
+  [data-sc-still] #sc-bar#sc-bar#sc-bar .sc-motion::after { width: 0; height: 0; border: 7px solid transparent; border-right: none; border-left: 11px solid; margin-left: 3px; }
+  #sc-bar#sc-bar#sc-bar .sc-motion:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+  @media (hover: hover) { #sc-bar#sc-bar#sc-bar .sc-motion:hover { background: var(--sc-wash); } }
+  @media (prefers-reduced-motion: reduce) { #sc-bar#sc-bar#sc-bar .sc-motion.sc-motion { display: none; } }
   #sc-bar#sc-bar#sc-bar .sc-menu-btn { justify-self: start; }
   #sc-bar#sc-bar#sc-bar .sc-menu-btn > .sc-menu-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   #sc-bar#sc-bar#sc-bar .sc-menu-icon { flex: none; width: 22px; height: 22px; }
@@ -4602,7 +4615,7 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   .sc-menu-afloat.sc-menu-day #sc-bar#sc-bar#sc-bar::before, .sc-menu-afloat:not(.sc-menu-day) #sc-bar#sc-bar#sc-bar::after { opacity: 1; }
   .sc-menu-afloat #sc-bar#sc-bar#sc-bar { position: sticky; top: 0; }
   .sc-menu-afloat #sc-bar#sc-bar#sc-bar > .nav { display: flex; flex-wrap: nowrap; gap: 10px; inset: var(--sc-gap) var(--sc-side) auto; height: var(--sc-tall); padding-inline: 8px 6px; }
-  .sc-menu-afloat #sc-bar#sc-bar#sc-bar .sc-menu-btn { margin-inline-end: -10px; } /* The name stands in the middle between the lines and the seal. */
+  .sc-menu-afloat:not(.sc-menu-wide) #sc-bar#sc-bar#sc-bar > .nav > :is(.sc-menu-start, .sc-menu-btn) { margin-inline-end: -10px; } /* The name stands in the middle between the lines and the seal. */
   .sc-menu-afloat #sc-bar#sc-bar#sc-bar .brand { flex: 1 9999 auto; font-size: min(1.375rem, 5.8vw); white-space: normal; text-wrap: balance; }
   .sc-menu-away #sc-bar#sc-bar#sc-bar:not(:has(:focus-visible)) { transform: translate3d(0, calc(-100% - 4.5rem), 0); }
   /* The Hindi and Thai letters of the site's own fonts stand high in their line. They come down onto the line of the signs beside them. */
@@ -4630,7 +4643,7 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   .sc-menu-flame { display: block; overflow: visible; }
   .sc-menu-fire { transform-box: fill-box; transform-origin: 50% 90%; }
   /* Computers: the word "Menu" and the search stand in the line too. */
-  .sc-menu-wide #sc-bar#sc-bar#sc-bar { --sc-side: max(1.25rem, 50% - 430px); --sc-gap: max(16px, env(safe-area-inset-top)); --sc-tall: max(60px, 2.6rem); }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar { --sc-side: max(1.25rem, 50% - 26.875rem); --sc-gap: max(16px, env(safe-area-inset-top)); --sc-tall: max(60px, 2.6rem); }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar > .nav { display: grid; padding-inline: calc(clamp(1.25rem, 3.4vw, 3rem) - 14px) calc(clamp(1.25rem, 3.4vw, 3rem) - 10px); }
   .sc-menu-wide.sc-menu-afloat #sc-bar#sc-bar#sc-bar > .nav { gap: 1rem; padding-inline: 13px 8px; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-btn { margin: 0; gap: 12px; padding-inline: 10px 14px; font-size: 1.4375rem; }
@@ -4790,6 +4803,18 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   .topbar :is(.sc-menu-tools, .sc-menu-sheet, .sc-menu-end) { display: contents; }
 }
 /* menu:end */
+
+/* calm:start */
+/* The same choice applies below the fold, even to sections that have not arrived yet. */
+html[data-sc-still], html[data-sc-still] body, html[data-sc-still] body *, html[data-sc-still] body *::before, html[data-sc-still] body *::after {
+  scroll-behavior: auto !important;
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  animation-timeline: auto !important;
+  transition: none !important;
+}
+html[data-sc-still] body .reveal-pending { opacity: 1 !important; transform: none !important; }
+/* calm:end */
 /* paper:start */
 @media print {
   /* The scene stays on the screen. On paper these pages are plain: black words on white, and the opening may go on over a sheet's end. The home page and the store have their own paper. */

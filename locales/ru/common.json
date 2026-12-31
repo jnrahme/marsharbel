@@ -41,6 +41,8 @@
   "navigation.beginNovena": "Начать новену",
   "navigation.languageShort": "RU",
   "navigation.toteEmpty": "Магазин: сумка пуста",
+  "motion.stop": "Остановить движение",
+  "motion.play": "Возобновить движение",
   "navigation.toteCount": "Сумка, товаров: {count}",
   "rosaryVideo.heading": "Молитесь с нами: ежедневный розарий на YouTube",
   "rosaryVideo.sub": "Видеоразмышление над тайнами каждого дня, публикуется день за днём. Встроенные видео работают через youtube-nocookie.com - YouTube не сохраняет файлы cookie, пока вы не нажмёте «Воспроизвести».",

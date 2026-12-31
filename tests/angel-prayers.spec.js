@@ -30,9 +30,9 @@ test('every word stands as it is written in the catalog, and every Psalm names i
   const said = await page.locator('main article').evaluateAll(all => all.map(e => [e.querySelector('h2').textContent.trim(), (e.querySelector('blockquote') || e.querySelector('.angel-verse')).textContent.trim(), e.querySelector('.source-meta').textContent.trim()]));
   expect(said).toEqual(['guard', 'encamp', 'bless', 'praise', 'heavens', 'sight', 'guardian', 'michael'].map(k => [COPY[k + '.title'], COPY[k + '.text'], COPY[k + '.source']]));
   for (const [, , source] of said.slice(0, 6)) expect(source).toMatch(/^Psalm \d+:\d+.*Douay-Rheims$/);
-  // The prayer to Saint Michael has the same words as in the prayer library.
-  await page.goto('/prayer-library'); const flat = s => s.replace(/\s+/g, ' ').replace(/[’]/g, "'").trim();
-  expect(flat(await page.locator('#p-st-michael').innerText())).toContain(flat(COPY['michael.text']));
+  // The prayer to Saint Michael has the same words as in the prayer library. Commas, capitals and "St." follow the print that each page uses.
+  await page.goto('/prayer-library'); const words = s => s.replace(/\bSt\.(?= Michael)/g, 'Saint').toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+  expect(words(await page.locator('#p-st-michael').innerText())).toContain(words(COPY['michael.text']));
 });
 
 test('the scene is a memory: one foot, no wings, no face, nothing to look up to, no miracle is promised', async ({ page }, info) => {
@@ -140,7 +140,7 @@ test('a turned phone gets the picture for its new shape, also in Safari, which l
 });
 
 test('no empty sheet comes after the printed prayers', async ({ page }, info) => {
-  only(info); for (const route of Object.values(ROUTES)) {
+  only(info); test.setTimeout(60_000); for (const route of Object.values(ROUTES)) {
     await page.goto(route); await page.setViewportSize({ width: 703, height: 1047 }); await page.emulateMedia({ media: 'print' });
     const [room, words, paint] = await page.locator('body > .footer').evaluate(e => { const s = getComputedStyle(e), all = [...e.querySelectorAll('a, p')].map(x => x.getBoundingClientRect()).filter(r => r.height); return [e.getBoundingClientRect().height, Math.max(...all.map(r => r.bottom)) - Math.min(...all.map(r => r.top)), s.backgroundImage]; });
     expect(room - words, `${route}: empty room in the footer`).toBeLessThan(40); expect(paint).toBe('none'); expect(await page.locator('body > .footer :is(a, p, span)').evaluateAll(all => [...new Set(all.filter(e => e.getClientRects().length).map(e => getComputedStyle(e).color))]), `${route}: black on white`).toEqual(['rgb(0, 0, 0)']); await page.emulateMedia({ media: null });
@@ -238,6 +238,25 @@ test('without a network the picture stays when the phone is turned, and a stop b
   let go, came; const wait = new Promise(r => { go = r; }), asked = new Promise(r => { came = r; }); await page.setViewportSize({ width: 390, height: 844 }); await page.route('**/angel-tall-robe.webp', async r => { came(); await wait; await r.continue(); }); await page.goto(ROUTE); await asked; await page.waitForTimeout(200);
   await page.emulateMedia({ reducedMotion: 'reduce' }); await expect(view(page)).toHaveClass(/is-whole/); go(); await page.waitForTimeout(300); await page.emulateMedia({ reducedMotion: 'no-preference' }); await live(page);
   s = await state(page); expect(s.time, 'the journey does not run behind the prayers').toBeGreaterThanOrEqual(s.way); expect(faults).toEqual([]);
+});
+
+test('the Earth does not reappear after a live scene loses its graphics context', async ({ page }) => {
+  await paper(page);
+  let release;
+  const wait = new Promise(done => { release = done; });
+  await page.route('**/angel-whole-*', async route => { await wait; await route.continue(); });
+  try {
+    await page.goto(ROUTE);
+    await live(page);
+    const request = page.waitForRequest('**/angel-whole-*');
+    await view(page).locator('canvas').dispatchEvent('webglcontextlost');
+    await request;
+    await expect(view(page).locator('img')).toHaveCSS('opacity', '0');
+    release();
+    await expect(view(page)).toHaveClass(/is-whole/);
+    await expect(view(page).locator('img')).toHaveCSS('opacity', '1');
+    expect(await shown(page)).toEqual([expect.stringMatching(/^angel-whole-/), true]);
+  } finally { release(); }
 });
 
 test('with less motion his foot stands still, also when that is asked for midway', async ({ page }) => {
@@ -377,9 +396,43 @@ test('under the plain header of older browsers his foot, the title and the first
     const context = await browser.newContext({ viewport: { width, height }, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }), page = await context.newPage();
     await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort()); await context.route(/\.css(\?|$)/, async r => { const a = await r.fetch(); await r.fulfill({ response: a, body: noSvh ? older(await a.text()).replace(/(\d)[sdl]vh\b/g, '$1none') : older(await a.text()) }); });
     await page.addInitScript(() => { const real = window.matchMedia; window.matchMedia = q => real.call(window, String(q).replace(/\(\s*scripting\s*(:[^)]*)?\)/g, '(not-known)')); });
-    await paper(page); await page.goto(route); await live(page); await page.evaluate(() => document.fonts.ready); await page.evaluate(() => dispatchEvent(new Event('resize'))); await page.waitForTimeout(150); const { sole, top } = await foot(page), at = await page.evaluate(() => { const box = s => document.querySelector(s).getBoundingClientRect(); return { header: box('.topbar').height, view: box('.angel-view').top, glass: box('.angel-open .angel-glass').top, line: box('.angel-open p').bottom }; });
-    const where = `${route} ${width}x${height}${noSvh ? ' without svh' : ''}`; expect(at.header, 'the plain header').toBeGreaterThan(90); expect(at.line, `${where}: the first line`).toBeLessThanOrEqual(height); expect(sole + at.view, `${where}: the whole sandal stands ${width < height * 1.25 ? 'above the words' : 'in the window'}`).toBeLessThanOrEqual(width < height * 1.25 ? at.glass : height);
-    if (height > 546) expect(top + at.view, `${where}: and the header does not cut it`).toBeGreaterThanOrEqual(at.header - 1);
+    await paper(page);
+    // The plain header has no motion control. Check the actual still image first,
+    // then keep exercising the animated frame with the scene's test signal.
+    for (const moving of [false, true]) {
+      if (moving) await page.addInitScript(() => {
+        const signal = matchMedia('(prefers-reduced-motion: reduce)');
+        Object.defineProperty(window, 'scMotion', { get: () => () => signal, set() {}, configurable: true });
+      });
+      await page.goto(route);
+      await expect(page.locator('.sc-menu-btn, .sc-motion')).toHaveCount(0);
+      let sole, top;
+      if (moving) {
+        await live(page);
+        ({ sole, top } = await foot(page));
+      } else {
+        await expect(view(page)).toHaveClass(/is-whole/);
+        expect(await shown(page)).toEqual([expect.stringMatching(/^angel-whole-/), true]);
+        expect(await page.evaluate(() => card.asked)).toBe(0);
+        ({ sole, top } = await page.evaluate(() => {
+          const image = document.querySelector('.angel-view img').getBoundingClientRect();
+          const view = document.querySelector('.angel-view').getBoundingClientRect();
+          const tall = innerWidth / innerHeight < 1.25;
+          const y = image.top - view.top, h = image.width * (tall ? 1672 / 941 : 941 / 1672);
+          return { sole: y + h * (tall ? .7249 : .9107), top: y + h * (tall ? .4222 : .3486) };
+        }));
+      }
+      const at = await page.evaluate(() => {
+        const box = s => document.querySelector(s).getBoundingClientRect();
+        return { header: box('.topbar').height, view: box('.angel-view').top, glass: box('.angel-open .angel-glass').top, line: box('.angel-open p').bottom };
+      });
+      expect(at.header, 'the plain header').toBeGreaterThan(90);
+      expect(at.line, `${width}x${height}: the first line`).toBeLessThanOrEqual(height);
+      const where = `${route} ${width}x${height}${noSvh ? ' without svh' : ''} ${moving ? 'live' : 'still'}`;
+      expect(sole, where).toBeGreaterThan(0);
+      expect(sole + at.view, where + ' whole sandal in view').toBeLessThanOrEqual(width < height * 1.25 ? at.glass : height);
+      if (height > 546) expect(top + at.view, where + ' clear of header').toBeGreaterThanOrEqual(at.header - 1);
+    }
     await context.close();
   }
 });

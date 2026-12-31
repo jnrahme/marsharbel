@@ -6,7 +6,7 @@
   const grid = $('#store-grid'), art = window.artStore, shop = new URL(STOREFRONT_ENDPOINT).origin;
   if (!(grid || art) || !window.HTMLDialogElement) return;
 
-  const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)'), book = $('#store-parts').content, words = {};
+  const root = document.documentElement, calm = window.scMotion?.() || matchMedia('(prefers-reduced-motion: reduce)'), book = $('#store-parts').content, words = {};
   $$('[data-word]', book).forEach(p => { words[p.dataset.word] = p.textContent; });
   const say = (key, values) => words[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
   const part = find => $(find, book).cloneNode(true);
@@ -498,7 +498,7 @@
   function light() {
     engine ||= navigator.connection?.saveData ? Promise.resolve(null) : new Promise(got => {
       const script = make('script');
-      script.src = '/store3d.js?v=4';
+      script.src = '/store3d.js?v=6';
       script.onload = () => {
         const lit = window.scStore3D?.can() ? window.scStore3D : null;
         lit?.gestures(stage, () => held, turned, rooms, lamps);
@@ -516,7 +516,7 @@
     show();
   }
   function show() {
-    window.scStore3D.lightRooms?.(rooms, { vigil, lamps, asked, calm, dusk });
+    window.scStore3D?.lightRooms?.(rooms, { vigil, lamps, asked, calm, dusk });
     $$('.light').forEach(el => press($$('button', el), b => (b.value === 'vigil') === !!vigil[el.dataset.room]));
   }
   function lamp(name, box) {
@@ -591,7 +591,8 @@
       if (on) room.soon = setTimeout(wake, 250, room);
     });
     watch(views, { threshold: .5 }, (view, on) => { if (on) view.classList.add('is-seen'); });
-    [wide, calm].forEach(media => media.addEventListener('change', () => { if (map) points(); rooms.forEach(room => { rest(room); if (room.near) wake(room); }); }));
+    wide.addEventListener('change', () => { if (map) points(); rooms.forEach(room => { rest(room); if (room.near) wake(room); }); });
+    calm.addEventListener('change', show);
   }
   let meant = '';
   const mean = e => {

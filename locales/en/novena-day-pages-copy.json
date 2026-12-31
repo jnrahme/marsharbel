@@ -9,7 +9,9 @@
     "day-6": "Open Day 6",
     "day-7": "Open Day 7",
     "day-8": "Open Day 8",
-    "day-9": "Open Day 9"
+    "day-9": "Open Day 9",
+    "day-7.scripture-reference": "Psalm 51:12-14",
+    "day-7.scripture": "A psalm of someone asking for a clean heart and for joy to be restored. It fits because Day 7 asks for repentance and for joy to return to a sad heart. Catholic Bibles number the psalms in two ways: these are verses 12 to 14 of Psalm 51 in the New American Bible and of Psalm 50 in the Douay-Rheims."
   },
   "values": {
     "saint-charbel-novena.html": {
@@ -23,6 +25,10 @@
       "Open Day 7": 1,
       "Open Day 8": 1,
       "Open Day 9": 1
+    },
+    "saint-charbel-novena-day-7.html": {
+      "Psalm 51:12-14": 1,
+      "A psalm of someone asking for a clean heart and for joy to be restored. It fits because Day 7 asks for repentance and for joy to return to a sad heart. Catholic Bibles number the psalms in two ways: these are verses 12 to 14 of Psalm 51 in the New American Bible and of Psalm 50 in the Douay-Rheims.": 1
     }
   }
 }

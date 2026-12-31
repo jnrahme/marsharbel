@@ -28,12 +28,6 @@ LATIN = '|'.join((
 OTHER = r'فان ?د[اي]ي?ك|ڤان|Синодальн|和合本|พระคริสตธรรม|ฉบับมาตรฐาน|भारतीय बाइब'
 PROTESTANT = re.compile(rf'(?<![^\W\d_])(?:{LATIN})(?![^\W\d_])|{OTHER}')
 
-# Repaired in the prayer library of the mountain (pull request 1478). Both lines leave when that is live.
-WAITING = {
-    'prayer-library.html': {'Nicene and Post-Nicene'},
-    'saint-charbel-novena-day-7.html': {'KJV', 'NRSV', 'ESV'},
-}
-
 # Three pages that stood on Anglican prints, and the Catholic pages that their prayers are taken from now.
 REPAIRED = {
     'massabki-brothers-prayer.html': [
@@ -73,7 +67,7 @@ class CatholicSources(unittest.TestCase):
             found = set(PROTESTANT.findall(file.read_text(encoding='utf-8')))
             if found:
                 named[file.relative_to(ROOT).as_posix()] = found
-        self.assertEqual(named, WAITING)
+        self.assertEqual(named, {})
 
     def test_the_names_are_known_and_catholic_editions_are_not_taken_for_them(self):
         for text in ('Psalm 27:4 (NIV)', 'John 3:16, NKJV', 'the 1662 Book of Common Prayer', 'Louis Segond 1910', 'Segond 21',

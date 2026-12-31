@@ -6,6 +6,7 @@ from pathlib import Path
 R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R/'scripts'))
 from i18n.catalog import read_json,load_catalog,PRAYER_FAMILIES
 from i18n.make_bindings import build
+from i18n.menu_words import awaiting_review
 from i18n.citation_amendment import EXPORT_CONTRACT
 # Production proof runs first on the real git-backed root. No fixture patches.
 spec=importlib.util.spec_from_file_location('production_probe_builder',R/'scripts/build-international.py')
@@ -39,6 +40,8 @@ if movie_base!=movie_raw:
 r=read_json(T/'locales/registry.json');r['locales']['zz']={'nativeName':'Test','direction':'ltr','ogLocale':'zz_ZZ','selectorAliases':[],'slugs':{},'capabilities':{'home':False,'topicGuides':[],'mirrorTabs':['travel'],'runtime':True,'selectorCopy':True}};r['ogLocaleOrder'].append('zz');(T/'locales/zz').mkdir()
 for f in ['common','runtime','encyclopedia-trail','travel','share']:
  source=T/f'locales/de/{f}.json';shutil.copyfile(source,T/f'locales/zz/{f}.json')
+# German waits for a native reader's yes to the two words of the stop button. The invented language has every word.
+words=read_json(T/'locales/zz/common.json');words.update({key:'Test' for key in awaiting_review('de')});(T/'locales/zz/common.json').write_text(json.dumps(words,ensure_ascii=False))
 (T/'locales/zz/pages.json').write_text('{}\n')
 cp=read_json(T/'locales/same-page-copy.json');cp['zz']=dict(cp['de'])
 for v in cp.values():v['names']={**v['names'],'zz':'Test'}

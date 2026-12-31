@@ -695,7 +695,7 @@ test('the room links stay put as the header takes the tote', async ({ page }, in
   await shop(page);
   let release;
   const words = new Promise(resolve => { release = resolve; });
-  await page.route('**/menu-words.js', async route => { await words; await route.continue(); });
+  await page.route('**/menu-words.js*', async route => { await words; await route.continue(); });
   const positions = () => page.locator('.strip-rooms a').evaluateAll(links => links.map(link => {
     const { x, y } = link.getBoundingClientRect();
     return [x, y];
@@ -719,7 +719,7 @@ test('the room links stay put as the header takes the tote', async ({ page }, in
 test('the strip tote works when the menu or its words never arrive', async ({ page }, info) => {
   only(info, 'phone');
   await shop(page);
-  for (const script of ['**/menu-words.js', '**/nav.js*']) {
+  for (const script of ['**/menu-words.js*', '**/nav.js*']) {
     await page.route(script, route => route.abort());
     await page.goto('/store');
     await ready(page);
@@ -884,6 +884,41 @@ test('with less movement the evening is simply there, words and ground together'
     return [style.backgroundColor, parseFloat(style.transitionDelay)];
   });
   expect(shade, 'the header darkens with its lettering even on the first frame').toEqual(['rgba(23, 18, 13, 0.7)', 0]);
+  await expect(page.locator('#morning .room-title')).toHaveCSS('color', 'rgb(255, 247, 227)');
+});
+
+test('a stop while the store is still loading breaks nothing', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  let release; const wait = new Promise(done => { release = done; });
+  await page.route('**/store3d.js*', async r => { await wait; await r.fulfill({ contentType: 'text/javascript', body: ENGINE }); });
+  await shop(page); await visit(page);
+  const stop = page.locator('.sc-motion');
+  await expect(stop).toBeVisible();
+  for (let i = 0; i < 3; i++) await stop.evaluate(e => e.click());
+  release();
+  await expect(page.locator('#morning')).toHaveClass(/is-alive/, { timeout: 10000 });
+  await expect(page.locator('html')).toHaveAttribute('data-sc-still', '');
+  expect(errors).toEqual([]);
+});
+
+test('a stop in the middle of the evening turns the words with the picture', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await page.addInitScript(() => {
+    window.night = true; window.seen = {};
+    const note = name => { window.seen[name] ??= performance.now(); };
+    new MutationObserver(() => {
+      const room = document.querySelector('#morning'); if (!room) return;
+      if (room.matches('.is-late')) note('late');
+      if (room.matches('.is-vigil') && !window.seen.vigil) { note('vigil'); setTimeout(() => { note('stop'); document.querySelector('.sc-motion').click(); note('done'); window.seen.act = document.documentElement.dataset.act; }, 300); }
+    }).observe(document, { attributes: true, attributeFilter: ['class'], subtree: true });
+  });
+  await engine(page); await shop(page); await visit(page);
+  await expect(page.locator('#morning')).toHaveClass(/is-late/, { timeout: 10000 });
+  const seen = await page.evaluate(() => window.seen);
+  expect(seen.stop - seen.vigil, 'the light was still turning').toBeLessThan(1400);
+  expect(seen.late - seen.stop, 'the words wait for nothing').toBeLessThan(100);
+  await expect(page.locator('html')).toHaveAttribute('data-act', 'night');
   await expect(page.locator('#morning .room-title')).toHaveCSS('color', 'rgb(255, 247, 227)');
 });
 
@@ -1707,7 +1742,7 @@ test('preview handles stay off the sales floor even in a mixed Shopify result', 
   only(info, 'laptop', 'phone');
   const source = fs.readFileSync(path.join(ROOT, 'store.html'), 'utf8');
   const blocked = source.match(/data-previews="([^"]+)"/)[1].split(' ');
-  expect(new Set(blocked).size).toBe(32); // Six retired joggers, and 26 pieces that are sold in a later release.
+  expect(new Set(blocked).size).toBe(20); // Six retired joggers, and 14 pieces that are sold in a later release.
   const retired = blocked.filter(h => h.endsWith('-embroidered-joggers'));
   expect(retired).toHaveLength(6);
   const extra = [...blocked, 'ms-art-ic-01-christ', 'ms-candle-mary'].map(handle => [handle, handle, { 'S / White': 49 }, ['MS-design-tone_white-front.png', 'MS-design-tone_white-back.png'], ['vespers']]);

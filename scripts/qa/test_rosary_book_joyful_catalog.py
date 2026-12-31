@@ -30,6 +30,9 @@ class RosaryBookJoyfulCatalogTests(unittest.TestCase):
             if not (self.root / master).exists():
                 (self.root / master).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / master, self.root / master)
+        # The policy reads the words of the mountain in the source of the English library.
+        (self.root / 'src/pages').mkdir(parents=True)
+        shutil.copyfile(ROOT / 'src/pages/prayer-library.html', self.root / 'src/pages/prayer-library.html')
         shutil.copyfile(ROOT / PAGE, self.root / PAGE)
 
     def page_errors(self):

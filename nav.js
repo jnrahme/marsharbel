@@ -211,10 +211,10 @@
     var root = document.documentElement, bar = document.querySelector('.topbar');
     var box = bar && bar.querySelector('.nav'), links = box && box.querySelector('.links');
     /* styles.css alone decides which pages have the menu. An older browser does not read those rules and keeps the plain header. */
-    if (!links || !getComputedStyle(bar).getPropertyValue('--sc-ink')) return;
+    if (!links || !window.matchMedia('(scripting:enabled)').matches || !getComputedStyle(bar).getPropertyValue('--sc-ink')) return;
     if (window.SC_MENU_WORDS) return build();
     var script = document.createElement('script');
-    script.src = '/menu-words.js';
+    script.src = '/menu-words.js?v=20261230-4';
     script.fetchPriority = 'high';
     script.onload = build;
     script.onerror = plain;
@@ -411,17 +411,28 @@
       /* What changes its place in the line glides there. */
       function glide(change) {
         /* The name stands in the middle of its box, and the box is wider in the line than in the open menu: only the middles tell how far it has to go. */
-        var place = function (el) { var r = el.getClientRects()[0]; return r && { left: el === brand ? (r.left + r.right) / 2 : r.left, top: r.top }; };
-        var all = [toggle, brand].concat(Array.prototype.slice.call(tools.children)), was = all.map(place);
+        var place = function (el) { var r = el.getClientRects()[0]; return r && { left: el === brand ? (r.left + r.right) / 2 : r.left, top: r.top, width: r.width }; };
+        var start = toggle.closest('.sc-menu-start'), name;
+        var all = [start || toggle, brand].concat(Array.prototype.slice.call(tools.children)), was = all.map(place);
         change();
         all.forEach(function (el, n) {
           var now = place(el);
           if (!was[n] || !now) return;
           el.style.transition = 'none';
           el.style.transform = 'translate3d(' + (was[n].left - now.left) + 'px,' + (was[n].top - now.top) + 'px,0)';
+          /* The seal leaves when the menu opens. The name can grow by a whole word
+             before the buttons move. Keep the letters inside the old gap at first. */
+          if (start && !wide && el === brand && was[n].width < now.width) {
+            name = brand.lastElementChild;
+            if (name) {
+              name.style.transition = 'none';
+              name.style.transform = 'scale(' + was[n].width / now.width + ')';
+            }
+          }
         });
         void bar.offsetWidth;
         all.forEach(function (el) { el.style.transition = el.style.transform = ''; });
+        if (name) name.style.transition = name.style.transform = '';
       }
       /* In the store the bar stays, with the tote in it. There the names of the rooms leave on the way down. */
       var stays = document.body.matches('.store-page');
@@ -570,9 +581,15 @@
 
       function sized() { fit(); scrolled(); }
       window.addEventListener('resize', sized);
-      var sizes = new ResizeObserver(sized);
-      [toggle, tiles].forEach(function (el) { sizes.observe(el); }); /* Their size follows the size of the text. */
-      new ResizeObserver(function () { if (seal.scrollHeight > seal.clientHeight + 4) root.classList.add('sc-menu-spare'); }).observe(seal); /* No room for its word */
+      /* Fitting the seal also changes the menu button's width. Measure the
+         whole line together, outside the resize notification. */
+      var sizes = new ResizeObserver(function () {
+        window.requestAnimationFrame(function () {
+          sized();
+          if (seal.scrollHeight > seal.clientHeight + 4) root.classList.add('sc-menu-spare');
+        });
+      });
+      [toggle, tiles, seal].forEach(function (el) { sizes.observe(el); });
       fit();
       tint();
       scrolled();
@@ -582,7 +599,7 @@
         if (document.querySelector('link[rel="stylesheet"][href^="/vigil.css"]')) return;
         var css = document.createElement('link');
         css.rel = 'stylesheet';
-        css.href = '/vigil.css?v=1';
+        css.href = '/vigil.css?v=2';
         document.head.appendChild(css);
       }
       if (document.readyState === 'complete') move(); else window.addEventListener('load', move);
@@ -611,11 +628,11 @@
   window.scVigilRequested = true;
   try {
     var script = document.createElement('script');
-    script.src = '/vigil.js?v=1';
+    script.src = '/vigil.js?v=3';
     script.async = true;
     document.head.appendChild(script);
     var look = document.createElement('link'); /* Asked for together, so the look arrives early. */
-    look.rel = 'preload'; look.as = 'style'; look.href = '/vigil.css?v=1';
+    look.rel = 'preload'; look.as = 'style'; look.href = '/vigil.css?v=2';
     document.head.appendChild(look);
   } catch (e) { /* The page is complete without it. */ }
 })();

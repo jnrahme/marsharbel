@@ -196,6 +196,28 @@ def snapshot(root=ROOT):
     return result
 
 
+def prayer_valley_wording(root, file):
+    """Only the English library binds these words while the Arabic master stays pinned."""
+    catalog = root / 'locales/en/prayer-valley-copy.json'
+    if file != 'prayer-library.html' or not catalog.is_file():
+        return Counter()
+    copy = read_json(catalog)['copy']
+    source = (root / 'src/pages' / file).read_text()
+    # An arch echoes its one adjacent name visually, even without script.
+    # Only the identical binding on the decorative <i> may repeat.
+    source, echoes = re.subn(
+        r'(<span>(\{\{copy prayer-valley prayer-library\.valley\.cave-[\w-]+\}\})</span>)'
+        r'<i aria-hidden="true" data-name="\2"></i>', r'\1', source)
+    if echoes != 12:
+        raise ValueError('Each doorway must echo its own prayer name')
+    keys = re.findall(r'\{\{copy prayer-valley ([\w.-]+)\}\}', source)
+    if Counter(keys) != Counter(copy.keys()):
+        raise ValueError('Each English mountain message must be bound exactly once in the library')
+    # The verse has literal quotation marks in its text node. Attribute delimiters are not text.
+    quoted = set(re.findall(r'>"\{\{copy prayer-valley ([\w.-]+)\}\}"<', source))
+    return Counter(f'"{value}"' if key in quoted else value for key, value in copy.items())
+
+
 def counted_numbers(html):
     """The figures app.js counts up to. Only a number equal to its own data-count is no wording; anything else stays an error."""
     found = Counter()
@@ -429,7 +451,7 @@ def check(root=ROOT):
     a11y_path = root/'locales/en/a11y-statement-copy.json'
     a11y_catalog = read_json(a11y_path)['values'] if a11y_path.exists() else {}
     scripture_catalog = {}
-    for name in ('scripture-copy', 'nav-legacy-copy', 'encyclopedia-copy', 'home-travel-copy', 'home-medal-copy', 'saint-of-day-copy', 'home-follow-copy', 'history-copy', 'history-accessibility-copy', 'caption-copy', 'bekaa-tour-copy', 'bekaa-followup-copy', 'jpii-pass-copy', 'rosary-bead-copy', 'movie-status-copy', 'daily-prayer-links-copy', 'prayer-pages-copy', 'home-title-copy', 'mystery-art-copy', 'quotes-attribution-copy', 'nader-context-copy', 'annaya-mass-dated-copy', 'hemiplegia-wording-copy', 'how-we-source-copy', 'saint-charbel-oil-copy', 'canonization-answer-copy', 'saint-charbel-prayer-links-copy', 'overnight-en-link-copy', 'overnight-en-meta-copy', 'christmas-doors-copy', 'novena-day-pages-copy', 'christmas-nine-days-calendar-copy', 'store-copy', 'page-repairs-copy', 'privacy-policy-copy', 'terms-of-service-copy', 'inline-signup-copy', 'angel-prayers-copy'):
+    for name in ('scripture-copy', 'nav-legacy-copy', 'encyclopedia-copy', 'home-travel-copy', 'home-medal-copy', 'saint-of-day-copy', 'home-follow-copy', 'history-copy', 'history-accessibility-copy', 'caption-copy', 'bekaa-tour-copy', 'bekaa-followup-copy', 'jpii-pass-copy', 'rosary-bead-copy', 'movie-status-copy', 'daily-prayer-links-copy', 'prayer-pages-copy', 'home-title-copy', 'mystery-art-copy', 'quotes-attribution-copy', 'nader-context-copy', 'annaya-mass-dated-copy', 'hemiplegia-wording-copy', 'how-we-source-copy', 'saint-charbel-oil-copy', 'canonization-answer-copy', 'saint-charbel-prayer-links-copy', 'overnight-en-link-copy', 'overnight-en-meta-copy', 'christmas-doors-copy', 'novena-day-pages-copy', 'christmas-nine-days-calendar-copy', 'store-copy', 'page-repairs-copy', 'privacy-policy-copy', 'terms-of-service-copy', 'inline-signup-copy', 'angel-prayers-copy', 'library-prayers-copy', 'prayer-errata-copy'):
         extra_path = root/f'locales/en/{name}.json'
         if extra_path.exists():
             for page, values in read_json(extra_path)['values'].items():
@@ -602,6 +624,7 @@ def check(root=ROOT):
         # the frozen legacy baseline. The per-file counts prevent a second
         # unreviewed occurrence from being silently accepted.
         additions -= master_catalogs.get(lfile, Counter())
+        additions -= prayer_valley_wording(root, lfile)
         additions -= Counter(maroun_catalog.get(lfile, {}))
         additions -= Counter(augustine_catalog.get(lfile, {}))
         additions -= Counter(marina_catalog.get(lfile, {}))
