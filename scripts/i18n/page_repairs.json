@@ -165,6 +165,12 @@
    }
   },
   "ar/gallery": {
+   "notes": [
+    [
+     "<figure class=\"scripture-quote\"><blockquote><p>\"واحدةً سألتُ من الربّ وإيّاها ألتمس: أن أسكنَ في بيت الربّ كلَّ أيام حياتي، لكي أُعاينَ بهاءَ الربّ وأتأمّلَ في هيكلِه.\"</p></blockquote><figcaption><cite>مزمور 26: 4 (بحسب الترجمة الدووي-رايمس؛ مزمور 27: 4 في الترقيم الحديث)</cite></figcaption><p class=\"scripture-note\">هذه الصور معَدّة للتأمّل الهادئ. اِبقَ مع واحدة منها ما شئت.</p></figure>",
+     "<!-- The verse waits for a native reader: docs/arabic-library-sources.md -->"
+    ]
+   ],
    "words": {
     "code.sepiaPortrait": "⁨user-link-3.jpg⁩"
    },
@@ -3885,6 +3891,10 @@
    },
    "menuLinks": {
     "/ru/stories": "/stories"
+   },
+   "words": {
+    "quote": "«И утром, встав весьма рано, вышедши в пустынное место, и там молился.»",
+    "quoteCite": "Марка 1:35 (Синодальный перевод)"
    }
   },
   "ru/saint-charbel-places-lebanon": {
@@ -3977,6 +3987,19 @@
      ]
     ]
    }
+  },
+  "all-saints-and-all-souls": {
+   "words": {
+    "meaning": "All Saints is the solemnity of every saint in heaven: the famous ones with churches and feast days, and the countless ones nobody canonized. The book of Revelation gives the day its horizon - \"a great multitude that no one could count, from every nation, tribe, people and language, standing before the throne\" (Revelation 7:9). The Catechism teaches that the saints in glory \"contemplate God, praise him and constantly care for those whom they have left on earth\" (CCC 2683), which is why the Church asks their intercession rather than treating them as gone."
+   }
+  },
+  "ar/saints": {
+   "notes": [
+    [
+     "<figure class=\"scripture-quote\"><blockquote><p>«لِذلِكَ نَحْنُ أَيْضًا إِذْ لَنَا سَحَابَةٌ مِنَ الشُّهُودِ مِثْلُ هذِهِ مُحِيطَةٌ بِنَا، لِنَطْرَحْ عَنَّا كُلَّ ثِقْلٍ وَالْخَطِيَّةَ الَّتِي تُحَاصِرُنَا، وَلْنُسَابِقْ بِالصَّبْرِ إِلَى الْجِهَادِ الْمَوْضُوعِ أَمَامَنَا…»</p></blockquote><figcaption><cite>عبرانيين 12: 1 (بحسب الترجمة الدووي-رايمس)</cite></figcaption><p class=\"scripture-note\">قديسو هذا الموقع ليسوا بعيدين. كل واحد منهم سابق بالصبر وترك أثرًا يُتَّبع.</p></figure>",
+     "<!-- The verse waits for a native reader: docs/arabic-library-sources.md -->"
+    ]
+   ]
   }
  }
 }

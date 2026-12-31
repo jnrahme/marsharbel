@@ -141,7 +141,13 @@ test.describe('scripts and styles in the service worker', () => {
     await open(page, '/history');
     // What earlier releases saved. The first ones move without asking whether the reader has stopped the movement.
     const deaf = ['/letters-globe.js?v=2', '/media-motion.js', '/angel-start.js', '/angel-scene.js', '/art-gallery.js?v=20261228-3', '/store.js?v=20261230-2', '/store3d.js?v=4', '/store-rail.js?v=4'];
-    const kept = ['/read-aloud.js', '/store-rack.js?v=3', '/prayer-finder.js?v=20260925-1'];
+    // The scripts of this release, at the addresses its own pages use, know the stop and stay.
+    const own = [['art.js', 'art-gallery'], ['store.html', 'store'], ['store.html', 'store-rail'], ['store.js', 'store3d']].map(([file, name]) => {
+      const [address] = readFileSync(path.join(ROOT, file), 'utf8').match(new RegExp(`/${name}\\.js\\?v=[\\w-]+`)) || [];
+      expect(address, `${name}.js in ${file}`).toBeTruthy();
+      return address;
+    });
+    const kept = ['/read-aloud.js', '/store-rack.js?v=3', '/prayer-finder.js?v=20260925-1', ...own];
     await page.evaluate(async urls => {
       const cache = await caches.open((await caches.keys()).find(k => k.startsWith('st-charbel-pwa-')));
       for (const url of urls) await cache.put(url, new Response('window.earlier = true;', { headers: { 'Content-Type': 'application/javascript' } }));

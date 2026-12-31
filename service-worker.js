@@ -67,9 +67,12 @@ const privateAddress = url => {
 };
 
 // Copies from before the stop button move without asking whether the reader wants it. They are not kept: without a network such a
-// scene stands still until its new script has come once.
-const deaf = url => /^\/(?:letters-globe|media-motion|angel-(?:start|scene)|art-gallery|store(?:3d|-rail)?)\.js$/.test(url.pathname) &&
-  url.search !== '?v=20261230-4';
+// scene stands still until its new script has come once. From these versions on the scripts ask; later ones stay as well.
+const asking = { 'art-gallery': '20261230-1', store: '20261231-2', store3d: '6', 'store-rail': '5' };
+const deaf = url => {
+  const script = /^\/(letters-globe|media-motion|angel-(?:start|scene)|art-gallery|store(?:3d|-rail)?)\.js$/.exec(url.pathname);
+  return !!script && (url.searchParams.get('v') || '').localeCompare(asking[script[1]] || '20261230-4', 'en', { numeric: true }) < 0;
+};
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {

@@ -11,6 +11,9 @@ const social = page => page.locator('meta[property="og:locale:alternate"]').eval
 const plain = s => s.replace(/[\u2066-\u2069]/g, '').replace(/\s+/g, ' ').trim();
 const inMain = bindings.filter(b => b.kind === 'text' && b.selector.startsWith('#main-content'));
 const languages = Object.entries(ROUTES).slice(1);
+// docs/angel-prayers-sources.md says who approved each print and where it was read.
+const BIBLE = { fr: 'Bible Glaire', es: 'Torres Amat, París 1836', pt: 'Figueiredo, São Paulo, 1950', it: 'Bibbia Martini, 1835', de: 'Allioli-Arndt, 1914', pl: 'Biblia Jakuba Wujka, Warszawa 1886',
+  ar: 'الترجمة اليسوعية، بيروت 1897', hi: 'कैथलिक संस्करण (jayesu.com)', th: 'พระคัมภีร์คาทอลิก ฉบับสมบูรณ์ ค.ศ. 2014', 'zh-Hans': '《思高圣经》' };
 test.use({ serviceWorkers: 'block' });
 test.beforeEach(async ({ context }) => {
   await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
@@ -29,8 +32,9 @@ for (const [language, route] of languages) {
     for (const { key, source } of inMain) { expect(said, key).toContain(plain(copy[key])); if (copy[key] !== source) expect(said, key).not.toContain(plain(source)); }
     await expect(page.locator('.angel-view img')).toHaveAttribute('alt', copy[key('accessibility.one-foot')]);
     await expect(page.locator('.angel-open .share-text')).toHaveText(require(`../locales/${language}/share.json`)['share.label']);
-    // Six Psalms name their edition; Hindi, Thai and Chinese say that the words are translated from the English Douay-Rheims text.
-    for (const b of inMain.filter(b => /^Psalm \d/.test(b.source))) expect(/Douay-Rheims|杜埃/.test(copy[b.key]), copy[b.key]).toBe(['hi', 'th', 'zh-Hans'].includes(language));
+    // Six Psalms name the Catholic Bible of their language that they are taken from. None is our own translation.
+    const psalms = inMain.filter(b => /^Psalm \d/.test(b.source)); expect(psalms).toHaveLength(6);
+    for (const b of psalms) { expect(copy[b.key]).toContain(BIBLE[language]); expect(copy[b.key]).not.toMatch(/Douay|杜埃/); }
     // Links lead to the page of the same language where there is one. Others say that they are English.
     for (const a of await page.locator('main .cta-row a').all()) { const href = await a.getAttribute('href'); if (!href.startsWith(`/${language}/`)) await expect(a.locator('[class^="enc-"], .launch-english-qualifier').first()).toBeVisible(); }
     // One address for each language, named by all of them, and one control to change it.

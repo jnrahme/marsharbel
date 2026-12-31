@@ -38,7 +38,7 @@ MODULE = 'scripts/i18n/page_repairs.py'
 RECORD = 'scripts/i18n/page_repairs.json'
 WORDS = 'locales/{}/page-repairs.json'
 ENGLISH = 'locales/en/page-repairs-copy.json'
-INPUTS = (MODULE, RECORD, ENGLISH, *(WORDS.format(lang) for lang in ('ar', 'de', 'es', 'fr', 'hi', 'pl', 'pt')), 'scripts/i18n/english_links.py',
+INPUTS = (MODULE, RECORD, ENGLISH, *(WORDS.format(lang) for lang in ('ar', 'de', 'es', 'fr', 'hi', 'pl', 'pt', 'ru')), 'scripts/i18n/english_links.py',
           'scripts/i18n/thai_lines.py', 'locales/th/keep-together.json', 'scripts/i18n/page_pictures.py', 'locales/guide-pictures.json', 'scripts/i18n/french_lines.py', 'scripts/i18n/ways.py')  # Files that take part in every proof of a sealed page.
 HEADER = re.compile(r'<header\b[\s\S]*?</header>')
 MAIN = re.compile(r'<main\b[\s\S]*?</main>')
@@ -275,7 +275,8 @@ def pairs(root, name):
 def notes(root, name):
     """Links of the main part that lose the remark "in English", because they now open the reader's own page.
 
-    They hold markup and no new words.
+    They hold markup and no new words. A verse that waits for a native reader gives way to a comment in the same way:
+    docs/arabic-library-sources.md.
     """
     return [(f'note {i}', before, after) for i, (before, after) in enumerate(record(root)['pages'].get(name, {}).get('notes', []), 1)]
 

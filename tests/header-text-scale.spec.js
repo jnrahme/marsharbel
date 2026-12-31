@@ -67,3 +67,32 @@ test('tall dropdown at 200% text scrolls inside the viewport and every item is r
   expect(link.y + link.height, 'last item reachable (bottom)').toBeLessThanOrEqual(frame.y + frame.height + 1);
   expect(await sub.evaluate(el => el.scrollHeight > el.clientHeight && getComputedStyle(el).overflowY), 'dropdown scrolls').toBe('auto');
 });
+
+// A browser's own text size ("aA" in Safari on an iPhone) enlarges the letters and nothing else: no rem and no vw grows with it.
+// The line at the top keeps its height then, so the name, a signature in one or two lines, must keep its size and stay whole inside it.
+for (const path of ['/', '/prayer-library', '/angel-prayers']) for (const [width, height] of [[360, 640], [390, 844]]) {
+  test(`the name stays whole in its line when the browser enlarges the text ${path} ${width}px`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'phone', 'sizes are set inside the test; only a phone enlarges text alone');
+    await page.route(url => !['127.0.0.1', 'localhost'].includes(new URL(url).hostname), route => route.abort());
+    await page.setViewportSize({ width, height });
+    await page.goto(path, { waitUntil: 'load' });
+    await expect(page.locator('.sc-menu-btn')).toBeVisible();
+    if (path === '/') await expect(page.locator('.sc-menu-start > .sc-motion')).toBeVisible(); // Beside the Stop button the name stands in two lines. The two other pages have it only with a graphics card.
+    const measure = () => page.evaluate(() => {
+      const range = document.createRange(); range.selectNodeContents(document.querySelector('.topbar .brand > :last-child'));
+      const name = range.getBoundingClientRect(), line = document.querySelector('.topbar > .nav').getBoundingClientRect();
+      const words = document.createRange(); words.selectNodeContents([...document.querySelectorAll('main p')].find(p => p.textContent.trim().length > 60 && p.offsetWidth));
+      return { top: name.top - line.top, below: line.bottom - name.bottom, sides: [name.left, innerWidth - name.right], words: words.getBoundingClientRect().height };
+    });
+    const before = await measure();
+    for (const size of [130, 160, 200]) {
+      await page.addStyleTag({ content: `html{-webkit-text-size-adjust:${size}% !important;text-size-adjust:${size}% !important}` });
+      await page.waitForTimeout(150);
+      const now = await measure();
+      expect(now.words, `the words of the page grow at ${size}%, so the setting is at work`).toBeGreaterThan(before.words * 1.1);
+      expect(now.top, `the name is cut at the top edge at ${size}%`).toBeGreaterThanOrEqual(0);
+      expect(now.below, `the name hangs out of its line at ${size}%`).toBeGreaterThanOrEqual(0);
+      expect(Math.min(...now.sides), `the name leaves the window at ${size}%`).toBeGreaterThanOrEqual(0);
+    }
+  });
+}

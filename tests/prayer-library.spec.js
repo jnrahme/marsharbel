@@ -152,7 +152,10 @@ for (const prefix of prefixes) {
       ? /أضاف البابا لاوون الثالث عشر هذه الصلاة سنة 1886 .*القداس غير المرتّل/
       : /In 1886 Pope Leo XIII added this prayer .* after Low Mass\./);
     await expect(source).not.toContainText('1884');
-    await expect(source.locator('a')).toHaveAttribute('href', 'https://archivum.pecsiegyhazmegye.hu/images/PEL.I.1.f.1_1886.pdf#page=56');
+    const books = source.locator('a');
+    await expect(books.first()).toHaveAttribute('href', 'https://archivum.pecsiegyhazmegye.hu/images/PEL.I.1.f.1_1886.pdf#page=56');
+    // The English words have a Catholic source of their own, named beside the first one.
+    if (!prefix) await expect(books.nth(1)).toHaveAttribute('href', 'https://catholictimescolumbus.org/news/is-the-st-michael-prayer-part-of-mass/');
   });
 
   test(('suggested words still work with the finder catalog offline ' + prefix).trim(), async ({ page }) => {
