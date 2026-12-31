@@ -2850,15 +2850,16 @@ for (const id of ['clothing', 'kids']) test('the page below stays where it is wh
       await expect(section.locator('.collection-offer button')).toBeVisible();
       await expect.poll(() => section.evaluate(e => e.wardrobe.state.awake), { timeout: 12000 }).toBe(0);
       await section.evaluate(e => { // Every picture: how high the stand is, and whose words are on the card.
-        const seen = window.highs = { heights: new Set(), words: new Set() };
-        requestAnimationFrame(function look() { seen.heights.add(Math.round(e.getBoundingClientRect().height * 10) / 10); seen.words.add(e.querySelector('h3:not([hidden] *)').textContent); requestAnimationFrame(look); });
+        const seen = window.highs = { heights: new Set(), words: new Set(), rows: new Set() }, row = e.querySelector('.collection-offer');
+        requestAnimationFrame(function look() { seen.heights.add(Math.round(e.getBoundingClientRect().height * 10) / 10); seen.words.add(e.querySelector('h3:not([hidden] *)').textContent); seen.rows.add(Math.round(row.getBoundingClientRect().bottom - e.getBoundingClientRect().top)); requestAnimationFrame(look); });
       });
       const box = await section.locator('.collection-stage').boundingBox(), y = Math.round(box.y + box.height * .45), m = Math.round(box.x + box.width / 2), many = id === 'kids' ? 7 : 5;
       for (let i = 1; i < many; i++) { await finger(page, stroke([m + 60, y], [m - 60, y], 160)); await page.waitForTimeout(700); }
-      const { heights, words } = await page.evaluate(() => ({ heights: [...highs.heights], words: [...highs.words] }));
+      const { heights, words, rows } = await page.evaluate(() => ({ heights: [...highs.heights], words: [...highs.words], rows: [...highs.rows] }));
       console.log(id, name, heights, words.length);
       expect(words.length, name + ': every piece was in front').toBe(many);
       expect(heights, name + ': one height before, during and after').toHaveLength(1);
+      if (id === 'clothing') expect(Math.max(...rows) - Math.min(...rows), name + ': price and button keep their place').toBeLessThanOrEqual(1);
       expect(at.errors).toEqual([]);
     } finally { await at.end(); }
   }
