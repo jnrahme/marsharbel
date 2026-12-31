@@ -41,7 +41,6 @@
 .collection-live ~ * .collection-stage img[data-lit] { animation: none; }
 @media (prefers-reduced-motion: no-preference) {
   .is-photo .collection-stage img[data-lit] { animation: store-hang 1.5s cubic-bezier(.3, .6, .3, 1); }
-  /* A chosen candle turns to us and is lit. */
   .candle-niche::before { background: repeating-conic-gradient(from var(--ray) at 50% 62%, #ffe0a224 0 1deg, transparent 1.6deg 5deg); animation: candle-rays 100s linear infinite; }
   .candle-niche { animation: candle-struck 1.7s ease-out; }
   .candle-jar { animation: candle-turn 1.25s cubic-bezier(.2, .75, .25, 1), candle-breath 5.3s ease-in-out 1.25s infinite; }

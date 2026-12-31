@@ -877,8 +877,8 @@ void main(){
     let was = {}, shown = false, met = false, inside = false, asked = 0, late = 0, gaps = 0;
     section.prepend(canvas);
 
-    // ---- The line. A finger or a mouse holds it one to one. Let go, it glides on from the place and with the speed it has to the next piece, a hard flick
-    // to the one after it, and stops there without going past. A trackpad holds it in the same way and lets go when its push fades.
+    // ---- The line. A finger or a mouse holds it one to one. Let go, it glides on to the next piece, a hard flick
+    // to the one after it, and never past it. A trackpad holds it in the same way and lets go when its push fades.
     // The rail has two ends; the washing line goes round and round.
     const n = garden ? designs.length : kinds.length, track = document.createElement('div');
     let at = 0, shownAt = 0, speed = 0, lifted = 0, goal = 0, soft = 0, idle = 0, hand = null, run = 0, pace = 150, named = 0, leads = false, moved = false, refit = false, busy = false, drawn = false, patience = 0;
@@ -918,6 +918,7 @@ void main(){
     stage.prepend(track);
     // Every word that changes here makes the browser lay out the whole product grid. Out of sight it may rest.
     setTimeout(() => { if (catalog?.offsetHeight) Object.assign(catalog.style, { contentVisibility: 'auto', containIntrinsicSize: `auto ${catalog.offsetHeight}px` }); }, 400);
+    const parts = ['.collection-info', '.collection-choices', 'figcaption'].map(name => section.querySelector(name));
     function plain() {
       if (end.signal.aborted) return;
       end.abort(); cancelAnimationFrame(resize); shown = false; asked++; clearTimeout(late); clearTimeout(gaps); clearTimeout(idle); hand = null; watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo', 'is-changing', 'is-late'); canvas.remove(); track.remove(); delete section.wardrobe; api?.destroy(); parts.forEach(part => { part.style.minHeight = ''; });
@@ -1014,21 +1015,23 @@ void main(){
     });
     seen.observe(stage, { childList: true, attributes: true, attributeFilter: ['class'] });
     if (offer) seen.observe(offer, { attributes: true, attributeFilter: ['hidden'] });
-    // The card is as high as its longest words, whatever hangs in front, so the page below stays where it is.
-    const parts = ['.collection-info', '.collection-choices', 'figcaption'].map(name => section.querySelector(name));
+    // The card is as high as its longest words, so the page below stays where it is.
     function reserve() {
-      const sets = parts.map((part, i) => buttons.flatMap(button => Array.from(select.options, option => {
-        const copy = part.cloneNode(true);
-        copy.style.cssText = `position:absolute;width:${part.offsetWidth}px;visibility:hidden`;
-        if (!i) section.collectionPanel(copy, button.dataset.piece, option);
-        else if (i < 2) copy.querySelector('.collection-select span').textContent = option.textContent;
-        else copy.querySelector('.collection-flip').hidden = false;
+      const options = [...select.options], sets = [
+        [buttons.flatMap(b => options.map(option => [b.dataset.piece, option])), (copy, [piece, option]) => section.collectionPanel?.(copy, piece, option)],
+        [options, (copy, option) => { copy.querySelector('.collection-select span').textContent = option.textContent; }],
+        [[...flip.querySelectorAll('[data-show]')], (copy, shown) => copy.querySelectorAll('button, [data-show]').forEach(el => { el.hidden = el.dataset.show && el.dataset.show !== shown.dataset.show; })]
+      ].map(([list, write], i) => list.map(words => {
+        const copy = parts[i].cloneNode(true);
+        copy.style.cssText = `position:absolute;width:${parts[i].getBoundingClientRect().width}px;visibility:hidden`;
+        write(copy, words);
         return copy;
-      })));
+      }));
       parts.forEach((part, i) => part.after(...sets[i]));
-      const highs = sets.map(set => max(...set.map(copy => copy.getBoundingClientRect().height)));
-      sets.flat().forEach(copy => copy.remove());
-      parts.forEach((part, i) => { part.style.minHeight = highs[i] + 'px'; });
+      parts.forEach((part, i) => {
+        part.style.minHeight = max(...sets[i].map(copy => copy.getBoundingClientRect().height)) + 'px';
+        sets[i].forEach(copy => copy.remove());
+      });
     }
     function fit() {
       if (busy && drawn) { refit = true; return; } // Not while somebody swipes.
@@ -1057,7 +1060,8 @@ void main(){
       hand = null; at = goal; speed = run = 0; leads = false; if (busy) rest();
     }
     const again = () => { cancelAnimationFrame(resize); resize = requestAnimationFrame(fit); }, wide = new ResizeObserver(again);
-    wide.observe(section); wide.observe(stage); wide.observe(section.querySelector('.collection-info')); fit();
+    for (const el of [section, stage, parts[0], section.querySelector('.collection-heading')]) wide.observe(el);
+    fit(); document.fonts.ready.then(() => { if (!end.signal.aborted) again(); });
     const eye = new IntersectionObserver(l => {
       const e = l.at(-1); visible = e.isIntersecting;
       inside = e.intersectionRatio > .3 || e.intersectionRect.height > innerHeight * .45;
@@ -1089,7 +1093,7 @@ void main(){
       if (mouse) track.style.cursor = 'grabbing';
     });
     function pull(to) { const past = to - held(to); hand.to = past ? held(to) + sign(past) * 2.3 * (1 - 1 / (abs(past) * .24 + 1)) : to; } // The ends give way like rubber.
-    // Let go quickly it goes on in that direction to the next piece, just quick enough to stop there. Let go slowly the piece it was pulled towards comes; who pulls back gets the nearest.
+    // Let go quickly it goes on to the next piece. Let go slowly the piece it was pulled towards comes; who pulls back gets the nearest.
     function release(v, from) {
       const way = sign(v), pulled = at - from; let to = round(at);
       if (abs(v) * pace > 280) { to = way * Math.ceil(at * way + abs(v) * .02 - .12); if (to === round(from) && (to - at) * way <= 0) to += way; }

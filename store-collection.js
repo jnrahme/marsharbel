@@ -121,6 +121,7 @@ window.storeGlide = (from, place, bag, still) => {
       offer.hidden = !product && !soon;
       action.hidden = !product?.open;
       price.textContent = soon ? copy.soon : product ? copy.out : '';
+      action.onclick = null;
       if (product?.open) {
         const prices = choices.map(v => v.price), low = Math.min(...prices), cost = money(low, choices[0].currency);
         price.textContent = low === Math.max(...prices) ? cost : copy.from.replace('{price}', cost);
@@ -199,7 +200,7 @@ window.storeGlide = (from, place, bag, still) => {
     section.addEventListener('keydown', e => {
       if (e.key === 'Escape' && !e.defaultPrevented) enlarge(false);
     });
-    // Safari leaves an enlarged page where it was, and undoes a scroll in the same frame.
+    // Safari undoes a scroll in the same frame.
     section.addEventListener('focusin', ({ target }) => requestAnimationFrame(() => {
       if (target.matches(':focus-visible')) target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     }));
