@@ -1,8 +1,8 @@
 {
   "version": 1,
   "master": "angel-prayers.html",
-  "masterSha256": "a8d2a86ee0eb5b9585d9ae64763fce6e696ae47a76bde504185fddade93c913c",
-  "sourceRevision": "28c5dfeaf",
+  "masterSha256": "e3b959e079631c0d6016c55e62a936fd9c32647ae68a58784b086f62176723f5",
+  "sourceRevision": "3a5a4e698",
   "bindings": [
     {
       "key": "angel-prayers.metadata.title-praying-with-the-angels-psalms-and-angel-prayers",
@@ -446,6 +446,20 @@
       "nodeIndex": 0
     },
     {
+      "key": "angel-prayers.header.prayers",
+      "selector": "#main-content > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayers",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "angel-prayers.header.text-2",
+      "selector": "#main-content > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "↓",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
       "key": "angel-prayers.header.read-aloud",
       "selector": "#main-content > header:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
       "source": "Read Aloud",
@@ -482,21 +496,21 @@
     },
     {
       "key": "angel-prayers.kept-in-all-thy-ways.kept-in-all-thy-ways",
-      "selector": "#main-content > article:nth-of-type(1) > h2:nth-of-type(1)",
+      "selector": "#prayers > h2:nth-of-type(1)",
       "source": "Kept in all thy ways",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "angel-prayers.kept-in-all-thy-ways.for-he-hath-given-his-angels-charge-over-thee-to-keep-thee-i",
-      "selector": "#main-content > article:nth-of-type(1) > blockquote:nth-of-type(1) > p:nth-of-type(1)",
+      "selector": "#prayers > blockquote:nth-of-type(1) > p:nth-of-type(1)",
       "source": "For he hath given his angels charge over thee; to keep thee in all thy ways. In their hands they shall bear thee up: lest thou dash thy foot against a stone.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "angel-prayers.kept-in-all-thy-ways.psalm-90-11-12-91-in-modern-numbering-douay-rheims",
-      "selector": "#main-content > article:nth-of-type(1) > p:nth-of-type(1)",
+      "selector": "#prayers > p:nth-of-type(1)",
       "source": "Psalm 90:11-12 (91 in modern numbering), Douay-Rheims",
       "kind": "text",
       "nodeIndex": 0
@@ -753,6 +767,8 @@
     "angel-prayers.header.gallery": "Gallery",
     "angel-prayers.header.praying-with-the-angels": "Praying with the Angels",
     "angel-prayers.header.read-slowly-pause-over-one-line": "Read slowly. Pause over one line.",
+    "angel-prayers.header.prayers": "Prayers",
+    "angel-prayers.header.text-2": "↓",
     "angel-prayers.header.read-aloud": "Read Aloud",
     "angel-prayers.accessibility.one-foot-of-white-shining-skin-as-large-as-a-mountain-in-a-t": "One foot of white, shining skin, as large as a mountain, in a thick brown leather sandal with two narrow straps, one around the big toe and one across the instep. It stands on the grey ground of the moon. Above it hangs the hem of a green silk robe, under a black sky.",
     "angel-prayers.praying-with-the-angels.the-psalms-speak-of-angels-who-guard-who-encamp-around-us-an": "The Psalms speak of angels who guard, who encamp around us and who praise God without rest.",

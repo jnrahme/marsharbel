@@ -218,13 +218,14 @@ test('the angel lands at once when stopped and skips the journey on a return vis
   const state = () => view.locator('canvas').evaluate(el => el.scene.state);
   await open(page, '/angel-prayers');
   await expect(view).toHaveClass(/is-live/, { timeout: wait(15000) });
-  const start = await state();
-  expect(start.time).toBeLessThan(start.way);
+  expect((await state()).place, 'it begins with the Earth').toBe(0);
+  const height = () => page.evaluate(() => document.documentElement.scrollHeight), long = await height();
   await page.locator(button).click();
   await page.waitForTimeout(500);
   const still = await state();
   expect(still.drawing).toBe(false);
-  expect(still.time).toBeGreaterThanOrEqual(start.way);
+  expect(still.place, 'his foot is there').toBe(1);
+  expect(long - await height(), 'and no empty stretch is left').toBeGreaterThan(page.viewportSize().height * 5);
   await page.waitForTimeout(600);
   expect((await state()).time).toBe(still.time);
   await page.reload();
@@ -237,7 +238,7 @@ test('the angel lands at once when stopped and skips the journey on a return vis
   await page.locator(button).click();
   await expect(view).toHaveClass(/is-live/, { timeout: wait(15000) });
   const moving = await state();
-  expect(moving.time).toBeGreaterThanOrEqual(moving.way);
+  expect(moving.place, 'he stands where he stood').toBe(1);
   await expect.poll(async () => (await state()).time).toBeGreaterThan(moving.time + .3);
 });
 

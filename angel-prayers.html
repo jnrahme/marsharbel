@@ -100,6 +100,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="One foot of white, shining skin, as large as a mountain, in a thick brown leather sandal with two narrow straps, one around the big toe and one across the instep. It stands on the grey ground of the moon. Above it hangs the hem of a green silk robe, under a black sky." />
+  <script>try { if (navigator.connection?.saveData || !window.WebGL2RenderingContext || localStorage.scStill === '1') new MutationObserver((_, eye) => { const main = document.querySelector('.angel'); if (main) { eye.disconnect(); main.className = 'angel is-there'; } }).observe(document, { childList: true, subtree: true }); } catch { /* Storage is optional. */ }</script>
   <link rel="preload" href="./media/fonts/cormorant-garamond-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./media/fonts/manrope-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css?v=20261002-share-2" />
@@ -199,11 +200,12 @@
     </div>
   </header>
 
-  <main id="main-content" class="angel" tabindex="-1">
+  <main id="main-content" class="angel is-way" tabindex="-1">
     <header class="angel-open" data-eye="0">
       <div class="angel-glass">
         <h1>Praying with the Angels</h1>
         <p>Read slowly. Pause over one line.</p>
+        <div class="angel-skip"><a class="btn subtle" href="#prayers">Prayers <span aria-hidden="true">&darr;</span></a></div>
         <button class="btn subtle read-aloud-btn" type="button" aria-pressed="false">Read Aloud</button>
       </div>
     </header>
@@ -224,7 +226,7 @@
         <p>On the way there: photographs of the Earth (NASA EPIC Team) and the Moon (NASA/GSFC/Arizona State University).</p>
       </figcaption>
     </figure>
-    <article class="angel-glass angel-prayer" data-eye="0.09">
+    <article class="angel-glass angel-prayer" data-eye="0.09" id="prayers">
       <h2>Kept in all thy ways</h2>
       <blockquote><p class="angel-verse">For he hath given his angels charge over thee; to keep thee in all thy ways. In their hands they shall bear thee up: lest thou dash thy foot against a stone.</p></blockquote>
       <p class="source-meta">Psalm 90:11-12 (91 in modern numbering), Douay-Rheims</p>
@@ -277,12 +279,6 @@
 
   <footer class="footer">
     <div class="site-shell">Praying with the angels in the words of the Psalms. Author: Please pray for the person who made this website.</div>
-<!-- i18n-locale-nav:start -->
-<div class="site-shell">
-<nav aria-label="Choose a language" class="locale-nav locale-fallback" data-i18n-generated="" data-locale-fallback=""><a aria-current="page" dir="ltr" href="https://marsharbel.com/angel-prayers" hreflang="en" lang="en">English</a> <span aria-hidden="true">-</span> <a aria-disabled="true" dir="rtl" hreflang="ar" lang="ar" tabindex="-1">العربية (under review)</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/fr/prier-avec-les-anges" hreflang="fr" lang="fr">Français</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/es/orar-con-los-angeles" hreflang="es" lang="es">Español</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/pt/rezar-com-os-anjos" hreflang="pt" lang="pt">Português</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/it/pregare-con-gli-angeli" hreflang="it" lang="it">Italiano</a> <span aria-hidden="true">-</span> <a aria-disabled="true" dir="ltr" hreflang="de" lang="de" tabindex="-1">Deutsch (under review)</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/pl/modlitwa-z-aniolami" hreflang="pl" lang="pl">Polski</a> <span aria-hidden="true">-</span> <a aria-disabled="true" dir="ltr" hreflang="ru" lang="ru" tabindex="-1">Русский (under review)</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/hi/angel-prayers" hreflang="hi" lang="hi">हिन्दी</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/th/angel-prayers" hreflang="th" lang="th">ไทย</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/zh-Hans/angel-prayers" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
-<span class="sc-language-helper">Some translations for this page are under review.</span></nav>
-</div>
-<!-- i18n-locale-nav:end -->
   </footer>
 
   <script defer src="app.js"></script>

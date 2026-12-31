@@ -30,28 +30,42 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
     await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
     if (fresh) { const n = String(Math.floor(Math.random() * 9e5) + 1e5), code = readFileSync(path.join(__dirname, '..', 'angel-scene.js'), 'utf8').replaceAll('o=vec4(', `o=1.00${n}*vec4(`); await context.route('**/angel-scene.js*', r => r.fulfill({ body: code, contentType: 'text/javascript' })); }
     const page = await context.newPage(); page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (/^angel /.test(m.text())) errors.push(m.text()); });
-    await page.goto(route, { waitUntil: 'load' }); await expect(page.locator('.angel-view')).toHaveClass(/is-live/, { timeout: 25_000 });
+    await page.goto(route, { waitUntil: 'load' }); await expect(page.locator('.angel-view')).toHaveClass(/is-live/, { timeout: 25_000 }); await page.waitForFunction(() => { const s = document.querySelector('.angel-view canvas').scene.state; return s.side; }, null, { timeout: 25_000 });
     return { page, errors, end: () => context.close() };
   }
-  // The live picture at a place of the way (0 to 1) and a time in seconds, made small: rows of [red, green, blue].
-  const picture = (page, place, time, w = 78, h = 168) => page.evaluate(async ([place, time, w, h]) => {
-    const canvas = document.querySelector('.angel-view canvas'); canvas.scene.hold(place, time); const img = new Image(); img.src = canvas.toDataURL('image/png'); await img.decode();
+  const jump = (page, windows) => page.evaluate(windows => { const far = parseFloat(getComputedStyle(document.querySelector('.angel-open')).marginBlockEnd); scrollTo({ top: windows === 'landed' ? far : windows * innerHeight, behavior: 'instant' }); }, windows);
+  // The live picture for a reader at one of the prayers (0 to 1), after some seconds, at a place of the way (0: the Earth, 1: his foot), made small: rows of [red, green, blue].
+  const picture = (page, eye, time, w = 78, h = 168, place = 1) => page.evaluate(async ([eye, time, w, h, place]) => {
+    const canvas = document.querySelector('.angel-view canvas'); canvas.scene.hold(eye, time, place); const img = new Image(); img.src = canvas.toDataURL('image/png'); await img.decode();
     const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, w, h); const d = g.getImageData(0, 0, w, h).data, out = []; for (let i = 0; i < d.length; i += 4) out.push([d[i], d[i + 1], d[i + 2]]); return out;
-  }, [place, time, w, h]);
+  }, [eye, time, w, h, place]);
   const share = (all, is) => all.filter(is).length / all.length, green = ([r, g, b]) => g > r * 1.5 && g > b * 1.2 && g > 24, bright = ([r, g, b]) => r > 225 && g > 222 && b > 205, brown = ([r, g, b]) => r > 70 && r > g * 1.15 && g > b * 1.05 && r < 200;
 
-  test('blue Earth, grey Moon, a soft light, then green silk, brown leather and white skin', async ({}, info) => {
-    const { page, errors, end } = await open(info, PHONE), blue = ([r, g, b]) => b > r * 1.25 && b > 40, grey = ([r, g, b]) => r > 50 && Math.abs(r - b) < 16;
-    const earth = await picture(page, 0, 0), moon = await picture(page, 0, 3.4), light = await picture(page, 0, 4.2), there = await picture(page, 0, 12), later = await picture(page, 1, 60);
-    expect(share(earth, blue)).toBeGreaterThan(.08); expect(share(earth, green)).toBeLessThan(.05); expect(share(moon, grey)).toBeGreaterThan(.6);
-    expect(light.reduce((n, c) => n + (c[0] + c[1] + c[2]) / 765, 0) / light.length, 'the light is soft enough for eyes at night').toBeLessThan(.86);
+  const at = (page, place, time = 9) => picture(page, 0, time, 78, 168, place), changed = (a, b) => a.map((p, i) => Math.max(...p.map((v, k) => Math.abs(v - b[i][k]))));
+  test('blue Earth, green light, grey Moon and grey plain, then green silk, brown leather and white skin; and it is never too bright for eyes at night', async ({}, info) => {
+    test.setTimeout(60_000); const { page, errors, end } = await open(info, PHONE), blue = ([r, g, b]) => b > r * 1.25 && b > 40, grey = ([r, g, b]) => r > 50 && Math.abs(r - b) < 26 && Math.abs(r - g) < 26, dark = ([r, g, b]) => r + g + b < 60;
+    const earth = await at(page, 0), light = await at(page, .27), moon = await at(page, .4), ground = await at(page, .54), far = await at(page, .73), there = await at(page, 1, 12), later = await picture(page, 1, 60);
+    expect(share(earth, blue)).toBeGreaterThan(.08); expect(share(earth, green)).toBeLessThan(.05); expect(share(light, ([r, g, b]) => g > r && g > b * 1.15 && g > 24), 'the light that carries us').toBeGreaterThan(.2); expect(share(light, dark), 'and the night around it').toBeGreaterThan(.2);
+    expect(share(moon, grey)).toBeGreaterThan(.3); expect(share(ground, grey), 'craters fill the window').toBeGreaterThan(.8); expect(share(far, green), 'his robe, far off').toBeGreaterThan(.06); expect(share(far, green)).toBeLessThan(.4); expect(share(far, grey), 'on a wide plain').toBeGreaterThan(.3); expect(far.filter(brown).length).toBeGreaterThan(20);
+    for (let p = 0; p < 1.001; p += .04) { const all = await at(page, Math.min(1, p)); expect(all.reduce((n, c) => n + (c[0] + c[1] + c[2]) / 765, 0) / all.length, `at ${p.toFixed(2)} the light is soft enough for eyes at night`).toBeLessThan(.8); expect(share(all, ([r, g, b]) => r > 252 && g > 252 && b > 248), `at ${p.toFixed(2)}, burnt out`).toBeLessThan(.08); expect(share(all, c => !dark(c)), `at ${p.toFixed(2)} there is something to see`).toBeGreaterThan(.1); }
     for (const [where, all] of [['landed', there], ['at the last prayer', later]]) { expect(share(all, green), where).toBeGreaterThan(.14); expect(all.filter(brown).length, where).toBeGreaterThan(200); expect(share(all, bright), where).toBeGreaterThan(.02); expect(share(all, bright), where).toBeLessThan(.4); }
     expect(errors).toEqual([]); await end();
   });
 
+  test('the way has no jump: no small step changes the picture much more than the steps beside it', async ({}, info) => {
+    test.setTimeout(90_000); for (const size of [PHONE, WIDE]) {
+      const { page, end } = await open(info, size), steps = await page.evaluate(async () => {
+        const canvas = document.querySelector('.angel-view canvas'), c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }), out = []; c.width = 98; c.height = Math.round(98 * canvas.height / canvas.width); g.imageSmoothingQuality = 'high'; let last;
+        for (let i = 0; i <= 250; i++) { canvas.scene.hold(0, 9, i / 250); g.drawImage(canvas, 0, 0, c.width, c.height); const d = g.getImageData(0, 0, c.width, c.height).data; if (last) { let n = 0; for (let k = 0; k < d.length; k++) n += Math.abs(d[k] - last[k]); out.push(n / d.length); } last = d; if (i % 25 === 0) await new Promise(go => setTimeout(go)); } return out;
+      });
+      for (let i = 2; i < steps.length - 2; i++) { const near = [steps[i - 2], steps[i - 1], steps[i + 1], steps[i + 2]].sort((a, b) => a - b); expect(steps[i] / Math.max(.5, (near[1] + near[2]) / 2), `${size.viewport.width} px wide, at ${(i / 250).toFixed(3)}`).toBeLessThan(1.6); }
+      await end();
+    }
+  });
+
   test('a turned phone and a turned tablet get the picture for their new shape', async ({}, info) => {
     for (const [size, other] of [[PHONE, [844, 390]], [WIDE, [768, 1024]]]) {
-      const { page, errors, end } = await open(info, size), first = [size.viewport.width, size.viewport.height];
+      const { page, errors, end } = await open(info, size), first = [size.viewport.width, size.viewport.height]; await jump(page, 'landed');
       for (const [width, height] of [other, first]) {
         await page.setViewportSize({ width, height }); await expect.poll(() => page.evaluate(() => document.querySelector('.angel-view canvas').scene.state.side), { timeout: 8000 }).toBe(width / height >= 1.25 ? 'wide' : 'tall');
         await expect.poll(() => page.evaluate(() => { const { foot, W, H } = document.querySelector('.angel-view canvas').scene.state; return !!foot && foot.left > -2 && foot.right < innerWidth + 2 && foot.sole > 0 && foot.sole < innerHeight && Math.abs(W / H - innerWidth / innerHeight) < .02; }), { timeout: 8000, message: `${width}x${height}: his foot is whole` }).toBe(true);
@@ -72,7 +86,13 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
 
   test('the silk never stands still', async ({}, info) => {
     const { page, end } = await open(info, PHONE);
-    for (const time of [12, 20, 60]) { const a = await picture(page, .09, time), b = await picture(page, .09, time + 1), moved = a.map((p, i) => Math.max(...p.map((v, k) => Math.abs(v - b[i][k])))); expect(share(moved, v => v > 12), `${time} s`).toBeGreaterThan(.08); }
+    for (const time of [12, 20, 60]) expect(share(changed(await picture(page, .09, time), await picture(page, .09, time + 1)), v => v > 12), `${time} s`).toBeGreaterThan(.08);
+    await end();
+  });
+
+  test('wherever the finger rests on the way, everything there goes on living', async ({}, info) => {
+    const { page, end } = await open(info, PHONE);
+    for (const [place, what, least] of [[0, 'the Earth turns', .10], [.17, 'the Earth, the stars and the light', .03], [.29, 'light streams in the beam', .08], [.4, 'light falls on the Moon', .02], [.75, 'his robe moves far off', .02], [.91, 'and near', .08]]) for (const time of [6, 45]) expect(share(changed(await at(page, place, time), await at(page, place, time + 2)), v => v > 9), `${what}, ${time} s`).toBeGreaterThan(least);
     await end();
   });
 
@@ -81,7 +101,7 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
     for (const [width, height] of [[390, 844], [320, 568], [360, 640], [768, 1024], [820, 1180], [1366, 768], [1920, 950], [1024, 900]]) {
       const { page, end } = await open(info, { viewport: { width, height } });
       await page.addStyleTag({ content: '.angel-view ~ *, .angel-memory > figcaption, main > :not(.angel-memory), .topbar, .skip-link, .angel::after { visibility: hidden !important; } .angel-view canvas { transition: none !important; }' });
-      const shot = async live => { await page.evaluate(live => { const c = document.querySelector('.angel-view canvas'); c.scene.hold(0, 0); c.style.opacity = live ? 1 : 0; }, live); await page.waitForTimeout(120); return (await page.screenshot({ scale: 'css' })).toString('base64'); };
+      const shot = async live => { await page.evaluate(live => { const c = document.querySelector('.angel-view canvas'); c.scene.hold(0, 0, 0); c.style.opacity = live ? 1 : 0; }, live); await page.waitForTimeout(120); return (await page.screenshot({ scale: 'css' })).toString('base64'); };
       const far = await page.evaluate(async both => { const [a, b] = await Promise.all(both.map(async s => { const img = new Image(); img.src = 'data:image/png;base64,' + s; await img.decode(); const c = document.createElement('canvas'); c.width = innerWidth >> 2; c.height = innerHeight >> 2; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height); return g.getImageData(0, 0, c.width, c.height).data; })); let n = 0; for (let i = 0; i < a.length; i++) n += Math.abs(a[i] - b[i]); return n / a.length; }, [await shot(false), await shot(true)]);
       expect(far, `${width}x${height}`).toBeLessThan(5); await end();
     }
@@ -92,6 +112,23 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
     // Other work on this computer may disturb a visit; a scene that blocks would disturb every one.
     for (let i = 0; i < (slow ? 1 : 6) && !silent.some(ms => ms < 52); i++) { const { page, errors, end } = await open(info, PHONE, { fresh: true }); await page.waitForTimeout(500); const s = await page.evaluate(() => seen); silent.push(s.silent); expect(s.shift).toBe(0); if (s.paint) expect(s.paint).toBeLessThan(s.asked); expect(errors).toEqual([]); await end(); }
     if (!slow) expect(Math.min(...silent), `the longest silence of each visit, in ms: ${silent.map(Math.round)}`).toBeLessThan(52);
+  });
+
+  test('an ordinary phone follows the finger with little work: the processor slowed four times', async ({}, info) => {
+    test.skip(kind !== 'chromium', 'only this browser can be slowed'); test.setTimeout(120_000); let best = null;
+    for (let i = 0; i < 4 && !best; i++) { // other work on this computer may disturb a visit
+      const context = await browser.newContext({ ...PHONE, deviceScaleFactor: 3, isMobile: true, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' });
+      await context.addInitScript(() => {
+        window.__MARSHARBEL_QA__ = { runner: 'test' }; window.spent = []; window.tasks = []; let now = 0; const raf = window.requestAnimationFrame.bind(window), add = EventTarget.prototype.addEventListener, clock = f => function (...a) { const t = performance.now(); try { return f.apply(this, a); } finally { now += performance.now() - t; } };
+        window.requestAnimationFrame = f => raf(clock(f)); EventTarget.prototype.addEventListener = function (type, f, o) { return add.call(this, type, type === 'scroll' && typeof f === 'function' ? clock(f) : f, o); };
+        (function next() { raf(() => { spent.push([scrollY, now]); now = 0; next(); }); })(); new PerformanceObserver(l => l.getEntries().forEach(e => tasks.push([e.startTime, e.duration]))).observe({ type: 'longtask' });
+      });
+      await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort()); const page = await context.newPage(), cdp = await context.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); await page.goto(ROUTES.en, { waitUntil: 'load' }); await expect(page.locator('.angel-view')).toHaveClass(/is-live/, { timeout: 25_000 }); await page.waitForTimeout(1500);
+      const from = await page.evaluate(() => { spent.length = 0; return performance.now(); }), swipe = async way => { for (let k = 0; k < 14; k++) { await cdp.send('Input.synthesizeScrollGesture', { x: 195, y: way > 0 ? 640 : 220, yDistance: -way * 420, speed: 1500, gestureSourceType: 'touch', preventFling: true }); await page.waitForTimeout(60); } }; await swipe(1); await swipe(-1);
+      const r = await page.evaluate(from => { const moving = spent.filter((s, i) => i && s[0] !== spent[i - 1][0]).map(s => s[1]).sort((a, b) => a - b), at = q => moving[Math.floor(moving.length * q)]; return { frames: moving.length, median: at(.5), most: at(.95), tasks: tasks.filter(t => t[0] > from && t[1] > 50).map(t => Math.round(t[1])), end: Math.max(...spent.map(s => s[0])) }; }, from); await context.close();
+      expect(r.frames).toBeGreaterThan(100); expect(r.end, 'the whole way').toBeGreaterThan(4600); if (r.median < 8 && r.most < 14 && !r.tasks.length) best = r; else console.log('a disturbed visit', JSON.stringify(r));
+    }
+    expect(best, 'at most 8 ms of script in the median and 14 at 95 %, no task over 50 ms').not.toBeNull();
   });
 
   test('long Thai words stay in their panel when the letters grow after loading', async ({}, info) => {
@@ -105,19 +142,19 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
   test('every word is easy to read on the living picture', async ({}, info) => {
     test.skip(kind !== 'chromium', 'the picture is the same in every browser'); test.setTimeout(150_000);
     for (const size of [PHONE, WIDE]) {
-      const { page, end } = await open(info, size); await page.evaluate(() => { const { scene } = document.querySelector('.angel-view canvas'); scene.hold(0, 12); scene.free(); }); await page.waitForTimeout(400); await page.addStyleTag({ content: MUTE });
+      const { page, end } = await open(info, size); await page.addStyleTag({ content: MUTE });
       const far = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight), step = Math.round(size.viewport.height * .3);
       for (let y = 0; y < far + step; y += step) { await page.evaluate(y => scrollTo(0, y), Math.min(y, far)); await page.waitForTimeout(350); expect(await unreadable(page), `${size.viewport.width} px, ${y} px down`).toEqual([]); }
       await end();
     }
-    // The header over the silk, where the window is as narrow as a wide one can be.
-    for (const [width, height] of [[900, 800], [1024, 768], [1200, 750]]) { const { page, end } = await open(info, { viewport: { width, height } }); await page.evaluate(() => { const { scene } = document.querySelector('.angel-view canvas'); scene.hold(0, 12); scene.free(); }); await page.waitForTimeout(400); await page.addStyleTag({ content: MUTE }); expect(await unreadable(page), `${width}x${height}`).toEqual([]); await end(); }
+    // The bar of the menu over the silk, for whoever scrolls up a little.
+    for (const [width, height] of [[390, 844], [900, 800], [1024, 768], [1200, 750]]) { const { page, end } = await open(info, { viewport: { width, height } }); await page.addStyleTag({ content: MUTE }); await jump(page, 'landed'); await page.waitForTimeout(400); await page.mouse.move(200, 300); await page.mouse.wheel(0, 200); await page.waitForTimeout(300); await page.mouse.wheel(0, -120); await page.waitForTimeout(900); expect(await unreadable(page), `${width}x${height}`).toEqual([]); await end(); }
   });
 
   for (const [language, route] of Object.entries(ROUTES).slice(1)) test(`${language}: every text is easy to read on the living picture, and his foot stands beside the words`, async ({}, info) => {
     test.skip(kind !== 'chromium', 'the picture is the same in every browser'); test.setTimeout(150_000);
     for (const size of [PHONE, WIDE]) {
-      const { page, errors, end } = await open(info, size, { route }), rtl = await page.evaluate(() => document.dir === 'rtl'); await page.evaluate(() => { const { scene } = document.querySelector('.angel-view canvas'); scene.hold(0, 12); scene.free(); }); await page.waitForTimeout(400); await page.addStyleTag({ content: MUTE });
+      const { page, errors, end } = await open(info, size, { route }), rtl = await page.evaluate(() => document.dir === 'rtl'); await page.addStyleTag({ content: MUTE }); await jump(page, 'landed'); await page.waitForTimeout(600); expect(await unreadable(page), `${size.viewport.width} px, the title under his foot`).toEqual([]); await jump(page, 0); await page.waitForTimeout(300);
       for (let i = 0; i < await page.locator('[data-eye]').count(); i++) {
         await page.locator('[data-eye]').nth(i).evaluate(e => { const r = e.getBoundingClientRect(); scrollBy(0, r.top + r.height / 2 - innerHeight / 2); }); await page.waitForTimeout(450);
         expect(await unreadable(page), `${size.viewport.width} px, text ${i + 1}`).toEqual([]);

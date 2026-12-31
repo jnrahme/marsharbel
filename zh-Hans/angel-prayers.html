@@ -34,6 +34,7 @@
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="一只洁白发光的脚，大如山岳，穿着厚实的棕色皮凉鞋，鞋上有两条同样窄的皮带，一条环绕大脚趾，一条横过脚背。它立在月球灰色的地面上。上方垂着绿色丝绸长袍的下摆，背后是黑色的天空。" property="og:image:alt"/>
+<script>try { if (navigator.connection?.saveData || !window.WebGL2RenderingContext || localStorage.scStill === '1') new MutationObserver((_, eye) => { const main = document.querySelector('.angel'); if (main) { eye.disconnect(); main.className = 'angel is-there'; } }).observe(document, { childList: true, subtree: true }); } catch { /* Storage is optional. */ }</script>
 <link as="font" crossorigin="" href="/media/fonts/cormorant-garamond-latin-v1.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/media/fonts/manrope-latin-v1.woff2" rel="preload" type="font/woff2"/>
 <link href="/styles.css?v=20261002-share-2" rel="stylesheet"/>
@@ -132,11 +133,12 @@
 <div aria-hidden="true" class="lang-switcher-slot"></div>
 </div>
 </header>
-<main class="angel" id="main-content" tabindex="-1">
+<main class="angel is-way" id="main-content" tabindex="-1">
 <header class="angel-open" data-eye="0">
 <div class="angel-glass">
 <h1>与天使一同祈祷</h1>
 <p>请慢慢诵读，在一行上停留片刻。</p>
+<div class="angel-skip"><a class="btn subtle" href="#prayers">祈祷文 <span aria-hidden="true">↓</span></a></div>
 <button aria-pressed="false" class="btn subtle read-aloud-btn" type="button">朗读</button>
 </div>
 </header>
@@ -157,7 +159,7 @@
 <p>途中：地球（NASA EPIC Team）与月球（NASA/GSFC/Arizona State University）的照片。</p>
 </figcaption>
 </figure>
-<article class="angel-glass angel-prayer" data-eye="0.09">
+<article class="angel-glass angel-prayer" data-eye="0.09" id="prayers">
 <h2>在你的一切道路上</h2>
 <blockquote><p class="angel-verse">因为祂已把你托付给自己的天使，要在你的一切道路上护守你。他们要亲手托住你，使你的脚不致碰到石头。</p></blockquote>
 <p class="source-meta">圣咏90:11-12（新编号为圣咏91）；中文译文，译自英文《杜埃—兰斯圣经》</p>

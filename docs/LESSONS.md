@@ -769,6 +769,23 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - A discarded picture request must release its claim on the requested orientation. Clearing the request lets the renderer reuse a previously loaded picture and draw again after a second turn.
 - A generic renderer name on Linux WebKit cannot establish that a graphics card is available. Run the hardware timing assertions on a machine with a verified card and keep the browser lifecycle and navigation tests independent of hardware.
 
+## 2026-12-30 — A journey under the finger
+
+- The owner asked for "a scrolled animation" and got six seconds that played by themselves. Rule: when somebody says "if I scroll down, I get there", the scroll is the only engine. Test it: wait, and the place must not change; scroll down and up, and it must be the same line.
+- A film hides its middle. Under a finger every place is a picture that somebody may look at for a minute. Hold the scene at twenty places, look at each, then compare 250 small steps with their neighbours. That found a robe that appeared at once, and two horizons beside each other.
+- Everything that lives has a moment where it hardly moves: a turning that swings back, a wave between two crests. Test movement at more than one second.
+- Chromium puts a page back before a deferred script opens a tall stretch, counts from the words it finds, and does it once more after loading. `history.replaceState` in `pagehide` is lost on a reload, in Firefox always. Keep the place in `sessionStorage` and hold it until fonts and page have loaded.
+- An element that stands in two places of a scrolled page needs no copy: move it with `transform` while it is out of sight, and test that no step of the scroll shows the move. Offsets go into `top`, not `transform`: buttons have a transition on `transform` and glide.
+- A centred row moves when a script adds a button later. Give the first button its half of the row from the start; then the layout shift is 0.
+- Rules for the way belong into `@media screen`: on paper it printed five empty sheets.
+- In Chromium the first real frame can wait 85 ms for the card: a new framebuffer makes it ask a question, and the card is still busy with pictures. Wait for a fence, draw the first picture unseen, wait again, then begin.
+- Write the length of every beat in windows, not in per cent. The climax looked long in the table (.88 to 1) and was a quarter of a window before the title came. Room for the great picture comes from the calm ones; the whole way stays as long as it was.
+- A small piece of a photograph, mirrored to fill a plain, shows squares and chains. Take patches from many places of it, never mirrored or turned, so that all shadows fall the same way.
+- Where a picture is continued with its own mirror image, measure its outline first and join it where both sides are equally high. By eye it was always a cut.
+- One picture takes over from another best from the thing one looks at: his light ground spreads from under his foot. As a mere cross-fade it showed the edge of the picture.
+- Tests that wait 260 ms pass on a quiet computer and fail on a busy one. Wait for the state (the scroll rests, the place has arrived), and read both numbers in one moment.
+- Before measuring, look which process owns the port. Two of the numbers of this day belonged to somebody else's server.
+
 ## 2026-12-29 — One page for each piece of the store
 
 - A first version moved the cart out of `store.js` so product pages could share it, while another branch was replacing that cart. Look at the open branches before splitting a shared file. A link to the piece in the store needed none of it.

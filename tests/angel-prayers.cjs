@@ -12,7 +12,7 @@ async function unreadable(page) {
     document.body.classList.remove('mute');
     for (const e of document.querySelectorAll('main :is(h1, h2, p, figcaption, .btn, .share-bar button), .topbar :is(.brand, .sc-menu-btn), .footer a')) {
       const range = document.createRange(), s = getComputedStyle(e); range.selectNodeContents(e);
-      if (!e.textContent.trim() || s.visibility === 'hidden') continue;
+      if (!e.textContent.trim() || s.visibility === 'hidden' || +s.opacity === 0 || +getComputedStyle(e.closest('.angel-open') || e).opacity < .9) continue; // A title that is leaving is not read any more, a button that waits is not there yet.
       for (const r of range.getClientRects()) {
         if (r.width <= 4 || r.height <= 6 || r.top < 0 || r.bottom > innerHeight || r.right > innerWidth) continue;
         const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
@@ -89,7 +89,7 @@ const paper = page => page.addInitScript(() => {
 });
 
 // Where his foot stands in the window once we have landed, in pixels: its edges, the highest point of the hem over it, its sole.
-const foot = (page, time = 40) => page.evaluate(time => { const { scene } = document.querySelector('.angel-view canvas'); scene.hold(scene.where(), time); return scene.state.foot; }, time);
+const foot = async (page, time = 40) => { await page.waitForFunction(() => document.querySelector('.angel-view canvas').scene?.state.side); return page.evaluate(time => { const { scene } = document.querySelector('.angel-view canvas'); scene.hold(scene.where(), time); return scene.state.foot; }, time); };
 
 // What a strip of the window shows: rows of [red, green, blue], one for each point.
 const colours = async (page, x, y, width, height) => {
