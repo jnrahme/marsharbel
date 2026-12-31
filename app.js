@@ -1,6 +1,6 @@
 // Saint of the Day: today first (the date of New York, like the card on the homepage), then the days
 // to come, then the days gone by, newest first. Without this the page opens at its oldest day.
-const saintDays = document.querySelector('.news-list:has(> li > [id^="saint-day-"])');
+const saintDays = document.querySelector('.news-list > li > [id^="saint-day-"]')?.closest('.news-list'); // Firefox knows :has() only from 121 on
 if (saintDays) {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const dayOf = row => row.querySelector('[id^="saint-day-"]').id.slice(-10);
@@ -78,7 +78,23 @@ const counterObserver = new IntersectionObserver(
   { threshold: 0.3 }
 );
 
-counters.forEach(el => counterObserver.observe(el));
+// The page itself holds the true number. It goes to zero only just before it scrolls into view and counts up,
+// so readers without scripts, and search and answer engines, never meet a zero.
+const counterStart = new IntersectionObserver(
+  entries => {
+    entries.forEach(({ isIntersecting, boundingClientRect, target }) => {
+      if (!isIntersecting) return;
+      if (boundingClientRect.top > window.innerHeight && !target.dataset.animated) target.textContent = `0${target.dataset.suffix || ''}`;
+      counterStart.unobserve(target);
+    });
+  },
+  { rootMargin: '40%' }
+);
+
+counters.forEach(el => {
+  counterObserver.observe(el);
+  counterStart.observe(el);
+});
 
 const lentElements = {
   date: document.getElementById('lent-countdown-date'),

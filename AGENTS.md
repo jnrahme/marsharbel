@@ -77,6 +77,19 @@ No passwords, tokens, keys, or credentials in the repo - ever. The repo is publi
 - Original content only - nothing copied from competitors, no thin or AI-looking pages.
 - Translations mirror the English page exactly; only the text changes.
 
+## Living scenes (Joey, 2026-12-29)
+
+Joey wants every prayer page and nearly every other page beautifully animated, and the pictures real enough to be photographs. This replaces the older line that prayer pages stand still and that no generated picture stands on a page: scenes *behind* the words may be generated, documentary pictures *in* the pages may not.
+
+- The contract is `docs/specs/vigil-visual-revamp.md`, Parts 6 and 7: which page opens with what is decided by the stylesheet (`--room`, `--sky`), the script only adds light.
+- Saint Charbel was a real man: he is always painted, never shown in a picture that could pass for a photograph. Unknown monks are seen from behind. The page says that the mountain of caves is a scene of a personal dream. Generated scenes are listed in `docs/seo/photo-rights-registry.md`.
+- The opening is complete before the first paint, without scripts, without a graphics card, with Save-Data and with less motion. When the scene comes, no word moves. A prayer page has its still picture from the start, and the server names it early (`.htaccess`). The skies start with their colors only: a photograph as large as the window becomes the largest paint of every page and is waited for by everybody, also by Google's test, which has no graphics card.
+- Where the stylesheet and a script place the same picture (the lamp in the first window of a laptop), both reckon the same way. Change both, and compare the still and the living picture side by side.
+- After the code is right, let somebody who has not built it look at pictures of every size (Gemini through Antigravity). Four reviews of the code had not said that the glass cut across the one who prays and that the lamp stood below the first window.
+- Words stand on their own dark or light ground that belongs to them, above the moving picture. Measure every letter with `tests/helpers/letters.js`, in letters of 100 and 200 percent, while the scene moves.
+- One `stop()` ends a scene and gives everything back: lost card, forced colors, Save-Data. Frames only while the scene is in view, the tab is shown and the menu is closed.
+- Look at every scene in Chromium on a real card, in Firefox and in WebKit. All three have drawn something else than the others.
+
 ## Fact-checking
 
 Re-derive factual claims from primary sources before shipping (Holy See, whc.unesco.org, etc.). Do not ship claims from memory or from competitor sites.
@@ -201,6 +214,14 @@ or product HTML: it holds a private address. Link to it instead.
 - One cart: the tote at the end of the site's line on every page (`nav.js`, between `menu:start` and `menu:end`). It reads `storeTote` from this browser and leads to `/store#bag`. `store.js` tells it every change with the event `store-tote`. In the store that line stays in the window, and the names of the rooms leave on the way down. Never add a second cart that takes turns with the first.
 - Keep the clothing studies in `#clothing` and `#kids` separate from the live apparel rail and the cart. Use the exact garment, design and side for each view. Match front, model and back to the same Printful product. A jogger’s printed color can differ from its unprinted base. Match the two leg panels and stitch color before using its photos. The baby and toddler collection uses the five family designs and two printed medals. Keep It Is Finished adult-only.
 - Color and size belong to one variant. If that combination is missing, unavailable or has no matching picture, keep the visitor’s choice visible. Never substitute a neighboring color, size or photo. Each sellable variant must have a unique, nonblank SKU. Preserve it when restoring the tote and compare it with the latest cart and the catalog before checkout. Read the cart again, clear zero-quantity lines, and require review when the items, availability, currency or total change. Check the color in the hosted checkout as well as on the site. Never place a test order.
+
+### One page for each piece of the rooms
+
+- `/store/<Shopify handle>` is made by `scripts/lib/store-products.mjs` from `src/pages/store-product.tpl` and the `.line` entries of `src/pages/store.html`. Never edit `store/*.html` by hand. A piece without our own words and two pictures gets no page. Every page also needs its line in `sitemap.xml`.
+- The page is complete without scripts. `store-product.js` adds price, sizes, stock and the Product data for search engines, all from one answer of the shop, so they always agree. If the shop does not answer there is no Product data.
+- These pages have no cart of their own: the button leads to `/store#<handle>`. Endpoint, version and public token must equal those in `store.js`; `test_hidden_store.py` compares them.
+- In the store a plain press opens the piece in place. The link itself leads to the page, so search engines and new tabs find it.
+- Do not give these pages the class `store-page`: `nav.js` would then point the tote at a dialog that is not there.
 
 ## Personal links and offline storage
 

@@ -520,7 +520,37 @@ These eight Wikimedia Commons records identified the originals as public domain 
 
 The twelve new pictures at [Sacred art](https://marsharbel.com/art) are AI-assisted devotional interpretations commissioned for that gallery. Each links to a related archive item. Their filenames begin with `media/art/sacred-` and their catalogue records carry a `study` field. They have no print proofs or products. No generated image serves as a historical document or a replacement for a missing portrait.
 
+### Scene of the angel prayers
+
+The files `media/prayer/angel-tall-*`, `angel-wide-*`, `angel-whole-*`, `angel-card.webp` and `angel-social.jpg` were made for [Praying with the Angels](https://marsharbel.com/angel-prayers) on 2026-12-29 with an image model, after the creator's own description. They show the creator's own memory and are labelled so on the page. They are not photographs, and no real person is shown.
+
+### media/prayer/angel-earth-720, angel-earth-1200 (avif, webp; added 2026-12-29)
+- Subject: the Earth, sunlit side, Africa and the Near East in the middle.
+- Photograph: NASA EPIC camera on the DSCOVR spacecraft, 20 June 2016, 10:02 UTC, image `epic_RGB_20160620100701` (enhanced colour).
+- Source: https://epic.gsfc.nasa.gov/archive/enhanced/2016/06/20/png/epic_RGB_20160620100701.png
+- Rights: NASA image, not subject to copyright in the United States ([NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)). Named on the page as "NASA EPIC Team", as the team asks for ([about EPIC](https://epic.gsfc.nasa.gov/about)). No endorsement is implied.
+- Changes: cut to the disc, evening side and a thin rim of air added.
+
+### media/prayer/angel-moon (avif, webp; added 2026-12-29)
+- Subject: the near side of the Moon.
+- Photograph: Lunar Reconnaissance Orbiter, wide angle camera, mosaic of December 2010, NASA/GSFC/Arizona State University, `PIA14011`.
+- Source: https://photojournal.jpl.nasa.gov/catalog/PIA14011
+- Rights: NASA image, not subject to copyright in the United States. Named on the page with the credit line asked for.
+- Changes: cut to the disc, evening side added.
+
 ### Sponsor acknowledgments
 - AISWARM wordmark, downloaded unchanged from https://aiswarm.cloud/images/brand/aiswarm-text.webp on 2026-12-27. Used locally for sponsor identification only. Rights remain with AISWARM, no general reuse license asserted.
 - AISWARM AI OS product graphic from https://aiswarm.cloud/services, downloaded unchanged from https://aiswarm.cloud/images/services/ai-os.webp on 2026-12-27. Used for the sponsor acknowledgment only. Rights remain with AISWARM, no general reuse license asserted.
 - AISWARM static orb symbol, downloaded unchanged from https://aiswarm.cloud/images/brand/aiswarm-ball.webp on 2026-12-27. The company uses this asset on its homepage and the same symbol in its app icon. Local use is for sponsor identification. Rights remain with AISWARM.
+
+### Pictures of the prayer pages (2026-12-29)
+
+The pictures in `media/prayer/` (the cave, the one who prays seen from behind, ivy and thyme; the mountainside of small caves, its stones, plants and the mouth of a cave) were made for this site with the image generator of OpenAI (ImageGen) on 2026-12-29, after the owner's account of his dream and at his wish that they look real. They show no real place and no real person; the page says that the mountain is an artistic scene of a personal dream. The seated Saint Charbel is a painted figure after the owner's own animation, never presented as a photograph.
+
+### Light and sky behind the titles (2026-12-29)
+
+`media/sky/` (golden clouds, a sea of cloud, the window of an old chapel with a jug, the shadow of olive leaves) was made for this site with the image generator of OpenAI (ImageGen) on 2026-12-29. The pictures show no real place and no person, and they only stand behind the titles. The documentary photographs of these pages are separate and unchanged.
+
+### Clothing line and alcove study (2026-12-29)
+
+OpenAI ImageGen made the empty limestone wall in `media/store/garden/stone.webp` and the empty evening recess in `media/store/room/alcove.webp` for this store study at the owner's request. Both are imagined settings. Neither depicts a specific house, person or product. The clothing, prints and photographs of models come from the existing collection files.

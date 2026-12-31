@@ -115,8 +115,6 @@ _STRUCTURE_KEYS = ("headingSkips", "viewportDefects", "htmlRedirects", "canonica
 ORPHAN_ALLOWANCE = frozenset({
     "https://marsharbel.com/accessibility",
     "https://marsharbel.com/terms-of-service",
-    "https://marsharbel.com/st-lucy",
-    "https://marsharbel.com/st-spyridon",
     "https://marsharbel.com/miracles/",
     "https://marsharbel.com/miracles/eucharistic/",
     "https://marsharbel.com/ar/", "https://marsharbel.com/ar/miracles/", "https://marsharbel.com/ar/miracles/eucharistic/",

@@ -121,7 +121,12 @@ def snapshot(root=ROOT):
                           for p in root.glob(f'{code}/**/*.html'))]):
         relative = path.relative_to(root).as_posix()
         if relative not in generated:
-            result[relative] = dict(extract_html(path.read_text()))
+            text = path.read_text()
+            if relative == 'saint-of-the-day.html':
+                # Rejoin the two catalog sentences split by inline anchors.
+                from i18n.archive_links import restore
+                text = restore(relative, text.encode()).decode()
+            result[relative] = dict(extract_html(text))
     # Catalog-generated control copy is exact-checked, not a blanket JS exemption.
     copy_path=root/'locales/same-page-copy.json'
     if copy_path.exists():
@@ -189,6 +194,16 @@ def snapshot(root=ROOT):
             counter=manifest_text_counter(root,path.read_text(),values)
         result[path.name] = dict(counter)
     return result
+
+
+def counted_numbers(html):
+    """The figures app.js counts up to. Only a number equal to its own data-count is no wording; anything else stays an error."""
+    found = Counter()
+    for count, suffix, seen in re.findall(r'data-count="(\d+)"(?: data-suffix="([+%])")?>([^<]*)<', html):
+        written = count if not suffix and 1000 <= int(count) <= 2100 else f'{int(count):,}{suffix}'
+        if seen == written:
+            found[seen] += 1
+    return found
 
 
 def miracles_prayer_guide_wording(root, file, values):
@@ -371,7 +386,7 @@ def check(root=ROOT):
     a11y_path = root/'locales/en/a11y-statement-copy.json'
     a11y_catalog = read_json(a11y_path)['values'] if a11y_path.exists() else {}
     scripture_catalog = {}
-    for name in ('scripture-copy', 'nav-legacy-copy', 'encyclopedia-copy', 'home-travel-copy', 'home-medal-copy', 'saint-of-day-copy', 'home-follow-copy', 'history-copy', 'history-accessibility-copy', 'caption-copy', 'bekaa-tour-copy', 'bekaa-followup-copy', 'jpii-pass-copy', 'rosary-bead-copy', 'movie-status-copy', 'daily-prayer-links-copy', 'prayer-pages-copy', 'home-title-copy', 'mystery-art-copy', 'quotes-attribution-copy', 'nader-context-copy', 'annaya-mass-dated-copy', 'hemiplegia-wording-copy', 'how-we-source-copy', 'saint-charbel-oil-copy', 'canonization-answer-copy', 'saint-charbel-prayer-links-copy', 'overnight-en-link-copy', 'overnight-en-meta-copy', 'christmas-doors-copy', 'novena-day-pages-copy', 'christmas-nine-days-calendar-copy', 'store-copy', 'page-repairs-copy', 'privacy-policy-copy', 'terms-of-service-copy'):
+    for name in ('scripture-copy', 'nav-legacy-copy', 'encyclopedia-copy', 'home-travel-copy', 'home-medal-copy', 'saint-of-day-copy', 'home-follow-copy', 'history-copy', 'history-accessibility-copy', 'caption-copy', 'bekaa-tour-copy', 'bekaa-followup-copy', 'jpii-pass-copy', 'rosary-bead-copy', 'movie-status-copy', 'daily-prayer-links-copy', 'prayer-pages-copy', 'home-title-copy', 'mystery-art-copy', 'quotes-attribution-copy', 'nader-context-copy', 'annaya-mass-dated-copy', 'hemiplegia-wording-copy', 'how-we-source-copy', 'saint-charbel-oil-copy', 'canonization-answer-copy', 'saint-charbel-prayer-links-copy', 'overnight-en-link-copy', 'overnight-en-meta-copy', 'christmas-doors-copy', 'novena-day-pages-copy', 'christmas-nine-days-calendar-copy', 'store-copy', 'page-repairs-copy', 'privacy-policy-copy', 'terms-of-service-copy', 'angel-prayers-copy'):
         extra_path = root/f'locales/en/{name}.json'
         if extra_path.exists():
             for page, values in read_json(extra_path)['values'].items():
@@ -485,7 +500,7 @@ def check(root=ROOT):
         # The rosary story runtime is a fork of the pinned storybook.js: it may carry no more
         # wording than that file's existing baseline.
         additions = Counter(values) - Counter(baseline.get(lfile, {}))
-        if file in english_first_pages and file != 'art.html' and not file.startswith('art/'):
+        if file in english_first_pages and file != 'art.html' and not file.startswith(('art/', 'store/')):
             # English-first hold: pages listed in locales/english-first-saint-books.json
             # carry their English wording inline until native review. The isolation
             # contract is enforced by check_new_page_locales.py.
@@ -624,6 +639,7 @@ def check(root=ROOT):
             euch_entry = read_json(root/'locales/en/eucharistic-miracles.json')['hub']
             additions -= Counter({euch_entry[key]: 1 for key in ('charbelEntryTitle','charbelEntryIntro','charbelEntryAction','charbelEntryCredit','charbelEntryAlt','charbelEntryPhotoSource','charbelEntryLicense','charbelEntryLicenseText','eyebrow')})
             additions -= Counter({',': 1, '.': 1})
+            additions -= counted_numbers((root/file).read_text(encoding='utf-8'))
         if lfile in ('story.html','pio-story.html','jpii-story.html'):
             additions -= Counter({'Story settings': 2})
             if file != 'story.html': additions -= Counter({storybook_catalog['disclosure']: 1})
