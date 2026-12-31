@@ -76,6 +76,7 @@ No passwords, tokens, keys, or credentials in the repo - ever. The repo is publi
 - Journalist-quality pages: images, videos, links, references.
 - Original content only - nothing copied from competitors, no thin or AI-looking pages.
 - Translations mirror the English page exactly; only the text changes.
+- **Every prayer and every Bible verse comes from a Catholic or Maronite source, and the page names it** (Joey, 2026-12-31: "this is 100% crucial"). A prayer: a Maronite source first, then another Catholic one, then our best judgment, and a prayer of our own says so. A verse stands only as a Catholic Bible of that language prints it, never in our own translation. The Bible of each language, and the prints that only look Catholic, stand in [`docs/catholic-sources.md`](docs/catholic-sources.md). Compare the words with the page of the book, not with its label.
 
 ## Living scenes (Joey, 2026-12-29)
 

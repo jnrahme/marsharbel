@@ -12,6 +12,7 @@ from i18n.page_repairs import sealed_english
 from i18n.seo_continuations import pinned_preimage
 from i18n.store_nav import strip as store_strip
 from test_static_language_fallback import StaticLanguageFallback, GeneratedNavNegatives, GeneratedLocaleNav  # noqa: E402,F401 - runs in this CI step too
+from test_catholic_sources import ArabicLibrary, CatholicSources  # noqa: E402,F401 - runs in this CI step too
 
 class LocaleMirrorPolicy(unittest.TestCase):
     def setUp(self):
