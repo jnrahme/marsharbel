@@ -920,7 +920,7 @@ void main(){
     setTimeout(() => { if (catalog?.offsetHeight) Object.assign(catalog.style, { contentVisibility: 'auto', containIntrinsicSize: `auto ${catalog.offsetHeight}px` }); }, 400);
     function plain() {
       if (end.signal.aborted) return;
-      end.abort(); cancelAnimationFrame(resize); shown = false; asked++; clearTimeout(late); clearTimeout(gaps); clearTimeout(idle); hand = null; watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo', 'is-changing', 'is-late'); canvas.remove(); track.remove(); delete section.wardrobe; api?.destroy();
+      end.abort(); cancelAnimationFrame(resize); shown = false; asked++; clearTimeout(late); clearTimeout(gaps); clearTimeout(idle); hand = null; watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo', 'is-changing', 'is-late'); canvas.remove(); track.remove(); delete section.wardrobe; api?.destroy(); parts.forEach(part => { part.style.minHeight = ''; });
     }
     const side = (piece, pattern, view) => Number(views(piece, pattern)[1]?.view === view);
     // Only the entrance fades. A photo stays opaque until its garment is facing us.
@@ -1014,8 +1014,25 @@ void main(){
     });
     seen.observe(stage, { childList: true, attributes: true, attributeFilter: ['class'] });
     if (offer) seen.observe(offer, { attributes: true, attributeFilter: ['hidden'] });
+    // The card is as high as its longest words, whatever hangs in front, so the page below stays where it is.
+    const parts = ['.collection-info', '.collection-choices', 'figcaption'].map(name => section.querySelector(name));
+    function reserve() {
+      const sets = parts.map((part, i) => buttons.flatMap(button => Array.from(select.options, option => {
+        const copy = part.cloneNode(true);
+        copy.style.cssText = `position:absolute;width:${part.offsetWidth}px;visibility:hidden`;
+        if (!i) section.collectionPanel(copy, button.dataset.piece, option);
+        else if (i < 2) copy.querySelector('.collection-select span').textContent = option.textContent;
+        else copy.querySelector('.collection-flip').hidden = false;
+        return copy;
+      })));
+      parts.forEach((part, i) => part.after(...sets[i]));
+      const highs = sets.map(set => max(...set.map(copy => copy.getBoundingClientRect().height)));
+      sets.flat().forEach(copy => copy.remove());
+      parts.forEach((part, i) => { part.style.minHeight = highs[i] + 'px'; });
+    }
     function fit() {
       if (busy && drawn) { refit = true; return; } // Not while somebody swipes.
+      reserve();
       const r = section.getBoundingClientRect(), s = stage.getBoundingClientRect();
       const head = section.querySelector('.collection-heading').getBoundingClientRect(), side = head.right <= s.left || head.left >= s.right;
       const card = section.querySelector('.collection-choices').getBoundingClientRect(), info = section.querySelector('.collection-info').getBoundingClientRect();
@@ -1039,14 +1056,14 @@ void main(){
       // Out of sight the line is where it was going, and the button is there.
       hand = null; at = goal; speed = run = 0; leads = false; if (busy) rest();
     }
-    const wide = new ResizeObserver(() => { cancelAnimationFrame(resize); resize = requestAnimationFrame(fit); });
+    const again = () => { cancelAnimationFrame(resize); resize = requestAnimationFrame(fit); }, wide = new ResizeObserver(again);
     wide.observe(section); wide.observe(stage); wide.observe(section.querySelector('.collection-info')); fit();
     const eye = new IntersectionObserver(l => {
       const e = l.at(-1); visible = e.isIntersecting;
       inside = e.intersectionRatio > .3 || e.intersectionRect.height > innerHeight * .45;
       watch(); greet();
     }, { rootMargin: '-60px', threshold: [0, .1, .2, .3, .4, .5] });
-    const menu = new MutationObserver(watch);
+    const menu = new MutationObserver(list => { watch(); if (list.some(m => m.target === catalog)) again(); }); // The shop has other words.
     observeCatalog(menu);
     menu.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     eye.observe(canvas); watchers.push(seen, wide, eye, menu);

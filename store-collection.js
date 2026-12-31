@@ -89,45 +89,39 @@ window.storeGlide = (from, place, bag, still) => {
   }
 
   function prepare(section) {
-    const find = selector => section.querySelector(selector);
+    const find = (selector, root = section) => root.querySelector(selector);
     const stage = find('.collection-stage'), buttons = section.querySelectorAll('.collection-pieces button');
-    const captions = section.querySelectorAll('.collection-info [data-piece]');
-    const notes = section.querySelectorAll('.collection-info [data-pattern]');
     const pattern = find('select'), chosen = find('.collection-select span');
     const flip = find('.collection-flip'), zoom = find('.collection-zoom');
     const error = find('.collection-error'), loading = find('.collection-loading'), status = find('[role="status"]');
-    let image = find('img');
+    let piece, image = find('img');
     const views = section.collectionViews = [image, ...find('template').content.querySelectorAll('img')];
     const links = [...section.querySelectorAll('.collection-targets span')], link = () => links.find(el => '#' + el.id === location.hash);
     const src = el => el.getAttribute('src');
-    let piece;
-    const kicker = find('.room-kicker'), live = kicker.textContent, offer = find('.collection-offer');
-    const handles = [], descriptions = new Map();
-    for (const el of captions) {
-      const title = el.querySelector('h3'), sizes = el.querySelector('.collection-sizes');
-      const slug = o => o.dataset.slug + '-' + el.dataset.slug;
-      for (const option of pattern.options) handles.push(slug(option));
-      descriptions.set(el.dataset.piece, { title, sizes, name: title.textContent, range: sizes.textContent, slug });
-    }
+    const kicker = find('.room-kicker'), live = kicker.textContent;
+    const words = {}, handles = [], slug = (option, el) => option.dataset.slug + '-' + el.dataset.slug;
+    section.querySelectorAll('.collection-info [data-piece]').forEach(el => {
+      words[el.dataset.piece] = Array.from(el.children, e => e.textContent);
+      for (const option of pattern.options) handles.push(slug(option, el));
+    });
 
-    function panel() {
-      if (!offer || !catalog) return;
-      const { title, sizes, name, range, slug } = descriptions.get(piece);
-      const handle = slug(pattern.selectedOptions[0]), product = catalog.get(handle), soon = !product && later?.includes(handle);
-      const price = offer.querySelector('strong'), action = offer.querySelector('button');
+    const panel = section.collectionPanel = (card = find('.collection-info'), piece = image.dataset.piece, option = pattern.selectedOptions[0]) => {
+      const offer = find('.collection-offer', card), status = find('[role="status"]', card), [price, action] = offer.children;
+      card.querySelectorAll('[data-pattern]').forEach(el => { el.hidden = el.dataset.pattern !== option.value; });
+      card.querySelectorAll('[data-piece]').forEach(el => {
+        el.hidden = el.dataset.piece !== piece;
+        el.id = el.hidden ? '' : section.id + '-selection';
+      });
+      if (!catalog) return;
+      const el = find('div:not([hidden])', card), [title, , sizes] = el.children, [name, , range] = words[piece], handle = slug(option, el), product = catalog.get(handle), soon = !product && later?.includes(handle);
       title.textContent = product?.name || name;
       const choices = product?.open ? available(product) : [], values = [...new Set(choices.map(v => v.picks.Size))];
       sizes.hidden = !!product && !product.open;
       sizes.textContent = product?.open ? piece === 'caps' ? values[0] : copy.sizes.replace('{sizes}', values.join(' · ')) : range;
       offer.hidden = !product && !soon;
       action.hidden = !product?.open;
-      action.onclick = null;
       price.textContent = soon ? copy.soon : product ? copy.out : '';
-      if (!product) {
-        status.textContent = soon ? image.alt + ' ' + copy.soon : image.alt;
-        return;
-      }
-      if (product.open) {
+      if (product?.open) {
         const prices = choices.map(v => v.price), low = Math.min(...prices), cost = money(low, choices[0].currency);
         price.textContent = low === Math.max(...prices) ? cost : copy.from.replace('{price}', cost);
         action.textContent = piece === 'caps' ? copy.add : copy.choose;
@@ -136,7 +130,7 @@ window.storeGlide = (from, place, bag, still) => {
           open(product.handle);
         };
       }
-      status.textContent = [product.name, price.textContent, ...values].join(', ');
+      status.textContent = product ? [product.name, price.textContent, ...values].join(', ') : soon ? image.alt + ' ' + copy.soon : image.alt;
     }
 
     function enlarge(pressed) {
@@ -172,11 +166,6 @@ window.storeGlide = (from, place, bag, still) => {
       const next = options[(options.indexOf(choice) + 1) % options.length].dataset.view;
       chosen.textContent = pattern.selectedOptions[0].textContent;
       buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.piece === piece));
-      captions.forEach(el => {
-        el.hidden = el.dataset.piece !== piece;
-        el.id = el.hidden ? '' : section.id + '-selection';
-      });
-      notes.forEach(el => { el.hidden = el.dataset.pattern !== pattern.value; });
       flip.hidden = options.length === 1;
       flip.querySelectorAll('[data-show]').forEach(el => { el.hidden = el.dataset.show !== next; });
       flip.onclick = () => show(next, false, true);
@@ -227,7 +216,6 @@ window.storeGlide = (from, place, bag, still) => {
     find('.collection-choices').hidden = false;
     for (const event of ['pageshow', 'popstate', 'hashchange']) addEventListener(event, () => restore());
     return groups => {
-      if (!offer) return;
       const items = handles.filter(h => catalog.has(h));
       kicker.textContent = catalog.size && !items.length ? section.dataset.soon : live;
       for (const h of items) {

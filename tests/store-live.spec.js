@@ -2839,3 +2839,27 @@ for (const id of ['clothing', 'kids']) test('the entrance starts at once from be
     expect(Math.max(0, ...steps(await look()).map(p => Math.abs(p.way))), 'scrolling past starts nothing').toBeLessThan(.5);
   } finally { await at.end(); }
 });
+
+for (const id of ['clothing', 'kids']) test('the page below stays where it is while every piece goes by, in ' + id, async ({}, info) => {
+  test.slow();
+  for (const width of [360, 390, 430]) for (const letters of [100, 150]) {
+    const at = await open(info, { ...PHONE, viewport: { width, height: 844 } }, '', { setup: salePage, before: `addEventListener('DOMContentLoaded', () => document.documentElement.style.setProperty('font-size', '${letters}%', 'important'))` }), { page } = at, section = page.locator('#' + id), name = `${width} px, letters ${letters}%`;
+    try {
+      await section.locator('.collection-stage').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await expect(section, name).toHaveClass(/is-live/, { timeout: 12000 });
+      await expect(section.locator('.collection-offer button')).toBeVisible();
+      await expect.poll(() => section.evaluate(e => e.wardrobe.state.awake), { timeout: 12000 }).toBe(0);
+      await section.evaluate(e => { // Every picture: how high the stand is, and whose words are on the card.
+        const seen = window.highs = { heights: new Set(), words: new Set() };
+        requestAnimationFrame(function look() { seen.heights.add(Math.round(e.getBoundingClientRect().height * 10) / 10); seen.words.add(e.querySelector('h3:not([hidden] *)').textContent); requestAnimationFrame(look); });
+      });
+      const box = await section.locator('.collection-stage').boundingBox(), y = Math.round(box.y + box.height * .45), m = Math.round(box.x + box.width / 2), many = id === 'kids' ? 7 : 5;
+      for (let i = 1; i < many; i++) { await finger(page, stroke([m + 60, y], [m - 60, y], 160)); await page.waitForTimeout(700); }
+      const { heights, words } = await page.evaluate(() => ({ heights: [...highs.heights], words: [...highs.words] }));
+      console.log(id, name, heights, words.length);
+      expect(words.length, name + ': every piece was in front').toBe(many);
+      expect(heights, name + ': one height before, during and after').toHaveLength(1);
+      expect(at.errors).toEqual([]);
+    } finally { await at.end(); }
+  }
+});
