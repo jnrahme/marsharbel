@@ -26,14 +26,15 @@ jobs:
     name: UI layout (advisory)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    env:
-      UI_PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
           fetch-depth: 1
+
+      - name: Read the Playwright image from the lockfile
+        run: echo "UI_PLAYWRIGHT_IMAGE=$(python3 scripts/ci/playwright_image.py)" >> "$GITHUB_ENV"
 
       - name: Decide whether layout files changed
         id: changes
