@@ -297,7 +297,7 @@ def home_order_wording(root, file):
     if len(credit) != 1:
         raise ValueError('The homepage doors have no single credit line')
     line = extract_html(credit[0])
-    allowed = Counter([keyed['home.doors.credit.licence'], keyed['home.doors.credit.source'], ',', '·'])
+    allowed = Counter([keyed['home.doors.credit.licence'], keyed['home.doors.credit.source'], keyed['home.doors.credit.changes'], ',', '·'])
     for door, who in (('life-door', 'annaya'), ('miracles-door', 'annaya'), ('places-door', 'annaya'), ('wider-door', 'harissa')):
         dot = '' if door == 'life-door' else '· '  # A middle dot stands between one credit and the next.
         allowed[f"{dot}{pieces[door]}: {keyed[f'home.doors.credit.{who}']},"] += 1
