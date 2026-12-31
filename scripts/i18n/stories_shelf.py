@@ -165,15 +165,15 @@ def cover_type(title, ratio, lang):
     letters = [1 for sign in title if unicodedata.category(sign) != 'Mn']  # A line may end nearly everywhere.
     words, gap = (letters, 0) if lang in ('th', 'zh-Hans') else ([len(word) for word in title.split()], 1)
     free = 1.163 - min(.84, .76 / ratio)
-    for step in range(11):
-        size = .135 - .005 * step
+    for step in range(8):
+        size = .12 - .005 * step
         room, lines, line = (.835 - .8 * size) / (wide * size), 1, -gap
         for word in words:
             if line + gap + word > room:
                 lines, line = lines + 1, word
             else:
                 line += gap + word
-        if max(words) <= room and lines * high * size + .25 * size <= free:
+        if max(words) * 1.07 <= room and lines * high * size + .25 * size <= free:
             return f'{size:.3f}'.rstrip('0')
     return '.08'
 
@@ -184,7 +184,7 @@ def _card_html(book, title, summary, listen, rtl, first, lang):
     arrow = ARROW[rtl]
     src = '/' + cover['path'].lstrip('/')
     name, ratio = cover_title(title), cover['width'] / cover['height']
-    look = f"--r:{round(ratio, 3):g};--type:{cover_type(name, ratio, lang)};--cloth:{bound['cloth']};--gold:{bound['gold']}" + (f";--spine:{bound['spine']}" if 'spine' in bound else '')
+    look = f"--r:{round(ratio, 3):g};--type:{cover_type(name, ratio, lang)};--cloth:{bound['cloth']};--gold:{bound['gold']}" + (f";--spine:{bound['spine']}" if 'spine' in bound else '') + (f";--arch:50% 50% 1px 1px/{bound['arch']}% {bound['arch']}% 1px 1px" if 'arch' in bound else '')
     return (
         f'<article class="promo-card reveal" data-binding="{bound["binding"]}" style="{look}">\n'
         '<picture data-title="' + escape(name, quote=True) + '"><img src="' + escape(src, quote=True) + '" width="' + str(cover['width'])

@@ -554,3 +554,14 @@ The pictures in `media/prayer/` (the cave, the one who prays seen from behind, i
 ### Clothing line and alcove study (2026-12-29)
 
 OpenAI ImageGen made the empty limestone wall in `media/store/garden/stone.webp` and the empty evening recess in `media/store/room/alcove.webp` for this store study at the owner's request. Both are imagined settings. Neither depicts a specific house, person or product. The clothing, prints and photographs of models come from the existing collection files.
+
+### Materials of the children's bookshelf (2026-12-30)
+
+The wood, cloth and leather in `media/shelf/` are cut from scans of real materials by Poly Haven, all CC0 (public domain dedication, [license](https://polyhaven.com/license)), downloaded on 2026-12-30. They were toned, lit from the upper left and made to repeat; no picture shows a person or a place.
+
+| File | Scan | Author |
+|---|---|---|
+| `board.webp` | [Teak Veneer](https://polyhaven.com/a/teak_veneer) | Jenelle van Heerden |
+| `wall.webp` | [Coated Pine](https://polyhaven.com/a/coated_pine) | Charlotte Baglioni, Rico Cilliers |
+| `linen.webp` | [Rough Linen](https://polyhaven.com/a/rough_linen) | colormass, Rico Cilliers |
+| `leather.webp` | [Leather White](https://polyhaven.com/a/leather_white) | Rob Tuytel |

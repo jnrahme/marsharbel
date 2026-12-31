@@ -1,12 +1,12 @@
 {
-  "note": "The binding of each book, chosen in the spirit of its story. The shelf and the reader show the same cover. cloth: colour of the boards. gold: colour of the stamped title and lines. binding: linen, leather or half (linen boards with a leather spine in the colour of spine).",
+  "note": "The binding of each book, chosen in the spirit of its story. The shelf and the reader show the same cover. cloth: colour of the boards. gold: colour of the stamped title and lines. binding: linen, leather or half (linen boards with a leather spine in the colour of spine). arch: the painting ends in an arch that is this many per cent of its height; its frame follows it.",
   "covers": {
     "joyful-annunciation": { "cloth": "#24507c", "gold": "#f0d08a", "binding": "linen" },
     "joyful-visitation": { "cloth": "#9a454f", "gold": "#f8e2b0", "binding": "linen" },
     "joyful-nativity": { "cloth": "#1c2c55", "gold": "#f3d488", "binding": "leather" },
     "joyful-presentation": { "cloth": "#56663d", "gold": "#f6e3ab", "binding": "linen" },
     "joyful-finding-temple": { "cloth": "#7a4524", "gold": "#f2d08c", "binding": "leather" },
-    "luminous-baptism": { "cloth": "#1d6873", "gold": "#f6e0a6", "binding": "linen" },
+    "luminous-baptism": { "cloth": "#1d6873", "gold": "#f6e0a6", "binding": "linen", "arch": 28 },
     "luminous-cana": { "cloth": "#6e1f3a", "gold": "#efc983", "binding": "leather" },
     "luminous-proclamation": { "cloth": "#4c6a35", "gold": "#f3dfa0", "binding": "linen" },
     "luminous-transfiguration": { "cloth": "#ead9b0", "gold": "#7a4a12", "binding": "half", "spine": "#a9792f" },
@@ -17,7 +17,7 @@
     "sorrowful-carrying-cross": { "cloth": "#5b3a22", "gold": "#e9c68b", "binding": "leather" },
     "sorrowful-crucifixion": { "cloth": "#2b2329", "gold": "#dcbb7c", "binding": "leather" },
     "glorious-resurrection": { "cloth": "#d9a93f", "gold": "#54270b", "binding": "half", "spine": "#8a3b1c" },
-    "glorious-ascension": { "cloth": "#356c9c", "gold": "#fdeebf", "binding": "linen" },
+    "glorious-ascension": { "cloth": "#356c9c", "gold": "#fdeebf", "binding": "linen", "arch": 37 },
     "glorious-pentecost": { "cloth": "#a9361a", "gold": "#fbdc92", "binding": "leather" },
     "glorious-assumption": { "cloth": "#8c4668", "gold": "#f9dfae", "binding": "linen" },
     "glorious-coronation": { "cloth": "#4a2c78", "gold": "#f2d384", "binding": "linen" },

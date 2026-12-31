@@ -36,11 +36,11 @@ const coverTitle = title => title.split(/\s*[:\uff1a]/)[0];
 // (scripts/i18n/stories_shelf.py reckons the same way for the other languages).
 function coverType(title, ratio) {
   const words = title.split(' ').map(w => w.length), free = 1.163 - Math.min(.84, .76 / ratio);
-  for (let size = .135; size > .08; size -= .005) {
+  for (let size = .12; size > .08; size -= .005) {
     const room = (.835 - .8 * size) / (.47 * size);
     let lines = 1, line = -1;
     for (const w of words) { if (line + 1 + w > room) { lines++; line = w; } else line += 1 + w; }
-    if (Math.max(...words) <= room && lines * 1.02 * size + .25 * size <= free) return +size.toFixed(3);
+    if (Math.max(...words) * 1.07 <= room && lines * 1.02 * size + .25 * size <= free) return +size.toFixed(3);
   }
   return .08;
 }
@@ -51,7 +51,7 @@ function card(id, first) {
   if (!t.linkLabel) throw new Error(`${b.slug}: en.json needs linkLabel`);
   if (!bound) throw new Error(`${b.slug}: content/covers.json needs its binding`);
   const name = coverTitle(t.title), ratio = cover.width / cover.height;
-  const look = `--r:${+ratio.toFixed(3)};--type:${coverType(name, ratio)};--cloth:${bound.cloth};--gold:${bound.gold}${bound.spine ? `;--spine:${bound.spine}` : ''}`;
+  const look = `--r:${+ratio.toFixed(3)};--type:${coverType(name, ratio)};--cloth:${bound.cloth};--gold:${bound.gold}${bound.spine ? `;--spine:${bound.spine}` : ''}${bound.arch ? `;--arch:50% 50% 1px 1px/${bound.arch}% ${bound.arch}% 1px 1px` : ''}`;
   return `<article class="promo-card reveal" data-keywords="${esc(t.keywords.join(' '))}" data-binding="${bound.binding}" style="${look}">
           <picture data-title="${esc(name)}"><img src="./${cover.path}" width="${cover.width}" height="${cover.height}" alt="${esc(t.coverAlt)}" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" /></picture>
           <div class="promo-body">${t.kicker ? `<span class="promo-kicker">${esc(t.kicker)}</span>` : ''}<h4>${esc(t.title)}</h4>

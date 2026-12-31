@@ -1,35 +1,33 @@
 /* The story shelves in every language, beside storybook-joy.css: real books on real wood. */
 
-/* A name that is one long word (Kinderbücher) stays whole on the narrowest phone, and letters of 200 % break a
-   long word instead of pushing the page wider than the window. */
+/* Long words and letters of 200 % never widen the page. */
 body.is-story-shelf main :is(h1, h2, h3, h4) { overflow-wrap: anywhere; }
 body.is-story-shelf .shelf-more .promo-link > span:first-child { min-width: 0; overflow-wrap: anywhere; }
-/* translate.js writes the pale gold of dark pages into its line "install this app"; on this cream it had a contrast of 1.6. */
+/* translate.js writes the pale gold of dark pages here. */
 body.is-story-shelf .footer a[href="#install-app"] { color: #754719 !important; }
 body.is-story-shelf .promo-link span[aria-hidden] { flex: none; }
 
-/* Letters with signs above and below their line: the heading typeface of the language and more room between the lines.
-   At 1.5 the signs of a fourth line, which is cut off, still showed under a Thai card. */
+/* Signs above and below the line need room; at 1.5 a cut fourth line still showed them. */
+html:is([lang=ar], [lang=th], [lang=hi]) body.is-story-shelf { --lead: 1.3; }
 html:is([lang=ar], [lang=th], [lang=hi]) body.is-story-shelf main :is(h1, h2, .shelf-head h3, .shelf-section .promo-body h4) { line-height: 1.35; }
 html[lang=ar] body.is-story-shelf { --face: 'Noto Naskh Arabic', 'Noto Sans Arabic'; }
 html[lang=th] body.is-story-shelf { --face: 'Noto Serif Thai'; }
 html[lang=hi] body.is-story-shelf { --face: 'Noto Serif Devanagari'; }
 html:is([lang=th], [lang=hi]) body.is-story-shelf .shelf-section .promo-body p { line-height: 1.75; }
-/* Each Thai word of a title is a small box of its own. Safari and Firefox do not break a line between two neighbours that
-   are kept whole, and a name wider than its card breaks inside. */
+/* Safari and Firefox do not break between two kept Thai words, but between boxes. */
 html[lang=th] body.is-story-shelf main :is(h1, h2, h3, h4) thai-word { display: inline-block; max-width: 100%; white-space: normal; }
 
-/* Translated shelves (scripts/i18n/stories_shelf.py). */
+/* Translated shelves. */
 body.is-story-shelf .shelf-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-body.is-story-shelf .shelf-days { display: block; font-size: .62em; line-height: 1.4; letter-spacing: 0; color: #f3dfb8; }
+body.is-story-shelf .shelf-days { display: block; font-size: .62em; line-height: 1.4; color: #f3dfb8; }
 body.is-story-shelf .shelf-more { margin-top: 3rem; }
 body.is-story-shelf .shelf-more p { position: relative; width: fit-content; max-width: 100%; margin: 1.1rem 0 0; }
 body.is-story-shelf .shelf-more .promo-link { gap: .45rem; border-radius: 1.6rem; }
 
-/* Morning. The birds land on the top board of the first case. */
+/* Morning. The birds land on the first case. */
 body.is-story-shelf {
   --face: 'Cormorant Garamond';
-  --pitch: min(73vw, 20rem);
+  --pitch: min(clamp(73vw, 15rem, 92vw), 20rem, 56vh);
   --cover: calc(var(--pitch) * .84);
   --tall: calc(var(--cover) * 4 / 3);
   --air: 34px;
@@ -44,20 +42,17 @@ body.is-story-shelf .hero h1 { max-width: none; font-size: clamp(2rem, 9.6vw, 3.
 body.is-story-shelf .hero .kicker { padding: 0; border: 0; }
 body.is-story-shelf .shelf { padding-top: .5rem; }
 body.is-story-shelf .shelf > h2 { font-size: clamp(1rem, 4.5vw, 1.8rem); font-weight: 600; line-height: 1.25; text-align: center; color: #57391f; }
-/* One line to look for a book, one to jump to a shelf. */
 body.is-story-shelf .shelf-tools { position: relative; max-width: 36rem; margin: .6rem auto 0; }
 body.is-story-shelf .shelf-search { max-width: none; }
-body.is-story-shelf .shelf-search input { min-height: 48px; padding-inline: 2.8rem 1rem; border-radius: 99px; background: #fffaf0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%237b4e24' stroke-width='2.4' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") 1rem / 22px no-repeat; }
+body.is-story-shelf .shelf-search input { min-height: 48px; padding-inline: 2.7rem .6rem; font-size: 1rem; border-radius: 99px; background: #fffaf0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%237b4e24' stroke-width='2.4' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") 1rem / 22px no-repeat; }
 [dir=rtl] body.is-story-shelf .shelf-search input { background-position-x: calc(100% - 1rem); }
 body.is-story-shelf .shelf-count { min-height: 0; margin: 0 auto; }
 body.is-story-shelf .shelf-search-label, body.is-story-shelf .shelf-tools:has(input:placeholder-shown) .shelf-count { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
 body.is-story-shelf .shelf-jump { justify-content: center; margin: .55rem 0 0; scroll-padding: 1.2rem; }
 body.is-story-shelf .shelf-jump a { font-size: .84rem; padding-inline: .75rem; gap: .4rem; }
 body.is-story-shelf .shelf-n { padding-inline-start: .4rem; }
-.shelf-flight { position: absolute; z-index: -1; bottom: 100%; inset-inline: 0; width: 100%; height: var(--flight); overflow: visible; pointer-events: none; }
-[dir=rtl] .shelf-flight { transform: scaleX(-1); }
 
-/* A case: the board with its name, the panel in the shade, the board the books stand on. */
+/* A case: its name, the panel in the shade, the board. */
 body.is-story-shelf .shelf-section { margin-top: 3rem; padding: 0; scroll-margin-top: 5rem; }
 body.is-story-shelf .shelf-jump ~ .shelf-section:not(.shelf-section ~ .shelf-section), body.is-story-shelf .shelf > h2 + .shelf-section { margin-top: calc(var(--flight) + .3rem); }
 body.is-story-shelf .shelf-section::after { content: none; }
@@ -73,24 +68,24 @@ body.is-story-shelf .shelf-head::after {
 }
 body.is-story-shelf .shelf-section .promo-grid,
 body.is-story-shelf .shelf-section .promo-card::before {
-  background: url(/media/shelf/board.webp) calc(var(--at, 0) * var(--pitch) * -1) calc(var(--base) - 18px) / calc(var(--pitch) * 5) 70px repeat-x,
-    url(/media/shelf/wall.webp) calc(var(--at, 0) * var(--pitch) * -1) 0 / calc(var(--pitch) * 8 / 3) calc(var(--base) - 17px) repeat-x;
+  background: linear-gradient(#a9713a, #6b3f1b 7px, #0000 7px) no-repeat, linear-gradient(#120500b0, #0000 74px) 0 7px no-repeat,
+    url(/media/shelf/board.webp) calc(var(--from, 0px) - var(--at, 0) * var(--pitch)) calc(var(--base) - 18px) / calc(var(--pitch) * 5) 70px repeat-x,
+    url(/media/shelf/wall.webp) calc(var(--from, 0px) - var(--at, 0) * var(--pitch)) 0 / calc(var(--pitch) * 8 / 3) calc(var(--base) - 17px) repeat-x;
 }
-body.is-story-shelf .shelf-section .promo-grid { gap: 0; margin: 0; padding: 0; isolation: isolate; align-items: start; }
+body.is-story-shelf .shelf-section .promo-grid { position: relative; gap: 0; margin: 0; padding: 0; isolation: isolate; align-items: start; }
 body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card {
   position: relative; display: flex; flex-direction: column; min-width: 0; overflow: visible; overflow-wrap: anywhere;
   border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; transition: none;
 }
 body.is-story-shelf .shelf-section .promo-card::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: var(--deep); }
-/* The foot of the book darkens the board under it. */
 body.is-story-shelf .shelf-section .promo-card::after {
   content: ''; position: absolute; z-index: -1; top: calc(var(--base) - 14px); left: calc(50% - var(--cover) * .53); width: calc(var(--cover) * 1.15); height: 28px;
   background: radial-gradient(closest-side, #140500e0, #14050080 55%, #0000);
 }
 
-/* A book: boards in cloth or leather, a groove at the spine, the uncut painting, title and lines in gold. */
+/* A book: cloth or leather, a groove at the spine, the uncut painting, title and lines in gold. */
 body.is-story-shelf .shelf-section .promo-card picture {
-  --turn: 90deg; --stuff: url(/media/shelf/linen.webp);
+  --way: 1; --turn: 90deg; --stuff: url(/media/shelf/linen.webp);
   position: relative; z-index: 1; align-self: center; box-sizing: border-box; width: var(--cover); height: var(--tall); margin: var(--air) 0 52px;
   display: flex; flex-direction: column; align-items: center; overflow: visible; pointer-events: none;
   padding: calc(var(--cover) * .1) calc(var(--cover) * .05) calc(var(--cover) * .07); padding-inline-start: calc(var(--cover) * .115);
@@ -98,24 +93,24 @@ body.is-story-shelf .shelf-section .promo-card picture {
   background: linear-gradient(105deg, #fff3d033, #0000 42%, #12050057), linear-gradient(var(--turn), #0005, #ffffff2e 2.4%, #0000 4.4%, #0000004d 6.6%, #ffffff2b 8.2%, #0000 10.5%),
     var(--stuff) 0 0 / 200px, var(--cloth);
   background-blend-mode: normal, normal, hard-light, normal;
-  box-shadow: inset 0 0 0 1px #0003, inset 0 1px #ffffff40, 4px 0 0 -3px #f7e8c2, 5px 0 0 -3px #cbb07a, 6px 0 0 -3px #f7e8c2, 7px 0 0 -3px #cbb07a, 8px 0 0 -3px #f1dfb2, 9px 0 0 -3px #b99c66, 8px 0 0 0 var(--cloth), 9px 1px #0007, 18px 12px 24px #120500c4;
+  --edge: calc(var(--way) * 1px);
+  box-shadow: inset 0 0 0 1px #0003, inset 0 1px #ffffff40, calc(4 * var(--edge)) 0 0 -3px #f7e8c2, calc(5 * var(--edge)) 0 0 -3px #cbb07a, calc(6 * var(--edge)) 0 0 -3px #f7e8c2, calc(7 * var(--edge)) 0 0 -3px #cbb07a, calc(8 * var(--edge)) 0 0 -3px #f1dfb2, calc(9 * var(--edge)) 0 0 -3px #b99c66, calc(8 * var(--edge)) 0 var(--cloth), calc(9 * var(--edge)) 1px #0007, 18px 12px 24px #120500c4;
 }
-html[dir=rtl] body.is-story-shelf .shelf-section .promo-card picture { --turn: 270deg; border-radius: 5px 2px 2px 5px; }
+html[dir=rtl] body.is-story-shelf .shelf-section .promo-card picture { --way: -1; --turn: 270deg; border-radius: 5px 2px 2px 5px; }
 body.is-story-shelf .shelf-section [data-binding=leather] picture { --stuff: url(/media/shelf/leather.webp); }
-body.is-story-shelf .shelf-section [data-binding=half] picture { background-image: linear-gradient(105deg, #fff3d033, #0000 42%, #12050057), linear-gradient(var(--turn), #0005, #ffffff2e 2.4%, #0000 4.4%, #0000004d 6.6%, #ffffff2b 8.2%, #0000 10.5%), var(--stuff), linear-gradient(var(--turn), var(--spine) 19%, #0006 19%, #0000 20.5%); }
+body.is-story-shelf .shelf-section [data-binding=half] picture { background-image: linear-gradient(105deg, #fff3d033, #0000 42%, #12050057), linear-gradient(var(--turn), #0005, #ffffff2e 2.4%, #0000 4.4%, #0000004d 6.6%, #ffffff2b 8.2%, #0000 10.5%), var(--stuff), linear-gradient(var(--turn), var(--spine) 10.6%, #0006 10.7%, #0000 12.5%); }
 body.is-story-shelf .promo-card picture::before {
   content: ''; position: absolute; inset: 3.4% 3.6%; inset-inline-start: 11.5%; border: 1px solid var(--gold); outline: 1px solid var(--gold); outline-offset: 2px; border-radius: 1px; opacity: .72;
 }
 body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card picture img {
-  position: relative; flex: none; box-sizing: border-box; width: min(100% - 14px, var(--cover) * .84 * var(--r, 1.5)); height: auto; aspect-ratio: auto; object-fit: contain;
-  border: 1px solid #0006; border-radius: 1px; box-shadow: 0 0 0 2px var(--gold), 0 -1px 2px 3px #0005, 0 1px 1px 3px #ffffff30; transform: none; transition: none;
+  position: relative; flex: none; box-sizing: border-box; width: min(100% - 14px, var(--cover) * .84 * var(--r, 1.5)); height: auto; aspect-ratio: auto var(--r, 1.5); object-fit: contain;
+  border: 1px solid #0006; border-radius: var(--arch, 1px); box-shadow: 0 0 0 2px var(--gold), 0 -1px 2px 3px #0005, 0 1px 1px 3px #ffffff30; transform: none; transition: none;
 }
 body.is-story-shelf .promo-card picture[data-title]::after {
   content: attr(data-title); position: relative; flex: 1; display: grid; place-content: center; padding: .25em .4em 0; text-align: center; text-wrap: balance;
-  font: 700 calc(var(--cover) * var(--type, .11))/1.02 var(--face), Georgia, serif; color: var(--gold); text-shadow: 0 -1px #0007, 0 1px #ffffff2e;
+  font: 700 calc(var(--cover) * var(--type, .11))/var(--lead, 1.02) var(--face), Georgia, serif; color: var(--gold); text-shadow: 0 -1px #0007, 0 1px #ffffff2e;
 }
 
-/* The words under a book. */
 body.is-story-shelf .shelf-section .promo-body { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; min-width: 0; padding: 1rem .8rem 1.4rem; gap: .35rem; text-align: center; }
 body.is-story-shelf main .shelf-section .promo-kicker { position: static; padding: 0; background: none; box-shadow: none; }
 body.is-story-shelf main :is(#_, .shelf-section) .promo-card .promo-body h4 { font-family: var(--face), Georgia, serif; font-size: clamp(1.4rem, 1.7vw, 1.6rem); }
@@ -131,21 +126,29 @@ body.is-story-shelf .promo-card:nth-child(5n+2) { --at: 1; }
 body.is-story-shelf .promo-card:nth-child(5n+3) { --at: 2; }
 body.is-story-shelf .promo-card:nth-child(5n+4) { --at: 3; }
 body.is-story-shelf .promo-card:nth-child(5n) { --at: 4; }
-@media (max-width: 1000px) {
-  body.is-story-shelf :is(.shelf-head, .shelf-section .promo-grid) { margin-inline: calc(50% - 50vw); }
-  body.is-story-shelf .shelf-head { border-radius: 0; }
-  body.is-story-shelf .shelf-section .promo-grid { display: flex; padding-inline: calc((100vw - var(--pitch)) / 2); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0; scrollbar-width: none; overscroll-behavior-x: contain; }
+@media screen and (max-width: 1000px) {
+  body.is-story-shelf { --pad: calc(50vw - var(--pitch) / 2); }
+  body.is-story-shelf :is(.shelf-head, .shelf-section .promo-grid) { margin-inline: calc(50% - 50vw); border-radius: 0; }
+  body.is-story-shelf .shelf-section .promo-grid { display: flex; padding-inline: var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0; scrollbar-width: none; overscroll-behavior-x: contain; }
   body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card { flex: 0 0 var(--pitch); scroll-snap-align: center; }
+  body.is-story-shelf .shelf-section .promo-card:first-child::before { --from: var(--pad); inset-inline-start: calc(var(--pad) * -1); }
+  body.is-story-shelf .shelf-section .promo-card:last-child::before { inset-inline-end: calc(var(--pad) * -1); }
 }
+@media (min-width: 701px) and (max-width: 1000px) { body.is-story-shelf { --pad: 1.6rem; } }
 @media (max-width: 700px) {
   body.is-story-shelf .shelf-jump { justify-content: start; margin-inline: calc(50% - 50vw); padding-inline: 1.2rem; }
 }
-@media (min-width: 1001px) {
-  body.is-story-shelf, body.is-story-shelf .shelf-section { --pitch: calc(min(1180px, 100vw - 2.4rem) / var(--row, 5)); --cover: calc(var(--pitch) * .84); --tall: calc(var(--cover) * 4 / 3); --base: calc(var(--air) + var(--tall)); --deep: calc(var(--base) + 52px); }
-  body.is-story-shelf .shelf-section .promo-grid { grid-template-columns: repeat(var(--row, 5), minmax(0, 1fr)); overflow-x: clip; }
-  body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card { grid-column: auto; }
+/* A row that is swiped would lose its books on paper. */
+@media print { body.is-story-shelf .shelf-section { --pitch: 30vw; } body.is-story-shelf .shelf-section .promo-grid { display: flex; flex-wrap: wrap; overflow: visible; } body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card { flex: 0 0 var(--pitch); break-inside: avoid; } }
+@media screen and (min-width: 1001px) {
+  body.is-story-shelf .shelf-section { --pitch: calc((min(1180px, 100vw - 2.4rem) - 30px) / var(--row, 5)); --cover: calc(var(--pitch) * .82); --tall: calc(var(--cover) * 4 / 3); --base: calc(var(--air) + var(--tall)); --deep: calc(var(--base) + 52px); }
   body.is-story-shelf :is(#shelf-lebanon, #shelf-jesus, #shelf-modern) { --row: 4; }
+  body.is-story-shelf .shelf-head { margin-inline: -9px; }
+  body.is-story-shelf .shelf-head::after { inset-inline: 9px; }
+  body.is-story-shelf .shelf-section .promo-grid { grid-template-columns: repeat(var(--row, 5), minmax(0, 1fr)); padding-inline: 15px; overflow-x: clip; border-bottom: 18px solid #7c4a22; border-image: url(/media/shelf/board.webp) 0 0 44 / 0 0 18px repeat; }
+  body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card { grid-column: auto; }
   body.is-story-shelf main #shelf-lebanon .promo-grid .promo-card:first-child { grid-column: span 2; }
+  body.is-story-shelf .shelf-section .promo-grid::before, body.is-story-shelf .shelf-section .promo-grid::after { content: ''; position: absolute; z-index: 7; inset: 0 auto 0 0; width: 15px; background: linear-gradient(90deg, #ffe3b059, #0000 30% 62%, #12050099), url(/media/shelf/wall.webp) -14px 0 / 900px; box-shadow: 0 0 9px #120500a6; }
+  body.is-story-shelf .shelf-section .promo-grid::after { inset: 0 0 0 auto; }
 }
-@view-transition { navigation: auto; }
 @media (scripting: enabled) { body.is-story-shelf { --sc-scene: shelf; } }

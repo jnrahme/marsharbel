@@ -22,6 +22,31 @@
   const smooth = v => (v = clamp(v)) * v * (3 - 2 * v);
   const rtl = document.dir === 'rtl', way = rtl ? -1 : 1;
 
+  const style = document.createElement('style');
+  style.textContent = `
+@view-transition{navigation:auto}
+.shelf-flight{position:absolute;z-index:-1;bottom:100%;left:0;width:100%;height:var(--flight);overflow:visible;pointer-events:none}
+[dir=rtl] .shelf-flight{transform:scaleX(-1)}
+.is-real>picture{will-change:transform;transform-origin:0 0;box-shadow:inset 0 0 0 1px #0003,inset 0 1px #ffffff40!important}
+.book-part{position:absolute;display:block;z-index:1;pointer-events:none;transform-origin:0 0}
+.promo-card.promo-card.promo-card.is-real>picture{z-index:3}
+.book-spill{z-index:0;opacity:0;transform-origin:50% 50%;background:radial-gradient(46% 7% at 46% 98%,#ffe3a2d9,#ffc46a00),radial-gradient(closest-side,#ffd27fe6,#ffad4a7a 38%,#ff9a3026 70%,#ff932800)}
+.book-foot{z-index:0;background:radial-gradient(50% 50%,#0d0300cc,#0d030066 50%,#0d030000)}
+.book-back{border-radius:2px 5px 5px 2px;background:linear-gradient(90deg,#0000 60%,#0006),var(--cloth);box-shadow:14px 10px 24px #120500b8}
+.book-spine{background:linear-gradient(90deg,#0009,#fff1 38%,#0000 60%,#0007),var(--stuff,url(/media/shelf/linen.webp)) 0 0/200px,var(--spine,var(--cloth));background-blend-mode:normal,hard-light,normal}
+.book-fore{background:linear-gradient(90deg,#5a340f80,#0000 22%,#0000 70%,#3a1f0899),linear-gradient(#5a340f66,#0000 6% 94%,#5a340f99),repeating-linear-gradient(90deg,#fbf0d0 0 1px,#dcc290 1px 2px,#f1e0b4 2px 3px)}
+.book-top{background:linear-gradient(#0000,#3a1f0880),repeating-linear-gradient(#f8ebc8 0 1px,#d2b67e 1px 2px)}
+.book-page,.book-lit,.book-leaf{clip-path:inset(3.5px 4px 3.5px 6%)}
+.book-page,.book-lit,.book-leaf,.book-bloom,.book-spill{visibility:hidden}
+.book-page,.book-leaf{background:linear-gradient(90deg,#8a5a26 6%,#d9b478 10%,#0000 26%,#0000 84%,#b98a4a66),url(/media/shelf/leather.webp) 0 0/150px,#f7ead0;background-blend-mode:normal,soft-light,normal}
+.book-lit{background:radial-gradient(105% 80% at 6% 48%,#fffdf2,#ffefb8e6 40%,#ffd77a99 68%,#ffb84d33 90%,#ffb84d00)}
+.book-rim{z-index:4;background:linear-gradient(90deg,var(--cloth) 45%,#ffd98c)}
+.book-joint{z-index:5;clip-path:inset(0 92.4% 0 0);background:linear-gradient(90deg,#0006,#ffffff38 32%,#0000 58%,#0007 88%,#fff3) 0/7.6% 100% no-repeat,url(/media/shelf/linen.webp) 0 0/200px,var(--spine,var(--cloth));background-blend-mode:normal,hard-light,normal;border-radius:2px}
+.book-bloom{z-index:6;opacity:0;transform-origin:50% 50%;background:radial-gradient(closest-side,#ffe7a8b8,#ffc65c45 50%,#ffb03c00)}
+.is-open>.book-part{visibility:visible}
+[data-binding=leather]{--stuff:url(/media/shelf/leather.webp)}`;
+  document.head.append(style);
+
   /* ---------- the morning over the first case ---------- */
   function svg(parent, name, attrs) {
     const el = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -98,7 +123,7 @@
       return part;
     });
     book.card.classList.add('is-real');
-    book.last = '';
+    book.last = ''; book.ajar = false;
   }
   function undress(book) {
     book.parts?.forEach(part => part.remove());
@@ -106,7 +131,7 @@
     book.open = book.speed = 0;
     book.held = book.over = book.leaving = false;
     book.cover.style.transform = '';
-    book.card.classList.remove('is-real');
+    book.card.classList.remove('is-real', 'is-open');
   }
   // Everything is measured from the upper left corner of the closed cover, in points of the screen.
   function pose(book) {
@@ -126,16 +151,17 @@
     spine.style.transform = `${eye}translateX(${w - edge}px) rotateY(90deg)`;
     fore.style.transform = `${eye}translate3d(${rtl ? 4 : w - 4}px,3.5px,0) rotateY(90deg)`;
     top.style.transform = `${eye}translateY(3.5px) rotateX(-90deg)`;
+    // What lies between the boards is hidden while they are closed.
+    const ajar = open > .4, shine = smooth(open / 30);
+    if (ajar !== book.ajar) book.card.classList.toggle('is-open', book.ajar = ajar);
+    if (!ajar) return true;
     page.style.transform = `${eye}translateZ(${-board}px)`;
     leaf.style.transform = turn(open * .16, -board + .4);
     leaf2.style.transform = lit.style.transform = turn(open * .4, -board + .8); // The light lies on the first leaf.
-    const shine = smooth(open / 30);
-    lit.style.opacity = shine;
-    spill.style.opacity = shine;
+    lit.style.opacity = spill.style.opacity = shine;
     bloom.style.opacity = shine * .8;
     spill.style.transform = `translateX(${way * w * .5}px) scale(${.8 + shine * .6},${.9 + shine * .3})`;
     bloom.style.transform = `translateX(${way * w * (Math.cos(open / 57.3) - .32)}px) scale(.5,1)`;
-    book.card.classList.toggle('is-open', open > .4);
     return true;
   }
 
@@ -155,7 +181,8 @@
     const place = (height - middle) / middle;                  // 1: at the lower edge of the window, -1: at the upper one
     let ask;
     if (row.swipe) {
-      const aside = center / box.width;
+      // Where the eye rests: on the first book at the beginning of a row, on the last one at its end.
+      const aside = (center - row.focus) / box.width;
       book.yaw = -clamp(aside, -1.5, 1.5) * 20 - way * 8;
       ask = 32 * smooth(1.16 - Math.abs(place) * 1.25) * smooth(1.12 - Math.abs(aside) * 1.75);
     } else {
@@ -185,6 +212,10 @@
       more = age < FLIGHT;
     }
     const boxes = [...near].map(book => [book, book.card.getBoundingClientRect()]);
+    for (const row of rows) if (row.swipe) {
+      const far = row.grid.scrollWidth - row.grid.clientWidth, side = row.grid.clientWidth / 2 - row.side;
+      row.focus = way * side * (far > 0 ? 2 * Math.abs(row.grid.scrollLeft) / far - 1 : -1);
+    }
     for (const [book, box] of boxes) {
       const target = goal(book, box, now);
       // A spring: soft at the beginning, soft at the end, at rest after about 300 ms.
@@ -213,13 +244,14 @@
       else { near.delete(book); undress(book); }
     }
     wake();
-  }, { rootMargin: '18% 35%' });
-  shelf.querySelectorAll('.shelf-section .promo-grid').forEach(grid => {
-    const row = { grid };
+  }, { rootMargin: '15% 20%' });
+  const rows = [...shelf.querySelectorAll('.shelf-section .promo-grid')].map(grid => ({ grid, focus: 0 }));
+  rows.forEach(row => {
+    const { grid } = row;
     grid.querySelectorAll('.promo-card').forEach(card => {
       const cover = card.querySelector('picture'), link = card.querySelector('.promo-link');
       const book = { id: books.size, row, card, cover, link, image: cover.querySelector('img'), open: 0, speed: 0, yaw: 0, ex: 0, ey: 0 };
-      books.set(card, book);
+      books.set(card, card.book = book);
       const free = () => { book.finger = 0; book.held = false; wake(); };
       card.addEventListener('pointerdown', e => {
         if (e.button) return;
@@ -251,7 +283,9 @@
     fly(still() ? 1 : age / FLIGHT);
     for (const book of books.values()) {
       const { row } = book;
-      row.swipe = getComputedStyle(row.grid).display === 'flex';
+      const style = getComputedStyle(row.grid);
+      row.swipe = style.display === 'flex';
+      row.side = parseFloat(style.paddingInlineStart) + book.card.offsetWidth / 2;
       row.columns = row.swipe ? 1 : Math.max(1, Math.round(row.grid.clientWidth / book.card.offsetWidth));
       book.column = Math.round((rtl ? row.grid.clientWidth - book.card.offsetLeft - book.card.offsetWidth : book.card.offsetLeft) / Math.max(1, book.card.offsetWidth));
     }
@@ -279,26 +313,6 @@
   addEventListener('pageshow', sync);
   motion.addEventListener('change', sync);
   print.addEventListener('change', sync);
-  const style = document.createElement('style');
-  style.textContent = `
-.is-real>picture{will-change:transform;transform-origin:0 0;box-shadow:inset 0 0 0 1px #0003,inset 0 1px #ffffff40!important}
-.book-part{position:absolute;display:block;z-index:1;pointer-events:none;transform-origin:0 0}
-.promo-card.promo-card.promo-card.is-real>picture{z-index:3}
-.book-spill{z-index:0;opacity:0;transform-origin:50% 50%;background:radial-gradient(46% 7% at 46% 98%,#ffe3a2d9,#ffc46a00),radial-gradient(closest-side,#ffd27fe6,#ffad4a7a 38%,#ff9a3026 70%,#ff932800)}
-.book-foot{z-index:0;background:radial-gradient(50% 50%,#0d0300cc,#0d030066 50%,#0d030000)}
-.book-back{border-radius:2px 5px 5px 2px;background:linear-gradient(90deg,#0000 60%,#0006),var(--cloth);box-shadow:14px 10px 24px #120500b8}
-.book-spine{background:linear-gradient(90deg,#0009,#fff1 38%,#0000 60%,#0007),var(--stuff,url(/media/shelf/linen.webp)) 0 0/200px,var(--spine,var(--cloth));background-blend-mode:normal,hard-light,normal}
-.book-fore{background:linear-gradient(90deg,#5a340f80,#0000 22%,#0000 70%,#3a1f0899),linear-gradient(#5a340f66,#0000 6% 94%,#5a340f99),repeating-linear-gradient(90deg,#fbf0d0 0 1px,#dcc290 1px 2px,#f1e0b4 2px 3px)}
-.book-top{background:linear-gradient(#0000,#3a1f0880),repeating-linear-gradient(#f8ebc8 0 1px,#d2b67e 1px 2px)}
-.book-page,.book-lit,.book-leaf{clip-path:inset(3.5px 4px 3.5px 6%);visibility:hidden}
-.book-page,.book-leaf{background:linear-gradient(90deg,#8a5a26 6%,#d9b478 10%,#0000 26%,#0000 84%,#b98a4a66),url(/media/shelf/leather.webp) 0 0/150px,#f7ead0;background-blend-mode:normal,soft-light,normal}
-.book-lit{background:radial-gradient(105% 80% at 6% 48%,#fffdf2,#ffefb8e6 40%,#ffd77a99 68%,#ffb84d33 90%,#ffb84d00)}
-.book-rim{z-index:4;background:linear-gradient(90deg,var(--cloth) 45%,#ffd98c)}
-.book-joint{z-index:5;clip-path:inset(0 92.4% 0 0);background:linear-gradient(90deg,#0006,#ffffff38 32%,#0000 58%,#0007 88%,#fff3) 0/7.6% 100% no-repeat,url(/media/shelf/linen.webp) 0 0/200px,var(--spine,var(--cloth));background-blend-mode:normal,hard-light,normal;border-radius:2px}
-.book-bloom{z-index:6;opacity:0;visibility:hidden;transform-origin:50% 50%;background:radial-gradient(closest-side,#ffe7a8b8,#ffc65c45 50%,#ffb03c00)}
-.is-open>:is(.book-page,.book-lit,.book-leaf,.book-bloom){visibility:visible}
-[data-binding=leather]{--stuff:url(/media/shelf/leather.webp)}`;
-  document.head.append(style);
   size();
   sync();
 })();
