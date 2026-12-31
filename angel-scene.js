@@ -68,7 +68,7 @@ void place(vec2 t){
   vec2 p=uFit.xy+t*uFit.zw,r=p,e=vec2(.0016,0.),X=vec2(dFdx(p.x),0.),Y=vec2(0.,dFdy(p.y)),d=vec2((p.x-uHeart.x)*uShape.x,p.y-uHeart.y),z=p-vec2(uHeart.x+.05,uForm.w);
   bool tall=uShape.x<1.;float born=rise(44.,14.,uFit.z),below=max(0.,p.y-1.),breath=.5+.5*sin(uT*.55),swell=(.78+.44*breath)*uGlow,beam=0.;
   vec3 k=textureGrad(uKinds,p,X,Y).rgb,w=vec3(0.),warm=vec3(1.,.965,.90),c=textureGrad(uBelow,p,X,Y).rgb;float foot=min(1.,(k.r+k.g)*1.6)*step(0.,p.x)*born;
-  if(p.y>.97){vec2 g=vec2(1.-p.x,p.y-(tall?.235:.05));g.y=min(g.y,2.-g.y);c=mix(c,textureGrad(uBelow,g,X,Y).rgb,rise(.972,.996,p.y));}c*=c;
+  if(p.y>.97){vec2 g=vec2(1.-p.x,p.y-(tall?.235:.05));g.y=min(g.y,2.-g.y);c=mix(c,textureGrad(uBelow,g,X,Y).rgb,rise(.972,.996,p.y));}c*=c*max(step(0.,min(p.x,p.y)),k.b);
   if(uGlow>0.){ // a little light out of everything; from afar nobody could see it
     float glow=textureLod(uKinds,p-vec2(0.,.012),5.2).r*.55+textureLod(uKinds,p-vec2(0.,.03),6.4).r*.75,by=min(1.,glow*1.5+.12),plane=1./max(p.y-uForm.z,.012),wave=length(vec2((p.x-uHeart.x)*uShape.x*1.4,.0)*plane+vec2(0.,plane-1./(uForm.w-uForm.z))*.12),ring=fract(wave*.16-uT*.045)-.5;ring=exp(-25.*ring*ring);
     w=textureGrad(uBeams,p,X,Y).rgb;w*=w;beam=w.r*stream(d)*swell;
