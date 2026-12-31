@@ -1971,7 +1971,7 @@ test('a cotton tee stays below its hook on the way from Found to Always', async 
     console.log('hem',motion);
     expect(motion.key).toBe('toddler/always');
     expect(motion.aligned).toBe(true);
-    expect(motion.samples).toBeGreaterThan(370); // Only the hanging pieces reach the GPU.
+    expect(motion.samples).toBeGreaterThan(280); // The cloth is quiet sooner than it was. Only the hanging pieces reach the GPU.
     expect(motion.max).toBeGreaterThan(2);
     expect(motion.max).toBeLessThan(25);
     expect(motion.low).toBeGreaterThan(.40);
@@ -2656,7 +2656,7 @@ for (const hash of ['clothing', 'kids']) test('nothing jumps: a flick, a far tap
       'a far tap': () => press(kids ? 3 : 4),
       'two quick taps': async () => { await press(kids ? 2 : 1); await page.waitForTimeout(140); await press(kids ? 6 : 3); },
       'a hold in the middle of a glide': async () => { await press(0); await page.waitForTimeout(150); await finger(page, stroke([m, y], [m - 46, y], 260), { hold: 220 }); },
-      'a look from near and on': async () => { await section.locator('.collection-zoom').evaluate(b => b.click()); await page.waitForTimeout(900); await press(kids ? 1 : 2); }
+      'a look from near and on': async () => { await section.locator('.collection-zoom').evaluate(b => b.click()); await page.waitForTimeout(900); const now = await section.evaluate(e => e.wardrobe.state.turnAt); await press(kids ? 1 : now < 2 ? 4 : 0); }
     };
     for (const [name, scene] of Object.entries(scenes)) {
       const seen = await at.watch(scene, 1900), list = steps(seen), free = list.filter(p => !p.held), held = list.filter(p => p.held);

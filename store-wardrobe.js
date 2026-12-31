@@ -578,7 +578,7 @@ void main(){
       g.visible = soft ? ease(end, end - soft, abs(X)) : abs(X) < end ? 1 : 0;
       g.hz = garden ? 0 : -.165 * edge;
       g.hx = X * (cam.z - g.hz) / F;
-      g.scale = g.fit * (1 - .2 * edge);
+      g.scale = g.fit * (1 - .25 * edge);
       g.yaw = g.spin + .51 * sin(PI * g.swap) ** 2 * (1 - edge) - (garden ? .12 : .3) * sign(d) * edge;
       if (!garden) return;
       // Use the chord between the actual two bites of the pegs, even on the reverse.
@@ -891,7 +891,6 @@ void main(){
     const n = garden ? designs.length : kinds.length, track = document.createElement('div');
     let at = 0, shownAt = 0, speed = 0, lifted = 0, goal = 0, soft = 0, hand = null, run = 0, pace = 150, named = 0, leads = false, moved = false, refit = false, busy = false, drawn = false, patience = 0;
     track.className = 'collection-track'; track.tabIndex = -1; track.setAttribute('aria-hidden', 'true');
-    track.style.cssText = 'position:absolute;inset:0;visibility:hidden;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent';
     const wrap = i => (i % n + n) % n, held = i => garden ? i : clamp(i, 0, n - 1), moving = () => hand || at !== goal;
     const glide = to => { goal = held(to); run = soft = 0; begin(); };
     const begin = () => { busy = true; api.wake(.3); };
