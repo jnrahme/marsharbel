@@ -67,6 +67,7 @@ class Menu(unittest.TestCase):
             at = lambda a: re.sub(r'^(?:(?:\.\./)+|\./)', '/', a['href'])
             self.assertEqual([at(a) for a in links[:2]], [say['to-library'], say['to-angels']], name)
             self.assertTrue(at(links[2]).endswith('#find-a-prayer'), name)
+            self.assertTrue(clean(words_in(links[0])).startswith(clean(say['library'])), f'{name}: one place, one name')
             self.assertTrue(clean(words_in(links[1])).startswith(clean(say['angels'])), name)
             self.assertEqual([a.get('hreflang') for a in links[:2]], [None if lang == 'en' or say['to-library'] != ways.LIBRARY else links[0].get('hreflang'), 'en' if say['angels in English'] else None], name)
             if say['angels in English']:
