@@ -27,6 +27,10 @@ The owner could not find his own pages. Since December 30, 2026 the library of p
 - The canvas never takes a tap (`pointer-events: none`).
 - How the pictures were made: `tools/ways` of the working folder, from `prayer-scene.js` and from the approved pictures of the angel page. Rights: `docs/seo/photo-rights-registry.md`.
 
+## The door of the libraries
+
+It lies, and his foot stands beside the name (`media/ways/angel-wide.*`). On a phone it is low, 130 to 190 px: the mountain keeps its rule that the first prayer of the finder ends within two windows (`tests/prayer-mountain.spec.js`, and with the windows that real phones leave `tests/ways.spec.js`). For that the finder is compact on every phone, up to 480 px (`prayer-valley.css`). In windows lower than 650 px the door is one line with his foot at its end, and lower than 700 px while the verse of the mountain is open (`[data-well]`), which takes some of the room. Both forms count with the small height of the window (`svh`), so nothing changes when the bars of a browser come and go. Under the mountain, in windows lower than 540 px, there is no room for it: there the list of the finder and the menu lead to the angels.
+
 ## A third door
 
 The section wraps, so a third `<a class="way-door">` finds its place by itself: below on a phone, beside the others on a wide window. It needs a line in `order.txt`, `src/pages/index.html` and `partials/primary-navigation.html`, a name in `SCENES` of `nav.js` with its picture in `media/menu/`, and its words in `ways.words()`. Without an entry in `KINDS` of `ways-scene.js` it stays a still picture.

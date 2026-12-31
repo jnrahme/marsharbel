@@ -92,22 +92,22 @@ def way_back(say, lang):
     return f'\n      <a class="way-back" href=".{LIBRARY}">{name}</a>' if lang == 'en' else f'\n<a class="way-back" href="{say["to-library"]}">{name}</a>'
 
 
-def _door(place, address, title, arrow, tongue='', wide=''):
+def _door(place, address, title, arrow, tongue=''):
     """One door: the whole picture is the link. The picture has no words of its own."""
-    return (f'<a class="way-door" href="{address}"{tongue}><div class="way-view"><picture>{wide}'
-            f'<source sizes="{"92vw" if wide else "(min-width: 600px) 20rem, 46vw"}" srcset="/media/ways/{place}-480.avif 480w, /media/ways/{place}-752.avif 752w" type="image/avif"/>'
-            f'<img alt="" decoding="async" height="1368" loading="lazy" src="/media/ways/{place}-752.webp" width="752"/></picture></div>'
+    picture = (f'<source srcset="/media/ways/{place}.avif" type="image/avif"/><img alt="" decoding="async" height="689" loading="lazy" src="/media/ways/{place}.webp" width="1600"/>' if place == 'angel-wide' else
+               f'<source sizes="(min-width: 600px) 20rem, 46vw" srcset="/media/ways/{place}-480.avif 480w, /media/ways/{place}-752.avif 752w" type="image/avif"/>'
+               f'<img alt="" decoding="async" height="1368" loading="lazy" src="/media/ways/{place}-752.webp" width="752"/>')
+    return (f'<a class="way-door" href="{address}"{tongue}><div class="way-view"><picture>{picture}</picture></div>'
             f'<div class="way-words"><div class="way-name">{title}</div><span aria-hidden="true" class="way-go">{arrow}</span></div></a>')
 
 
 def door(say):
-    """The door to the angels under the entrance of a page of prayers."""
+    """The door to the angels under the entrance of a page of prayers. It lies, his foot beside the name."""
     name = escape(say['angels'], quote=False)
     title, tongue = f'<h2>{name}</h2>', ''
     if say['angels in English']:
         title, tongue = f'<h2 dir="ltr" lang="en">{name}</h2> <span class="way-note">{escape(say["note"])}</span>', ' hreflang="en"'  # A class of its own: the signs of english_links.py come off by themselves.
-    wide = '<source media="(min-width: 600px)" srcset="/media/ways/angel-wide.avif" type="image/avif"/>'
-    return f'<section class="way-near">{_door("angel", say["to-angels"], title, say["arrow"], tongue, wide)}</section>\n'
+    return f'<section class="way-near">{_door("angel-wide", say["to-angels"], title, say["arrow"], tongue)}</section>\n'
 
 
 def both(say):

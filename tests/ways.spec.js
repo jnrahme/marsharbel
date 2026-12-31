@@ -192,6 +192,70 @@ test('the angel stands directly under the mountain and before the finder, and un
   }
 });
 
+// How far down the first prayer may begin is asked in prayer-mountain.spec.js (two windows).
+test('the door of the library lies: low on a phone, the whole foot beside the name, and nothing of it runs into its neighbours', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'sizes are set inside the test');
+  for (const path of ['/prayer-library', '/ar/prayer-library', '/ru/molitvy', '/fr/prieres']) {
+    for (const [width, height] of [[320, 568], [375, 548], [360, 640], [390, 664], [390, 844], [430, 932], [820, 1180]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(path, { waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready);
+      const at = await page.evaluate(() => {
+        const box = e => e.getBoundingClientRect(), near = document.querySelector('.way-near'), door = near.firstElementChild, name = box(door.querySelector('.way-name')), go = box(door.querySelector('.way-go')), d = box(door);
+        return { width: d.width, height: d.height, inside: name.top >= d.top && name.bottom <= d.bottom && go.bottom <= d.bottom + 1, clear: go.height < 1 || go.top >= name.bottom - 1 || go.left >= name.right - 1 || go.right <= name.left + 1, above: d.top - box(near.previousElementSibling).bottom, below: box(near.nextElementSibling).top - d.bottom };
+      });
+      const where = `${path} ${width}x${height}`;
+      expect(at.height, where).toBeGreaterThanOrEqual(height < 650 ? 56 : 132);
+      // On the page of the mountain the finder waits below; elsewhere a long note may take one more line.
+      expect(at.height, where).toBeLessThan(width >= 600 ? height * .4 : path === '/prayer-library' ? Math.min(200, height * .24) : 200);
+      expect(at.width, where).toBeGreaterThan(at.height * 1.7);
+      expect(at.inside && at.clear, `${where}: name and arrow stand in it, side by side or one below the other`).toBe(true);
+      expect(Math.min(at.above, at.below), `${where}: its gold rim is 7 px wide`).toBeGreaterThanOrEqual(7);
+    }
+  }
+  // In a window that is too low for it, the list of the finder still leads to the angels.
+  await page.setViewportSize({ width: 360, height: 512 });
+  await page.goto('/prayer-library', { waitUntil: 'load' });
+  await expect(page.locator('.way-near')).toBeHidden();
+  await expect(page.locator('#prayer-finder-grid a[href$="angel-prayers"]')).toBeVisible();
+});
+
+// prayer-mountain.spec.js asks the same in round numbers. These are the windows that Safari and Chrome really leave on a phone while their bars are there.
+test('on every phone the first prayer ends within two windows, also when the verse of the mountain is open', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'sizes are set inside the test');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/prayer-library', { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [[360, 640], [360, 654], [375, 553], [375, 629], [390, 664], [393, 659], [402, 681], [412, 783], [428, 745], [430, 739], [440, 763]]) {
+    await page.setViewportSize({ width, height });
+    for (const open of [false, true]) {
+      await page.evaluate(open => {
+        scrollTo({ top: 0, behavior: 'instant' });
+        if (open) sessionStorage.setItem('scPrayerWell', JSON.stringify({ date: new Date().toDateString(), page: '/saint-charbel-prayer-for-anxiety', seen: true }));
+        else sessionStorage.removeItem('scPrayerWell');
+        document.dispatchEvent(new Event('visibilitychange'));
+      }, open);
+      const where = `${width}x${height}, verse ${open ? 'open' : 'closed'}`;
+      await expect(page.locator('.pv-verse'), where).toBeVisible({ visible: open });
+      await expect(page.locator('.way-near > .way-door'), where).toBeVisible();
+      expect(await page.locator('.prayer-finder-card h3 a').first().evaluate(e => e.getBoundingClientRect().bottom / innerHeight), where).toBeLessThanOrEqual(2);
+    }
+  }
+});
+
+test('on the page of the daily prayer both doors stand side by side as arches', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'sizes are set inside the test');
+  await page.goto('/daily-prayer', { waitUntil: 'load' });
+  for (const [width, height] of [[320, 568], [390, 664], [390, 844], [430, 932], [820, 1180], [1366, 768]]) {
+    await page.setViewportSize({ width, height });
+    const [a, b] = await page.locator('.way-both > .way-door').evaluateAll(all => all.map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }));
+    expect([a[1], a[2], a[3]], `${width}`).toEqual([b[1], b[2], b[3]]);
+    expect(b[0], `${width}`).toBeGreaterThan(a[0] + a[2]);
+    expect(a[3] / a[2], `${width}: an arch, no slit`).toBeGreaterThan(1.3);
+    expect(a[3] / a[2], `${width}: an arch, no slit`).toBeLessThan(1.7);
+  }
+});
+
 test('every prayer of the mountain has its way back on the first screen', async ({ page }, info) => {
   await page.goto('/prayer-library', { waitUntil: 'load' });
   const caves = await page.locator('.pv-cave').evaluateAll(all => all.map(a => a.pathname));
@@ -210,18 +274,20 @@ test('every prayer of the mountain has its way back on the first screen', async 
 test('every name can be read on its picture, and enlarged letters stay inside', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'sizes are set inside the test');
   const light = rgb => rgb.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
-  // The brightest colour behind the letters.
-  const brightest = async shot => page.evaluate(async bytes => {
+  // The brightest colour behind the lines of letters. The box around them may be larger and touch the rim of the door.
+  const brightest = async (shot, lines) => page.evaluate(async ([bytes, lines]) => {
     const map = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type: 'image/png' })), canvas = new OffscreenCanvas(map.width, map.height), pen = canvas.getContext('2d');
     pen.drawImage(map, 0, 0);
-    const data = pen.getImageData(0, 0, map.width, map.height).data;
     let most = [0, 0, 0];
-    for (let i = 0; i < data.length; i += 4) if (data[i] * 2 + data[i + 1] * 7 + data[i + 2] > most[0] * 2 + most[1] * 7 + most[2]) most = [data[i], data[i + 1], data[i + 2]];
+    for (const [left, top, width, height] of lines) {
+      const data = pen.getImageData(Math.floor(left * map.width), Math.floor(top * map.height), Math.max(1, Math.ceil(width * map.width)), Math.max(1, Math.ceil(height * map.height))).data;
+      for (let i = 0; i < data.length; i += 4) if (data[i] * 2 + data[i + 1] * 7 + data[i + 2] > most[0] * 2 + most[1] * 7 + most[2]) most = [data[i], data[i + 1], data[i + 2]];
+    }
     return most;
-  }, [...shot]);
+  }, [[...shot], lines]);
   for (const [path, part] of [['/', doors], ['/de/', doors], ['/prayer-library', '.way-near > .way-door'], ['/ar/prayer-library', '.way-near > .way-door'], ['/daily-prayer', '.way-near > .way-door']]) {
-    for (const [width, letters] of [[390, 100], [320, 200], [1366, 100]]) {
-      await page.setViewportSize({ width, height: 844 });
+    for (const [width, letters, height = 844] of [[390, 100], [320, 200], [375, 100, 548], [360, 150, 640], [820, 200], [1366, 100]]) {
+      await page.setViewportSize({ width, height });
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(path, { waitUntil: 'load' });
       await page.evaluate(size => { document.documentElement.style.setProperty('font-size', `${size}%`, 'important'); return document.fonts.ready; }, letters);
@@ -235,7 +301,9 @@ test('every name can be read on its picture, and enlarged letters stay inside', 
           const [ink, size] = await text.evaluate(el => { const s = getComputedStyle(el), found = [s.color.match(/\d+/g).slice(0, 3).map(Number), parseFloat(s.fontSize)]; el.style.setProperty('color', 'transparent', 'important'); el.style.setProperty('text-shadow', 'none', 'important'); return found; });
           await text.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' })); // Away from the bar at the top.
           await page.waitForTimeout(150);
-          const behind = await brightest(await text.screenshot());
+          const lines = await text.evaluate(el => { const box = el.getBoundingClientRect(), area = document.createRange(); area.selectNodeContents(el); return [...area.getClientRects()].filter(r => r.width > 1).map(r => { const left = Math.max(r.left, box.left), top = Math.max(r.top, box.top); return [(left - box.left) / box.width, (top - box.top) / box.height, (Math.min(r.right, box.right) - left) / box.width, (Math.min(r.bottom, box.bottom) - top) / box.height]; }); });
+          expect(lines.length, path).toBeGreaterThan(0);
+          const behind = await brightest(await text.screenshot(), lines);
           expect((light(ink) + .05) / (light(behind) + .05), `${path} ${width} ${letters}% ${size}px`).toBeGreaterThanOrEqual(size >= 24 ? 3 : 4.5);
         }
       }

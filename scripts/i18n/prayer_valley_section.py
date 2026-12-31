@@ -21,7 +21,7 @@ EDITS = (
     (b'  <noscript><style media="screen">.pv-stage:not([data-well]) .pv-verse { display: block !important; }</style></noscript>\n', b''),
     (b'  <link rel="preload" as="image" href="/media/prayer/valley-first-tall.avif" type="image/avif" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" fetchpriority="low" />\n', b''),
     (b'  <link rel="stylesheet" href="./styles.css?v=20261230-10" />\n', b''),
-    (b'  <link rel="stylesheet" href="/prayer-valley.css?v=20261230-13" />\n',
+    (b'  <link rel="stylesheet" href="/prayer-valley.css?v=20261231-1" />\n',
      b'  <link rel="preload" href="./media/fonts/cormorant-garamond-latin-v1.woff2" as="font" type="font/woff2" crossorigin />\n'
      b'  <link rel="preload" href="./media/fonts/manrope-latin-v1.woff2" as="font" type="font/woff2" crossorigin />\n'
      b'  <link rel="stylesheet" href="./styles.css?v=20261002-share-2" />\n'),
