@@ -3,9 +3,9 @@
   const view = document.querySelector('.angel-view'), canvas = view?.querySelector('canvas'), first = view?.querySelector('img'), way = view?.way; if (!canvas || !way) return;
   const { min, max, round, sin, exp, abs } = Math, clamp = (v, a, b) => max(a, min(b, v)), smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
   const calm = window.scMotion?.('read') || matchMedia('(prefers-reduced-motion:reduce)'), plain = matchMedia('(forced-colors:active)'), net = navigator.connection, root = document.documentElement, rtl = root.dir === 'rtl', bare = () => net?.saveData || plain.matches;
-  // Measured in the pictures: size, last row of the cloth, its lowest point, horizon, contact of the sole, highest point of the hem, both edges of the foot, its heart of light, both edges of the cloth at 24 heights.
+  // Measured in the pictures: see there.
   const PLATES = { tall: {w: 941, h: 1672, top: 0.5658, low: 0.5371, horizon: 0.6196, sole: 0.7249, arch: 0.4222, foot: [0.0096, 0.7662], light: [0.3879, 0.5493], sides: [0.1828, 0.9989, 0.1785, 0.9989, 0.1743, 0.9989, 0.169, 0.9989, 0.1615, 0.9989, 0.152, 0.9989, 0.1403, 0.9989, 0.1296, 0.9989, 0.118, 0.9989, 0.1063, 0.9989, 0.0967, 0.9989, 0.0882, 0.9989, 0.0808, 0.9989, 0.0606, 0.9989, 0.0436, 0.9989, 0.0319, 0.9989, 0.0255, 0.9989, 0.0244, 0.9989, 0.0244, 0.9989, 0.0244, 0.9989, 0.0244, 0.9989, 0.0244, 0.9989, 0.0096, 0.9989, 0.0096, 0.9989]}, wide: {w: 1672, h: 941, top: 0.6121, low: 0.5611, horizon: 0.7481, sole: 0.9107, arch: 0.3486, foot: [0.3487, 0.9211], light: [0.6349, 0.5847], sides: [0.4414, 0.9994, 0.4384, 0.9994, 0.4348, 0.9994, 0.4312, 0.9994, 0.427, 0.9994, 0.4234, 0.9994, 0.4199, 0.9994, 0.4157, 0.9994, 0.4121, 0.9994, 0.4067, 0.9994, 0.4019, 0.9994, 0.3977, 0.9994, 0.3941, 0.9994, 0.3911, 0.9994, 0.3888, 0.9994, 0.3882, 0.9994, 0.3882, 0.9994, 0.3882, 0.9994, 0.3882, 0.9994, 0.3882, 0.9994, 0.3882, 0.9994, 0.378, 0.9994, 0.378, 0.9994, 0.378, 0.9994]} };
-  // The eye while the prayers go by (data-eye): how far to the side, up or down, how near. It never looks higher than he could.
+  // The eye while the prayers go by (data-eye): aside, up or down, how near.
   const WAY = { tall: [[0, 0, 0, 1], [.3, .03, .01, 1.14], [.52, -.03, -.05, 1.1], [.75, 0, 0, 1], [1, 0, .02, .94]], wide: [[0, 0, 0, 1], [.3, .01, .01, 1.05], [.6, 0, -.02, 1.03], [1, 0, 0, 1]] };
   let gl = null, prog = null, at = {}, tex = [], sky = [], side = '', asked = '', turn = 0, built;
 
@@ -15,9 +15,9 @@ uniform sampler2D uBelow,uRobe,uKinds,uBeams,uEarth,uMoon;uniform vec4 uFit,uFor
 float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float soft(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}
-// What the uniforms hold stands in docs/angel-scene.md. A fold keeps its number from the top to the hem.
+// The uniforms: see there. A fold keeps its number from the top to the hem.
 float fold(vec2 p){float r=clamp(p.y/uForm.y,0.,1.)*23.;int i=int(min(r,22.));vec2 e=mix(uSide[i],uSide[i+1],r-float(i));return(p.x-e.x)/max(e.y-e.x,.05);}
-// The robe swings as one, every fold opens and closes in its own place, the hem follows late and widest. Nothing rolls across the cloth.
+// The robe swings as one, the hem late and widest. Nothing rolls across the cloth.
 vec2 sway(vec2 p){
   float f=fold(p)*6.2832,y=clamp(p.y/uForm.y,0.,1.1),w=y*sqrt(y)*(.30+.70*y),wind=.74+.26*sin(uT*.27+.6)+.14*sin(uT*.71+2.);
   bool tall=uShape.x<1.;vec4 k=tall?vec4(.050,.011,.0045,.0016):vec4(.054,.010,.0036,.001);vec3 j=tall?vec3(.030,.008,.003):vec3(.0396,.0096,.0024);
@@ -53,11 +53,11 @@ vec3 way(vec2 t){
   }
   float S=uGoal.w,C=sqrt(1.-S*S),D=S+v.y*C,lies=0.;
   if(D>0.){ // from above the picture of the Moon, from below a plain up to the horizon
-    vec2 w=vec2(v.x*S,v.y)/D,q=w*side/uGoal.z*.5,X=dFdx(q),Y=dFdy(q);float r=length(w),far=length(q+vec2(.045,.10)),near=max(0.,-log2(sqrt(length(X)*length(Y))*1000.)-.2),i=floor(near),own=1.-rise(2.,4.,near);
-    vec3 b=textureGrad(uMoon,vec2(.545,.60)+q,X,Y).rgb;b=mix(vec3(.23),b*b,own)*mix(i<1.?1.:dust(q,X,Y,i),dust(q,X,Y,i+1.),rise(0.,1.,near-i));
+    vec2 w=vec2(v.x*S,v.y)/D,q=w*side/uGoal.z*.5,X=dFdx(q),Y=dFdy(q);float r=length(w),far=length(q+vec2(.045,.10)),near=max(0.,-log2(sqrt(length(X)*length(Y))*1000.)-.2),wide=rise(0.,.7,D/S),i=floor(near),own=1.-rise(2.,4.,near);
+    vec3 b=textureGrad(uMoon,vec2(.545,.60)+q,X,Y).rgb;b=mix(.3,1.,wide)*mix(vec3(.23),b*b,own*mix(.45,1.,wide))*mix(i<1.?1.:dust(q,X,Y,i),dust(q,X,Y,i+1.),rise(0.,1.,near-i));
     float ring=fract(r*2.4-uT*.13)-.5;b*=(1.+uLight.y*(vec3(1.6,1.7,1.35)*exp(-r/(.10+min(.35,uGoal.z*.004)))+vec3(.8,.9,.7)*exp(-26.*ring*ring-r*2.6)))/(1.+(1.-own)*r*1.7);lies=mix(1.,1.-rise(.452,.462,far),own);c=mix(c*rise(.455,.47,far*own+1.-own),b,lies);
   }
-  // One shaft of light: a thread that begins over Lebanon, a ray in which both worlds hang, a pillar on the Moon; from near it is his robe.
+  // One shaft of light, from Lebanon to his robe.
   float a=t.y-uBeam.y,b=uGoal.y-t.y,k=a/max(.01,a+b),x=(v.x-(uBeam.x-uGoal.x)*uWay.x*(1.-clamp(k,0.,1.))-(uShape.x<1.?.212:.115)*uWay.x/uFit.z)/max(.0028,mix(uBeam.z,uBeam.w,k));
   float go=uWay.y*1.6+uT*.2,n=soft(vec2(x*1.3+3.,t.y*2.2-go))*.6+soft(vec2(x*3.1+9.,t.y*4.6-go*1.7))*.4,f=textureLod(uRobe,vec2(.55+.25*x,.15+.12*sin(t.y*1.5-go*.9)),3.8).g,core=exp(-x*x*6.);
   c+=uLight.x*rise(-.004,.02,a)*mix(1.,rise(-.03,.05,b),rise(.08,.35,uGoal.z))*(1.-lies*mix(.85,.35,rise(.08,.6,uGoal.z)))*(vec3(1.,.90,.66)*core*(.25+.55*n*n)+vec3(.84,1.,.66)*exp(-x*x*1.5)*f*f*(.10+.95*n)+vec3(.02,.15,.068)*exp(-x*x)*(.35+1.3*n)*(1.-.4*core)
@@ -82,12 +82,14 @@ void place(vec2 t){
   }
   float own=max(rise(.5,.95,k.r+k.g)*step(0.,p.x)*born,mix(uWay.z,exp(-dot(z*z,vec2(20.,70.))*(1.-uWay.z)),k.b)); // his foot, and his ground, which spreads from under it
   vec2 at=sway(r);float dx=(sway(r+e).x-sway(r-e).x)/(2.*e.x),turn=(sway(r+e.yx).x-at.x)/e.x;r-=at;
-  float bend=.30*(1.-uWay.z)+.001,up=max(0.,bend-r.y),row=(r.y<bend?bend*exp(-up/bend):r.y)/uForm.x;r.x-=.10*uLight.w*(1.-exp(-up*up*3.)); // above the picture the folds turn upright
-  vec4 cloth=textureGrad(uRobe,clamp(vec2(r.x,row),0.,1.),X,Y/uForm.x);
-  if(uLight.w>0.){float back=(tall?1.125:1.435)-r.x,seam=(r.x-(tall?.93:.96))/.022;cloth=mix(cloth,textureGrad(uRobe,clamp(vec2(back,row),0.,1.),X,Y/uForm.x)*step(0.,back),rise(-.7,.7,seam)*uLight.w);cloth.rgb=mix(cloth.rgb,vec3(0.,.157,.035)*cloth.a,.92*exp(-.3*seam*seam)*uLight.w);} // from afar it closes with its other side, in a fold as dark as its own
-  float a=cloth.a*step(r.y,uForm.x-.002)*step(0.,r.x);
+  float bend=.30*(1.-uWay.z)+.001,up=max(0.,bend-r.y),row=(r.y<bend?bend*exp(-up/bend):r.y)/uForm.x,far=uLight.w*min(1.,uFit.w*.2)*(1.-exp(-up*up*3.)),mid=tall?.60:.75;
+  // Above the picture every fold goes its own way, and the robe grows wider: it comes from far above us.
+  r.x=mid+(r.x-mid)/(1.+up*far*uGoal.w/sqrt(1.002-uGoal.w*uGoal.w)/uFit.w)-.10*far;up/=uShape.x;float f=fold(vec2(r.x,0.));r.x-=far*(.04*sin(up*.3+uT*.4)+max(0.,f-f*f)*(.96*soft(vec2(r.x*3.,up*.2+uT*.04))+.2*soft(vec2(r.x*8.+3.,up*.7-uT*.07))-.58));
+  X*=1.+3.2*far;vec4 cloth=textureGrad(uRobe,clamp(vec2(r.x,row),0.,1.),X,Y/uForm.x);
+  if(uLight.w>0.){float back=(tall?1.125:1.435)-r.x,seam=(r.x-(tall?.93:.96))/.022;cloth=mix(cloth,textureGrad(uRobe,clamp(vec2(back,row),0.,1.),X,Y/uForm.x)*step(0.,back),rise(-.7,.7,seam)*uLight.w);cloth.rgb=mix(cloth.rgb,vec3(0.,.157,.035)*cloth.a,.92*exp(-.3*seam*seam)*uLight.w);} // from afar it closes with its other side
+  float a=mix(cloth.a,rise(.25,.75,cloth.a),far)*step(r.y,uForm.x-.002)*step(0.,r.x);
   vec3 m=cloth.rgb/max(cloth.a,.004)*min(1.,cloth.a*4.);m*=m;float bright=dot(m,vec3(.3,.59,.11)),ridge=rise(.03,.42,bright),fd=fold(r),low=r.y/uForm.y;
-  m*=1.+clamp(-dx*1.5+turn*1.2,-.45,.55); // it catches the light when it turns to us
+  m*=(1.+clamp(-dx*1.5+turn*1.2,-.45,.55))*mix(1.,(.5+2.4*(fd-fd*fd))*(.45+soft(vec2(fd*5.,up*.3+uT*.12))),far); // it catches the light when it turns to us
   if(uGlow>0.){
     float band=fract((low-uT*.085+.88*soft(vec2(fd*5.3,1.7))+.56*soft(vec2(fd*13.,8.1)))*.5)-.5;band=exp(-38.4*band*band);
     m+=uGlow*(vec3(.60,.95,.70)*ridge*band*(.03+.24*bright)+vec3(.42,.80,.50)*textureLod(uKinds,vec2(r.x,r.y+.035),5.4).r*rise(.55,1.,low)*(.03+.03*breath)*(.35+3.*bright)); // light goes down the ridges
@@ -180,7 +182,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     gl.uniform2fv(at.uSide ??= gl.getUniformLocation(prog, 'uSide'), f.sides); u('uFit', ...lie); u('uForm', f.top, f.low, f.horizon, f.sole); u('uShape', f.w / f.h, H / w * view.clientWidth / lie[3]); u('uHeart', ...f.light);
     u('uFar', ex, ey, R); u('uTurn', yaw, nod); u('uGoal', x, y, exp(moon), sin(min(Math.PI / 2, sink))); u('uWay', a, place * 5.5, smooth((q - .78) / .11), q < .89 ? q < .58 ? 1 : .5 : 0);
     u('uBeam', ex + (.9744 * sin(yaw) - .0407 * cos(yaw)) * .86 * R / a * (rtl && !tall ? -1 : 1), ey + (z * sin(nod) - .2209 * cos(nod)) * .86 * R, top, foot); // Lebanon
-    u('uLight', light, glow, smooth((q - .64) / .12), 1 - smooth((q - .86) / .03)); u('uGlow', smooth((q - .7) / .1)); u('uT', time); u('uFlip', rtl && !tall ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    u('uLight', light, glow, smooth((q - .57) / .08), 1 - smooth((q - .86) / .03)); u('uGlow', smooth((q - .7) / .1)); u('uT', time); u('uFlip', rtl && !tall ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null); gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.NEAREST);
   }
 
@@ -197,7 +199,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   }
   let moon = false; const has = p => p < .13 || side && (p > .89 || moon); // Is there everything that this place needs?
   const may = () => ready && seen && !held && !over && !printing && !still && !document.hidden && (raf || has(way.place) || view.classList.contains('is-live')) && !root.classList.contains('sc-menu-open');
-  // The picture follows the finger: 95 % of the way in 140 ms, back to the Earth in 70. After a jump it is there at once.
+  // The picture follows the finger; after a jump it is there at once.
   function step(dt) { const to = has(way.place) ? way.place : place, leap = abs(to - aim) > .12, d = to - place; aim = to; place = !dt || leap || abs(d) < 2e-5 ? to : to - clamp(d * exp(-dt / (d > 0 ? .047 : .023)), -.12, .12); time += dt; shown += (where() - shown) * (1 - exp(-dt / .32)); draw(); }
   function frame(now) {
     raf = 0; if (!may()) { last = sum = n = 0; return; }
