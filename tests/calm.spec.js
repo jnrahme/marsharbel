@@ -165,6 +165,21 @@ test('a page that is translated before its first scene still gets the button', a
   await expect(page.locator(button)).toHaveAccessibleName(labels['motion.stop'], { timeout: wait(15000) });
   await expect(page.locator(button)).toBeVisible();
 });
+for (const lang of ['nl', 'fr']) test('a page that is translated before the menu is here still gets the menu and the button: ' + lang, async ({ page }) => {
+  // The site has no words in Dutch. It has French ones, but the links of this page stay the links of the English page.
+  let words; const hold = new Promise(done => { words = done; });
+  await page.route('**/menu-words.js*', async route => { await hold; await route.continue(); });
+  await page.goto('/news', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('script[src^="/menu-words.js"]')).toBeAttached(); // nav.js has asked for its words.
+  await page.evaluate(lang => { document.documentElement.lang = lang; }, lang);
+  await expect(page.locator('#sc-bar')).toHaveCount(0);
+  words();
+  await expect(page.locator('#sc-bar .sc-menu-btn')).toBeVisible();
+  await expect(page.locator('#sc-bar .sc-menu-btn')).toHaveText(labels['navigation.menu']);
+  await expect(page.locator('.sc-menu-tote')).toHaveJSProperty('hidden', false);
+  await expect(page.locator(button)).toBeVisible();
+  if (lang === 'nl') await expect(page.locator(button)).toHaveAccessibleName(labels['motion.stop']);
+});
 test('the wish of the system arrives also while the scenes keep asking for it', async ({ page }) => {
   await open(page, '/saint-charbel-novena-day-9');
   await expect(page.locator(button)).toBeVisible();
