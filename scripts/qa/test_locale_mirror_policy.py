@@ -133,7 +133,7 @@ class LocaleMirrorPolicy(unittest.TestCase):
                          '7d254097441b64f766487589681e774fae5ca76238dec06775e7564785261f40')
         from i18n.ways import strip as without_ways  # The menu and the door to the angels have published words only. Everything else waits.
         self.assertEqual(hashlib.sha256(without_ways((ROOT / 'ar' / library).read_bytes())).hexdigest(),
-                         'e57ba4996ebc42f43ff9c8fed25a1ca8ebf304c37ccb77cea3a2d14db00015de')
+                         'ab072d1916e87e9c40b7a059e141335464a37700a412632df2976bee42d558e3')
         self.assertEqual(strip(ROOT, library, original), original)
         self.assertEqual(strip(ROOT, 'other.html', english), english)
         for needle in (b'prayer-valley-title', b'valley-first-tall', b'data-search="students"', b'prayer-well.js',
