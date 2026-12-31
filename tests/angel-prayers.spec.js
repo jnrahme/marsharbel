@@ -313,7 +313,7 @@ test('whoever moves on after turning the phone is not taken back, and paper does
 
 test('with a light contrast theme the signs of the header can be seen, and a copied link leaves both buttons side by side', async ({ page }, info) => {
   await page.emulateMedia({ forcedColors: 'active', colorScheme: 'light' }); await page.goto(ROUTE); expect(await page.locator('body > .topbar').evaluate(e => getComputedStyle(e).backgroundColor)).toBe('rgb(255, 255, 255)');
-  await page.emulateMedia({ forcedColors: 'none', colorScheme: null }); await page.goto(ROUTE); const tops = () => page.locator('.angel-open :is(.btn, .share-bar > button, .share-bar .share-btn)').evaluateAll(all => all.filter(e => e.offsetHeight).map(e => Math.round(e.getBoundingClientRect().top)));
+  await page.emulateMedia({ forcedColors: 'none', colorScheme: null }); await page.goto(ROUTE); const tops = () => page.locator('.angel-open :is(.read-aloud-btn, .share-bar > button, .share-bar .share-btn)').evaluateAll(all => all.filter(e => e.offsetHeight).map(e => Math.round(e.getBoundingClientRect().top)));
   const status = page.locator('.angel-open .share-status'); test.skip(!await status.count(), 'no place for the word on this page'); const first = await tops(); await status.evaluate(e => { e.hidden = false; e.textContent = 'Link copied. Paste it into Instagram or any app.'; }); const now = await tops(); expect(new Set(now).size).toBe(new Set(first).size);
 });
 

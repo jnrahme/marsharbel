@@ -51,7 +51,7 @@ for (const [language, route] of languages) {
       const where = `${width}x${height}, ${letters} %`; await page.setViewportSize({ width, height }); await page.goto(route); await page.addStyleTag({ content: `html { font-size: ${letters}% !important; }` }); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(150);
       expect(await page.evaluate(() => innerWidth)).toBe(width); expect(await misplaced(page), where).toEqual([]);
       if (letters === 100) expect(await torn(page), where).toEqual([]);
-      if (letters === 100 && width === 412) expect(new Set(await page.locator('.angel-open :is(.btn, .share-bar button)').evaluateAll(all => all.map(e => Math.round(e.getBoundingClientRect().top)))).size, 'the two buttons stand side by side').toBe(1);
+      if (letters === 100 && width === 412) expect(new Set(await page.locator('.angel-open :is(.read-aloud-btn, .share-bar button)').evaluateAll(all => all.map(e => Math.round(e.getBoundingClientRect().top)))).size, 'the two buttons stand side by side').toBe(1);
       if (width > height && letters === 100) {
         // His foot stands in the right part of the window, or in the left where people read from right to left.
         const [left, right] = await page.locator('main .angel-glass').evaluateAll(all => [Math.min(...all.map(e => e.getBoundingClientRect().left)) / innerWidth, Math.max(...all.map(e => e.getBoundingClientRect().right)) / innerWidth]);
