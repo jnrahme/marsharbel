@@ -3829,12 +3829,26 @@
    }
   },
   "ar/gallery": {
+   "notes": [
+    [
+     "<figure class=\"scripture-quote\"><blockquote><p>\"واحدةً سألتُ من الربّ وإيّاها ألتمس: أن أسكنَ في بيت الربّ كلَّ أيام حياتي، لكي أُعاينَ بهاءَ الربّ وأتأمّلَ في هيكلِه.\"</p></blockquote><figcaption><cite>مزمور 26: 4 (بحسب الترجمة الدووي-رايمس؛ مزمور 27: 4 في الترقيم الحديث)</cite></figcaption><p class=\"scripture-note\">هذه الصور معَدّة للتأمّل الهادئ. اِبقَ مع واحدة منها ما شئت.</p></figure>",
+     "<!-- The verse waits for a native reader: docs/arabic-library-sources.md -->"
+    ]
+   ],
    "words": {
     "code.sepiaPortrait": "\u2068user-link-3.jpg\u2069"
    },
    "steps": {
     "/ar/encyclopedia": "/saint-charbel-encyclopedia"
    }
+  },
+  "ar/saints": {
+   "notes": [
+    [
+     "<figure class=\"scripture-quote\"><blockquote><p>«لِذلِكَ نَحْنُ أَيْضًا إِذْ لَنَا سَحَابَةٌ مِنَ الشُّهُودِ مِثْلُ هذِهِ مُحِيطَةٌ بِنَا، لِنَطْرَحْ عَنَّا كُلَّ ثِقْلٍ وَالْخَطِيَّةَ الَّتِي تُحَاصِرُنَا، وَلْنُسَابِقْ بِالصَّبْرِ إِلَى الْجِهَادِ الْمَوْضُوعِ أَمَامَنَا…»</p></blockquote><figcaption><cite>عبرانيين 12: 1 (بحسب الترجمة الدووي-رايمس)</cite></figcaption><p class=\"scripture-note\">قديسو هذا الموقع ليسوا بعيدين. كل واحد منهم سابق بالصبر وترك أثرًا يُتَّبع.</p></figure>",
+     "<!-- The verse waits for a native reader: docs/arabic-library-sources.md -->"
+    ]
+   ]
   },
   "ar/litany-of-saint-charbel": {
    "steps": {

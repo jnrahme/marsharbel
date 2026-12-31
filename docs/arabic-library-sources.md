@@ -1,4 +1,4 @@
-# The Arabic prayer library: what was taken off, and the Catholic text for each entry
+# Arabic prayers and verses: what was taken off, and the Catholic text for each
 
 For the native reader who approves the Arabic, and for whoever puts the words in afterwards.
 
@@ -9,6 +9,7 @@ Bible stands only as a Catholic Bible prints it. No Arabic is written or transla
 taken off `/ar/prayer-library`. Four of the verses followed the Protestant Van Dyck Bible word for word, others were
 translated from English, both under the name Douay-Rheims. One hymn was translated from a Protestant series. Prayers of
 our own were called traditional. The old words are still in `locales/ar/prayer-library-master-copy.json`.
+Three other pages lost their opening verse for the same reason: see "Verses on other Arabic pages" at the end.
 
 **How one entry comes back.**
 
@@ -160,3 +161,35 @@ Catholic, but the Arabic on our page is a translation of our own. The reader dec
 | `p-st-michael` | Another translation | Sawt Abba: «يا مار ميخائيل، رئيس الملائكة، دافع عنّا في المعارك، كن عوننا ضد شرّ الشيطان ومكامنه، وليفرض الله عليه سلطانه. نضرع إليك بذلك. وأنت يا قائد القوّات السماويّة، إدفع إلى جهنّم، بقوّة الله، الشيطان وسائر الأرواح الشريرة التي تجوب العالم لإهلاك النفوس. آمين.» <https://www.sawtabba.com/pages/prieres/prieressupplementaires/prieredeprotectionsaintmichel.html> |
 | `p-trisagion` | Not found on the internet in Arabic | the printed Book of the Mass. The English page now takes its Syriac line from the Maronite marriage book of the Eparchy of Saint Maron, page 13; the Arabic line should follow the same words |
 | `p-feast-charbel`, `p-after-communion`, `p-before-confession` | They hold no prayer of their own. They point to other entries | nothing to do |
+
+## Verses on other Arabic pages
+
+Read from the pictures of the Jesuit Bible, with the vowel signs that it prints. The page is the printed one.
+
+### Taken off
+
+The words followed the Protestant Van Dyck Bible, under the name Douay-Rheims. A comment stands where the verse was.
+
+| Page | Verse | The Catholic text | Jesuit Bible |
+| --- | --- | --- | --- |
+| `/ar/gallery` | Psalm 26:4 | وَاحِدَةً سَأَلْتُ ٱلرَّبَّ وَإِيَّاهَا أَلْتَمِسُ أَنْ أُقِيمَ بِبَيْتِ ٱلرَّبِّ جَمِيعَ أَيَّامِ حَيَاتِي لِكَيْ أُعَايِنَ نَعِيمَ ٱلرَّبِّ وَأَتَأَمَّلَ فِي هَيْكَلِهِ | page 227 (picture 230) |
+| `/ar/saints` | Hebrews 12:1 | فَنَحْنُ أَيْضًا إِذْ يُحْدِقُ بِنَا مِثْلُ هٰذَا ٱلسَّحَابِ مِنَ ٱلشُّهُودِ فَلْنُلْقِ عَنَّا كُلَّ ثِقَلٍ وَمَا يَشْتَمِلُ عَلَيْنَا مِنَ ٱلْخَطِيئَةِ وَلْنُسَابِقْ بِٱلصَّبْرِ فِي ٱلْجِهَادِ ٱلَّذِي أَمَامَنَا | page 498 (picture 501) |
+| `/ar/miracles/` | Psalm 76:15 | أَنْتَ ٱلْإِلٰهُ ٱلصَّانِعُ ٱلْمُعْجِزَاتِ وَقَدْ أَعْلَمْتَ ٱلشُّعُوبَ بِعِزَّتِكَ | page 236 (picture 239) |
+
+How a verse comes back: the approved words go into `locales/ar/gallery-master-copy.json` or
+`locales/ar/saints-master-copy.json`, and the entry under `notes` of that page leaves `scripts/i18n/page_repairs.json`.
+`/ar/miracles/` is written by hand: the figure goes back in the place of the comment. Take the page off the list in
+`scripts/qa/test_catholic_sources.py`.
+
+### Still on the page: a translation of our own
+
+| Page | Verse | The Catholic text | Print |
+| --- | --- | --- | --- |
+| `/ar/`, `/ar/testimonies` | Apocalypse 12:11, first part | وَقَدْ غَلَبُوهُ بِدَمِ ٱلْحَمَلِ وَبِكَلِمَةِ شَهَادَتِهِمْ | page 509 (picture 512) |
+| `/ar/all-saints` | Apocalypse 7:9 | بِجَمْعٍ كَثِيرٍ لَا يَسْتَطِيعُ أَحَدٌ أَنْ يُحْصِيَهُ مِنْ كُلِّ أُمَّةٍ وَقَبِيلَةٍ وَشَعْبٍ وَلِسَانٍ وَاقِفُونَ أَمَامَ ٱلْعَرْشِ | page 508 (picture 511) |
+| | 2 Maccabees 12:46 | وَلِهٰذَا قَدَّمَ ٱلْكَفَّارَةَ عَنِ ٱلْمَوْتَى لِيُحَلُّوا مِنَ ٱلْخَطِيئَةِ | page 403 (picture 406) |
+| | 1 Corinthians 3:15 | وَلٰكِنْ كَمَا يَخْلُصُ مَنْ يَمُرُّ فِي ٱلنَّارِ | page 473 (picture 476) |
+| | Catechism, no. 2683 | إنهم يُعاينون الله، ويسبحونه ولا ينقطعون عن الاهتمام بمَن تركوهم على الأرض | the Arabic Catechism at the Holy See |
+
+`/ar/pilgrimage` names the Catholic translation of Dar el-Machreq for Psalm 121:1. That print was not found on the
+internet: the reader compares the words with the book.

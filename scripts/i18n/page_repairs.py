@@ -274,7 +274,8 @@ def pairs(root, name):
 def notes(root, name):
     """Links of the main part that lose the remark "in English", because they now open the reader's own page.
 
-    They hold markup and no new words.
+    They hold markup and no new words. A verse that waits for a native reader gives way to a comment in the same way:
+    docs/arabic-library-sources.md.
     """
     return [(f'note {i}', before, after) for i, (before, after) in enumerate(record(root)['pages'].get(name, {}).get('notes', []), 1)]
 
