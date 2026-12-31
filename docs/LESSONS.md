@@ -779,6 +779,11 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - A centred row moves when a script adds a button later. Give the first button its half of the row from the start; then the layout shift is 0.
 - Rules for the way belong into `@media screen`: on paper it printed five empty sheets.
 - In Chromium the first real frame can wait 85 ms for the card: a new framebuffer makes it ask a question, and the card is still busy with pictures. Wait for a fence, draw the first picture unseen, wait again, then begin.
+- Write the length of every beat in windows, not in per cent. The climax looked long in the table (.88 to 1) and was a quarter of a window before the title came. Room for the great picture comes from the calm ones; the whole way stays as long as it was.
+- A small piece of a photograph, mirrored to fill a plain, shows squares and chains. Take patches from many places of it, never mirrored or turned, so that all shadows fall the same way.
+- Where a picture is continued with its own mirror image, measure its outline first and join it where both sides are equally high. By eye it was always a cut.
+- One picture takes over from another best from the thing one looks at: his light ground spreads from under his foot. As a mere cross-fade it showed the edge of the picture.
+- Tests that wait 260 ms pass on a quiet computer and fail on a busy one. Wait for the state (the scroll rests, the place has arrived), and read both numbers in one moment.
 - Before measuring, look which process owns the port. Two of the numbers of this day belonged to somebody else's server.
 
 ## 2026-12-29 — One page for each piece of the store
