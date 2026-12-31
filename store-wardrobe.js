@@ -604,7 +604,7 @@ void main(){
     }
     // ---- Weight. The way of the hanger alone drives the cloth. Denim is stiffer than cotton, and a cap hardly gives.
     const calmDown = g => Object.assign(g, { av: 0, a: 0, b: 0, bv: 0, hv: 0, stir: 0 });
-    function swing(g, v, dt) { cloth(g, lean(-v * PLACE) * gives(g), g.yaw, g.sway, garden ? .03 : .1, dt); }
+    function swing(g, v, dt) { cloth(g, lean(v * PLACE) * gives(g), g.yaw, g.sway, garden ? .03 : .1, dt); }
     // One picture. The line says where it stands; its way is gone in small even steps, so the weight is the same on every screen.
     function step(gap) {
       const serene = still(), quiet = serene || !awake, from = turnAt, to = line(gap, serene), times = quiet ? 1 : max(1, Math.ceil(gap / .0085)), dt = gap / times, speed = quiet ? 0 : (to - from) / gap;
@@ -618,7 +618,7 @@ void main(){
           spring(rope, 'y', 'v', .0016 * min(6, abs(speed)), 2.3, .9, dt); // The line tightens while it is pulled and gives again when it stops.
         }
         for (const g of items) if (g.kind) turn(g, quiet, speed, dt, n === times && gap);
-        for (const g of spare) { hang(g); if (quiet) calmDown(g); else swing(g, -speed, dt); }
+        for (const g of spare) { hang(g); if (quiet) calmDown(g); else swing(g, speed, dt); }
       }
       turnV = speed;
       return quiet ? 0 : items.reduce((m, g) => max(m, g.kind ? g.moving : 0), abs(cam.vz) + abs(cam.vy) + abs(rope.v) * 2);
@@ -642,7 +642,7 @@ void main(){
         if (g.next && g.swap >= .5) change(g);
         if (g.swap >= 1) g.swap = 0;
       }
-      hang(g); swing(g, -speed, dt);
+      hang(g); swing(g, speed, dt);
       if (!gap) return;
       const moving = max(abs(speed) * .4, abs(g.av), abs(g.a) * 4, abs(g.bv), abs(g.b) * 4, abs(g.hv) * .5, abs(g.h - g.yaw) * 3, abs(g.spinV), g.swap), flat = named ? ease(.16, .01, moving) * (1 - g.edge) : 0;
       g.stir += (min(.02, .006 * abs(g.bv) + .004 * abs(g.hv)) - g.stir) * (1 - exp(-gap * 12));
@@ -881,7 +881,7 @@ void main(){
     // to the one after it, and stops there without going past. A trackpad holds it in the same way and lets go when its push fades.
     // The rail has two ends; the washing line goes round and round.
     const n = garden ? designs.length : kinds.length, track = document.createElement('div');
-    let at = 0, shownAt = 0, speed = 0, lifted = 0, goal = 0, soft = 0, hand = null, run = 0, pace = 150, named = 0, leads = false, moved = false, refit = false, busy = false, drawn = false, patience = 0;
+    let at = 0, shownAt = 0, speed = 0, lifted = 0, goal = 0, soft = 0, idle = 0, hand = null, run = 0, pace = 150, named = 0, leads = false, moved = false, refit = false, busy = false, drawn = false, patience = 0;
     track.className = 'collection-track'; track.tabIndex = -1; track.setAttribute('aria-hidden', 'true');
     const wrap = i => (i % n + n) % n, held = i => garden ? i : clamp(i, 0, n - 1), moving = () => hand || at !== goal;
     const glide = to => { goal = held(to); run = soft = 0; begin(); };
@@ -920,7 +920,7 @@ void main(){
     setTimeout(() => { if (catalog?.offsetHeight) Object.assign(catalog.style, { contentVisibility: 'auto', containIntrinsicSize: `auto ${catalog.offsetHeight}px` }); }, 400);
     function plain() {
       if (end.signal.aborted) return;
-      end.abort(); cancelAnimationFrame(resize); shown = false; asked++; clearTimeout(late); clearTimeout(gaps); watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo', 'is-changing', 'is-late'); canvas.remove(); track.remove(); delete section.wardrobe; api?.destroy();
+      end.abort(); cancelAnimationFrame(resize); shown = false; asked++; clearTimeout(late); clearTimeout(gaps); clearTimeout(idle); hand = null; watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo', 'is-changing', 'is-late'); canvas.remove(); track.remove(); delete section.wardrobe; api?.destroy();
     }
     const side = (piece, pattern, view) => Number(views(piece, pattern)[1]?.view === view);
     // Only the entrance fades. A photo stays opaque until its garment is facing us.
@@ -1022,7 +1022,6 @@ void main(){
       const high = r.height, x = s.left - r.left + (side && !garden ? r.width * .028 : 0), middle = x + s.width / 2, right = side && garden ? head.left - r.left - 5 : r.width + 200;
       canvas.style.height = high + 'px';
       pace = round(garden && min(innerWidth, innerHeight) >= 600 ? min(middle - 103, r.width - middle - 103, right - middle - 103, .62 * s.width) : (side ? .435 : .43) * s.width);
-      
       api.size({ width: r.width, height: high }, { x, y: s.top - r.top, w: s.width, h: s.height }, {
         left: side && !garden ? head.right - r.left + 4 : -200, right,
         top: side ? -200 : head.bottom - r.top - 16, bottom: head.bottom - r.top - 8,
@@ -1073,10 +1072,14 @@ void main(){
       if (mouse) track.style.cursor = 'grabbing';
     });
     function pull(to) { const past = to - held(to); hand.to = past ? held(to) + sign(past) * 2.3 * (1 - 1 / (abs(past) * .24 + 1)) : to; } // The ends give way like rubber.
-    // Let go with a speed: on in that direction to the next piece, quick enough to stop there and never past it.
+    // Let go quickly it goes on in that direction to the next piece, just quick enough to stop there. Let go slowly the piece it was pulled towards comes; who pulls back gets the nearest.
     function release(v, from) {
-      glide(abs(v) * pace > 280 ? v > 0 ? Math.ceil(at + v * .02 - .12) : floor(at + v * .02 + .12) : abs(at - from) > .2 ? round(at + sign(at - from) * .3) : round(at));
-      const way = abs(goal - at); run = 1; soft = clamp(abs(v) / max(way, .01), 10, 15); speed = v * (goal - at) > 0 ? sign(v) * min(abs(v), soft * way) : v;
+      const way = sign(v), pulled = at - from; let to = round(at);
+      if (abs(v) * pace > 280) { to = way * Math.ceil(at * way + abs(v) * .02 - .12); if (to === round(from) && (to - at) * way <= 0) to += way; }
+      else if (abs(pulled) > .2 && v * sign(pulled) > -.3) to = round(at + sign(pulled) * .3);
+      glide(to + 0); // Never minus zero.
+      const far = abs(goal - at); run = 1; soft = clamp(abs(v) / max(far, .01), 10, 15);
+      speed = v * (goal - at) > 0 ? way * min(abs(v), soft * far) : held(at) === at ? 0 : v;
     }
     function drag(x, y, t) {
       if (!hand) return;
@@ -1099,22 +1102,21 @@ void main(){
     }
     on(window, 'pointermove', e => { if (hand && e.pointerId === hand.id) { if (hand.mouse && !(e.buttons & 1)) drop(e.timeStamp); else drag(e.clientX, e.clientY, e.timeStamp); } });
     on(window, 'pointerup', e => { if (hand && e.pointerId === hand.id) drop(e.timeStamp); });
-    on(window, 'pointercancel', e => { if (hand && e.pointerId === hand.id && !hand.touch) drop(e.timeStamp); }); // The browser scrolls the track now; a finger still tells where it is.
-    on(track, 'touchstart', () => { if (hand) hand.touch = true; });
+    on(window, 'pointercancel', e => { if (hand && e.pointerId === hand.id) drop(e.timeStamp); }); // The browser scrolls or enlarges the page now.
+    on(window, 'blur', () => { if (hand && !hand.wheel) drop(performance.now()); });
     track.addEventListener('mousedown', e => { if (!e.button) e.preventDefault(); }, { signal: end.signal }); // It takes no focus and selects no words.
-    on(track, 'touchmove', e => { const f = e.targetTouches[0]; if (e.touches.length > 1) drop(e.timeStamp); else if (f) drag(f.clientX, f.clientY, e.timeStamp); });
-    for (const k of ['touchend', 'touchcancel']) on(track, k, e => drop(e.timeStamp));
-// A trackpad sends its push in small steps and then a long tail of its own; the tail is not waited for.
-    let peak = 0, felt = 0, idle = 0;
+    // A trackpad sends its push in small steps and then a long tail of its own; the tail is not waited for.
+    let peak = 0, felt = 0;
     track.addEventListener('wheel', e => {
       if (!shown || !met || e.ctrlKey || abs(e.deltaX) <= abs(e.deltaY)) return;
       e.preventDefault(); // Or the browser goes back a page.
       if (hand && !hand.wheel) return;
-      const by = e.deltaX * (e.deltaMode ? 16 : 1) / pace, tail = e.timeStamp - felt < 140 && (by * peak > 0 ? abs(by) < abs(peak) * .7 : abs(by) < .02); felt = e.timeStamp; // Steps can come two and three at once.
+      const by = e.deltaX * (e.deltaMode ? 16 : 1) / pace, gap = e.timeStamp - felt, tail = gap < 140 && (by * peak > 0 ? abs(by) < abs(peak) * .7 : abs(by) < .02); felt = e.timeStamp; // Steps can come two and three at once.
+      if (tail && !hand) peak *= exp(-gap / 550); // A tail fades quicker than this. What does not fade is a hand.
       if (!hand) { if (tail) return; hand = { wheel: true, side: 'x', at, to: at, way: at, goal, t: felt }; peak = 0; trail = []; run = speed = 0; }
       const mine = hand; mine.way += by; pull(mine.way); if (abs(by) > abs(peak)) peak = by; trail.push([felt, by]); while (felt - trail[0][0] > 90) trail.shift(); begin();
-      const go = quick => { if (hand !== mine) return; const span = felt - trail[0][0], v = quick && span > 20 ? trail.slice(1).reduce((sum, p) => sum + p[1], 0) / span * 1000 : 0; hand = null; at = mine.to; release(clamp(v, -11, 11) * (held(at) === at ? 1 : 0), mine.at); };
-      clearTimeout(idle); if (abs(by) < abs(peak) * .3) go(true); else idle = setTimeout(go, 90);
+      const go = () => { if (hand !== mine) return; const span = felt - trail[0][0], v = span > 20 ? trail.slice(1).reduce((sum, p) => sum + p[1], 0) / span * 1000 : 0; hand = null; at = mine.to; release(clamp(v, -11, 11) * (held(at) === at ? 1 : 0), mine.at); };
+      clearTimeout(idle); if (abs(by) < abs(peak) * .3) go(); else idle = setTimeout(go, 90);
     }, { passive: false, signal: end.signal });
     on(track, 'click', e => { // A tap turns the piece in the middle, or brings the one beside it.
       if (moved) { moved = false; return; }

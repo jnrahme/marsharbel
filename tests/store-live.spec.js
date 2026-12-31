@@ -2253,12 +2253,12 @@ for (const [hash, going] of [['kids', ['love', 'always']], ['clothing', ['crew',
         expect.soft(t.frames,t.id).toBeGreaterThan(38);
         expect.soft(t.hem,t.id + ': the hem stays behind').toBeGreaterThan(.8);
         expect.soft(t.hem,t.id + ': as on the shirt rack').toBeLessThan(10);
-        expect.soft(t.hem - t.shoulders,t.id + ': wider than the shoulders').toBeGreaterThan(.08);
+        expect.soft(t.hem - t.shoulders,t.id + ': wider than the shoulders').toBeGreaterThan(1);
         expect.soft(t.hem - t.shoulders,t.id + ': but in one piece with them').toBeLessThan(4);
         expect.soft(t.delay,t.id + ': and later').toBeGreaterThanOrEqual(32);
         expect.soft(t.delay,t.id).toBeLessThan(300);
         expect.soft(t.start,t.id + ': at once, without a wait').toBeLessThan(420);
-        expect.soft(t.back,t.id + ': sways out').toBeLessThan(-.05);
+        expect.soft(t.back,t.id + ': sways out').toBeLessThan(-.9);
         expect.soft(t.back,t.id + ': softly').toBeGreaterThan(-4);
         expect.soft(t.quiet,t.id + ': quiet 1.2 seconds after the line').toBeLessThan(.3);
         expect.soft(t.tint,t.id).toBeLessThan(.04);
@@ -2607,7 +2607,7 @@ for (const hash of ['clothing', 'kids']) test('a swipe stops on the next piece i
   const at = await glass(info, hash), { page, section, pace, middle: m, y } = at;
   try {
     let from = 0;
-    for (const [name, places, ms, want] of [['short', -.55, 170, [1]], ['back', .55, 170, [-1]], ['long', -1.1, 330, [1, 2]], ['hard flick', -1.2, 110, [1, 2]]]) {
+    for (const [name, places, ms, want] of [['short', -.55, 170, [1]], ['back', .55, 170, [-1]], ['long', -1.1, 330, [1, 2]], ['hard flick', -1.2, 110, [1, 2]], ['small quick flick', .16, 45, [-1]]]) {
       const half = Math.round(places * pace / 2), way = Math.sign(-places);
       await section.evaluate(e => { e.shape = []; e.still = false; (function look() { const s = e.wardrobe.state; e.shape.push([performance.now(), s.turnAt, Math.max(...s.items.map(g => Math.abs(g[11]))) * 180 / Math.PI, Math.max(...s.items.map(g => Math.abs(g[11] - g[10]))) * 180 / Math.PI]); if (!e.still) requestAnimationFrame(look); })(); });
       let up; await at.watch(async () => { await finger(page, stroke([m - half, y], [m + half, y], ms)); up = await page.evaluate(() => performance.now()); }, 1600);
@@ -2623,6 +2623,21 @@ for (const hash of ['clothing', 'kids']) test('a swipe stops on the next piece i
       from = end;
     }
     expect(at.errors).toEqual([]);
+  } finally { await at.end(); }
+});
+
+// Who changes his mind and pulls slowly back gets the nearest piece, without a turn on the way; a window that loses the mouse lets go.
+for (const hash of ['clothing', 'kids']) test('a pull that is taken back, and a mouse lost to another window, let go of the line, in ' + hash, async ({}, info) => {
+  const at = await glass(info, hash), { page, section, pace, middle: m, y } = at;
+  try {
+    const half = Math.round(pace * .3), out = stroke([m + half, y], [m - half, y], 160), back = stroke([m - half, y], [m + Math.round(pace * .05), y], 420, 200);
+    let up; const seen = await at.watch(async () => { await finger(page, [...out, ...back]); up = await page.evaluate(() => performance.now()); }, 1200);
+    expect(await section.evaluate(e => e.wardrobe.state.turnAt), 'back where it was').toBe(0);
+    expect(seen.length).toBeGreaterThan(20);
+    await page.mouse.move(m, y); await page.mouse.down(); await page.mouse.move(m - half, y, { steps: 6 });
+    await page.evaluate(() => dispatchEvent(new Event('blur')));
+    await expect.poll(() => section.evaluate(e => { const s = e.wardrobe.state; return !s.awake && Number.isInteger(s.turnAt); }), { timeout: 8000 }).toBe(true);
+    await page.mouse.up(); expect(at.errors).toEqual([]);
   } finally { await at.end(); }
 });
 

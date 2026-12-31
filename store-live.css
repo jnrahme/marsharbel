@@ -1,4 +1,4 @@
-/* Only with the live clothes: store-wardrobe.js brings this file. */
+/* Brought by store-wardrobe.js with the live clothes. */
 .collection-live { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; opacity: 0; }
 .is-live .collection-live { opacity: 1; transition: opacity .5s; }
 .is-live::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(var(--from, #0000), #0000 40px calc(100% - 28px), var(--to, #ead3b6)); }
