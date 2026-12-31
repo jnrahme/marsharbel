@@ -138,12 +138,43 @@ class LocaleMirrorPolicy(unittest.TestCase):
         self.assertEqual(strip(ROOT, 'other.html', english), english)
         for needle in (b'prayer-valley-title', b'valley-first-tall', b'data-search="students"', b'prayer-well.js',
                        b'pv-base', b'grid-row: 3;', b'prayer-library-print.css?v=20261230-11',
-                       b'prayer-scene.js', b'prayer-finder.js', b'1886.pdf', b'<span hidden>'):
+                       b'prayer-scene.js', b'prayer-finder.js', b'1886.pdf', b'<span hidden>',
+                       b'id="p-healing"', b'drive from me the spirit', b'https://eeparchy.com/', b'Every prayer here comes from'):
             self.assertIn(needle, english)
             for replacement in (b'', needle * 2):
                 with self.subTest(needle=needle, replacement=replacement):
                     with self.assertRaises(ValueError):
                         strip(ROOT, library, english.replace(needle, replacement, 1))
+
+    def test_every_prayer_of_the_library_names_its_catholic_source(self):
+        # The owner's rule of 31 December 2026: every prayer and every Bible passage comes from a Catholic or Maronite source.
+        import re
+        from bs4 import BeautifulSoup
+        library = 'prayer-library.html'
+        words = json.loads((ROOT / 'locales/en/library-prayers-copy.json').read_text())['copy']
+        bound = re.findall(r'\{\{copy library-prayers ([\w.-]+)\}\}', (ROOT / 'src/pages' / library).read_text())
+        self.assertEqual(set(bound), set(words))
+        named = re.compile(r'Douay-Rheims|Catechism|Maronite Catholic Church|Eparchy of|Pope Benedict XVI|Pope Francis|EWTN|Diocese of')
+        led_on = {'p-feast-charbel', 'p-after-communion', 'p-before-confession'}  # They lead to a prayer that stands elsewhere with its source.
+        cards = BeautifulSoup((ROOT / library).read_text(), 'html.parser').select('.prayer-card')
+        self.assertGreater(len(cards), 20)
+        for card in cards:
+            source = [dt.find_next_sibling('dd').get_text() for dt in card.select('dt') if dt.get_text() == 'Source & tradition']
+            with self.subTest(prayer=card['id']):
+                self.assertEqual(len(source), 1)
+                if card['id'] not in led_on:
+                    self.assertRegex(source[0], named)
+
+    def test_no_prayer_page_names_a_protestant_bible_or_prayer_book(self):
+        import re
+        other = re.compile(r'(?<![A-Za-z])(KJV|NKJV|NIV|ESV|NRSV|NASB|ASV|King James|New International Version|English Standard Version|'
+                           r'Book of Common Prayer|Nicene and Post-Nicene)(?![A-Za-z])')
+        pages = ['prayer-library.html', 'litany-of-saint-charbel.html', 'angel-prayers.html', 'daily-prayer.html',
+                 *(page.name for page in ROOT.glob('saint-charbel-*.html') if re.search('prayer|novena|chaplet', page.name))]
+        self.assertGreater(len(pages), 20)
+        for page in pages:
+            with self.subTest(page=page):
+                self.assertEqual(other.findall((ROOT / page).read_text()), [])
 
     def test_healing_english_snippet_preserves_reviewed_arabic_preimage(self):
         import hashlib
