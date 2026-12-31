@@ -2891,6 +2891,8 @@ for (const hash of ['clothing', 'kids']) test('a phone that is turned and a scen
     const r = await section.locator('.collection-stage').boundingBox(), Y = Math.round(r.y + r.height * .45);
     lift = await finger(page, stroke([m + 30, Y], [m - 40, Y], 200), { lift: false });
     await page.locator('.sc-motion').evaluate(b => b.click()); await page.waitForTimeout(300); await lift();
+    await expect(section, 'stopped, the photograph is there').not.toHaveClass(/is-live/); await expect(section.locator('.collection-stage img')).toHaveCSS('opacity', '1');
+    await page.locator('.sc-motion').evaluate(b => b.click()); await expect(section).toHaveClass(/is-live/, { timeout: 10000 }); // A stopped scene is not drawn, so its place shows only now.
     await expect.poll(whole, { timeout: 8000 }).toBe(true); expect(at.errors).toEqual([]);
   } finally { await at.end(); }
 });
@@ -2908,43 +2910,44 @@ test('without the shared movement the photographs stay, and a page without a pri
   }
 });
 
-for (const id of ['clothing', 'kids']) test('the page below stays where it is while every piece goes by, in ' + id, async ({}, info) => {
+// One test for each window: a slow machine then has its time for each one.
+const WINDOWS = [[320, 200], [360, 100], [360, 150], [390, 100], [390, 150], [430, 100], [430, 150], [1366, 100]];
+for (const id of ['clothing', 'kids']) for (const [width, letters] of WINDOWS) test(`the page below stays where it is while every piece goes by, in ${id}, ${width} px, letters ${letters}%`, async ({}, info) => {
   test.slow();
-  for (const [width, letters] of [[320, 200], [360, 100], [360, 150], [390, 100], [390, 150], [430, 100], [430, 150], [1366, 100]]) {
-    const at = await open(info, width > 1000 ? { ...WIDE, hasTouch: true } : { ...PHONE, viewport: { width, height: 844 } }, '', { setup: salePage, before: `addEventListener('DOMContentLoaded', () => document.documentElement.style.setProperty('font-size', '${letters}%', 'important'))` }), { page } = at, section = page.locator('#' + id), name = `${width} px, letters ${letters}%`;
-    try {
-      await section.locator('.collection-stage').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
-      await expect(section, name).toHaveClass(/is-live/, { timeout: 12000 });
-      await expect(section.locator('.collection-offer button')).toBeVisible();
-      await expect.poll(() => section.evaluate(e => e.wardrobe.state.awake), { timeout: 12000 }).toBe(0);
-      await section.evaluate(e => { // Every picture: how high the stand is, and whose words are on the card.
-        const seen = window.highs = { heights: new Set(), words: new Set(), rows: new Set() }, row = e.querySelector('.collection-offer');
-        requestAnimationFrame(function look() { seen.heights.add(Math.round(e.getBoundingClientRect().height * 10) / 10); seen.words.add(e.querySelector('h3:not([hidden] *)').textContent); seen.rows.add(Math.round(row.getBoundingClientRect().bottom - e.getBoundingClientRect().top)); requestAnimationFrame(look); });
-      });
-      const box = await section.locator('.collection-stage').boundingBox(), y = Math.round(box.y + box.height * .45), m = Math.round(box.x + box.width / 2), many = id === 'kids' ? 7 : 5;
-      for (let i = 1; i < many; i++) { await finger(page, stroke([m + 60, y], [m - 60, y], 160)); await page.waitForTimeout(700); }
-      const { heights, words, rows } = await page.evaluate(() => ({ heights: [...highs.heights], words: [...highs.words], rows: [...highs.rows] }));
-      console.log(id, name, heights, words.length);
-      expect(words.length, name + ': every piece was in front').toBe(many);
-      expect(heights, name + ': one height before, during and after').toHaveLength(1);
-      if (id === 'clothing') expect(Math.max(...rows) - Math.min(...rows), name + ': price and button keep their place').toBeLessThanOrEqual(1);
-      // Every piece in every design, and again after the letters were made smaller or larger on the living page.
-      const every = () => section.evaluate(async (e, wide) => {
-        const select = e.querySelector('select'), high = new Set();
-        for (const { value } of select.options) for (const button of e.querySelectorAll('.collection-pieces button')) {
-          select.value = value; select.dispatchEvent(new Event('change')); button.click(); await 0;
-          high.add(Math.round((wide ? e.querySelector('.collection-info') : e).getBoundingClientRect().height));
-        }
-        return [...high];
-      }, width > 1000);
-      const all = await every(); expect(all, name + ': every piece in every design').toHaveLength(1);
-      for (const other of [letters === 100 ? 130 : 100, letters]) {
-        await page.evaluate(size => document.documentElement.style.setProperty('font-size', size + '%', 'important'), other);
-        await expect.poll(() => section.evaluate(e => e.wardrobe.state.awake), { timeout: 12000 }).toBe(0); await page.waitForTimeout(300);
-        const now = await every(); expect(now, `${name}, then ${other}%`).toHaveLength(1);
-        if (other === letters) expect(now, name + ': the room goes back with the letters').toEqual(all); else expect(Math.sign(now[0] - all[0]), `${name}, then ${other}%`).toBe(Math.sign(other - letters));
+  const at = await open(info, width > 1000 ? { ...WIDE, hasTouch: true } : { ...PHONE, viewport: { width, height: 844 } }, '', { setup: salePage, before: `addEventListener('DOMContentLoaded', () => document.documentElement.style.setProperty('font-size', '${letters}%', 'important'))` }), { page } = at, section = page.locator('#' + id), name = `${width} px, letters ${letters}%`;
+  try {
+    await section.locator('.collection-stage').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await expect(section, name).toHaveClass(/is-live/, { timeout: 12000 });
+    await expect(section.locator('.collection-offer button')).toBeVisible();
+    await expect.poll(() => section.evaluate(e => e.wardrobe.state.awake), { timeout: 12000 }).toBe(0);
+    await section.evaluate(e => { // Every picture: how high the stand is, and whose words are on the card.
+      const seen = window.highs = { heights: new Set(), words: new Set(), rows: new Set() }, row = e.querySelector('.collection-offer');
+      requestAnimationFrame(function look() { seen.heights.add(Math.round(e.getBoundingClientRect().height * 10) / 10); seen.words.add(e.querySelector('h3:not([hidden] *)').textContent); seen.rows.add(Math.round(row.getBoundingClientRect().bottom - e.getBoundingClientRect().top)); requestAnimationFrame(look); });
+    });
+    const box = await section.locator('.collection-stage').boundingBox(), y = Math.round(box.y + box.height * .45), m = Math.round(box.x + box.width / 2), many = id === 'kids' ? 7 : 5;
+    for (let i = 1; i < many; i++) { await finger(page, stroke([m + 60, y], [m - 60, y], 160)); await page.waitForTimeout(700); }
+    const { heights, words, rows } = await page.evaluate(() => ({ heights: [...highs.heights], words: [...highs.words], rows: [...highs.rows] }));
+    console.log(id, name, heights, words.length);
+    expect(words.length, name + ': every piece was in front').toBe(many);
+    expect(heights, name + ': one height before, during and after').toHaveLength(1);
+    if (id === 'clothing') expect(Math.max(...rows) - Math.min(...rows), name + ': price and button keep their place').toBeLessThanOrEqual(1);
+    // Every piece in every design, and again after the letters were made smaller or larger on the living page.
+    const every = () => section.evaluate(async (e, wide) => {
+      const select = e.querySelector('select'), high = new Set();
+      for (const { value } of select.options) for (const button of e.querySelectorAll('.collection-pieces button')) {
+        select.value = value; select.dispatchEvent(new Event('change')); button.click(); await 0;
+        high.add(Math.round((wide ? e.querySelector('.collection-info') : e).getBoundingClientRect().height));
       }
-      expect(at.errors).toEqual([]);
-    } finally { await at.end(); }
-  }
+      return [...high];
+    }, width > 1000);
+    const all = await every(); expect(all, name + ': every piece in every design').toHaveLength(1);
+    for (const other of [letters === 100 ? 130 : 100, letters]) {
+      await page.evaluate(size => document.documentElement.style.setProperty('font-size', size + '%', 'important'), other);
+      await section.locator('.collection-stage').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' })); // Larger letters above push it out of the window, and unseen it does not draw.
+      await expect.poll(() => section.evaluate(e => e.wardrobe.state.awake), { timeout: 12000 }).toBe(0); await page.waitForTimeout(300);
+      const now = await every(); expect(now, `${name}, then ${other}%`).toHaveLength(1);
+      if (other === letters) expect(now, name + ': the room goes back with the letters').toEqual(all); else expect(Math.sign(now[0] - all[0]), `${name}, then ${other}%`).toBe(Math.sign(other - letters));
+    }
+    expect(at.errors).toEqual([]);
+  } finally { await at.end(); }
 });

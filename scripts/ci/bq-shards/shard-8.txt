@@ -89,14 +89,14 @@
 [laptop] › art.spec.js › public plain grid has reserved space and no overflow
 [laptop] › awake.spec.js › a prayer in sight keeps the screen awake for ten minutes at most, then a new visit may ask again
 [laptop] › awake.spec.js › the real reader holds the lock away from the text, and stops when hidden
-[laptop] › calm.spec.js › a scene first seen after stopping stays still at #candlelight
-[laptop] › calm.spec.js › drift rests in five seconds and returns briefly on /news
-[laptop] › calm.spec.js › header safeguards › no motion control for a refused card on /saint-charbel-novena-day-9
-[laptop] › calm.spec.js › one clear, named target on /ar/news
-[laptop] › calm.spec.js › one clear, named target on /testimonies
-[laptop] › calm.spec.js › stopping in a gallery keeps the room and picture controls on /art/lebanese-saints
-[laptop] › calm.spec.js › the picture settles and can move again on /angel-prayers
-[laptop] › calm.spec.js › translate.js parses without ES2020 syntax
+[laptop] › calm.spec.js › a resting sky stays in place on stop and play after scrolling
+[laptop] › calm.spec.js › cards stay level when stopped on /videos
+[laptop] › calm.spec.js › header safeguards › no motion control for a refused card on /angel-prayers
+[laptop] › calm.spec.js › one clear, named target on /angel-prayers
+[laptop] › calm.spec.js › one clear, named target on /saints
+[laptop] › calm.spec.js › service-worker.js parses without ES2020 syntax
+[laptop] › calm.spec.js › the minibook promises fit under the header with twice-sized wider letters
+[laptop] › calm.spec.js › the shared vigil script keeps its 100 byte allowance under the 24.5 KiB limit
 [laptop] › contrast-gradient-gate.spec.js › gradient contrast /story
 [laptop] › contrast-gradient-gate.spec.js › gradient contrast /voice-testimony
 [laptop] › element-collision.spec.js › language controls ar 1100 100% short
@@ -119,13 +119,13 @@
 [laptop] › floating-menu.spec.js › pt: the header stands still while the page loads
 [laptop] › floating-menu.spec.js › the back gesture of a phone closes the menu
 [laptop] › floating-menu.spec.js › the tote tells what it holds, in every language, and follows other windows
+[laptop] › floating-menu.spec.js › without scripting the header goes with the page, and long names stay in the window with large letters
 [laptop] › follow-us.spec.js › follow-us no horizontal overflow /ar/ 100% text 390px
 [laptop] › footer-locale-navigation.spec.js › /22nd-of-the-month footer section navigation, JS=true
 [laptop] › footer-locale-navigation.spec.js › /de/biografie footer section navigation, JS=false
 [laptop] › footer-locale-navigation.spec.js › /saint-charbel-prayers footer section navigation, JS=true
 [laptop] › footer-locale-navigation.spec.js › /visit-annaya footer section navigation, JS=true
-[laptop] › gallery-window.spec.js › Back from another document returns to the open photo on /gallery
-[laptop] › gallery-window.spec.js › search owns the keyboard over an open photo on /ar/gallery
+[laptop] › gallery-window.spec.js › history changes dismiss search before moving focus to or from a photo on /ar/gallery
 [laptop] › german-exact-publication.spec.js › /de/biografie: complete German page, honest language control and localized chrome
 [laptop] › growth-events.spec.js › a browser that a program steers is no visitor, also without the marker of our own checks
 [laptop] › growth-events.spec.js › private subscription links › a personal link never loads analytics and only the confirmation button unsubscribes
@@ -138,7 +138,7 @@
 [laptop] › guide-shared-nav.spec.js › /ar/rosary-guide shows the shared header and one language selector
 [laptop] › guide-shared-nav.spec.js › /pt/festa shows the shared header and one language selector
 [laptop] › guide-shared-nav.spec.js › the links of a guide are underlined, its list of contents is not
-[laptop] › header-text-scale.spec.js › the name stays whole in its line when the browser enlarges the text /prayer-library 360px
+[laptop] › header-text-scale.spec.js › the name stays whole in its line when the browser enlarges the text /angel-prayers 360px
 [laptop] › history-master.spec.js › it full history has complete joins, English access and decoded images
 [laptop] › home-order.spec.js › a Letter goes on in the form of its own language
 [laptop] › home-order.spec.js › the sign for an English page never leaves its last word, at any size of letters
@@ -167,17 +167,17 @@
 [laptop] › letters-form.spec.js › return during a pending submission protects a newer draft on rejection
 [laptop] › letters-form.spec.js › turnstile fits a narrow letter form in both directions and keeps the site locale
 [laptop] › light-pages.spec.js › /de/annaya-tour opens in the light, its photographs stay large
-[laptop] › light-pages.spec.js › the introduction of /privacy-policy keeps "marsharbel.com" in one piece and off the picture
+[laptop] › light-pages.spec.js › the headline of /privacy-policy keeps "Privacy" in one piece and off the picture
 [laptop] › limited-launch.spec.js › hi history launch truth
-[laptop] › living-sky.spec.js › every gate for nested styles also asks for what came with them, and no question stands inside a drawn part
-[laptop] › living-sky.spec.js › golden light opens below the menu and sunrise stays low above the cloud bank
-[laptop] › living-sky.spec.js › nobody waits for a photograph: at first only its colors are there
-[laptop] › living-sky.spec.js › the sun follows the last line of News as the words wrap in either direction
+[laptop] › living-sky.spec.js › a picture that does not come after the window has turned gives way to the still one that fits
+[laptop] › living-sky.spec.js › every opening of light comes to life, a translation under the sky of its English page: part 4
+[laptop] › living-sky.spec.js › no opening draws a ring around the sun
+[laptop] › living-sky.spec.js › the brake: made-up phones, and both scripts brake alike
 [laptop] › locale-preference-routing.spec.js › /bekaa-kafra leaves English copy and LTR on legacy route despite an Arabic preference
 [laptop] › locale-preference-routing.spec.js › a story does not substitute its pending Arabic identity
-[laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie hi navigates to stays English: unavailable twin
-[laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil de navigates to stays English: unavailable twin
-[laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil th navigates to stays English: unavailable twin
+[laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie es navigates to stays English: unavailable twin
+[laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie zh-Hans navigates to stays English: unavailable twin
+[laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil pt navigates to stays English: unavailable twin
 [laptop] › mb16-language-selector.spec.js › MB16 home de offers all published homes
 [laptop] › miracle-numbers.spec.js › /de/miracles/ writes years without a separator and large numbers with one
 [laptop] › miracle-numbers.spec.js › /miracles/ writes years without a separator and large numbers with one
@@ -213,82 +213,84 @@
 [laptop] › prayer-keyed-masters.spec.js › /pl/modlitwy full keyed master 320px
 [laptop] › prayer-keyed-masters.spec.js › /pt/novena full keyed master 320px
 [laptop] › prayer-keyed-masters.spec.js › /ru/molitvy full keyed master 320px
-[laptop] › prayer-library.spec.js › landscape sharing › a news Copy confirmation wraps below its headline at double text
-[laptop] › prayer-library.spec.js › the mountain is disclosed as a personal dream in the visible caption
-[laptop] › prayer-live.spec.js › every letter can be read while the lamp burns: /saint-charbel-prayer-for-healing, 390 pixels, 100 percent
+[laptop] › prayer-library.spec.js › copy shares the current language without obscuring the mountain
+[laptop] › prayer-library.spec.js › suggested words still work with the finder catalog offline
+[laptop] › prayer-live.spec.js › every letter can be read while the lamp burns: /saint-charbel-novena-day-9, 390 pixels, 200 percent
 [laptop] › prayer-mirror.spec.js › /ru/molitvy keeps authored prayer copy and refuses pending twins
-[laptop] › prayer-mountain.spec.js › a cave still opens after initial pageshow
-[laptop] › prayer-mountain.spec.js › a figure that arrives in the morning does not appear for the prayer of yesterday
-[laptop] › prayer-mountain.spec.js › a held touch keeps its prayer › en through text
-[laptop] › prayer-mountain.spec.js › a phone sets aside the words once and never moves a line under the reader
-[laptop] › prayer-mountain.spec.js › a turn during the blessing with a missing image reveals the painted figure and verse
-[laptop] › prayer-mountain.spec.js › an upright blessing draws the new landscape immediately at 10500
-[laptop] › prayer-mountain.spec.js › each extra lamp names its doorway on focus, hover and press
-[laptop] › prayer-mountain.spec.js › firefox touches the centre and stones of each named arch still
-[laptop] › prayer-mountain.spec.js › initial missing rim keeps the smaller landscape and the finished blessing without a mixed pair
-[laptop] › prayer-mountain.spec.js › midnight clears the painted frame even before the next draw or the next photograph
-[laptop] › prayer-mountain.spec.js › passing the ring shows the words while the top of the picture can still be seen
-[laptop] › prayer-mountain.spec.js › print preview during a picture change resumes with the current mountain
-[laptop] › prayer-mountain.spec.js › resolution follows measured improvement during half the pixels helps
-[laptop] › prayer-mountain.spec.js › rotation refuses a wrong-shaped rim
-[laptop] › prayer-mountain.spec.js › starts with the still picture on save
-[laptop] › prayer-mountain.spec.js › the frame of the keyboard focus is bright on the dark mountain
-[laptop] › prayer-mountain.spec.js › the opening settles without shifting the first screen
-[laptop] › prayer-mountain.spec.js › the server hint and both layers select one crop at every boundary
-[laptop] › prayer-mountain.spec.js › the well stays alive, lit names remain readable and the painted gesture has no cuts
-[laptop] › prayer-mountain.spec.js › webkit touches the centre and stones of each named arch still
-[laptop] › prayer-room.spec.js › /saint-charbel-novena-day-9 has 9 candles
-[laptop] › prayer-room.spec.js › Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters usual, half 2
-[laptop] › prayer-room.spec.js › every day of the novena begins below its candle: /ar/novena
-[laptop] › prayer-room.spec.js › every prayer page opens in the cave of prayer, and every word has its own place: part 2
-[laptop] › prayer-room.spec.js › letters twice as large stay inside a small window
-[laptop] › prayer-room.spec.js › no title and no small line has another number of lines while its letters are on their way: part 1
-[laptop] › prayer-room.spec.js › the first picture is the room itself before the lamp is lit, with the one who prays in it
-[laptop] › prayer-room.spec.js › the room is light to carry
-[laptop] › prayer-room.spec.js › without a card, with Save-Data and after a lost card the still picture stays, and no word moves
+[laptop] › prayer-mountain.spec.js › a cave chosen during the light still opens when the card is lost
+[laptop] › prayer-mountain.spec.js › a failed current depth on resize cannot leave the wrong picture
+[laptop] › prayer-mountain.spec.js › a held touch keeps its prayer › en through late script with missing saint
+[laptop] › prayer-mountain.spec.js › a late mountain style still starts the sharp picture and the blessing
+[laptop] › prayer-mountain.spec.js › a slow change of photograph keeps the moment when the water stays in view
+[laptop] › prayer-mountain.spec.js › an interrupted boot can restart from the page cache
+[laptop] › prayer-mountain.spec.js › chromium touches the centre and stones of each named arch without script
+[laptop] › prayer-mountain.spec.js › firefox keeps the last choice across the first live frame and Back
+[laptop] › prayer-mountain.spec.js › hold the frame only until the replacement rim fails, then keep the last complete pair
+[laptop] › prayer-mountain.spec.js › leaving the page cancels the passage, and a restored page starts clean
+[laptop] › prayer-mountain.spec.js › only a completed prayer announces the localized verse reduce
+[laptop] › prayer-mountain.spec.js › pressing each name holds the row in place through release and opens that prayer 768
+[laptop] › prayer-mountain.spec.js › releases the entire scene on save
+[laptop] › prayer-mountain.spec.js › rotation refuses a wrong-shaped mask
+[laptop] › prayer-mountain.spec.js › starts with the still picture on forced
+[laptop] › prayer-mountain.spec.js › the card gets whole photographs when a phone is turned before the scene is ready
+[laptop] › prayer-mountain.spec.js › the mountain stays in the picture when an iPhone is turned, with the offline worker running
+[laptop] › prayer-mountain.spec.js › the saved German choice reaches the novena with motion true
+[laptop] › prayer-mountain.spec.js › the verse remains available after a failed valley-
+[laptop] › prayer-mountain.spec.js › webkit keeps the last choice across the first live frame and Back
+[laptop] › prayer-room.spec.js › /saint-charbel-novena-day-1 has 1 candles
+[laptop] › prayer-room.spec.js › Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters large by the setting, half 2
+[laptop] › prayer-room.spec.js › a window only decides which column a title takes, and never narrows it
+[laptop] › prayer-room.spec.js › every letter on the rock and on the glass can be read, letters of 200 percent
+[laptop] › prayer-room.spec.js › forced colors asked for later ends the room and gives everything back
+[laptop] › prayer-room.spec.js › no prayer moves when the styles of the living scenes come late: /saint-charbel-prayer-for-healing
+[laptop] › prayer-room.spec.js › one small portrait is preloaded and painted for both phone prayers, and the sharp stone follows
+[laptop] › prayer-room.spec.js › the nine candles sit on the level shelf, smaller ones behind larger ones
+[laptop] › prayer-room.spec.js › with larger letters set in the browser the photograph stands below the title, also before the scripts have come
 [laptop] › prayer-share-runtime.spec.js › /ru/molitvy reviewed share labels render and work
-[laptop] › prayer-well.spec.js › a late font of the title does not move the well after the arrival: 820 x 1180
-[laptop] › prayer-well.spec.js › a stalled first request cannot swallow Amen prayer-well.json
-[laptop] › prayer-well.spec.js › each full prayer ends at a keyboard-accessible Amen /litany-of-saint-charbel
-[laptop] › prayer-well.spec.js › each full prayer ends at a keyboard-accessible Amen /saint-charbel-prayer-for-healing
-[laptop] › prayer-well.spec.js › returning to a scrolled well › history honours a finished prayer wherever the water is in view
-[laptop] › prayer-well.spec.js › the way to the well never stops with half a header: 768 x 1130
+[laptop] › prayer-well.spec.js › a late font of the title does not move the well after the arrival: 390 x 844
+[laptop] › prayer-well.spec.js › a request without an answer and a refused one do not lose the words of Amen
+[laptop] › prayer-well.spec.js › blocked storage or a bare fragment cannot make a figure appear
+[laptop] › prayer-well.spec.js › each full prayer ends at a keyboard-accessible Amen /saint-charbel-prayer-for-depression
+[laptop] › prayer-well.spec.js › returning to a scrolled well › Back honours a finished prayer wherever the water is in view
+[laptop] › prayer-well.spec.js › the last spoken line leaves the reader focused and Amen voluntary en
 [laptop] › qadisha-french-mirror.spec.js › /qadisha-valley retains Qadisha content and the single language selector
 [laptop] › rosary-meditation.spec.js › Auto Prayer switched on after the words of a step goes on from there
 [laptop] › rosary-meditation.spec.js › the timer begins the prayer if no voice sounds
 [laptop] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /saint-of-the-day 768px
 [laptop] › saint-of-day-archive-layout.spec.js › today stands first, then the days to come, then the past /saint-of-the-day
 [laptop] › saint-of-day.spec.js › saint date and axe / 2027-01-02
-[laptop] › saint-of-day.spec.js › saint date and axe / 2027-01-08
+[laptop] › saint-of-day.spec.js › saint date and axe / 2027-01-06
 [laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-30
 [laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2027-01-05
-[laptop] › saint-of-day.spec.js › saint date and axe /th/ 2027-01-07
+[laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2027-01-08
+[laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2027-01-06
 [laptop] › same-page-compact-helper.spec.js › / at 390 keeps compact header without blanket unavailable helper
 [laptop] › selector-reader-journeys.spec.js › unavailable Secret Prayer locale does not enable a route or substitute a home
 [laptop] › service-worker-versions.spec.js › scripts and styles in the service worker › a file that a page has loaded is not loaded again, and a changed file comes at once
 [laptop] › service-worker-versions.spec.js › scripts and styles in the service worker › a page that a script reads comes from the network as long as there is one
 [laptop] › service-worker-versions.spec.js › scripts and styles in the service worker › a worker update removes old private links and preserves ordinary offline reading
-[laptop] › service-worker-versions.spec.js › scripts and styles in the service worker › after the update Letters keep a globe without a network, and no saved scene moves past a stop
 [laptop] › site-quality.spec.js › /rosary-visual-guide.html › renders without overflow, broken images, console errors, or serious accessibility issues
 [laptop] › source-safeguards.spec.js › es source-first safeguards stay readable
 [laptop] › source-safeguards.spec.js › zh-Hans source-first safeguards stay readable
 [laptop] › store-light.spec.js › a piece at rest is its own finished picture, and without its empty place the picture stays: group 3
+[laptop] › store-light.spec.js › morning light follows a scroll and completely settles when motion is reduced
 [laptop] › store-light.spec.js › the first picture of every room is the still under it
 [laptop] › store-light.spec.js › without a card, with Save-Data or without files the stills stay, and nothing breaks
-[laptop] › store-live.spec.js › Back restores both collections before the first drawing in chromium
-[laptop] › store-live.spec.js › a direct link to a piece keeps every view of every piece
-[laptop] › store-live.spec.js › a phone that is turned and a scene that is stopped while a finger holds the line, in kids
-[laptop] › store-live.spec.js › a ready photo stays visible until the stand takes over in webkit
-[laptop] › store-live.spec.js › after the cap a larger piece fits into the picture from the first moment on phone
-[laptop] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 390
-[laptop] › store-live.spec.js › ended twice before the stone arrives: the late background makes no further uploads
-[laptop] › store-live.spec.js › first view and a short scroll keep both live stands asleep on phone, catalog false
-[laptop] › store-live.spec.js › hanging sleeves, flat print and two clear neighbours in clothing on phone
-[laptop] › store-live.spec.js › nothing jumps: a flick, a far tap, two quick taps, a hold in the middle of a glide, in kids
-[laptop] › store-live.spec.js › pictures are given back after they are on the card, and an ended scene asks for nothing
-[laptop] › store-live.spec.js › the card is lost before the stone arrives: the late background makes no further uploads
-[laptop] › store-live.spec.js › the entrance starts at once from beside its place, comes to rest once, and nothing starts it again, in kids
-[laptop] › store-live.spec.js › the name belongs to the piece nearest to the middle, and the button waits for it after a far tap, in clothing
+[laptop] › store-live.spec.js › a blank outline cannot leave the baby garment behind its hook in webkit
+[laptop] › store-live.spec.js › a model returns to the plain photograph even before the motion change event arrives
+[laptop] › store-live.spec.js › a ready photo stays visible until the stand takes over in chromium
+[laptop] › store-live.spec.js › a trackpad moves the line, its long tail does not carry it on, and up and down it scrolls the page, in kids
+[laptop] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 1366
+[laptop] › store-live.spec.js › drawn kids prints match photographs and orientation on laptop
+[laptop] › store-live.spec.js › first view and a short scroll keep both live stands asleep on laptop, catalog false
+[laptop] › store-live.spec.js › from near the word on the back stays in the picture while the air moves
+[laptop] › store-live.spec.js › nothing is drawn while the photograph of the page is shown instead
+[laptop] › store-live.spec.js › only a decoded model gets a frame and its messages have an opaque ground
+[laptop] › store-live.spec.js › the cap retains the photographed crown, badge and visor on laptop
+[laptop] › store-live.spec.js › the cloth stays behind its hanger, swings through and comes to rest, without a change of its dye, in kids
+[laptop] › store-live.spec.js › the limestone joins the evening without a bright line, including when the rail falls back
+[laptop] › store-live.spec.js › the page below stays where it is while every piece goes by, in clothing, 390 px, letters 100%
+[laptop] › store-live.spec.js › the page below stays where it is while every piece goes by, in kids, 390 px, letters 100%
 [laptop] › store-live.spec.js › the room stays while the photograph of a model gives way to its other side
 [laptop] › store-live.spec.js › the wooden pegs touch both shoulders and the sun casts a shadow on phone
 [laptop] › store-live.spec.js › when its styles come empty there is no scene, and the page keeps its height: wide
@@ -478,14 +480,14 @@
 [phone] › art.spec.js › print keeps room headings and captions but removes interactive controls
 [phone] › awake.spec.js › a prayer in sight keeps the screen awake for ten minutes at most, then a new visit may ask again
 [phone] › awake.spec.js › the real reader holds the lock away from the text, and stops when hidden
-[phone] › calm.spec.js › a scene first seen after stopping stays still at #candlelight
-[phone] › calm.spec.js › drift rests in five seconds and returns briefly on /news
-[phone] › calm.spec.js › header safeguards › no motion control for a refused card on /saint-charbel-novena-day-9
-[phone] › calm.spec.js › one clear, named target on /ar/news
-[phone] › calm.spec.js › one clear, named target on /testimonies
-[phone] › calm.spec.js › stopping in a gallery keeps the room and picture controls on /art/lebanese-saints
-[phone] › calm.spec.js › the picture settles and can move again on /angel-prayers
-[phone] › calm.spec.js › translate.js parses without ES2020 syntax
+[phone] › calm.spec.js › a resting sky stays in place on stop and play after scrolling
+[phone] › calm.spec.js › cards stay level when stopped on /videos
+[phone] › calm.spec.js › header safeguards › no motion control for a refused card on /angel-prayers
+[phone] › calm.spec.js › one clear, named target on /angel-prayers
+[phone] › calm.spec.js › one clear, named target on /saints
+[phone] › calm.spec.js › service-worker.js parses without ES2020 syntax
+[phone] › calm.spec.js › the minibook promises fit under the header with twice-sized wider letters
+[phone] › calm.spec.js › the shared vigil script keeps its 100 byte allowance under the 24.5 KiB limit
 [phone] › element-collision.spec.js › language controls ar 1100 100% long
 [phone] › element-collision.spec.js › language controls ar 1100 100% normal
 [phone] › element-collision.spec.js › language controls ar 1280 200% normal
@@ -512,14 +514,14 @@
 [phone] › floating-menu.spec.js › movement of the menu is short and stays in the menu
 [phone] › floating-menu.spec.js › pages with their own look keep their own header
 [phone] › floating-menu.spec.js › pt: name, seal and tools never touch, from 320 to 1920 px
+[phone] › floating-menu.spec.js › without scripting the header goes with the page, and long names stay in the window with large letters
 [phone] › floating-menu.spec.js › without the words of the menu, and without scripting, the header is complete
 [phone] › floating-menu.spec.js › zh-Hans: the header stands still while the page loads
 [phone] › follow-us.spec.js › follow-us no horizontal overflow /ar/ 200% text 390px
 [phone] › footer-locale-navigation.spec.js › /de/novene footer section navigation, JS=false
 [phone] › footer-locale-navigation.spec.js › /miracles/ footer section navigation, JS=true
 [phone] › footer-locale-navigation.spec.js › /rosary-intro footer section navigation, JS=true
-[phone] › gallery-window.spec.js › Back from another document returns to the open photo on /gallery
-[phone] › gallery-window.spec.js › search owns the keyboard over an open photo on /ar/gallery
+[phone] › gallery-window.spec.js › history changes dismiss search before moving focus to or from a photo on /ar/gallery
 [phone] › german-history-rewrite.spec.js › complete German history rewrite at 1440
 [phone] › german-history-rewrite.spec.js › complete German history rewrite at 390
 [phone] › growth-events.spec.js › QA browser suppresses growth clicks without changing visible sharing
@@ -527,7 +529,7 @@
 [phone] › growth-published-smoke.spec.js › growth regression pl saint /pl/biografia
 [phone] › growth-published-smoke.spec.js › growth regression th home /th/
 [phone] › guide-shared-nav.spec.js › standalone guide language links remain usable without JavaScript
-[phone] › header-text-scale.spec.js › the name stays whole in its line when the browser enlarges the text /prayer-library 360px
+[phone] › header-text-scale.spec.js › the name stays whole in its line when the browser enlarges the text /angel-prayers 360px
 [phone] › history-master.spec.js › es full history has complete joins, English access and decoded images
 [phone] › history-master.spec.js › it full history has complete joins, English access and decoded images
 [phone] › history-master.spec.js › pt full history has complete joins, English access and decoded images
@@ -563,17 +565,17 @@
 [phone] › letters-form.spec.js › letter editor recovery with older HTML
 [phone] › light-pages.spec.js › /de/annaya-tour opens in the light, its photographs stay large
 [phone] › light-pages.spec.js › /th/charbel-film-premiere has the menu of the site and stands in the light
-[phone] › light-pages.spec.js › the introduction of /privacy-policy keeps "marsharbel.com" in one piece and off the picture
+[phone] › light-pages.spec.js › the headline of /privacy-policy keeps "Privacy" in one piece and off the picture
 [phone] › light-pages.spec.js › the keyboard's place is seen on /submit-testimony
-[phone] › living-sky.spec.js › every gate for nested styles also asks for what came with them, and no question stands inside a drawn part
-[phone] › living-sky.spec.js › golden light opens below the menu and sunrise stays low above the cloud bank
-[phone] › living-sky.spec.js › nobody waits for a photograph: at first only its colors are there
-[phone] › living-sky.spec.js › the sun follows the last line of News as the words wrap in either direction
+[phone] › living-sky.spec.js › a picture that does not come after the window has turned gives way to the still one that fits
+[phone] › living-sky.spec.js › every opening of light comes to life, a translation under the sky of its English page: part 4
+[phone] › living-sky.spec.js › no opening draws a ring around the sun
+[phone] › living-sky.spec.js › the brake: made-up phones, and both scripts brake alike
 [phone] › locale-home-navigation.spec.js › /fr/ native section navigation JS=false
 [phone] › locale-preference-routing.spec.js › an explicit English prayer master URL stays on the full master
-[phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie hi navigates to stays English: unavailable twin
-[phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil de navigates to stays English: unavailable twin
-[phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil th navigates to stays English: unavailable twin
+[phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie es navigates to stays English: unavailable twin
+[phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie zh-Hans navigates to stays English: unavailable twin
+[phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil pt navigates to stays English: unavailable twin
 [phone] › mb16-language-selector.spec.js › MB16 home fr offers all published homes
 [phone] › miracle-numbers.spec.js › /ar/miracles/ writes years without a separator and large numbers with one
 [phone] › miracles-english-escape.spec.js › Arabic miracles keeps pending locales honest and English source clickable
@@ -619,51 +621,51 @@
 [phone] › prayer-keyed-masters.spec.js › /ru/molitvy full keyed master 1280px
 [phone] › prayer-keyed-masters.spec.js › /ru/molitvy full keyed master 320px
 [phone] › prayer-keyed-masters.spec.js › /ru/novena full keyed master 320px
-[phone] › prayer-library.spec.js › landscape sharing › a news Copy confirmation wraps below its headline at double text
+[phone] › prayer-library.spec.js › copy shares the current language without obscuring the mountain
 [phone] › prayer-library.spec.js › prayer library links into the rest of the site
-[phone] › prayer-library.spec.js › the mountain is disclosed as a personal dream in the visible caption
-[phone] › prayer-live.spec.js › every letter can be read while the lamp burns: /saint-charbel-prayer-for-healing, 390 pixels, 100 percent
+[phone] › prayer-library.spec.js › suggested words still work with the finder catalog offline
+[phone] › prayer-live.spec.js › every letter can be read while the lamp burns: /saint-charbel-novena-day-9, 390 pixels, 200 percent
 [phone] › prayer-mirror.spec.js › /ar/prayers keeps authored prayer copy and refuses pending twins
 [phone] › prayer-mirror.spec.js › /it/preghiere keeps authored prayer copy and refuses pending twins
 [phone] › prayer-mirror.spec.js › /pt/oracoes prayers mirror stays readable and complete
 [phone] › prayer-mirror.spec.js › /saint-charbel-prayers prayers mirror stays readable and complete
-[phone] › prayer-mountain.spec.js › a cave still opens after initial pageshow
-[phone] › prayer-mountain.spec.js › a figure that arrives in the morning does not appear for the prayer of yesterday
-[phone] › prayer-mountain.spec.js › a held touch keeps its prayer › en through text
-[phone] › prayer-mountain.spec.js › a phone sets aside the words once and never moves a line under the reader
-[phone] › prayer-mountain.spec.js › a turn during the blessing with a missing image reveals the painted figure and verse
-[phone] › prayer-mountain.spec.js › an upright blessing draws the new landscape immediately at 10500
-[phone] › prayer-mountain.spec.js › each extra lamp names its doorway on focus, hover and press
-[phone] › prayer-mountain.spec.js › firefox touches the centre and stones of each named arch still
-[phone] › prayer-mountain.spec.js › initial missing rim keeps the smaller landscape and the finished blessing without a mixed pair
-[phone] › prayer-mountain.spec.js › midnight clears the painted frame even before the next draw or the next photograph
-[phone] › prayer-mountain.spec.js › passing the ring shows the words while the top of the picture can still be seen
-[phone] › prayer-mountain.spec.js › print preview during a picture change resumes with the current mountain
-[phone] › prayer-mountain.spec.js › resolution follows measured improvement during half the pixels helps
-[phone] › prayer-mountain.spec.js › rotation refuses a wrong-shaped rim
-[phone] › prayer-mountain.spec.js › starts with the still picture on save
-[phone] › prayer-mountain.spec.js › the frame of the keyboard focus is bright on the dark mountain
-[phone] › prayer-mountain.spec.js › the opening settles without shifting the first screen
-[phone] › prayer-mountain.spec.js › the server hint and both layers select one crop at every boundary
-[phone] › prayer-mountain.spec.js › the well stays alive, lit names remain readable and the painted gesture has no cuts
-[phone] › prayer-mountain.spec.js › webkit touches the centre and stones of each named arch still
-[phone] › prayer-room.spec.js › /saint-charbel-novena-day-9 has 9 candles
-[phone] › prayer-room.spec.js › Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters usual, half 2
-[phone] › prayer-room.spec.js › every day of the novena begins below its candle: /ar/novena
-[phone] › prayer-room.spec.js › every prayer page opens in the cave of prayer, and every word has its own place: part 2
-[phone] › prayer-room.spec.js › letters twice as large stay inside a small window
-[phone] › prayer-room.spec.js › no title and no small line has another number of lines while its letters are on their way: part 1
-[phone] › prayer-room.spec.js › the first picture is the room itself before the lamp is lit, with the one who prays in it
-[phone] › prayer-room.spec.js › the room is light to carry
-[phone] › prayer-room.spec.js › without a card, with Save-Data and after a lost card the still picture stays, and no word moves
+[phone] › prayer-mountain.spec.js › a cave chosen during the light still opens when the card is lost
+[phone] › prayer-mountain.spec.js › a failed current depth on resize cannot leave the wrong picture
+[phone] › prayer-mountain.spec.js › a held touch keeps its prayer › en through late script with missing saint
+[phone] › prayer-mountain.spec.js › a late mountain style still starts the sharp picture and the blessing
+[phone] › prayer-mountain.spec.js › a slow change of photograph keeps the moment when the water stays in view
+[phone] › prayer-mountain.spec.js › an interrupted boot can restart from the page cache
+[phone] › prayer-mountain.spec.js › chromium touches the centre and stones of each named arch without script
+[phone] › prayer-mountain.spec.js › firefox keeps the last choice across the first live frame and Back
+[phone] › prayer-mountain.spec.js › hold the frame only until the replacement rim fails, then keep the last complete pair
+[phone] › prayer-mountain.spec.js › leaving the page cancels the passage, and a restored page starts clean
+[phone] › prayer-mountain.spec.js › only a completed prayer announces the localized verse reduce
+[phone] › prayer-mountain.spec.js › pressing each name holds the row in place through release and opens that prayer 768
+[phone] › prayer-mountain.spec.js › releases the entire scene on save
+[phone] › prayer-mountain.spec.js › rotation refuses a wrong-shaped mask
+[phone] › prayer-mountain.spec.js › starts with the still picture on forced
+[phone] › prayer-mountain.spec.js › the card gets whole photographs when a phone is turned before the scene is ready
+[phone] › prayer-mountain.spec.js › the mountain stays in the picture when an iPhone is turned, with the offline worker running
+[phone] › prayer-mountain.spec.js › the saved German choice reaches the novena with motion true
+[phone] › prayer-mountain.spec.js › the verse remains available after a failed valley-
+[phone] › prayer-mountain.spec.js › webkit keeps the last choice across the first live frame and Back
+[phone] › prayer-room.spec.js › /saint-charbel-novena-day-1 has 1 candles
+[phone] › prayer-room.spec.js › Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters large by the setting, half 2
+[phone] › prayer-room.spec.js › a window only decides which column a title takes, and never narrows it
+[phone] › prayer-room.spec.js › every letter on the rock and on the glass can be read, letters of 200 percent
+[phone] › prayer-room.spec.js › forced colors asked for later ends the room and gives everything back
+[phone] › prayer-room.spec.js › no prayer moves when the styles of the living scenes come late: /saint-charbel-prayer-for-healing
+[phone] › prayer-room.spec.js › one small portrait is preloaded and painted for both phone prayers, and the sharp stone follows
+[phone] › prayer-room.spec.js › the nine candles sit on the level shelf, smaller ones behind larger ones
+[phone] › prayer-room.spec.js › with larger letters set in the browser the photograph stands below the title, also before the scripts have come
 [phone] › prayer-share-runtime.spec.js › /pl/modlitwy reviewed share labels render and work
 [phone] › prayer-share-runtime.spec.js › /saint-charbel-novena reviewed share labels render and work
-[phone] › prayer-well.spec.js › a late font of the title does not move the well after the arrival: 820 x 1180
-[phone] › prayer-well.spec.js › a stalled first request cannot swallow Amen prayer-well.json
-[phone] › prayer-well.spec.js › each full prayer ends at a keyboard-accessible Amen /litany-of-saint-charbel
-[phone] › prayer-well.spec.js › each full prayer ends at a keyboard-accessible Amen /saint-charbel-prayer-for-healing
-[phone] › prayer-well.spec.js › returning to a scrolled well › history honours a finished prayer wherever the water is in view
-[phone] › prayer-well.spec.js › the way to the well never stops with half a header: 768 x 1130
+[phone] › prayer-well.spec.js › a late font of the title does not move the well after the arrival: 390 x 844
+[phone] › prayer-well.spec.js › a request without an answer and a refused one do not lose the words of Amen
+[phone] › prayer-well.spec.js › blocked storage or a bare fragment cannot make a figure appear
+[phone] › prayer-well.spec.js › each full prayer ends at a keyboard-accessible Amen /saint-charbel-prayer-for-depression
+[phone] › prayer-well.spec.js › returning to a scrolled well › Back honours a finished prayer wherever the water is in view
+[phone] › prayer-well.spec.js › the last spoken line leaves the reader focused and Amen voluntary en
 [phone] › qadisha-french-mirror.spec.js › /ar/qadisha-valley retains Qadisha content and the single language selector
 [phone] › qadisha-french-mirror.spec.js › fr Qadisha keeps authored language and offers English while refusing pending non-English
 [phone] › qadisha-mirror.spec.js › /ar/qadisha-valley keeps the reviewed sections and images
@@ -675,40 +677,42 @@
 [phone] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /ar/saint-of-the-day 390px
 [phone] › saint-of-day.spec.js › saint date and axe / 2026-12-30
 [phone] › saint-of-day.spec.js › saint date and axe / 2027-01-05
-[phone] › saint-of-day.spec.js › saint date and axe / 2027-01-08
+[phone] › saint-of-day.spec.js › saint date and axe / 2027-01-06
 [phone] › saint-of-day.spec.js › saint date and axe /ar/ 2027-01-02
 [phone] › saint-of-day.spec.js › saint date and axe /ar/ 2027-01-04
 [phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-30
 [phone] › saint-of-day.spec.js › saint date and axe /hi/ 2027-01-03
+[phone] › saint-of-day.spec.js › saint date and axe /hi/ 2027-01-08
 [phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-30
-[phone] › saint-of-day.spec.js › saint date and axe /th/ 2027-01-07
 [phone] › saint-of-day.spec.js › saint no-JS remains absent
 [phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2027-01-04
+[phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2027-01-06
 [phone] › same-page-compact-helper.spec.js › /story at 390 keeps compact header without blanket unavailable helper
 [phone] › search-keyboard.spec.js › English short guide search boots /en/annaya
 [phone] › search-keyboard.spec.js › recent search and clear work with keyboard /
 [phone] › selector-reader-journeys.spec.js › selector prayer EN to ar and back
 [phone] › selector-reader-journeys.spec.js › selector prayer EN to es and back
 [phone] › selector-reader-journeys.spec.js › selector saint EN to fr and back
-[phone] › service-worker-versions.spec.js › scripts and styles in the service worker › after the update Letters keep a globe without a network, and no saved scene moves past a stop
 [phone] › site-quality.spec.js › /index.html › renders without overflow, broken images, console errors, or serious accessibility issues
 [phone] › site-quality.spec.js › /saint-charbel-novena.html › renders without overflow, broken images, console errors, or serious accessibility issues
 [phone] › site-quality.spec.js › /story.html › renders without overflow, broken images, console errors, or serious accessibility issues
 [phone] › source-safeguards.spec.js › ru source-first safeguards stay readable
-[phone] › store-live.spec.js › Back restores both collections before the first drawing in chromium
-[phone] › store-live.spec.js › a direct link to a piece keeps every view of every piece
-[phone] › store-live.spec.js › a phone that is turned and a scene that is stopped while a finger holds the line, in kids
-[phone] › store-live.spec.js › a ready photo stays visible until the stand takes over in webkit
-[phone] › store-live.spec.js › after the cap a larger piece fits into the picture from the first moment on phone
-[phone] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 390
-[phone] › store-live.spec.js › ended twice before the stone arrives: the late background makes no further uploads
-[phone] › store-live.spec.js › first view and a short scroll keep both live stands asleep on phone, catalog false
-[phone] › store-live.spec.js › hanging sleeves, flat print and two clear neighbours in clothing on phone
-[phone] › store-live.spec.js › nothing jumps: a flick, a far tap, two quick taps, a hold in the middle of a glide, in kids
-[phone] › store-live.spec.js › pictures are given back after they are on the card, and an ended scene asks for nothing
-[phone] › store-live.spec.js › the card is lost before the stone arrives: the late background makes no further uploads
-[phone] › store-live.spec.js › the entrance starts at once from beside its place, comes to rest once, and nothing starts it again, in kids
-[phone] › store-live.spec.js › the name belongs to the piece nearest to the middle, and the button waits for it after a far tap, in clothing
+[phone] › store-light.spec.js › morning light follows a scroll and completely settles when motion is reduced
+[phone] › store-live.spec.js › a blank outline cannot leave the baby garment behind its hook in webkit
+[phone] › store-live.spec.js › a model returns to the plain photograph even before the motion change event arrives
+[phone] › store-live.spec.js › a ready photo stays visible until the stand takes over in chromium
+[phone] › store-live.spec.js › a trackpad moves the line, its long tail does not carry it on, and up and down it scrolls the page, in kids
+[phone] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 1366
+[phone] › store-live.spec.js › drawn kids prints match photographs and orientation on laptop
+[phone] › store-live.spec.js › first view and a short scroll keep both live stands asleep on laptop, catalog false
+[phone] › store-live.spec.js › from near the word on the back stays in the picture while the air moves
+[phone] › store-live.spec.js › nothing is drawn while the photograph of the page is shown instead
+[phone] › store-live.spec.js › only a decoded model gets a frame and its messages have an opaque ground
+[phone] › store-live.spec.js › the cap retains the photographed crown, badge and visor on laptop
+[phone] › store-live.spec.js › the cloth stays behind its hanger, swings through and comes to rest, without a change of its dye, in kids
+[phone] › store-live.spec.js › the limestone joins the evening without a bright line, including when the rail falls back
+[phone] › store-live.spec.js › the page below stays where it is while every piece goes by, in clothing, 390 px, letters 100%
+[phone] › store-live.spec.js › the page below stays where it is while every piece goes by, in kids, 390 px, letters 100%
 [phone] › store-live.spec.js › the room stays while the photograph of a model gives way to its other side
 [phone] › store-live.spec.js › the wooden pegs touch both shoulders and the sun casts a shadow on phone
 [phone] › store-live.spec.js › when its styles come empty there is no scene, and the page keeps its height: wide
@@ -950,14 +954,14 @@
 [small-phone] › art.spec.js › the last right-wall picture stays framed through rotation and the walk releases below it
 [small-phone] › awake.spec.js › a prayer in sight keeps the screen awake for ten minutes at most, then a new visit may ask again
 [small-phone] › awake.spec.js › the real reader holds the lock away from the text, and stops when hidden
-[small-phone] › calm.spec.js › a scene first seen after stopping stays still at #candlelight
-[small-phone] › calm.spec.js › drift rests in five seconds and returns briefly on /news
-[small-phone] › calm.spec.js › header safeguards › no motion control for a refused card on /saint-charbel-novena-day-9
-[small-phone] › calm.spec.js › one clear, named target on /ar/news
-[small-phone] › calm.spec.js › one clear, named target on /testimonies
-[small-phone] › calm.spec.js › stopping in a gallery keeps the room and picture controls on /art/lebanese-saints
-[small-phone] › calm.spec.js › the picture settles and can move again on /angel-prayers
-[small-phone] › calm.spec.js › translate.js parses without ES2020 syntax
+[small-phone] › calm.spec.js › a resting sky stays in place on stop and play after scrolling
+[small-phone] › calm.spec.js › cards stay level when stopped on /videos
+[small-phone] › calm.spec.js › header safeguards › no motion control for a refused card on /angel-prayers
+[small-phone] › calm.spec.js › one clear, named target on /angel-prayers
+[small-phone] › calm.spec.js › one clear, named target on /saints
+[small-phone] › calm.spec.js › service-worker.js parses without ES2020 syntax
+[small-phone] › calm.spec.js › the minibook promises fit under the header with twice-sized wider letters
+[small-phone] › calm.spec.js › the shared vigil script keeps its 100 byte allowance under the 24.5 KiB limit
 [small-phone] › element-collision.spec.js › language controls ar 1100 100% german-expanded
 [small-phone] › element-collision.spec.js › language controls ar 1100 100% normal
 [small-phone] › element-collision.spec.js › language controls ar 1280 200% german-expanded
@@ -986,16 +990,16 @@
 [small-phone] › floating-menu.spec.js › pt: every link of the header is within reach, in the words of the language
 [small-phone] › floating-menu.spec.js › the back gesture of a phone closes the menu
 [small-phone] › floating-menu.spec.js › the photographs are asked for when the menu is first opened
+[small-phone] › floating-menu.spec.js › without scripting the header goes with the page, and long names stay in the window with large letters
 [small-phone] › floating-menu.spec.js › zh-Hans: name, seal and tools never touch, from 320 to 1920 px
 [small-phone] › footer-locale-navigation.spec.js › /22nd-of-the-month footer section navigation, JS=true
 [small-phone] › footer-locale-navigation.spec.js › /de/biografie footer section navigation, JS=false
-[small-phone] › gallery-window.spec.js › Back from another document returns to the open photo on /gallery
-[small-phone] › gallery-window.spec.js › search owns the keyboard over an open photo on /ar/gallery
+[small-phone] › gallery-window.spec.js › history changes dismiss search before moving focus to or from a photo on /ar/gallery
 [small-phone] › growth-events.spec.js › local daily-prayer counts accepted once, rejects failure and duplicate in-flight submissions
 [small-phone] › growth-published-smoke.spec.js › growth regression en home /
 [small-phone] › growth-published-smoke.spec.js › growth regression en saint /history
 [small-phone] › growth-published-smoke.spec.js › growth regression fr home /fr/
-[small-phone] › header-text-scale.spec.js › the name stays whole in its line when the browser enlarges the text /prayer-library 360px
+[small-phone] › header-text-scale.spec.js › the name stays whole in its line when the browser enlarges the text /angel-prayers 360px
 [small-phone] › history-master.spec.js › ru full history has complete joins, English access and decoded images
 [small-phone] › home-order.spec.js › who listens hears the words for "in English" and never two letters
 [small-phone] › home-text-zoom-overflow.spec.js › large letters make no column of letters and cut no name /
@@ -1033,18 +1037,18 @@
 [small-phone] › letters-form.spec.js › turnstile preserves completed verification when the form narrows
 [small-phone] › light-pages.spec.js › /ar/charbel-film-premiere has the menu of the site and stands in the light
 [small-phone] › light-pages.spec.js › /charbel-film-premiere has the menu of the site and stands in the light
-[small-phone] › light-pages.spec.js › the introduction of /privacy-policy keeps "marsharbel.com" in one piece and off the picture
+[small-phone] › light-pages.spec.js › the headline of /privacy-policy keeps "Privacy" in one piece and off the picture
 [small-phone] › light-pages.spec.js › the keyboard's place is seen on /submit-testimony
-[small-phone] › living-sky.spec.js › every gate for nested styles also asks for what came with them, and no question stands inside a drawn part
-[small-phone] › living-sky.spec.js › golden light opens below the menu and sunrise stays low above the cloud bank
-[small-phone] › living-sky.spec.js › nobody waits for a photograph: at first only its colors are there
-[small-phone] › living-sky.spec.js › the sun follows the last line of News as the words wrap in either direction
+[small-phone] › living-sky.spec.js › a picture that does not come after the window has turned gives way to the still one that fits
+[small-phone] › living-sky.spec.js › every opening of light comes to life, a translation under the sky of its English page: part 4
+[small-phone] › living-sky.spec.js › no opening draws a ring around the sun
+[small-phone] › living-sky.spec.js › the brake: made-up phones, and both scripts brake alike
 [small-phone] › locale-preference-routing.spec.js › /ar/qannoubine-monastery remains in its authored language with a conflicting saved preference
 [small-phone] › locale-preference-routing.spec.js › /fr/vallee-qadisha remains in its authored language with a conflicting saved preference
 [small-phone] › locale-preference-routing.spec.js › /news leaves English copy and LTR on legacy route despite an Arabic preference
-[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie hi navigates to stays English: unavailable twin
-[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil de navigates to stays English: unavailable twin
-[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil th navigates to stays English: unavailable twin
+[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie es navigates to stays English: unavailable twin
+[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie zh-Hans navigates to stays English: unavailable twin
+[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil pt navigates to stays English: unavailable twin
 [small-phone] › mb16-language-selector.spec.js › MB16 home ar offers all published homes
 [small-phone] › mb16-language-selector.spec.js › MB16 prayer twin /ru/molitvy
 [small-phone] › miracle-numbers.spec.js › /ar/miracles/ writes years without a separator and large numbers with one
@@ -1080,51 +1084,51 @@
 [small-phone] › prayer-keyed-masters.spec.js › /pt/oracoes full keyed master 320px
 [small-phone] › prayer-keyed-masters.spec.js › /ru/molitvy full keyed master 390px
 [small-phone] › prayer-keyed-masters.spec.js › /ru/novena full keyed master 390px
-[small-phone] › prayer-library.spec.js › landscape sharing › a news Copy confirmation wraps below its headline at double text
-[small-phone] › prayer-library.spec.js › the mountain is disclosed as a personal dream in the visible caption
-[small-phone] › prayer-live.spec.js › every letter can be read while the lamp burns: /saint-charbel-prayer-for-healing, 390 pixels, 100 percent
+[small-phone] › prayer-library.spec.js › copy shares the current language without obscuring the mountain
+[small-phone] › prayer-library.spec.js › suggested words still work with the finder catalog offline
+[small-phone] › prayer-live.spec.js › every letter can be read while the lamp burns: /saint-charbel-novena-day-9, 390 pixels, 200 percent
 [small-phone] › prayer-mirror.spec.js › /ar/prayers prayers mirror stays readable and complete
 [small-phone] › prayer-mirror.spec.js › /en/prayers keeps authored prayer copy and refuses pending twins
 [small-phone] › prayer-mirror.spec.js › /es/oraciones keeps authored prayer copy and refuses pending twins
 [small-phone] › prayer-mirror.spec.js › /fr/prieres keeps authored prayer copy and refuses pending twins
 [small-phone] › prayer-mirror.spec.js › /ru/molitvy keeps authored prayer copy and refuses pending twins
-[small-phone] › prayer-mountain.spec.js › a cave still opens after initial pageshow
-[small-phone] › prayer-mountain.spec.js › a figure that arrives in the morning does not appear for the prayer of yesterday
-[small-phone] › prayer-mountain.spec.js › a held touch keeps its prayer › en through text
-[small-phone] › prayer-mountain.spec.js › a phone sets aside the words once and never moves a line under the reader
-[small-phone] › prayer-mountain.spec.js › a turn during the blessing with a missing image reveals the painted figure and verse
-[small-phone] › prayer-mountain.spec.js › an upright blessing draws the new landscape immediately at 10500
-[small-phone] › prayer-mountain.spec.js › each extra lamp names its doorway on focus, hover and press
-[small-phone] › prayer-mountain.spec.js › firefox touches the centre and stones of each named arch still
-[small-phone] › prayer-mountain.spec.js › initial missing rim keeps the smaller landscape and the finished blessing without a mixed pair
-[small-phone] › prayer-mountain.spec.js › midnight clears the painted frame even before the next draw or the next photograph
-[small-phone] › prayer-mountain.spec.js › passing the ring shows the words while the top of the picture can still be seen
-[small-phone] › prayer-mountain.spec.js › print preview during a picture change resumes with the current mountain
-[small-phone] › prayer-mountain.spec.js › resolution follows measured improvement during half the pixels helps
-[small-phone] › prayer-mountain.spec.js › rotation refuses a wrong-shaped rim
-[small-phone] › prayer-mountain.spec.js › starts with the still picture on save
-[small-phone] › prayer-mountain.spec.js › the frame of the keyboard focus is bright on the dark mountain
-[small-phone] › prayer-mountain.spec.js › the opening settles without shifting the first screen
-[small-phone] › prayer-mountain.spec.js › the server hint and both layers select one crop at every boundary
-[small-phone] › prayer-mountain.spec.js › the well stays alive, lit names remain readable and the painted gesture has no cuts
-[small-phone] › prayer-mountain.spec.js › webkit touches the centre and stones of each named arch still
-[small-phone] › prayer-room.spec.js › /saint-charbel-novena-day-9 has 9 candles
-[small-phone] › prayer-room.spec.js › Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters usual, half 2
-[small-phone] › prayer-room.spec.js › every day of the novena begins below its candle: /ar/novena
-[small-phone] › prayer-room.spec.js › every prayer page opens in the cave of prayer, and every word has its own place: part 2
-[small-phone] › prayer-room.spec.js › letters twice as large stay inside a small window
-[small-phone] › prayer-room.spec.js › no title and no small line has another number of lines while its letters are on their way: part 1
-[small-phone] › prayer-room.spec.js › the first picture is the room itself before the lamp is lit, with the one who prays in it
-[small-phone] › prayer-room.spec.js › the room is light to carry
-[small-phone] › prayer-room.spec.js › without a card, with Save-Data and after a lost card the still picture stays, and no word moves
+[small-phone] › prayer-mountain.spec.js › a cave chosen during the light still opens when the card is lost
+[small-phone] › prayer-mountain.spec.js › a failed current depth on resize cannot leave the wrong picture
+[small-phone] › prayer-mountain.spec.js › a held touch keeps its prayer › en through late script with missing saint
+[small-phone] › prayer-mountain.spec.js › a late mountain style still starts the sharp picture and the blessing
+[small-phone] › prayer-mountain.spec.js › a slow change of photograph keeps the moment when the water stays in view
+[small-phone] › prayer-mountain.spec.js › an interrupted boot can restart from the page cache
+[small-phone] › prayer-mountain.spec.js › chromium touches the centre and stones of each named arch without script
+[small-phone] › prayer-mountain.spec.js › firefox keeps the last choice across the first live frame and Back
+[small-phone] › prayer-mountain.spec.js › hold the frame only until the replacement rim fails, then keep the last complete pair
+[small-phone] › prayer-mountain.spec.js › leaving the page cancels the passage, and a restored page starts clean
+[small-phone] › prayer-mountain.spec.js › only a completed prayer announces the localized verse reduce
+[small-phone] › prayer-mountain.spec.js › pressing each name holds the row in place through release and opens that prayer 768
+[small-phone] › prayer-mountain.spec.js › releases the entire scene on save
+[small-phone] › prayer-mountain.spec.js › rotation refuses a wrong-shaped mask
+[small-phone] › prayer-mountain.spec.js › starts with the still picture on forced
+[small-phone] › prayer-mountain.spec.js › the card gets whole photographs when a phone is turned before the scene is ready
+[small-phone] › prayer-mountain.spec.js › the mountain stays in the picture when an iPhone is turned, with the offline worker running
+[small-phone] › prayer-mountain.spec.js › the saved German choice reaches the novena with motion true
+[small-phone] › prayer-mountain.spec.js › the verse remains available after a failed valley-
+[small-phone] › prayer-mountain.spec.js › webkit keeps the last choice across the first live frame and Back
+[small-phone] › prayer-room.spec.js › /saint-charbel-novena-day-1 has 1 candles
+[small-phone] › prayer-room.spec.js › Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters large by the setting, half 2
+[small-phone] › prayer-room.spec.js › a window only decides which column a title takes, and never narrows it
+[small-phone] › prayer-room.spec.js › every letter on the rock and on the glass can be read, letters of 200 percent
+[small-phone] › prayer-room.spec.js › forced colors asked for later ends the room and gives everything back
+[small-phone] › prayer-room.spec.js › no prayer moves when the styles of the living scenes come late: /saint-charbel-prayer-for-healing
+[small-phone] › prayer-room.spec.js › one small portrait is preloaded and painted for both phone prayers, and the sharp stone follows
+[small-phone] › prayer-room.spec.js › the nine candles sit on the level shelf, smaller ones behind larger ones
+[small-phone] › prayer-room.spec.js › with larger letters set in the browser the photograph stands below the title, also before the scripts have come
 [small-phone] › prayer-share-runtime.spec.js › /es/novena reviewed share labels render and work
 [small-phone] › prayer-share-runtime.spec.js › /saint-charbel-novena reviewed share labels render and work
-[small-phone] › prayer-well.spec.js › a late font of the title does not move the well after the arrival: 820 x 1180
-[small-phone] › prayer-well.spec.js › a stalled first request cannot swallow Amen prayer-well.json
-[small-phone] › prayer-well.spec.js › each full prayer ends at a keyboard-accessible Amen /litany-of-saint-charbel
-[small-phone] › prayer-well.spec.js › each full prayer ends at a keyboard-accessible Amen /saint-charbel-prayer-for-healing
-[small-phone] › prayer-well.spec.js › returning to a scrolled well › history honours a finished prayer wherever the water is in view
-[small-phone] › prayer-well.spec.js › the way to the well never stops with half a header: 768 x 1130
+[small-phone] › prayer-well.spec.js › a late font of the title does not move the well after the arrival: 390 x 844
+[small-phone] › prayer-well.spec.js › a request without an answer and a refused one do not lose the words of Amen
+[small-phone] › prayer-well.spec.js › blocked storage or a bare fragment cannot make a figure appear
+[small-phone] › prayer-well.spec.js › each full prayer ends at a keyboard-accessible Amen /saint-charbel-prayer-for-depression
+[small-phone] › prayer-well.spec.js › returning to a scrolled well › Back honours a finished prayer wherever the water is in view
+[small-phone] › prayer-well.spec.js › the last spoken line leaves the reader focused and Amen voluntary en
 [small-phone] › qadisha-french-mirror.spec.js › /ar/qadisha-valley retains Qadisha content and the single language selector
 [small-phone] › qadisha-french-mirror.spec.js › /qadisha-valley retains Qadisha content and the single language selector
 [small-phone] › qadisha-french-mirror.spec.js › fr Qadisha keeps authored language and offers English while refusing pending non-English
@@ -1136,19 +1140,19 @@
 [small-phone] › rosary-meditation.spec.js › the name of the mystery stands on lines of its own, with the words of before
 [small-phone] › saint-of-day-archive-layout.spec.js › after its last day the archive opens at the newest entry, and a link to one day keeps it
 [small-phone] › saint-of-day-archive-layout.spec.js › today stands first, then the days to come, then the past /de/saint-of-the-day
-[small-phone] › saint-of-day.spec.js › saint date and axe / 2027-01-08
+[small-phone] › saint-of-day.spec.js › saint date and axe / 2027-01-06
 [small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2027-01-03
 [small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-31
-[small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2027-01-07
+[small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2027-01-08
 [small-phone] › saint-of-day.spec.js › saint no-JS remains absent
 [small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2027-01-02
 [small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2027-01-02
+[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2027-01-06
 [small-phone] › same-page-compact-helper.spec.js › /travel at 1440 keeps compact header without blanket unavailable helper
 [small-phone] › search-css-fallback.spec.js › slash search stays in the viewport when search.css returns 404 on phone
 [small-phone] › search-keyboard.spec.js › empty search popular links tab in DOM order and return focus /ar/
 [small-phone] › search-keyboard.spec.js › recent search and clear work with keyboard /
 [small-phone] › service-worker-versions.spec.js › scripts and styles in the service worker › a file that a page has loaded is not loaded again, and a changed file comes at once
-[small-phone] › service-worker-versions.spec.js › scripts and styles in the service worker › after the update Letters keep a globe without a network, and no saved scene moves past a stop
 [small-phone] › service-worker-versions.spec.js › scripts and styles in the service worker › the worker never saves personal links, private forms or no-store responses
 [small-phone] › service-worker-versions.spec.js › scripts and styles in the service worker › without a network the homepage is there with its styles, and an unknown page keeps its address
 [small-phone] › site-quality.spec.js › /saint-charbel-feast-day.html › renders without overflow, broken images, console errors, or serious accessibility issues
@@ -1159,22 +1163,24 @@
 [small-phone] › store-light.spec.js › a piece at rest is its own finished picture, and without its empty place the picture stays: group 4
 [small-phone] › store-light.spec.js › a room lives, answers to its light, and rests when nobody looks
 [small-phone] › store-light.spec.js › every piece of the shop stands in its own light, in every size and from behind: group 4
+[small-phone] › store-light.spec.js › morning light follows a scroll and completely settles when motion is reduced
 [small-phone] › store-light.spec.js › the engine is small, speaks to no other host and carries no words for visitors
 [small-phone] › store-light.spec.js › the first picture of every room is the still under it
-[small-phone] › store-live.spec.js › Back restores both collections before the first drawing in chromium
-[small-phone] › store-live.spec.js › a direct link to a piece keeps every view of every piece
-[small-phone] › store-live.spec.js › a phone that is turned and a scene that is stopped while a finger holds the line, in kids
-[small-phone] › store-live.spec.js › a ready photo stays visible until the stand takes over in webkit
-[small-phone] › store-live.spec.js › after the cap a larger piece fits into the picture from the first moment on phone
-[small-phone] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 390
-[small-phone] › store-live.spec.js › ended twice before the stone arrives: the late background makes no further uploads
-[small-phone] › store-live.spec.js › first view and a short scroll keep both live stands asleep on phone, catalog false
-[small-phone] › store-live.spec.js › hanging sleeves, flat print and two clear neighbours in clothing on phone
-[small-phone] › store-live.spec.js › nothing jumps: a flick, a far tap, two quick taps, a hold in the middle of a glide, in kids
-[small-phone] › store-live.spec.js › pictures are given back after they are on the card, and an ended scene asks for nothing
-[small-phone] › store-live.spec.js › the card is lost before the stone arrives: the late background makes no further uploads
-[small-phone] › store-live.spec.js › the entrance starts at once from beside its place, comes to rest once, and nothing starts it again, in kids
-[small-phone] › store-live.spec.js › the name belongs to the piece nearest to the middle, and the button waits for it after a far tap, in clothing
+[small-phone] › store-live.spec.js › a blank outline cannot leave the baby garment behind its hook in webkit
+[small-phone] › store-live.spec.js › a model returns to the plain photograph even before the motion change event arrives
+[small-phone] › store-live.spec.js › a ready photo stays visible until the stand takes over in chromium
+[small-phone] › store-live.spec.js › a trackpad moves the line, its long tail does not carry it on, and up and down it scrolls the page, in kids
+[small-phone] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 1366
+[small-phone] › store-live.spec.js › drawn kids prints match photographs and orientation on laptop
+[small-phone] › store-live.spec.js › first view and a short scroll keep both live stands asleep on laptop, catalog false
+[small-phone] › store-live.spec.js › from near the word on the back stays in the picture while the air moves
+[small-phone] › store-live.spec.js › nothing is drawn while the photograph of the page is shown instead
+[small-phone] › store-live.spec.js › only a decoded model gets a frame and its messages have an opaque ground
+[small-phone] › store-live.spec.js › the cap retains the photographed crown, badge and visor on laptop
+[small-phone] › store-live.spec.js › the cloth stays behind its hanger, swings through and comes to rest, without a change of its dye, in kids
+[small-phone] › store-live.spec.js › the limestone joins the evening without a bright line, including when the rail falls back
+[small-phone] › store-live.spec.js › the page below stays where it is while every piece goes by, in clothing, 390 px, letters 100%
+[small-phone] › store-live.spec.js › the page below stays where it is while every piece goes by, in kids, 390 px, letters 100%
 [small-phone] › store-live.spec.js › the room stays while the photograph of a model gives way to its other side
 [small-phone] › store-live.spec.js › the wooden pegs touch both shoulders and the sun casts a shadow on phone
 [small-phone] › store-live.spec.js › when its styles come empty there is no scene, and the page keeps its height: wide
@@ -1409,14 +1415,14 @@
 [tablet] › art.spec.js › turning a phone keeps the gallery visible in the same room and picture
 [tablet] › awake.spec.js › a prayer in sight keeps the screen awake for ten minutes at most, then a new visit may ask again
 [tablet] › awake.spec.js › the real reader holds the lock away from the text, and stops when hidden
-[tablet] › calm.spec.js › a scene first seen after stopping stays still at #candlelight
-[tablet] › calm.spec.js › drift rests in five seconds and returns briefly on /news
-[tablet] › calm.spec.js › header safeguards › no motion control for a refused card on /saint-charbel-novena-day-9
-[tablet] › calm.spec.js › one clear, named target on /ar/news
-[tablet] › calm.spec.js › one clear, named target on /testimonies
-[tablet] › calm.spec.js › stopping in a gallery keeps the room and picture controls on /art/lebanese-saints
-[tablet] › calm.spec.js › the picture settles and can move again on /angel-prayers
-[tablet] › calm.spec.js › translate.js parses without ES2020 syntax
+[tablet] › calm.spec.js › a resting sky stays in place on stop and play after scrolling
+[tablet] › calm.spec.js › cards stay level when stopped on /videos
+[tablet] › calm.spec.js › header safeguards › no motion control for a refused card on /angel-prayers
+[tablet] › calm.spec.js › one clear, named target on /angel-prayers
+[tablet] › calm.spec.js › one clear, named target on /saints
+[tablet] › calm.spec.js › service-worker.js parses without ES2020 syntax
+[tablet] › calm.spec.js › the minibook promises fit under the header with twice-sized wider letters
+[tablet] › calm.spec.js › the shared vigil script keeps its 100 byte allowance under the 24.5 KiB limit
 [tablet] › contrast-gradient-gate.spec.js › gradient contrast /story
 [tablet] › element-collision.spec.js › language controls ar 1100 100% short
 [tablet] › element-collision.spec.js › language controls ar 1280 100% normal
@@ -1443,6 +1449,7 @@
 [tablet] › floating-menu.spec.js › the seal waits for the page's own novena button
 [tablet] › floating-menu.spec.js › the search is as bright as its page
 [tablet] › floating-menu.spec.js › the words of the bar stay readable over everything that passes behind the glass
+[tablet] › floating-menu.spec.js › without scripting the header goes with the page, and long names stay in the window with large letters
 [tablet] › floating-menu.spec.js › without the words of the menu, and without scripting, the header is complete
 [tablet] › floating-menu.spec.js › zh-Hans: name, seal and tools never touch, from 320 to 1920 px
 [tablet] › follow-us.spec.js › follow-us cards /
@@ -1450,15 +1457,14 @@
 [tablet] › footer-locale-navigation.spec.js › /rosary-intro footer section navigation, JS=true
 [tablet] › footer-locale-navigation.spec.js › /saint-charbel-prayers footer section navigation, JS=false
 [tablet] › footer-locale-navigation.spec.js › /saint-charbel-prayers footer section navigation, JS=true
-[tablet] › gallery-window.spec.js › Back from another document returns to the open photo on /gallery
-[tablet] › gallery-window.spec.js › search owns the keyboard over an open photo on /ar/gallery
+[tablet] › gallery-window.spec.js › history changes dismiss search before moving focus to or from a photo on /ar/gallery
 [tablet] › growth-events.spec.js › local daily-prayer counts accepted once, rejects failure and duplicate in-flight submissions
 [tablet] › growth-published-smoke.spec.js › growth regression ar prayer /ar/prayers
 [tablet] › growth-published-smoke.spec.js › growth regression pl home /pl/
 [tablet] › growth-published-smoke.spec.js › growth regression pt home /pt/
 [tablet] › guide-shared-nav.spec.js › /de/rosenkranz: when a language file is lost, a finger reaches every language of the list
 [tablet] › header-text-scale.spec.js › header at 200% text / 900px
-[tablet] › header-text-scale.spec.js › the name stays whole in its line when the browser enlarges the text /prayer-library 360px
+[tablet] › header-text-scale.spec.js › the name stays whole in its line when the browser enlarges the text /angel-prayers 360px
 [tablet] › history-master.spec.js › hi full history has complete joins, English access and decoded images
 [tablet] › home-text-zoom-overflow.spec.js › home blocks at 200% text /ar/ 1100px
 [tablet] › home-text-zoom-overflow.spec.js › home blocks at 200% text /ar/ 1280px
@@ -1503,18 +1509,18 @@
 [tablet] › light-pages.spec.js › /en/biography opens in the light with its picture, and the title in the first window
 [tablet] › light-pages.spec.js › /en/rosary opens in the light with its picture, and the title in the first window
 [tablet] › light-pages.spec.js › /saint-charbel-quotes keeps to a window of 320 with letters of 100 %
-[tablet] › light-pages.spec.js › the introduction of /privacy-policy keeps "marsharbel.com" in one piece and off the picture
+[tablet] › light-pages.spec.js › the headline of /privacy-policy keeps "Privacy" in one piece and off the picture
 [tablet] › light-pages.spec.js › the keyboard's place is seen on /rosary-visual-guide
 [tablet] › limited-launch.spec.js › hi home launch truth
-[tablet] › living-sky.spec.js › every gate for nested styles also asks for what came with them, and no question stands inside a drawn part
-[tablet] › living-sky.spec.js › golden light opens below the menu and sunrise stays low above the cloud bank
-[tablet] › living-sky.spec.js › nobody waits for a photograph: at first only its colors are there
-[tablet] › living-sky.spec.js › the sun follows the last line of News as the words wrap in either direction
+[tablet] › living-sky.spec.js › a picture that does not come after the window has turned gives way to the still one that fits
+[tablet] › living-sky.spec.js › every opening of light comes to life, a translation under the sky of its English page: part 4
+[tablet] › living-sky.spec.js › no opening draws a ring around the sun
+[tablet] › living-sky.spec.js › the brake: made-up phones, and both scripts brake alike
 [tablet] › locale-preference-routing.spec.js › /bekaa-kafra leaves English copy and LTR on legacy route despite an Arabic preference
 [tablet] › locale-preference-routing.spec.js › a story does not substitute its pending Arabic identity
-[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie hi navigates to stays English: unavailable twin
-[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil de navigates to stays English: unavailable twin
-[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil th navigates to stays English: unavailable twin
+[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie es navigates to stays English: unavailable twin
+[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie zh-Hans navigates to stays English: unavailable twin
+[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil pt navigates to stays English: unavailable twin
 [tablet] › mb16-language-selector.spec.js › MB16 home fr offers all published homes
 [tablet] › mb16-language-selector.spec.js › MB16 home ru offers all published homes
 [tablet] › mb16-language-selector.spec.js › MB16 prayer twin /saint-charbel-prayers
@@ -1555,47 +1561,47 @@
 [tablet] › prayer-keyed-masters.spec.js › /pl/modlitwy full keyed master 1280px
 [tablet] › prayer-keyed-masters.spec.js › /ru/molitvy full keyed master 390px
 [tablet] › prayer-keyed-masters.spec.js › /ru/novena full keyed master 320px
-[tablet] › prayer-library.spec.js › landscape sharing › a news Copy confirmation wraps below its headline at double text
-[tablet] › prayer-library.spec.js › the mountain is disclosed as a personal dream in the visible caption
-[tablet] › prayer-live.spec.js › every letter can be read while the lamp burns: /saint-charbel-prayer-for-healing, 390 pixels, 100 percent
+[tablet] › prayer-library.spec.js › copy shares the current language without obscuring the mountain
+[tablet] › prayer-library.spec.js › suggested words still work with the finder catalog offline
+[tablet] › prayer-live.spec.js › every letter can be read while the lamp burns: /saint-charbel-novena-day-9, 390 pixels, 200 percent
 [tablet] › prayer-mirror.spec.js › /fr/prieres keeps authored prayer copy and refuses pending twins
-[tablet] › prayer-mountain.spec.js › a cave still opens after initial pageshow
-[tablet] › prayer-mountain.spec.js › a figure that arrives in the morning does not appear for the prayer of yesterday
-[tablet] › prayer-mountain.spec.js › a held touch keeps its prayer › en through text
-[tablet] › prayer-mountain.spec.js › a phone sets aside the words once and never moves a line under the reader
-[tablet] › prayer-mountain.spec.js › a turn during the blessing with a missing image reveals the painted figure and verse
-[tablet] › prayer-mountain.spec.js › an upright blessing draws the new landscape immediately at 10500
-[tablet] › prayer-mountain.spec.js › each extra lamp names its doorway on focus, hover and press
-[tablet] › prayer-mountain.spec.js › firefox touches the centre and stones of each named arch still
-[tablet] › prayer-mountain.spec.js › initial missing rim keeps the smaller landscape and the finished blessing without a mixed pair
-[tablet] › prayer-mountain.spec.js › midnight clears the painted frame even before the next draw or the next photograph
-[tablet] › prayer-mountain.spec.js › passing the ring shows the words while the top of the picture can still be seen
-[tablet] › prayer-mountain.spec.js › print preview during a picture change resumes with the current mountain
-[tablet] › prayer-mountain.spec.js › resolution follows measured improvement during half the pixels helps
-[tablet] › prayer-mountain.spec.js › rotation refuses a wrong-shaped rim
-[tablet] › prayer-mountain.spec.js › starts with the still picture on save
-[tablet] › prayer-mountain.spec.js › the frame of the keyboard focus is bright on the dark mountain
-[tablet] › prayer-mountain.spec.js › the opening settles without shifting the first screen
-[tablet] › prayer-mountain.spec.js › the server hint and both layers select one crop at every boundary
-[tablet] › prayer-mountain.spec.js › the well stays alive, lit names remain readable and the painted gesture has no cuts
-[tablet] › prayer-mountain.spec.js › webkit touches the centre and stones of each named arch still
-[tablet] › prayer-room.spec.js › /saint-charbel-novena-day-9 has 9 candles
-[tablet] › prayer-room.spec.js › Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters usual, half 2
-[tablet] › prayer-room.spec.js › every day of the novena begins below its candle: /ar/novena
-[tablet] › prayer-room.spec.js › every prayer page opens in the cave of prayer, and every word has its own place: part 2
-[tablet] › prayer-room.spec.js › letters twice as large stay inside a small window
-[tablet] › prayer-room.spec.js › no title and no small line has another number of lines while its letters are on their way: part 1
-[tablet] › prayer-room.spec.js › the first picture is the room itself before the lamp is lit, with the one who prays in it
-[tablet] › prayer-room.spec.js › the room is light to carry
-[tablet] › prayer-room.spec.js › without a card, with Save-Data and after a lost card the still picture stays, and no word moves
+[tablet] › prayer-mountain.spec.js › a cave chosen during the light still opens when the card is lost
+[tablet] › prayer-mountain.spec.js › a failed current depth on resize cannot leave the wrong picture
+[tablet] › prayer-mountain.spec.js › a held touch keeps its prayer › en through late script with missing saint
+[tablet] › prayer-mountain.spec.js › a late mountain style still starts the sharp picture and the blessing
+[tablet] › prayer-mountain.spec.js › a slow change of photograph keeps the moment when the water stays in view
+[tablet] › prayer-mountain.spec.js › an interrupted boot can restart from the page cache
+[tablet] › prayer-mountain.spec.js › chromium touches the centre and stones of each named arch without script
+[tablet] › prayer-mountain.spec.js › firefox keeps the last choice across the first live frame and Back
+[tablet] › prayer-mountain.spec.js › hold the frame only until the replacement rim fails, then keep the last complete pair
+[tablet] › prayer-mountain.spec.js › leaving the page cancels the passage, and a restored page starts clean
+[tablet] › prayer-mountain.spec.js › only a completed prayer announces the localized verse reduce
+[tablet] › prayer-mountain.spec.js › pressing each name holds the row in place through release and opens that prayer 768
+[tablet] › prayer-mountain.spec.js › releases the entire scene on save
+[tablet] › prayer-mountain.spec.js › rotation refuses a wrong-shaped mask
+[tablet] › prayer-mountain.spec.js › starts with the still picture on forced
+[tablet] › prayer-mountain.spec.js › the card gets whole photographs when a phone is turned before the scene is ready
+[tablet] › prayer-mountain.spec.js › the mountain stays in the picture when an iPhone is turned, with the offline worker running
+[tablet] › prayer-mountain.spec.js › the saved German choice reaches the novena with motion true
+[tablet] › prayer-mountain.spec.js › the verse remains available after a failed valley-
+[tablet] › prayer-mountain.spec.js › webkit keeps the last choice across the first live frame and Back
+[tablet] › prayer-room.spec.js › /saint-charbel-novena-day-1 has 1 candles
+[tablet] › prayer-room.spec.js › Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters large by the setting, half 2
+[tablet] › prayer-room.spec.js › a window only decides which column a title takes, and never narrows it
+[tablet] › prayer-room.spec.js › every letter on the rock and on the glass can be read, letters of 200 percent
+[tablet] › prayer-room.spec.js › forced colors asked for later ends the room and gives everything back
+[tablet] › prayer-room.spec.js › no prayer moves when the styles of the living scenes come late: /saint-charbel-prayer-for-healing
+[tablet] › prayer-room.spec.js › one small portrait is preloaded and painted for both phone prayers, and the sharp stone follows
+[tablet] › prayer-room.spec.js › the nine candles sit on the level shelf, smaller ones behind larger ones
+[tablet] › prayer-room.spec.js › with larger letters set in the browser the photograph stands below the title, also before the scripts have come
 [tablet] › prayer-share-runtime.spec.js › /fr/neuvaine reviewed share labels render and work
 [tablet] › prayer-share-runtime.spec.js › /pl/modlitwy reviewed share labels render and work
-[tablet] › prayer-well.spec.js › a late font of the title does not move the well after the arrival: 820 x 1180
-[tablet] › prayer-well.spec.js › a stalled first request cannot swallow Amen prayer-well.json
-[tablet] › prayer-well.spec.js › each full prayer ends at a keyboard-accessible Amen /litany-of-saint-charbel
-[tablet] › prayer-well.spec.js › each full prayer ends at a keyboard-accessible Amen /saint-charbel-prayer-for-healing
-[tablet] › prayer-well.spec.js › returning to a scrolled well › history honours a finished prayer wherever the water is in view
-[tablet] › prayer-well.spec.js › the way to the well never stops with half a header: 768 x 1130
+[tablet] › prayer-well.spec.js › a late font of the title does not move the well after the arrival: 390 x 844
+[tablet] › prayer-well.spec.js › a request without an answer and a refused one do not lose the words of Amen
+[tablet] › prayer-well.spec.js › blocked storage or a bare fragment cannot make a figure appear
+[tablet] › prayer-well.spec.js › each full prayer ends at a keyboard-accessible Amen /saint-charbel-prayer-for-depression
+[tablet] › prayer-well.spec.js › returning to a scrolled well › Back honours a finished prayer wherever the water is in view
+[tablet] › prayer-well.spec.js › the last spoken line leaves the reader focused and Amen voluntary en
 [tablet] › read-aloud.spec.js › missing or interrupted speech leaves the prayer usable
 [tablet] › rosary-bead-teacher.spec.js › without JavaScript poster and complete text order still work
 [tablet] › rosary-meditation.spec.js › Auto Prayer switched off ends the silence of a step without recordings
@@ -1603,40 +1609,42 @@
 [tablet] › rosary-meditation.spec.js › the name of the mystery stands on lines of its own, with the words of before
 [tablet] › saint-of-day.spec.js › saint date and axe / 2027-01-01
 [tablet] › saint-of-day.spec.js › saint date and axe / 2027-01-05
-[tablet] › saint-of-day.spec.js › saint date and axe / 2027-01-08
+[tablet] › saint-of-day.spec.js › saint date and axe / 2027-01-06
 [tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-30
 [tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2027-01-02
 [tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2027-01-03
+[tablet] › saint-of-day.spec.js › saint date and axe /hi/ 2027-01-08
 [tablet] › saint-of-day.spec.js › saint date and axe /th/ 2027-01-02
-[tablet] › saint-of-day.spec.js › saint date and axe /th/ 2027-01-07
 [tablet] › saint-of-day.spec.js › saint no-JS remains absent
 [tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2027-01-01
+[tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2027-01-06
 [tablet] › same-page-compact-helper.spec.js › / at 390 keeps compact header without blanket unavailable helper
 [tablet] › same-page-compact-helper.spec.js › /history at 390 keeps compact header without blanket unavailable helper
 [tablet] › search-keyboard.spec.js › English short guide search boots /en/biography
 [tablet] › search-keyboard.spec.js › empty search popular links tab in DOM order and return focus /
 [tablet] › service-worker-versions.spec.js › scripts and styles in the service worker › a connection failure cannot revive scripts that copied personal addresses or erased newer letters
-[tablet] › service-worker-versions.spec.js › scripts and styles in the service worker › after the update Letters keep a globe without a network, and no saved scene moves past a stop
 [tablet] › site-quality.spec.js › /miracles/eucharistic/bolsena-orvieto › renders without overflow, broken images, console errors, or serious accessibility issues
 [tablet] › source-safeguards.spec.js › en source-first safeguards stay readable
 [tablet] › store-light.spec.js › a lost context tells the page, and one canvas serves many pieces
 [tablet] › store-light.spec.js › a piece at rest is its own finished picture, and without its empty place the picture stays: group 1
 [tablet] › store-light.spec.js › every piece of the shop stands in its own light, in every size and from behind: group 3
 [tablet] › store-light.spec.js › every piece of the shop stands in its own light, in every size and from behind: group 5
-[tablet] › store-live.spec.js › Back restores both collections before the first drawing in chromium
-[tablet] › store-live.spec.js › a direct link to a piece keeps every view of every piece
-[tablet] › store-live.spec.js › a phone that is turned and a scene that is stopped while a finger holds the line, in kids
-[tablet] › store-live.spec.js › a ready photo stays visible until the stand takes over in webkit
-[tablet] › store-live.spec.js › after the cap a larger piece fits into the picture from the first moment on phone
-[tablet] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 390
-[tablet] › store-live.spec.js › ended twice before the stone arrives: the late background makes no further uploads
-[tablet] › store-live.spec.js › first view and a short scroll keep both live stands asleep on phone, catalog false
-[tablet] › store-live.spec.js › hanging sleeves, flat print and two clear neighbours in clothing on phone
-[tablet] › store-live.spec.js › nothing jumps: a flick, a far tap, two quick taps, a hold in the middle of a glide, in kids
-[tablet] › store-live.spec.js › pictures are given back after they are on the card, and an ended scene asks for nothing
-[tablet] › store-live.spec.js › the card is lost before the stone arrives: the late background makes no further uploads
-[tablet] › store-live.spec.js › the entrance starts at once from beside its place, comes to rest once, and nothing starts it again, in kids
-[tablet] › store-live.spec.js › the name belongs to the piece nearest to the middle, and the button waits for it after a far tap, in clothing
+[tablet] › store-light.spec.js › morning light follows a scroll and completely settles when motion is reduced
+[tablet] › store-live.spec.js › a blank outline cannot leave the baby garment behind its hook in webkit
+[tablet] › store-live.spec.js › a model returns to the plain photograph even before the motion change event arrives
+[tablet] › store-live.spec.js › a ready photo stays visible until the stand takes over in chromium
+[tablet] › store-live.spec.js › a trackpad moves the line, its long tail does not carry it on, and up and down it scrolls the page, in kids
+[tablet] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 1366
+[tablet] › store-live.spec.js › drawn kids prints match photographs and orientation on laptop
+[tablet] › store-live.spec.js › first view and a short scroll keep both live stands asleep on laptop, catalog false
+[tablet] › store-live.spec.js › from near the word on the back stays in the picture while the air moves
+[tablet] › store-live.spec.js › nothing is drawn while the photograph of the page is shown instead
+[tablet] › store-live.spec.js › only a decoded model gets a frame and its messages have an opaque ground
+[tablet] › store-live.spec.js › the cap retains the photographed crown, badge and visor on laptop
+[tablet] › store-live.spec.js › the cloth stays behind its hanger, swings through and comes to rest, without a change of its dye, in kids
+[tablet] › store-live.spec.js › the limestone joins the evening without a bright line, including when the rail falls back
+[tablet] › store-live.spec.js › the page below stays where it is while every piece goes by, in clothing, 390 px, letters 100%
+[tablet] › store-live.spec.js › the page below stays where it is while every piece goes by, in kids, 390 px, letters 100%
 [tablet] › store-live.spec.js › the room stays while the photograph of a model gives way to its other side
 [tablet] › store-live.spec.js › the wooden pegs touch both shoulders and the sun casts a shadow on phone
 [tablet] › store-live.spec.js › when its styles come empty there is no scene, and the page keeps its height: wide
@@ -1872,14 +1880,14 @@
 [wide-desktop] › art.spec.js › turning a phone keeps the gallery visible in the same room and picture
 [wide-desktop] › awake.spec.js › a prayer in sight keeps the screen awake for ten minutes at most, then a new visit may ask again
 [wide-desktop] › awake.spec.js › the real reader holds the lock away from the text, and stops when hidden
-[wide-desktop] › calm.spec.js › a scene first seen after stopping stays still at #candlelight
-[wide-desktop] › calm.spec.js › drift rests in five seconds and returns briefly on /news
-[wide-desktop] › calm.spec.js › header safeguards › no motion control for a refused card on /saint-charbel-novena-day-9
-[wide-desktop] › calm.spec.js › one clear, named target on /ar/news
-[wide-desktop] › calm.spec.js › one clear, named target on /testimonies
-[wide-desktop] › calm.spec.js › stopping in a gallery keeps the room and picture controls on /art/lebanese-saints
-[wide-desktop] › calm.spec.js › the picture settles and can move again on /angel-prayers
-[wide-desktop] › calm.spec.js › translate.js parses without ES2020 syntax
+[wide-desktop] › calm.spec.js › a resting sky stays in place on stop and play after scrolling
+[wide-desktop] › calm.spec.js › cards stay level when stopped on /videos
+[wide-desktop] › calm.spec.js › header safeguards › no motion control for a refused card on /angel-prayers
+[wide-desktop] › calm.spec.js › one clear, named target on /angel-prayers
+[wide-desktop] › calm.spec.js › one clear, named target on /saints
+[wide-desktop] › calm.spec.js › service-worker.js parses without ES2020 syntax
+[wide-desktop] › calm.spec.js › the minibook promises fit under the header with twice-sized wider letters
+[wide-desktop] › calm.spec.js › the shared vigil script keeps its 100 byte allowance under the 24.5 KiB limit
 [wide-desktop] › contrast-gradient-gate.spec.js › gradient contrast /de/stories
 [wide-desktop] › contrast-gradient-gate.spec.js › gradient contrast /prayer-library
 [wide-desktop] › element-collision.spec.js › language controls ar 1280 200% german-expanded
@@ -1909,17 +1917,17 @@
 [wide-desktop] › floating-menu.spec.js › enlarged text on a computer gets the simple form
 [wide-desktop] › floating-menu.spec.js › pl: name, seal and tools never touch, from 320 to 1920 px
 [wide-desktop] › floating-menu.spec.js › the list of pages with their own header is complete
+[wide-desktop] › floating-menu.spec.js › without scripting the header goes with the page, and long names stay in the window with large letters
 [wide-desktop] › floating-menu.spec.js › without the words of the menu, and without scripting, the header is complete
 [wide-desktop] › floating-menu.spec.js › zh-Hans: name, seal and tools never touch, from 320 to 1920 px
 [wide-desktop] › footer-locale-navigation.spec.js › /de/novene footer section navigation, JS=false
 [wide-desktop] › footer-locale-navigation.spec.js › /de/novene footer section navigation, JS=true
 [wide-desktop] › footer-locale-navigation.spec.js › /history footer section navigation, JS=false
 [wide-desktop] › gallery-historic-photo.spec.js › gallery historic photograph is credited, opens, and wraps to the first image
-[wide-desktop] › gallery-window.spec.js › Back from another document returns to the open photo on /gallery
-[wide-desktop] › gallery-window.spec.js › search owns the keyboard over an open photo on /ar/gallery
+[wide-desktop] › gallery-window.spec.js › history changes dismiss search before moving focus to or from a photo on /ar/gallery
 [wide-desktop] › guide-shared-nav.spec.js › /ar/rosary-guide: when a language file is lost, a finger reaches every language of the list
 [wide-desktop] › guide-shared-nav.spec.js › /de/rosenkranz shows the shared header and one language selector
-[wide-desktop] › header-text-scale.spec.js › the name stays whole in its line when the browser enlarges the text /prayer-library 360px
+[wide-desktop] › header-text-scale.spec.js › the name stays whole in its line when the browser enlarges the text /angel-prayers 360px
 [wide-desktop] › hindi-travel-hub.spec.js › Hindi Travel hub is reachable from home nav with working photos and destinations
 [wide-desktop] › history-master.spec.js › th full history has complete joins, English access and decoded images
 [wide-desktop] › home-order.spec.js › a Letter goes on in the form of its own language
@@ -1960,18 +1968,18 @@
 [wide-desktop] › light-pages.spec.js › /ru/annaya-tour opens in the light, its photographs stay large
 [wide-desktop] › light-pages.spec.js › /ru/annaya-tour: the way in leads to a photograph, and on a phone no words lie over one
 [wide-desktop] › light-pages.spec.js › /saint-charbel-quotes keeps to a window of 320 with letters of 100 %
-[wide-desktop] › light-pages.spec.js › the introduction of /privacy-policy keeps "marsharbel.com" in one piece and off the picture
-[wide-desktop] › living-sky.spec.js › every gate for nested styles also asks for what came with them, and no question stands inside a drawn part
-[wide-desktop] › living-sky.spec.js › golden light opens below the menu and sunrise stays low above the cloud bank
-[wide-desktop] › living-sky.spec.js › nobody waits for a photograph: at first only its colors are there
-[wide-desktop] › living-sky.spec.js › the sun follows the last line of News as the words wrap in either direction
+[wide-desktop] › light-pages.spec.js › the headline of /privacy-policy keeps "Privacy" in one piece and off the picture
+[wide-desktop] › living-sky.spec.js › a picture that does not come after the window has turned gives way to the still one that fits
+[wide-desktop] › living-sky.spec.js › every opening of light comes to life, a translation under the sky of its English page: part 4
+[wide-desktop] › living-sky.spec.js › no opening draws a ring around the sun
+[wide-desktop] › living-sky.spec.js › the brake: made-up phones, and both scripts brake alike
 [wide-desktop] › locale-home-navigation.spec.js › /fr/ native section navigation JS=false
 [wide-desktop] › locale-preference-routing.spec.js › language query preserves English URL, query, fragment and content
 [wide-desktop] › massabki-story.spec.js › shelf reaches Massabki reader, sources and family safety stay visible
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ar navigates to the reviewed Arabic twin
-[wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie hi navigates to stays English: unavailable twin
-[wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil de navigates to stays English: unavailable twin
-[wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil th navigates to stays English: unavailable twin
+[wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie es navigates to stays English: unavailable twin
+[wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie zh-Hans navigates to stays English: unavailable twin
+[wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil pt navigates to stays English: unavailable twin
 [wide-desktop] › mb16-language-selector.spec.js › MB16 home fr offers all published homes
 [wide-desktop] › mb16-language-selector.spec.js › MB16 home ru offers all published homes
 [wide-desktop] › mb16-language-selector.spec.js › MB16 prayer twin /es/oraciones
@@ -2010,49 +2018,49 @@
 [wide-desktop] › prayer-keyed-masters.spec.js › /pl/modlitwy full keyed master 390px
 [wide-desktop] › prayer-keyed-masters.spec.js › /ru/molitvy full keyed master 320px
 [wide-desktop] › prayer-keyed-masters.spec.js › /ru/novena full keyed master 1280px
+[wide-desktop] › prayer-library.spec.js › copy shares the current language without obscuring the mountain
 [wide-desktop] › prayer-library.spec.js › every prayer card carries the five required fact fields
-[wide-desktop] › prayer-library.spec.js › landscape sharing › a news Copy confirmation wraps below its headline at double text
-[wide-desktop] › prayer-library.spec.js › the mountain is disclosed as a personal dream in the visible caption
-[wide-desktop] › prayer-live.spec.js › every letter can be read while the lamp burns: /saint-charbel-prayer-for-healing, 390 pixels, 100 percent
+[wide-desktop] › prayer-library.spec.js › suggested words still work with the finder catalog offline
+[wide-desktop] › prayer-live.spec.js › every letter can be read while the lamp burns: /saint-charbel-novena-day-9, 390 pixels, 200 percent
 [wide-desktop] › prayer-mirror.spec.js › /pl/modlitwy keeps authored prayer copy and refuses pending twins
-[wide-desktop] › prayer-mountain.spec.js › a cave still opens after initial pageshow
-[wide-desktop] › prayer-mountain.spec.js › a figure that arrives in the morning does not appear for the prayer of yesterday
-[wide-desktop] › prayer-mountain.spec.js › a held touch keeps its prayer › en through text
-[wide-desktop] › prayer-mountain.spec.js › a phone sets aside the words once and never moves a line under the reader
-[wide-desktop] › prayer-mountain.spec.js › a turn during the blessing with a missing image reveals the painted figure and verse
-[wide-desktop] › prayer-mountain.spec.js › an upright blessing draws the new landscape immediately at 10500
-[wide-desktop] › prayer-mountain.spec.js › each extra lamp names its doorway on focus, hover and press
-[wide-desktop] › prayer-mountain.spec.js › firefox touches the centre and stones of each named arch still
-[wide-desktop] › prayer-mountain.spec.js › initial missing rim keeps the smaller landscape and the finished blessing without a mixed pair
-[wide-desktop] › prayer-mountain.spec.js › midnight clears the painted frame even before the next draw or the next photograph
-[wide-desktop] › prayer-mountain.spec.js › passing the ring shows the words while the top of the picture can still be seen
-[wide-desktop] › prayer-mountain.spec.js › print preview during a picture change resumes with the current mountain
-[wide-desktop] › prayer-mountain.spec.js › resolution follows measured improvement during half the pixels helps
-[wide-desktop] › prayer-mountain.spec.js › rotation refuses a wrong-shaped rim
-[wide-desktop] › prayer-mountain.spec.js › starts with the still picture on save
-[wide-desktop] › prayer-mountain.spec.js › the frame of the keyboard focus is bright on the dark mountain
-[wide-desktop] › prayer-mountain.spec.js › the opening settles without shifting the first screen
-[wide-desktop] › prayer-mountain.spec.js › the server hint and both layers select one crop at every boundary
-[wide-desktop] › prayer-mountain.spec.js › the well stays alive, lit names remain readable and the painted gesture has no cuts
-[wide-desktop] › prayer-mountain.spec.js › webkit touches the centre and stones of each named arch still
-[wide-desktop] › prayer-room.spec.js › /saint-charbel-novena-day-9 has 9 candles
-[wide-desktop] › prayer-room.spec.js › Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters usual, half 2
-[wide-desktop] › prayer-room.spec.js › every day of the novena begins below its candle: /ar/novena
-[wide-desktop] › prayer-room.spec.js › every prayer page opens in the cave of prayer, and every word has its own place: part 2
-[wide-desktop] › prayer-room.spec.js › letters twice as large stay inside a small window
-[wide-desktop] › prayer-room.spec.js › no title and no small line has another number of lines while its letters are on their way: part 1
-[wide-desktop] › prayer-room.spec.js › the first picture is the room itself before the lamp is lit, with the one who prays in it
-[wide-desktop] › prayer-room.spec.js › the room is light to carry
-[wide-desktop] › prayer-room.spec.js › without a card, with Save-Data and after a lost card the still picture stays, and no word moves
+[wide-desktop] › prayer-mountain.spec.js › a cave chosen during the light still opens when the card is lost
+[wide-desktop] › prayer-mountain.spec.js › a failed current depth on resize cannot leave the wrong picture
+[wide-desktop] › prayer-mountain.spec.js › a held touch keeps its prayer › en through late script with missing saint
+[wide-desktop] › prayer-mountain.spec.js › a late mountain style still starts the sharp picture and the blessing
+[wide-desktop] › prayer-mountain.spec.js › a slow change of photograph keeps the moment when the water stays in view
+[wide-desktop] › prayer-mountain.spec.js › an interrupted boot can restart from the page cache
+[wide-desktop] › prayer-mountain.spec.js › chromium touches the centre and stones of each named arch without script
+[wide-desktop] › prayer-mountain.spec.js › firefox keeps the last choice across the first live frame and Back
+[wide-desktop] › prayer-mountain.spec.js › hold the frame only until the replacement rim fails, then keep the last complete pair
+[wide-desktop] › prayer-mountain.spec.js › leaving the page cancels the passage, and a restored page starts clean
+[wide-desktop] › prayer-mountain.spec.js › only a completed prayer announces the localized verse reduce
+[wide-desktop] › prayer-mountain.spec.js › pressing each name holds the row in place through release and opens that prayer 768
+[wide-desktop] › prayer-mountain.spec.js › releases the entire scene on save
+[wide-desktop] › prayer-mountain.spec.js › rotation refuses a wrong-shaped mask
+[wide-desktop] › prayer-mountain.spec.js › starts with the still picture on forced
+[wide-desktop] › prayer-mountain.spec.js › the card gets whole photographs when a phone is turned before the scene is ready
+[wide-desktop] › prayer-mountain.spec.js › the mountain stays in the picture when an iPhone is turned, with the offline worker running
+[wide-desktop] › prayer-mountain.spec.js › the saved German choice reaches the novena with motion true
+[wide-desktop] › prayer-mountain.spec.js › the verse remains available after a failed valley-
+[wide-desktop] › prayer-mountain.spec.js › webkit keeps the last choice across the first live frame and Back
+[wide-desktop] › prayer-room.spec.js › /saint-charbel-novena-day-1 has 1 candles
+[wide-desktop] › prayer-room.spec.js › Arabic titles keep their lines while their letters are on their way, and never lie on the cross or on the one who prays: letters large by the setting, half 2
+[wide-desktop] › prayer-room.spec.js › a window only decides which column a title takes, and never narrows it
+[wide-desktop] › prayer-room.spec.js › every letter on the rock and on the glass can be read, letters of 200 percent
+[wide-desktop] › prayer-room.spec.js › forced colors asked for later ends the room and gives everything back
+[wide-desktop] › prayer-room.spec.js › no prayer moves when the styles of the living scenes come late: /saint-charbel-prayer-for-healing
+[wide-desktop] › prayer-room.spec.js › one small portrait is preloaded and painted for both phone prayers, and the sharp stone follows
+[wide-desktop] › prayer-room.spec.js › the nine candles sit on the level shelf, smaller ones behind larger ones
+[wide-desktop] › prayer-room.spec.js › with larger letters set in the browser the photograph stands below the title, also before the scripts have come
 [wide-desktop] › prayer-share-runtime.spec.js › /ar/novena reviewed share labels render and work
 [wide-desktop] › prayer-share-runtime.spec.js › /it/novena reviewed share labels render and work
 [wide-desktop] › prayer-share-runtime.spec.js › /pt/oracoes reviewed share labels render and work
-[wide-desktop] › prayer-well.spec.js › a late font of the title does not move the well after the arrival: 820 x 1180
-[wide-desktop] › prayer-well.spec.js › a stalled first request cannot swallow Amen prayer-well.json
-[wide-desktop] › prayer-well.spec.js › each full prayer ends at a keyboard-accessible Amen /litany-of-saint-charbel
-[wide-desktop] › prayer-well.spec.js › each full prayer ends at a keyboard-accessible Amen /saint-charbel-prayer-for-healing
-[wide-desktop] › prayer-well.spec.js › returning to a scrolled well › history honours a finished prayer wherever the water is in view
-[wide-desktop] › prayer-well.spec.js › the way to the well never stops with half a header: 768 x 1130
+[wide-desktop] › prayer-well.spec.js › a late font of the title does not move the well after the arrival: 390 x 844
+[wide-desktop] › prayer-well.spec.js › a request without an answer and a refused one do not lose the words of Amen
+[wide-desktop] › prayer-well.spec.js › blocked storage or a bare fragment cannot make a figure appear
+[wide-desktop] › prayer-well.spec.js › each full prayer ends at a keyboard-accessible Amen /saint-charbel-prayer-for-depression
+[wide-desktop] › prayer-well.spec.js › returning to a scrolled well › Back honours a finished prayer wherever the water is in view
+[wide-desktop] › prayer-well.spec.js › the last spoken line leaves the reader focused and Amen voluntary en
 [wide-desktop] › qadisha-french-mirror.spec.js › French Qadisha links to real localized guides and preserves unpublished English routes
 [wide-desktop] › qadisha-mirror.spec.js › /qadisha-valley keeps the reviewed sections and images
 [wide-desktop] › qadisha-spanish-mirror.spec.js › /ar/qadisha-valley retains the same visible structure, images and reciprocal cluster
@@ -2065,12 +2073,13 @@
 [wide-desktop] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /saint-of-the-day 390px
 [wide-desktop] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /saint-of-the-day 768px
 [wide-desktop] › saint-of-day.spec.js › saint date and axe / 2027-01-05
-[wide-desktop] › saint-of-day.spec.js › saint date and axe / 2027-01-08
+[wide-desktop] › saint-of-day.spec.js › saint date and axe / 2027-01-06
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-31
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2027-01-08
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2027-01-03
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2027-01-05
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2027-01-07
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2027-01-02
+[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2027-01-06
 [wide-desktop] › same-page-compact-helper.spec.js › /travel at 390 keeps compact header without blanket unavailable helper
 [wide-desktop] › search-keyboard.spec.js › English short guide search boots /en/biography
 [wide-desktop] › search-keyboard.spec.js › empty search popular links tab in DOM order and return focus /ar/
@@ -2078,7 +2087,6 @@
 [wide-desktop] › selector-reader-journeys.spec.js › selector saint EN to fr and back
 [wide-desktop] › selector-reader-journeys.spec.js › unavailable Secret Prayer locale does not enable a route or substitute a home
 [wide-desktop] › service-worker-versions.spec.js › scripts and styles in the service worker › a page that a script reads comes from the network as long as there is one
-[wide-desktop] › service-worker-versions.spec.js › scripts and styles in the service worker › after the update Letters keep a globe without a network, and no saved scene moves past a stop
 [wide-desktop] › service-worker-versions.spec.js › scripts and styles in the service worker › the worker never saves personal links, private forms or no-store responses
 [wide-desktop] › service-worker-versions.spec.js › scripts and styles in the service worker › without a network the homepage is there with its styles, and an unknown page keeps its address
 [wide-desktop] › site-quality.spec.js › /22nd-of-the-month.html › renders without overflow, broken images, console errors, or serious accessibility issues
@@ -2088,21 +2096,23 @@
 [wide-desktop] › sponsors.spec.js › sponsor links stay inside the card and wrap at twice the text size
 [wide-desktop] › store-light.spec.js › a photograph that never answers does not keep the rack dark, and a finger touches the garment it sees
 [wide-desktop] › store-light.spec.js › in the evening every motif keeps at least 60 percent of its best contrast
+[wide-desktop] › store-light.spec.js › morning light follows a scroll and completely settles when motion is reduced
 [wide-desktop] › store-light.spec.js › the engine is small, speaks to no other host and carries no words for visitors
-[wide-desktop] › store-live.spec.js › Back restores both collections before the first drawing in chromium
-[wide-desktop] › store-live.spec.js › a direct link to a piece keeps every view of every piece
-[wide-desktop] › store-live.spec.js › a phone that is turned and a scene that is stopped while a finger holds the line, in kids
-[wide-desktop] › store-live.spec.js › a ready photo stays visible until the stand takes over in webkit
-[wide-desktop] › store-live.spec.js › after the cap a larger piece fits into the picture from the first moment on phone
-[wide-desktop] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 390
-[wide-desktop] › store-live.spec.js › ended twice before the stone arrives: the late background makes no further uploads
-[wide-desktop] › store-live.spec.js › first view and a short scroll keep both live stands asleep on phone, catalog false
-[wide-desktop] › store-live.spec.js › hanging sleeves, flat print and two clear neighbours in clothing on phone
-[wide-desktop] › store-live.spec.js › nothing jumps: a flick, a far tap, two quick taps, a hold in the middle of a glide, in kids
-[wide-desktop] › store-live.spec.js › pictures are given back after they are on the card, and an ended scene asks for nothing
-[wide-desktop] › store-live.spec.js › the card is lost before the stone arrives: the late background makes no further uploads
-[wide-desktop] › store-live.spec.js › the entrance starts at once from beside its place, comes to rest once, and nothing starts it again, in kids
-[wide-desktop] › store-live.spec.js › the name belongs to the piece nearest to the middle, and the button waits for it after a far tap, in clothing
+[wide-desktop] › store-live.spec.js › a blank outline cannot leave the baby garment behind its hook in webkit
+[wide-desktop] › store-live.spec.js › a model returns to the plain photograph even before the motion change event arrives
+[wide-desktop] › store-live.spec.js › a ready photo stays visible until the stand takes over in chromium
+[wide-desktop] › store-live.spec.js › a trackpad moves the line, its long tail does not carry it on, and up and down it scrolls the page, in kids
+[wide-desktop] › store-live.spec.js › composited close-ups match the visible photographs in clothing at 1366
+[wide-desktop] › store-live.spec.js › drawn kids prints match photographs and orientation on laptop
+[wide-desktop] › store-live.spec.js › first view and a short scroll keep both live stands asleep on laptop, catalog false
+[wide-desktop] › store-live.spec.js › from near the word on the back stays in the picture while the air moves
+[wide-desktop] › store-live.spec.js › nothing is drawn while the photograph of the page is shown instead
+[wide-desktop] › store-live.spec.js › only a decoded model gets a frame and its messages have an opaque ground
+[wide-desktop] › store-live.spec.js › the cap retains the photographed crown, badge and visor on laptop
+[wide-desktop] › store-live.spec.js › the cloth stays behind its hanger, swings through and comes to rest, without a change of its dye, in kids
+[wide-desktop] › store-live.spec.js › the limestone joins the evening without a bright line, including when the rail falls back
+[wide-desktop] › store-live.spec.js › the page below stays where it is while every piece goes by, in clothing, 390 px, letters 100%
+[wide-desktop] › store-live.spec.js › the page below stays where it is while every piece goes by, in kids, 390 px, letters 100%
 [wide-desktop] › store-live.spec.js › the room stays while the photograph of a model gives way to its other side
 [wide-desktop] › store-live.spec.js › the wooden pegs touch both shoulders and the sun casts a shadow on phone
 [wide-desktop] › store-live.spec.js › when its styles come empty there is no scene, and the page keeps its height: wide

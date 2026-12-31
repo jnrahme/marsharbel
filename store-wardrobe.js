@@ -1019,7 +1019,7 @@ void main(){
     function reserve() {
       const options = [...select.options], sets = [
         [buttons.flatMap(b => options.map(option => [b.dataset.piece, option])), (copy, [piece, option]) => section.collectionPanel?.(copy, piece, option)],
-        [options, (copy, option) => { copy.querySelector('.collection-select span').textContent = option.textContent; }],
+        [options, (copy, option) => { copy.querySelector('.collection-select>span').textContent = option.textContent; }],
         [[...flip.querySelectorAll('[data-show]')], (copy, shown) => copy.querySelectorAll('button, [data-show]').forEach(el => { el.hidden = el.dataset.show && el.dataset.show !== shown.dataset.show; })]
       ].map(([list, write], i) => list.map(words => {
         const copy = parts[i].cloneNode(true);
