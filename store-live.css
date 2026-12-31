@@ -1,22 +1,26 @@
-/* Only with the live clothes: store-wardrobe.js brings this file with it. */
-.collection-live { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; opacity: 0; --melt: linear-gradient(#000 calc(100% - 32px), transparent); -webkit-mask: var(--melt); mask: var(--melt); }
-#kids .collection-live { --melt: linear-gradient(transparent, #000 40px calc(100% - 16px), transparent); }
-.is-live .collection-live { opacity: 1; transition: opacity .8s; }
+/* Only with the live clothes: store-wardrobe.js brings this file. */
+.collection-live { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; opacity: 0; }
+.is-live .collection-live { opacity: 1; transition: opacity .5s; }
+.is-live::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(var(--from, #0000), #0000 40px calc(100% - 28px), var(--to, #ead3b6)); }
+.collection-track::-webkit-scrollbar { display: none; }
+.is-live .collection-track { visibility: visible !important; cursor: grab; }
+.is-changing .collection-offer button { opacity: .4; }
 #clothing.is-live { --soft: #2b3743; background: linear-gradient(#291c13 70%, #ead3b6); }
-#kids.is-live { --soft: #4b3022; background: linear-gradient(var(--sky, #ead3b6), var(--paper) 96px calc(100% - 24px), var(--join, #3b3526)); }
+#kids.is-live { --soft: #4b3022; --from: var(--sky, #ead3b6); --to: var(--join, #3b3526); background: linear-gradient(var(--sky, #ead3b6), var(--paper) 96px calc(100% - 24px), var(--join, #3b3526)); }
 #clothing:not(.is-live) + #kids { --sky: #eeede6; }
 .room-morning.is-vigil ~ #kids { --join: #201913; }
 #kids.is-live + .room-candle::before { background: linear-gradient(#3b3526, #231a12b8 52%, #17120d00); }
-.is-live .collection-stage { background: none; overflow: visible; touch-action: pan-y; cursor: grab; }
+.is-live .collection-stage { background: none; overflow: visible; }
 .is-live .collection-stage img { opacity: 0; pointer-events: none; }
-.is-changing .collection-stage img[data-lit] { opacity: 1; }
+.is-late .collection-stage img[data-lit] { opacity: 1; }
+.is-live:not(.is-photo) .collection-loading { display: none; }
 .is-live .collection-zoom { inset: auto 0 0 auto; width: 48px; height: 48px; }
 .is-live .collection-inner::before {
   content: ""; z-index: -1; grid-row: select-start / caption-end; grid-column: select;
   margin: 16px -24px -24px; border: 1px solid #ffffffbd; border-radius: 24px; outline: 1px solid #77552a45;
   background: var(--tab);
   box-shadow: inset 0 1px 0 #ffffffe6, inset -16px 0 40px -24px #ffcf8a, 0 24px 56px -16px #4a321846;
-  -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: var(--glass, blur(16px) saturate(1.25)); backdrop-filter: var(--glass, blur(16px) saturate(1.25));
 }
 #kids.is-live .collection-inner::before { outline-color: #75452070; box-shadow: inset 0 1px 0 white, inset 16px 0 40px -24px #ffe7a8, 0 24px 56px -16px #38452956; }
 .is-live .collection-pieces { border-block-start-color: transparent; }
@@ -36,12 +40,12 @@
 .collection-live ~ * .collection-stage img[data-lit] { animation: none; }
 @media (prefers-reduced-motion: no-preference) {
   .is-photo .collection-stage img[data-lit] { animation: store-hang 1.5s cubic-bezier(.3, .6, .3, 1); }
-  /* A chosen candle turns to the visitor, its light is struck and lives on. */
+  /* A chosen candle turns to us and is lit. */
   .candle-niche::before { background: repeating-conic-gradient(from var(--ray) at 50% 62%, #ffe0a224 0 1deg, transparent 1.6deg 5deg); animation: candle-rays 100s linear infinite; }
   .candle-niche { animation: candle-struck 1.7s ease-out; }
   .candle-jar { animation: candle-turn 1.25s cubic-bezier(.2, .75, .25, 1), candle-breath 5.3s ease-in-out 1.25s infinite; }
   .candle-shelf figcaption { animation: candle-words .9s ease-out .15s backwards; }
-  /* The pieces arrive with the page. Far from them the shirt rack keeps its very pixels. */
+  /* The pieces arrive with the page. */
   @supports (animation-timeline: view()) {
     .is-near > .card { animation: card-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
     .is-near .frame img:not(.other) { animation: card-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }

@@ -121,7 +121,12 @@ def snapshot(root=ROOT):
                           for p in root.glob(f'{code}/**/*.html'))]):
         relative = path.relative_to(root).as_posix()
         if relative not in generated:
-            result[relative] = dict(extract_html(path.read_text()))
+            text = path.read_text()
+            if relative == 'saint-of-the-day.html':
+                # Rejoin the two catalog sentences split by inline anchors.
+                from i18n.archive_links import restore
+                text = restore(relative, text.encode()).decode()
+            result[relative] = dict(extract_html(text))
     # Catalog-generated control copy is exact-checked, not a blanket JS exemption.
     copy_path=root/'locales/same-page-copy.json'
     if copy_path.exists():
@@ -211,6 +216,16 @@ def prayer_valley_wording(root, file):
     # The verse has literal quotation marks in its text node. Attribute delimiters are not text.
     quoted = set(re.findall(r'>"\{\{copy prayer-valley ([\w.-]+)\}\}"<', source))
     return Counter(f'"{value}"' if key in quoted else value for key, value in copy.items())
+
+
+def counted_numbers(html):
+    """The figures app.js counts up to. Only a number equal to its own data-count is no wording; anything else stays an error."""
+    found = Counter()
+    for count, suffix, seen in re.findall(r'data-count="(\d+)"(?: data-suffix="([+%])")?>([^<]*)<', html):
+        written = count if not suffix and 1000 <= int(count) <= 2100 else f'{int(count):,}{suffix}'
+        if seen == written:
+            found[seen] += 1
+    return found
 
 
 def miracles_prayer_guide_wording(root, file, values):
@@ -647,6 +662,7 @@ def check(root=ROOT):
             euch_entry = read_json(root/'locales/en/eucharistic-miracles.json')['hub']
             additions -= Counter({euch_entry[key]: 1 for key in ('charbelEntryTitle','charbelEntryIntro','charbelEntryAction','charbelEntryCredit','charbelEntryAlt','charbelEntryPhotoSource','charbelEntryLicense','charbelEntryLicenseText','eyebrow')})
             additions -= Counter({',': 1, '.': 1})
+            additions -= counted_numbers((root/file).read_text(encoding='utf-8'))
         if lfile in ('story.html','pio-story.html','jpii-story.html'):
             additions -= Counter({'Story settings': 2})
             if file != 'story.html': additions -= Counter({storybook_catalog['disclosure']: 1})
