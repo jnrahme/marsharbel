@@ -217,11 +217,13 @@ def wording(root, page):
     """For the check of wording: what an English page has from here, each word as often as it really stands there."""
     say, found = words(Path(root), 'en'), Counter()
     names = {'library': f'{LIBRARY[1:]}', 'angels': f'{ANGELS[1:]}'}
-    places = {'angels': ('header nav.links .nav-sub > a[href]', 'main .way-door[href]'), 'library': ('main .hero > .way-back[href]', 'main .way-door[href]')}
+    places = {'angels': ('header nav.links .nav-sub > a[href]', 'main .way-door[href]', 'footer a[href]'), 'library': ('main .hero > .way-back[href]', 'main .way-door[href]', 'footer a[href]')}
     for place, selectors in places.items():
         for selector in selectors:
             links = [a for a in page.select(selector) if re.sub(r'^(?:(?:\.\./)+|\./|/)', '', a['href']) == names[place]]
             title = lambda a: a.select_one('h2') or a
             if len(links) == 1 and title(links[0]).get_text(strip=True) == say[place]:
                 found[say[place]] += 1
-    return found
+    found[say['arrow']] += sum(arrow.get_text(strip=True) == say['arrow'] for arrow in page.select('main > .way-near > .way-door > .way-words > .way-go[aria-hidden="true"]'))
+    found[say['prayer']] += len(page.select(f'main > .home-ways#places-of-prayer[aria-label="{say["prayer"]}"]'))
+    return +found

@@ -135,7 +135,7 @@ void main(){
     if (d.over || still()) return void (d.asked = false);
     const { kind } = d, canvas = d.canvas = document.createElement('canvas'), gl = d.gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true }), info = gl?.getExtension('WEBGL_debug_renderer_info');
     canvas.className = 'way-live'; canvas.setAttribute('aria-hidden', 'true'); canvas.width = canvas.height = 1;
-    if (!gl || SOFT.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) throw Error('no card');
+    if (!gl || SOFT.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) throw Error('webgl2');
     canvas.addEventListener('webglcontextlost', () => end(d)); window.scMotion?.();
     const pictures = Promise.all(kind.load(d)), quick = gl.getExtension('KHR_parallel_shader_compile'), prog = d.prog = gl.createProgram(); pictures.catch(() => {});
     [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, kind.text]].forEach(([type, text]) => { const one = gl.createShader(type); gl.shaderSource(one, text); gl.compileShader(one); gl.attachShader(prog, one); });

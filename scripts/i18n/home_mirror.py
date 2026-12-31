@@ -125,7 +125,8 @@ def render_home(root, registry, lang, catalog=None):
     for link in soup.select(f'main .way-door[href="{ways.LIBRARY}"], footer a[href="{ways.LIBRARY}"]'):
         link['href'] = names['to-library']
     if names['angels in English']:
-        doors[1].h2['lang'], doors[1].h2['dir'] = 'en', 'ltr'
+        for name in (doors[1].h2, soup.select_one(f'footer a[href="{ways.ANGELS}"] > span')):
+            name['lang'], name['dir'] = 'en', 'ltr'
     for a in soup.select('a[href]'):
         if a.has_attr('hreflang'): continue
         parts = urlsplit(a['href'])
@@ -212,11 +213,6 @@ def render_home(root, registry, lang, catalog=None):
         button, line = form.select_one('button[type="submit"]'), soup.new_tag('span')
         line.extend([button.string.extract(), ' ', note])  # In one line: a button puts its parts side by side.
         button.append(line)
-    # An English name in the foot of the page is read in English, too.
-    for link in soup.select(f'footer a[href="{ways.ANGELS}"]') if names['angels in English'] else ():
-        name = soup.new_tag('span', lang='en', dir='ltr')
-        name.string = link.string.extract()
-        link.append(name)
     # Every other link that opens an English page says so too.
     from i18n.english_links import mark
     mark(soup, root, registry, lang)
