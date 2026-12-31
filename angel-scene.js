@@ -80,13 +80,14 @@ void place(vec2 t){
     c+=vec3(1.,.985,.93)*(beam*(k.b*(.035+.26*c)+(1.-k.b)*.42*beam)+w.g*(1.-k.b)*.08*swell)*(1.-foot); // beams
     c+=vec3(.36,.62,.44)*textureLod(uRobe,clamp(vec2(p.x,p.y/uForm.x),0.,1.),5.6).a*rise(uForm.x,uForm.x*.8,p.y)*.022*(.7+.3*breath)*uGlow;
   }
-  float own=max(foot*max(step(.029,p.x),step(.655,p.y)),mix(uWay.z,exp(-dot(z*z,vec2(20.,70.))*(1.-uWay.z)),k.b)); // his foot, and his ground, which spreads from under it
+  float own=max(rise(.5,.95,k.r+k.g)*step(0.,p.x)*born,mix(uWay.z,exp(-dot(z*z,vec2(20.,70.))*(1.-uWay.z)),k.b)); // his foot, and his ground, which spreads from under it
   vec2 at=sway(r);float dx=(sway(r+e).x-sway(r-e).x)/(2.*e.x),turn=(sway(r+e.yx).x-at.x)/e.x;r-=at;
-  if(r.y<0.)r.x+=.10*uLight.w*(exp(r.y*2.)-1.);vec4 cloth=textureGrad(uRobe,clamp(vec2(r.x,r.y/uForm.x),0.,1.),X,Y/uForm.x);
-  if(uLight.w>0.){float back=(tall?1.125:1.435)-r.x;cloth=mix(cloth,textureGrad(uRobe,clamp(vec2(back,r.y/uForm.x),0.,1.),X,Y/uForm.x)*step(0.,back),(tall?rise(.915,.945,r.x):rise(.945,.975,r.x))*uLight.w);} // from afar it closes with its other side
+  float bend=.30*(1.-uWay.z)+.001,up=max(0.,bend-r.y),row=(r.y<bend?bend*exp(-up/bend):r.y)/uForm.x;r.x-=.10*uLight.w*(1.-exp(-up*up*3.)); // above the picture the folds turn upright
+  vec4 cloth=textureGrad(uRobe,clamp(vec2(r.x,row),0.,1.),X,Y/uForm.x);
+  if(uLight.w>0.){float back=(tall?1.125:1.435)-r.x,seam=(r.x-(tall?.93:.96))/.022;cloth=mix(cloth,textureGrad(uRobe,clamp(vec2(back,row),0.,1.),X,Y/uForm.x)*step(0.,back),rise(-.7,.7,seam)*uLight.w);cloth.rgb=mix(cloth.rgb,vec3(0.,.157,.035)*cloth.a,.92*exp(-.3*seam*seam)*uLight.w);} // from afar it closes with its other side, in a fold as dark as its own
   float a=cloth.a*step(r.y,uForm.x-.002)*step(0.,r.x);
   vec3 m=cloth.rgb/max(cloth.a,.004)*min(1.,cloth.a*4.);m*=m;float bright=dot(m,vec3(.3,.59,.11)),ridge=rise(.03,.42,bright),fd=fold(r),low=r.y/uForm.y;
-  m*=1.+clamp(-dx*1.5+turn*1.2,-.45,.55); // a fold that turns to us catches the light
+  m*=1.+clamp(-dx*1.5+turn*1.2,-.45,.55); // it catches the light when it turns to us
   if(uGlow>0.){
     float band=fract((low-uT*.085+.88*soft(vec2(fd*5.3,1.7))+.56*soft(vec2(fd*13.,8.1)))*.5)-.5;band=exp(-38.4*band*band);
     m+=uGlow*(vec3(.60,.95,.70)*ridge*band*(.03+.24*bright)+vec3(.42,.80,.50)*textureLod(uKinds,vec2(r.x,r.y+.035),5.4).r*rise(.55,1.,low)*(.03+.03*breath)*(.35+3.*bright)); // light goes down the ridges
@@ -95,7 +96,8 @@ void place(vec2 t){
   }
   m/=1.+.22*m;
   z=p-vec2(0.,.016);z-=sway(z);float shade=z.y<uForm.x?textureLod(uRobe,clamp(vec2(z.x,z.y/uForm.x),0.,1.),4.).a:0.;c*=(1.-.45*shade*(1.-a)*foot)*(1.-.8*rise(0.,tall?.32:.10,below));
-  if(uWay.w>0.)c=mix(way(t),c*mix(vec3(.55,.48,.40),vec3(1.),uLight.z),own);
+  k=textureLod(uKinds,p-vec2(0.,.008),2.6).rgb+.5*textureLod(uKinds,p-vec2(0.,.03),4.6).rgb; // the shadow under his foot
+  if(uWay.w>0.)c=mix(way(t)*(1.-born*rise(-.04,.01,p.x)*min(.9,.85*(k.r+k.g))),c*mix(vec3(.55,.48,.40),vec3(1.),uLight.z),own);
   c=mix(c,mix(m*1.6+vec3(.012,.07,.03)+vec3(.9,.95,.6)*bright*.45,m,uLight.z),a*born); // the light becomes silk
   if(uGlow>0.)c+=vec3(1.,.97,.86)*(motes(d,34.,.075,2.2)*1.25+motes(d.yx,62.,.095,3.4)*.9+motes(-d,118.,.12,5.)*.6)*rise(.04,.2,length(d))*exp(-length(d)*1.7)*(.3+.7*stream(d))*uGlow;
   o=vec4(c/(1.+c*.1),1.);
@@ -119,7 +121,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     gl.linkProgram(p); prog = p;
     if (fast) while (!over && !gl.getProgramParameter(p, fast.COMPLETION_STATUS_KHR)) await rest(24);
     else { await settled(); await rest(120); }
-    if (over || !gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error('program' + (window.__MARSHARBEL_QA__ ? gl.getShaderInfoLog(gl.getAttachedShaders(p)[1]) : ''));
+    if (over) return; if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error('program' + (window.__MARSHARBEL_QA__ ? gl.getShaderInfoLog(gl.getAttachedShaders(p)[1]) : ''));
     // Every question waits for the card's earlier work: ask before the pictures.
     for (const k of NAMES) at[k] = gl.getUniformLocation(p, k);
     // A card finishes a program only with its first picture, and Safari's page waits for that. So all are drawn aside, and the first is a single point.
@@ -156,9 +158,9 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     return a ? a.p : 0;
   }
   function eye(p) { const w = WAY[side || sideOf()]; let i = 0; while (i < w.length - 2 && w[i + 1][0] <= p) i++; const a = w[i], b = w[i + 1], t = smooth((p - a[0]) / (b[0] - a[0])); return [1, 2, 3].map(k => a[k] + (b[k] - a[k]) * t); }
-  let W = 0, H = 0, time = 0, place = 1, shown = 0, stand = 0, lie = null;
+  let W = 0, H = 0, time = 0, place = 1, aim = 1, shown = 0, stand = 0, lie = null;
   // How the window lies over his picture once we have landed.
-  function measure() { // Where the title stands under his foot, wherever it is now. A plain header stands above the picture.
+  function measure() { // Where the title stands under his foot, wherever it is now.
     const r = title?.getBoundingClientRect(), h = view.clientHeight; stand = r && h ? clamp((r.top - open.getBoundingClientRect().top + open.offsetTop - view.parentElement.offsetTop - 20) / h, .33, .74) : .7;
   }
   function fit(p) {
@@ -196,7 +198,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   let moon = false; const has = p => p < .13 || side && (p > .89 || moon); // Is there everything that this place needs?
   const may = () => ready && seen && !held && !over && !printing && !still && !document.hidden && (raf || has(way.place) || view.classList.contains('is-live')) && !root.classList.contains('sc-menu-open');
   // The picture follows the finger: 95 % of the way in 140 ms, back to the Earth in 70. After a jump it is there at once.
-  function step(dt) { const to = has(way.place) ? way.place : place, d = to - place; place = !dt || abs(d) > .12 || abs(d) < 2e-5 ? to : place + d * (1 - exp(-dt / (d > 0 ? .047 : .023))); time += dt; shown += (where() - shown) * (1 - exp(-dt / .32)); draw(); }
+  function step(dt) { const to = has(way.place) ? way.place : place, leap = abs(to - aim) > .12, d = to - place; aim = to; place = !dt || leap || abs(d) < 2e-5 ? to : to - clamp(d * exp(-dt / (d > 0 ? .047 : .023)), -.12, .12); time += dt; shown += (where() - shown) * (1 - exp(-dt / .32)); draw(); }
   function frame(now) {
     raf = 0; if (!may()) { last = sum = n = 0; return; }
     const gap = last ? (now - last) / 1000 : 0; last = now; sum += min(gap || 1 / 60, .2); if (++n === 45 || sum > .8) { judge(sum / n); n = sum = 0; }
@@ -207,20 +209,14 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     if (building || over || still || printing || !seen || !shownFirst || document.hidden) return; building = true;
     try {
       if (getComputedStyle(view).position !== 'sticky' || !card()) return end();
-      built = build(); const earth = /angel-earth/.test(first.currentSrc); if (way.place < .13 && earth) await hang(0); else await Promise.all([dress(), earth || hang(0, 'earth-720')]); if (over) return; // What is needed first comes first.
-      const later = Promise.all([dress(), hang(1, 'moon').then(() => { moon = true; wake(); })]); if (!has(way.place)) await later; await settled(); if (over) return; measure(); place = way.place; shown = where(); draw(); await settled(); ready = true; wake(); // The first picture is drawn unseen.
-      await later; if (!/1200/.test(first.currentSrc)) await hang(0, 'earth-1200');
+      built = build(); built.catch(() => {}); const earth = /angel-earth/.test(first.currentSrc); if (way.place < .13 && earth) await hang(0); else await Promise.all([dress(), earth || hang(0, 'earth-720')]); if (over) return; // What is needed first comes first.
+      const later = Promise.all([dress(), hang(1, 'moon').then(() => { moon = true; wake(); })]); if (!has(way.place)) await later; await settled(); if (over) return; measure(); place = aim = way.place; shown = where(); draw(); await settled(); ready = true; wake(); // The first picture is drawn unseen.
+      await later; if (!/1200/.test(first.currentSrc)) await hang(0, 'earth-1200').catch(() => {}); // Without the finer Earth the first one stays.
     } catch (e) { if (!over) console.warn('angel', e.message); end(); }
   }
   const off = new AbortController(), hear = (who, what, does) => who?.addEventListener?.(what, does, { passive: true, signal: off.signal });
   const eyes = new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }, { rootMargin: '64px' }), ears = new MutationObserver(wake);
-  // The Earth keeps its frame until the still arrives, and does not come back after a live scene.
-  const show = () => {
-    if (!first.naturalWidth || !/angel-whole-/.test(first.currentSrc)) return;
-    view.classList.add('is-whole'); first.style.opacity = '';
-  };
-  first.addEventListener('load', show);
-  const whole = () => { if (view.classList.contains('is-live')) first.style.opacity = 0; way.still(); show(); };
+  const whole = () => { if (view.classList.contains('is-live')) first.style.opacity = 0; way.still(); }; // no Earth after a live scene
   // Stop: the way closes, and he stands still before the reader, drawn or as the picture of the page.
   const halt = () => { cancelAnimationFrame(raf); raf = 0; if (over) return; way.open(false); place = 1; if (!ready || !side) { view.classList.remove('is-live'); return whole(); } draw(); view.classList.add('is-live'); };
   function end(bye) {
@@ -239,7 +235,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     const f = PLATES[side], [x, y, w, h] = lie, l = (f.foot[0] - x) / w, r = (f.foot[1] - x) / w, back = rtl && side === 'wide';
     return { left: (back ? 1 - r : l) * view.clientWidth, right: (back ? 1 - l : r) * view.clientWidth, top: (f.arch - y) / h * view.clientHeight, sole: (f.sole - y) / h * view.clientHeight };
   };
-  canvas.scene = { hold(p, t, q = 1) { held = true; shown = p; time = t; place = q; draw(); }, step(dt) { held = true; step(dt); }, free() { held = false; wake(); }, end, where, get state() { return { ready, drawing: !!raf, shown, time, place, fine, W, H, side, over, fit: lie, foot: side && lie ? foot() : null }; } };
-  const begin = () => first.decode().catch(() => {}).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { shownFirst = true; wake(); })));
-  if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
+  canvas.scene = { hold(p, t, q = 1) { held = true; shown = p; time = t; place = aim = q; draw(); }, step(dt) { held = true; step(dt); }, free() { held = false; wake(); }, end, where, get state() { return { ready, drawing: !!raf, shown, time, place, fine, W, H, side, over, fit: lie, foot: side && lie ? foot() : null }; } };
+  // The first picture is seen already; the page's letters may still be on their way.
+  first.decode().catch(() => {}).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { shownFirst = true; wake(); })));
 })();

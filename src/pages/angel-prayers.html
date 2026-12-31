@@ -24,6 +24,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="{{copy angel-prayers picture.alt}}" />
+  <script>try { if (navigator.connection?.saveData || !window.WebGL2RenderingContext || localStorage.scStill === '1') new MutationObserver((_, eye) => { const main = document.querySelector('.angel'); if (main) { eye.disconnect(); main.className = 'angel is-there'; } }).observe(document, { childList: true, subtree: true }); } catch { /* Storage is optional. */ }</script>
   {{> head-font-preloads}}
   <link rel="stylesheet" href="styles.css?v=20261002-share-2" />
   <link rel="stylesheet" href="./angel-scene.css" />
@@ -44,7 +45,7 @@
   {{> skip-link}}
   {{> header-open-1}}{{> primary-nav}}{{> header-close-1}}
 
-  <main id="main-content" class="angel" tabindex="-1">
+  <main id="main-content" class="angel is-way" tabindex="-1">
     <header class="angel-open" data-eye="0">
       <div class="angel-glass">
         <h1>{{copy angel-prayers opening.title}}</h1>
