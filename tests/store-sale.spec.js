@@ -211,7 +211,7 @@ for (const [piece, model] of Object.entries(models)) test('all designs and sizes
     await page.locator('#store-checkout').click();
     await expect.poll(() => s.handoffs.length).toBe(index + 1);
     expect(s.asked.slice(start)).toEqual(['catalog', 'cartCreate']);
-    expect(s.handoffs.at(-1)).toBe(cart.checkoutUrl);
+    expect(s.handoffs.at(-1)).toBe(cart.checkoutUrl + (cart.checkoutUrl.includes('?') ? '&' : '?') + 'utm_source=marsharbel&utm_medium=referral&utm_campaign=store&utm_content=checkout'); // every byte the shop sent, then the campaign
     expect(cart.lines.nodes).toHaveLength(1);
     expect(cart.lines.nodes[0]).toMatchObject({ quantity, merchandise: { id: v.id, sku: v.sku, selectedOptions: v.selectedOptions, price: v.price, product: { handle: p.handle } } });
     expect(s.errors).toEqual([]);
