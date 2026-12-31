@@ -22,6 +22,8 @@ FACT = rb'<dt>%s</dt><dd>'
 SOURCED = rb'Source &amp; tradition'
 LINES = (
     ('', rb'<h2>How This Library Is Sourced and Labeled</h2>\s*<div class="card story">\s*<p>', 'main-main-content-every-prayer-here-is-either-a'),
+    ('', rb'<h2>How This Library Is Sourced and Labeled</h2>\s*<div class="card story">\s*<p>[^<]*</p>\s*<p>', 'main-main-content-every-entry-also-carries-an-honest'),
+    ('p-trisagion', rb'</h3>\s*<p>[^<]*</p>\s*<p>', 'main-p-trisagion-in-syriac-tradition-qadeeshat-aloho-qadeeshat'),
     ('p-trisagion', FACT % SOURCED, 'main-p-trisagion-ancient-trisagion-hymn-of-the-syriac'),
     ('p-st-ephrem', rb'</h3>\s*<p>', 'main-p-st-ephrem-o-lord-and-master-of-my'),
     ('p-st-ephrem', FACT % SOURCED, 'main-p-st-ephrem-attributed-to-saint-ephrem-the-syrian'),
@@ -48,6 +50,7 @@ LINES = (
     ('p-contrition', FACT % SOURCED, 'main-p-contrition-traditional-form-on-contrition-itself-see'),
     ('p-holy-spirit', rb'</h3>\s*<p>', 'main-p-holy-spirit-come-holy-spirit-fill-the-hearts'),
     ('p-holy-spirit', FACT % SOURCED, 'main-p-holy-spirit-traditional-invocation-from-the-pentecost-liturgy'),
+    ('p-st-michael', rb'</h3>\s*<p>', 'main-p-st-michael-saint-michael-the-archangel-defend-us'),
     ('p-st-michael', FACT % SOURCED, 'main-p-st-michael-composed-by-pope-leo-xiii-in'),
     ('p-healing', rb'</h3>\s*<p>', 'main-p-healing-lord-jesus-you-healed-the-sick'),
     ('p-healing', FACT % rb'Purpose', 'main-p-healing-intercession-for-the-sick-strength-for'),
@@ -56,16 +59,21 @@ LINES = (
     ('p-grief', FACT % rb'Purpose', 'main-p-grief-to-grieve-with-god-entrusting-the'),
     ('p-grief', FACT % SOURCED, 'main-p-grief-scripture-public-domain-douay-rheims-bible-2'),
     ('p-gratitude', rb'</h3>\s*<p>', 'main-p-gratitude-give-praise-to-the-lord-for'),
+    ('p-gratitude', FACT % rb'How to pray', 'main-p-gratitude-read-the-verse-then-name-three'),
+    ('p-gratitude', FACT % rb'When &amp; how long', 'main-p-gratitude-morning-or-evening-daily-a-minute'),
     ('p-gratitude', FACT % SOURCED, 'main-p-gratitude-scripture-public-domain-douay-rheims-bible-3'),
     ('p-advent', rb'</h3>\s*<p>', 'main-p-advent-come-lord-jesus-prepare-our-hearts'),
     ('p-advent', FACT % rb'Purpose', 'main-p-advent-to-learn-waiting-preparing-for-christmas'),
     ('p-advent', FACT % SOURCED, 'main-p-advent-traditional-advent-aspiration-cf-revelation-22'),
     ('p-lent', FACT % SOURCED, 'main-p-lent-st-ephrem-prayer-traditional-psalm-50'),
+    ('p-before-communion', rb'</h3>\s*<p>', 'main-p-before-communion-lord-i-am-not-worthy-that'),
     ('p-before-communion', FACT % SOURCED, 'main-p-before-communion-the-liturgy-of-the-mass-from'),
     ('p-after-communion', FACT % SOURCED, 'main-p-after-communion-traditional-14th-century'),
+    ('p-psalm-22', rb'</h3>\s*<p>', 'main-p-psalm-22-the-lord-ruleth-me-and-i'),
+    ('p-beatitudes', FACT % rb'Spiritual fruit', 'main-p-beatitudes-the-promises-named-are-christ-s'),
     ('', rb'<footer class="footer">\s*<div class="site-shell">', 'footer-div-prayer-library-compiled-from-traditional-and'),
 )
-LINES_SHA = 'e0a5749bf1572c92b21f74dad87b424e6ce2f276a5d0bbf94c607b9e70981351'
+LINES_SHA = 'f59de28dca921136ca71d883fb400dbf06ce00440a7518de4617f2574a548666'
 EDITS = (
     (b'  <noscript><style media="screen">.pv-stage:not([data-well]) .pv-verse { display: block !important; }</style></noscript>\n', b''),
     (b'  <link rel="preload" as="image" href="/media/prayer/valley-first-tall.avif" type="image/avif" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" fetchpriority="low" />\n', b''),
