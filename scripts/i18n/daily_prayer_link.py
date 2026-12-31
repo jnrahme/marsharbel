@@ -43,6 +43,8 @@ def strip(path, data):
     data = _film_card(path, data)
     binary = isinstance(data, bytes)
     data = _christmas_saint_strip(path, data if binary else data.encode())
+    from i18n.archive_links import restore
+    data = restore(path, data)
     if not binary:
         data = data.decode()
     data = strip_miracles_hub(path, data)
