@@ -4741,8 +4741,8 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-tiles, .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-face { display: none; }
   /* The two doors stand below the pages of every place, where the window is high enough for both. */
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-doors { grid-area: 1 / 1 / 3 / 2; align-self: end; justify-self: end; grid-template-columns: repeat(2, minmax(0, 13rem)); box-sizing: border-box; width: calc(100% - var(--sc-words) - var(--sc-air)); margin: 0; }
-  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-door { min-height: 116px; padding: 82px 10px 10px; }
-  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-scene { height: 90px; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-door { min-height: 106px; padding: 76px 10px 9px; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-scene { height: 82px; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-doors.sc-menu-full { visibility: hidden; } /* A long list needs their place. */
   @media (max-height: 749px) { .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-doors { display: none; } }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .links { position: relative; grid-area: 1 / 1; padding-inline-end: calc(100% - var(--sc-words)); }
@@ -5196,7 +5196,7 @@ body.layout-open > main.site-shell > .home-ways { --h: max(22rem, min(80vh, 54re
 .way-near:not(.way-both) .way-words { align-self: stretch; align-content: end; justify-content: start; gap: 1rem 1.6rem; box-sizing: border-box; width: 44%; padding: 2rem 2.4rem 2.2rem; border-start-start-radius: 2rem; border-end-start-radius: 2rem; border-start-end-radius: 0; border-end-end-radius: 0; background: linear-gradient(90deg, rgba(13, 12, 12, .8), rgba(13, 12, 12, 0)); }
 [dir="rtl"] .way-near:not(.way-both) .way-words { background: linear-gradient(270deg, rgba(13, 12, 12, .8), rgba(13, 12, 12, 0)); }
 [dir="rtl"] .way-near:not(.way-both) .way-view img { transform: scaleX(-1); } /* As on his own page: the name begins on the right, so he stands on the left. */
-.way-near:not(.way-both) .way-name { flex: 0 1 auto; max-inline-size: 6.4em; font-size: clamp(1.9rem, 4.2vw, 3.2rem); }
+.way-near:not(.way-both) .way-name { flex: 0 1 auto; max-inline-size: 5.3em; font-size: clamp(1.9rem, 4.2vw, 3.2rem); }
 }
 @media screen and (min-width: 821px) { body.layout-open > main.site-shell > .home-ways { margin-block-start: max(-2.4rem, -6vh); } } /* They look in from below and stay clear of the cross. */
 @media screen and (hover: hover) {
