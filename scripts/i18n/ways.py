@@ -103,7 +103,7 @@ def door(say):
     name = escape(say['angels'], quote=False)
     title, tongue = f'<h2>{name}</h2>', ''
     if say['angels in English']:
-        title, tongue = f'<h2 dir="ltr" lang="en">{name}</h2> <span class="enc-note">{escape(say["note"])}</span>', ' hreflang="en"'
+        title, tongue = f'<h2 dir="ltr" lang="en">{name}</h2> <span class="way-note">{escape(say["note"])}</span>', ' hreflang="en"'  # A class of its own: the signs of english_links.py come off by themselves.
     wide = '<source media="(min-width: 600px)" srcset="/media/ways/angel-wide.avif" type="image/avif"/>'
     return f'<section class="way-near">{_door("angel", say["to-angels"], title, say["arrow"], tongue, wide)}</section>\n'
 

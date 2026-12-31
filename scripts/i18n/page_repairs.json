@@ -13,7 +13,8 @@
    "Szlak świętego Charbela": "header.saint-charbel-trail",
    "Dolina Qadisha": "header.qadisha-valley",
    "Klasztor Qannoubine": "header.qannoubine-monastery",
-   "Klasztor Qozhaya": "header.qozhaya-monastery"
+   "Klasztor Qozhaya": "header.qozhaya-monastery",
+   "Zbiór modlitw": "header.prayer-library"
   },
   "pt": {
    "A ermida": "header.the-hermitage",
@@ -29,7 +30,20 @@
    "los Cedros de Dios": "header.the-cedars-of-god"
   },
   "it": {
-   "i Cedri di Dio": "header.the-cedars-of-god"
+   "i Cedri di Dio": "header.the-cedars-of-god",
+   "Raccolta di preghiere": "header.prayer-library"
+  },
+  "ar": {
+   "مكتبة الصلوات": "header.prayer-library"
+  },
+  "de": {
+   "Gebetssammlung": "header.prayer-library"
+  },
+  "ru": {
+   "Сборник молитв": "header.prayer-library"
+  },
+  "zh-Hans": {
+   "祈祷文库": "header.prayer-library"
   }
  },
  "pages": {
@@ -3821,7 +3835,7 @@
   },
   "ar/gallery": {
    "words": {
-    "code.sepiaPortrait": "\u2068user-link-3.jpg\u2069"
+    "code.sepiaPortrait": "⁨user-link-3.jpg⁩"
    },
    "steps": {
     "/ar/encyclopedia": "/saint-charbel-encyclopedia"

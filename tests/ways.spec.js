@@ -226,7 +226,7 @@ test('every name can be read on its picture, and enlarged letters stay inside', 
       for (const door of await page.locator(part).all()) {
         await door.scrollIntoViewIfNeeded();
         await expect.poll(() => door.locator('img').evaluate(i => i.complete && i.naturalWidth)).toBeGreaterThan(400);
-        const texts = await door.locator('h2, .enc-note, .launch-english-qualifier').all();
+        const texts = await door.locator('h2, .way-note, .launch-english-qualifier').all();
         for (const text of texts) {
           const fits = await text.evaluate(el => { const box = el.closest('.way-door').getBoundingClientRect(), area = document.createRange(); area.selectNodeContents(el); return [...area.getClientRects()].every(r => r.left >= box.left && r.right <= box.right + 1 && r.bottom <= box.bottom); });
           expect(fits, `${path} ${width} ${letters}%`).toBe(true);

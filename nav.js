@@ -294,7 +294,7 @@
         word.classList.add('sc-menu-place');
         word.replaceChildren();
         write(word, name, note).append(sign);
-        return { item: item, word: word, list: list, key: ORDER.find(function (key) { return word.pathname.indexOf(key) > 0; }) };
+        return { item: item, word: word, list: list, key: item.contains(intention) ? 'prayer' : ORDER.find(function (key) { return word.pathname.indexOf(key) > 0; }) }; /* The library has its own address in seven languages. */
       });
       var sorted = places.slice().sort(function (a, b) { return (ORDER.indexOf(a.key) + 99) % 99 - (ORDER.indexOf(b.key) + 99) % 99; }); /* An unknown place comes last. */
       /* The place the visitor is in: the one that lists this page, or else the one that the page itself marks. */
