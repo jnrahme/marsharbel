@@ -83,9 +83,11 @@ class LocaleMirrorPolicy(unittest.TestCase):
             from i18n.home_order import PATH as _home, shared as _home_shared  # the homepage without its English-only parts
             from i18n.dec22_christmas_strip import strip as _dec22_strip
             from i18n.en_healing_snippet import strip as _healing_strip
+            from i18n.archive_links import restore as _archive_strip  # the two saint pages exist only in English
             master_bytes=_angel_strip(entry['master'],_healing_strip(entry['master'],(ROOT/entry['master']).read_bytes()))
             from i18n.prayer_valley_section import strip as library_before_valley
             master_bytes=library_before_valley(ROOT,entry['master'],master_bytes)
+            master_bytes=_archive_strip(entry['master'],master_bytes)
             if entry['master']==_home:master_bytes=_home_shared(master_bytes).encode()
             differences=check_pair(_dec22_strip(entry['master'],_tar_strip(entry['master'],_hws_strip(entry['master'],_am_strip(entry['master'],master_bytes)))).decode(),(ROOT/path).read_text(),entry['masterRoute'],entry['route'],normalizers,context)
             self.assertEqual(differences,[],f'{path}: divergence from {entry["master"]}')
