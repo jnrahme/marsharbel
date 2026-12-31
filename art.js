@@ -262,7 +262,7 @@
       if (!name?.startsWith('picture-')) sheetOrder = undefined;
       else if (Array.isArray(history.state?.artOrder)) sheetOrder = history.state.artOrder;
       current = name;
-      return notify(); // True: the gallery keeps the place of the page itself.
+      notify();
     }
   };
   if (!root) return;
@@ -290,7 +290,7 @@
     };
   }
   function notify(typing = false) {
-    return !!root && !window.dispatchEvent(new CustomEvent('art:change', { cancelable: true, detail: { ...state(), typing } }));
+    if (root) window.dispatchEvent(new CustomEvent('art:change', { detail: { ...state(), typing } }));
   }
   // Index only descriptive fields. Purchase messages and source links aren't search results.
   const tokens = s => s.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '').match(/[\p{L}\p{N}]+/gu) || [];
