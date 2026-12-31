@@ -69,7 +69,7 @@ void place(vec2 t){
   bool tall=uShape.x<1.;float born=rise(44.,14.,uFit.z),below=max(0.,p.y-1.),breath=.5+.5*sin(uT*.55),swell=(.78+.44*breath)*uGlow,beam=0.;
   vec3 k=textureGrad(uKinds,p,X,Y).rgb,w=vec3(0.),warm=vec3(1.,.965,.90),c=textureGrad(uBelow,p,X,Y).rgb;float foot=min(1.,(k.r+k.g)*1.6)*step(0.,p.x)*born;
   if(p.y>.97){vec2 g=vec2(1.-p.x,p.y-(tall?.235:.05));g.y=min(g.y,2.-g.y);c=mix(c,textureGrad(uBelow,g,X,Y).rgb,rise(.972,.996,p.y));}c*=c*max(step(0.,min(p.x,p.y)),k.b);
-  if(uGlow>0.){ // a little light out of everything; from afar nobody could see it
+  if(uGlow>0.){ // a little light out of everything
     float glow=textureLod(uKinds,p-vec2(0.,.012),5.2).r*.55+textureLod(uKinds,p-vec2(0.,.03),6.4).r*.75,by=min(1.,glow*1.5+.12),plane=1./max(p.y-uForm.z,.012),wave=length(vec2((p.x-uHeart.x)*uShape.x*1.4,.0)*plane+vec2(0.,plane-1./(uForm.w-uForm.z))*.12),ring=fract(wave*.16-uT*.045)-.5;ring=exp(-25.*ring*ring);
     w=textureGrad(uBeams,p,X,Y).rgb;w*=w;beam=w.r*stream(d)*swell;
     c*=1.+textureLod(uKinds,p,4.5).r*(.03+.13*breath)*uGlow*(1.-rise(.45,.95,dot(c,vec3(.3,.59,.11)))); // the skin gives light and keeps its form
@@ -188,7 +188,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
 
   let raf = 0, last = 0, seen = false, ready = false, building = false, printing = false, shownFirst = false, over = false, held = false, still = calm.matches;
   let fine = 1, lv = 0, old = 0, cap = 1 / 42, good = 0, nap = 7, sum = 0, n = 0, idle = 0;
-  // Where fewer points win no time, the phone saves its battery: the fine picture returns.
+  // Fewer points win no time here: the fine picture returns.
   const points = (l, a) => { fine = [1, .71, .5][lv = l]; old = a; good = 0; idle = 1; };
   function judge(a) {
     if (idle) idle--;
