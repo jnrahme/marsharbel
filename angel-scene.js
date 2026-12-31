@@ -39,7 +39,7 @@ float dots(vec2 q,float n,float pass,float often,float size){ // Stars and dust 
   q.y+=(uWay.y+uT*.012)*pass;q*=n;vec2 i=floor(q),f=(fract(q)-.5-.66*(vec2(h2(i),h2(i+31.7))-.5))*uShape.y*uFit.w/n;float w=h2(i+5.1),on=max(0.,w-1.+often)/often;
   return on*on*(.62+.38*sin(uT*(.7+1.9*w)+6.2832*h2(i+9.7)))*exp(-dot(f,f)/size);
 }
-float dust(vec2 q,vec2 X,vec2 Y,float n){ // its own craters, smaller, each patch from another place
+float dust(vec2 q,vec2 X,vec2 Y,float n){
   float k=exp2(n),r=0.,all=0.;q=q*k*10.+n*.37;
   for(int i=0;i<4;i++){vec2 c=floor(q)+vec2(i&1,i/2),f=q-c,w=1.-abs(f);w.x*=w.y;w.x*=w.x;w.x*=w.x;f=f*.1+vec2(.52,.62)+vec2(.1,.17)*vec2(h2(c+n*7.),h2(c+n*7.+31.7));all+=w.x;r+=w.x*textureGrad(uMoon,f,X*k*.5,Y*k*.5).g/max(.12,textureLod(uMoon,f,4.5).g);}
   return r*r/all/all;
@@ -68,13 +68,13 @@ void place(vec2 t){
   vec2 p=uFit.xy+t*uFit.zw,r=p,e=vec2(.0016,0.),X=vec2(dFdx(p.x),0.),Y=vec2(0.,dFdy(p.y)),d=vec2((p.x-uHeart.x)*uShape.x,p.y-uHeart.y),z=p-vec2(uHeart.x+.05,uForm.w);
   bool tall=uShape.x<1.;float born=rise(44.,14.,uFit.z),below=max(0.,p.y-1.),breath=.5+.5*sin(uT*.55),swell=(.78+.44*breath)*uGlow,beam=0.;
   vec3 k=textureGrad(uKinds,p,X,Y).rgb,w=vec3(0.),warm=vec3(1.,.965,.90),c=textureGrad(uBelow,p,X,Y).rgb;float foot=min(1.,(k.r+k.g)*1.6)*step(0.,p.x)*born;
-  if(p.y>.97){vec2 g=vec2(1.-p.x,p.y-(tall?.235:.05));g.y=min(g.y,2.-g.y);c=mix(c,textureGrad(uBelow,g,X,Y).rgb,rise(.972,.996,p.y));}c*=c; // below the picture its ground goes on
+  if(p.y>.97){vec2 g=vec2(1.-p.x,p.y-(tall?.235:.05));g.y=min(g.y,2.-g.y);c=mix(c,textureGrad(uBelow,g,X,Y).rgb,rise(.972,.996,p.y));}c*=c;
   if(uGlow>0.){ // a little light out of everything; from afar nobody could see it
     float glow=textureLod(uKinds,p-vec2(0.,.012),5.2).r*.55+textureLod(uKinds,p-vec2(0.,.03),6.4).r*.75,by=min(1.,glow*1.5+.12),plane=1./max(p.y-uForm.z,.012),wave=length(vec2((p.x-uHeart.x)*uShape.x*1.4,.0)*plane+vec2(0.,plane-1./(uForm.w-uForm.z))*.12),ring=fract(wave*.16-uT*.045)-.5;ring=exp(-25.*ring*ring);
     w=textureGrad(uBeams,p,X,Y).rgb;w*=w;beam=w.r*stream(d)*swell;
     c*=1.+textureLod(uKinds,p,4.5).r*(.03+.13*breath)*uGlow*(1.-rise(.45,.95,dot(c,vec3(.3,.59,.11)))); // the skin gives light and keeps its form
     c+=uGlow*(warm*glow*k.b*(.05+.05*breath)*(.35+2.*c));
-    c+=warm*k.b*swell*(w.b*(.02+.36*c)+c*ring*.24*exp(-wave*.10)); // it goes out over the ground in slow waves
+    c+=warm*k.b*swell*(w.b*(.02+.36*c)+c*ring*.24*exp(-wave*.10));
     c+=uGlow*(c*k.b*(.05+.10*soft(p*vec2(9.,30.)+vec2(uT*.05,0.)))+warm*(k.r+k.g)*glow*.05*(.6+.4*breath));
     c+=uGlow*(vec3(.20,.52,.28)*foot*c*textureLod(uRobe,clamp(vec2(p.x,(p.y-.05)/uForm.x),0.,1.),5.).a*.24+vec3(1.,.985,.95)*sparks(p)*(k.r*.6+k.g*(1.-rise(uForm.w-.075,uForm.w-.045,p.y))+k.b*(.10+1.1*by*by+.9*ring)));
     c+=vec3(1.,.985,.93)*(beam*(k.b*(.035+.26*c)+(1.-k.b)*.42*beam)+w.g*(1.-k.b)*.08*swell)*(1.-foot); // beams
