@@ -1,4 +1,4 @@
-const {test, expect} = require('@playwright/test');
+const {test, expect} = require('./helpers/signup-turnstile');
 const AxeBuilder = require('@axe-core/playwright').default;
 const registry = require('../locales/registry.json');
 const repoRoot = require('path').resolve(__dirname, '..');
