@@ -58,7 +58,7 @@ body.is-story-shelf .shelf-head {
   background: linear-gradient(#ffd9943d, #0000 12%, #1b07008c), url(/media/shelf/board.webp) 0 0 / 1200px 210% #7a4f28;
   border-radius: 4px 4px 0 0; box-shadow: inset 0 1px #ffe3aa, 0 3px 7px #1a0800b0;
 }
-body.is-story-shelf .shelf-head h3 { font: 700 clamp(1.6rem, 3.2vw, 2.2rem)/1.1 var(--face), Georgia, serif; color: #fff0c9; text-shadow: 0 -1px 1px #2a0f00e0, 0 1px #ffffff3d; }
+body.is-story-shelf .shelf-head h3 { font: 700 min(clamp(1.6rem, 3.2vw, 2.2rem), 11vw)/1.1 var(--face), Georgia, serif; color: #fff0c9; text-shadow: 0 -1px 1px #2a0f00e0, 0 1px #ffffff3d; }
 body.is-story-shelf .shelf-head::after {
   content: ''; position: absolute; inset: 100% 0 auto; height: var(--deep); pointer-events: none;
   background: linear-gradient(#120500b0, #12050059 22px, #12050024 52px, #0000 110px), radial-gradient(76% 96% at 50% 46%, #0000 44%, #120500a6);

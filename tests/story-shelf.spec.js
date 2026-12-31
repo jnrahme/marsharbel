@@ -503,7 +503,7 @@ test('the shelf is complete while its script is delayed or refused, and nothing 
   await expect(page.locator('#story-next')).toBeVisible();
 });
 
-for (const [route,width,height] of [['/ar/stories',320,568],['/de/stories',844,390],['/stories',820,1180],['/ru/stories',1366,768],['/stories',1920,1080]]) {
+for (const [route,width,height] of [['/ar/stories',320,568],['/de/stories',320,568],['/de/stories',844,390],['/stories',820,1180],['/ru/stories',1366,768],['/stories',1920,1080]]) {
   test(`the case, its books and links stay in bounds at 100 and 200 percent on ${route}, ${width} px`,async({page},info)=>{
     test.skip(info.project.name!=='laptop','Explicit window');
     await page.setViewportSize({width,height});
@@ -526,6 +526,15 @@ for (const [route,width,height] of [['/ar/stories',320,568],['/de/stories',844,3
           links:[...document.querySelectorAll('.shelf-section .promo-link')].every(a=>a.offsetHeight>=44 && a.scrollWidth<=a.clientWidth+2)};
       });
       expect(shape).toEqual({width,page:true,spine:true,low:true,links:true});
+      // No word of a name on the wood is cut in two, however large the letters are.
+      expect(await page.locator('.shelf-head h3').evaluateAll(names=>names.flatMap(name=>{
+        const cut=[], walk=document.createTreeWalker(name,NodeFilter.SHOW_TEXT);
+        while(walk.nextNode()) for(const m of walk.currentNode.data.matchAll(/[\p{L}]{3,}/gu)) {
+          const r=document.createRange(); r.setStart(walk.currentNode,m.index); r.setEnd(walk.currentNode,m.index+m[0].length);
+          if(new Set([...r.getClientRects()].filter(b=>b.width>1).map(b=>Math.round(b.top))).size>1) cut.push(m[0]);
+        }
+        return cut;
+      })),`${size} px`).toEqual([]);
     }
   });
 }
