@@ -1,5 +1,5 @@
 // The order of the homepage of December 25, 2026: two buttons first, then him, and a library that is folded.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/signup-turnstile');
 
 const LANGS = ['', 'ar', 'fr', 'es', 'pt', 'it', 'de', 'pl', 'ru', 'hi', 'th', 'zh-Hans'];
 const home = lang => (lang ? `/${lang}/` : '/');
