@@ -1878,6 +1878,8 @@ test('what a visitor downloads stays small', async ({}, info) => {
   expect(pictures.reduce((bytes, file) => bytes + fs.statSync(file).size, 0)).toBeLessThanOrEqual(450 * 1024);
   expect(size('store-rail.css')).toBeLessThanOrEqual(4 * 1024);
   expect(size('store-rail.js')).toBeLessThanOrEqual(6 * 1024);
+  expect(size('store-sway.js'), 'the one movement of the rack and the stands').toBeLessThanOrEqual(1024);
+  for (const file of ['store-rack.js', 'store-wardrobe.js']) expect(fs.readFileSync(path.join(ROOT, file), 'utf8'), file + ' hangs from store-sway.js and has no springs of its own').toMatch(/^(?=[^]*= storeSway)(?![^]*const spring = )/);
   expect(size('store-rack.js'), 'fetched only when the clothes come near').toBeLessThanOrEqual(13 * 1024);
 });
 

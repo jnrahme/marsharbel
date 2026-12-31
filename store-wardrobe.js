@@ -6,7 +6,7 @@
     onmessage = ({ data: [id, photo, size] }) => createImageBitmap(photo, { ...FINER, ...size }).then(img => postMessage([id, img], [img]), () => postMessage([id]));
     return;
   }
-  const own = document.currentScript?.src;
+  const own = document.currentScript?.src; if (!window.storeSway) return; // The photographs stay.
   const { PI, sin, cos, exp, abs, min, max, round, floor, sqrt, sign, hypot } = Math;
   const calm = window.scMotion?.() || matchMedia('(prefers-reduced-motion: reduce)'), paper = matchMedia('print,(forced-colors:active)'), SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
   const clamp = (v, a, b) => max(a, min(b, v)), mix = (a, b, k) => a + (b - a) * k, ease = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
@@ -25,8 +25,8 @@
     toddler: { top: .129, low: .869, peg: .18, drop: 0, size: .80, ink: [.157, .64], shoulder: [.30, .184, .744, .288, .404, .24], thick: .004, loft: .024, heavy: .34, zoom: [2.15, .36], front: [2.85, .31], back: [2.15, .35], medal: [2.15, .37] }
   };
 
-  // How it sways on its hanger: sways in a second, how soon they die away, the widest lean while it is pulled along.
-  const sway = k => k.hat ? [1.7, .5, .03] : [1.6 - .55 * k.heavy, .4 + .14 * k.heavy, .085 - .055 * k.heavy];
+  // The cloth moves as it does on the shirt rack. Heavy pieces keep the time of a hoodie.
+  const { spring, lean, cloth, TEE, HOODIE } = storeSway, gives = g => ({ denim: .6, caps: .3 })[g.kind] || 1, sway = k => (k.heavy > .5 ? HOODIE : TEE).slice();
 
   // ---- The net of one kind of garment, cut from the outline of its photograph.
   const FINE = 128;
@@ -367,7 +367,7 @@ void main(){
     let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, cast, box = null, frame_ = { x: 0, y: 0, w: 300, h: 300 }, keep = [0, 1e5, 1e5, 1], rod = [0, 0], words = { left: 0, right: 1e5, top: 0, glass: [0, 0, 0, 0] }, fine = 1, busy = false, tick = 0, was = 0, time = 0, awake = 0, span = 1;
     // The line stands at turnAt, a fraction between two pieces. One place is as wide at every depth, so the hanger stays under the finger.
     const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }, rope = { y: 0, v: 0 }; let detail, near = 0, F = 1000, pace = 150, far = EYE, room = [[400, 0], [400, 0]], turnAt = 0, turnV = 0, front = 0, apart = 0, offered, doubt = 0;
-    const make = i => ({ i, kind: null, key: '', art: [null, null], net: null, fit: 1, yaw: 0, spin: 0, spinV: 0, w: 0, a: 0, b: 0, bv: 0, h: 0, hv: 0, lean: 0, stir: 0, face: 0, swap: 0, lift: 0, hx: 0, hy: 0, hz: 0, flat: 1, scale: 1, fade: 0, seed: i * 2.399, sway: sway({ heavy: .2 }) });
+    const make = i => ({ i, kind: null, key: '', art: [null, null], net: null, fit: 1, yaw: 0, spin: 0, spinV: 0, av: 0, a: 0, b: 0, bv: 0, h: 0, hv: 0, stir: 0, face: 0, swap: 0, lift: 0, hx: 0, hy: 0, hz: 0, flat: 1, scale: 1, fade: 0, seed: i * 2.399, sway: sway({ heavy: .2 }) }), PLACE = .6; // Lengths of a shirt from one piece to the next, as on the rack.
     const items = Array.from({ length: N }, (_, i) => make(i)), spare = garden ? [] : [make(-1), make(N)]; // The rail ends with an empty hanger on each side.
     const bent = d => garden ? ((d % N) + N * 1.5) % N - N / 2 : d; // The line goes round, the rail has two ends.
 
@@ -570,7 +570,6 @@ void main(){
       g.p = new Float32Array(n.n * 4); if (g.tex) gl.deleteTexture(g.tex); g.tex = texture(5, g.p, { inner: gl.RGBA32F, form: gl.RGBA, type: gl.FLOAT, w: n.nx, h: n.ny, mips: false, near: true });
       hang(g); g.h = g.yaw; pose(g);
     }
-    const spring = (o, x, v, to, hz, damp, dt) => { const w = 2 * PI * hz; o[v] += (w * w * (to - o[x]) - 2 * damp * w * o[v]) * dt; o[x] += o[v] * dt; };
     const lineY = x => SAG * x * x + rope.y * (1 - x * x) * cos(3 * x);
     // From one place away to the middle a piece grows, turns to us and gets its light, all by its place alone.
     function hang(g) {
@@ -590,9 +589,9 @@ void main(){
 
     // Lean and turn travel from the shoulders down each row; loose sleeves swing on a little further.
     function pose(g) {
-      const { nx, ny, body, free, low } = g.net, p = g.p, slack = (g.b - g.lean) * .3;
+      const { nx, ny, body, free, low } = g.net, p = g.p, slack = (g.b - g.a) * .3;
       for (let j = 0; j < ny; j++) {
-        const t = low[j], f = ease(.18, .95, t), yaw = g.yaw + (g.h - g.yaw) * f, roll = mix(g.lean, g.b, f), a = garden ? mix(g.tilt, roll, ease(.065, .295, t)) : roll;
+        const t = low[j], f = ease(.18, .95, t), yaw = g.yaw + (g.h - g.yaw) * f, roll = mix(g.a, g.b, f), a = garden ? mix(g.tilt, roll, ease(.065, .295, t)) : roll;
         const c = cos(yaw), s = sin(yaw), ca = cos(a), sa = sin(a), lift = garden ? g.rise / g.scale * (1 - ease(.052, .22, t)) : 0, stir = g.stir * t * t;
         for (let i = 0; i < nx; i++) {
           const n = j * nx + i, b = n * 4, X = body[n * 3], Y = body[n * 3 + 1], Z = body[n * 3 + 2] + stir * sin(X * 23 + Y * 6 + g.seed), x = X * ca - Y * sa + free[n] * t * slack;
@@ -603,16 +602,9 @@ void main(){
       }
       g.fresh = true;
     }
-    // ---- Weight. A piece hangs from its hook as one whole: pulled along it leans back a little, and when the line stops it sways out once.
-    // a is its lean and w the speed of that; b is the hem, a moment later, and h its turn. Neither has a bounce of its own, or the cloth looks like rubber.
-    const calmDown = g => Object.assign(g, { w: 0, a: 0, b: 0, bv: 0, hv: 0, lean: 0, stir: 0 });
-    function swing(g, v, dt) {
-      const [hz, damp, most] = g.sway, twist = garden ? .03 : .1, hem = g.b;
-      spring(g, 'a', 'w', -most * Math.tanh(v * .24), hz, damp, dt);
-      g.lean = g.a * .9;
-      g.b += (g.a * 1.12 - g.b) * (1 - exp(-dt * 20)); g.bv = (g.b - hem) / dt;
-      spring(g, 'h', 'hv', g.yaw, 3, 1, dt); g.h = clamp(g.h, g.yaw - twist, g.yaw + twist);
-    }
+    // ---- Weight. The way of the hanger alone drives the cloth. Denim is stiffer than cotton, and a cap hardly gives.
+    const calmDown = g => Object.assign(g, { av: 0, a: 0, b: 0, bv: 0, hv: 0, stir: 0 });
+    function swing(g, v, dt) { cloth(g, lean(-v * PLACE) * gives(g), g.yaw, g.sway, garden ? .03 : .1, dt); }
     // One picture. The line says where it stands; its way is gone in small even steps, so the weight is the same on every screen.
     function step(gap) {
       const serene = still(), quiet = serene || !awake, from = turnAt, to = line(gap, serene), times = quiet ? 1 : max(1, Math.ceil(gap / .0085)), dt = gap / times, speed = quiet ? 0 : (to - from) / gap;
@@ -652,7 +644,7 @@ void main(){
       }
       hang(g); swing(g, -speed, dt);
       if (!gap) return;
-      const moving = max(abs(speed) * .4, abs(g.w), abs(g.a) * 4, abs(g.bv), abs(g.b) * 4, abs(g.hv) * .5, abs(g.h - g.yaw) * 3, abs(g.spinV), g.swap), flat = named ? ease(.16, .01, moving) * (1 - g.edge) : 0;
+      const moving = max(abs(speed) * .4, abs(g.av), abs(g.a) * 4, abs(g.bv), abs(g.b) * 4, abs(g.hv) * .5, abs(g.h - g.yaw) * 3, abs(g.spinV), g.swap), flat = named ? ease(.16, .01, moving) * (1 - g.edge) : 0;
       g.stir += (min(.02, .006 * abs(g.bv) + .004 * abs(g.hv)) - g.stir) * (1 - exp(-gap * 12));
       g.flat += (flat - g.flat) * (1 - exp(-gap * (g.flat > flat ? 13 : 5)));
       g.fade += (fade - g.fade) * (1 - exp(-gap * 12));
@@ -691,9 +683,9 @@ void main(){
           const hook = g.d * pace * (cam.z + .087) / F;
           put(P.solid, { uCord: [hook, 0] });
           place(M.hook, hook, 0, 0, 0, 0, 1, alpha);
-          place(M.stem, g.hx, 0, g.hz, g.yaw, g.lean, g.scale, alpha, inset);
+          place(M.stem, g.hx, 0, g.hz, g.yaw, g.a, g.scale, alpha, inset);
         }
-        place(hanger ? M.hanger : M[g.kind], g.hx, g.hy + (g.rise || 0), g.hz, g.yaw, garden ? g.tilt : g.lean, g.scale, alpha, inset);
+        place(hanger ? M.hanger : M[g.kind], g.hx, g.hy + (g.rise || 0), g.hz, g.yaw, garden ? g.tilt : g.a, g.scale, alpha, inset);
       }
     }
     function cloths(cast_, fringe) {
@@ -850,18 +842,18 @@ void main(){
         return [frame_.x + frame_.w / 2 + (at(0) - cam.x) / z, frame_.y + frame_.h / 2 - (at(1) - cam.y) / z];
       },
       look(on) { if (seen_ === on) return; seen_ = on; if (on) wake(); else { cancelAnimationFrame(raf); raf = last = 0; } },
-      push(dx) { const g = items[front]; g.w += dx * .25 * g.sway[2]; wake(.4); },
+      push(dx) { const g = items[front]; g.av += dx * .02 * gives(g); wake(.4); },
       touch(x, y, vx, vy) { // A hand that brushes over the piece in front.
         const g = items[front], k = (cam.z - g.hz) / F; if (!g.net || still()) return;
         const X = (cam.x + (x - frame_.x - frame_.w / 2) * k - g.hx) / g.scale, low = clamp((g.hy - cam.y + (y - frame_.y - frame_.h / 2) * k) / g.scale - KINDS[g.kind].drop, 0, .7), by = exp(-X * X * 9) * low * clamp(vx, -30, 30);
-        g.w = clamp(g.w + by * .4 * g.sway[2], -.6, .6); g.hv = clamp(g.hv - by * X * .3, -1, 1);
+        g.av = clamp(g.av + by * .03 * gives(g), -.6, .6); g.hv = clamp(g.hv - by * X * .3, -1, 1);
         if (vx || vy) wake(.4);
       },
       wake, paint, ready: null,
       destroy() { if (dead) return; dead = true; cancelAnimationFrame(raf); gl.getExtension('WEBGL_lose_context')?.loseContext(); onLost?.(); },
       missing(keys) { items.forEach((g, i) => { g.gone = !!g.kind && (g.next ?? g).key !== keys[i]; }); wake(1); }, // What was not chosen does not stay on the rail when its picture is late.
       get front() { const g = items[front], wrong = offered && g.key !== offered; return { key: !wrong && g.art[g.face] ? g.key : '', old: !!wrong && !!shown(g), sides: g.art.map(Boolean), stands: !g.next && !wrong && !!shown(g), aligned: abs(bent(g.i - turnAt)) < .1 && cos(g.spin - g.face * PI) > .98 && g.fade < .1 && !g.swap }; },
-      get state() { const k = items[front].fit; return { ready, awake, flat: items[front].flat, fine, busy, pace, turnAt, turnV, want: round(turnAt + bent(front - turnAt)), cam: { x: cam.x, y: cam.y / k, z: cam.z / k, vx: cam.vx, vy: cam.vy / k, vz: cam.vz / k }, items: items.map(g => [g.kind, g.key, g.spin, g.lift, !!g.net, g.fade, g.art.map(Boolean), !!shown(g) && (!offered || g.i !== front || g.key === offered), g.yaw, g.d * pace, g.lean, g.b]) }; }
+      get state() { const k = items[front].fit; return { ready, awake, flat: items[front].flat, fine, busy, pace, turnAt, turnV, want: round(turnAt + bent(front - turnAt)), cam: { x: cam.x, y: cam.y / k, z: cam.z / k, vx: cam.vx, vy: cam.vy / k, vz: cam.vz / k }, items: items.map(g => [g.kind, g.key, g.spin, g.lift, !!g.net, g.fade, g.art.map(Boolean), !!shown(g) && (!offered || g.i !== front || g.key === offered), g.yaw, g.d * pace, g.a, g.b]) }; }
     };
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead) { dead = true; cancelAnimationFrame(raf); onLost?.(); } });
     api.ready = Promise.resolve().then(build).then(() => { if (dead) return false; ready = true; onReady?.(); return true; }).catch(e => { if (!dead) { if (!gl.isContextLost()) console.warn('wardrobe', e.message); api.destroy(); } return false; });
