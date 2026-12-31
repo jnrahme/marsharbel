@@ -1,6 +1,6 @@
 {
   "master": "templates/masters/miracles-exact.html",
-  "masterSha256": "9d67ecb8ae5718bb2cfd37ff4ae985a0f00e46fcc7f570668403fbfce66e6fee",
+  "masterSha256": "4e05725c65866b9b7468f32a75ad5552bd1c9e922da293624a7871235c7ffa3d",
   "title": "Heiliger Charbel: anerkannte Wunder und Heilungsberichte",
   "description": "Im Kloster von Annaya werden weiterhin neue Heilungen dokumentiert. Diese Seite führt die jüngsten verzeichneten und berichteten Wunder auf und trennt sie deutlich von den Wundern, die die katholische Kirche förmlich anerkannt hat.",
   "translationNote": "Eigene deutsche Übersetzung der auf der englischen Ausgangsseite angegebenen Quellen.",
@@ -86,24 +86,24 @@
       "text": "Wunder im Heiligsprechungsverfahren"
     },
     "20": {
-      "source": "0",
-      "text": "0"
+      "source": "3",
+      "text": "3"
     },
     "21": {
       "source": "Miracles accepted in beatification/canonization process",
       "text": "Im Selig- und Heiligsprechungsverfahren anerkannte Wunder"
     },
     "22": {
-      "source": "0",
-      "text": "0"
+      "source": "1965",
+      "text": "1965"
     },
     "23": {
       "source": "Beatification year",
       "text": "Jahr der Seligsprechung"
     },
     "24": {
-      "source": "0",
-      "text": "0"
+      "source": "1977",
+      "text": "1977"
     },
     "25": {
       "source": "Canonization year",
@@ -122,24 +122,24 @@
       "text": "Wie viele Wunder sind bisher verzeichnet?"
     },
     "29": {
-      "source": "0",
-      "text": "0"
+      "source": "29,680+",
+      "text": "29.680+"
     },
     "30": {
       "source": "Miracles recorded at the Annaya monastery (Father Louis Matar, reported March 2026)",
       "text": "Im Kloster von Annaya verzeichnete Wunder (Pater Louis Matar, Bericht vom März 2026)"
     },
     "31": {
-      "source": "0",
-      "text": "0"
+      "source": "10%",
+      "text": "10%"
     },
     "32": {
       "source": "Approximate share of recorded miracles reported by non-Christians",
       "text": "Ungefährer Anteil der verzeichneten Wunder, die von Nichtchristen berichtet wurden"
     },
     "33": {
-      "source": "0",
-      "text": "0"
+      "source": "1898",
+      "text": "1898"
     },
     "34": {
       "source": "Recording began after the saint's death in 1898 and continues today",
