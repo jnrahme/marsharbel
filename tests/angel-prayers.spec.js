@@ -242,7 +242,14 @@ test('one title: it leaves with the finger, waits out of sight, and stands under
 test('before the scene is there the picture itself follows the finger, and without the scene there is no empty stretch', async ({ page }, info) => {
   let fail; const held = new Promise(go => { fail = go; }); await page.route('**/angel-scene.js*', async r => { await held; await r.abort(); }); await paper(page); await page.goto(ROUTE, { waitUntil: 'domcontentloaded' }); await shown(page); const far = await way(page), earth = () => page.locator('.angel-view img').evaluate(e => { const r = e.getBoundingClientRect(); return [r.width, r.top + r.height / 2]; });
   expect(far).toBeGreaterThan(1000); const start = await earth(); await jump(page, far * .2); await expect.poll(async () => (await earth())[0]).toBeLessThan(start[0] * .5); expect((await earth())[1], 'it goes up with the finger').toBeLessThan(start[1]); await jump(page, 0); await expect.poll(async () => (await earth())[0]).toBeCloseTo(start[0], 0);
+  await jump(page, far * .1); await page.waitForTimeout(100); const small = await earth(); await view(page).evaluate(e => e.classList.add('is-live')); await jump(page, far * .12); await page.waitForTimeout(100); expect(await earth(), 'no large Earth looks through while the scene comes').toEqual(small); await view(page).evaluate(e => e.classList.remove('is-live'));
   await jump(page, far + 500); fail(); await expect.poll(() => way(page)).toBe(0); expect(await page.evaluate(() => scrollY), 'the words stay before the reader').toBeCloseTo(500, -1); await expect.poll(async () => (await shown(page))[0]).toMatch(/^angel-whole-/);
+});
+
+test('a title that is leaving comes back for the keyboard and on paper', async ({ page }, info) => {
+  only(info); await paper(page); await page.goto(ROUTE); await live(page); const { height } = page.viewportSize(), seen = () => page.locator('.angel-open').evaluate(e => +getComputedStyle(e).opacity); await jump(page, height * .45); await expect.poll(seen).toBe(0);
+  await page.emulateMedia({ media: 'print' }); expect(await seen(), 'printed as black as the rest').toBe(1); await page.emulateMedia({ media: null }); await expect.poll(seen).toBe(0);
+  await page.locator('.topbar a, .topbar button').first().focus(); for (let i = 0; i < 40 && !await page.evaluate(() => document.activeElement?.closest('.angel-open')); i++) await page.keyboard.press('Tab'); expect(await page.evaluate(() => !!document.activeElement?.closest('.angel-open')), 'the keyboard reaches the title').toBe(true); expect(await seen()).toBe(1);
 });
 
 test('no still version has an empty stretch: the prayers follow the title', async ({ browser }, info) => {

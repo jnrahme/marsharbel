@@ -11,7 +11,7 @@
 
   const FRAG = `#version 300 es
 precision highp float;in vec2 s;out vec4 o;
-uniform sampler2D uBelow,uRobe,uKinds,uBeams,uEarth,uMoon;uniform vec4 uFit,uForm,uFar,uGoal,uWay,uBeam,uLight;uniform float uT,uGlow,uFlip;uniform vec2 uShape,uHeart,uTurn,uSide[24];
+uniform sampler2D uBelow,uRobe,uKinds,uBeams,uEarth,uMoon;uniform vec4 uFit,uForm,uGoal,uWay,uBeam,uLight;uniform vec3 uFar;uniform float uT,uGlow,uFlip;uniform vec2 uShape,uHeart,uTurn,uSide[24];
 float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float soft(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}
@@ -175,7 +175,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     const [q, , , y, moon, tilt, top, foot, light, glow] = way.at(place, end), [ex, ey, k] = way.earth(place), s = exp(moon - 5.3), low = (f.sole - f.horizon) / lie[3] * s, sink = max(0, tilt) * Math.PI / 180 + Math.atan(low), R = .72 * min(1, a * (tall ? 1 : .62)) * k, yaw = .3 * sin(time * .1), nod = .1 * sin(time * .2), { cos } = Math, z = .0407 * sin(yaw) + .9744 * cos(yaw); // The eye floats around the Earth in a figure of eight: so it never stands still.
     if (place < 1) lie = [mid - x * lie[2] / s, f.sole - y * lie[3] / s, lie[2] / s, lie[3] / s]; if (q > .94) lie[1] = max(0, lie[1]); // near him nobody sees above the beginning of the robe
     gl.uniform2fv(at.uSide ??= gl.getUniformLocation(prog, 'uSide'), f.sides); u('uFit', ...lie); u('uForm', f.top, f.low, f.horizon, f.sole); u('uShape', f.w / f.h, H / w * view.clientWidth / lie[3]); u('uHeart', ...f.light);
-    u('uFar', ex, ey, R, 0); u('uTurn', yaw, nod); u('uGoal', x, y, exp(moon), sin(min(Math.PI / 2, sink))); u('uWay', a, place * 5.5, smooth((q - .86) / .08), q < .94 ? q < .68 ? 1 : 1 - 1e-3 : 0);
+    u('uFar', ex, ey, R); u('uTurn', yaw, nod); u('uGoal', x, y, exp(moon), sin(min(Math.PI / 2, sink))); u('uWay', a, place * 5.5, smooth((q - .86) / .08), q < .94 ? q < .68 ? 1 : .5 : 0);
     u('uBeam', ex + (.9744 * sin(yaw) - .0407 * cos(yaw)) * .86 * R / a * (rtl && !tall ? -1 : 1), ey + (z * sin(nod) - .2209 * cos(nod)) * .86 * R, top, foot); // Lebanon
     u('uLight', light, glow, smooth((q - .74) / .11), 1 - smooth((q - .925) / .02)); u('uGlow', smooth((q - .8) / .08)); u('uT', time); u('uFlip', rtl && !tall ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null); gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.NEAREST);
@@ -192,13 +192,13 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     else if (old = 0, a > .036 || !lv) good = 0;
     else if (++good > nap) { nap *= 4; points(lv - 1, 0); }
   }
-  let moon = false; const has = p => (p < .28 || p > .94 || moon) && (p < .62 || side); // Is there everything that this place needs?
+  let moon = false; const has = p => p < .16 || side && (p > .94 || moon); // Is there everything that this place needs?
   const may = () => ready && seen && !held && !over && !printing && !still && !document.hidden && (raf || has(way.place) || view.classList.contains('is-live')) && !root.classList.contains('sc-menu-open');
   // The picture follows the finger: 95 % of the way in 140 ms, back to the Earth in 70. After a jump it is there at once.
   function step(dt) { const to = has(way.place) ? way.place : place, d = to - place; place = !dt || abs(d) > .12 || abs(d) < 2e-5 ? to : place + d * (1 - exp(-dt / (d > 0 ? .047 : .023))); time += dt; shown += (where() - shown) * (1 - exp(-dt / .32)); draw(); }
   function frame(now) {
     raf = 0; if (!may()) { last = sum = n = 0; return; }
-    const gap = last ? (now - last) / 1000 : 0; last = now; sum += min(gap || 1 / 60, .2); if (++n === 45 || sum > 1.6) { judge(sum / n); n = sum = 0; }
+    const gap = last ? (now - last) / 1000 : 0; last = now; sum += min(gap || 1 / 60, .2); if (++n === 45 || sum > .8) { judge(sum / n); n = sum = 0; }
     step(min(gap, .05)); view.classList.add('is-live'); raf = requestAnimationFrame(frame);
   }
   const wake = () => { if (!ready) start(); else if (!raf && may()) { last = 0; raf = requestAnimationFrame(frame); } };
@@ -206,7 +206,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
     if (building || over || still || printing || !seen || !shownFirst || document.hidden) return; building = true;
     try {
       if (getComputedStyle(view).position !== 'sticky' || !card()) return end();
-      built = build(); const earth = /angel-earth/.test(first.currentSrc); if (way.place < .28 && earth) await hang(0); else await Promise.all([dress(), earth || hang(0, 'earth-720')]); if (over) return; // What is needed first comes first.
+      built = build(); const earth = /angel-earth/.test(first.currentSrc); if (way.place < .16 && earth) await hang(0); else await Promise.all([dress(), earth || hang(0, 'earth-720')]); if (over) return; // What is needed first comes first.
       const later = Promise.all([dress(), hang(1, 'moon').then(() => { moon = true; wake(); })]); if (!has(way.place)) await later; await settled(); if (over) return; measure(); place = way.place; shown = where(); draw(); await settled(); ready = true; wake(); // The first picture is drawn unseen.
       await later; if (!/1200/.test(first.currentSrc)) await hang(0, 'earth-1200');
     } catch (e) { if (!over) console.warn('angel', e.message); end(); }
@@ -222,13 +222,13 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   const whole = () => { if (view.classList.contains('is-live')) first.style.opacity = 0; way.still(); show(); };
   // Stop: the way closes, and he stands still before the reader.
   const halt = () => { cancelAnimationFrame(raf); raf = 0; if (over) return; way.open(false); place = 1; if (!ready || !side) return whole(); draw(); view.classList.add('is-live'); };
-  function end() {
-    if (over) return; over = true; way.open(false); whole(); ready = false; cancelAnimationFrame(raf); raf = 0; off.abort(); eyes.disconnect(); ears.disconnect(); view.classList.remove('is-live');
+  function end(bye) {
+    if (over) return; over = true; if (bye !== true) { way.open(false); whole(); } ready = false; cancelAnimationFrame(raf); raf = 0; off.abort(); eyes.disconnect(); ears.disconnect(); view.classList.remove('is-live');
     if (gl) { [...tex, ...sky, ...(leaf ? [leaf.t] : [])].forEach(t => gl.deleteTexture(t)); tex = []; if (leaf) gl.deleteFramebuffer(leaf.f); if (prog) gl.deleteProgram(prog); gl.getExtension('WEBGL_lose_context')?.loseContext(); canvas.width = canvas.height = 1; }
   }
   hear(canvas, 'webglcontextlost', end); [net, plain].forEach(x => hear(x, 'change', () => { if (bare()) end(); }));
   hear(calm, 'change', () => { still = calm.matches; if (still) halt(); else { way.open(true); wake(); } });
-  hear(document, 'visibilitychange', wake); hear(window, 'pageshow', wake); hear(window, 'pagehide', e => { if (!e.persisted) end(); });
+  hear(document, 'visibilitychange', wake); hear(window, 'pageshow', wake); hear(window, 'pagehide', e => { if (!e.persisted) end(true); });
   hear(window, 'beforeprint', () => { printing = true; }); hear(window, 'afterprint', () => { printing = false; wake(); });
   const again = () => requestAnimationFrame(() => {
     if (!gl || over) return; if (view.clientHeight) measure(); if (sideOf() !== asked) dress().then(() => { if (still && ready) halt(); wake(); }, end); else if (still && ready) halt(); });

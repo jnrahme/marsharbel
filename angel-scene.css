@@ -106,6 +106,7 @@
 /* The way. Before it the title floats under the Earth, after it the same title stands under his foot. */
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .is-way { --way: 550svh; }
+  .angel-open:has(:focus-visible) { opacity: 1 !important; }
   .angel-open { margin-block-end: var(--way, 20px); }
   .is-there > .angel-open { margin-block-end: var(--way); transform: translateY(var(--way)); }
   .is-way.is-there > .angel-open::before { content: none; }
@@ -132,7 +133,7 @@
   .angel-sky, .angel-view, .angel::after, .angel-open::before, .angel .share-bar, .angel :is(.btn, .share-bar button) { display: none; }
   .angel { --ink: #000; --soft: #000; --gold: #000; padding: 0; margin: 0; color: #000; }
   .angel .angel-glass { width: auto; max-width: none; margin: 0 0 1rem; padding: 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; break-inside: avoid; }
-  .angel-open { min-height: 0; padding: 0; }
+  .angel-open { min-height: 0; padding: 0; opacity: 1 !important; }
   .angel-page > .footer { padding-block: 1rem 0; background: none; }
   .angel-page > .footer, .angel-page > .footer * { color: #000 !important; transition: none !important; }
 }

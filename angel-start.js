@@ -30,8 +30,8 @@
   const walk = () => {
     const p = way.place, there = p > .5; main.classList.toggle('is-there', there); // In the second half the title waits under his foot. Both times it stands out of sight when it changes its place.
     const seen = there ? 1 : 1 - smooth((p * 5.5 - .06) / .3); open.style.opacity = seen === 1 ? '' : seen; open.style.pointerEvents = seen < .4 ? 'none' : '';
-    // Until the scene is there, the picture itself follows the finger.
-    const s = first.style, moves = far && p && !view.classList.contains('is-live'), [x, y, k] = way.earth(p), [a, b] = way.earth(0);
+    if (far && view.classList.contains('is-live')) return; // Until the scene is there, the picture itself follows the finger; then it stays where it is, behind the scene that is coming.
+    const s = first.style, moves = far && p, [x, y, k] = way.earth(p), [a, b] = way.earth(0);
     s.transformOrigin = moves ? '0 0' : ''; s.translate = moves ? `${(x - a) * rtl * view.clientWidth}px ${(y - b) * view.clientHeight}px` : ''; s.scale = moves ? k : '';
   };
   const calm = window.scMotion?.('read') || matchMedia('(prefers-reduced-motion:reduce)');
