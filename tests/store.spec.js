@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const { TEE, ROOT, WORDS, say, SHOP, mug, CATALOG, COLLECTIONS, picture, id, shop, visit, ready, wideScreen, only, line, card, tote, openTote, sheet, toPicture, bag, goOn } = require('./helpers/shop');
+const { finger, stroke } = require('./helpers/finger');
 test.use({ serviceWorkers: 'block' });
 
 /* ---- The shop itself ---- */
@@ -2186,13 +2187,27 @@ test('Vespers browses both faces and sold-out colors without enabling checkout',
 /* ---- The live clothes (store-wardrobe.js). A stand-in keeps the book of what the drawing is told; the drawing itself needs a graphics card. */
 const liveBook = page => page.addInitScript(() => {
   window.told = {};
-  const stand = (canvas, { garden, count, onReady, onLost, onPaint }) => {
-    const name = garden ? 'kids' : 'clothing', book = window.told[name] = { count, wear: {}, faces: {}, lose: onLost, calls: 0 };
-    setTimeout(onReady, 30); setInterval(onPaint, 50);
+  const stand = (canvas, { garden, count, line, onReady, onLost, onPaint }) => {
+    const name = garden ? 'kids' : 'clothing', book = window.told[name] = { count, wear: {}, faces: {}, lose: onLost, calls: 0, at: 0 }, section = document.getElementById(name);
+    setTimeout(onReady, 30);
+    let last = 0;
+    requestAnimationFrame(function picture(t) { // It asks for the place of the line in every picture, and writes down whatever would stand beside a wrong name.
+      const gap = last ? Math.min(.05, (t - last) / 1000) : .016; last = t;
+      if (book.seen && gap > 0) {
+        const before = book.at, near = i => garden ? (Math.round(i) % count + count) % count : Math.min(count - 1, Math.max(0, Math.round(i)));
+        book.at = line(gap, false);
+        if (!window.touching) book.step = Math.max(book.step || 0, Math.abs(book.at - before));
+        const img = section.querySelector('.collection-stage img').dataset, named = garden ? [...section.querySelector('select').options].findIndex(o => o.value === img.pattern) : [...section.querySelectorAll('.collection-pieces button')].findIndex(b => b.dataset.piece === img.piece);
+        onPaint();
+        if (near(book.at) !== named && !section.classList.contains('is-changing')) (book.wrong ||= []).push([book.at, named]);
+      }
+      requestAnimationFrame(picture);
+    });
+    if (!window.touching) for (const [k, v] of [['pointerdown', true], ['pointerup', false], ['touchend', false]]) addEventListener(k, () => { window.touching = v; }, true);
     return {
       get front() { const w = book.wear[book.chosen] || [, '', []]; return { key: w[1], sides: w[2], stands: true, aligned: true }; }, fill(i, img, key) { if (img && book.wear[i]?.[1] === key) book.wear[i][2][1] = true; }, missing(keys) { book.missing = keys; },
-      size(box, frame, words) { Object.assign(book, { box, frame, words }); }, wear(i, kind, photos, { key, twirl }) { book.calls++; book.wear[i] = [kind, key, photos.map((p, j) => !!p || (book.wear[i]?.[1] === key && book.wear[i][2][j])), twirl]; },
-      choose(i) { book.chosen = i; }, face(i, back) { book.faces[i] = back; }, near(z) { book.near = z; }, enter() { book.entered = true; }, look(on) { book.seen = on; }, push() { book.pushed = true; }, touch() {}, redraw() {}, destroy() {}
+      size(box, frame, words, pace) { Object.assign(book, { box, frame, words, pace }); }, wear(i, kind, photos, { key, twirl }) { book.calls++; book.wear[i] = [kind, key, photos.map((p, j) => !!p || (book.wear[i]?.[1] === key && book.wear[i][2][j])), twirl]; },
+      choose(i) { book.chosen = i; }, face(i, back) { book.faces[i] = back; }, near(z) { book.near = z; }, look(on) { book.seen = on; }, push() { book.pushed = true; }, touch() {}, wake() {}, paint() {}, destroy() {}
     };
   };
   Object.defineProperty(window, 'scWardrobe', { get: () => stand, set() {} });
@@ -2336,29 +2351,87 @@ test('the live clothes wear what the page has chosen, side for side', async ({ p
   expect(errors).toEqual([]);
 });
 
-test('a hand on the live clothes: a swipe brings the next piece, a tap turns it, and the page still scrolls', async ({ page }, info) => {
+test('a hand on the live clothes: the line stays under it, a tap turns the piece, and the page still scrolls', async ({ page }, info) => {
   only(info, 'phone', 'laptop');
+  test.setTimeout(90000); // Ten ways of the line, each to its rest. A busy computer needs its time for them.
+  const touch = info.project.name === 'phone', live = { timeout: 20000 };
   await liveBook(page);
   await shop(page);
   await visit(page, '/store#clothing');
-  const adult = page.locator('#clothing'), stage = adult.locator('.collection-stage');
-  await expect(adult).toHaveClass(/is-live/);
-  await expect(stage).toHaveCSS('touch-action', 'pan-y');
-  await stage.scrollIntoViewIfNeeded();
-  const swipe = (dx, dy = 0) => stage.evaluate((el, [dx, dy]) => {
-    const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 3, at = (type, x, y) => el.dispatchEvent(new PointerEvent(type, { pointerId: 5, pointerType: 'touch', button: 0, buttons: 1, bubbles: true, clientX: x, clientY: y }));
-    at('pointerdown', x, y); for (let i = 1; i < 6; i++) at('pointermove', x + dx * i / 5, y + dy * i / 5); at('pointerup', x + dx, y + dy);
-  }, [dx, dy]);
-  await swipe(-120);
-  await expect(adult.locator('button[data-piece="crew"]')).toHaveAttribute('aria-pressed', 'true');
-  await swipe(120); await swipe(120);
-  await expect(adult.locator('button[data-piece="caps"]')).toHaveAttribute('aria-pressed', 'true');
-  await swipe(20, 160); // That finger scrolls the page.
-  await expect(adult.locator('button[data-piece="caps"]')).toHaveAttribute('aria-pressed', 'true');
+  const adult = page.locator('#clothing'), kids = page.locator('#kids'), pressed = piece => expect(adult.locator('button[data-piece="' + piece + '"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(adult).toHaveClass(/is-live/, live);
+  const track = adult.locator('.collection-track');
+  await expect(track, 'sideways it lends its momentum, up and down it scrolls the page').toHaveCSS('touch-action', 'manipulation');
+  await expect(track).toHaveAttribute('aria-hidden', 'true');
+  await expect(track).toHaveAttribute('tabindex', '-1');
+  const at = async name => (await book(page, name)).at, rests = (name, place) => expect.poll(() => at(name), { message: name + ' comes to rest', timeout: 15000 }).toBe(place);
+  const middle = async section => {
+    await section.locator('.collection-stage').evaluate(el => { const r = el.getBoundingClientRect(); scrollBy({ top: r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' }); });
+    const r = await section.locator('.collection-stage').boundingBox();
+    return [r.x + r.width / 2, r.y + r.height * .45];
+  };
+  // The hand comes down, goes sideways, and says where the line stands before it lets go.
+  async function pull([x, y], way) {
+    const from = [x - way / 2, y], to = [x + way / 2, y], read = async () => { const b = await book(page, name); return [b.at, b.pace]; }, name = pull.on, [start] = await read();
+    let up;
+    if (touch) up = await finger(page, stroke(from, to, 420), { hold: 160, lift: false });
+    else {
+      await page.mouse.move(...from); await page.mouse.down();
+      for (let i = 1; i <= 24; i++) await page.mouse.move(from[0] + way * i / 24, y);
+      await page.waitForTimeout(160); up = () => page.mouse.up();
+    }
+    const [place, pace] = await read();
+    await up();
+    return { gone: (place - start) * pace, pace, place };
+  }
+  pull.on = 'clothing';
+  let spot = await middle(adult);
+  await rests('clothing', 0);
+  let { pace } = await book(page, 'clothing');
+  const first = await pull(spot, -.8 * pace);
+  expect(Math.abs(first.gone - Math.round(.8 * pace)), 'the hanger is still under the hand').toBeLessThanOrEqual(3);
+  await pressed('crew');
+  await rests('clothing', 1);
+  await pull(spot, .8 * pace);
+  await rests('clothing', 0);
+  const end = await pull(spot, .9 * pace);
+  expect(end.place, 'the end of the rail gives way a little').toBeLessThan(-.05);
+  expect(end.place).toBeGreaterThan(-.5);
+  await rests('clothing', 0);
+  await pressed('denim');
+  // A tap beside the middle brings that piece, a tap in the middle turns it.
+  const tap = (x, y) => touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y);
+  await tap(spot[0] + pace, spot[1]);
+  await pressed('crew');
+  await rests('clothing', 1);
   await adult.locator('button[data-piece="high-neck"]').click();
-  await expect(adult.locator('.collection-stage img')).toHaveAttribute('data-view', 'back');
-  await swipe(2, 1);
-  await expect(adult.locator('.collection-stage img')).toHaveAttribute('data-view', 'front');
+  await rests('clothing', 2);
+  spot = await middle(adult);
+  const photo = adult.locator('.collection-stage img');
+  await expect(photo).toHaveAttribute('data-view', 'back');
+  await tap(...spot);
+  await expect(photo).toHaveAttribute('data-view', 'front');
+  if (touch) { // That finger scrolls the page.
+    const y = await page.evaluate(() => scrollY);
+    await finger(page, stroke([spot[0], spot[1] + 60], [spot[0] + 14, spot[1] - 140], 260));
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(y + 120);
+    expect(await at('clothing')).toBe(2);
+    await pressed('high-neck');
+  }
+  // The washing line goes round in both directions.
+  pull.on = 'kids';
+  await kids.evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+  await expect(kids).toHaveClass(/is-live/, live);
+  spot = await middle(kids);
+  await rests('kids', 0);
+  ({ pace } = await book(page, 'kids'));
+  const designs = await kids.locator('select option').evaluateAll(all => all.map(o => o.value));
+  await pull(spot, .8 * pace);
+  await rests('kids', -1);
+  await expect(kids.locator('select')).toHaveValue(designs.at(-1));
+  for (const place of [0, 1]) { await pull(spot, -.8 * pace); await rests('kids', place); }
+  await expect(kids.locator('select')).toHaveValue(designs[1]);
+  for (const name of ['clothing', 'kids']) expect((await book(page, name)).wrong, name + ': a name beside the wrong piece').toBeUndefined();
 });
 
 test('the live clothes never lie over the words, and the stage keeps its size when they come', async ({ page }, info) => {
