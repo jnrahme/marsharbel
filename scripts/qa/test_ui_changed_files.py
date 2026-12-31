@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HEAVY_IF = "steps.changes.outcome != 'success' || steps.changes.outputs.relevant == 'true'"
-IMAGE = "mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27"
+IMAGE_STEP = 'UI_PLAYWRIGHT_IMAGE=$(python3 scripts/ci/playwright_image.py)'
 
 WORKFLOWS = {
     "ui-layout": ".github/workflows/ui-layout.yml",
@@ -322,14 +322,14 @@ class WorkflowShape(unittest.TestCase):
     def test_playwright_image_stays_pinned_and_off_the_skip_path(self):
         for name in ("ui-layout", "ui-visual"):
             text = self.text(name)
-            self.assertIn(IMAGE, text, name)
+            self.assertIn(IMAGE_STEP, text, name)
             self.assertNotIn("\n    container:", text, name)
         layout = (ROOT / "scripts/ci/ui_layout_advisory.sh").read_text(encoding="utf-8")
         visual = (ROOT / "scripts/ci/ui_visual_advisory.sh").read_text(encoding="utf-8")
         inner_layout = (ROOT / "scripts/ci/ui_layout_in_image.sh").read_text(encoding="utf-8")
         inner_visual = (ROOT / "scripts/ci/ui_visual_in_image.sh").read_text(encoding="utf-8")
-        self.assertIn(IMAGE, layout)
-        self.assertIn(IMAGE, visual)
+        self.assertIn("playwright_image.py", layout)
+        self.assertIn("playwright_image.py", visual)
         self.assertIn("npx playwright test -c playwright.ui.config.cjs", inner_layout)
         self.assertIn("tests-ui/select-pages.mjs", inner_layout)
         self.assertIn("tests-ui/annotate-report.mjs", inner_layout)

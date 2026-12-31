@@ -12,7 +12,9 @@ from pathlib import Path
 
 # Run when shared styling, chrome or scripts change: overlap, zoom and menu layout.
 CORE = ('accessibility-gate', 'element-collision', 'floating-menu', 'header-text-scale',
-        'home-text-zoom-overflow', 'navigation-consistency', 'site-quality', 'vigil')
+        'home-text-zoom-overflow', 'navigation-consistency', 'site-quality', 'vigil',
+        # The store wears the shared chrome and its specs measure it (the menu seal and the tote).
+        'store', 'store-light')
 # Run when any page changes.
 PAGE = ('accessibility-gate', 'site-quality')
 # This many changed pages is a sitewide template change.

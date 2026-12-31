@@ -29,7 +29,6 @@ probe=0
 node - <<'JS' || probe=$?
 const fs = require('node:fs');
 const { chromium } = require('@playwright/test');
-if (require('@playwright/test/package.json').version !== '1.63.0') throw new Error('Playwright image/package version mismatch');
 if (!fs.existsSync(chromium.executablePath())) throw new Error('Preinstalled Chromium missing');
 (async () => {
   const browser = await chromium.launch({ headless: true });

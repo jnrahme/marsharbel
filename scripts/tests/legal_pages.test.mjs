@@ -2,6 +2,7 @@
 // learns here that the policy has to say so too: locales/en/privacy-policy-copy.json. The owner reads such a sentence
 // before it is published. A name in a table below without words in the policy needs its reason beside it.
 import test from 'node:test';
+import { parse } from 'acorn';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -82,14 +83,17 @@ test('the fonts come from our own server', () => {
   for (const file of ['privacy-policy.html', 'terms-of-service.html']) assert.ok(!read(file).includes('Google Fonts'), file);
 });
 
+const TOTE_ENTRIES = {
+  cartId: 'the number of your cart at Shopify', storeTote: 'the pieces in your tote', storeToteWaits: 'the pieces in your tote', storeCheckout: 'the number of your cart at Shopify',
+  'storePiece:': 'the pieces in your tote', storeTote2: 'the pieces in your tote', 'storeOrder:': 'the number of your cart at Shopify', // One entry for each piece, one for each cart.
+};
 const ENTRIES = {
   sc_lang_pref: 'your language', sc_last_explicit_language: 'your language', 'sc-search-recent': 'your last five searches',
   storybook_last_page: 'in the children’s books: your page', storybook_voice_pack_: 'the reading voice', storybook_voice_pack_explicit_: 'the reading voice',
   storybook_browser_voice_by_lang: 'the reading voice', storybook_auto_continue: 'and your settings', storybook_reader_mode: 'and your settings',
   rosary_full_session: 'in the Rosary and the audio player: where you stopped', rosary_audio_context: 'where you stopped', rosary_audio_voice_pref: 'your settings',
   rosary_audio_dock_state: 'your settings', rosary_audio_dock_position: 'the place of the player',
-  cartId: 'the number of your cart at Shopify', storeTote: 'the pieces in your tote', storeToteWaits: 'the pieces in your tote', storeCheckout: 'the number of your cart at Shopify',
-  'storePiece:': 'the pieces in your tote', storeTote2: 'the pieces in your tote', 'storeOrder:': 'the number of your cart at Shopify', // One entry for each piece, one for each cart.
+  ...TOTE_ENTRIES,
   saint_charbel_letter_draft: 'the draft you type on the homepage or the letter form',
   saint_charbel_letter_draft_language: 'the language you chose for that letter',
   saint_charbel_letter_sent: 'a marker that the letter was sent',
@@ -100,12 +104,85 @@ const ENTRIES = {
 
 const NOT_KEPT = ['loadingAudio']; // The name of a sentence in the Rosary reader. It looks like the name of an entry.
 
+// A JavaScript minifier can inline a new key or rename its variable. Check calls before minification,
+// then compare the actual string declarations in both files. Cart keys never lose a version suffix.
+const toteConstants = new Set(['PIECE', 'ORDER', 'NEW', 'COPY', 'KEY', 'WAITS', 'GONE']);
+const toteAccess = new Set(['getItem', 'setItem', 'removeItem', 'stored', 'there', 'read', 'write',
+  'put', 'keep', 'defer', 'drop', 'names', 'order']);
+
+function cartNames(code, source) {
+  const names = new Set();
+  function visit(node) {
+    if (node.type === 'VariableDeclarator' && node.init?.type === 'Literal' && typeof node.init.value === 'string') {
+      // The only other string constant is the prefix of a Shopify cart ID.
+      if (node.init.value !== 'gid://shopify/Cart/') {
+        if (source) assert.ok(toteConstants.has(node.id.name), 'Review cart storage names in ' + node.id.name);
+        names.add(node.init.value);
+      }
+    }
+    if (source && node.type === 'CallExpression') {
+      const fn = node.callee;
+      const name = fn.name ?? (fn.computed ? fn.property?.value : fn.property?.name);
+      if (toteAccess.has(name)) {
+        const key = node.arguments[0];
+        let prefix = key;
+        while (prefix?.type === 'BinaryExpression' && prefix.operator === '+') prefix = prefix.left;
+        // Only the piece and order prefixes take a suffix. The three lower-case names
+        // pass an existing piece or order through a loop or a storage helper.
+        const allowed = prefix?.type === 'Identifier' && (prefix === key
+          ? toteConstants.has(key.name) || ['at', 'key', 'k'].includes(key.name)
+          : ['PIECE', 'ORDER'].includes(prefix.name));
+        assert.ok(allowed, 'Review cart storage argument in ' + code.slice(node.start, node.end));
+      }
+    }
+    for (const child of Object.values(node)) {
+      if (Array.isArray(child)) child.forEach(item => { if (item?.type) visit(item); });
+      else if (child?.type) visit(child);
+    }
+  }
+  visit(parse(code, { ecmaVersion: 'latest' }));
+  return names;
+}
+
+function toteKeys(source, bundle) {
+  const names = cartNames(source, true);
+  assert.deepEqual(names, new Set(Object.keys(TOTE_ENTRIES)), 'Review changes to cart storage names against the privacy policy');
+  const assigned = cartNames(bundle, false);
+  for (const name of names) assert.ok(assigned.has(name), `The cart download is missing ${name}`);
+  for (const name of assigned) assert.ok(names.has(name), `Review the cart assignment ${name} for browser storage`);
+  return names;
+}
+
+test('the cart storage check catches a missing, renamed or extra entry even after minification', () => {
+  const source = read('scripts/store-tote.src.js'), bundle = read('store-tote.js');
+  assert.throws(() => toteKeys(source.replace("PIECE = 'storePiece:'", "renamed = 'storePiece:'"), bundle), /storage names/);
+  assert.throws(() => toteKeys(source.replace('storeOrder:', 'otherOrder:'), bundle.replaceAll('storeOrder:', 'otherOrder:')), /storage names/);
+  assert.throws(() => toteKeys(source + "\nlocalStorage.setItem('unlisted', '1');", bundle), /storage argument/);
+  assert.throws(() => toteKeys(source, bundle.replaceAll('"storeTote2"', '"anotherName"')), /storeTote2/);
+  assert.throws(() => toteKeys(source, bundle + 'const x="unlisted"; localStorage.setItem(x, "1");'), /unlisted/);
+  for (const edit of ["write('unlisted', '1')", "put('unlisted', 1)", "const nextKey = 'unlisted'; write(nextKey, '1')",
+                      "localStorage.setItem('storeTotev2', '1')", "write(COPY + 'v2', '1')"]) {
+    const changed = source.replace('return { load, lines,', edit + '; return { load, lines,');
+    assert.notEqual(changed, source);
+    assert.throws(() => toteKeys(changed, bundle), /storage (names|argument)/, edit);
+  }
+});
+
 test('every entry that the site keeps in a browser is in the policy', () => {
   const found = new Set();
   for (const [file, code] of [...scripts, ...pages.filter(([, html]) => /(?:local|session)Storage\./.test(html))]) {
+    if (file === 'store-tote.js') assert.match(code, /\blocalStorage\b/, 'Review how the cart is kept in the browser');
     if (!/(?:local|session)Storage\b|caches\.open|indexedDB|document\.cookie/.test(code)) continue;
     assert.doesNotMatch(code, /indexedDB|document\.cookie|cookieStore/, `${file} begins to keep cookies or a database of our own`);
-    const keys = [/\b(?:get|set|remove)Item\(\s*['"`]([^'"`$]+)/g, /\b(?:[A-Z_]*KEY|RK|MEMO|WAITS|GONE|PIECE|ORDER|NEW|COPY|CACHE_NAME|key|preference|entry)\s*=(?![=>])\s*(?:[^;,\n]*?\?\s*)?['"`]([^'"`$]+)/g].flatMap(find => [...code.matchAll(find)].map(m => m[1].replace(/v\d+$/, '')));
+    const keys = [
+      /\b(?:get|set|remove)Item\(\s*['"`]([^'"`$]+)/g,
+      /\b(?:[A-Z_]*KEY|RK|MEMO|WAITS|GONE|PIECE|ORDER|NEW|COPY|CACHE_NAME|key|preference|entry)\s*=(?![=>])\s*(?:[^;,\n]*?\?\s*)?['"`]([^'"`$]+)/g
+    ].flatMap(find => [...code.matchAll(find)].map(m => file === 'store-tote.js' ? m[1] : m[1].replace(/v\d+$/, '')));
+    if (file === 'store-tote.js') {
+      // Only read the original identifiers after proving that this is the exact build shipped to visitors.
+      execFileSync(process.execPath, ['scripts/build-store-tote.mjs', '--check']);
+      keys.push(...toteKeys(read('scripts/store-tote.src.js'), code));
+    }
     if (file === 'letter-draft.js') {
       const base = code.match(/const key = '([^']+)'/)[1];
       const suffix = code.match(/const languageKey = key \+ '([^']+)'/)[1];
