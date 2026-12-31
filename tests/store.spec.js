@@ -1742,7 +1742,7 @@ test('preview handles stay off the sales floor even in a mixed Shopify result', 
   only(info, 'laptop', 'phone');
   const source = fs.readFileSync(path.join(ROOT, 'store.html'), 'utf8');
   const blocked = source.match(/data-previews="([^"]+)"/)[1].split(' ');
-  expect(new Set(blocked).size).toBe(32); // Six retired joggers, and 26 pieces that are sold in a later release.
+  expect(new Set(blocked).size).toBe(20); // Six retired joggers, and 14 pieces that are sold in a later release.
   const retired = blocked.filter(h => h.endsWith('-embroidered-joggers'));
   expect(retired).toHaveLength(6);
   const extra = [...blocked, 'ms-art-ic-01-christ', 'ms-candle-mary'].map(handle => [handle, handle, { 'S / White': 49 }, ['MS-design-tone_white-front.png', 'MS-design-tone_white-back.png'], ['vespers']]);
@@ -1866,6 +1866,7 @@ test('what a visitor downloads stays small', async ({}, info) => {
   only(info, 'laptop');
   const { gzipSync } = require('node:zlib'), size = name => gzipSync(fs.readFileSync(path.join(ROOT, name))).length;
   expect(size('store.js'), '14 until 2026-12-29; one more for a checkout that takes only what the visitor has seen and agreed to').toBeLessThanOrEqual(15.25 * 1024);
+  require('node:child_process').execFileSync(process.execPath, [path.join(ROOT, 'scripts/build-store-tote.mjs'), '--check']);
   expect(size('store-tote.js'), 'the tote itself, and until March 2027 one more for windows that still have the version before').toBeLessThanOrEqual(5.25 * 1024);
   expect(size('store.css')).toBeLessThanOrEqual(12 * 1024);
   expect(size('store-candles.css')).toBeLessThanOrEqual(3 * 1024);

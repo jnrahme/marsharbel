@@ -182,7 +182,8 @@ class PublicStore(unittest.TestCase):
             names = [url.path.rsplit('/', 1)[-1] for url in loaded]
             self.assertLess(names.index('store-tote.js'), names.index('store.js'), path.name)
             self.assertEqual(len({url.query for url in loaded if url.path.endswith(('/store-tote.js', '/store.js'))}), 1, path.name + ': one version for both')
-        self.assertNotRegex((ROOT / 'store-tote.js').read_text(), r'\bfetch\s*\(|\bdocument\b|https?:|XMLHttpRequest|sendBeacon')
+        for path in ('store-tote.js', 'scripts/store-tote.src.js'):
+            self.assertNotRegex((ROOT / path).read_text(), r'\bfetch\s*\(|\bdocument\b|https?:|XMLHttpRequest|sendBeacon')
 
     def test_social_metadata_and_schema(self):
         text = (ROOT / 'store.html').read_text()

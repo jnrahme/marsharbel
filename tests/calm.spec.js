@@ -398,7 +398,8 @@ for (const [route, room, flame] of [['/news', false, false], ['/saint-charbel-no
     } else expect(result.length).toBe(before);
     await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
     await page.waitForTimeout(250);
-    const away = await frames();
+    // On a slow machine one last picture may still be under way when the scene leaves the window.
+    const away = soft ? await rested(frames) : await frames();
     await page.waitForTimeout(350);
     expect(await frames()).toBe(away);
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
