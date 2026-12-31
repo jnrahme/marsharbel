@@ -316,14 +316,16 @@ void main(){
   }
 }`];
     const ROOM = ['in vec2 q;out vec2 s;void main(){s=q;gl_Position=vec4(q*2.-1.,0,1);}', LIGHT + `
-in vec2 s;uniform sampler2D uStone,uLeaf;uniform vec4 uBox;out vec4 o;
+in vec2 s;uniform sampler2D uStone,uLeaf;uniform vec4 uBox,uGlass;out vec4 o;
 void main(){
+  // While the line moves, the wall behind the card is already soft, so the card needs no filter over every picture.
+  float frost=step(uGlass.x,gl_FragCoord.x)*step(gl_FragCoord.x,uGlass.y)*step(uGlass.z,gl_FragCoord.y)*step(gl_FragCoord.y,uGlass.w)*5.;
   vec2 centre=.5+.5*uLens.zw,at=(s-centre)/uBox.xy;
   vec2 uv=vec2(s.x,1.-s.y);
   vec3 c;float pool=0.;
   if(uDay>.5){
     vec2 rock=(uv-.5)*vec2(min(1.,uBox.z/1.5),min(1.,1.5/uBox.z))+.5;
-    c=texture(uStone,rock).rgb;
+    c=texture(uStone,rock,frost).rgb;
     vec2 branch=vec2(at.x*.69+.442,.42-at.y*.69);
     branch+=uWave*vec2(1.5+sin(at.y*7.),cos(at.x*6.));
     float olive=textureLod(uLeaf,branch,2.35).a*rise(0.,.046,branch.x)*rise(0.,.057,branch.y);
@@ -333,7 +335,7 @@ void main(){
     // The arch rises behind the title. Light grazes the stone just left of the hanger.
     vec2 stone=vec2(uv.x,mix(uv.y,.535-at.y*.447,uBox.w));
     if(uBox.w<.5)stone.x=uv.x-.22*rise(.0,.55,uv.x)*rise(1.42,.64,uv.x);
-    c=texture(uStone,stone).rgb;
+    c=texture(uStone,stone,frost).rgb;
     c=mix(vec3(.145,.09,.055),c,rise(-.012,.04,stone.y)*rise(1.19,.93,stone.y));
     vec2 cone=(at+vec2(.026,-.07))*vec2(1.93,1.53);
     pool=1.-rise(.86,1.19,length(cone));
@@ -348,7 +350,7 @@ void main(){
   float d=rise(.5,.46,max(abs(st.x-.5),abs(st.y-.5)));
   float l=mix(5.,3.95,uDay);
   float sh=textureLod(uSoft,st,l).r*.63+textureLod(uSoft,st,l+1.).r*.37;
-  c*=1.-sh*d*vec3(.43,.405,.338)*(1.-pool*.604);
+  c*=1.-sh*d*vec3(.43,.405,.338)*(1.-pool*.68);
   vec2 pixel=gl_FragCoord.xy;
   float line=rise(uKeep.y-120.,uKeep.y+14.,pixel.x);
   float header=rise(uKeep.z-99.,uKeep.z-18.,pixel.y);
@@ -358,10 +360,11 @@ void main(){
     float y=dot(c,vec3(.25,.68,.07));
     c=mix(c,c*(.342/(.35+.66*y)),copy);
   }
+  c=mix(c,mix(vec3(dot(c,vec3(.21,.72,.07))),c,1.25),min(1.,frost));
   o=vec4(c,1.);
 }`];
 
-    let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, cast, box = null, frame_ = { x: 0, y: 0, w: 300, h: 300 }, keep = [0, 1e5, 1e5, 1], rod = [0, 0], words = { left: 0, right: 1e5, top: 0 }, fine = 1, busy = false, tick = 0, was = 0, time = 0, awake = 0, span = 1;
+    let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, cast, box = null, frame_ = { x: 0, y: 0, w: 300, h: 300 }, keep = [0, 1e5, 1e5, 1], rod = [0, 0], words = { left: 0, right: 1e5, top: 0, glass: [0, 0, 0, 0] }, fine = 1, busy = false, tick = 0, was = 0, time = 0, awake = 0, span = 1;
     // The line stands at turnAt: a fraction hangs between two pieces. One place has the same number of pixels for every piece and at every depth, so the hanger stays under the finger.
     const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }, rope = { y: 0, v: 0 }; let detail, near = 0, F = 1000, pace = 150, far = EYE, room = [[400, 0], [400, 0]], turnAt = 0, turnV = 0, front = 0, apart = 0, offered, doubt = 0;
     const make = i => ({ i, kind: null, key: '', art: [null, null], net: null, fit: 1, yaw: 0, spin: 0, spinV: 0, r: 0, w: 0, a: 0, b: 0, bv: 0, h: 0, hv: 0, lean: 0, stir: 0, face: 0, swap: 0, lift: 0, hx: 0, hy: 0, hz: 0, flat: 1, scale: 1, fade: 0, seed: i * 2.399, sway: sway({ heavy: .2 }) });
@@ -575,7 +578,7 @@ void main(){
       g.visible = soft ? ease(end, end - soft, abs(X)) : abs(X) < end ? 1 : 0;
       g.hz = garden ? 0 : -.165 * edge;
       g.hx = X * (cam.z - g.hz) / F;
-      g.scale = g.fit * (1 - .24 * edge);
+      g.scale = g.fit * (1 - .25 * edge);
       g.yaw = g.spin + .51 * sin(PI * g.swap) ** 2 * (1 - edge) - (garden ? .17 : .5) * sign(d) * edge;
       if (!garden) return;
       // Use the chord between the actual two bites of the pegs, even on the reverse.
@@ -697,7 +700,7 @@ void main(){
     function cloths(cast_, fringe) {
       items.forEach(g => {
         if (!shown(g) || !g.visible) return;
-        const k = KINDS[g.kind], dim = 1 - (garden ? .1 : .2) * g.edge;
+        const k = KINDS[g.kind], dim = 1 - (garden ? .08 : .12) * g.edge;
 
         gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, g.tex); if (g.fresh) { gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, g.net.nx, g.net.ny, gl.RGBA, gl.FLOAT, g.p); g.fresh = false; }
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, g.net.edge);
@@ -720,12 +723,13 @@ void main(){
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); bind(4, T.soft); gl.generateMipmap(gl.TEXTURE_2D); bind(2, cast.depth); bind(6, T.stone); bind(7, T.leaf);
       gl.viewport(0, 0, W, H); gl.clear(gl.DEPTH_BUFFER_BIT); e = eye(false);
       gl.disable(gl.DEPTH_TEST);
-      put(P.room, { ...e, uBox: [frame_.w / box.width, frame_.h / box.height, box.width / box.height, phone ? 1 : 0] }); draw(M.page);
+      const { glass } = words, q = W / box.width;
+      put(P.room, { ...e, uGlass: awake > 0 ? [glass[0] * q, glass[1] * q, H - glass[3] * q, H - glass[2] * q] : [1, 0, 1, 0], uBox: [frame_.w / box.width, frame_.h / box.height, box.width / box.height, phone ? 1 : 0] }); draw(M.page);
       gl.enable(gl.DEPTH_TEST);
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); // Only where a piece fades before the words.
       put(P.solid, e); solids(); put(P.cloth, e); cloths(false);
       gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); gl.depthMask(false); cloths(false, true);
-      gl.disable(gl.BLEND); gl.depthMask(true); onPaint?.();
+      gl.disable(gl.BLEND); gl.depthMask(true); onPaint?.(awake > 0);
     }
     // Positive trial = time before a cut. Negative = testing a recovery.
     let level = 0, limit = 0, trial = 0, fast = 0, skip = false, gain = false, threshold = .024;
@@ -836,7 +840,7 @@ void main(){
             wake();
           }, () => { if (request === detail) detail = null; });
         }
-        near = z; aim(); wake(.3);
+        const changed = near !== z; near = z; aim(); wake(changed ? .3 : 0);
       },
       where(u, v, i = front) { // Where a place of the cloth is seen now.
         const g = items[i], k = KINDS[g.kind], { p, net: { nx, ny, area: [a, b, w, h] } } = g, x = (u - a) / w * (nx - 1), y = (v - b) / h * (ny - 1), m = floor(x), n = floor(y), q = (k, l, c) => p[((n + l) * nx + m + k) * 4 + c], real = c => mix(mix(q(0, 0, c), q(1, 0, c), x - m), mix(q(0, 1, c), q(1, 1, c), x - m), y - n);
@@ -873,7 +877,7 @@ void main(){
   };
   function live(section) {
     const stage = section.querySelector('.collection-stage'), garden = section.id === 'kids', select = section.querySelector('select'), flip = section.querySelector('.collection-flip'), buttons = [...section.querySelectorAll('.collection-pieces button')];
-    const offer = section.querySelector('.collection-offer');
+    const offer = section.querySelector('.collection-offer'), inner = section.querySelector('.collection-inner');
     const all = section.collectionViews.map(i => ({ ...i.dataset, src: i.getAttribute('src'), wide: i.getAttribute('width') })); // The page keeps the whole list; the picture in the stage changes.
     const views = (piece, pattern) => all.filter(v => v.piece === piece && v.pattern === pattern && v.view !== 'model');
     const kinds = buttons.map(b => b.dataset.piece), designs = [...select.options].map(o => o.value), now = () => stage.querySelector('img').dataset;
@@ -948,8 +952,10 @@ void main(){
       section.classList.remove('is-live');
     }
     function right() { const { piece, pattern, view } = now(), g = api.front; return view === 'model' || g.key === `${piece}/${pattern}` && g.stands && g.sides[side(piece, pattern, view)] && (g.aligned || !returning && !stage.classList.contains('is-enlarged')); }
-    function check() {
+    let clear = false;
+    function check(going) {
       if (!shown) return;
+      if (going !== undefined && going !== clear) inner.style.setProperty('--glass', (clear = going) ? 'none' : ''); // See the wall in the shader.
       // A frame can observe the new preference before the media change is delivered.
       if (paper.matches || calm.matches || waiting() || navigator.connection?.saveData) return watch();
       // The button waits until its piece hangs in the middle. When the line rests and a picture is late, the photograph of the page stands in for it.
@@ -1033,13 +1039,15 @@ void main(){
       if (busy && drawn) { refit = true; return; } // Not while somebody swipes.
       const r = section.getBoundingClientRect(), s = stage.getBoundingClientRect();
       const head = section.querySelector('.collection-heading').getBoundingClientRect(), side = head.right <= s.left || head.left >= s.right;
+      const card = section.querySelector('.collection-choices').getBoundingClientRect(), words_ = section.querySelector('.collection-info').getBoundingClientRect();
       const high = r.height, x = s.left - r.left + (side && !garden ? r.width * .028 : 0), middle = x + s.width / 2, right = side && garden ? head.left - r.left - 5 : r.width + 200;
       canvas.style.height = high + 'px';
-      pace = round(garden && min(innerWidth, innerHeight) >= 600 ? min(middle - 103, r.width - middle - 103, right - middle - 103, .62 * s.width) : .43 * s.width);
+      pace = round(garden && min(innerWidth, innerHeight) >= 600 ? min(middle - 103, r.width - middle - 103, right - middle - 103, .62 * s.width) : (side ? .435 : .43) * s.width);
       track.style.setProperty('--pace', pace + 'px'); seat();
       api.size({ width: r.width, height: high }, { x, y: s.top - r.top, w: s.width, h: s.height }, {
         left: side && !garden ? head.right - r.left + 4 : -200, right,
-        top: side ? -200 : head.bottom - r.top - 16, bottom: head.bottom - r.top - 8
+        top: side ? -200 : head.bottom - r.top - 16, bottom: head.bottom - r.top - 8,
+        glass: side ? [card.left - r.left - 24, card.right - r.left + 24, card.top - r.top + 16, words_.bottom - r.top + 24] : [card.left - r.left - 8, card.right - r.left + 8, card.top - r.top, high]
       }, pace);
     }
     let resize = 0, visible = false;

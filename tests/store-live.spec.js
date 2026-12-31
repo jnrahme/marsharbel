@@ -1858,7 +1858,7 @@ function emptyForOneFrame() {
           empty.add(img);
         }
         pixels.data.fill(0);
-      } else if (w !== 128 || img instanceof HTMLImageElement) {
+      } else if (!empty.has(img)) { // The pictures come close together now: the outline may be cut from the next good one.
         let n = 0;
         for (let i=3; i<pixels.data.length; i+=4) if (pixels.data[i] > 120) n++;
         p.recovered = Math.max(p.recovered,n);
@@ -2121,7 +2121,7 @@ async function outlineContrast(el, screenshot) {
     const i = 4 * (y*w+x);
     return mask[i+1] - Math.max(mask[i], mask[i+2]) < 128;
   };
-  const ratios = [];
+  const ratios = []; let worst = [99];
   // Follow the perimeter of the hanging garment, including the neck and underarms.
   // Compare 3 by 3 patches four CSS pixels inward and outward along the local normal.
   const r = Math.round(4*q);
@@ -2133,6 +2133,7 @@ async function outlineContrast(el, screenshot) {
     const fabric = sample(x-dx,y-dy), wall = sample(x+dx,y+dy);
     const ratio=contrast(fabric,wall);
     ratios.push(ratio);
+    if (ratio < worst[0]) worst = [+ratio.toFixed(2), Math.round(x/q), Math.round(y/q)];
   }
   el.wardrobe.paint();
   pen.drawImage(el.querySelector('canvas'),box.left*q,box.top*q,box.width*q,box.height*q);
@@ -2147,7 +2148,7 @@ async function outlineContrast(el, screenshot) {
     return +min.toFixed(3);
   });
   ratios.sort((a,b)=>a-b);
-  return { width:innerWidth, side:source.dataset.view, n:ratios.length, low:ratios[0], median:ratios[Math.floor(ratios.length/2)], words };
+  return { width:innerWidth, side:source.dataset.view, n:ratios.length, low:ratios[0], worst, median:ratios[Math.floor(ratios.length/2)], words };
 }
 
 for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
@@ -2489,6 +2490,7 @@ test('the sale photograph lasts through a stalled and failed catalog and gives i
     await section.evaluate(e => e.scrollIntoView({ behavior: 'instant' }));
     await wears(at, 'crew/iron');
     await expect(section.locator('.collection-offer strong')).toHaveText('from $48');
+    await expect(section, 'the piece is there').not.toHaveClass(/is-changing/);
     await section.locator('.collection-offer button').tap();
     await expect(page.locator('#store-piece[open]')).toHaveAttribute('data-handle', 'iron-sharpens-iron-gildan-18000-crewneck');
     expect(state.checkouts).toBe(0);
@@ -2500,7 +2502,7 @@ test('the sale photograph lasts through a stalled and failed catalog and gives i
    clothes jumped by 0.71 places in one picture. Everything here is measured on what goes to the graphics card, not on what the script says of itself. */
 const GLASS = { ...PHONE, deviceScaleFactor: 3 };
 function watchLine() { // The place of every garment, the eye and the finger, in every picture.
-  const gl = WebGL2RenderingContext.prototype, find = gl.getUniformLocation, four = gl.uniform4fv, names = new WeakMap();
+  const gl = WebGL2RenderingContext.prototype, find = gl.getUniformLocation, four = gl.uniform4fv, bind = gl.bindFramebuffer, names = new WeakMap();
   const line = window.line = { id: '', seen: [], tip: null, travel: 0, picture: 0, take: () => { done(); return line.seen.splice(0); } };
   let now = null;
   function done() { // Every garment in pixels of the window, from the numbers that went to the card.
@@ -2510,6 +2512,7 @@ function watchLine() { // The place of every garment, the eye and the finger, in
     }
     now = null;
   }
+  gl.bindFramebuffer = function (target, to) { if (to && now?.picture === line.picture && this.canvas.closest?.('.collection')?.id === line.id) now.pegs = new Map(); return bind.apply(this, arguments); }; // Drawn twice for one picture: the last one counts.
   gl.getUniformLocation = function (program, name) { const at = find.apply(this, arguments); if (at) names.set(at, name); return at; };
   gl.uniform4fv = function (at, v) {
     const name = names.get(at), section = this.canvas.closest?.('.collection');
@@ -2541,7 +2544,7 @@ async function glass(info, hash, more = {}) { // A stand on a phone, at rest, wi
   const r = await at.section.locator('.collection-stage').boundingBox();
   await at.section.evaluate(e => { line.take(); e.wardrobe.paint(); });
   const [still] = await at.page.evaluate(() => line.take()), pace = Math.min(...still.pieces.slice(1).map((x, i) => x - still.pieces[i])); // One place, measured between two hanging pieces.
-  const watch = async (then, rest = 1500) => { await at.page.evaluate(() => { line.take(); }); await then(); await at.page.waitForTimeout(rest); return at.page.evaluate(() => line.take()); };
+  const watch = async (then, rest = 1500) => { await at.section.evaluate(e => { line.take(); e.wardrobe.paint(); return new Promise(requestAnimationFrame); }); await then(); /* The first picture is the one before. */ await at.page.waitForTimeout(rest); return at.page.evaluate(() => line.take()); };
   return { ...at, pace, watch, middle: r.x + r.width / 2, y: Math.round(r.y + r.height * .45), rests: place => rests(at, place) };
 }
 // The way of the line from one picture to the next: every garment looks for itself in the last picture.
