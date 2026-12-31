@@ -1114,16 +1114,16 @@ void main(){
     on(track, 'touchmove', e => { const f = e.targetTouches[0]; if (e.touches.length > 1) drop(e.timeStamp); else if (f) drag(f.clientX, f.clientY, e.timeStamp); });
     for (const k of ['touchend', 'touchcancel']) on(track, k, e => drop(e.timeStamp));
 // A trackpad sends its push in small steps and then a long tail of its own; the tail is not waited for.
-    let push = 0, felt = 0, idle = 0;
+    let peak = 0, felt = 0, idle = 0;
     track.addEventListener('wheel', e => {
       if (!shown || !met || e.ctrlKey || abs(e.deltaX) <= abs(e.deltaY)) return;
       e.preventDefault(); // Or the browser goes back a page.
       if (hand && !hand.wheel) return;
-      const by = e.deltaX * (e.deltaMode ? 16 : 1) / pace, gap = e.timeStamp - felt, on_ = gap < 140 && abs(by) < abs(push) * 1.5 + .01; felt = e.timeStamp; push = by;
-      if (!hand) { if (on_) return; hand = { wheel: true, side: 'x', at, to: at, way: at, goal, t: felt, most: 0 }; trail = []; run = speed = 0; }
-      const mine = hand; mine.way += by; pull(mine.way); mine.most = max(mine.most, abs(by)); trail.push([felt, by]); while (felt - trail[0][0] > 90) trail.shift(); begin();
+      const by = e.deltaX * (e.deltaMode ? 16 : 1) / pace, tail = e.timeStamp - felt < 140 && (by * peak > 0 ? abs(by) < abs(peak) * .7 : abs(by) < .02); felt = e.timeStamp; // Steps can come two and three at once.
+      if (!hand) { if (tail) return; hand = { wheel: true, side: 'x', at, to: at, way: at, goal, t: felt }; peak = 0; trail = []; run = speed = 0; }
+      const mine = hand; mine.way += by; pull(mine.way); if (abs(by) > abs(peak)) peak = by; trail.push([felt, by]); while (felt - trail[0][0] > 90) trail.shift(); begin();
       const go = quick => { if (hand !== mine) return; const span = felt - trail[0][0], v = quick && span > 20 ? trail.slice(1).reduce((sum, p) => sum + p[1], 0) / span * 1000 : 0; hand = null; at = mine.to; release(clamp(v, -11, 11) * (held(at) === at ? 1 : 0), mine.at); };
-      clearTimeout(idle); if (abs(by) < mine.most * .3) go(true); else idle = setTimeout(go, 90);
+      clearTimeout(idle); if (abs(by) < abs(peak) * .3) go(true); else idle = setTimeout(go, 90);
     }, { passive: false, signal: end.signal });
     on(track, 'click', e => { // A tap turns the piece in the middle, or brings the one beside it.
       if (moved) { moved = false; return; }
