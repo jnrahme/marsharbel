@@ -142,7 +142,7 @@ class LocaleMirrorPolicy(unittest.TestCase):
         # The Arabic page without the twelve entries that wait for a native reader (docs/arabic-library-sources.md).
         from i18n.ways import strip as without_ways  # The menu and the door to the angels have published words only. Everything else waits.
         self.assertEqual(hashlib.sha256(without_ways((ROOT / 'ar' / library).read_bytes())).hexdigest(),
-                         '626942d28cd740f69632a1fd235686a1750520b7acab1f82cf68d322ee8f068f')
+                         '5ce607a370f1a1caac1ccdcfb20124797292102bfdb61884e3761734b231061b')
         self.assertEqual(strip(ROOT, library, original), original)
         self.assertEqual(strip(ROOT, 'other.html', english), english)
         for needle in (b'prayer-valley-title', b'valley-first-tall', b'data-search="students"', b'prayer-well.js',

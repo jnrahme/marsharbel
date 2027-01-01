@@ -10,7 +10,7 @@
     "locales/ar/help-me-pray-prayers.json": "1fb42c3a29ed3f19bf1d472e4d0627a6c1ea597d5296b2f55e9e6430333f72d8",
     "locales/de/help-me-pray-catalog.json": "cdefceb3e0d294843cb004641eed42ada025c5b351aa0c5d60697568f8d574f1",
     "locales/de/help-me-pray-master-copy.json": "2088ae29eca3b91c328329b47644ff81d4a045678e5b785086c4a2fd836eff9b",
-    "locales/de/help-me-pray-prayers.json": "846fe4c65d80eb13df8cc4a91f6a376bb30c20e4faf27b3daeaecf0b380eb552",
+    "locales/de/help-me-pray-prayers.json": "a5341f1643a13e3d2528d555e91473e17c9b5275d39de710f9b0bf9a92015314",
     "locales/en/help-me-pray-catalog.json": "3f6c197ab7d1945bfd131f938da28c58293179dde559a06b5a9ca3f98fac590d",
     "locales/en/help-me-pray-master-bindings.json": "d75a0827be78a984fc61faf1bb519321ddb275e14ad7135bed795d8fc1d2abfe",
     "locales/en/help-me-pray-master-copy.json": "88384ef61197677091abfbb663a5a2fde2a61d702e37695f244efd65f84cd215",
@@ -42,7 +42,7 @@
     "locales/zh-Hans/help-me-pray-master-copy.json": "a0e3302a602893b705d3248f16e13fdb97b751c4892d531d581151deb222213d",
     "locales/zh-Hans/help-me-pray-prayers.json": "8a3e10431a37dd7c270a439a740db97ed1da0f59f80ab56e8b5aa2536584adf7"
   },
-  "digest": "3fb80c751047244a2735a86dda8b996712457c4fa5a1762be076311091de423a",
+  "digest": "063e9ea277e9d07fe13a16485c1bc38c40b66f7781467bb6e633f2df9dc089f6",
   "reviews": {
     "internal-faith": {
       "status": "quality-verified-candidate",
