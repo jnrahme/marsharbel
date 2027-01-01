@@ -144,8 +144,8 @@
    "kind": "audio",
    "path": "media/storybook-joyful-annunciation/en/page-01.mp3",
    "mime": "audio/mpeg",
-   "bytes": 259461,
-   "sha256": "f75eed5fcb732710ece7bb3844cf8aebe71c74bd18c8275c2dc52c48e1e9c55c",
+   "bytes": 291332,
+   "sha256": "55a7e19cf9b49efb6a34a309c7424af1437725d41dc7c59081743abe1f4cfe8a",
    "access": "public",
    "durationMs": 27520
   },
@@ -154,8 +154,8 @@
    "kind": "audio",
    "path": "media/storybook-joyful-annunciation/en/page-02.mp3",
    "mime": "audio/mpeg",
-   "bytes": 452085,
-   "sha256": "04da3c30e21373f5671db5e02429dc7c0054be8283e8a3ccabaafac6a7d98319",
+   "bytes": 522068,
+   "sha256": "95453a7de485e8c8b23f0fddbd2c880dfea8ee874b68e2a4fa44b6274036dcae",
    "access": "public",
    "durationMs": 51040
   },
@@ -164,8 +164,8 @@
    "kind": "audio",
    "path": "media/storybook-joyful-annunciation/en/page-03.mp3",
    "mime": "audio/mpeg",
-   "bytes": 770373,
-   "sha256": "862456174b2d28bee65827e32509a20568c9d379a842c8d37b566ea345f5b465",
+   "bytes": 875228,
+   "sha256": "d6b7f0477dce07cd483ef86ec89b701ace9afed3891d9f77d8a77732a1ff53d9",
    "access": "public",
    "durationMs": 82240
   },
@@ -174,8 +174,8 @@
    "kind": "audio",
    "path": "media/storybook-joyful-annunciation/en/page-04.mp3",
    "mime": "audio/mpeg",
-   "bytes": 361605,
-   "sha256": "affa7d8765c5313bc4d04ee5d5f43c4b577795b7404ca7ce320ba24cefe13a38",
+   "bytes": 424364,
+   "sha256": "e58547883bb169b4ff747a273ddaf1ba0305a909846529078b71330ac55da353",
    "access": "public",
    "durationMs": 40280
   },
