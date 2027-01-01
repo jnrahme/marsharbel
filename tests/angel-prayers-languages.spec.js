@@ -54,7 +54,7 @@ for (const [language, route] of languages) {
   test(`${language}: with letters of 100 and 200 % nothing is cut, and the words never stand on the angel`, async ({ page }, info) => {
     test.skip(info.project.name !== 'laptop', 'sets its own windows'); test.setTimeout(wait(120_000));
     for (const [width, height] of [[320, 568], [390, 844], [412, 915], [820, 1180], [1024, 768], [1366, 768]]) for (const letters of [100, 200]) {
-      const where = `${width}x${height}, ${letters} %`; await page.setViewportSize({ width, height }); await page.goto(route); await page.addStyleTag({ content: `html { font-size: ${letters}% !important; }` }); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(150);
+      const where = `${width}x${height}, ${letters} %`; await page.setViewportSize({ width, height }); await page.goto(route); await page.addStyleTag({ content: `html { font-size: ${letters}% !important; }` }); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(wait(150));
       expect(await page.evaluate(() => innerWidth)).toBe(width); expect(await misplaced(page), where).toEqual([]);
       if (letters === 100) expect(await torn(page), where).toEqual([]);
       if (letters === 100 && width === 412) expect(new Set(await page.locator('.angel-open :is(.read-aloud-btn, .share-bar button)').evaluateAll(all => all.map(e => Math.round(e.getBoundingClientRect().top)))).size, 'the two buttons stand side by side').toBe(1);
