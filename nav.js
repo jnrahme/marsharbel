@@ -378,7 +378,7 @@
           p.word.classList.toggle('sc-menu-on', p === place);
           if (p.list) p.word.setAttribute('aria-expanded', String(p === place));
         });
-        if (wide) doors.classList.toggle('sc-menu-full', !!(place && place.list) && place.list.getBoundingClientRect().bottom > doors.getBoundingClientRect().top - 4);
+        if (wide) yieldRoom();
         if (!wide || !place || getComputedStyle(view).display === 'none') return;
         var goal = place.key === 'prayer' ? novena : place.list ? place.list.querySelectorAll('a')[NEXT.indexOf(place.key) < 0 ? 0 : 1] : place.word;
         var way = follow(goal, make('a', 'sc-menu-way')), step = way.appendChild(make('span', 'sc-menu-step', place.key === 'prayer' ? flame() : icon('<path d="M4.5 12h15M13.5 6l6 6-6 6"/>')));
@@ -388,6 +388,8 @@
         /* The new photograph rises over the one before, as soon as it is there. */
         look(place).decode().then(function () { if (shown === place && view.contains(way)) view.insertBefore(place.tall, way); }, function () {});
       }
+      /* The two pictures leave their room to a list that needs it. */
+      function yieldRoom() { doors.classList.toggle('sc-menu-full', !!(shown && shown.list) && shown.list.getBoundingClientRect().bottom > doors.getBoundingClientRect().top - 4); }
       function look(place) { return place.tall || (place.tall = photo(place.key, 'sc-menu-tall', 640, 1040)); }
 
       function fit() {
@@ -591,7 +593,7 @@
       free(!own);
       if (own) new IntersectionObserver(function (all) { free(!all[all.length - 1].isIntersecting); }, { rootMargin: ['-72px', '0px', '0px'].join(' ') }).observe(own);
 
-      function sized() { fit(); scrolled(); }
+      function sized() { fit(); if (open && wide) yieldRoom(); scrolled(); }
       window.addEventListener('resize', sized);
       /* Fitting the seal also changes the menu button's width. Measure the
          whole line together, outside the resize notification. */

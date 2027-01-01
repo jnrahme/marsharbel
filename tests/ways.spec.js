@@ -103,6 +103,15 @@ test('on a computer the list names both first, and the pictures stand below it w
     }
     expect(pictures, `${path} ${width}: most lists leave them their place`).toBeGreaterThanOrEqual(3);
   }
+  // The window becomes lower while the menu is open, and high again.
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto('/saints', { waitUntil: 'load' });
+  await page.locator('.sc-menu-btn').click();
+  await page.locator('.nav-group > .sc-menu-place').first().focus();
+  for (const [height, there] of [[900, true], [620, false], [900, true]]) {
+    await page.setViewportSize({ width: 1366, height });
+    await expect(page.locator('.sc-menu-doors'), `a long list in a window of ${height}`).toBeVisible({ visible: there });
+  }
 });
 
 test('the angel stands directly under the mountain and before the finder, and under the entrance of the other libraries, with the mountain beside him', async ({ page }) => {
