@@ -2613,8 +2613,9 @@ for (const locales of [['', 'ar/', 'de/'], ['es/', 'fr/', 'hi/'], ['it/', 'pl/',
     await lit(page);
     for (const [width, height] of [[320, 568], [360, 640], [360, 740], [390, 844], [412, 915], [768, 1024], [1440, 900]]) {
       await page.setViewportSize({ width, height });
-      // Only the Russian footer leaves next to nothing of the smallest window.
-      await expectBeside(locale === 'ru/' && width === 320 ? 'water' : 'whole', `/${locale} ${width}x${height}`);
+      // Is there no room for the whole stand, only its water is seen. The date of the last change alone can make the Russian footer a line taller.
+      const room = await page.evaluate(() => innerHeight - document.querySelector('.footer').getBoundingClientRect().height);
+      await expectBeside(room > 99 ? 'whole' : 'water', `/${locale} ${width}x${height} with ${room} px beside the footer`);
     }
   }
   // A footer that grows when the candles are already there: just enough room for them, a little less, and hardly any.
