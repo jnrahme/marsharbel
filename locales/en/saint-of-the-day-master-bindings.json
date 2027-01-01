@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "22ddb1c9c6aca11602ff8128d1412c3014b423bb134858df32a4e96d75b77b1c",
- "sourceRevision": "0343f07ad",
+ "masterSha256": "d57f89902c898921626a3fcb47bafedda7d5c378cab42f4e94e3f4e76f27bf74",
+ "sourceRevision": "d36cfbf91",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -455,7 +455,7 @@
   {
    "key": "saintDay.this-week-s-saints.the-same-dated-cards-shown-on-the-homepage-kept-here-as-an-a",
    "selector": "#main-content > section:nth-of-type(2) > p:nth-of-type(1)",
-   "source": "The same dated cards shown on the homepage, kept here as an archive. Dates follow the Maronite calendar; each entry lists its sources.",
+   "source": "The same dated cards shown on the homepage, kept here as an archive. Dates follow the Maronite calendar.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -8659,7 +8659,7 @@
   {
    "key": "saintDay.editorial-standard.every-entry-names-its-calendar-and-links-the-sources-behind",
    "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1)",
-   "source": "Every entry names its calendar and the sources behind it. If a source corrects or withdraws an account, this page is updated to match.",
+   "source": "Every entry names its calendar. If a source corrects or withdraws an account, this page is updated to match.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -8734,7 +8734,7 @@
   "saintDay.saint-of-the-day.saint-of-the-day": "Saint of the Day",
   "saintDay.saint-of-the-day.each-day-s-saint-or-commemoration-with-its-reading-and-sourc": "Each day's saint or commemoration, with its sources.",
   "saintDay.this-week-s-saints.this-week-s-saints": "Saint of the Day Archive",
-  "saintDay.this-week-s-saints.the-same-dated-cards-shown-on-the-homepage-kept-here-as-an-a": "The same dated cards shown on the homepage, kept here as an archive. Dates follow the Maronite calendar; each entry lists its sources.",
+  "saintDay.this-week-s-saints.the-same-dated-cards-shown-on-the-homepage-kept-here-as-an-a": "The same dated cards shown on the homepage, kept here as an archive. Dates follow the Maronite calendar.",
   "saintDay.this-week-s-saints.17-11-2026": "17.11.2026",
   "saintDay.this-week-s-saints.maronite-calendar": "Maronite calendar",
   "saintDay.this-week-s-saints.saint-gregory-the-wonderworker": "Saint Gregory the Wonderworker",
@@ -8761,7 +8761,7 @@
   "saintDay.this-week-s-saints.on-november-22-2026-the-maronite-calendar-celebrates-the-ann": "On November 22, 2026, the Maronite calendar celebrates the Announcement to the Virgin Mary and remembers Saints Joachim and Anne, Mary's parents. In Luke's Gospel, the angel Gabriel tells Mary that she will bear Jesus, the Son of God. Mary asks how this will happen, hears that the Holy Spirit will come upon her, and freely accepts God's word. The names Joachim and Anne come from Christian tradition, not from the canonical Gospels.",
   "saintDay.this-week-s-saints.read-the-gospel-account-of-the-announcement-to-mary": "Read the Gospel account of the Announcement to Mary",
   "saintDay.editorial-standard.editorial-standard": "Editorial Standard",
-  "saintDay.editorial-standard.every-entry-names-its-calendar-and-links-the-sources-behind": "Every entry names its calendar and the sources behind it. If a source corrects or withdraws an account, this page is updated to match.",
+  "saintDay.editorial-standard.every-entry-names-its-calendar-and-links-the-sources-behind": "Every entry names its calendar. If a source corrects or withdraws an account, this page is updated to match.",
   "saintDay.footer.last-updated-november-19-2026-built-for-marsharbel-com-autho": "Last updated: November 19, 2026. Built for marsharbel.com. Author: Please pray for the person who made this website.",
   "saintDay.header.saints-2": "Saints",
   "saintDay.archive.2026-11-23.date": "23.11.2026",
