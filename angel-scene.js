@@ -1,9 +1,8 @@
-/* The living picture behind the angel prayers: docs/angel-scene.md. We are drawn away from the Earth, a beam carries us to the Moon, and we land before one foot.
-   He is so large that nothing about him is quick: the folds open and close where they hang, light goes down the silk, his foot sends light out over the ground, and everything sparkles a little. */
+/* The journey to the Moon and the light on the robe. See docs/angel-scene.md. */
 (() => {
   const view = document.querySelector('.angel-view'), canvas = view?.querySelector('canvas'), first = view?.querySelector('img'); if (!canvas) return;
   const { min, max, round, sin, exp, abs } = Math, clamp = (v, a, b) => max(a, min(b, v)), smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
-  const calm = window.scMotion?.() || matchMedia('(prefers-reduced-motion:reduce)'), plain = matchMedia('(forced-colors:active)'), net = navigator.connection, root = document.documentElement, rtl = root.dir === 'rtl', bare = () => net?.saveData || plain.matches;
+  const calm = window.scMotion?.('read') || matchMedia('(prefers-reduced-motion:reduce)'), plain = matchMedia('(forced-colors:active)'), net = navigator.connection, root = document.documentElement, rtl = root.dir === 'rtl', bare = () => net?.saveData || plain.matches;
   // Made with the pictures: size of the plate, last row of the cloth, its lowest point, horizon, contact of the sole, highest point of the hem over the foot, both edges of the foot, its heart of light, both edges of the cloth at 24 heights.
   const PLATES = { tall: {w: 941, h: 1672, top: 0.5658, low: 0.5371, horizon: 0.6196, sole: 0.7249, arch: 0.4222, foot: [0.0096, 0.7662], light: [0.3879, 0.5493], sides: [0.1828, 0.9989, 0.1785, 0.9989, 0.1743, 0.9989, 0.169, 0.9989, 0.1615, 0.9989, 0.152, 0.9989, 0.1403, 0.9989, 0.1296, 0.9989, 0.118, 0.9989, 0.1063, 0.9989, 0.0967, 0.9989, 0.0882, 0.9989, 0.0808, 0.9989, 0.0606, 0.9989, 0.0436, 0.9989, 0.0319, 0.9989, 0.0255, 0.9989, 0.0244, 0.9989, 0.0244, 0.9989, 0.0244, 0.9989, 0.0244, 0.9989, 0.0244, 0.9989, 0.0096, 0.9989, 0.0096, 0.9989]}, wide: {w: 1672, h: 941, top: 0.6121, low: 0.5611, horizon: 0.7481, sole: 0.9107, arch: 0.3486, foot: [0.3487, 0.9211], light: [0.6349, 0.5847], sides: [0.4414, 0.9994, 0.4384, 0.9994, 0.4348, 0.9994, 0.4312, 0.9994, 0.427, 0.9994, 0.4234, 0.9994, 0.4199, 0.9994, 0.4157, 0.9994, 0.4121, 0.9994, 0.4067, 0.9994, 0.4019, 0.9994, 0.3977, 0.9994, 0.3941, 0.9994, 0.3911, 0.9994, 0.3888, 0.9994, 0.3882, 0.9994, 0.3882, 0.9994, 0.3882, 0.9994, 0.3882, 0.9994, 0.3882, 0.9994, 0.3882, 0.9994, 0.378, 0.9994, 0.378, 0.9994, 0.378, 0.9994]} };
   // The way of the eye while the prayers go by (data-eye): how far to the side, how far up or down, how near. It never looks higher than he could.
@@ -103,7 +102,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   function card() {
     const g = !bare() && canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true }), d = g && g.getExtension('WEBGL_debug_renderer_info');
     if (!g || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(g.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : g.RENDERER))) return false;
-    gl = g; return true;
+    gl = g; window.scMotion?.(); return true;
   }
   // Pictures are laid on the card one by one, with a breath between them.
   const picture = src => fetch(src).then(r => (r.ok ? r.blob() : Promise.reject(Error(src)))).then(b => createImageBitmap(b, { premultiplyAlpha: 'premultiply' }));
@@ -212,8 +211,16 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   }
   const off = new AbortController(), hear = (who, what, does) => who?.addEventListener?.(what, does, { passive: true, signal: off.signal });
   const eyes = new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }, { rootMargin: '64px' }), ears = new MutationObserver(wake);
-  // Where nothing moves, his foot is the picture, not the Earth. The Earth keeps its place until that picture has come.
-  const whole = () => { const all = [...view.querySelectorAll('source[data-whole]')], next = new Image(); first.style.opacity = view.classList.contains('is-live') ? 0 : ''; next.src = all.find(s => matchMedia(s.dataset.whole).matches).srcset; next.decode().catch(() => {}).then(() => { all.forEach(s => { s.media = s.dataset.whole; }); view.classList.add('is-whole'); first.style.opacity = ''; }); };
+  // Leave the Earth in its own frame until the still arrives. After a live scene, do not show it a second time.
+  const show = () => {
+    if (!first.naturalWidth || !/angel-whole-/.test(first.currentSrc)) return;
+    view.classList.add('is-whole'); first.style.opacity = '';
+  };
+  first.addEventListener('load', show);
+  const whole = () => {
+    if (view.classList.contains('is-live')) first.style.opacity = 0;
+    view.querySelectorAll('source[data-whole]').forEach(s => { s.media = s.dataset.whole; }); show();
+  };
   // Stop: the journey is over at once, and his foot stands still where it is.
   const halt = () => { cancelAnimationFrame(raf); raf = 0; if (over) return; time = max(time, WAY_IN + 2); if (!ready || !side) return whole(); draw(); view.classList.add('is-live'); };
   function end() {
@@ -227,7 +234,7 @@ void main(){vec2 t=vec2(mix(s.x,1.-s.x,uFlip),s.y);if(uWay.w<1.)place(t);else o=
   const again = () => requestAnimationFrame(() => {
     if (!gl || over) return; if (view.clientHeight) measure(); if (sideOf() !== asked) dress().then(() => { if (still && ready) halt(); wake(); }, end); else if (still && ready) halt(); });
   hear(window, 'resize', again); const sizes = new ResizeObserver(again); sizes.observe(view); if (title) sizes.observe(title.firstElementChild);
-  eyes.observe(view); ears.observe(root, { attributeFilter: ['class'] }); if (still) whole();
+  eyes.observe(view); ears.observe(root, { attributeFilter: ['class'] }); if (bare()) end(); else if (still) { window.scMotion?.(); whole(); }
   const foot = () => { // Where his foot stands in the window.
     const f = PLATES[side], [x, y, w, h] = fit(shown), l = (f.foot[0] - x) / w, r = (f.foot[1] - x) / w, back = rtl && side === 'wide';
     return { left: (back ? 1 - r : l) * view.clientWidth, right: (back ? 1 - l : r) * view.clientWidth, top: (f.arch - y) / h * view.clientHeight, sole: (f.sole - y) / h * view.clientHeight };

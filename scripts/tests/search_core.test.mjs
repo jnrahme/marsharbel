@@ -115,3 +115,24 @@ test('a short word inside another one is no hit', () => {
   const pages = core.prepare([['/this', 'This Thistle', '', '', '', 0.5], ['/is', 'Is', '', '', '', 0.5]]);
   assert.deepEqual(core.search(pages, 'is').map(h => h.doc.url), ['/is']);
 });
+
+for (const [lang, question, place] of [
+  ['en', 'Wadi Qadisha', '/qadisha-valley'],
+  ['en', 'Wadi Kadisha', '/qadisha-valley'],
+  ['en', 'Wadi Qannoubine', '/qannoubine-monastery'],
+  ['de', 'Wadi Qannoubine', '/de/qannoubine-monastery'],
+]) test('find the place by name in ' + lang + ' for ' + question, () => {
+  const results = core.search(real(lang), question, 12).slice(0, 3).map(hit => hit.doc.url);
+  assert.ok(results.includes(place), results.join(' '));
+});
+
+test('library excerpts omit the verse and hidden finder keywords', () => {
+  const rows = JSON.parse(readFileSync(new URL('../../search-index/en.json', import.meta.url), 'utf8'));
+  const body = rows.find(row => row[0] === '/prayer-library')[4];
+  assert.ok(!body.includes('give thee peace') && !body.includes('Prayer page sick illness'));
+});
+test('the library contributes its landscape without the decorative rim', () => {
+  const images = readFileSync(new URL('../../sitemap-images.xml', import.meta.url), 'utf8');
+  assert.ok(images.includes('/valley-wide.webp'));
+  assert.ok(!images.includes('/valley-wide-rim.webp'));
+});

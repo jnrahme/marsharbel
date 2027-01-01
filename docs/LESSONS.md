@@ -681,6 +681,13 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - Rule: a new scene gets its own marked part (`room:start` to `room:end`, `paper:start` to `paper:end`) with its own colors, functions and pictures in `check_design_parity.py`, and a test that breaks each rule on purpose. Do not widen the rules of the block that happens to be nearby.
 - `!important` counted as another value and slipped through the rule about hidden links. The guard now reads values without it.
 
+## Prayer library at dusk (2026-12-29)
+
+- An automatically sized stage collapsed when it contained its own size. Give only the artwork an explicit height and size containment. Test both sides of every breakpoint with doubled text and the verse open.
+- Scrolling away after choosing a cave used to lose that visit. Keep the destination and timer independent of drawing, finish the visit on teardown and cancel it on page departure. Only a persisted pageshow is a restoration.
+- A resize can reach the drawing code before the browser selects the next picture. Decode a specific source for that request, commit the matching scene together and test a late failure after a second rotation.
+- The library also has a prayer hero. Classifying by that hero alone can preload both the room and the mountain. Check the image hints against the published pages in both clean and .html form, including a language that keeps the earlier library.
+
 ## Focus that nobody asked for (2026-12-30)
 
 - A dialog that closes gives the focus back by itself to whatever had it when it opened. The store then focused the button of an earlier sheet, although the present one had come by its address. Nobody saw it until the page began to follow the focus: in Safari it jumped several screens back. Rule: remember who opened something together with its address, use it only at that address, forget it after closing. Whoever adds a scroll to a focus tries every way in and out, also a direct link after an earlier sheet.
@@ -705,13 +712,25 @@ On a direct link to a clothing section, Chromium focused the original button whe
 ## Arabic letters that nobody sees at home (2026-12-30)
 
 - The Arabic letter files of the live site (`-v3`) are not in this repository. On every local server Arabic titles therefore stand in the letters of the computer, on the old page and on the new one alike. The prayer rooms named only Latin fonts for their titles, and 20 Arabic titles would have gone live in Times New Roman. No picture and no test showed it.
-- Rule: before you look at an Arabic page or measure it, answer `-v3` with the file `-v2`; they are the same, byte for byte (`arabicLetters` in `tests/prayer-room.spec.js`). Then ask the browser which letters it really draws (`CSS.getPlatformFontsForNode`), not which ones the stylesheet names.
+- Rule: before you look at an Arabic page or measure it, answer `-v3` with the file `-v2`; they are the same, byte for byte (`tests/helpers/arabic-letters.js`). Then ask the browser which letters it really draws (`CSS.getPlatformFontsForNode`), not which ones the stylesheet names.
 - Rule: a new `font-family` for a heading names the letters of every script that can stand there. Arabic also needs its own columns and lines (1.2 and more), and no letter spacing.
 - Rule: a column in per cent of the page is an edge that some title always hits. Where a title has only a part of the page (beside the cross, beside the one who prays), its letters give way to that part, so that the column fits whole (`--part`). Test every title in every shape of window with usual letters, with 32 points by the setting of the browser (`Page.setFontSizes`) and with a style that doubles them; the three behave differently.
 - Mistake: I took the free part of the page from single pictures (45 %, 47 %) and guarded that number in the test. With large letters on a phone on its side the monk is wider than that, and the check itself had slipped behind a `//` on its line and never ran. Rule: what a title must not touch is measured itself. The test lays the letters of every title over the outline of the one who prays and over the cross. After writing a check, run it once against the state it should refuse.
 - `document.fonts.load()` rejects when a face has only `local()` sources and the computer has none of them. GitHub's Linux has neither Times, Arial nor Geeza Pro, so five parts of the browser check failed within seconds, although the pages were right. Catch it, and try such a test at home once with a name in `local()` that nobody has.
 - A script can be lost in a low window as well: below 520 points the plain header is `static`, and the dark of the title lay over its links.
 - When `nav.js` is lost, the plain links return in the ink of a bright page. A dark opening has to give them light ink, but only where the header has no ground of its own.
+
+## The twelve caves and the well (2026-12-30)
+
+- Each painted opening belongs to the same link as its name. Hiding a link can remove both. Count all twelve names and tab stops, then tap the openings using coordinates from the photograph. Check Firefox with the phone on its side and the picture scrolled into view.
+- A frame can be correct on its own and still interrupt a gesture. Step across the entire movement, compare neighbouring frames and track the same point on the moving wrist. Start the silhouette with the hood and paint the sleeve once the underlying robe is opaque.
+- A camera can come to rest while the water still moves. Check changes in the basin after the first few seconds and again near a minute. Count draws after scrolling away.
+- Measure the first words separately from the largest image. A smaller first image can improve the latter while competition for the stylesheet delays the title.
+
+## The first frame and the saved preference (2026-12-30)
+
+- On the All Saints pages navigation can run before the translation script that provides `scMotion()`. A slow script let the sky start despite a saved stop. Wait for the preference before loading the scene and repeat the test with translation held back.
+- With a tight file limit, measure the exact gzip settings used in each test on both Node 20 and the local Node version. The larger result can come from either one.
 
 ## The first picture goes before the scene (2026-12-30)
 
@@ -720,6 +739,12 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - To see such an order at home, run the browser on the slow cores (`taskpolicy -b node ...`) and hold the page still for a second inside `getContext`.
 - A time limit in a test counts only on a real graphics card. WebKit on Linux hides that it has none, so test the order there, not the time.
 
+## 2026-12-30 — Prayer library doorways
+
+- Chromium can report a zero computed margin on a centered grid item or an absolutely positioned link. Copying that value into an inline declaration during pointer down moved the destination under the finger. Preserve automatic margins and check real clicks and taps in both old and current engines.
+- Firefox can keep the previous result of an em query when the reader enlarges the type. Observe the size of a line of text even when motion is off. Keep the rules for portrait doorways independent of CSS nesting, and give the words their own dark background where masks are unsupported.
+- A detailed landscape and its rim have to arrive together. If either fails, leave the small landscape and its matching links visible. A finished prayer can still show the painted figure when the renderer or its stylesheet is missing.
+
 ## 2026-12-28 — Gallery files and navigation
 
 - Replacing the gallery's second portrait left its removed filename in the English and Arabic source lists. Check all nine filenames against the full-size links. Scope the historical reversal to the displayed code element so it cannot rewrite the working image address.
@@ -727,6 +752,22 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - Back from a search result skipped the photo because a fresh history visit used the reload shortcut. Check the type of navigation first. A shared link can clear focus on either side of the history event. Check that closing the photo restores a visible card after the browser finishes visiting the fragment.
 - At 200% text a long caption left a two-pixel photo on a small phone. Keep room for the image and controls, allow the caption to scroll by keyboard and touch, and reset its position when the photo changes.
 - A delayed scroll to a shared photo moved the grid between pressing and releasing a different photo. Arabic also lacked fragment IDs because the sharing script returned before assigning them. Resolve gallery links as soon as the cards are ready, even without sharing labels. Hold a real pointer down across the former delay in both languages.
+
+## 2026-12-30 — Prayer library on rotation and at midnight
+
+- A canvas can keep displaying an old prayer after its images and text have gone. Hide the held frame on expiry before asking for a new draw. Stop drawing on a failed current image pair and ignore superseded requests.
+- A late Share button shifted the prayer names between press and release without the valley stylesheet. Reserve its row in the fallback from the first paint, including its margins and enlarged text.
+- A resize callback changed the layout it was observing in WebKit. Measure the photograph's offset on the next frame. Firefox can still defer inherited font changes with a 0.01 ms transition, so remove transitions on the inheritance path for reduced motion and check the first tap after enlarging the text.
+- Deferring an inline size override left the previous overlay visible for two frames. Let the stylesheet choose the layout immediately. A separate warning on upward scroll came from fitting the Novena button and the menu button independently. Measure them together on the next frame and check that both stay still.
+- Firefox can defer a long timer past midnight. Recheck the remembered prayer when the renderer stops, before restoring its still picture. Test a wall clock change without delivering the scheduled timer.
+
+## 2026-12-30 — Returning to the well
+
+- A disconnected observer survived in the page cache. After two pixels of scrolling, a new prayer could wait forever. Check whether the water is actually visible and release a waiting completion on the observer’s next visible report.
+- A delayed stylesheet can become usable shortly after Safari reports load. Check the computed layout again before giving up. A stalled download needs its own timeout that resets when another file arrives.
+- A press spanning the verse transition restored stale inline visibility. Removing the entire set of layout properties also removed the hidden announcement’s position. Restore only the original values of the properties the press changed.
+- A discarded picture request must release its claim on the requested orientation. Clearing the request lets the renderer reuse a previously loaded picture and draw again after a second turn.
+- A generic renderer name on Linux WebKit cannot establish that a graphics card is available. Run the hardware timing assertions on a machine with a verified card and keep the browser lifecycle and navigation tests independent of hardware.
 
 ## 2026-12-29 — One page for each piece of the store
 
