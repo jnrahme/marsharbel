@@ -1,13 +1,10 @@
-/* The story shelves. */
-
-/* Long words never widen the page. */
 body.is-story-shelf main :is(h1, h2, h3, h4) { overflow-wrap: anywhere; }
 body.is-story-shelf .shelf-more .promo-link > span:first-child { overflow-wrap: anywhere; }
 /* Against the pale gold of translate.js. */
 body.is-story-shelf .footer a[href="#install-app"] { color: #754719 !important; }
 body.is-story-shelf .promo-link span[aria-hidden] { flex: none; }
 
-/* Signs above and below the line need room. */
+/* High and low signs need room. */
 html:is([lang=ar], [lang=th], [lang=hi]) body.is-story-shelf { --lead: 1.3; }
 html[dir=rtl] body.is-story-shelf { --way: -1; }
 html:is([lang=ar], [lang=th], [lang=hi]) body.is-story-shelf main :is(h1, h2, .shelf-head h3, .shelf-section .promo-body h4) { line-height: 1.35; }
@@ -79,7 +76,7 @@ body.is-story-shelf .shelf-section .promo-card::after {
   content: ''; position: absolute; z-index: -1; top: calc(var(--base) - 4px); inset-inline: calc(50% - var(--cover) * .48); height: 1px; background: #12050070; box-shadow: 2px 4px 9px 5px #120500b0;
 }
 
-/* Other boards; one is a third of a pitch. */
+/* A board is a third of a pitch. */
 body.is-story-shelf .shelf-section:nth-of-type(2n) { --start: 5 / 3; }
 body.is-story-shelf .shelf-section:nth-of-type(3n) { --start: 7 / 3; }
 
@@ -113,7 +110,7 @@ body.is-story-shelf .promo-card picture[data-title]::after {
 
 body.is-story-shelf .shelf-section .promo-body { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 1rem 8px 1.4rem; gap: .35rem; text-align: center; }
 body.is-story-shelf main .shelf-section .promo-kicker { position: static; padding: 0; background: none; box-shadow: none; }
-body.is-story-shelf main :is(#_, .shelf-section) .promo-card .promo-body h4 { font-family: var(--face), Georgia, serif; font-size: min(1.45rem, var(--pitch) * .12); }
+body.is-story-shelf main :is(#_, .shelf-section) .promo-card .promo-body h4 { font-family: var(--face), Georgia, serif; font-size: clamp(min(1rem, var(--pitch) * .14), var(--pitch) * .12, 1.45rem); }
 body.is-story-shelf main :is(#_, .shelf-section) .promo-card .promo-body p { display: block; font-size: .98rem; text-wrap: balance; }
 /* The arrow follows the last word. */
 body.is-story-shelf .shelf-section .promo-card .promo-link { display: block; align-self: end; padding: .7rem 0 .3rem; line-height: 1.6; text-wrap: balance; scroll-margin-block: 5rem 20px; -webkit-tap-highlight-color: #0000; }
@@ -123,7 +120,7 @@ body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card:has(:fo
 body.is-story-shelf :is(.shelf-note, .shelf-words) { max-width: 62ch; margin: 1rem auto 0; text-align: center; text-wrap: balance; color: #554436; line-height: 1.6; }
 body.is-story-shelf .shelf-tools:has(input:not(:placeholder-shown)) ~ .shelf-words { display: none; }
 
-/* The wood goes on over every book shown. */
+/* The wood goes on. */
 body.is-story-shelf .promo-card:nth-child(5n+2 of :not([hidden])) { --at: 1; }
 body.is-story-shelf .promo-card:nth-child(5n+3 of :not([hidden])) { --at: 2; }
 body.is-story-shelf .promo-card:nth-child(5n+4 of :not([hidden])) { --at: 3; }
@@ -133,13 +130,20 @@ body.is-story-shelf .promo-card:nth-child(5n of :not([hidden])) { --at: 4; }
   body.is-story-shelf .shelf-section .promo-grid { display: flex; padding-inline: var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0; scrollbar-width: none; overscroll-behavior-x: contain; }
   body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card { flex: 0 0 var(--pitch); scroll-snap-align: center; }
 }
-/* A bar for the mouse. */
 @media (hover: hover) { body.is-story-shelf .shelf-section .promo-grid { scrollbar-width: thin; scrollbar-color: #8a5a2c #f1dcb4; } }
 @media (max-width: 700px) {
   body.is-story-shelf { --pad: calc(50vw - var(--pitch) / 2); }
   body.is-story-shelf .shelf-jump { justify-content: start; margin-inline: calc(50% - 50vw); padding-inline: 1.2rem; }
 }
-@media print { body.is-story-shelf .shelf-section { --pitch: 23vw; --flight: 0px; } body.is-story-shelf .shelf-head::after { display: none; } body.is-story-shelf .promo-card { break-inside: avoid; } body.is-story-shelf .promo-card picture::after { color: #000 !important; } }
+/* Paper. A Mac prints soft shadows as grey boxes. */
+@media print {
+  body.is-story-shelf .shelf-section { --pitch: 23vw; --flight: 0px; }
+  body.is-story-shelf .shelf-section .promo-grid { display: grid; }
+  body.is-story-shelf :is(.shelf-tools, .shelf-jump), body.is-story-shelf .shelf-head::after, body.is-story-shelf .promo-card::before, body.is-story-shelf .promo-card::after { display: none; }
+  body.is-story-shelf .promo-card { break-inside: avoid; }
+  body.is-story-shelf .promo-card img { box-shadow: 0 0 0 2px var(--gold) !important; }
+  body.is-story-shelf .promo-card picture::after { color: #000 !important; }
+}
 @media screen and (min-width: 62.56em) {
   body.is-story-shelf .shelf-section { --part: .82; --pitch: calc((min(1180px, 100vw - 2.4rem) - 30px) / var(--row, 5)); }
   body.is-story-shelf :is(#shelf-lebanon, #shelf-jesus, #shelf-modern) { --row: 4; }
@@ -154,5 +158,5 @@ body.is-story-shelf .promo-card:nth-child(5n of :not([hidden])) { --at: 4; }
   body.is-story-shelf .shelf-section .promo-grid::before, body.is-story-shelf .shelf-section .promo-grid::after { content: ''; position: absolute; z-index: 7; inset: 0 auto 0 0; width: 15px; background: linear-gradient(90deg, #ffe3b059, #0000 30% 62%, #12050099), url(/media/shelf/wall.webp) -14px 0 / 900px; box-shadow: 0 0 9px #12050099; }
   body.is-story-shelf .shelf-section .promo-grid::after { inset: 0 0 0 auto; }
 }
-/* Room for the birds and the search. */
+/* Room for birds and search. */
 @media (scripting: enabled) { body.is-story-shelf { --sc-scene: shelf; --flight: clamp(78px, min(11vw, 20vh), 128px); } body.is-story-shelf .shelf-tools[hidden] { display: flex; visibility: hidden; } }

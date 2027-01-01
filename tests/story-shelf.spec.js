@@ -290,12 +290,13 @@ test('a finger that scrolls opens nothing by itself; a finger that rests opens t
     for(const name of ['pointermove','pointercancel']) addEventListener(name,()=>{window.went??=performance.now();},{capture:true});
   });
   await record();
+  const before=await page.evaluate(()=>scrollY);
   await touch('touchStart',[{x:200,y:520}]);
   for(let i=1;i<=14;i++){await touch('touchMove',[{x:200,y:520-i*16}]);await page.waitForTimeout(16);}
   await touch('touchEnd');
   await page.waitForTimeout(300);
   const scrolled=await line();
-  expect(await page.evaluate(()=>scrollY)).toBeGreaterThan(0);
+  expect(await page.evaluate(()=>scrollY)).toBeGreaterThan(before+100);
   // On a slow computer that is sometimes longer than the rest that opens a book, and then the book may open.
   const quick=await page.evaluate(()=>window.went-window.came<90);
   expect(quick || soft).toBe(true);
@@ -429,6 +430,21 @@ test('half a painting opens for no scroll, finger, mouse or key, and the way to 
     await first(page).locator('.promo-link').click();
     await expect(page).toHaveURL(/\/joyful-annunciation$/);
   });
+});
+
+test('behind the open menu no book is prepared; when it closes, the rest is',async({page})=>{
+  // Idle moments come one after the other, far enough apart to open the menu between two of them.
+  await page.addInitScript(()=>{window.requestIdleCallback=work=>setTimeout(work,300);});
+  await open(page);
+  const ready=()=>page.locator(book).evaluateAll(all=>all.filter(e=>e.shadowRoot).length);
+  await page.evaluate(()=>document.documentElement.classList.add('sc-menu-open'));
+  const some=await ready();
+  expect(some).toBeGreaterThan(0);
+  expect(some).toBeLessThan(40);
+  await page.waitForTimeout(wait(1200));
+  expect(await ready()).toBe(some);
+  await page.evaluate(()=>document.documentElement.classList.remove('sc-menu-open'));
+  await expect.poll(ready,{timeout:wait(9000)}).toBe(40);
 });
 
 test('without the words of its stop button a shelf stands still, and moves as soon as they are there',async({page})=>{
@@ -718,13 +734,18 @@ test('a page that the browser translates stands still, every word still comes wi
   await expect(page.locator('.is-real')).toHaveCount(0);
   await swipe(page);
   await expect.poll(two).toEqual([0,1]);
-  // Nobody swipes a sheet of paper.
-  await page.emulateMedia({media:'print'});
-  await expect.poll(async()=>(await words(page)).every(v=>v===1)).toBe(true);
-  await page.emulateMedia({media:null});
   await page.evaluate(()=>{document.documentElement.lang='en';});
   await expect(page.locator('.is-real').first()).toBeAttached();
   await expect.poll(()=>angle(page.locator(book).nth(1))).toBeGreaterThan(20);
+  // Nobody swipes a sheet of paper: there every book has its words, whether the shelf moves or not.
+  for(const lang of ['en','sv']) {
+    await page.emulateMedia({media:null});
+    await page.evaluate(lang=>{document.documentElement.lang=lang;},lang);
+    await shelf(page);
+    await expect.poll(async()=>(await words(page)).every(v=>v===1)).toBe(false);
+    await page.emulateMedia({media:'print'});
+    await expect.poll(async()=>(await words(page)).every(v=>v===1),lang).toBe(true);
+  }
 });
 
 test('words wait only beside the window: not after two fingers enlarge the page, not after the phone becomes a wide window',async({page},info)=>{
@@ -757,18 +778,39 @@ test('words wait only beside the window: not after two fingers enlarge the page,
   await expect.poll(async()=>(await words(page)).every(v=>v===1)).toBe(true);
 });
 
-test('on a phone the book in the middle has its words, a neighbour gets them when it comes there',async({page},info)=>{
+test('on a phone the book in the middle has its words, a neighbour gets them when it comes there; until then a finger finds only its cover',async({page},info)=>{
   test.skip(info.project.name!=='phone','A row that is swiped');
+  // A point at the edge of the window, as high as a part of the first book: on the side of the next book (1) or of the one before (-1).
+  const point=(part,side)=>first(page).locator(part).evaluate((e,side)=>{const r=e.getBoundingClientRect();return [side*(document.dir==='rtl'?-1:1)>0?innerWidth-8:8,r.top+r.height/2];},side);
+  // To which book does this point lead? -1: to none. A point outside the window would say so too.
+  const found=async (part,side)=>page.locator(book).evaluateAll((cards,at)=>{const hit=document.elementFromPoint(...at);return hit?cards.findIndex(card=>card.contains(hit.closest('a'))):'outside';},await point(part,side));
   // Arabic and German stand still, and the window cuts the words of their neighbours just the same.
   for (const route of ['/stories','/ar/stories','/de/stories']) {
     await open(page,route);
     await shelf(page);
     const two=async()=>(await words(page)).slice(0,2);
     await expect.poll(two,route).toEqual([1,0]);
+    // The words of the next book are there for nobody yet, so the blank place beside the words of this one leads nowhere.
+    expect([await found('h4',1),await found('picture',1)],route).toEqual([-1,1]);
+    // Who comes with the keyboard has the words, and the whole card.
+    await page.locator(book).nth(1).locator('a').evaluate(e=>e.focus({preventScroll:true}));
+    await expect.poll(two,route).toEqual([1,1]);
+    expect(await found('h4',1),route).toBe(1);
+    await page.evaluate(()=>document.activeElement.blur());
     await swipe(page);
     await expect.poll(two,route).toEqual([0,1]);
+    expect([await found('h4',-1),await found('picture',-1),await found('picture',1)],route).toEqual([-1,0,2]);
     if(route!=='/stories') await expect(page.locator('.is-real')).toHaveCount(0);
   }
+  await open(page);
+  await shelf(page);
+  await expect.poll(async()=>(await words(page)).slice(0,2)).toEqual([1,0]);
+  await page.touchscreen.tap(...await point('h4',1));
+  await page.waitForTimeout(300);
+  await expect(page).toHaveURL(/\/stories$/);
+  const second=await page.locator(book).nth(1).locator('a').evaluate(e=>e.href);
+  await page.touchscreen.tap(...await point('picture',1));
+  await expect(page).toHaveURL(second);
 });
 
 test('on a wide window the links under a row of books stand on one line',async({page},info)=>{
@@ -847,7 +889,21 @@ test('the last book of a row opens as wide as the first, and its light makes no 
   // On an upright tablet and a phone held sideways the light once made the row wider, the row snapped to its new end, the book
   // turned away, its light grew shorter, and so on without end, sixty times a second.
   for (const size of [{width:820,height:1180},{width:851,height:369}]) {
+    // Also in the frame in which the window gets another size. One frame with the light of the old window was enough, and now and
+    // then Chromium kept the longer row.
+    await last.evaluate(e=>{
+      window.beyond=-Infinity; window.on=true;
+      const light=e.shadowRoot.querySelector('.spill'), pad=()=>parseFloat(getComputedStyle(e.parentNode).paddingRight);
+      (function look(){
+        if(!window.on) return;
+        window.beyond=Math.max(window.beyond,light.getBoundingClientRect().right-e.getBoundingClientRect().right-pad());
+        dispatchEvent(new Event('scroll'));
+        requestAnimationFrame(look);
+      })();
+    });
     await page.setViewportSize(size);
+    await page.waitForTimeout(wait(200));
+    expect(await page.evaluate(()=>{window.on=false;return window.beyond;}),JSON.stringify(size)).toBeLessThan(1);
     await shelf(page,last);
     await row.evaluate(e=>e.scrollTo({left:9999,behavior:'instant'}));
     await rested(page);
@@ -890,7 +946,7 @@ test('every sentence under a book is whole, no name is torn, and the arrow follo
   }
 });
 
-test('a cover is carried over only to a reader that begins with the closed book',async({page})=>{
+test('only a shelf with a reader that begins with the closed book asks the browser to carry a cover over',async({page})=>{
   // Without such a reader the browser tried it at every press and reported an error.
   const rule=()=>page.evaluate(()=>[...document.styleSheets].some(sheet=>{try{return [...sheet.cssRules].some(r=>r.cssText.startsWith('@view-transition'));}catch{return false;}}));
   let living=false;
@@ -945,9 +1001,13 @@ test('stop while open, continue, print and reopen the stopped shelf',async({page
   await page.emulateMedia({media:'print'});
   await expect.poll(()=>angle(first(page))).toBe(0);
   expect(await drawn(first(page))).toBe('none');
-  // On paper no row is swiped, no book is cut by the end of a sheet, and the shadow of the case does not cover the first row.
-  if(info.project.name==='laptop') expect(await page.locator('.promo-grid').first().evaluate(e=>[getComputedStyle(e).display,[...e.children].every(card=>card.getBoundingClientRect().right<=e.getBoundingClientRect().right+1),
+  // On paper no row is swiped, no book is cut by the end of a sheet, and the shadow of the case does not cover the first row. A sheet
+  // may be as narrow as a phone.
+  expect(await page.locator('.promo-grid').first().evaluate(e=>[getComputedStyle(e).display,[...e.children].every(card=>card.getBoundingClientRect().right<=e.getBoundingClientRect().right+1),
     getComputedStyle(e.children[0]).breakInside,getComputedStyle(e.previousElementSibling,'::after').display])).toEqual(['grid',true,'avoid','none']);
+  // No wood under the black letters, no soft shadow, which a Mac prints as a grey box, and no row of doors that the sheet cuts.
+  expect(await first(page).evaluate(e=>[getComputedStyle(e,'::before').display,getComputedStyle(e,'::after').display,getComputedStyle(document.querySelector('.shelf-jump')).display,
+    getComputedStyle(e.querySelector('img')).boxShadow.match(/-?[\d.]+px/g).join(' ')])).toEqual(['none','none','none','0px 0px 0px 2px']);
 });
 
 // Chromium reports no change of a medium that a frame has just read, and a book that moves asks in every frame. So the medium
@@ -996,12 +1056,13 @@ test('the shelf is complete while its script is delayed or refused, and nothing 
   await expect(page.locator('#story-next')).toBeVisible();
 });
 
-for (const [route,width,height] of [['/ar/stories',320,568],['/de/stories',320,568],['/de/stories',844,390],['/stories',820,1180],['/ru/stories',1366,768],['/stories',1920,1080]]) {
+for (const [route,width,height] of [['/ar/stories',320,568],['/de/stories',320,568],['/de/stories',844,390],['/stories',820,1180],['/stories',1024,768],['/ru/stories',1366,768],['/stories',1920,1080]]) {
   test(`the case, its books and links stay in bounds at 100 and 200 percent on ${route}, ${width} px`,async({page},info)=>{
     test.skip(info.project.name!=='laptop','Explicit window');
     await page.setViewportSize({width,height});
     await named(page);
     await open(page,route);
+    const titles=[];
     for(const size of [16,32]){
       await page.evaluate(px=>document.documentElement.style.fontSize=px+'px',size);
       await shelf(page);
@@ -1029,7 +1090,10 @@ for (const [route,width,height] of [['/ar/stories',320,568],['/de/stories',320,5
         }
         return cut;
       })),`${size} px`).toEqual([]);
+      titles.push(await page.locator(book+' h4').evaluateAll(all=>all.map(e=>parseFloat(getComputedStyle(e).fontSize))));
     }
+    // The titles grow with the letters, also in narrow columns, where a longer word would be torn.
+    expect(Math.min(...titles[1].map((px,i)=>px/titles[0][i]))).toBeGreaterThan(1.1);
   });
 }
 
@@ -1051,6 +1115,8 @@ for (const mode of ['forced','reduced','saveData','no WebGL2','no graphics card'
       await page.waitForTimeout(250);
       expect(await drawn(card)).toBe('none');
       await expect(page.locator('.is-real')).toHaveCount(0);
+      // Nothing can move: a button for it would only change the other pages.
+      await expect(page.locator('.sc-motion').filter({visible:true})).toHaveCount(0);
       await expect(card.locator('img')).toHaveCSS('object-fit','contain');
       await expect(card.locator('a')).toBeVisible();
       if(mode!=='forced') expect(await card.locator('picture').evaluate(e=>[getComputedStyle(e).backgroundImage.includes('linen'),getComputedStyle(e,'::after').content.startsWith('"The Annunciation"')])).toEqual([true,true]);
