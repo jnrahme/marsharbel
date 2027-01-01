@@ -1047,6 +1047,27 @@ class MaroniteBishopsTests(unittest.TestCase):
                 self.assertNotIn(banned,text)
 
 
+class EnglishPassageTests(unittest.TestCase):
+    """News that waits for its Arabic words stands on the Arabic page in English, and the page says so to a screen reader."""
+    def test_every_english_sentence_of_the_arabic_catalog_is_marked(self):
+        from bs4 import BeautifulSoup
+        copy = json.loads((ROOT/'locales/ar/news-master-copy.json').read_text())
+        english = {text[1:text.index('\u2069')] for text in copy.values() if text.startswith('\u2066')}
+        html = (ROOT/'ar/news.html').read_text()
+        marked = BeautifulSoup(html, 'html.parser').main.select('span[lang="en"][dir="ltr"]')
+        self.assertEqual({node.get_text() for node in marked}, english)
+        self.assertNotIn('\u2066', html)
+
+    def test_a_passage_that_cannot_be_marked_stops_the_build(self):
+        from i18n.english_passages import FAMILY, mark
+        page = '<p>\u2066\u2068Two words\u2069, one line.\u2069 \u0646\u0635</p>'
+        self.assertEqual(mark(FAMILY, page), '<p><span lang="en" dir="ltr">Two words, one line.</span> \u0646\u0635</p>')
+        self.assertIs(mark('music-master', page), page)
+        for broken in ('<p>\u0646\u0635 \u2066Words\u2069</p>', '<p>\u2066Words</p>', '<p title="\u2066Words\u2069"></p>'):
+            with self.subTest(page=broken), self.assertRaises(ValueError):
+                mark(FAMILY, broken)
+
+
 class AnnayaPopeSquareTests(unittest.TestCase):
     def test_archive_row_in_en_and_ar_is_text_only_and_attributed(self):
         from bs4 import BeautifulSoup

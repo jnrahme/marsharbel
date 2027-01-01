@@ -125,7 +125,7 @@ class ArabicPages(unittest.TestCase):
         english = cards((ROOT / 'prayer-library.html').read_text())
         self.assertLess(set(arabic.CARDS), set(english))
         self.assertEqual(cards(self.page), [card for card in english if card not in arabic.CARDS])
-        for gone in ('class="scripture-quote"', 'دواي', *arabic.CARDS):
+        for gone in ('class="scripture-quote"', 'دواي', arabic.POINTER, *arabic.CARDS):
             self.assertNotIn(gone, self.page)
         self.assertLessEqual(set(re.findall(r'href="#([^"]+)"', self.page)), set(re.findall(r'\bid="([^"]+)"', self.page)))
 
