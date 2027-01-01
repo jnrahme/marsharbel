@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "2fe321cbf282362223918ac884aa870b6f4c28b0590151726585c30879747df3",
- "sourceRevision": "aa6f3a384",
+ "masterSha256": "9d0f05ad9f5a61f23827c55d01dc425ffb863a78b12fce3ff9c8fef8a0fb4c94",
+ "sourceRevision": "118f9f34e",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -14,7 +14,7 @@
   {
    "key": "saintDay.metadata.description-the-saint-of-the-day-archive-each-day-s-saint-or",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(11)",
-   "source": "The Saint of the Day archive: each day's saint or commemoration from the Maronite calendar, with the Gospel reading, a short story and dated sources.",
+   "source": "The Saint of the Day archive: each day's saint or commemoration from the Maronite calendar, with a short story and dated sources.",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -28,7 +28,7 @@
   {
    "key": "saintDay.metadata.og-description-the-saint-of-the-day-archive-each-day-s-saint",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(16)",
-   "source": "The Saint of the Day archive: each day's saint or commemoration from the Maronite calendar, with the Gospel reading, a short story and dated sources.",
+   "source": "The Saint of the Day archive: each day's saint or commemoration from the Maronite calendar, with a short story and dated sources.",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -42,7 +42,7 @@
   {
    "key": "saintDay.metadata.twitter-description-the-saint-of-the-day-archive-each-day-s",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(21)",
-   "source": "The Saint of the Day archive: each day's saint or commemoration from the Maronite calendar, with the Gospel reading, a short story and dated sources.",
+   "source": "The Saint of the Day archive: each day's saint or commemoration from the Maronite calendar, with a short story and dated sources.",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -441,7 +441,7 @@
   {
    "key": "saintDay.saint-of-the-day.each-day-s-saint-or-commemoration-with-its-reading-and-sourc",
    "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
-   "source": "Each day's saint or commemoration, with its reading and sources.",
+   "source": "Each day's saint or commemoration, with its sources.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -455,7 +455,7 @@
   {
    "key": "saintDay.this-week-s-saints.the-same-dated-cards-shown-on-the-homepage-kept-here-as-an-a",
    "selector": "#main-content > section:nth-of-type(2) > p:nth-of-type(1)",
-   "source": "The same dated cards shown on the homepage, kept here as an archive. Dates follow the 2026 Maronite calendar; each entry links its Gospel reading and lists its sources.",
+   "source": "The same dated cards shown on the homepage, kept here as an archive. Dates follow the Maronite calendar; each entry lists its sources.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -8659,7 +8659,7 @@
   {
    "key": "saintDay.editorial-standard.every-entry-names-its-calendar-and-links-the-sources-behind",
    "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1)",
-   "source": "Every entry names its calendar and links the sources behind it, including the Gospel reading. Where traditions differ on a saint's title or dates, the card says so instead of choosing silently. If a source corrects or withdraws an account, this page is updated to match.",
+   "source": "Every entry names its calendar and links the sources behind it. Where traditions differ on a saint's title or dates, the card says so instead of choosing silently. If a source corrects or withdraws an account, this page is updated to match.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -8673,11 +8673,11 @@
  ],
  "messages": {
   "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources": "Saint of the Day Archive | Daily Saints, Readings & Sources",
-  "saintDay.metadata.description-the-saint-of-the-day-archive-each-day-s-saint-or": "The Saint of the Day archive: each day's saint or commemoration from the Maronite calendar, with the Gospel reading, a short story and dated sources.",
+  "saintDay.metadata.description-the-saint-of-the-day-archive-each-day-s-saint-or": "The Saint of the Day archive: each day's saint or commemoration from the Maronite calendar, with a short story and dated sources.",
   "saintDay.metadata.og-title-saint-of-the-day-archive-daily-saints-readings-sour": "Saint of the Day Archive | Daily Saints, Readings & Sources",
-  "saintDay.metadata.og-description-the-saint-of-the-day-archive-each-day-s-saint": "The Saint of the Day archive: each day's saint or commemoration from the Maronite calendar, with the Gospel reading, a short story and dated sources.",
+  "saintDay.metadata.og-description-the-saint-of-the-day-archive-each-day-s-saint": "The Saint of the Day archive: each day's saint or commemoration from the Maronite calendar, with a short story and dated sources.",
   "saintDay.metadata.twitter-title-saint-of-the-day-archive-daily-saints-readings": "Saint of the Day Archive | Daily Saints, Readings & Sources",
-  "saintDay.metadata.twitter-description-the-saint-of-the-day-archive-each-day-s": "The Saint of the Day archive: each day's saint or commemoration from the Maronite calendar, with the Gospel reading, a short story and dated sources.",
+  "saintDay.metadata.twitter-description-the-saint-of-the-day-archive-each-day-s": "The Saint of the Day archive: each day's saint or commemoration from the Maronite calendar, with a short story and dated sources.",
   "saintDay.body.skip-to-main-content": "Skip to main content",
   "saintDay.header.text": "✦",
   "saintDay.header.saint-charbel": "Saint Charbel",
@@ -8732,9 +8732,9 @@
   "saintDay.header.gallery": "Gallery",
   "saintDay.body.daily-saint": "Daily Saint",
   "saintDay.saint-of-the-day.saint-of-the-day": "Saint of the Day",
-  "saintDay.saint-of-the-day.each-day-s-saint-or-commemoration-with-its-reading-and-sourc": "Each day's saint or commemoration, with its reading and sources.",
+  "saintDay.saint-of-the-day.each-day-s-saint-or-commemoration-with-its-reading-and-sourc": "Each day's saint or commemoration, with its sources.",
   "saintDay.this-week-s-saints.this-week-s-saints": "This week's saints",
-  "saintDay.this-week-s-saints.the-same-dated-cards-shown-on-the-homepage-kept-here-as-an-a": "The same dated cards shown on the homepage, kept here as an archive. Dates follow the 2026 Maronite calendar; each entry links its Gospel reading and lists its sources.",
+  "saintDay.this-week-s-saints.the-same-dated-cards-shown-on-the-homepage-kept-here-as-an-a": "The same dated cards shown on the homepage, kept here as an archive. Dates follow the Maronite calendar; each entry lists its sources.",
   "saintDay.this-week-s-saints.17-11-2026": "17.11.2026",
   "saintDay.this-week-s-saints.maronite-calendar": "Maronite calendar",
   "saintDay.this-week-s-saints.saint-gregory-the-wonderworker": "Saint Gregory the Wonderworker",
@@ -8761,7 +8761,7 @@
   "saintDay.this-week-s-saints.on-november-22-2026-the-maronite-calendar-celebrates-the-ann": "On November 22, 2026, the Maronite calendar celebrates the Announcement to the Virgin Mary and remembers Saints Joachim and Anne, Mary's parents. In Luke's Gospel, the angel Gabriel tells Mary that she will bear Jesus, the Son of God. Mary asks how this will happen, hears that the Holy Spirit will come upon her, and freely accepts God's word. The names Joachim and Anne come from Christian tradition, not from the canonical Gospels.",
   "saintDay.this-week-s-saints.read-the-gospel-account-of-the-announcement-to-mary": "Read the Gospel account of the Announcement to Mary",
   "saintDay.editorial-standard.editorial-standard": "Editorial Standard",
-  "saintDay.editorial-standard.every-entry-names-its-calendar-and-links-the-sources-behind": "Every entry names its calendar and links the sources behind it, including the Gospel reading. Where traditions differ on a saint's title or dates, the card says so instead of choosing silently. If a source corrects or withdraws an account, this page is updated to match.",
+  "saintDay.editorial-standard.every-entry-names-its-calendar-and-links-the-sources-behind": "Every entry names its calendar and links the sources behind it. Where traditions differ on a saint's title or dates, the card says so instead of choosing silently. If a source corrects or withdraws an account, this page is updated to match.",
   "saintDay.footer.last-updated-november-19-2026-built-for-marsharbel-com-autho": "Last updated: November 19, 2026. Built for marsharbel.com. Author: Please pray for the person who made this website.",
   "saintDay.header.saints-2": "Saints",
   "saintDay.archive.2026-11-23.date": "23.11.2026",

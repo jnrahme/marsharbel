@@ -127,6 +127,12 @@ class ArchiveHistory(unittest.TestCase):
    for day in dates:
     name=page.select_one(f'#saint-day-{day} > .news-lead-kicker > .news-meta')
     self.assertEqual([a['href'] for a in name.select('a') if a.get_text(strip=True)==name.get_text(strip=True)!=''],[[url for start,url in calendars if start<=day][-1]],(lang,day))
+ def test_the_page_promises_only_what_every_card_has(self):
+  # One card in four leads to a Gospel, the others to the life of the saint. And the days follow the calendars of two years.
+  words=('.metadata.description-','.this-week-s-saints.the-same-dated-cards-','.editorial-standard.every-entry-')
+  for lang in json.loads((ROOT/'locales/registry.json').read_text())['homePublicationLocales']:
+   copy_=json.loads((ROOT/f'locales/{lang}/saint-of-the-day-master-copy.json').read_text());lines=[v for k,v in copy_.items() if any(w in k for w in words)]
+   self.assertEqual(len(lines),3,lang);self.assertNotRegex(' '.join(lines),r'20\d\d|Gospel',lang)
  def test_catalog_key_coverage(self):
   base=json.loads((ROOT/'locales/en/saint-of-the-day-master-copy.json').read_text())
   for l in ['ar','de','es','fr','hi','it','pl','pt','ru','th','zh-Hans']:self.assertEqual(set(base),set(json.loads((ROOT/f'locales/{l}/saint-of-the-day-master-copy.json').read_text())))
