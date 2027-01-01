@@ -26,7 +26,7 @@ const dirs = fs.readdirSync(R('content/books')).filter(d => fs.existsSync(R('con
 const byId = {};
 for (const d of dirs) { const b = jread(`content/books/${d}/book.json`); byId[b.id] = { b, t: jread(`content/books/${d}/en.json`) }; }
 const shelves = jread('content/shelves.json').shelves;
-const bindings = jread('content/covers.json').covers;
+const { covers: bindings, pieces } = jread('content/covers.json');
 const total = shelves.reduce((n, s) => n + s.books.length, 0);
 if (total >= WORDS.length) throw new Error('extend WORDS');
 
@@ -62,9 +62,16 @@ function card(id) {
         </article>`;
 }
 const jump = `      <nav class="shelf-jump" aria-label="Storybook sections">\n${shelves.map(s => `        <a href="#shelf-${s.id}">${esc(s.title)} <span class="shelf-n">${s.books.length}</span></a>`).join('\n')}\n      </nav>`;
+// What stands on top of a case: its still picture. /shelf-pieces.js puts the living one in its place (scripts/i18n/stories_shelf.py does the same).
+const piece = shelf => {
+  const name = pieces[shelf], picture = `/media/shelf/pieces/${name}`;
+  if (!name) throw new Error(`content/covers.json: "pieces" needs what stands on the shelf "${shelf}"`);
+  for (const end of ['.bin', '.webp', '-n.webp', '-720.webp', '-1080.webp']) if (!fs.existsSync(R(picture.slice(1) + end))) throw new Error(`${shelf}: ${picture}${end} is missing`);
+  return `        <div class="shelf-piece" data-piece="${name}" aria-hidden="true"><img src="${picture}-720.webp" srcset="${picture}-720.webp 720w, ${picture}-1080.webp 1080w" sizes="(max-width: 62.5em) 360px, 440px" width="720" height="450" alt="" loading="lazy" decoding="async" /></div>\n`;
+};
 // The name stands on the wood above the books, the sentence for grown-ups below them.
-const sections = shelves.map(s => `      <section class="shelf-section" id="shelf-${s.id}" aria-labelledby="shelf-${s.id}-h">
-        <div class="shelf-head"><h3 id="shelf-${s.id}-h">${esc(s.title)}</h3></div>
+const sections = shelves.map((s, i) => `      <section class="shelf-section" id="shelf-${s.id}" aria-labelledby="shelf-${s.id}-h">
+${i ? piece(s.id) : ''}        <div class="shelf-head"><h3 id="shelf-${s.id}-h">${esc(s.title)}</h3></div>
         <div class="grid-2 promo-grid">
 ${s.books.map(card).join('\n')}
         </div>

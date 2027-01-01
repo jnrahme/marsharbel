@@ -1,0 +1,25 @@
+/* The top of a case, seen from a little above, and what stands in the middle of it. The wood is as deep as the pictures show it. */
+body.is-story-shelf { --piece: min(100vw, 360px); }
+body.is-story-shelf :is(.shelf-head, .shelf-section:first-of-type)::before {
+  content: ''; position: absolute; inset: auto 0 100%; height: calc(var(--piece) * 26 / 360); pointer-events: none;
+  background: linear-gradient(#2a120073, #0000 40%, #ffe6b01f 88%, #fff0cc80), url(/media/shelf/board.webp) 0 0 / 1200px 90px #a9713a;
+}
+/* On the first case the cranes land. Their canvas lies over the wood and under the buttons. */
+body.is-story-shelf .shelf-section:first-of-type .shelf-head::before { content: none; }
+body.is-story-shelf .shelf-section:first-of-type::before { z-index: -1; }
+body.is-story-shelf .shelf-piece { position: relative; z-index: 3; width: var(--piece); aspect-ratio: 8 / 5; margin: 0 calc(50% - var(--piece) / 2); }
+body.is-story-shelf .shelf-piece > :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; }
+body.is-story-shelf .shelf-section:has(.shelf-piece) { margin-top: 1.4rem; }
+/* In a low window a link to a shelf leads to its name and its books, not to what stands above them. */
+@media (max-height: 35em) { body.is-story-shelf :is(#_#_#_, .shelf-section):has(> .shelf-piece):not(.shelf-tools:has(input:not(:placeholder-shown)) ~ *) { scroll-margin-top: calc(1.25rem - var(--piece) * 5 / 8); } }
+/* Who searches wants the books close together. */
+body.is-story-shelf .shelf-tools:has(input:not(:placeholder-shown)) ~ .shelf-section .shelf-piece { display: none; }
+@media screen and (max-width: 62.5em) { body.is-story-shelf .shelf-section:first-of-type::before { inset-inline: calc(50% - 50vw); } }
+@media screen and (min-width: 62.56em) {
+  body.is-story-shelf { --piece: 440px; }
+  body.is-story-shelf .shelf-section:first-of-type::before { inset-inline: -9px; }
+  body.is-story-shelf :is(.shelf-head, .shelf-section:first-of-type)::before { clip-path: polygon(34px 0, calc(100% - 34px) 0, 100% 100%, 0 100%); }
+  body.is-story-shelf .shelf-piece { margin-inline: 5% auto; }
+  body.is-story-shelf .shelf-section:nth-of-type(2n + 1) .shelf-piece { margin-inline: auto 5%; }
+}
+@media print { body.is-story-shelf :is(.shelf-head, .shelf-section)::before, body.is-story-shelf .shelf-piece { display: none; } }

@@ -227,12 +227,28 @@ def _card_html(book, title, summary, listen, rtl, first, lang, root):
     )
 
 
-def _section_html(name, heading, cards):
+def _piece_html(root, pieces, shelf):
+    """What stands on top of a case: its still picture. /shelf-pieces.js puts the living one in its place."""
+    name = pieces.get(shelf)
+    if not name:
+        raise ValueError(f'content/covers.json: "pieces" needs what stands on the shelf "{shelf}"')
+    picture = f'/media/shelf/pieces/{name}'
+    for end in ('.bin', '.webp', '-n.webp', '-720.webp', '-1080.webp'):
+        if not (root / (picture[1:] + end)).is_file():
+            raise ValueError(f'{shelf}: {picture}{end} is missing')
+    return (
+        f'<div class="shelf-piece" data-piece="{name}" aria-hidden="true"><img src="{picture}-720.webp" srcset="{picture}-720.webp 720w, {picture}-1080.webp 1080w" '
+        'sizes="(max-width: 62.5em) 360px, 440px" width="720" height="450" alt="" loading="lazy" decoding="async" /></div>\n'
+    )
+
+
+def _section_html(name, heading, cards, piece=''):
     kind = 'shelf-section shelf-set' if name in SETS else 'shelf-section'
     title, dash, days = heading.partition(' \u2014 ')  # "Joyful Mysteries - Monday and Saturday": the days get a line of their own.
     days = f'<span class="shelf-days"><span class="shelf-said">{dash}</span>{escape(days)}</span>' if days else ''
     return (
         f'<section class="{kind}" id="shelf-{name}">\n'
+        + piece +
         f'<div class="shelf-head"><h3>{escape(title)}{days}</h3></div>\n'
         '<div class="grid-2 promo-grid">\n' + '\n'.join(cards) + '\n</div>\n</section>'
     )
@@ -280,7 +296,9 @@ def render_locale(root, registry, lang, rendered=None):
     if set(cards) - {SAINTS}:
         rosary = read_json(root / f'locales/{lang}/pages.json')['rosary']['sections']
         headings.update({name: rosary[name]['title'] for name in SETS})
-    sections = [_section_html(name, headings[name], cards[name]) for name in (*SETS, SAINTS) if name in cards]
+    pieces = read_json(root / 'content/covers.json')['pieces']
+    # The cranes land on the first case. Nothing else stands there.
+    sections = [_section_html(name, headings[name], cards[name], _piece_html(root, pieces, name) if at else '') for at, name in enumerate(name for name in (*SETS, SAINTS) if name in cards)]
     title = heading + ' | ' + brand
     description = _description(f'{heading} \u00b7 {families}', titles)
     canonical = site + route
@@ -336,6 +354,7 @@ def render_locale(root, registry, lang, rendered=None):
         + '<link href="/styles.css?v=20260922-1" rel="stylesheet"/>\n'
         + '<link href="/storybook-joy.css" rel="stylesheet"/>\n'
         + '<link href="/stories-shelf.css" rel="stylesheet"/>\n'
+        + '<link href="/shelf-pieces.css" rel="stylesheet"/>\n'
         + '<!-- hreflang:begin -->\n' + alternates + '\n<!-- hreflang:end -->\n'
         + og_tags + '\n'
         + (runtime.group(0) + '\n' if runtime else '')
