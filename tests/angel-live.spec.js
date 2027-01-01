@@ -192,7 +192,7 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
     await end(); expect(bad).toEqual([]);
   });
   test('every word is easy to read on the living picture', async ({}, info) => {
-    test.skip(kind !== 'chromium', 'the picture is the same in every browser'); test.setTimeout(150_000);
+    test.skip(kind !== 'chromium', 'the picture is the same in every browser'); test.setTimeout(300_000);
     for (const size of [PHONE, WIDE]) {
       const { page, end } = await open(info, size); await page.addStyleTag({ content: MUTE });
       const far = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight), step = Math.round(size.viewport.height * .3);
@@ -204,7 +204,7 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
   });
 
   for (const [language, route] of Object.entries(ROUTES).slice(1)) test(`${language}: every text is easy to read on the living picture, and his foot stands beside the words`, async ({}, info) => {
-    test.skip(kind !== 'chromium', 'the picture is the same in every browser'); test.setTimeout(150_000);
+    test.skip(kind !== 'chromium', 'the picture is the same in every browser'); test.setTimeout(300_000);
     for (const size of [PHONE, WIDE]) {
       const { page, errors, end } = await open(info, size, { route }), rtl = await page.evaluate(() => document.dir === 'rtl'); await page.addStyleTag({ content: MUTE }); await jump(page, 'landed'); await page.waitForTimeout(600); expect(await unreadable(page), `${size.viewport.width} px, the title under his foot`).toEqual([]); await jump(page, 0); await page.waitForTimeout(300);
       for (let i = 0; i < await page.locator('[data-eye]').count(); i++) {

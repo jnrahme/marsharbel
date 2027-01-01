@@ -301,24 +301,25 @@
       const sight = (list,view) => list.filter(f => f.b+view > 0 && f.t+view < h);
 
       function plan(room,big) {
-        const wait = !big && shown(room) < 9, view = !wait || room === beside ? top : Math.min(base,(head+foot)/2-room.y), light = room === sky && ring.r, sun = light && !big && !great.way && flown%3 > 1;
+        const wait = !big && shown(room) < 9, view = !wait || room === beside ? top : Math.min(base,(head+foot)/2-room.y), light = room === sky && ring.r, any = flown > 1 && !alive, sun = light && !big && !great.way && !any && flown%3 > 1; // Into an empty sky from any side.
         const over = Math.max(head-top,...words.map(f => f.b).filter(b => w < 821 && b < ring.sun)); // what stands above the light
         const high = w < 821 ? (ring.cy+1.08*ring.r-61-over)/.46 : 999, tight = high < 150; // Little sky above the medal: the way leads past the pendant.
         const wide = big ? grand*(tight ? Math.min(.31*w,.95*room.h) : Math.min(slim ? between(120,148,.35*w) : between(140,188,.92*ring.r),high)) : Math.min(w < 821 ? between(84,175,.27*w) : between(150,195,.2*h),(light ? .9 : .8)*room.h);
-        job = { room,big,wait,tight,over,view,light,sun,full:wide,lag:room === beside ? -1/wide : (light ? .25 : .06)/wide,start:big ? Math.max(due,clock+.3) : wait ? 0 : Math.max(next,clock+(flown ? .55 : .2)),tries:0,most:big ? 600 : wait ? 200 : 400,
+        job = { room,big,wait,tight,over,view,light,any,sun,full:wide,lag:room === beside ? -1/wide : (light ? .25 : .06)/wide,start:big ? Math.max(due,clock+.3) : wait ? 0 : Math.max(next,clock+(flown ? .55 : .2)),tries:0,most:big ? 600 : wait ? 200 : 400,
           // In the opening: one beside the words, one on the other side, one out of the light within the loop.
           heart:big && tight ? [ring.cx-.27*ring.dir*w,room.y,.2*w,.5*room.h] : big ? [ring.cx-.15*ring.dir*ring.r,Math.max(ring.sun,over+.52*wide),.5*ring.r,.7*ring.r] : light ? [ring.cx,ring.sun,...sun ? [1.4*ring.r,1.4*ring.r] : [1.7*low,1.5*low]] : [room.x,room.y-(room === beside && view),room.w,room.h],
-          list:sight(pages,view) };
+          // A page that only looks in at the lower edge is no wall: a dove may rise from behind it. Words always are one.
+          list:sight(pages,view).filter(f => words.includes(f) || f.t+view < foot-48) };
       }
       // Fresh starts, then the best is polished. What counts are seconds of a large dove near the light. A way that
       // touches anything is never flown.
       function look() {
-        const { big,view,full,heart,light,sun,wait,list,tight,over } = job, tiny = .1*full, n = job.tries < job.most-150 ? job.tries%100 : 99;
+        const { big,view,full,heart,light,any,sun,wait,list,tight,over } = job, tiny = .1*full, n = job.tries < job.most-150 ? job.tries%100 : 99;
         if (!n) job.best = 0;
         if (job.tries++ === job.most-150) job.best = job.prize;
         const u = n < 30 ? Array.from({ length:10 },random) : job.best.map(v => random() < .5 ? v : between(0,.999,v+(n < 70 ? .3 : .09)*(random()-.5)));
         const s = big ? full*(.95+.05*u[0]) : full*(.64+.36*u[0])*(lost%2 ? .8 : 1), way = { from:view,lag:0 };
-        const place = () => [heart[0]+ring.dir*(light && !sun && !big ? ((flown+tight)%2*2-1)*u[1]*.5 : u[1]-.5)*heart[2],heart[1]+(u[2]-.5)*heart[3]];
+        const place = () => [heart[0]+ring.dir*(light && !any && !sun && !big ? ((flown+tight)%2*2-1)*u[1]*.5 : u[1]-.5)*heart[2],heart[1]+(u[2]-.5)*heart[3]];
         let middle = place(), worth = 0, wrong = 0, long = 0, stay = 0, seen = 0, cut = 0, enter, old, from;
         for (let i = 0; n < 30 && i < 9 && air(...middle,s,list,view,big) < 0; i++) { u[1] = random(); u[2] = random(); middle = place(); }
         // Over an edge, or far away in the light.

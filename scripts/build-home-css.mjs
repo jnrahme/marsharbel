@@ -4,6 +4,12 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
+// Another version of these two leaves other rules out: an older one dropped the focus rings of the homepage.
+const { devDependencies } = JSON.parse(await readFile('package.json', 'utf8'));
+for (const name of ['purgecss', 'esbuild']) {
+  const { version } = JSON.parse(await readFile(`node_modules/${name}/package.json`, 'utf8'));
+  if (version !== devDependencies[name]) throw new Error(`${name} ${version} is installed here, package.json asks for ${devDependencies[name]}. Run npm ci first.`);
+}
 const [result] = await new PurgeCSS().purge({
   content: ['index.html', 'app.js', 'nav.js', 'translate.js', 'global-audio-player.js'],
   css: ['styles.css'],
