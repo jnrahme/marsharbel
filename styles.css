@@ -5322,9 +5322,9 @@ body.layout-open > main.site-shell > .home-ways { --w: min(90vw, 27rem); --h: mi
 [dir="rtl"] :is(.way-back, #_#_#_) { padding: .2rem var(--thin) .2rem var(--wide); }
 [dir="rtl"] .way-back::after { border-width: 0 2px 2px 0; transform: rotate(-45deg); }
 .way-back:focus-visible { outline: 3px solid #705427; outline-offset: 3px; }
-/* On a phone it lies as near to the upper edge of the card as to its side, and the card ends soon after the last button: the prayer stays as near as it was. */
+/* On a phone the words follow close below it, and the card ends soon after the last button: the prayer stays as near as it was. Its upper edge keeps the place of the first words, below the lamp. */
 @media (width < 37.5em) {
-  :is(.way-back, #_#_#_) { margin-block: -.5rem .75rem; }
+  :is(.way-back, #_#_#_) { margin-block: 0 .5rem; }
   .hero:has(> .way-back) > :is(.share-bar, #_#_#_) { margin-block-end: 0; }
 }
 }

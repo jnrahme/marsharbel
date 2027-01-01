@@ -564,12 +564,14 @@ test('with less motion his foot stands still, also when that is asked for midway
 test('without a card, with Save-Data, with forced colours and after a lost card the still picture stays, and no word moves', async ({ browser }, info) => {
   test.setTimeout(wait(180_000));
   const { viewport, deviceScaleFactor, isMobile, hasTouch, userAgent, baseURL } = info.project.use, places = [];
-  for (const kind of ['none', 'save', 'forced', 'card', 'lost', 'save later', 'forced later', 'no styles for the scene', 'no picture of the robe']) await test.step(kind, async () => {
-    const context = await browser.newContext({ viewport, deviceScaleFactor, isMobile, hasTouch, userAgent, baseURL: baseURL || process.env.BASE_URL, serviceWorkers: 'block' }), page = await context.newPage();
+  for (const kind of ['none', 'save', 'forced', 'card', 'lost', 'save later', 'forced later', 'forced later, heard last', 'no styles for the scene', 'no picture of the robe']) await test.step(kind, async () => {
+    const context = await browser.newContext({ viewport, deviceScaleFactor, isMobile, hasTouch, userAgent, baseURL: baseURL || process.env.BASE_URL, serviceWorkers: 'block' }), page = await context.newPage(), forcedLater = kind.startsWith('forced later');
     await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
     if (kind !== 'none') await paper(page);
     await page.addInitScript(save => { const net = new EventTarget(); net.saveData = save; Object.defineProperty(navigator, 'connection', { configurable: true, value: net }); }, kind === 'save');
     if (kind === 'forced') await page.emulateMedia({ forcedColors: 'active' });
+    // The stylesheet closes the way, and on a busy computer the browser tells of the shorter page before it tells why. Here always: the oldest listener hears first.
+    if (kind === 'forced later, heard last') await page.addInitScript(() => matchMedia('(forced-colors: active)').addEventListener('change', () => { document.body.offsetHeight; dispatchEvent(new Event('scroll')); }));
     if (kind === 'no picture of the robe') await page.route('**/angel-*-robe.webp', r => r.abort());
     if (kind === 'no styles for the scene') await page.route('**/angel-scene.css*', r => r.abort());
     await page.goto(ROUTE);
@@ -577,15 +579,15 @@ test('without a card, with Save-Data, with forced colours and after a lost card 
       await expect(view(page)).not.toHaveClass(/is-live/); await expect.poll(() => shown(page), { timeout: wait(8000) }).toEqual([expect.stringMatching(/^angel-whole-/), true]);
       if (over && kind !== 'none') { await expect.poll(async () => (await state(page)).over).toBe(true); expect(await pictures(page)).toBe(0); }
     };
-    if (['card', 'lost', 'save later', 'forced later'].includes(kind)) { await live(page); if (kind !== 'card') { const far = await way(page); expect(far).toBeGreaterThan(1000); await jump(page, far + 700); await expect(page.locator('.angel'), 'the page has seen the jump').toHaveClass(/is-there/); await page.waitForTimeout(wait(200)); } } else { await expect.poll(async () => (await shown(page))[0], { timeout: wait(8000) }).toMatch(/^angel-whole-/); await page.waitForTimeout(wait(400)); await stays(); }
+    if (['card', 'lost', 'save later'].includes(kind) || forcedLater) { await live(page); if (kind !== 'card') { const far = await way(page); expect(far).toBeGreaterThan(1000); await jump(page, far + 700); await expect(page.locator('.angel'), 'the page has seen the jump').toHaveClass(/is-there/); await page.waitForTimeout(wait(200)); } } else { await expect.poll(async () => (await shown(page))[0], { timeout: wait(8000) }).toMatch(/^angel-whole-/); await page.waitForTimeout(wait(400)); await stays(); }
     if (kind === 'lost') await page.evaluate(() => document.querySelector('.angel-view canvas').dispatchEvent(new Event('webglcontextlost')));
     if (kind === 'save later') await page.evaluate(() => { navigator.connection.saveData = true; navigator.connection.dispatchEvent(new Event('change')); });
-    if (kind === 'forced later') await page.emulateMedia({ forcedColors: 'active' });
-    if (['lost', 'save later', 'forced later'].includes(kind)) {
+    if (forcedLater) await page.emulateMedia({ forcedColors: 'active' });
+    if (['lost', 'save later'].includes(kind) || forcedLater) {
       await stays(); expect(await page.evaluate(() => scrollY), `${kind}: the words stay before the reader`).toBeCloseTo(700, -1); const c = await page.evaluate(() => card); expect(c.lost, 'the card is given back').toBe(1); expect(c.deleted, 'every picture on the card is given back').toBe(c.made);
       await page.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); dispatchEvent(new Event('pageshow')); dispatchEvent(new Event('resize')); document.querySelector('.angel-view canvas').scene.end(); }); expect(await pictures(page), 'nothing wakes it again').toBe(0); expect(await page.evaluate(() => card.lost)).toBe(1);
     }
-    if (kind === 'forced later') await page.emulateMedia({ forcedColors: 'none' });
+    if (forcedLater) await page.emulateMedia({ forcedColors: 'none' });
     await page.evaluate(() => document.fonts.ready); const far = await way(page); if (kind === 'card') { await jump(page, far); await expect(page.locator('.angel')).toHaveClass(/is-there/); } else expect(far, `${kind}: no empty stretch`).toBe(0); await page.waitForTimeout(wait(60));
     if (kind !== 'no styles for the scene' && kind !== 'forced') places.push([kind, ...await page.evaluate(far => [...document.querySelectorAll('main :is(h1, h2, p, figcaption, .btn), .footer')].filter(e => !e.closest('.angel-skip')).map(e => Math.round(e.getBoundingClientRect().top + scrollY - far)), far)]);
     await context.close();
