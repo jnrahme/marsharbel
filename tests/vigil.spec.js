@@ -2335,8 +2335,8 @@ const waxStandIn = async page => {
     window.waxDraws = 0; window.waxGone = 0;
     window.scVigilCandles.engine = canvas => ({ baked: {}, ready: () => true, resize() {}, bake(g) { this.baked[g.key] = { done: 2 }; }, drop(key) { delete this.baked[key]; },
       draw(groups) { window.waxDraws++; window.wax = groups.map(g => ({ ...g, top: g.y + canvas.getBoundingClientRect().top + scrollY })); }, destroy() { window.waxGone++; } });
-    const begin = window.scVigilCandles.start;
-    window.scVigilCandles.start = shared => begin({ ...shared, life: window.life = shared.life });` }));
+    { const begin = window.scVigilCandles.start; // In braces: on a busy computer a page can ask for the file once more.
+      window.scVigilCandles.start = shared => begin({ ...shared, life: window.life = shared.life }); }` }));
   await page.addInitScript(() => addEventListener('DOMContentLoaded', () => { document.documentElement.style.scrollBehavior = 'auto'; }));
 };
 const down = (page, y) => page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y);
@@ -3056,8 +3056,8 @@ test('a short way by hand while the look is on its way is his own, and so is a f
     await page.waitForFunction(() => document.querySelector('link[rel="stylesheet"][href^="/vigil.css"]')); // vigil.js has begun.
     await act();
     await page.waitForTimeout(300);
-    // The line in the middle of the window.
-    await page.evaluate(() => { window.line = document.elementsFromPoint(innerWidth / 2, innerHeight / 2).find(e => e.closest('main') && !e.matches('main')) || document.querySelector('.home-hero-v2'); window.was = window.line.getBoundingClientRect().top; });
+    // The line nearest to the middle of the window. Exactly there may be the gap between two cards, and the page above him may grow: that is no way of his line.
+    await page.evaluate(() => { const off = e => { const { top, bottom } = e.getBoundingClientRect(); return Math.abs(top + bottom - innerHeight); }; window.line = [...document.querySelectorAll('main *')].filter(e => !e.childElementCount && e.getBoundingClientRect().height).sort((a, b) => off(a) - off(b))[0]; window.was = window.line.getBoundingClientRect().top; });
     come();
     await lit(page);
     await page.waitForLoadState('load');

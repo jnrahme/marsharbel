@@ -5322,6 +5322,11 @@ body.layout-open > main.site-shell > .home-ways { --w: min(90vw, 27rem); --h: mi
 [dir="rtl"] :is(.way-back, #_#_#_) { padding: .2rem var(--thin) .2rem var(--wide); }
 [dir="rtl"] .way-back::after { border-width: 0 2px 2px 0; transform: rotate(-45deg); }
 .way-back:focus-visible { outline: 3px solid #705427; outline-offset: 3px; }
+/* On a phone the words follow close below it, and the card ends soon after the last button: the prayer stays as near as it was. Its upper edge keeps the place of the first words, below the lamp. */
+@media (width < 37.5em) {
+  :is(.way-back, #_#_#_) { margin-block: 0 .5rem; }
+  .hero:has(> .way-back) > :is(.share-bar, #_#_#_) { margin-block-end: 0; }
+}
 }
 @media screen and (min-width: 600px) {
 body.layout-open > main.site-shell > .home-ways { width: fit-content; max-width: 100vw; margin-inline: auto; --h: max(22rem, min(80vh, 54rem, 1.72 * (50vw - 2.6rem))); --w: max(min(50vw - 2.6rem, .66 * var(--h)), min(16rem, 100vw - 5.2rem)); gap: clamp(1.6rem, 5.5vw, 6rem); }
