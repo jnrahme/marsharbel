@@ -285,7 +285,7 @@
       var novena = every.find(function (a) { return /novena|neuvaine|novene|nowenna/.test(a.pathname); });
       var intention = every.find(function (a) { return a.hash === '#find-a-prayer'; });
       /* What stands before the search in the list of prayers are places with a picture of their own, as on the homepage: the library in its mountain, and the angel.
-         Only a list that needs the room itself covers them on a computer. The list of prayers names both first. */
+         On a computer a list that needs their room hides them. The list of prayers names both first. */
       var SCENES = ['library', 'angels'], prayers = Array.prototype.slice.call(intention.closest('.nav-sub').querySelectorAll('a')), doors = make('div', 'sc-menu-doors');
       prayers.slice(0, Math.min(prayers.indexOf(intention), SCENES.length)).forEach(function (a) { doors.append(follow(a, make('a', 'sc-menu-door'))); });
       every.forEach(function (a) { if (!a.hash && address(a) === address(location) && !a.matches('.nav-parent')) a.setAttribute('aria-current', 'page'); });
