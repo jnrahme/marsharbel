@@ -12,12 +12,18 @@ from i18n.page_repairs import sealed_english
 from i18n.seo_continuations import pinned_preimage
 from i18n.store_nav import strip as store_strip
 from test_static_language_fallback import StaticLanguageFallback, GeneratedNavNegatives, GeneratedLocaleNav  # noqa: E402,F401 - runs in this CI step too
-from test_catholic_sources import ArabicPages, CatholicSources  # noqa: E402,F401 - runs in this CI step too
+import test_catholic_sources  # noqa: E402
+from test_catholic_sources import ArabicPages, CatholicSources, SaintCards  # noqa: E402,F401 - runs in this CI step too
 
 class LocaleMirrorPolicy(unittest.TestCase):
     def setUp(self):
         self.registry=json.loads((ROOT/'locales/registry.json').read_text())
         self.policy=json.loads((ROOT/'config/locale-mirror-policy.json').read_text())
+
+    def test_every_test_of_the_sources_runs_in_this_step(self):
+        cases={name for name,value in vars(test_catholic_sources).items() if isinstance(value,type) and issubclass(value,unittest.TestCase)}
+        self.assertGreater(len(cases),2)
+        self.assertEqual(cases-set(globals()),set(),'name it in the import above')
 
     def test_registered_english_escape_for_non_equivalent_miracles_hub(self):
         from i18n.same_page_injection import with_english_sources, _english_source_cache

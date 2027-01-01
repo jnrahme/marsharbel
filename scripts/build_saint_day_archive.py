@@ -10,6 +10,8 @@ sys.path.insert(0,str(ROOT/'scripts'))
 from datetime import date
 from i18n.archive_links import linked_summary
 
+CALENDARS='https://www.stmaron.org/s/'  # The calendars of the Eparchy of Saint Maron. Older cards name other ones, without a page to lead to.
+
 def merge_daily_history(root=ROOT,check=False):
     """Admit the exact reviewed daily pack before rendering, without deleting history."""
     path=root/'locales/saint-day-archive.json'
@@ -42,9 +44,12 @@ def render_block(root=ROOT):
             if hashlib.sha256(item['reviewedHtml'].encode()).hexdigest()!=item['htmlSha256']:raise ValueError('Historical archive bytes changed')
             rows.append(item['reviewedHtml']);continue
         entry=item['entry'];pack=item['copy']['en'];label=date.fromisoformat(d).strftime('%d.%m.%Y');esc=html.escape
+        # The calendar that has this day, as under the card on the homepage. The link below leads to the life of the saint, which can stand on another day there.
+        calendar=esc(pack['calendar'])
+        if entry['sources'][0].startswith(CALENDARS):calendar=f'<a href="{esc(entry["sources"][0])}">{calendar}</a>'
         rows.append(f'''          <li>
             <article class="news-row update reveal" id="saint-day-{d}">
-              <p class="news-lead-kicker"><time datetime="{d}">{label}</time> <span class="news-meta">{esc(pack["calendar"])}</span></p>
+              <p class="news-lead-kicker"><time datetime="{d}">{label}</time> <span class="news-meta">{calendar}</span></p>
               <h3 class="news-lead-title"><a href="{esc(entry["infoUrl"])}">{esc(pack["name"])}</a></h3>
               <p class="news-lead-summary">{linked_summary(d, esc(pack["story"]))}</p>
               <p class="news-meta">{esc(pack["provenance"])}</p>

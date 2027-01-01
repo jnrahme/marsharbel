@@ -172,6 +172,7 @@ class SaintCards(unittest.TestCase):
     def test_repaired_cards_stay_repaired_on_every_page_in_every_language(self):
         self.assertFalse(self.found & REPAIRED_CARDS)
         source = {item['date']: item['entry']['infoUrl'] for item in self.entries if item['date'] in REPAIRED_CARDS}
+        calendar = {item['date']: item['entry']['sources'][0] for item in self.entries if item['date'] in REPAIRED_CARDS}
         self.assertEqual(set(source), REPAIRED_CARDS)
         for lang in ('', 'ar/', 'de/', 'es/', 'fr/', 'hi/', 'it/', 'pl/', 'pt/', 'ru/', 'th/', 'zh-Hans/'):
             archive = (ROOT / f'{lang}saint-of-the-day.html').read_text()
@@ -182,6 +183,7 @@ class SaintCards(unittest.TestCase):
                 with self.subTest(page=lang or 'en/', day=day):
                     self.assertFalse(ORTHODOX.search(card))
                     self.assertIn(source[day], card)
+                    self.assertIn(f'href="{calendar[day]}"', card, 'the calendar that has the day')
 
 
 if __name__ == '__main__':

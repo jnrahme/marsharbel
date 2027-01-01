@@ -66,5 +66,7 @@ More about single pages: [angel prayers](angel-prayers-sources.md), [Arabic libr
 
 The Lebanese Maronite Order, Saint Charbel's own, prints its Synaxarion for every day of the year in Arabic and English:
 `https://olm.org.lb/en/liturgical-calendar/2027-01-08/synaxarion`. Take it first, then the Roman Martyrology. Tell only what
-the named source tells: a detail that it does not have is taken out, in every language. Cards that still lean on an Orthodox
+the named source tells: a detail that it does not have is taken out, in every language. The day itself comes from the calendar
+of the Eparchy of Saint Maron, and every card links it, on the homepage and in the archive: the Order can have the same saint
+on another day, and a day of obligation in one eparchy need not be one in all. Cards that still lean on an Orthodox
 site are counted in `scripts/qa/test_catholic_sources.py`; that number may only go down.
