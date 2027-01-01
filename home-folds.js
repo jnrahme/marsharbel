@@ -18,4 +18,21 @@
     var link = event.target.closest && event.target.closest('a[href*="#"]');
     if (link && !event.defaultPrevented && link.pathname === location.pathname && link.hash) open(link.hash);
   });
+  // The five windows of the library: one is open at a time. What closes above the pressed one must not move it, and its links come into view.
+  var windows = document.querySelector('#library .doors-grid');
+  if (!windows) return;
+  windows.addEventListener('click', function (event) {
+    var pressed = event.target.closest('summary'), card = pressed && pressed.parentElement;
+    if (!card || card.open) return;
+    var before = pressed.getBoundingClientRect().top;
+    windows.querySelectorAll('details[open]').forEach(function (other) { other.open = false; });
+    scrollBy({ top: pressed.getBoundingClientRect().top - before, behavior: 'instant' });
+    card.addEventListener('toggle', function () {
+      if (!card.open) return;
+      var calm = document.documentElement.hasAttribute('data-sc-still') || matchMedia('(prefers-reduced-motion:reduce)').matches;
+      var hidden = card.lastElementChild.getBoundingClientRect().bottom + 24 - innerHeight;
+      var room = pressed.getBoundingClientRect().top - 96; // The window itself stays in view, below the bar of the menu.
+      if (hidden > 0 && room > 0) scrollBy({ top: Math.min(hidden, room), behavior: calm ? 'instant' : 'smooth' });
+    }, { once: true });
+  });
 }());
