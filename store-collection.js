@@ -259,7 +259,7 @@ window.storeGlide = (from, place, bag, still) => {
   if (!navigator.connection?.saveData) {
     const load = () => {
       near.disconnect();
-      document.head.append(Object.assign(document.createElement('script'), { src: '/store-wardrobe.js?v=7' }));
+      document.head.append(Object.assign(document.createElement('script'), { src: '/store-wardrobe.js?v=8' }));
     };
     const near = new IntersectionObserver(list => {
       if (list.some(e => e.isIntersecting)) load();
