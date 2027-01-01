@@ -137,6 +137,19 @@ html:has(> .art-page) { scroll-padding-block-start: max(4.25rem, 72px) !importan
   .art-grid { grid-template-columns: minmax(0, 1fr); }
   .art-page main nav { gap: 0 1rem; font-size: .925rem; }
 }
+/* Hold the first viewport until the optional renderer accepts or declines it.
+   The catalogue remains the first screen without scripting or with less motion. */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-catalogue="sacred-art"]:not(.walk-decided)::before {
+    content: "";
+    display: block;
+    width: 100vw;
+    height: max(260px, 100svh - var(--sc-top, 4rem));
+    margin-inline: calc(50% - 50vw);
+    margin-block: calc(-1 * clamp(2rem, 5vw, 4rem)) 4rem;
+    background: #d9c9b0 url("/media/art/sacred-bg-charbel-400.webp") center / auto 65% no-repeat;
+  }
+}
 /* The viewport remains below the site header. Its sibling supplies the native scroll distance. */
 [data-gallery] {
   position: relative; width: 100vw; margin-inline: calc(50% - 50vw);

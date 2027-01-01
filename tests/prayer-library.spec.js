@@ -350,3 +350,18 @@ test.describe('landscape sharing', () => {
     });
   }
 });
+
+test('Arabic suggestions and spelling variants match offline', async ({ page }) => {
+  await page.route('**/prayer-finder.json', route => route.abort());
+  await page.goto('/ar/prayer-library');
+  for (const [term, target] of Object.entries({
+    مريض: 'the-sick', المريض: 'the-sick', امتحانات: 'students', الإمتحان: 'students',
+    طلاب: 'students', قلق: 'anxiety', عائلة: 'family', مغفرة: '/ar/prayers',
+    المغفره: '/ar/prayers', أعجوبة: 'a-miracle', مسبحة: 'rosary', شفاء: 'healing'
+  })) {
+    await page.locator('#prayer-finder-q').fill(term);
+    const links = page.locator('#prayer-finder-grid h3 a:visible');
+    await expect.poll(() => links.evaluateAll(nodes => nodes.map(a => a.pathname)), { message: term })
+      .toContainEqual(expect.stringContaining(target));
+  }
+});

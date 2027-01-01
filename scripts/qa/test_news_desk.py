@@ -10,6 +10,36 @@ news_desk = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(news_desk)
 
 class NewsDeskTests(unittest.TestCase):
+    def test_new_year_creates_a_new_group_without_a_template_edit(self):
+        from bs4 import BeautifulSoup
+        from i18n.news_months import group_cards
+        copy = json.loads((ROOT/'locales/en/home-copy.json').read_text())
+        template = (ROOT/'templates/news-desk/cards.html').read_text()
+        next_month = template.replace('datetime="2026-12-30"', 'datetime="2027-01-01"', 1)
+        page = BeautifulSoup(group_cards(next_month, copy), 'html.parser')
+        self.assertEqual([p.text for p in page.select('.news-band')[:3]],
+                         ['January 2027', 'December 2026', 'November 2026'])
+        with self.assertRaises(ValueError):
+            group_cards(next_month.replace('2027-01-01', '2027-02-30'), copy)
+
+    def test_every_card_under_its_own_month(self):
+        from bs4 import BeautifulSoup
+        for lang, page in [('en', 'news.html'), ('ar', 'ar/news.html')]:
+            months = json.loads((ROOT/f'locales/{lang}/home-copy.json').read_text())
+            soup = BeautifulSoup((ROOT/page).read_text(), 'html.parser')
+            groups = soup.select('.news-band + .news-list')
+            self.assertEqual(len(groups), len(soup.select('.news-list')))
+            seen = []
+            for group in groups:
+                dates = {t['datetime'][:7] for t in group.select('time')}
+                self.assertEqual(len(dates), 1, (lang, dates))
+                month = dates.pop()
+                seen.append(month)
+                name = months[f'home.date.month-{int(month[5:])}']
+                self.assertEqual(group.find_previous_sibling().get_text(strip=True), f'{name} {month[:4]}')
+            self.assertEqual(seen, sorted(set(seen), reverse=True))
+            self.assertTrue(soup.select_one('#news-band-nov2026'))
+
     def test_bkerke_nov13_final_statement_has_precise_attribution_and_no_delivery_claim(self):
         from bs4 import BeautifulSoup
         for path, attribution, initiative, caveat in [
@@ -622,7 +652,8 @@ class NewsMetadataTests(unittest.TestCase):
     # Keep both exact; the sitemap generator's one-day skew is not a backdate.
     # On Dec 26 the gallery headline, summary and credit were corrected to describe the portrait.
     # On Dec 30 the menu of every page got the way to Praying with the Angels.
-    SITEMAP_REVISION = '2026-12-30'
+    # On January 1 the news desk split the December and November lists.
+    SITEMAP_REVISION = '2027-01-01'
     # The Arabic movie twin link changed on Nov28; editorial revision stays Nov17.
     # On Dec26 the page got one spelling of the village and its signs for links into English.
     # On Jan1 the sentences of the English card of Dec30 got their language and direction.

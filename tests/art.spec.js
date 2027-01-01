@@ -925,3 +925,45 @@ test('a filtered walk never leaks another wall or another saint into its viewer'
   await page.locator('[data-picture]:visible').first().press('Enter');
   await expect(sheet.locator('.art-neighbour:visible')).toHaveCount(2);
 });
+
+test('a late gallery has space from the first catalogue paint', async ({ page }, info) => {
+  test.skip(!['phone', 'laptop'].includes(info.project.name));
+  const request = page.waitForRequest('**/art-gallery.js*');
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  await page.route('**/art-gallery.js*', async route => { await pending; await route.continue(); });
+  await page.goto(url);
+  await request;
+  const before = await page.locator('main h1').boundingBox();
+  release();
+  await expect(page.locator('[data-gallery] canvas')).toBeVisible();
+  expect(before.y).toBeGreaterThanOrEqual(page.viewportSize().height);
+});
+
+test('Stop leaves no gallery frames pending and Play wakes it', async ({ page }, info) => {
+  test.skip(!['phone', 'laptop'].includes(info.project.name));
+  test.slow();
+  await page.addInitScript(() => {
+    const schedule = window.requestAnimationFrame.bind(window);
+    window.galleryFrames = 0;
+    window.requestAnimationFrame = callback => {
+      if (new Error().stack.includes('/art-gallery.js')) window.galleryFrames++;
+      return schedule(callback);
+    };
+  });
+  await page.goto(url);
+  const frames = () => page.evaluate(() => window.galleryFrames);
+  await expect.poll(frames).toBeGreaterThan(3);
+  const toggle = page.locator('.sc-motion');
+  await toggle.click();
+  await expect(page.locator('html')).toHaveAttribute('data-sc-still', '');
+  // Decoded images can request a final paint. Once settled, no polling.
+  await expect.poll(async () => {
+    const atRest = await frames();
+    await page.waitForTimeout(350);
+    return await frames() - atRest;
+  }, { timeout: 10000 }).toBe(0);
+  const stopped = await frames();
+  await toggle.click();
+  await expect.poll(frames).toBeGreaterThan(stopped + 3);
+});

@@ -153,7 +153,7 @@
   "home.accessibility.languages": "Języki",
   "home.accessibility.skip-to-main-content": "Przejdź do głównej treści",
   "home.latest-news.premiere.shortTitle": "Premiera filmu Charbel w Bejrucie",
-  "home.latest-news.premiere.homeDek": "Film NMPRO i MTV zaprezentowano w Beirut Media Zone 9 października. VOX wymienia go w bieżącym repertuarze; sprawdź aktualne seanse w kinie. Dostępność sprawdzono 29 grudnia.",
+  "home.latest-news.premiere.homeDek": "Film NMPRO i MTV zaprezentowano w Beirut Media Zone 9 października. VOX wymienia go w bieżącym repertuarze; sprawdź aktualne seanse w kinie. Dostępność sprawdzono {day} {month}.",
   "home.latest-news.premiere.premiereLabel": "Pokaz premierowy",
   "home.latest-news.premiere.premiereValue": "9 października 2026 · Beirut Media Zone",
   "home.latest-news.premiere.openingLabel": "Wejście do libańskich kin",

@@ -40,6 +40,22 @@ class FilmFreshnessNovember11(unittest.TestCase):
             with self.subTest(locale=code):
                 for key in ('date','release','historicalRelease','homeDek','openingValue'):
                     self.assertIn(key,entry,f"film-freshness-nov11 pack locale {code} is missing key '{key}'")
+    def test_home_date_matches_visible_film_check(self):
+        for code, locale in json.loads((ROOT/'locales/registry.json').read_text())['locales'].items():
+            with self.subTest(code=code):
+                base = ROOT / locale['home'].lstrip('/')
+                home = BeautifulSoup((base/'index.html').read_text(), 'html.parser')
+                film = BeautifulSoup((base/'charbel-film-premiere.html').read_text(), 'html.parser')
+                badge = film.select_one('.film-news-article .tag.ok').get_text(strip=True)
+                lead = home.select_one('.home-news-lead--film').get_text()
+                from i18n.film_card_recheck import checked_on
+                checked = checked_on(ROOT)
+                copy = json.loads((ROOT/f'locales/{code}/home-copy.json').read_text())
+                month = copy[f'home.date.month-{checked.month}']
+                for text in (badge, lead):
+                    self.assertIn(str(checked.day), text)
+                    self.assertIn(month, text)
+
     def test_home_premiere_text_and_locale_destination_match(self):
         pack=json.loads((ROOT/'locales/film-freshness-nov11-translations.json').read_text())
         registry=json.loads((ROOT/'locales/registry.json').read_text())
@@ -51,7 +67,10 @@ class FilmFreshnessNovember11(unittest.TestCase):
                 file='index.html' if code=='en' else code+'/index.html'
                 soup=BeautifulSoup((ROOT/file).read_text(),'html.parser');lead=soup.select_one('a.home-news-lead--film')
                 self.assertIsNotNone(lead,f"{file}: no a.home-news-lead--film element; home premiere lead missing for locale {code}")
-                self.assertIn(pack[code]['homeDek'],lead.get_text())
+                from i18n.film_card_recheck import KEY, render
+                copy = json.loads((ROOT/f'locales/{code}/home-copy.json').read_text())
+                self.assertEqual(copy[KEY], pack[code]['homeDek'])
+                self.assertIn(render(ROOT, copy),lead.get_text())
                 self.assertIn(pack[code]['openingValue'],lead.get_text())
                 from urllib.parse import urljoin
                 self.assertEqual(urljoin('https://marsharbel.com'+home,lead['href']),'https://marsharbel.com'+('' if code=='en' else '/'+code)+'/charbel-film-premiere')

@@ -153,7 +153,7 @@
   "home.accessibility.languages": "भाषाएँ",
   "home.accessibility.skip-to-main-content": "मुख्य विषयवस्तु पर जाएँ",
   "home.latest-news.premiere.shortTitle": "बेरूत में शरबेल फ़िल्म का प्रीमियर",
-  "home.latest-news.premiere.homeDek": "NMPRO और MTV की फ़िल्म का प्रीमियर 9 अक्टूबर को Beirut Media Zone में हुआ। VOX ने इसे अभी प्रदर्शित फ़िल्मों में रखा है; वर्तमान शो के लिए सिनेमाघर से जाँचें। उपलब्धता की जाँच 29 दिसंबर को की गई।",
+  "home.latest-news.premiere.homeDek": "NMPRO और MTV की फ़िल्म का प्रीमियर 9 अक्टूबर को Beirut Media Zone में हुआ। VOX ने इसे अभी प्रदर्शित फ़िल्मों में रखा है; वर्तमान शो के लिए सिनेमाघर से जाँचें। उपलब्धता की जाँच {day} {month} को की गई।",
   "home.latest-news.premiere.premiereLabel": "विशेष प्रीमियर",
   "home.latest-news.premiere.premiereValue": "9 अक्टूबर 2026 · Beirut Media Zone",
   "home.latest-news.premiere.openingLabel": "लेबनान के सिनेमाघरों में प्रदर्शन",
