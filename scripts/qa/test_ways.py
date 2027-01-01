@@ -91,8 +91,10 @@ class Menu(unittest.TestCase):
                 self.assertIn('active', link.find_parent(class_='nav-group').select_one('.nav-parent')['class'], lang)
 
     def test_the_address_of_every_page_names_its_language(self):
-        """nav.js takes the words of the menu by the address of the page, because whoever translates it writes another language into it."""
-        rule, count = re.compile(re.search(r'var folder = /(.+)/\.exec\(', (ROOT / 'nav.js').read_text())[1]), 0
+        """nav.js takes the words of the menu, and translate.js those of the stop button, by the address of the page, because whoever translates it writes another language into it."""
+        rules = [re.search(r'var folder = (/.+/\.exec\(.+?\.href\))', (ROOT / name).read_text())[1] for name in ('nav.js', 'translate.js')]
+        self.assertEqual(*rules, 'one rule in both scripts')
+        rule, count = re.compile(re.match(r'/(.+)/\.exec\(', rules[0])[1]), 0
         for path in [*ROOT.glob('*.html'), *(p for folder in (*LANGUAGES, 'miracles', 'store') for p in (ROOT / folder).rglob('*.html'))]:
             text = path.read_text()
             if 'nav.js' in text:
