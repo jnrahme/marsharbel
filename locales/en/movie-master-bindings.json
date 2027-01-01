@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "master": "saint-charbel-movie.html",
-  "masterSha256": "e7fe63da0d479110f53ad81f0cce303d300807cc194b2c8a1e7be0d774f79c50",
-  "sourceRevision": "22833a0e",
+  "master": "src/pages/saint-charbel-movie.html",
+  "masterSha256": "85cba036d4080c92ff0a053b43cab8d49d29c838b1091971608e1fd41b1bf2b7",
+  "sourceRevision": "3a7f0a43",
   "bindings": [
     {
       "key": "movie.metadata.title-mar-charbel-movie-2026-release-date-trailer-where-to-w",
@@ -983,6 +983,20 @@
       "source": "Saint Charbel movie. Author: Please pray for the person who made this website.",
       "kind": "text",
       "nodeIndex": 0
+    },
+    {
+      "key": "movie.cast-crew-and-running-ti.cast-crew-and-running-time",
+      "selector": "#cast-crew-and-running-time",
+      "source": "Cast, crew and running time",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.cast-crew-and-running-ti.lebanese-cinema-listings-for-the-2026-film-give-a-running-ti",
+      "selector": "#main-content > section:nth-of-type(7) > p:nth-of-type(1)",
+      "source": "Lebanese cinema listings for the 2026 film give a running time of 130 minutes. That is the figure on VOX Cinemas Lebanon and in Cinemacity Beirut's listing (the cinema's own record is 130). The premiere report in Nidaa al-Watan, published October 10, 2026, says the film runs 131 minutes. Both figures are given here; this page does not treat either as a correction of the other.",
+      "kind": "text",
+      "nodeIndex": 0
     }
   ],
   "messages": {
@@ -1115,6 +1129,14 @@
     "movie.sources.the-beiruter-interview-with-nadim-mehanna-on-the-saint-rafqa": "The Beiruter: interview with Nadim Mehanna on the Saint Rafqa film and the Saint Charbel film",
     "movie.sources.rotten-tomatoes-charbel-2009": "Rotten Tomatoes: Charbel (2009)",
     "movie.sources.ewtn-on-demand-charbel-the-earlier-film-available-to-stream": "EWTN On Demand: Charbel - the earlier film available to stream",
-    "movie.footer.saint-charbel-movie-author-please-pray-for-the-person-who-ma": "Saint Charbel movie. Author: Please pray for the person who made this website."
+    "movie.footer.saint-charbel-movie-author-please-pray-for-the-person-who-ma": "Saint Charbel movie. Author: Please pray for the person who made this website.",
+    "movie.continue.continue": "Continue",
+    "movie.continue.saint-charbel": "Saint Charbel",
+    "movie.continue.full-history": "Full History",
+    "movie.continue.saint-charbel-oil": "Saint Charbel Oil",
+    "movie.continue.daily-prayer": "Daily prayer",
+    "movie.continue.mar-charbel": "Mar Charbel",
+    "movie.cast-crew-and-running-ti.cast-crew-and-running-time": "Cast, crew and running time",
+    "movie.cast-crew-and-running-ti.lebanese-cinema-listings-for-the-2026-film-give-a-running-ti": "Lebanese cinema listings for the 2026 film give a running time of 130 minutes. That is the figure on VOX Cinemas Lebanon and in Cinemacity Beirut's listing (the cinema's own record is 130). The premiere report in Nidaa al-Watan, published October 10, 2026, says the film runs 131 minutes. Both figures are given here; this page does not treat either as a correction of the other."
   }
 }
