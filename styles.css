@@ -3539,12 +3539,6 @@ img.home-saint-plate-img{display:block;width:100%;height:100%;object-fit:cover;o
   transform:translate(-50%, -50%) scale(1.04);
   transition:transform 600ms var(--doors-ease);
 }
-.sc-doors .doors-photo .doors-prayer-portrait{object-position:center 45%}
-@media (min-width:431px){
-  .sc-doors .doors-card .doors-photo:has(.doors-prayer-portrait){min-height:230px}
-}
-.sc-doors .doors-credit{margin:1rem 0 0;font-size:.8rem;line-height:1.7;overflow-wrap:anywhere}
-.sc-doors .doors-credit a{text-decoration:underline}
 .sc-doors .doors-photo::after{
   content:"";position:absolute;inset:0;
   background:linear-gradient(180deg, rgba(23,20,17,.15) 0%, rgba(23,20,17,.62) 78%, rgba(23,20,17,.88) 100%);
@@ -4294,7 +4288,6 @@ body.layout-open > main.site-shell .doors-photo::after { background: linear-grad
 @media screen and (max-width: 480px) { body.layout-open > main.site-shell > .sc-doors .doors-card:first-child .doors-photo { min-height: max(220px, min(12.5rem, calc(200vw - 420px))); } }
 @media screen {
 body.layout-open > main.site-shell > .sc-doors .doors-card:not(:first-child) .doors-photo { min-height: max(170px, min(8rem, 24vw)); }
-@media (min-width: 431px) { body.layout-open > main.site-shell > .sc-doors .doors-card .doors-photo:has(.doors-prayer-portrait) { min-height: 230px; } }
 body.layout-open > main.site-shell .follow-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 /* What Hindi and Thai readers find in their own language. */
 body.layout-open > main.site-shell > .launch-availability.launch-availability :is(p, a, span, div) { color: #231d16; }

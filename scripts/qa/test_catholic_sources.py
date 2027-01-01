@@ -125,7 +125,7 @@ class ArabicPages(unittest.TestCase):
         english = cards((ROOT / 'prayer-library.html').read_text())
         self.assertLess(set(arabic.CARDS), set(english))
         self.assertEqual(cards(self.page), [card for card in english if card not in arabic.CARDS])
-        for gone in ('class="scripture-quote"', 'دواي', *arabic.CARDS):
+        for gone in ('class="scripture-quote"', 'دواي', arabic.POINTER, *arabic.CARDS):
             self.assertNotIn(gone, self.page)
         self.assertLessEqual(set(re.findall(r'href="#([^"]+)"', self.page)), set(re.findall(r'\bid="([^"]+)"', self.page)))
 
@@ -153,28 +153,35 @@ class ArabicPages(unittest.TestCase):
 
 # Cards "Saint of the Day" that name or link an Orthodox site. Each still needs its Catholic source; none may be added.
 ORTHODOX = re.compile(r'oca\.org|johnsanidopoulos\.com|goarch\.org|antiochian\.org|\bOCA\b|Orthodox Church')
-STILL_ORTHODOX = 81
+STILL_ORTHODOX = 75
+REPAIRED_CARDS = {'2027-01-07', '2027-01-08', '2027-01-09', '2027-01-11', '2027-01-13', '2027-01-14', '2027-02-09'}
 
 
 class SaintCards(unittest.TestCase):
     def setUp(self):
+        self.entries = json.loads((ROOT / 'locales/saint-day-archive.json').read_text())['entries']
         self.found = set()
-        for item in json.loads((ROOT / 'locales/saint-day-archive.json').read_text())['entries']:
+        for item in self.entries:
             words = [item['entry'].get('infoUrl') or ''] if 'entry' in item else [item.get('reviewedHtml') or '']
             if ORTHODOX.search(' '.join(words + [text.get('provenance') or '' for text in item.get('copy', {}).values()])):
                 self.found.add(item['date'])
 
-    def test_the_day_after_the_epiphany_stands_on_the_gospel_in_every_language(self):
-        self.assertNotIn('2027-01-07', self.found)
-        for page in ('index.html', *(f'{lang}/index.html' for lang in ('ar', 'de', 'es', 'fr', 'hi', 'it', 'pl', 'pt', 'ru', 'th', 'zh-Hans'))):
-            card = re.search(r'<template data-saint-date="2027-01-07">[\s\S]*?</template>', (ROOT / page).read_text())
-            if card:  # The cards of a homepage are those of the next days.
-                with self.subTest(page=page):
-                    self.assertIn('https://bible.usccb.org/bible/matthew/3', card[0])
-                    self.assertFalse(ORTHODOX.search(card[0]))
-
     def test_no_further_card_leans_on_an_orthodox_site(self):
         self.assertLessEqual(len(self.found), STILL_ORTHODOX)
+
+    def test_repaired_cards_stay_repaired_on_every_page_in_every_language(self):
+        self.assertFalse(self.found & REPAIRED_CARDS)
+        source = {item['date']: item['entry']['infoUrl'] for item in self.entries if item['date'] in REPAIRED_CARDS}
+        self.assertEqual(set(source), REPAIRED_CARDS)
+        for lang in ('', 'ar/', 'de/', 'es/', 'fr/', 'hi/', 'it/', 'pl/', 'pt/', 'ru/', 'th/', 'zh-Hans/'):
+            archive = (ROOT / f'{lang}saint-of-the-day.html').read_text()
+            cards = [(day, re.search(rf'<article[^>]* id="saint-day-{day}"[^>]*>[\s\S]*?</article>', archive)[0]) for day in sorted(REPAIRED_CARDS)]
+            # The cards of a homepage are those of the next days only.
+            cards += [(m[1], m[0]) for m in re.finditer(r'<template data-saint-date="([\d-]+)">[\s\S]*?</template>', (ROOT / f'{lang}index.html').read_text()) if m[1] in REPAIRED_CARDS]
+            for day, card in cards:
+                with self.subTest(page=lang or 'en/', day=day):
+                    self.assertFalse(ORTHODOX.search(card))
+                    self.assertIn(source[day], card)
 
 
 if __name__ == '__main__':

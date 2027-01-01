@@ -202,6 +202,8 @@ def apply_family(job, check=False):
     # The contract predates the exact pilgrimage correction, as in the mirror builder.
     master = contract['master']
     reviewed = strip_travel_facts(master, (ROOT / master).read_bytes())
+    from i18n.page_repairs import sealed_english  # A page with recorded words of today: the contract is on the words before them.
+    reviewed = sealed_english(ROOT, master, reviewed)
     from i18n.angel_library_section import strip as strip_angel  # EN-only card and link of the angel prayers
     from i18n.prayer_valley_section import strip as library_before_valley  # EN-only mountain of caves
     reviewed = library_before_valley(ROOT, master, strip_angel(master, reviewed))

@@ -9,6 +9,8 @@ const labels = require('../locales/en/common.json');
 const urls = ['/', '/ar/', '/saint-charbel-novena-day-9', '/ar/novena', '/history', '/saints', '/news', '/ar/news',
   '/angel-prayers', '/store', '/rosary-minibook', '/testimonies'];
 const button = '.sc-motion';
+// Here and not only in the hook: on a busy machine the new window itself can take longer than the usual 30 seconds.
+test.describe.configure({ timeout: soft ? 300000 : 60000 });
 test.use({ serviceWorkers: 'block', launchOptions: async ({ browserName }, use) => {
   if (browserName !== 'chromium') return use({});
   await use({ args: soft
@@ -16,7 +18,6 @@ test.use({ serviceWorkers: 'block', launchOptions: async ({ browserName }, use) 
 } });
 test.beforeEach(async ({ context, baseURL }, info) => {
   test.skip(!['phone', 'laptop'].includes(info.project.name), 'The tests also check four widths and two text sizes.');
-  test.setTimeout(soft ? 300000 : 60000);
   await context.route(u => /^https?:/.test(u.protocol) && u.origin !== new URL(baseURL).origin, route => route.abort());
   await arabicLetters(context);
   await context.addInitScript(() => {
@@ -63,8 +64,18 @@ async function rested(read) {
   }, { timeout: 90000, intervals: [120] }).toBeGreaterThan(soft ? 6000 : 1200);
   return was;
 }
-// After a stop every scene paints its finished picture once. A graphics card has half a second for it; without one, pictures come up to a second apart.
-const settled = (page, count) => soft ? rested(count) : page.waitForTimeout(500);
+// A stopped scene has painted its finished picture and does not answer the mouse. Without a graphics card pictures come up to a second apart,
+// and one that waited for its file can come many seconds later. Then the scene is asked again, three times at most: one that moves or answers never passes.
+async function deaf(page, read, move) {
+  for (let left = soft ? 3 : 1; left--;) {
+    const still = await read();
+    await move();
+    await page.waitForTimeout(650);
+    const now = await read();
+    if (now === still || !left) return expect(now, 'pictures of a stopped scene').toBe(still);
+    await rested(read);
+  }
+}
 // Without a graphics card one picture of a large window can take a minute on the phone, whose screen is three times as fine.
 // There the phone checks the narrow windows and the laptop the wide ones. Everywhere else both check all of them.
 const windows = (narrow, all = [[320, 568], [390, 664], [820, 1180], [1366, 768]]) => soft ? all.filter(([width]) => width < 800 === narrow) : all;
@@ -329,11 +340,8 @@ for (const path of ['/', '/saint-charbel-novena-day-9', '/news', '/store', '/ang
     await expect.poll(count, { timeout: wait(10000) }).toBeGreaterThan(8);
     const control = page.locator(button);
     await control.evaluate(el => el.click());
-    await settled(page, count);
-    const still = await page.evaluate(() => window.draws);
-    await page.mouse.move(210, 250);
-    await page.waitForTimeout(600);
-    expect(await page.evaluate(() => window.draws)).toEqual(still);
+    if (soft) await rested(count); else await page.waitForTimeout(500);
+    await deaf(page, count, () => page.mouse.move(210, 250));
     const before = await count();
     await control.evaluate(el => el.click());
     await expect.poll(count, { timeout: wait(8000) }).toBeGreaterThan(before + 3);
@@ -351,10 +359,9 @@ for (const [path, section] of [['/', '#monthly-prayer'], ['/store', '#candleligh
     await page.locator(section).evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     // A new section can paint its finished picture once.
     await page.waitForTimeout(800);
-    const still = await rested(count);
-    await page.mouse.move(135, 322);
-    await page.waitForTimeout(600);
-    expect(await count()).toBe(still);
+    await rested(count);
+    await deaf(page, count, () => page.mouse.move(135, 322));
+    const still = await count();
     await control.evaluate(el => el.click());
     await expect.poll(count, { timeout: wait(10000) }).toBeGreaterThan(still + 3);
   });
@@ -375,13 +382,14 @@ test('the real rack settles even mid-glide and the same clothes still turn', asy
   await page.locator('.rail-next').click();
   await page.locator(button).evaluate(el => el.click());
   await page.waitForTimeout(500);
-  const rest = await rested(count);
+  await rested(count);
   const rail = page.locator('#vespers .rail');
-  await rail.hover();
-  await expect(rail).toHaveCSS('cursor', 'pointer');
-  await page.mouse.move(2, 2);
-  await page.waitForTimeout(650);
-  expect(await count()).toBe(rest);
+  await deaf(page, count, async () => {
+    await rail.hover();
+    await expect(rail).toHaveCSS('cursor', 'pointer');
+    await page.mouse.move(2, 2);
+  });
+  const rest = await count();
   await page.locator('.rail-flip').click();
   await expect.poll(count).toBeGreaterThan(rest);
   await page.locator(button).evaluate(el => el.click());
@@ -532,18 +540,17 @@ for (const path of ['/art', '/art/lebanese-saints']) {
     const position = await room.innerText();
     await page.locator(button).evaluate(el => el.click());
     await quiet(page);
-    const stopped = await rested(draws);
-    await page.mouse.move(183, 216);
-    await page.waitForTimeout(650);
-    expect(await draws()).toBe(stopped);
+    await rested(draws);
+    await deaf(page, draws, () => page.mouse.move(183, 216));
+    const stopped = await draws();
     await expect(canvas).toBeInViewport();
     await expect(room).toHaveText(position);
     await next.click();
     await expect(room).not.toHaveText(position);
     await expect.poll(draws).toBeGreaterThan(stopped);
-    const second = await rested(draws);
-    await page.waitForTimeout(500);
-    expect(await draws()).toBe(second);
+    await rested(draws);
+    await deaf(page, draws, () => page.mouse.move(186, 219));
+    const second = await draws();
     await page.locator(button).evaluate(el => el.click());
     await expect.poll(draws).toBeGreaterThan(second + 100);
   });

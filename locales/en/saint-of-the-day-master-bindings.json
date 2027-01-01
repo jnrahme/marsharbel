@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "cff9a038942da99930205be66b35517280a27548cb87d666ed1c0777517f9529",
- "sourceRevision": "852bba143",
+ "masterSha256": "3c4415c8be82f9a0a3ee58b3455456bde6a99528e4039c8d1113e5f31ef5f2b7",
+ "sourceRevision": "b58c5a488",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -2625,14 +2625,14 @@
   {
    "key": "saintDay.archive.2027-01-08.story",
    "selector": "#saint-day-2027-01-08 > p:nth-of-type(2)",
-   "source": "On January 8, the Maronite calendar lists Saint Carterius, a priest of Caesarea in Cappadocia. The traditional account says he lived during the reign of Diocletian and was a teacher in Caesarea, and that he was tortured and put to death on the orders of the procurator Urbanus. His steadfastness invites us to hold to our faith.",
+   "source": "On January 8, the Maronite calendar lists Saint Carterius, a priest of Caesarea in Cappadocia. The traditional account says he was a teacher in Caesarea, and that he was tortured and put to death. His steadfastness invites us to hold to our faith.",
    "kind": "text",
    "nodeIndex": 0
   },
   {
    "key": "saintDay.archive.2027-01-08.provenance",
    "selector": "#saint-day-2027-01-08 > p:nth-of-type(3)",
-   "source": "Traditional account from the Orthodox Church in America.",
+   "source": "Brief account based on the Maronite Synaxarion (Lebanese Maronite Order).",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -2667,14 +2667,14 @@
   {
    "key": "saintDay.archive.2027-01-09.story",
    "selector": "#saint-day-2027-01-09 > p:nth-of-type(2)",
-   "source": "On January 9, the Maronite calendar lists Saint Eustratius the Wonderworker. The traditional account says he came from Tarsia in Bithynia, left home at twenty to live as a monk in the Abgar monastery on Olympus in Asia Minor, and was later chosen as its igumen. Prayer was always on his lips, and he died in peace at the age of 95.",
+   "source": "On January 9, the Maronite calendar lists Saint Eustratius the Wonderworker. The traditional account says he left home at twenty to live as a monk in the Abgar monastery on Olympus in Asia Minor, and was later chosen as its igumen. He died at the age of 95.",
    "kind": "text",
    "nodeIndex": 0
   },
   {
    "key": "saintDay.archive.2027-01-09.provenance",
    "selector": "#saint-day-2027-01-09 > p:nth-of-type(3)",
-   "source": "Traditional account from the Orthodox Church in America; his birthplace follows the Greek Life of the saint.",
+   "source": "Brief account based on the Maronite Synaxarion (Lebanese Maronite Order) and the Roman Martyrology.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -2751,14 +2751,14 @@
   {
    "key": "saintDay.archive.2027-01-11.story",
    "selector": "#saint-day-2027-01-11 > p:nth-of-type(2)",
-   "source": "On January 11, the Maronite calendar lists Saint Theodosius the Great. The traditional account says he was born in Cappadocia of pious parents, settled in Palestine in a cave, and became the founder of a large monastic community as people came to live under his guidance. His life invites us to seek God in prayer and community.",
+   "source": "On January 11, the Maronite calendar lists Saint Theodosius the Great. The traditional account says he was born in Cappadocia, settled in Palestine in a cave, and became the founder of a large monastic community as people came to live under his guidance. His life invites us to seek God in prayer and community.",
    "kind": "text",
    "nodeIndex": 0
   },
   {
    "key": "saintDay.archive.2027-01-11.provenance",
    "selector": "#saint-day-2027-01-11 > p:nth-of-type(3)",
-   "source": "Traditional account from the Orthodox Church in America, which calls him the Cenobiarch.",
+   "source": "Brief account based on the Maronite Synaxarion (Lebanese Maronite Order).",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -2835,14 +2835,14 @@
   {
    "key": "saintDay.archive.2027-01-13.story",
    "selector": "#saint-day-2027-01-13 > p:nth-of-type(2)",
-   "source": "On January 13, the Maronite calendar lists Saint Jacob, Bishop of Nisibis. The traditional account says he loved solitude from his youth and lived as an ascetic in the mountains around Nisibis, and that the people of Nisibis later chose him as their bishop. The calendar also lists Saint Hilary, Bishop of Poitiers, a Doctor of the Church, on this date.",
+   "source": "On January 13, the Maronite calendar lists Saint Jacob, Bishop of Nisibis. The traditional account says he lived as an ascetic, and that the people of Nisibis later chose him as their bishop. The calendar also lists Saint Hilary, Bishop of Poitiers, a Doctor of the Church, on this date.",
    "kind": "text",
    "nodeIndex": 0
   },
   {
    "key": "saintDay.archive.2027-01-13.provenance",
    "selector": "#saint-day-2027-01-13 > p:nth-of-type(3)",
-   "source": "Traditional account from the Orthodox Church in America.",
+   "source": "Brief account based on the Maronite Synaxarion (Lebanese Maronite Order).",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -2877,21 +2877,21 @@
   {
    "key": "saintDay.archive.2027-01-14.story",
    "selector": "#saint-day-2027-01-14 > p:nth-of-type(2)",
-   "source": "On January 14, the Maronite calendar remembers the Monastic Martyrs of Sinai and Raithu. The traditional account tells of monks and hermits at Mount Sinai and at Raithu, on the shores of the Red Sea, who were killed by raiders. We can remember them by praying for monks and for all who suffer for their faith.",
+   "source": "On January 14, the Maronite calendar remembers the Monastic Martyrs of Sinai and Raithu. The traditional account tells of monks at Mount Sinai and at Raithu who were killed. We can remember them by praying for monks and for all who suffer for their faith.",
    "kind": "text",
    "nodeIndex": 0
   },
   {
    "key": "saintDay.archive.2027-01-14.provenance",
    "selector": "#saint-day-2027-01-14 > p:nth-of-type(3)",
-   "source": "Traditional account from the Orthodox Church in America.",
+   "source": "Brief account based on the Roman Martyrology (English transcription of the 2004 text).",
    "kind": "text",
    "nodeIndex": 0
   },
   {
    "key": "saintDay.archive.2027-01-14.infoCta",
    "selector": "#saint-day-2027-01-14 > a:nth-of-type(1)",
-   "source": "Read the traditional account of the Sinai and Raithu martyrs",
+   "source": "Read the Roman Martyrology entry",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -3969,14 +3969,14 @@
   {
    "key": "saintDay.archive.2027-02-09.story",
    "selector": "#saint-day-2027-02-09 > p:nth-of-type(2)",
-   "source": "On February 9, the Maronite Church celebrates its father, Saint Maron, with a holy day of obligation. Born in the fourth century near Cyrrhus in Syria, he lived mostly under the open sky in prayer and fasting. People came to him for healing and advice, and his disciples carried on his way of life.",
+   "source": "On February 9, the Maronite Church celebrates its father, Saint Maron, with a holy day of obligation. Born in the fourth century in Syria, he lived mostly under the open sky in prayer. People came to him for healing, and his disciples carried on his way of life.",
    "kind": "text",
    "nodeIndex": 0
   },
   {
    "key": "saintDay.archive.2027-02-09.provenance",
    "selector": "#saint-day-2027-02-09 > p:nth-of-type(3)",
-   "source": "Traditional account from the Orthodox Church in America.",
+   "source": "Brief account based on the Maronite Synaxarion (Lebanese Maronite Order).",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -9043,14 +9043,14 @@
   "saintDay.archive.2027-01-08.date": "08.01.2027",
   "saintDay.archive.2027-01-08.calendar": "Maronite calendar",
   "saintDay.archive.2027-01-08.name": "Saint Carterius of Caesarea in Cappadocia",
-  "saintDay.archive.2027-01-08.story": "On January 8, the Maronite calendar lists Saint Carterius, a priest of Caesarea in Cappadocia. The traditional account says he lived during the reign of Diocletian and was a teacher in Caesarea, and that he was tortured and put to death on the orders of the procurator Urbanus. His steadfastness invites us to hold to our faith.",
-  "saintDay.archive.2027-01-08.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-01-08.story": "On January 8, the Maronite calendar lists Saint Carterius, a priest of Caesarea in Cappadocia. The traditional account says he was a teacher in Caesarea, and that he was tortured and put to death. His steadfastness invites us to hold to our faith.",
+  "saintDay.archive.2027-01-08.provenance": "Brief account based on the Maronite Synaxarion (Lebanese Maronite Order).",
   "saintDay.archive.2027-01-08.infoCta": "Read the traditional account of Saint Carterius",
   "saintDay.archive.2027-01-09.date": "09.01.2027",
   "saintDay.archive.2027-01-09.calendar": "Maronite calendar",
   "saintDay.archive.2027-01-09.name": "Saint Eustratius the Wonderworker",
-  "saintDay.archive.2027-01-09.story": "On January 9, the Maronite calendar lists Saint Eustratius the Wonderworker. The traditional account says he came from Tarsia in Bithynia, left home at twenty to live as a monk in the Abgar monastery on Olympus in Asia Minor, and was later chosen as its igumen. Prayer was always on his lips, and he died in peace at the age of 95.",
-  "saintDay.archive.2027-01-09.provenance": "Traditional account from the Orthodox Church in America; his birthplace follows the Greek Life of the saint.",
+  "saintDay.archive.2027-01-09.story": "On January 9, the Maronite calendar lists Saint Eustratius the Wonderworker. The traditional account says he left home at twenty to live as a monk in the Abgar monastery on Olympus in Asia Minor, and was later chosen as its igumen. He died at the age of 95.",
+  "saintDay.archive.2027-01-09.provenance": "Brief account based on the Maronite Synaxarion (Lebanese Maronite Order) and the Roman Martyrology.",
   "saintDay.archive.2027-01-09.infoCta": "Read the traditional account of Saint Eustratius",
   "saintDay.archive.2027-01-10.date": "10.01.2027",
   "saintDay.archive.2027-01-10.calendar": "Maronite calendar",
@@ -9061,8 +9061,8 @@
   "saintDay.archive.2027-01-11.date": "11.01.2027",
   "saintDay.archive.2027-01-11.calendar": "Maronite calendar",
   "saintDay.archive.2027-01-11.name": "Saint Theodosius the Great",
-  "saintDay.archive.2027-01-11.story": "On January 11, the Maronite calendar lists Saint Theodosius the Great. The traditional account says he was born in Cappadocia of pious parents, settled in Palestine in a cave, and became the founder of a large monastic community as people came to live under his guidance. His life invites us to seek God in prayer and community.",
-  "saintDay.archive.2027-01-11.provenance": "Traditional account from the Orthodox Church in America, which calls him the Cenobiarch.",
+  "saintDay.archive.2027-01-11.story": "On January 11, the Maronite calendar lists Saint Theodosius the Great. The traditional account says he was born in Cappadocia, settled in Palestine in a cave, and became the founder of a large monastic community as people came to live under his guidance. His life invites us to seek God in prayer and community.",
+  "saintDay.archive.2027-01-11.provenance": "Brief account based on the Maronite Synaxarion (Lebanese Maronite Order).",
   "saintDay.archive.2027-01-11.infoCta": "Read the traditional account of Saint Theodosius",
   "saintDay.archive.2027-01-12.date": "12.01.2027",
   "saintDay.archive.2027-01-12.calendar": "Maronite calendar",
@@ -9073,15 +9073,15 @@
   "saintDay.archive.2027-01-13.date": "13.01.2027",
   "saintDay.archive.2027-01-13.calendar": "Maronite calendar",
   "saintDay.archive.2027-01-13.name": "Saint Jacob, Bishop of Nisibis",
-  "saintDay.archive.2027-01-13.story": "On January 13, the Maronite calendar lists Saint Jacob, Bishop of Nisibis. The traditional account says he loved solitude from his youth and lived as an ascetic in the mountains around Nisibis, and that the people of Nisibis later chose him as their bishop. The calendar also lists Saint Hilary, Bishop of Poitiers, a Doctor of the Church, on this date.",
-  "saintDay.archive.2027-01-13.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-01-13.story": "On January 13, the Maronite calendar lists Saint Jacob, Bishop of Nisibis. The traditional account says he lived as an ascetic, and that the people of Nisibis later chose him as their bishop. The calendar also lists Saint Hilary, Bishop of Poitiers, a Doctor of the Church, on this date.",
+  "saintDay.archive.2027-01-13.provenance": "Brief account based on the Maronite Synaxarion (Lebanese Maronite Order).",
   "saintDay.archive.2027-01-13.infoCta": "Read the traditional account of Saint Jacob of Nisibis",
   "saintDay.archive.2027-01-14.date": "14.01.2027",
   "saintDay.archive.2027-01-14.calendar": "Maronite calendar",
   "saintDay.archive.2027-01-14.name": "The Monastic Martyrs of Sinai and Raithu",
-  "saintDay.archive.2027-01-14.story": "On January 14, the Maronite calendar remembers the Monastic Martyrs of Sinai and Raithu. The traditional account tells of monks and hermits at Mount Sinai and at Raithu, on the shores of the Red Sea, who were killed by raiders. We can remember them by praying for monks and for all who suffer for their faith.",
-  "saintDay.archive.2027-01-14.provenance": "Traditional account from the Orthodox Church in America.",
-  "saintDay.archive.2027-01-14.infoCta": "Read the traditional account of the Sinai and Raithu martyrs",
+  "saintDay.archive.2027-01-14.story": "On January 14, the Maronite calendar remembers the Monastic Martyrs of Sinai and Raithu. The traditional account tells of monks at Mount Sinai and at Raithu who were killed. We can remember them by praying for monks and for all who suffer for their faith.",
+  "saintDay.archive.2027-01-14.provenance": "Brief account based on the Roman Martyrology (English transcription of the 2004 text).",
+  "saintDay.archive.2027-01-14.infoCta": "Read the Roman Martyrology entry",
   "saintDay.archive.2027-01-15.date": "15.01.2027",
   "saintDay.archive.2027-01-15.calendar": "Maronite calendar",
   "saintDay.archive.2027-01-15.name": "Our Lady of the Planting",
@@ -9235,8 +9235,8 @@
   "saintDay.archive.2027-02-09.date": "09.02.2027",
   "saintDay.archive.2027-02-09.calendar": "Maronite calendar",
   "saintDay.archive.2027-02-09.name": "Saint Maron, Father of the Maronite Church",
-  "saintDay.archive.2027-02-09.story": "On February 9, the Maronite Church celebrates its father, Saint Maron, with a holy day of obligation. Born in the fourth century near Cyrrhus in Syria, he lived mostly under the open sky in prayer and fasting. People came to him for healing and advice, and his disciples carried on his way of life.",
-  "saintDay.archive.2027-02-09.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-02-09.story": "On February 9, the Maronite Church celebrates its father, Saint Maron, with a holy day of obligation. Born in the fourth century in Syria, he lived mostly under the open sky in prayer. People came to him for healing, and his disciples carried on his way of life.",
+  "saintDay.archive.2027-02-09.provenance": "Brief account based on the Maronite Synaxarion (Lebanese Maronite Order).",
   "saintDay.archive.2027-02-09.infoCta": "Read about Saint Maron",
   "saintDay.archive.2027-02-10.date": "10.02.2027",
   "saintDay.archive.2027-02-10.calendar": "Maronite calendar",
