@@ -151,5 +151,31 @@ class ArabicPages(unittest.TestCase):
             self.assertIs(arabic.take_out(family, lang, self.page), self.page)
 
 
+# Cards "Saint of the Day" that name or link an Orthodox site. Each still needs its Catholic source; none may be added.
+ORTHODOX = re.compile(r'oca\.org|johnsanidopoulos\.com|goarch\.org|antiochian\.org|\bOCA\b|Orthodox Church')
+STILL_ORTHODOX = 81
+
+
+class SaintCards(unittest.TestCase):
+    def setUp(self):
+        self.found = set()
+        for item in json.loads((ROOT / 'locales/saint-day-archive.json').read_text())['entries']:
+            words = [item['entry'].get('infoUrl') or ''] if 'entry' in item else [item.get('reviewedHtml') or '']
+            if ORTHODOX.search(' '.join(words + [text.get('provenance') or '' for text in item.get('copy', {}).values()])):
+                self.found.add(item['date'])
+
+    def test_the_day_after_the_epiphany_stands_on_the_gospel_in_every_language(self):
+        self.assertNotIn('2027-01-07', self.found)
+        for page in ('index.html', *(f'{lang}/index.html' for lang in ('ar', 'de', 'es', 'fr', 'hi', 'it', 'pl', 'pt', 'ru', 'th', 'zh-Hans'))):
+            card = re.search(r'<template data-saint-date="2027-01-07">[\s\S]*?</template>', (ROOT / page).read_text())
+            if card:  # The cards of a homepage are those of the next days.
+                with self.subTest(page=page):
+                    self.assertIn('https://bible.usccb.org/bible/matthew/3', card[0])
+                    self.assertFalse(ORTHODOX.search(card[0]))
+
+    def test_no_further_card_leans_on_an_orthodox_site(self):
+        self.assertLessEqual(len(self.found), STILL_ORTHODOX)
+
+
 if __name__ == '__main__':
     unittest.main()

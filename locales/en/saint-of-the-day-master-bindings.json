@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "72776adb8b1e42f31ac5478a13713ebbedb2b36afbca059d00a6da712303fe9a",
- "sourceRevision": "4cb055d6",
+ "masterSha256": "cff9a038942da99930205be66b35517280a27548cb87d666ed1c0777517f9529",
+ "sourceRevision": "ed01ed544",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -2590,7 +2590,7 @@
   {
    "key": "saintDay.archive.2027-01-07.provenance",
    "selector": "#saint-day-2027-01-07 > p:nth-of-type(3)",
-   "source": "The OCA describes the custom of honoring the Forerunner on the day after Theophany.",
+   "source": "Based on Matthew 3:1–17.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -9038,7 +9038,7 @@
   "saintDay.archive.2027-01-07.calendar": "Maronite calendar",
   "saintDay.archive.2027-01-07.name": "The Praises of Saint John the Baptist",
   "saintDay.archive.2027-01-07.story": "On January 7, the day after the Glorious Epiphany, the Maronite calendar keeps the Praises of Saint John the Baptist. John prepared the way for the Lord and baptized him in the Jordan. His example invites us to point others toward Christ.",
-  "saintDay.archive.2027-01-07.provenance": "The OCA describes the custom of honoring the Forerunner on the day after Theophany.",
+  "saintDay.archive.2027-01-07.provenance": "Based on Matthew 3:1–17.",
   "saintDay.archive.2027-01-07.infoCta": "Read about Saint John the Baptist",
   "saintDay.archive.2027-01-08.date": "08.01.2027",
   "saintDay.archive.2027-01-08.calendar": "Maronite calendar",
