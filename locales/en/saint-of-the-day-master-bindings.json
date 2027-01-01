@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "f6c891b726edee7c724e4d7835502d5aff600cbcfa2a3be9903d6a5b994621a7",
- "sourceRevision": "f055ca404",
+ "masterSha256": "2fe321cbf282362223918ac884aa870b6f4c28b0590151726585c30879747df3",
+ "sourceRevision": "aa6f3a384",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -468,7 +468,7 @@
   },
   {
    "key": "saintDay.this-week-s-saints.maronite-calendar",
-   "selector": "#saint-day-2026-11-17 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-11-17 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -503,7 +503,7 @@
   },
   {
    "key": "saintDay.this-week-s-saints.maronite-calendar",
-   "selector": "#saint-day-2026-11-18 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-11-18 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -538,7 +538,7 @@
   },
   {
    "key": "saintDay.this-week-s-saints.maronite-calendar",
-   "selector": "#saint-day-2026-11-19 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-11-19 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -573,7 +573,7 @@
   },
   {
    "key": "saintDay.this-week-s-saints.maronite-calendar",
-   "selector": "#saint-day-2026-11-20 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-11-20 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -608,7 +608,7 @@
   },
   {
    "key": "saintDay.this-week-s-saints.maronite-calendar",
-   "selector": "#saint-day-2026-11-21 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-11-21 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -643,7 +643,7 @@
   },
   {
    "key": "saintDay.this-week-s-saints.maronite-calendar",
-   "selector": "#saint-day-2026-11-22 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-11-22 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -678,7 +678,7 @@
   },
   {
    "key": "saintDay.archive.2026-11-23.calendar",
-   "selector": "#saint-day-2026-11-23 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-11-23 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -720,7 +720,7 @@
   },
   {
    "key": "saintDay.archive.2026-11-24.calendar",
-   "selector": "#saint-day-2026-11-24 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-11-24 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -762,7 +762,7 @@
   },
   {
    "key": "saintDay.archive.2026-11-25.calendar",
-   "selector": "#saint-day-2026-11-25 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-11-25 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -804,7 +804,7 @@
   },
   {
    "key": "saintDay.archive.2026-11-26.calendar",
-   "selector": "#saint-day-2026-11-26 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-11-26 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -846,7 +846,7 @@
   },
   {
    "key": "saintDay.archive.2026-11-27.calendar",
-   "selector": "#saint-day-2026-11-27 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-11-27 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -888,7 +888,7 @@
   },
   {
    "key": "saintDay.archive.2026-11-28.calendar",
-   "selector": "#saint-day-2026-11-28 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-11-28 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -930,7 +930,7 @@
   },
   {
    "key": "saintDay.archive.2026-11-29.calendar",
-   "selector": "#saint-day-2026-11-29 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-11-29 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -972,7 +972,7 @@
   },
   {
    "key": "saintDay.archive.2026-11-30.calendar",
-   "selector": "#saint-day-2026-11-30 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-11-30 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1014,7 +1014,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-01.calendar",
-   "selector": "#saint-day-2026-12-01 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-01 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1056,7 +1056,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-02.calendar",
-   "selector": "#saint-day-2026-12-02 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-02 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1098,7 +1098,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-03.calendar",
-   "selector": "#saint-day-2026-12-03 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-03 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1140,7 +1140,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-04.calendar",
-   "selector": "#saint-day-2026-12-04 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-04 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1182,7 +1182,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-05.calendar",
-   "selector": "#saint-day-2026-12-05 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-05 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1224,7 +1224,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-06.calendar",
-   "selector": "#saint-day-2026-12-06 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-06 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1266,7 +1266,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-07.calendar",
-   "selector": "#saint-day-2026-12-07 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-07 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1308,7 +1308,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-08.calendar",
-   "selector": "#saint-day-2026-12-08 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-08 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1350,7 +1350,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-09.calendar",
-   "selector": "#saint-day-2026-12-09 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-09 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1392,7 +1392,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-10.calendar",
-   "selector": "#saint-day-2026-12-10 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-10 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1434,7 +1434,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-11.calendar",
-   "selector": "#saint-day-2026-12-11 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-11 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1476,7 +1476,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-12.calendar",
-   "selector": "#saint-day-2026-12-12 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-12 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1518,7 +1518,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-13.calendar",
-   "selector": "#saint-day-2026-12-13 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-13 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1560,7 +1560,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-14.calendar",
-   "selector": "#saint-day-2026-12-14 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-14 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1602,7 +1602,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-15.calendar",
-   "selector": "#saint-day-2026-12-15 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-15 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1644,7 +1644,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-16.calendar",
-   "selector": "#saint-day-2026-12-16 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-16 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1686,7 +1686,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-17.calendar",
-   "selector": "#saint-day-2026-12-17 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-17 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1728,7 +1728,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-18.calendar",
-   "selector": "#saint-day-2026-12-18 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-18 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1770,7 +1770,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-19.calendar",
-   "selector": "#saint-day-2026-12-19 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-19 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1812,7 +1812,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-20.calendar",
-   "selector": "#saint-day-2026-12-20 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-20 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0
@@ -1854,7 +1854,7 @@
   },
   {
    "key": "saintDay.archive.2026-12-21.calendar",
-   "selector": "#saint-day-2026-12-21 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "selector": "#saint-day-2026-12-21 > p:nth-of-type(1) > span:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Maronite calendar",
    "kind": "text",
    "nodeIndex": 0

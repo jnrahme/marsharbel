@@ -117,15 +117,16 @@ class ArchiveHistory(unittest.TestCase):
 
  def test_every_card_leads_to_the_calendar_that_has_its_day(self):
   # A life of a saint can stand on another day there: the Order has Saint Hilary on the 14th, the calendar of the Eparchy on the 13th.
+  # From this day on a calendar has the days of the cards. Every name was compared with its day there on 1 January 2027. The next calendar gets its own line.
+  calendars=[('2026-11-17','https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf'),('2026-12-27','https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf')]
   from bs4 import BeautifulSoup
-  entries=[e for e in json.loads((ROOT/'locales/saint-day-archive.json').read_text())['entries'] if 'copy' in e]
+  dates=[e['date'] for e in json.loads((ROOT/'locales/saint-day-archive.json').read_text())['entries']]
   for lang in json.loads((ROOT/'locales/registry.json').read_text())['homePublicationLocales']:
-   page=BeautifulSoup((ROOT/('' if lang=='en' else lang)/'saint-of-the-day.html').read_text(),'html.parser');linked=0
-   for e in entries:
-    name=page.select_one(f'#saint-day-{e["date"]} > .news-lead-kicker > .news-meta')
-    calendar=e['entry']['sources'][0];known=calendar.startswith(archive.CALENDARS);linked+=known
-    self.assertEqual([a['href'] for a in name.select('a') if a.get_text(strip=True)==name.get_text(strip=True)!=''],[calendar] if known else [],(lang,e['date']))
-   self.assertGreater(linked,160,lang)
+   page=BeautifulSoup((ROOT/('' if lang=='en' else lang)/'saint-of-the-day.html').read_text(),'html.parser')
+   self.assertEqual([a['id'] for a in page.select('article[id^="saint-day-"]')],['saint-day-'+d for d in dates],lang)
+   for day in dates:
+    name=page.select_one(f'#saint-day-{day} > .news-lead-kicker > .news-meta')
+    self.assertEqual([a['href'] for a in name.select('a') if a.get_text(strip=True)==name.get_text(strip=True)!=''],[[url for start,url in calendars if start<=day][-1]],(lang,day))
  def test_catalog_key_coverage(self):
   base=json.loads((ROOT/'locales/en/saint-of-the-day-master-copy.json').read_text())
   for l in ['ar','de','es','fr','hi','it','pl','pt','ru','th','zh-Hans']:self.assertEqual(set(base),set(json.loads((ROOT/f'locales/{l}/saint-of-the-day-master-copy.json').read_text())))

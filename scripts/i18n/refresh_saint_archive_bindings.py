@@ -18,7 +18,11 @@ def refresh(root, *, verify_only=False):
   match=re.match(r'#saint-day-(\d{4}-\d{2}-\d{2}) > (.*)',b['selector'])
   if not match:raise ValueError('Unreviewed archive chrome changed: '+b['selector'])
   date,selector=match.groups();item=items[date]
-  if 'copy' not in item:raise ValueError('Historical archive binding changed: '+date)
+  if 'copy' not in item:
+   # The oldest cards keep every word and every key. Only the name of the calendar may stand in a link now.
+   before=existing.get(sig({**b,'selector':re.sub(r'( > span:nth-of-type\(1\)) > a:nth-of-type\(1\)$',r'\1',b['selector'])}))
+   if not before:raise ValueError('Historical archive binding changed: '+date)
+   b['key']=before['key'];continue
   if '> time:' in selector:field='date'
   elif '> span:' in selector:field='calendar'
   elif selector.startswith('h3:'):field='name'
