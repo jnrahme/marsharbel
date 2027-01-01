@@ -2190,17 +2190,17 @@ test('Vespers browses both faces and sold-out colors without enabling checkout',
 /* ---- The live clothes (store-wardrobe.js). A stand-in keeps the book of what the drawing is told; the drawing itself needs a graphics card. */
 const liveBook = page => page.addInitScript(() => {
   window.told = {};
-  const stand = (canvas, { garden, count, line, onReady, onLost, onPaint }) => {
-    const name = garden ? 'kids' : 'clothing', book = window.told[name] = { count, wear: {}, faces: {}, lose: onLost, calls: 0, at: 0 }, section = document.getElementById(name);
+  const stand = (canvas, { garden, pieces, line, onReady, onLost, onPaint }) => {
+    const count = pieces.length, name = garden ? 'kids' : 'clothing', book = window.told[name] = { count, wear: {}, faces: {}, lose: onLost, calls: 0, at: 0 }, section = document.getElementById(name);
     setTimeout(onReady, 30);
     let last = 0;
     requestAnimationFrame(function picture(t) { // It asks for the place of the line in every picture, and writes down whatever would stand beside a wrong name.
       const gap = last ? Math.min(.05, (t - last) / 1000) : .016; last = t;
       if (book.seen && gap > 0) {
-        const before = book.at, near = i => garden ? (Math.round(i) % count + count) % count : Math.min(count - 1, Math.max(0, Math.round(i)));
+        const before = book.at, near = i => (Math.round(i) % count + count) % count;
         book.at = line(gap, false);
         if (!window.touching) book.step = Math.max(book.step || 0, Math.abs(book.at - before));
-        const img = section.querySelector('.collection-stage img').dataset, named = garden ? [...section.querySelector('select').options].findIndex(o => o.value === img.pattern) : [...section.querySelectorAll('.collection-pieces button')].findIndex(b => b.dataset.piece === img.piece);
+        const img = section.querySelector('.collection-stage img').dataset, named = pieces.findIndex(p => p.key === img.piece + '/' + img.pattern);
         onPaint();
         if (near(book.at) !== named && !section.classList.contains('is-changing')) (book.wrong ||= []).push([book.at, named]);
       }
@@ -2208,8 +2208,8 @@ const liveBook = page => page.addInitScript(() => {
     });
     if (!window.touching) for (const [k, v] of [['pointerdown', true], ['pointerup', false], ['touchend', false]]) addEventListener(k, () => { window.touching = v; }, true);
     return {
-      get front() { const w = book.wear[book.chosen] || [, '', []]; return { key: w[1], sides: w[2], stands: true, aligned: true }; }, fill(i, img, key) { if (img && book.wear[i]?.[1] === key) book.wear[i][2][1] = true; }, missing(keys) { book.missing = keys; },
-      size(box, frame, words, pace) { Object.assign(book, { box, frame, words, pace }); }, wear(i, kind, photos, { key, twirl }) { book.calls++; book.wear[i] = [kind, key, photos.map((p, j) => !!p || (book.wear[i]?.[1] === key && book.wear[i][2][j])), twirl]; },
+      get front() { const w = book.wear[book.chosen] || [, '', []]; return { key: w[1], sides: w[2], stands: true, aligned: true }; },
+      size(box, frame, words, pace) { Object.assign(book, { box, frame, words, pace }); }, wear(i, j, img, far) { book.calls++; const { kind, key } = pieces[i], had = book.wear[i]; if (far) (book.far ||= {})[i] = true; else book.wear[i] = [kind, key, [0, 1].map(k => k === j || !!had?.[2][k])]; }, free(i) { delete book.wear[i]; },
       choose(i) { book.chosen = i; }, face(i, back) { book.faces[i] = back; }, near(z) { book.near = z; }, look(on) { book.seen = on; }, push() { book.pushed = true; }, touch() {}, wake() {}, paint() {}, destroy() {}
     };
   };
@@ -2318,19 +2318,26 @@ test('the live clothes wear what the page has chosen, side for side', async ({ p
   await liveBook(page);
   await shop(page);
   const errors = await visit(page, '/store#clothing');
-  const adult = page.locator('#clothing'), pieces = ['denim', 'crew', 'high-neck', 'pants', 'caps'];
+  const adult = page.locator('#clothing'), pieces = ['denim', 'crew', 'high-neck', 'pants', 'caps'], order = ['charbel', 'michael', 'found', 'iron', 'still', 'crown'];
+  const place = (kind, design) => pieces.indexOf(kind) * 6 + order.indexOf(design), worn = async name => Object.entries((await book(page, name))?.wear || {}).map(([i, w]) => [+i, w[1]]).sort((a, b) => a[0] - b[0]);
   await expect(adult).toHaveClass(/is-live/);
-  await expect.poll(async () => Object.keys((await book(page, 'clothing'))?.wear || {}).length).toBe(5);
-  for (const [i, kind] of pieces.entries()) expect((await book(page, 'clothing')).wear[i].slice(0, 2)).toEqual([kind, kind + '/charbel']);
+  // Every piece in every design hangs on one line; what is near has its whole photograph, all others a small one.
+  expect((await book(page, 'clothing')).count).toBe(30);
+  await expect.poll(() => worn('clothing')).toEqual([[0, 'denim/charbel'], [1, 'denim/michael'], [2, 'denim/found'], [28, 'caps/still'], [29, 'caps/crown']]);
+  await expect.poll(async () => Object.keys((await book(page, 'clothing')).far || {}).length, 'a small print of every piece').toBe(30);
   // Only a garment that has two printed views can show the other side; the rest never gets an invented one.
   expect((await book(page, 'clothing')).wear[0][2]).toEqual([true, false]);
-  await expect.poll(async () => (await book(page, 'clothing')).wear[2][2], 'its other side follows when there is time').toEqual([true, true]);
   await adult.locator('button[data-piece="high-neck"]').click();
-  await expect.poll(async () => (await book(page, 'clothing')).chosen).toBe(2);
+  const tee = place('high-neck', 'charbel');
+  await expect.poll(async () => (await book(page, 'clothing')).chosen).toBe(tee);
+  await expect.poll(async () => (await book(page, 'clothing')).wear[tee]?.[2], 'its other side follows when there is time').toEqual([true, true]);
+  await expect.poll(async () => (await worn('clothing')).map(w => w[0]), 'the whole photographs far away are given back').toEqual([10, 11, 12, 13, 14]);
   await adult.getByRole('button', { name: WORDS['preview.front'] }).click();
-  await expect.poll(async () => (await book(page, 'clothing')).faces[2]).toBe(true);
+  await expect.poll(async () => (await book(page, 'clothing')).faces[tee]).toBe(true);
   await adult.locator('select').selectOption('iron');
-  await expect.poll(async () => Object.values((await book(page, 'clothing')).wear).map(w => w[1])).toEqual(pieces.map(kind => kind + '/iron'));
+  await expect.poll(async () => (await book(page, 'clothing')).chosen).toBe(place('high-neck', 'iron'));
+  await adult.locator('button[data-piece="crew"]').click();
+  await expect.poll(async () => (await book(page, 'clothing')).chosen, 'another tab keeps the design').toBe(place('crew', 'iron'));
   await adult.locator('.collection-zoom').click();
   await expect(adult.locator('.collection-zoom')).toBeFocused();
   await expect.poll(async () => !!(await book(page, 'clothing')).near).toBe(true);
@@ -2346,11 +2353,12 @@ test('the live clothes wear what the page has chosen, side for side', async ({ p
   await expect(adult.locator('.collection-stage img')).toHaveAttribute('alt', /./);
   await page.locator('#kids').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
   const kids = page.locator('#kids'), designs = await kids.locator('select option').evaluateAll(all => all.map(o => o.value));
-  await expect.poll(async () => Object.values((await book(page, 'kids'))?.wear || {}).map(w => w[1])).toEqual(designs.map(d => 'baby/' + d));
+  await expect.poll(async () => (await book(page, 'kids'))?.chosen).toBe(0);
+  expect((await book(page, 'kids')).count).toBe(14);
   await kids.locator('button[data-piece="toddler"]').click();
-  await expect.poll(async () => Object.values((await book(page, 'kids')).wear).map(w => w[1])).toEqual(designs.map(d => 'toddler/' + d));
+  await expect.poll(async () => (await book(page, 'kids')).chosen).toBe(7);
   await kids.locator('select').selectOption('found');
-  await expect.poll(async () => (await book(page, 'kids')).chosen).toBe(designs.indexOf('found'));
+  await expect.poll(async () => (await book(page, 'kids')).chosen).toBe(7 + designs.indexOf('found'));
   expect(errors).toEqual([]);
 });
 
@@ -2393,22 +2401,32 @@ test('a hand on the live clothes: the line stays under it, a tap turns the piece
   let { pace } = await book(page, 'clothing');
   const first = await pull(spot, -.8 * pace);
   expect(Math.abs(first.gone - Math.round(.8 * pace)), 'the hanger is still under the hand').toBeLessThanOrEqual(3);
-  await pressed('crew');
+  const shows = (piece, design) => Promise.all([pressed(piece), expect(adult.locator('select')).toHaveValue(design)]);
+  await shows('denim', 'michael');
   await rests('clothing', 1);
   await pull(spot, .8 * pace);
   await rests('clothing', 0);
-  const end = await pull(spot, .9 * pace);
-  expect(end.place, 'the end of the rail gives way a little').toBeLessThan(-.05);
-  expect(end.place).toBeGreaterThan(-.5);
+  // Before the first piece hangs the last one of the last tab: the line has no end.
+  const before = await pull(spot, .8 * pace);
+  expect(Math.abs(before.gone + Math.round(.8 * pace)), 'nothing gives way like the end of a rail').toBeLessThanOrEqual(3);
+  await rests('clothing', -1);
+  await shows('caps', 'crown');
+  await pull(spot, -.8 * pace);
   await rests('clothing', 0);
-  await pressed('denim');
+  await shows('denim', 'charbel');
   // A tap beside the middle brings that piece, a tap in the middle turns it.
   const tap = (x, y) => touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y);
   await tap(spot[0] + pace, spot[1]);
-  await pressed('crew');
+  await shows('denim', 'michael');
   await rests('clothing', 1);
+  // After the last jacket comes the first crewneck.
+  await adult.locator('select').selectOption('crown');
+  await rests('clothing', 5);
+  await pull(spot, -.8 * pace);
+  await rests('clothing', 6);
+  await shows('crew', 'charbel');
   await adult.locator('button[data-piece="high-neck"]').click();
-  await rests('clothing', 2);
+  await rests('clothing', 12);
   spot = await middle(adult);
   const photo = adult.locator('.collection-stage img');
   await expect(photo).toHaveAttribute('data-view', 'back');
@@ -2418,7 +2436,7 @@ test('a hand on the live clothes: the line stays under it, a tap turns the piece
     const y = await page.evaluate(() => scrollY);
     await finger(page, stroke([spot[0], spot[1] + 60], [spot[0] + 14, spot[1] - 140], 260));
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(y + 120);
-    expect(await at('clothing')).toBe(2);
+    expect(await at('clothing')).toBe(12);
     await pressed('high-neck');
   }
   // The washing line goes round in both directions.
@@ -2432,6 +2450,7 @@ test('a hand on the live clothes: the line stays under it, a tap turns the piece
   await pull(spot, .8 * pace);
   await rests('kids', -1);
   await expect(kids.locator('select')).toHaveValue(designs.at(-1));
+  await expect(kids.locator('button[data-piece="toddler"]')).toHaveAttribute('aria-pressed', 'true');
   for (const place of [0, 1]) { await pull(spot, -.8 * pace); await rests('kids', place); }
   await expect(kids.locator('select')).toHaveValue(designs[1]);
   for (const name of ['clothing', 'kids']) expect((await book(page, name)).wrong, name + ': a name beside the wrong piece').toBeUndefined();
@@ -2446,18 +2465,18 @@ test('who catches the live clothes on their way to a named piece chooses with th
   const adult = page.locator('#clothing');
   await expect(adult).toHaveClass(/is-live/, { timeout: 20000 });
   await expect.poll(async () => (await book(page, 'clothing')).at, { timeout: 15000 }).toBe(0);
-  // The name asks for the cap, four places away. The hand comes in on the way, holds the line and lets go: counted in pictures, not in milliseconds.
+  // The name asks for the crewneck, six places away. The hand comes in on the way, holds the line and lets go: counted in pictures, not in milliseconds.
   const seen = await page.evaluate(() => new Promise(done => {
     const section = document.querySelector('#clothing'), track = section.querySelector('.collection-track'), pieces = [...section.querySelectorAll('.collection-pieces button')], line = window.told.clothing, r = track.getBoundingClientRect(), log = [];
     const send = (type, dx) => (type === 'pointerdown' ? track : window).dispatchEvent(new PointerEvent(type, { pointerId: 9, pointerType: 'mouse', isPrimary: true, button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, clientX: r.left + r.width / 2 + dx, clientY: r.top + r.height * .4 }));
     let n = 0;
-    pieces[4].click();
+    pieces[1].click();
     requestAnimationFrame(function look() {
       if (n || line.at > 1.3) n++;
       if (n === 1) send('pointerdown', 0);
       else if (n > 1 && n < 12) send('pointermove', n * 3);
       else if (n === 30) send('pointerup', 33);
-      if (n > 13) log.push([line.at, pieces.findIndex(b => b.getAttribute('aria-pressed') === 'true'), section.classList.contains('is-changing'), n < 30]);
+      if (n > 13) log.push([line.at, pieces.findIndex(b => b.getAttribute('aria-pressed') === 'true') * 6 + section.querySelector('select').selectedIndex, section.classList.contains('is-changing'), n < 30]);
       if (n < 75) requestAnimationFrame(look); else done(log);
     });
   }));
