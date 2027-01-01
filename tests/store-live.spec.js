@@ -1741,20 +1741,52 @@ for (const late of ['front','back']) test('WebKit renders the enlarged Iron prin
   });
 });
 
+// Ask WebGL which draws of the middle garment passed the depth and discard tests.
+// Cache the last frame when drawing sleeps. Scenery, shadow and hanger never count.
+function watchCloth() {
+  // Delay only the stand's copy on the ordinary design change.
+  const get = window.fetch;
+  window.fetch = async (...a) => {
+    if (String(a[0]).includes('high-neck-iron-')) await new Promise(go => setTimeout(go, 950));
+    return get(...a);
+  };
+  const gl = WebGL2RenderingContext.prototype, { getUniformLocation, uniform4fv, bindFramebuffer, drawElements } = gl, names = new WeakMap();
+  gl.getUniformLocation = function (program, name) { const at = getUniformLocation.apply(this, arguments); if (at) names.set(at, name); return at; };
+  let screen, peg, lens, eye, opacity;
+  gl.bindFramebuffer = function (target, frame) {
+    screen = !frame && this.canvas.closest?.('#clothing');
+    if (screen) screen.draws = [];
+    return bindFramebuffer.apply(this, arguments);
+  };
+  gl.uniform4fv = function (location, v) {
+    if (screen) {
+      const name = names.get(location);
+      if (name === 'uLens') lens = v[0];
+      if (name === 'uCam') eye = v;
+      if (name === 'uPeg') peg = v;
+      if (name === 'uTone') opacity = 1 - v[2];
+    }
+    return uniform4fv.apply(this, arguments);
+  };
+  gl.drawElements = function () {
+    const here = screen && peg && opacity > .3 && Math.abs(peg[0] - eye[0]) * lens * this.canvas.clientWidth / (2 * (eye[2] - peg[2])) <= .51 * screen.wardrobe.state.pace;
+    peg = null;
+    if (!here) return drawElements.apply(this, arguments);
+    const query = this.createQuery();
+    screen.draws.push(query);
+    this.beginQuery(this.ANY_SAMPLES_PASSED, query);
+    drawElements.apply(this, arguments);
+    this.endQuery(this.ANY_SAMPLES_PASSED);
+  };
+}
+
 // Looking only at the final frame misses an empty interval shorter than a tap.
 for (const engine of [chromium, firefox, webkit]) test('a ready photo stays visible until the stand takes over in ' + engine.name(), async ({}, info) => {
   test.skip(!fs.existsSync(engine.executablePath()), 'browser unavailable');
   test.setTimeout(85000);
   await withBrowser(engine, async by => {
     for (const size of [{...PHONE, isMobile:engine !== firefox}, WIDE]) {
-      const at = await open(info, size, 'high-neck-tee', { by, before: () => {
-        // Delay only the stand's copy on the ordinary design change.
-        const get = window.fetch;
-        window.fetch = async (...a) => {
-          if (String(a[0]).includes('high-neck-iron-')) await new Promise(go => setTimeout(go, 950));
-          return get(...a);
-        };
-      } });
+      const at = await open(info, size, 'high-neck-tee', { by, before: watchCloth });
       try {
         const { section, page } = at;
         await page.keyboard.press('Shift');
@@ -1798,26 +1830,32 @@ for (const engine of [chromium, firefox, webkit]) test('a ready photo stays visi
           const report = await section.evaluate(async e => {
             const cv = e.querySelector('canvas'), img = e.querySelector('.collection-stage img');
             const start = performance.now();
-            const sample = { frames:0, photo:0, live:0, low:0, min:1 };
+            const gl = cv.getContext('webgl2'), needed = [];
+            const sample = { frames:0, photo:0, live:0, low:0 };
             do {
               await new Promise(requestAnimationFrame);
-              if (!img.hasAttribute('data-lit') || img.hidden) continue;
-              const a = +getComputedStyle(cv).opacity, b = +getComputedStyle(img).opacity;
+              const a = +getComputedStyle(cv).opacity;
+              const photo = img.hasAttribute('data-lit') && !img.hidden && +getComputedStyle(img).opacity > .3;
               sample.frames++;
-              if (b > .3) sample.photo++;
+              if (photo) sample.photo++;
+              else needed.push(a > .3 ? e.draws || [] : []);
               if (a > .99 && e.wardrobe.front.aligned) sample.live++;
-              sample.min = Math.min(sample.min, Math.max(a,b));
-              if (a < .3 && b < .3) sample.low++;
-            } while (performance.now() - start < 2300 || sample.frames < 60 && performance.now() - start < 9000); // The line moves by pictures: a starved browser showed 11 in this time, too few for the way.
+            } while (performance.now() - start < 2300 || sample.frames < 60 && performance.now() - start < 9000);
+            const queries = [...new Set(needed.flat())];
+            while (queries.some(q => !gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE))) {
+              if (performance.now() - start > 12000) throw Error('WebGL visibility query timed out');
+              await new Promise(requestAnimationFrame);
+            }
+            sample.low = needed.filter(draws => !draws.some(q => gl.getQueryParameter(q, gl.QUERY_RESULT))).length;
             return sample;
           });
           const label = size.viewport.width + ' ' + path;
           console.log(label, report);
-          expect.soft(report.frames, label).toBeGreaterThan(8);
+          expect.soft(report.frames, label).toBeGreaterThanOrEqual(60);
           // Behind the photograph of a model the piece has turned already, and a late design hangs as plain cloth: nothing has to stand in for them.
           if (path === 'flip') expect.soft(report.photo + await section.evaluate(e => e.beforeZoom), label).toBeGreaterThan(0);
           expect.soft(report.live, label).toBeGreaterThan(0);
-          expect.soft(report.low, label + ' both layers below 30%').toBe(0);
+          expect.soft(report.low, label + ' no photo or middle garment').toBe(0);
           await expect(section).toHaveClass(/is-live/);
           if (path === 'flip') await press(zoom);
         }
@@ -2640,18 +2678,62 @@ test('the photograph of the model stays under the hand also when the line came t
   } finally { await at.end(); }
 });
 
-// Without its photograph a design ended the line: the page went back to its still picture, which takes no swipe.
-test('a swipe goes on over a design whose photograph never comes', async ({}, info) => {
-  const at = await open(info, WIDE, 'clothing', { routes: { '**/denim-michael-back.webp': r => r.abort() } }), { page, section } = at;
+for (const [hash, first, missing, next] of [['clothing','denim/charbel','denim-michael-back','denim/found'], ['kids','baby/always','baby-love-front','baby/charbel']]) {
+  test('swipe and wheel from the centre of the missing preview message in ' + hash, async ({}, info) => {
+    const at = await open(info, { ...WIDE, hasTouch: true }, hash, { setup: salePage, routes: { ['**/' + missing + '.webp']: r => r.abort() } }), { page, section } = at;
+    try {
+      await wears(at, first); await middle(at); await held(at);
+      const error = section.locator('.collection-error'), { pace } = await at.state();
+      for (const input of ['touch', 'wheel']) {
+        await section.locator('select').selectOption(missing.split('-')[1]);
+        await held(at); await expect(error).toBeVisible();
+        await expect(section).toHaveClass(/is-live/); await expect(section).not.toHaveClass(/is-changing/);
+        const item = (await at.state()).items[1];
+        expect(item.slice(3, 6)).toEqual([1, true, expect.any(Number)]);
+        expect(item[6][0]).toBe(false);
+        expect(item[7]).toBe(false);
+        if (hash === 'clothing') expect(item[6][1]).toBe(false);
+        const r = await error.boundingBox(), x = r.x + r.width / 2, y = r.y + r.height / 2;
+        if (input === 'touch') await finger(page, stroke([x, y], [x - .65 * pace, y], 400), { hold: 120 });
+        else { await page.mouse.move(x, y); await page.mouse.wheel(.65 * pace, 0); }
+        await expect(section.locator('select'), input).toHaveValue(next.split('/')[1]);
+        await wears(at, next); await held(at); await expect(error).toBeHidden();
+        expect((await at.state()).turnAt).toBe(2);
+      }
+      expect(at.errors).toEqual([]);
+    } finally { await at.end(); }
+  });
+}
+
+test('a late white cap keeps its catalogue colour and waits anew on return', async ({}, info) => {
+  test.setTimeout(45000);
+  let release;
+  const wait = new Promise(go => { release = go; });
+  const at = await open(info, WIDE, 'clothing', { setup: salePage, routes: { '**/caps-crown-front.webp': async r => { await wait; await r.continue().catch(() => {}); } } });
+  const { section, page } = at, select = section.locator('select'), action = section.locator('.collection-offer button');
   try {
     await wears(at, 'denim/charbel'); await middle(at); await held(at);
-    await pull(at, .6); await held(at); await expect(section.locator('select')).toHaveValue('michael');
-    await page.waitForTimeout(2600);
-    await expect(section).toHaveClass(/is-live/); await expect(section).not.toHaveClass(/is-changing/);
-    expect((await at.state()).items[1].slice(3, 8)).toEqual([1, true, expect.any(Number), [false, false], false]); // Plain cloth.
-    await pull(at, .6); await held(at); expect((await at.state()).turnAt).toBe(2); await wears(at, 'denim/found');
+    await section.locator('button[data-piece=caps]').click(); await wears(at, 'caps/charbel'); await held(at);
+    await select.selectOption('crown'); await rests(at, -1);
+    const green = await section.evaluate(e => {
+      const cloth = e.querySelector('canvas'), q = cloth.width / cloth.getBoundingClientRect().width;
+      const [x,y] = e.wardrobe.where(.5,.26), pen = document.createElement('canvas').getContext('2d');
+      e.wardrobe.paint(); pen.drawImage(cloth,x*q-4,y*q-4,8,8,0,0,8,8);
+      return pen.getImageData(4,4,1,1).data[1];
+    });
+    expect.soft(green, 'white cloth above the emblem').toBeGreaterThan(165);
+    await page.waitForTimeout(1700);
+    await action.evaluate(b => b.click());
+    await expect(page.locator('#store-piece[open]')).toHaveCount(0);
+    await expect(section).toHaveClass(/is-changing/);
+    await expect(section).not.toHaveClass(/is-changing/, { timeout: 5000 });
+    await select.selectOption('still'); await wears(at, 'caps/still'); await held(at);
+    await select.selectOption('crown'); await rests(at, -1);
+    await expect(section).toHaveClass(/is-changing/);
+    release(); await wears(at, 'caps/crown'); await expect(section).not.toHaveClass(/is-changing/);
+    await action.click(); await expect(page.locator('#store-piece input[data-option=Color]:checked')).toHaveValue('White');
     expect(at.errors).toEqual([]);
-  } finally { await at.end(); }
+  } finally { release(); await at.end(); }
 });
 
 test('the keyboard keeps its place when the line goes on to a piece with one side', async ({}, info) => {
@@ -2659,10 +2741,18 @@ test('the keyboard keeps its place when the line goes on to a piece with one sid
   try {
     await wears(at, 'denim/charbel'); await middle(at);
     await section.locator('select').selectOption('crown'); await section.locator('button[data-piece="pants"]').click(); await wears(at, 'pants/crown'); await held(at);
-    await section.locator('.collection-flip').focus();
+    const flip = section.locator('.collection-flip');
+    await flip.focus(); await page.keyboard.press('Shift');
     const { x, y, width, height } = await section.locator('.collection-stage').boundingBox(), { pace } = await at.state(); await page.mouse.move(x + width / 2, y + height * .4);
-    await page.mouse.wheel(pace * .6, 0); await wears(at, 'caps/charbel');
-    await expect(section.locator('.collection-flip')).toBeHidden(); await expect(section.locator('button[data-piece="caps"]')).toBeFocused();
+    const top = await page.evaluate(() => scrollY);
+    await page.mouse.wheel(pace * .6, 0); await wears(at, 'caps/charbel'); await held(at);
+    await expect(flip).toBeFocused(); await expect(flip).toHaveAttribute('aria-disabled', 'true');
+    expect(await page.evaluate(() => scrollY)).toBe(top);
+    const image = section.locator('.collection-stage img'), cap = await image.elementHandle();
+    await page.keyboard.press('Enter'); await expect(image).toHaveAttribute('data-view','front');
+    expect(await cap.evaluate(el => el.isConnected)).toBe(true);
+    await page.keyboard.press('Tab'); await expect(flip).toBeHidden();
+    await section.locator('button[data-piece=pants]').click(); await expect(flip).toBeEnabled();
   } finally { await at.end(); }
 });
 
