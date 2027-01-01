@@ -2,6 +2,9 @@ const { test, expect } = require('@playwright/test');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
+// A page route does not intercept a service worker's own network requests.
+// Keep the production hostname entirely local, including on first install.
+test.use({ serviceWorkers: 'block' });
 // Isolated local bytes at the production hostname, never a production form or
 // GA request. This checks browser wiring, not GA4 receipt/DebugView.
 // These browsers stand for people. analytics-init.js does not count one that a program steers, so the sign of it is taken off.
@@ -25,7 +28,6 @@ test.beforeEach(async ({ context }) => {
 });
 const events = page => page.evaluate(() => Array.from(window.dataLayer || []).filter(row => row[0] === 'event').map(row => [row[1], row[2]]));
 test.describe('private subscription links', () => {
-  test.use({ serviceWorkers: 'block' });
   test('the tag skips a personal link nested in a feedback source or referrer', async ({ page }) => {
     const origin = 'https://marsharbel.com';
     const source = encodeURIComponent(origin + '/daily-prayer-result?token=synthetic');

@@ -1,7 +1,8 @@
-const CACHE_NAME = 'st-charbel-pwa-v6';
-const OFFLINE_URL = '/';  // Not /index.html: that answer was redirected, and browsers refuse it for a page.
+// The privacy inventory reads the full storage name directly from this file.
+const CACHE_NAME = 'st-charbel-pwa-v7';
+const CACHE_PREFIX = CACHE_NAME.replace(/-v\d+$/, '-');
+const OFFLINE_URL = '/';
 const PRECACHE_URLS = [
-  '/',
   '/styles.css?v=20260922-1',
   '/menu-words.js',
   '/media/fonts/cormorant-garamond-latin-v1.woff2',
@@ -12,123 +13,157 @@ const PRECACHE_URLS = [
   '/pwa/apple-touch-icon.png'
 ];
 
-// The styles and scripts of the homepage are read from the homepage. A list by hand named an older version of them, and without
-// a network the homepage came as a bare list of links.
-const saveHomepage = async cache => {
-  const page = await (await cache.match(OFFLINE_URL)).text();
-  const names = [...page.matchAll(/<(?:link|script)\b[^>]*\b(?:href|src)="([^"]+\.(?:css|js)(?:\?[^"]*)?)"/g)].map(found => new URL(found[1], self.location.origin + OFFLINE_URL));
-  await Promise.all(names.filter(name => name.origin === self.location.origin).map(name => cache.add(name.href).catch(() => {})));
+// Cache Storage does not enforce HTTP cache directives. Keep private pages,
+// signed requests and arbitrary query strings out of both reads and writes.
+const privatePage = /\/(?:account|submit-testimony|testimony-review|feedback|feedback-review|daily-prayer|daily-prayer-admin|daily-prayer-result|404)(?:\.html)?\/?$/i;
+const publicURL = url => {
+  if (url.origin !== self.location.origin || url.hash || (url.search && !/^\?v=[\w.-]+$/.test(url.search))) return false;
+  let path;
+  try { path = decodeURIComponent(url.pathname); } catch { return false; }
+  return !privatePage.test(path) && !/\.php(?:\/|$)/i.test(path);
+};
+const publicRequest = req => req.method === 'GET' && req.cache !== 'no-store' &&
+  !req.headers.has('authorization') && !req.headers.has('range');
+
+// Older scripts exposed personal addresses or could overwrite a newer draft.
+// Only the current letter editors are safe to reuse during a connection failure.
+const unsafeOfflineScript = url => {
+  const legacyLetter = (url.pathname === '/submit-testimony.js' || url.pathname === '/home-letter.js') &&
+    !['20261228-1', '20261228-2'].includes(url.searchParams.get('v'));
+  return url.pathname === '/analytics-init.js' || url.pathname === '/feedback.js' || legacyLetter;
+};
+
+const isCode = url => /\.(?:js|mjs|css)$/i.test(url.pathname);
+const isPage = url => /\.html$/i.test(url.pathname) || !/\.\w+$/.test(url.pathname);
+const isPublic = response => response.status === 200 && !response.redirected &&
+  !/(?:^|,)\s*(?:private|no-store)\b/i.test(response.headers.get('cache-control') || '');
+
+const rightType = (url, response) => {
+  const type = (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+  if (isPage(url)) return type === 'text/html';
+  if (isCode(url)) {
+    if (/\.css$/i.test(url.pathname)) return type === 'text/css';
+    // Hostinger sends this legacy JavaScript type on both GET and HEAD.
+    return type === 'application/x-javascript' || /^(?:text|application)\/(?:java|ecma)script$/.test(type);
+  }
+  if (/\.(?:json|webmanifest)$/i.test(url.pathname)) return /^application\/(?:manifest\+)?json$/.test(type);
+  return !!type && type !== 'text/html' && type !== 'application/xhtml+xml';
+};
+
+// A challenge can answer 200 with HTML. Only the site's own document may
+// replace a saved page. This checks the identity of the page, not its wording.
+const isSitePage = (html, url) => {
+  const link = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']([^"']+)["']/i);
+  return link && link[1] === 'https://marsharbel.com' + url.pathname;
+};
+
+const saveHomepage = async () => {
+  const home = new URL(OFFLINE_URL, self.location.origin);
+  const response = await fetch(home);
+  if (!isPublic(response) || !rightType(home, response)) throw new Error('PWA_HOME_UNAVAILABLE');
+  const html = await response.clone().text();
+  if (!isSitePage(html, home)) throw new Error('PWA_HOME_MISMATCH');
+  const cache = await caches.open(CACHE_NAME);
+  await cache.put(OFFLINE_URL, response);
+
+  // Read the list from this release. Stop on a block instead of starting a
+  // parallel batch of requests or activating a cache full of challenge pages.
+  const names = new Set(PRECACHE_URLS.map(path => new URL(path, home).href));
+  for (const match of html.matchAll(/<(?:link|script)\b[^>]*\b(?:href|src)="([^"]+\.(?:css|js)(?:\?[^"]*)?)"/g)) {
+    const url = new URL(match[1], home);
+    if (publicURL(url)) names.add(url.href);
+  }
+  for (const name of names) {
+    const asset = await fetch(name);
+    if (!isPublic(asset) || !rightType(new URL(name), asset)) throw new Error('PWA_ASSET_UNAVAILABLE');
+    await cache.put(name, asset);
+  }
 };
 
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(PRECACHE_URLS).then(() => saveHomepage(cache))).then(() => self.skipWaiting())
-  );
+  event.waitUntil(saveHomepage().then(() => self.skipWaiting()));
 });
 
-// The Cache API keeps complete addresses. Skip mail links and the private
-// routes covered by the server's no-store rule, including localized forms.
-const privateAddress = url => {
-  const hash = new URLSearchParams(url.hash.slice(1));
-  if (['token', 'token_hash', 'access_token', 'refresh_token'].some(key => url.searchParams.has(key) || hash.has(key))) return true;
-  let path;
-  try { path = decodeURIComponent(url.pathname); } catch { return true; }
-  return /\/(?:account|submit-testimony|testimony-review|feedback|feedback-review|daily-prayer|daily-prayer-admin|daily-prayer-result|404)(?:\.html)?\/?$/i.test(path);
+// Keep existing public reading through the v6 upgrade. Recheck the old entries
+// locally, one at a time, without fetching them or overwriting new install files.
+const keepPublicReading = async (previous, current) => {
+  for (const req of await previous.keys()) {
+    const url = new URL(req.url);
+    if (!publicRequest(req) || !publicURL(url) || unsafeOfflineScript(url) || await current.match(req)) continue;
+    const response = await previous.match(req);
+    if (!response || !isPublic(response) || !rightType(url, response)) continue;
+    if (response.url && !publicURL(new URL(response.url))) continue;
+    await savePublic(current, req, url, response);
+  }
 };
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    const older = (await caches.keys()).filter(key => key.startsWith('st-charbel-pwa-') && key !== CACHE_NAME);
-    await Promise.all(older.map(key => caches.delete(key)));
-    const cache = await caches.open(CACHE_NAME);
-    const stale = (await cache.keys()).filter(req => privateAddress(new URL(req.url)));
-    await Promise.all(stale.map(req => cache.delete(req)));
+    const current = await caches.open(CACHE_NAME);
+    for (const req of await current.keys()) {
+      if (!publicRequest(req) || !publicURL(new URL(req.url))) await current.delete(req);
+    }
+    for (const key of await caches.keys()) {
+      if (!key.startsWith(CACHE_PREFIX) || key === CACHE_NAME) continue;
+      if (key === CACHE_PREFIX + 'v6') {
+        // Running out of cache space must not retain private links or block activation.
+        await keepPublicReading(await caches.open(key), current).catch(() => {});
+      }
+      await caches.delete(key);
+    }
     await self.clients.claim();
   })());
 });
 
-// The browser's HTTP cache and the worker's offline copies are independent.
-const remember = (event, response) => {
+// The CDN sends scripts and styles whole even for conditional GETs. Reuse a
+// copy only when the server confirms its ETag. A refusal must not trigger a GET.
+const currentCopy = async (req, url, saved) => {
+  const copy = saved || await fetch(req.url, { cache: 'only-if-cached', mode: 'same-origin' });
+  if (!isPublic(copy) || !rightType(url, copy)) return null;
+  const version = copy.headers.get('etag');
+  if (!version) return null;
+  const now = await fetch(req.url, { method: 'HEAD', cache: 'no-store' });
+  if (now.status === 403 || now.status === 429 || now.status >= 500) return now;
+  if (now.ok && !rightType(url, now)) return Response.error();
+  return isPublic(now) && now.headers.get('etag') === version ? copy : null;
+};
+
+const savePublic = async (cache, req, url, response) => {
+  if (isPage(url) && !isSitePage(await response.clone().text(), url)) return;
+  if (!isPublic(response)) return cache.delete(req);
+  await cache.put(req, response);
+};
+
+const serve = async (event, url, start) => {
   const req = event.request;
-  const discard = /(?:^|,)\s*no-store\s*(?:,|$)/i.test(response.headers.get('Cache-Control') || '') ||
-    (response.url && privateAddress(new URL(response.url)));
-  if (discard || (response.ok && response.status !== 206)) {
-    const copy = discard ? null : response.clone();
-    event.waitUntil(caches.open(CACHE_NAME).then(cache => copy ? cache.put(req, copy) : cache.delete(req)).catch(() => {}));
+  const cache = await caches.open(CACHE_NAME).catch(() => null);
+  if (!cache) return fetch(req);
+  const saved = await cache.match(start ? OFFLINE_URL : req).catch(() => null);
+  const networkFirst = req.mode === 'navigate' || req.destination === 'script' || req.destination === 'style' ||
+    isCode(url) || isPage(url) || /\.(?:json|webmanifest)$/i.test(url.pathname);
+  if (saved && !networkFirst) return saved;
+
+  let response;
+  try {
+    const copy = isCode(url) ? await currentCopy(req, url, saved).catch(() => null) : null;
+    if (copy && (saved || !copy.ok)) return copy;
+    response = copy || await fetch(req);
+  } catch {
+    if (unsafeOfflineScript(url)) return new Response('', { headers: { 'Content-Type': 'application/javascript' } });
+    return saved || Response.error();
+  }
+  if (!start && response.status === 200 && !response.redirected && rightType(url, response)) {
+    // A full or unavailable cache must not turn a successful visit into an error.
+    event.waitUntil(savePublic(cache, req, url, response.clone()).catch(() => {}));
   }
   return response;
 };
 
-// The delivery network sends scripts and styles whole, about 190 KB on every page, even when the browser
-// only asks whether they have changed (measured on the live site, 27 December 2026). HEAD names the version
-// (ETag) without the file. A copy is used only if the server names the same version at this moment, so a new
-// page never gets an old style. Without a copy, a version or a network this gives null.
-const saved = async (req, options) => (await caches.open(CACHE_NAME)).match(req, options);
-const currentCopy = async req => {
-  const copy = await saved(req) || await fetch(req.url, { cache: 'only-if-cached', mode: 'same-origin' });
-  const version = copy.ok && copy.headers.get('etag');
-  if (!version) return null;
-  const now = await fetch(req.url, { method: 'HEAD', cache: 'no-store' });
-  return now.ok && now.headers.get('etag') === version ? copy : null;
-};
-
-// Without a network the saved page is shown, also if its address has other words behind the question mark: the installed app opens
-// /?source=pwa. A page that was never open gets the message of the browser, at its own address: a reload brings it when the network
-// is back. The homepage in its place took the address away and said nothing about the network.
-const savedPage = async req => await saved(req) || await saved(req, { ignoreSearch: true }) || Response.error();
-
-// Earlier versions copied private URLs or could erase a newer draft. Never
-// revive those versions on a failed request. Current letter editors can
-// still open offline at their own versioned addresses.
-const offlineAsset = async (req, url) => {
-  const legacyLetter = (url.pathname === '/submit-testimony.js' || url.pathname === '/home-letter.js') &&
-    !['20261228-1', '20261228-2'].includes(url.searchParams.get('v'));
-  if (url.pathname === '/analytics-init.js' || url.pathname === '/feedback.js' || legacyLetter) {
-    return new Response('', { headers: { 'Content-Type': 'application/javascript' } });
-  }
-  return await saved(req) || Response.error();
-};
-
 self.addEventListener('fetch', event => {
   const req = event.request;
-  if (req.method !== 'GET') return;
-
+  if (!publicRequest(req)) return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin || req.cache === 'no-store' || privateAddress(url)) return;
-
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req)
-        .then(response => remember(event, response))
-        .catch(() => savedPage(req))
-    );
-    return;
-  }
-
-  const isVersionSensitiveAsset =
-    req.destination === 'script' ||
-    req.destination === 'style' ||
-    url.pathname.endsWith('.js') ||
-    url.pathname.endsWith('.css') ||
-    url.pathname.endsWith('.html') ||
-    url.pathname.endsWith('.json') ||
-    !/\.\w+$/.test(url.pathname); // A page that a script reads: the last page of a book asks the shelf for the next one.
-
-  if (isVersionSensitiveAsset) {
-    const isCode = url.pathname.endsWith('.js') || url.pathname.endsWith('.css');
-    event.respondWith(
-      (isCode ? currentCopy(req).catch(() => null) : Promise.resolve(null))
-        .then(copy => copy || fetch(req))
-        .then(response => remember(event, response))
-        .catch(() => offlineAsset(req, url))
-    );
-    return;
-  }
-
-  event.respondWith(
-    saved(req).then(cached => {
-      if (cached) return cached;
-      return fetch(req).then(response => remember(event, response));
-    })
-  );
+  const start = req.mode === 'navigate' && url.href === self.location.origin + '/?source=pwa';
+  if (!start && !publicURL(url)) return;
+  event.respondWith(serve(event, url, start));
 });

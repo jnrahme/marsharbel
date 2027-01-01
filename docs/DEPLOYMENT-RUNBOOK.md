@@ -42,11 +42,20 @@ Prerequisites: repository write access, GitHub Actions access, and Hostinger hPa
 6. Visit the normal website URL in a fresh browser session and an existing session. Check the expected change and exercise homepage navigation, the rosary, and the storybook. For changed audio/images, open those features too.
 7. Record the release SHA, successful run URL, and smoke-check result. Only then promote that verified revision to `main` or begin another release. The current auto-created promotion PR is not evidence that deployment passed.
 
-For additional diagnostics, run this from a clean checkout of the exact pushed revision that contains the verifier:
+For additional diagnostics, first confirm the Actions verifier has stopped and the host is accepting normal traffic. Use a clean checkout of the exact pushed revision. Do not run a second sweep alongside the first.
 
 ```sh
 python3 scripts/qa/verify_deployment.py --base-url https://marsharbel.com
 ```
+
+### When Hostinger challenges requests
+
+1. Pause overlapping release checks, live browser crawls and IndexNow submissions. Keep the CDN cache warm. Record the UTC window, request methods, status codes, routes and client names privately. Compare Hostinger [access logs](https://www.hostinger.com/support/5650167-how-to-use-the-analytics-page-on-hostinger-dashboard-at-hostinger/) with the exact GitHub job times. The deployment checker uses `Marsharbel-Deployment-Check/1.0` and a `deployment-check` query. A matching time alone cannot identify the source.
+2. Inspect one normal homepage response. Check its contents and status. On a block or overload, respect the server's [Retry-After](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After). The verifier limits remote starts to four per second across its workers. It stops the queue on 403, 429, server errors or a recognized challenge. It permits at most six recovery waits and caps total requests at twice the file count plus 38. A failed file must match again before another full pass starts. An exhausted limit leaves the release unverified.
+3. Review traffic with the owner before changing CDN security. Reserve [Under Attack mode](https://www.hostinger.com/support/10695636-hostinger-cdn-security-levels/) for ongoing attacks. Record the previous setting, owner and end condition. Avoid geographic blocks based on volume alone. Check the effect on API clients, search crawlers and callbacks. Use provider logs to identify missed deliveries. Never replay a payment blindly.
+4. Resume with one paced verification on the current revision. Require all files to match in the same pass and review desktop and phone renders. Check a read-only JSON response and provider delivery status separately. Avoid changing the cache lifetime of unversioned JS or CSS.
+
+For local rehearsal run `python3 scripts/qa/test_verify_deployment.py TrafficProtection`, `python3 scripts/qa/test_submit_indexnow.py` and `npx playwright test tests/service-worker-versions.spec.js --project=phone`. A blocked origin must see only bounded recovery probes. A challenge must never earn a verification receipt or overwrite an offline page.
 
 Do not use File Manager, FTP, or a ZIP upload to replace `public_html` during normal releases. Preserve server-only configuration and the two retained sitemap files when changing deployment methods. Never commit secrets to Git.
 

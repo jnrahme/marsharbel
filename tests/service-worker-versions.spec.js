@@ -13,22 +13,29 @@ const isFile = file => existsSync(file) && statSync(file).isFile();
 // `sent` lists the files that went out with their bytes, `asked` the questions for a version alone.
 function liveLikeServer() {
   const changed = new Map(), sent = [], asked = [], link = { down: false };
+  const overrides = new Map(), requests = [], types = { ...TYPES };
   const server = createServer((req, res) => {
     // setOffline does not stop what the service worker itself fetches, so the server has to hang up too.
     const name = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (link.down || link.unavailable?.includes(name)) return req.socket.destroy();
+    requests.push([req.method, name]);
+    if (overrides.has(name)) {
+      const { status = 200, type = 'text/html', body = '', cache = 'no-cache' } = overrides.get(name);
+      res.writeHead(status, { 'Content-Type': type, 'Cache-Control': cache });
+      return res.end(req.method === 'HEAD' ? undefined : body);
+    }
     if (name === '/index.html') { res.writeHead(301, { Location: '/' }); return res.end(); }
     const file = [name, `${name}.html`, path.join(name, 'index.html')].map(p => path.join(ROOT, p)).find(isFile);
     if (!file) { res.writeHead(404); return res.end(); }
     const body = Buffer.concat([readFileSync(file), Buffer.from(changed.get(name) || '')]);
-    const headers = { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache, must-revalidate',
+    const headers = { 'Content-Type': types[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache, must-revalidate',
       ETag: `"${createHash('sha256').update(body).digest('hex').slice(0, 16)};br"`, 'Content-Length': body.length };
     if (/\.(css|js)$/.test(name) && name !== '/service-worker.js') (req.method === 'HEAD' ? asked : sent).push(name);
     if (new URL(req.url, 'http://x').searchParams.has('uncached')) headers['Cache-Control'] = 'private, no-store, max-age=0';
     res.writeHead(200, headers);
     res.end(req.method === 'HEAD' ? undefined : body);
   });
-  return { server, changed, sent, asked, link };
+  return { server, changed, sent, asked, link, overrides, requests, types };
 }
 
 test.describe('scripts and styles in the service worker', () => {
@@ -165,5 +172,130 @@ test.describe('scripts and styles in the service worker', () => {
     await context.setOffline(true);
     live.link.down = true;
     expect(await shelf(), 'and without a network the last one').toBe(true);
+  });
+
+  test('a block or challenge never replaces a working offline page or script', async ({ page, context }) => {
+    await open(page, '/history');
+    for (const status of [403, 429, 503, 200]) {
+      live.overrides.set('/', { status, body: '<title>Verify you are human</title>' });
+      const answer = await page.goto(base + '/');
+      expect(answer.status()).toBe(status);
+      await expect(page).toHaveTitle('Verify you are human');
+      live.overrides.set('/app.js', { status, body: '<h1>Browser check</h1>' });
+      live.requests.length = 0;
+      const code = await page.evaluate(() => fetch('/app.js').then(r => r.status).catch(() => 0));
+      expect(code).toBe(status === 200 ? 0 : status);
+      expect(live.requests.filter(([, name]) => name === '/app.js')).toEqual([['HEAD', '/app.js']]);
+    }
+    await context.setOffline(true);
+    live.link.down = true;
+    await page.goto(base + '/?source=pwa');
+    await expect(page.locator('h1')).toBeVisible();
+    expect(await page.evaluate(() => caches.match('/app.js').then(r => r.headers.get('content-type')))).toBe('text/javascript');
+  });
+
+  test('private, authenticated, partial and wrong-type responses stay out of Cache Storage', async ({ page }) => {
+    await open(page, '/history');
+    const cases = [
+      ['/account', {}], ['/ar/submit-testimony.html', {}], ['/feedback-review/', {}],
+      ['/daily-prayer-result?confirmation=fixture', {}], ['/public.json?token=fixture', {}],
+      ['/csp-report.php', {}], ['/private.json', { cache: 'private, max-age=600' }],
+      ['/volatile.json', { cache: 'max-age=0, no-store' }], ['/wrong.json', { type: 'text/html' }],
+      ['/wrong.js', { type: 'text/plain' }], ['/partial.json', { status: 206 }], ['/authorized.json', {}], ['/failed.json', { status: 503 }]
+    ];
+    for (const [address, reply] of cases) {
+      const name = address.split('?')[0];
+      live.overrides.set(name, { body: '{}', type: 'application/json', ...reply });
+    }
+    live.overrides.set('/public.json', { body: '{}', type: 'application/json' });
+    const paths = cases.map(([address]) => address);
+    await page.evaluate(async addresses => {
+      for (const address of addresses) {
+        const headers = address === '/authorized.json' ? { Authorization: 'fixture' } : {};
+        await fetch(address, { headers }).then(r => r.text());
+      }
+      await fetch('/public.json').then(r => r.text());
+    }, paths);
+    await expect.poll(() => page.evaluate(async () => !!await caches.match('/public.json'))).toBe(true);
+    const stored = await page.evaluate(async addresses => Promise.all(addresses.map(async address => !!await caches.match(address))), paths);
+    expect(paths.filter((_, i) => stored[i])).toEqual([]);
+    live.overrides.set('/public.json', { body: '{}', type: 'application/json', cache: 'no-store' });
+    await page.evaluate(() => fetch('/public.json').then(r => r.text()));
+    await expect.poll(() => page.evaluate(async () => !!await caches.match('/public.json'))).toBe(false);
+  });
+
+  const installFromBlank = async page => {
+    live.overrides.set('/blank', { body: '<title>Install test</title>' });
+    await page.goto(base + '/blank');
+    return page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.register('/service-worker.js');
+      const worker = registration.installing;
+      if (!worker) return registration.active ? 'activated' : 'redundant';
+      return new Promise(resolve => {
+        const check = () => {
+          if (['redundant', 'activated'].includes(worker.state)) resolve(worker.state);
+        };
+        worker.addEventListener('statechange', check);
+        check();
+      });
+    });
+  };
+
+  test('the v6 upgrade preserves public reading without replaying requests or migrating unsafe copies', async ({ page }) => {
+    await page.goto(base + '/manifest.webmanifest');
+    await page.evaluate(async () => {
+      const old = await caches.open('st-charbel-pwa-v6');
+      await old.add('/history');
+      const put = (path, type, body, cache = 'public') => old.put(path, new Response(body, {
+        headers: { 'Content-Type': type, 'Cache-Control': cache }
+      }));
+      await put('/menu-words.js', 'text/javascript', 'old');
+      await put('/home-letter.js?v=20260925-1', 'text/javascript', 'legacy');
+      await put('/private.json', 'application/json', '{}', 'no-store');
+      await put('/data.json#access_token=synthetic', 'application/json', '{}');
+      await put('/account?token=synthetic', 'text/html', '<link rel="canonical" href="https://marsharbel.com/account">');
+      await put('/ar/%66eedback', 'text/html', '<link rel="canonical" href="https://marsharbel.com/ar/%66eedback">');
+      await put('/stories', 'text/html', '<title>Verify you are human</title>');
+      await put('/wrong.js', 'text/html', '<title>Security verification</title>');
+    });
+    live.requests.length = 0;
+    expect(await installFromBlank(page)).toBe('activated');
+    expect(live.requests.filter(([, name]) => name === '/history')).toEqual([]);
+    expect(await page.evaluate(() => caches.has('st-charbel-pwa-v6'))).toBe(false);
+    const migrated = (await savedURLs(page)).map(key => key.slice(base.length));
+    expect(migrated).toContain('/history');
+    for (const prefix of ['/private.json', '/data.json', '/account', '/ar/%66eedback', '/stories', '/wrong.js', '/home-letter.js?v=20260925-1']) {
+      expect(migrated.some(key => key.startsWith(prefix)), prefix).toBe(false);
+    }
+    expect(await page.evaluate(async () => (await caches.match('/menu-words.js')).text()))
+      .toBe(readFileSync(path.join(ROOT, 'menu-words.js'), 'utf8'));
+    live.link.down = true;
+    await page.goto(base + '/history');
+    await expect(page.locator('h1')).toBeVisible();
+  });
+
+  test('Hostinger JavaScript installs offline and reuses the confirmed version', async ({ page }) => {
+    live.types['.js'] = 'application/x-javascript; charset=UTF-8';
+    expect(await installFromBlank(page)).toBe('activated');
+    await page.waitForFunction(() => navigator.serviceWorker.controller);
+    const script = '/menu-words.js';
+    const cached = () => page.evaluate(async name => (await caches.match(name))?.headers.get('content-type'), script);
+    expect(await cached()).toBe(live.types['.js']);
+    live.requests.length = 0;
+    const read = () => page.evaluate(name => fetch(name).then(r => r.status).catch(() => 0), script);
+    expect(await read()).toBe(200);
+    expect(live.requests.filter(([, name]) => name === script)).toEqual([['HEAD', script]]);
+    live.overrides.set(script, { type: 'text/html', body: '<title>Security verification</title>' });
+    expect(await read()).toBe(0);
+    expect(await cached()).toBe(live.types['.js']);
+    expect(live.requests.filter(([, name]) => name === script)).toEqual([['HEAD', script], ['HEAD', script]]);
+  });
+
+  test('a challenged first install stops before requesting the asset list', async ({ page }) => {
+    live.overrides.set('/', { body: '<title>Security verification</title>' });
+    const state = await installFromBlank(page);
+    expect(state).toBe('redundant');
+    expect(live.sent).toEqual([]);
+    expect(await page.evaluate(async () => !!await caches.match('/'))).toBe(false);
   });
 });

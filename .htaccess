@@ -28,6 +28,10 @@ RewriteRule ^(?:source-pages|book-pages|story-production)(?:/|$) - [G,L]
 <FilesMatch "(?i)(^\.env(?:\..*)?$|\.(?:sql|toml)$|^turnstile-secret\.php(?:\..*)?$)">
   Require all denied
 </FilesMatch>
+# Keep local settings, key material and editor/backup copies out of the web root.
+<FilesMatch "(?i)(^\.(?:htaccess|htpasswd|user\.ini|npmrc|gitconfig)$|\.(?:bak|old|orig|swp|log|ini|sqlite3?|db|pem|key|p12|pfx)$|~$)">
+  Require all denied
+</FilesMatch>
 # Notes and settings of the project. They lie beside the pages because the host
 # serves the repository as it is, but no page needs them.
 <FilesMatch "(?i)(\.(?:md|cjs)$|^package(?:-lock)?\.json$|^\.git(?:attributes|ignore)$)">
@@ -164,8 +168,8 @@ RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
 
 # Production security baseline (Hostinger/LiteSpeed honors mod_headers).
-# Keep the dependency-heavy CSP in report-only until browser review is complete.
-# Report-only violations are visible in DevTools; no telemetry endpoint is set.
+# Forms post locally. Checkout is a navigation and the intake APIs use fetch.
+# Keep the broader script and connection lists in report-only during review.
 <IfModule mod_headers.c>
   # The prayer pages open in a cave of prayer (styles.css, --room). The browser would find its picture only after the style sheet; this names it at once.
   # tests/prayer-room.spec.js compares the list with the pages.
@@ -179,7 +183,7 @@ RewriteRule ^(.+?)/?$ $1.html [L]
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
-  Header always set Content-Security-Policy "upgrade-insecure-requests; frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
+  Header always set Content-Security-Policy "upgrade-insecure-requests; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; script-src-attr 'none'; manifest-src 'self'; worker-src 'self' blob:"
   Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://cdn.jsdelivr.net https://challenges.cloudflare.com https://js.hcaptcha.com https://*.hcaptcha.com https://cdn.shopify.com 'sha256-XUc8JiXD7MgiRdkm/qC5alVSnfZ5mjS6fyZsSFAPO+A=' 'sha256-udIr1mfCcek64YOssSH6ob3Xg5kCEWTh040pvRe/3yc=' 'sha256-nl2DCuO/6Knr/qaRn2lfhiAbou0I1Ayclrm/nb2np7k=' 'sha256-9WQsezAJngPQP5h0wdVGNnbpTxfjAqvawluEBxT2qAs=' 'sha256-mfd+xUhZU0KOHCh0XHQhaBxum2H/p6kg0hv4piDUZwc=' 'sha256-oCLbR4GLhIWheA1H+8Wsp5N0QWuJBqv+OMGSqQuxRy8=' 'sha256-WQxY48R937cgyWJ92u11hw5zvCyPTTu03e7RYjU9yLg=' 'sha256-NLw/b0iL6+v7ABXVPkhNWWJ8Vhoi5fcBuIX+jNLZFI4=' 'sha256-wxvFqjoVYiomQaaHwQ6kinYU0fui5XbmYRykKGbMPmU=' 'sha256-Le0ZSmxZNFgbYakknhZVNd7HGncADLKX1ytZF8zXrZs=' 'sha256-c8f36nfybRUoFJd6iQ0E16GLnSkszE1/XytQEwKYKIo='; style-src 'self' 'unsafe-inline' https://*.hcaptcha.com; img-src 'self' data: blob: https:; font-src 'self' data: https://*.hcaptcha.com; connect-src 'self' https://alxccoizzksyitxvqhpv.supabase.co wss://alxccoizzksyitxvqhpv.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://translate.googleapis.com https://challenges.cloudflare.com https://*.hcaptcha.com https://*.myshopify.com https://*.shopify.com; frame-src https://www.youtube-nocookie.com https://challenges.cloudflare.com https://*.hcaptcha.com; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; report-uri https://marsharbel.com/csp-report.php"
   # One-year HSTS, host-only. No includeSubDomains/preload: ftp.marsharbel.com resolves but has no HTTPS.
   Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"

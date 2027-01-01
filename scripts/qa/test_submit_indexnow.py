@@ -1,4 +1,4 @@
-"""The IndexNow preflight stays complete and fail-closed when it runs side by side (#904)."""
+"""The IndexNow preflight stays complete and stops immediately on host protection."""
 import importlib.util
 from pathlib import Path
 import unittest
@@ -34,6 +34,20 @@ class PreflightTest(unittest.TestCase):
     def test_network_error_fails_closed(self):
         with mock.patch.object(module, 'urlopen', side_effect=OSError('down')):
             self.assertIn('down', module.url_error('https://marsharbel.com/'))
+
+    def test_challenge_stops_preflight_before_another_url_or_file(self):
+        import verify_deployment as vd
+        response = mock.MagicMock()
+        response.__enter__.return_value = response
+        response.status, response.url = 200, 'https://marsharbel.com/'
+        response.read.return_value = b'<title>Verify you are human</title>'
+        request = mock.Mock(return_value=response)
+        verify = mock.Mock()
+        with self.assertRaises(vd.HostBusy):
+            module.preflight([response.url, response.url + 'history'], ['app.js'], verify,
+                             check_url=lambda url: module.url_error(url, request, vd.reject_challenge))
+        request.assert_called_once_with(response.url, timeout=20)
+        verify.assert_not_called()
 
 
 if __name__ == '__main__':

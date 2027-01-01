@@ -755,3 +755,17 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - A completed payment erased the evidence used to hold an ambiguous Undo. A quantity decrease also left a hidden piece that Undo could reuse without creating a new one. Check the old row’s stored position as well as any pending checkout, and apply the same review rule when a hidden piece becomes visible again.
 - The sale tests left the document open after the mock checkout returned 204. Clearing storage in the same tab removed the order without notifying that tab. Its remembered checkout made every other read ask for review on a fresh order. Pause only while an unpaid order record exists. Check a new choice of the same size and of a different size, then verify the next checkout contains only those new pieces.
 - I left one byte of room in the cart download on the Mac. The same file measured 5,375 bytes with zlib 1.2.12 and 5,387 with the Node distribution’s 1.3.1 build. GitHub rejected it. Removing the generated banner kept every executable byte intact. Check both compressors and report the measured size and zlib version when the limit is exceeded.
+
+## 2026-12-29 — Check an installed reader during a cache upgrade
+
+An update using the same cache name passed the reading test, but changing the name would have discarded saved public pages. Seed the previous cache in a browser, install the new worker and open a saved page offline. Verify that the upgrade makes no new request for that page, keeps the newly installed scripts and discards private links, obsolete form scripts and verification pages.
+
+The updated privacy inventory could not identify the service worker cache when its name was assembled from a prefix and a version. Keep the full name in one literal, derive the cleanup prefix from it and run the legal page tests along with the worker update tests.
+
+## 2026-12-28 — Match the delivery network's JavaScript response type
+
+The local server used `text/javascript`. Hostinger returned `application/x-javascript` for scripts on GET and HEAD. A stricter cache check rejected the latter and stopped offline installation in a local replay. Test both types, including revalidation of an unchanged script and rejection of a 200 HTML challenge at the same address.
+
+## 2026-12-28 — Stop deployment sweeps when the host refuses traffic
+
+The checker treated any HTTP response from the homepage as permission to continue. It repeated full checks during a restriction, adding traffic while visitors were challenged. That overlap does not identify the initial cause. Require the expected homepage bytes, share one request limit across workers, cancel queued checks when the host refuses traffic and verify recovery before a new full pass. A cached offline page must also survive an HTTP 200 challenge. See the [deployment playbook](DEPLOYMENT-RUNBOOK.md#when-hostinger-challenges-requests).

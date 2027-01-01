@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Preview or submit published sitemap URLs; never submit local/unverified drafts."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import re
@@ -12,8 +11,6 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://marsharbel.com'
-# Same checks as before, run side by side so the sweep fits a routine deploy (#904).
-WORKERS = 12
 
 def payload_for(urls, key):
     if not re.fullmatch(r'[a-zA-Z0-9-]{8,128}', key):
@@ -26,23 +23,24 @@ def payload_for(urls, key):
             raise ValueError('Only canonical HTTPS marsharbel.com URLs may be submitted')
     return {'host':'marsharbel.com','key':key,'keyLocation':SITE+'/indexnow-key.txt','urlList':list(dict.fromkeys(urls))}
 
-def url_error(url):
+def url_error(url, open_url=None, check_body=None):
     try:
-        with urlopen(url,timeout=20) as response:
+        with (open_url or urlopen)(url,timeout=20) as response:
             if response.status == 200 and response.url == url:
+                if check_body:
+                    check_body(response.read(16384))
                 return None
     except OSError as error:
         return f'URL is not live at its canonical address: {url} ({error})'
     return 'URL is not live at its canonical address: '+url
 
-def preflight(urls, paths, verify):
-    """Check every URL, then every frontend file; stop before submission on any failure."""
-    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        for check, items in ((url_error, urls), (verify, paths)):
-            errors = [error for error in pool.map(check, items) if error]
-            if errors:
-                extra = f' ({len(errors)-1} more failing)' if len(errors) > 1 else ''
-                raise SystemExit(errors[0]+extra)
+def preflight(urls, paths, verify, *, check_url=None):
+    """A protection response must stop work before another request is sent."""
+    for check, items in ((check_url or url_error, urls), (verify, paths)):
+        errors = [error for error in map(check, items) if error]
+        if errors:
+            extra = f' ({len(errors)-1} more failing)' if len(errors) > 1 else ''
+            raise SystemExit(errors[0]+extra)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -62,11 +60,18 @@ def main():
     # Prevent accidental notification before the approved batch is deployed.
     # verify_deployment imports sibling helpers (the /store check) by bare name.
     sys.path.insert(0, str(ROOT/'scripts/qa'))
-    from qa.verify_deployment import frontend_files, verify_file
-    with urlopen(SITE+'/indexnow-key.txt',timeout=20) as response:
-        if response.read().decode().strip() != key:
-            raise SystemExit('Live ownership key differs; deploy and verify the approved batch first.')
-    preflight(urls, frontend_files(ROOT), lambda path: verify_file(ROOT,path,SITE,'indexnow-preflight'))
+    from qa.verify_deployment import HostBusy, LiveRequests, RequestLimit, frontend_files, reject_challenge, verify_file
+    paths = frontend_files(ROOT)
+    requests = LiveRequests(SITE, len(payload['urlList']) + len(paths) + 32)
+    try:
+        with requests.open(SITE+'/indexnow-key.txt', timeout=20) as response:
+            if response.read().decode().strip() != key:
+                raise SystemExit('Live ownership key differs; deploy and verify the approved batch first.')
+        preflight(payload['urlList'], paths,
+                  lambda path: verify_file(ROOT, path, SITE, 'indexnow-preflight', open_url=requests.open),
+                  check_url=lambda url: url_error(url, requests.open, reject_challenge))
+    except (HostBusy, RequestLimit) as error:
+        raise SystemExit(f'IndexNow preflight stopped before submission: {error}') from None
     request = Request('https://api.indexnow.org/indexnow',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'})
     with urlopen(request,timeout=30) as response:
         print(f'IndexNow HTTP {response.status}; submission does not guarantee indexing.')

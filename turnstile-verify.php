@@ -5,14 +5,29 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+  header('Allow: POST');
   http_response_code(405);
   echo json_encode(['success' => false, 'error' => 'method_not_allowed']);
   exit;
 }
 
-$raw = file_get_contents('php://input');
-$payload = json_decode($raw ?: '{}', true);
-$token = trim((string)($payload['token'] ?? ''));
+// The provider accepts a token of at most 2,048 characters. Bound the JSON
+// envelope as well, even when the request has no Content-Length.
+$maxBody = 8192;
+$raw = file_get_contents('php://input', false, null, 0, $maxBody + 1);
+if ($raw === false || strlen($raw) > $maxBody) {
+  http_response_code(413);
+  echo json_encode(['success' => false, 'error' => 'payload_too_large']);
+  exit;
+}
+$payload = json_decode($raw, true, 4);
+$token = $payload['token'] ?? '';
+if (!is_string($token) || strlen($token) > 2048) {
+  http_response_code(400);
+  echo json_encode(['success' => false, 'error' => 'invalid_token']);
+  exit;
+}
+$token = trim($token);
 
 if ($token === '') {
   http_response_code(400);
@@ -45,18 +60,18 @@ curl_setopt_array($ch, [
   CURLOPT_POST => true,
   CURLOPT_POSTFIELDS => $postFields,
   CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_CONNECTTIMEOUT => 3,
   CURLOPT_TIMEOUT => 15,
   CURLOPT_HTTPHEADER => ['Content-Type: application/x-www-form-urlencoded']
 ]);
 
 $response = curl_exec($ch);
-$curlError = curl_error($ch);
 $httpCode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
 curl_close($ch);
 
-if ($response === false || $httpCode >= 500) {
+if ($response === false || $httpCode !== 200) {
   http_response_code(502);
-  echo json_encode(['success' => false, 'error' => 'upstream_error', 'detail' => $curlError]);
+  echo json_encode(['success' => false, 'error' => 'upstream_error']);
   exit;
 }
 
@@ -67,7 +82,8 @@ if (!is_array($result)) {
   exit;
 }
 
-$ok = !empty($result['success']);
+$ok = ($result['success'] ?? false) === true &&
+  in_array($result['hostname'] ?? '', ['marsharbel.com', 'www.marsharbel.com'], true);
 echo json_encode([
   'success' => $ok,
   'challenge_ts' => $result['challenge_ts'] ?? null,
