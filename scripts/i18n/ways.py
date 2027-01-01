@@ -129,9 +129,10 @@ def door(say):
 
 
 def pair(say):
-    """The same place on the library of a language that has no mountain. The door of its homepage shows the mountain, so here it can be entered: in English, beside the angels, both low."""
+    """The same place on the library of a language that has no mountain. The door of its homepage shows the mountain, so here it can be entered: in English, beside the angels, both low.
+    The Arabic library is a translation of the English one. There the address says, as elsewhere on the site, that the English page is meant and not this one."""
     title = f'<h2>{escape(say["library"], quote=False)}</h2> <span class="way-note">{escape(say["note"])}</span>'
-    mountain = _door(_low('mountain-752', 'library'), LIBRARY, title, say['arrow'], ' hreflang="en"')
+    mountain = _door(_low('mountain-752', 'library'), LIBRARY + ('?lang=en' if say['to-library'].endswith(LIBRARY) else ''), title, say['arrow'], ' hreflang="en"')
     return f'<section class="way-near way-both way-pair">{mountain}{_to_angels(say, _low("angel-wide", "angels"))}</section>\n'
 
 

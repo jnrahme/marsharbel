@@ -126,7 +126,8 @@ function saintDays(root) {
     const block = match[2];
     const title = lineContent((block.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i) || [])[1] || '');
     const summary = textContent((block.match(/<p class="news-lead-summary">([\s\S]*?)<\/p>/i) || [])[1] || '');
-    const href = (block.match(/href="(https?:\/\/[^"]+)"/i) || [])[1] || `${ORIGIN}/saint-of-the-day#saint-day-${match[1]}`;
+    // The link of the title leads to the life of the saint. The name of the calendar, which stands above it, is a link too.
+    const href = (block.match(/<h3\b[^>]*>\s*<a\b[^>]*\bhref="(https?:\/\/[^"]+)"/i) || [])[1] || `${ORIGIN}/saint-of-the-day#saint-day-${match[1]}`;
     if (!title) throw new Error(`app feeds: saint day ${match[1]} has no title`);
     days.push({ date: match[1], title, summary, sourceUrl: href });
   }

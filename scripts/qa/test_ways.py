@@ -146,7 +146,8 @@ class Doors(unittest.TestCase):
             library = f'/{name}' == say['to-library']
             self.assertEqual(len(links), 2 if library else 1, name)
             if library:
-                self.assertEqual((links[0]['href'], links[0]['hreflang'], links[0].h2.get_text(strip=True)), (ways.LIBRARY, 'en', say['library']), name)
+                english = '?lang=en' if name == 'ar/prayer-library' else ''  # The only one of these pages that is a translation of the page it leads to.
+                self.assertEqual((links[0]['href'], links[0]['hreflang'], links[0].h2.get_text(strip=True)), (ways.LIBRARY + english, 'en', say['library']), name)
                 self.assertEqual(words_in(links[0]).count(say['note']), 1, name)
         self.assertEqual({page.removesuffix('.html') for page in ways_pages()} - set(ways.ENTRANCES), set(), 'every page of prayers has the door')
         own = {ways.words(ROOT, lang)['to-library'] for lang in LANGUAGES} - {ways.LIBRARY}
