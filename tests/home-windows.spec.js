@@ -94,6 +94,21 @@ test('a pressed window does not jump when another one closes above it, and then 
   await expect.poll(async () => { const { windows, links } = await look(page); return windows[2].view.top > 60 && links.top < 844 - 90; }).toBe(true);
 });
 
+test('with very large letters the name and the first links stand on the screen together', async ({ page }) => {
+  test.setTimeout(90_000);
+  for (const [lang, width, height, letters] of [['', 1366, 768, 200], ['de', 1366, 768, 200], ['ar', 1366, 768, 200], ['', 1366, 768, 150], ['de', 390, 844, 200]]) {
+    await visit(page, lang, width, height);
+    await page.evaluate(size => document.documentElement.style.setProperty('font-size', size, 'important'), `${letters}%`);
+    for (const index of [0, 1, 2, 3, 4]) {
+      await page.locator(`${card} > summary`).nth(index).evaluate(el => { el.scrollIntoView({ block: 'center', behavior: 'instant' }); el.click(); });
+      await expect.poll(async () => {
+        const { windows } = await look(page), first = await page.locator(`${card}[open] .doors-links a`).first().boundingBox();
+        return windows[index].name.top > 80 && first.y + first.height < height;
+      }, { message: `${lang || 'en'} ${width}x${height} ${letters}% window ${index + 1}` }).toBe(true);
+    }
+  }
+});
+
 test('with the keyboard: the window that has the focus is marked, opens and leads on to its first link', async ({ page }) => {
   await visit(page, '');
   await page.locator(`${card} > summary`).nth(1).focus();
@@ -146,14 +161,17 @@ test('the lights in the windows live only while the visitor lets the page move',
   await expect.poll(lights).toBe(0);
 });
 
-test('every window shows its picture, and small screens get the wide ones', async ({ page }) => {
-  for (const [width, names] of [[1366, ['life', 'tomb', 'prayer', 'places', 'story']], [768, ['life', 'tomb', 'prayer', 'places-wide', 'story-wide']], [390, ['life', 'tomb', 'prayer', 'places', 'story-wide']]]) {
+test('every window shows its picture, and a wide window gets the wide one', async ({ page }) => {
+  const tall = ['life', 'tomb', 'prayer', 'places', 'story'], wide = ['life', 'tomb', 'prayer', 'places-wide', 'story-wide'];
+  for (const [width, letters, names] of [[1366, 100, tall], [1366, 200, wide], [768, 100, wide], [390, 100, [...tall.slice(0, 4), 'story-wide']]]) {
     await visit(page, '', width);
-    await page.locator('#library').scrollIntoViewIfNeeded();
+    await page.evaluate(size => document.documentElement.style.setProperty('font-size', size, 'important'), `${letters}%`);
     for (const [index, name] of names.entries()) {
       const picture = page.locator(`${card} .doors-view img`).nth(index);
       await picture.scrollIntoViewIfNeeded();
-      await expect.poll(() => picture.evaluate(el => [el.complete && el.naturalWidth > 300, el.currentSrc.split('/').pop()]), { message: `${width} ${name}` }).toEqual([true, `window-${name}.webp`]);
+      await expect.poll(() => picture.evaluate(el => [el.complete && el.naturalWidth > 300, el.currentSrc.split('/').pop()]), { message: `${width} ${letters}% ${name}` }).toEqual([true, `window-${name}.webp`]);
     }
   }
+  await page.setViewportSize({ width: 1366, height: 768 }); // The same page on a wider screen: back to the tall ones.
+  for (const [index, name] of tall.entries()) await expect.poll(() => page.locator(`${card} .doors-view img`).nth(index).evaluate(el => el.currentSrc.split('/').pop())).toBe(`window-${name}.webp`);
 });

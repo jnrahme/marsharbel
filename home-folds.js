@@ -21,6 +21,7 @@
   // The five windows of the library: one is open at a time. What closes above the pressed one must not move it, and its links come into view.
   var windows = document.querySelector('#library .doors-grid');
   if (!windows) return;
+  var barOfMenu = 96;
   windows.addEventListener('click', function (event) {
     var pressed = event.target.closest('summary'), card = pressed && pressed.parentElement;
     if (!card || card.open) return;
@@ -30,9 +31,22 @@
     card.addEventListener('toggle', function () {
       if (!card.open) return;
       var calm = document.documentElement.hasAttribute('data-sc-still') || matchMedia('(prefers-reduced-motion:reduce)').matches;
-      var hidden = card.lastElementChild.getBoundingClientRect().bottom + 24 - innerHeight;
-      var room = pressed.getBoundingClientRect().top - 96; // The window itself stays in view, below the bar of the menu.
-      if (hidden > 0 && room > 0) scrollBy({ top: Math.min(hidden, room), behavior: calm ? 'instant' : 'smooth' });
+      var links = card.querySelectorAll('.doors-links a');
+      var above = function (el) { return el.getBoundingClientRect().top - barOfMenu; };
+      var below = function (el) { return el.getBoundingClientRect().bottom + 24 - innerHeight; };
+      // The whole window stays in view. Where it is too tall for that (large letters, a low screen), its name and the first three links do.
+      var room = Math.max(above(pressed), Math.min(above(pressed.querySelector('h3')), below(links[Math.min(2, links.length - 1)])));
+      var move = Math.min(room, below(card.lastElementChild));
+      if (move > 0) scrollBy({ top: move, behavior: calm ? 'instant' : 'smooth' });
     }, { once: true });
   });
+  // A wide window shows the wide picture. Its form depends on the size of the letters too, and the rule in the page knows only the screen.
+  if (!window.ResizeObserver) return;
+  var forms = new ResizeObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var wide = entry.target.querySelector('source'), fits = entry.contentRect.width > entry.contentRect.height * 1.5;
+      if (matchMedia(wide.media).matches !== fits) wide.media = fits ? 'all' : 'not all';
+    });
+  });
+  windows.querySelectorAll('source').forEach(function (wide) { forms.observe(wide.closest('.doors-view')); });
 }());

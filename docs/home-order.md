@@ -18,7 +18,7 @@ The twelve homepages have one order. It was approved by Joey on December 25, 202
 - The two labels under the saint card stand in `locales/<language>/saint-review-labels.json`.
 - `scripts/i18n/last_change.py` sets the date at the foot. Nobody writes it by hand.
 - Saint of the Day finds its place by `data-saint-place`. News keeps one lead and three lines; older rows fold under "Earlier news" with their dates, newest first (`scripts/build_news_desk.py`). `data-order` on the fold keeps the order of the news desk; `restore` and the news seed read it.
-- The windows of the library: pictures in `media/library/`, looks between `library:start` and `library:end` in `styles.css`, one open at a time by `home-folds.js`. They count their columns in letters: five in a row, three and two, two and two and one, one by one. Their lights move only where the visitor can stop them. `tests/home-windows.spec.js` measures every form.
+- The windows of the library: pictures in `media/library/`, looks between `library:start` and `library:end` in `styles.css`, one open at a time by `home-folds.js`. They count their columns in letters: five in a row, three and two, two and two and one, one by one. A pressed window stays where it is; then the page moves so far that its links can be read, and with very large letters the name leads, not the picture. A wide window gets the wide picture, also when only the letters made it wide. Their lights move only where the visitor can stop them. `tests/home-windows.spec.js` measures every form.
 - `scripts/qa/compare_home_order.py <commit>` compares the twelve pages with an older commit and asks a reason for every difference.
 
 ## Translating what is still English
