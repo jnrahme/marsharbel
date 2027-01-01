@@ -52,18 +52,18 @@
   loaded(() => setTimeout(scene, tells && way.place < .2 ? 1500 : 300));
 
   // The same place stays before the reader: on the way the same picture (-1), among the prayers the same line, or the same words where the page has another height.
-  let place = null, wide = innerWidth, quiet = 0, own = false, held = false, later = 0, tries = 0;
+  let place = null, wide = innerWidth, quiet = 0, own = false, held = false, again = /reload|back/.test(performance.getEntriesByType('navigation')[0]?.type), later = 0, tries = 0;
   const spot = () => { if (far && scrollY < far + 2) return [-1, min(1, scrollY / far)]; const mid = innerHeight / 2, i = words.findIndex(el => el.getBoundingClientRect().bottom > mid); if (i < 0) return [0, 0]; const r = words[i].getBoundingClientRect(); return [i, max(-.5, min(1, (mid - r.top) / r.height)), scrollY - far, main.offsetHeight]; };
-  const entry = () => 'angel' + (window.navigation?.currentEntry?.key || location.hash), save = () => { if (location.hash === '#prayers' && far && scrollY < 2) history.replaceState(history.state, '', location.pathname + location.search); try { sessionStorage.setItem(entry(), JSON.stringify(spot())); } catch { /* the browser's own memory is enough */ } };
+  // Whoever leaves takes it along in the history of this tab; the browser's storage gets nothing. Shown again, the page forgets it.
+  const keep = (angel, to) => history.replaceState({ ...history.state, angel }, '', to);
   const back = () => { if (own || !place) return; if (place[0] < 0) return jump(place[1] * far); if (place[3] === main.offsetHeight) return jump(far + place[2]); const now = spot(); if (now[0] === place[0] && abs(now[1] - place[1]) < .1) return; main.classList.add('is-there'); const r = words[place[0]].getBoundingClientRect(); jump(scrollY + r.top + r.height * place[1] - innerHeight / 2); };
   addEventListener('scroll', () => { if (held && !own && ++tries < 12) return back(); // Who goes on moving is the reader.
-    if (innerWidth === wide && performance.now() > quiet) place = spot(); clearTimeout(later); later = setTimeout(save, 400); }, { passive: true });
+    if (innerWidth === wide && performance.now() > quiet) place = spot(); clearTimeout(later); later = setTimeout(() => { if (location.hash === '#prayers' && far && scrollY < 2) keep(null, location.pathname + location.search); }, 400); }, { passive: true });
   addEventListener('resize', () => { const was = far; if (was) size(); if (innerWidth === wide && far === was) return; wide = innerWidth; own = false; quiet = performance.now() + 700; back(); setTimeout(back, 120); setTimeout(back, 600); }, { passive: true });
   for (const t of ['wheel', 'touchmove', 'keydown']) addEventListener(t, () => { own = true; quiet = 0; }, { passive: true }); // Whoever moves on, goes.
-  addEventListener('click', e => { const to = held && e.target.closest('[href^="#"]')?.hash; if (to) { document.querySelector(to)?.scrollIntoView({ behavior: 'instant' }); own = false; place = spot(); } }); // Then its goal is the place that is held.
+  addEventListener('click', e => { const to = again && e.target.closest('[href^="#"]')?.hash; if (to) { document.querySelector(to)?.scrollIntoView({ behavior: 'instant' }); own = false; held = true; place = spot(); } }); // Then its goal is the place that is held.
   let paper = 0; addEventListener('beforeprint', () => { paper = scrollY; }); addEventListener('afterprint', () => { setTimeout(() => jump(paper), 120); }); // The sheet is shorter than the page.
-  addEventListener('pagehide', save);
+  addEventListener('pagehide', () => keep(spot())); addEventListener('pageshow', () => { if (history.state?.angel) keep(); });
   // Some browsers put a page back once more: the place is held until every letter is there.
-  try { if (/reload|back/.test(performance.getEntriesByType('navigation')[0]?.type)) place = JSON.parse(sessionStorage.getItem(entry())); } catch { /* as above */ }
-  if (place) { held = true; back(); loaded(() => document.fonts.ready.then(() => setTimeout(() => { back(); held = false; }, 120))); }
+  if (again) { place = history.state?.angel; held = !!place; back(); loaded(() => document.fonts.ready.then(() => setTimeout(() => { if (held) back(); held = again = false; }, 120))); }
 })();

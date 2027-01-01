@@ -54,6 +54,17 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
     expect(errors).toEqual([]); await end();
   });
 
+  // Chromium settles what a reload knows before the page hears of it, WebKit asks the page first. So both are asked.
+  test('left in the middle of a scroll, the page opens again where it was, and so does the way back; no older place counts', async ({}, info) => {
+    test.skip(kind === 'firefox', 'asked in Chromium and WebKit'); test.setTimeout(wait(60_000)); const { page, end } = await open(info, PHONE), far = 5.5 * PHONE.viewport.height, place = () => page.evaluate(() => scrollY);
+    const moves = async y => { await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), .05 * far); await page.waitForTimeout(600); await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); };
+    for (const p of [.4, 1.2]) for (const how of ['opened again', 'come back to']) {
+      await moves(p * far); if (how === 'opened again') await page.reload(); else { await page.evaluate(() => { location.href = '/404.html'; }); await page.waitForURL('**/404.html'); await page.goBack(); }
+      for (const ms of [0, 700]) { await page.waitForTimeout(ms); await expect.poll(async () => Math.abs(await place() - p * far), { message: `${how} at ${p}, after ${ms} ms`, timeout: soon(10_000) }).toBeLessThan(3); }
+    }
+    await end();
+  });
+
   test('the way has no jump: no small step changes the picture much more than the steps beside it', async ({}, info) => {
     test.skip(slow, '500 pictures'); test.setTimeout(90_000); for (const size of [PHONE, WIDE]) {
       const { page, end } = await open(info, size), steps = await page.evaluate(async () => {
