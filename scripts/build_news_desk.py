@@ -87,7 +87,7 @@ def load_image_records(root, template_text, seed_rows=None):
                 raise ValueError(f'image records: template lost the {slot} anchor {anchor}')
         else:
             if seed_rows is None:
-                seed = json.loads((root / 'content/news/en.json').read_text())
+                seed = json.loads((root / "content/news/en.json").read_text())
                 seed_rows = [i for i in seed['items'] if i.get('kind') == 'row']
             rows = seed_rows
             hit = next((i for i in rows if (i.get('href') or '').split('#')[-1].split('/')[-1] == story), None)
@@ -147,9 +147,14 @@ def outputs(root=ROOT):
         text = (root / file).read_text()
         content = (root / 'templates/news-desk' / template).read_text()
         values = {}
+        if marker == 'news-desk':
+            from i18n.news_months import group_cards
+            content = group_cards(content, json.loads((root / 'locales/en/home-copy.json').read_text()))
         if marker == 'news-home':
+            from i18n.film_card_recheck import render
             seed = json.loads((root / 'content/news/en.json').read_text())
             values = load_image_records(root, content, [i for i in seed['items'] if i.get('kind') == 'row'])
+            values['premiere.homeDek'] = render(root, json.loads((root / 'locales/en/home-copy.json').read_text()))
             rows = render_home_rows(seed)
             sys.path.insert(0, str(ROOT / 'scripts'))
             from i18n.home_order import older_news

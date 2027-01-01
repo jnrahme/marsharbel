@@ -10,6 +10,24 @@ news_desk = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(news_desk)
 
 class NewsDeskTests(unittest.TestCase):
+    def test_every_card_under_its_own_month(self):
+        from bs4 import BeautifulSoup
+        for lang, page in [('en', 'news.html'), ('ar', 'ar/news.html')]:
+            months = json.loads((ROOT/f'locales/{lang}/home-copy.json').read_text())
+            soup = BeautifulSoup((ROOT/page).read_text(), 'html.parser')
+            groups = soup.select('.news-band + .news-list')
+            self.assertEqual(len(groups), len(soup.select('.news-list')))
+            seen = []
+            for group in groups:
+                dates = {t['datetime'][:7] for t in group.select('time')}
+                self.assertEqual(len(dates), 1, (lang, dates))
+                month = dates.pop()
+                seen.append(month)
+                name = months[f'home.date.month-{int(month[5:])}']
+                self.assertEqual(group.find_previous_sibling().get_text(strip=True), f'{name} {month[:4]}')
+            self.assertEqual(seen, sorted(set(seen), reverse=True))
+            self.assertTrue(soup.select_one('#news-band-nov2026'))
+
     def test_bkerke_nov13_final_statement_has_precise_attribution_and_no_delivery_claim(self):
         from bs4 import BeautifulSoup
         for path, attribution, initiative, caveat in [

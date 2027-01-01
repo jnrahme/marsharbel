@@ -153,7 +153,7 @@
   "home.accessibility.languages": "Lingue",
   "home.accessibility.skip-to-main-content": "Vai al contenuto principale",
   "home.latest-news.premiere.shortTitle": "Prima di Charbel a Beirut",
-  "home.latest-news.premiere.homeDek": "Il lungometraggio di NMPRO e MTV è stato presentato al Beirut Media Zone il 9 ottobre. VOX lo elenca tra i film in programmazione; consultate il cinema per gli orari attuali. Disponibilità verificata il 29 dicembre.",
+  "home.latest-news.premiere.homeDek": "Il lungometraggio di NMPRO e MTV è stato presentato al Beirut Media Zone il 9 ottobre. VOX lo elenca tra i film in programmazione; consultate il cinema per gli orari attuali. Disponibilità verificata il {day} {month}.",
   "home.latest-news.premiere.premiereLabel": "Anteprima speciale",
   "home.latest-news.premiere.premiereValue": "9 ottobre 2026 · Beirut Media Zone",
   "home.latest-news.premiere.openingLabel": "Uscita nei cinema libanesi",
