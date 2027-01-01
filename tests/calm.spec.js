@@ -181,13 +181,20 @@ test('a page that is translated before its first scene still gets the button', a
   await expect(page.locator(button)).toHaveAccessibleName(labels['motion.stop'], { timeout: wait(15000) });
   await expect(page.locator(button)).toBeVisible();
 });
-for (const lang of ['nl', 'fr']) test('a page that is translated before the menu is here still gets the menu and the button: ' + lang, async ({ page }) => {
+for (const lang of ['nl', 'fr']) for (const moment of ['before the menu is here', 'before any script runs']) test(`a page that is translated ${moment} still gets the menu and the button: ${lang}`, async ({ page }) => {
   // The site has no words in Dutch. It has French ones, but the links of this page stay the links of the English page.
   let words; const hold = new Promise(done => { words = done; });
   await page.route('**/menu-words.js*', async route => { await hold; await route.continue(); });
+  // A translating service can send the page with its own language in it. The address of the page stays.
+  if (moment === 'before any script runs') await page.addInitScript(lang => new MutationObserver((_, watch) => {
+    if (!document.querySelector('script[src*="nav.js"]')) return;
+    watch.disconnect();
+    document.documentElement.lang = window.translated = lang;
+  }).observe(document, { childList: true, subtree: true }), lang);
   await page.goto('/news', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('script[src^="/menu-words.js"]')).toBeAttached(); // nav.js has asked for its words.
-  await page.evaluate(lang => { document.documentElement.lang = lang; }, lang);
+  if (moment === 'before the menu is here') await page.evaluate(lang => { document.documentElement.lang = lang; }, lang);
+  else expect(await page.evaluate(() => window.translated), 'the language was another one before nav.js ran').toBe(lang);
   await expect(page.locator('#sc-bar')).toHaveCount(0);
   words();
   await expect(page.locator('#sc-bar .sc-menu-btn')).toBeVisible();

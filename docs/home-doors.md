@@ -7,7 +7,7 @@ The owner could not find his own pages. Since December 30, 2026 the library of p
 | Homepage, all twelve languages, directly under the opening (`#places-of-prayer`) | two large doors, the whole picture is the link | `src/pages/index.html`, `scripts/i18n/home_plans/order.txt`, `home_order.py`, `home_mirror.py` |
 | Foot of the homepage | both names | the same files |
 | Menu, list "Prayer" | the first line is the library, the second the angels, then the search for a prayer | English: `partials/primary-navigation.html`; all others: `scripts/i18n/ways.py` |
-| Menu on a phone and on a computer | both with their picture: two taps from any page. In a wide window lower than 750 px, and where the list of a language needs the room, only the two lines | `nav.js` (`SCENES`), `styles.css` (`.sc-menu-door`), `media/menu/` |
+| Menu on a phone and on a computer | both with their picture: on a phone two taps from any page, on a computer under the pages of the chosen place, in low windows too. Only a long list takes their room: Prayer, which names both first, and Media | `nav.js` (`SCENES`), `styles.css` (`.sc-menu-door`), `media/menu/` |
 | Library, under the mountain and before the finder; `/saint-charbel-prayers`, `/en/prayers` and `/ar/prayers`, under their entrance | the door to the angel | `src/pages/prayer-library.html`; all others: `ENTRANCES` in `ways.py` |
 | The libraries of eight other languages, under their entrance | two low doors: the mountain, in English, and the angel | `pair()` in `ways.py` |
 | `/daily-prayer`, under its entrance | both doors | `src/pages/daily-prayer.html` |

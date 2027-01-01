@@ -20,6 +20,9 @@ words_in = lambda node: ' '.join(node.get_text(' ', strip=True).split())
 clean = lambda text: text.replace('\u00a0', ' ')  # The spaces that hold words together.
 
 
+OLDER_MENUS = {'hi/travel', 'zh-Hans/saint-charbel-places-lebanon'}  # Two pages with a header of their own. One says "in English" in another way, the other one never did.
+
+
 def translated():
     return sorted(path for lang in LANGUAGES if lang != 'en' for path in (ROOT / lang).rglob('*.html'))
 
@@ -69,7 +72,12 @@ class Menu(unittest.TestCase):
             self.assertTrue(at(links[2]).endswith('#find-a-prayer'), name)
             self.assertTrue(clean(words_in(links[0])).startswith(clean(say['library'])), f'{name}: one place, one name')
             self.assertTrue(clean(words_in(links[1])).startswith(clean(say['angels'])), name)
-            self.assertEqual([a.get('hreflang') for a in links[:2]], [None if lang == 'en' or say['to-library'] != ways.LIBRARY else links[0].get('hreflang'), 'en' if say['angels in English'] else None], name)
+            english = lang != 'en' and say['to-library'] == ways.LIBRARY
+            if name in OLDER_MENUS:
+                self.assertTrue(english and not links[0].has_attr('hreflang'), f'{name} can leave the list of the older menus')
+            else:
+                self.assertEqual([a.get('hreflang') for a in links[:2]], ['en' if english else None, 'en' if say['angels in English'] else None], name)
+                self.assertEqual(words_in(links[0]), f'{say["library"]} {say["note"]}' if english else say['library'], f'{name}: whoever presses knows the language')
             if say['angels in English']:
                 self.assertEqual(links[1]['aria-label'], f'{say["angels"]} {say["note"]}', name)
                 self.assertEqual((links[1].span['lang'], links[1].has_attr('lang')), ('en', False), 'the words are English, the link is no choice of language')
@@ -185,6 +193,37 @@ class Inverse(unittest.TestCase):
         moved = page.replace(back, '').replace('</main>', back + '</main>')
         self.assertIn(back, ways.strip(moved))
         self.assertIn(line, ways.strip(page.replace(line, '').replace('</main>', line + '</main>')))
+
+    def test_a_door_belongs_to_its_page_and_to_its_place(self):
+        for name in ('saint-charbel-chaplet', 'news', 'angel-prayers', 'ar/saint-charbel-prayer-for-anxiety', 'fr/neuvaine', 'th/angel-prayers'):
+            page = (ROOT / f'{name}.html').read_text()
+            say, bare = ways.words(ROOT, ways.about(page)[0]), ways.strip(page)
+            entrance = ways.HERO.search(page)
+            for doors in (ways.door(say), ways.both(say), ways.pair(say)):
+                for at in [page.index('</main>')] + ([entrance.end()] if entrance else []):
+                    self.assertEqual(ways.strip(page[:at] + doors + page[at:]).replace(doors, ''), bare, name)
+                    self.assertIn(doors, ways.strip(page[:at] + doors + page[at:]), f'{name} has no door')
+        for name in ('prayer-library', 'daily-prayer', *ways.ENTRANCES):
+            page = (ROOT / f'{name}.html').read_text()
+            lang = ways.about(page)[0]
+            doors = ways.near(ways.words(ROOT, lang), lang, name)[0]
+            self.assertEqual(page.count(doors), 1, name)
+            self.assertNotIn(doors, ways.strip(page), name)
+            without = page.replace(doors, '')
+            for moved in (without.replace('</main>', doors + '</main>'), without.replace('<section', doors + '<section', 1), page.replace(doors, doors + doors), page.replace(doors, '<p>x</p>' + doors)):
+                self.assertIn(doors, ways.strip(moved), name)
+        # The other kind of door is no door of this page either.
+        page, say = (ROOT / 'daily-prayer.html').read_text(), ways.words(ROOT, 'en')
+        self.assertIn(ways.door(say), ways.strip(page.replace(ways.both(say), ways.door(say))))
+
+    def test_only_the_page_itself_is_marked_in_its_menu(self):
+        for name, prefix in (('news', './'), ('saint-charbel-chaplet', './'), ('fr/neuvaine', '/')):
+            page = (ROOT / f'{name}.html').read_text()
+            lang = ways.about(page)[0]
+            say = ways.words(ROOT, lang)
+            line, marked = ways.menu_line(say, lang, False, prefix), ways.menu_line(say, lang, True, prefix)
+            self.assertEqual(page.count(line), 1, name)
+            self.assertIn(marked, ways.strip(page.replace(line, marked)), name)
 
     def test_wording_counts_only_what_is_really_there(self):
         self.assertEqual(ways.wording(ROOT, soup('saint-charbel-prayer-for-anxiety.html')), {'Praying with the Angels': 1, 'Prayer Library': 1})

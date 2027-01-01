@@ -2,8 +2,6 @@
    Desktop hover and keyboard use pure CSS (:hover / :focus-within). */
 (function () {
   var groups = Array.prototype.slice.call(document.querySelectorAll('.nav-group'));
-  /* The language of the page itself. A browser that translates it writes another one there, sometimes before the menu is here. */
-  var pageLanguage = document.documentElement.lang;
   if (!groups.length) return;
 
   function closeAll(except) {
@@ -210,6 +208,9 @@
     var NEXT = ['encyclopedia', 'travel'];
     /* The note "in English" beside a link, as the pages write it. */
     var NOTE = '.enc-language,.launch-english-qualifier';
+    /* The language of the page is the one of its own address. Whoever translates the page writes another one into it, sometimes before any script runs. */
+    var folder = /^[^:]+:\/\/[^\/]+\/([a-z]{2}|zh-Hans)(?=[\/?#]|$)/.exec((document.querySelector('link[rel="canonical"]') || window.location).href);
+    var pageLanguage = folder ? folder[1] : 'en';
     var root = document.documentElement, bar = document.querySelector('.topbar');
     var box = bar && bar.querySelector('.nav'), links = box && box.querySelector('.links');
     /* styles.css alone decides which pages have the menu. An older browser does not read those rules and keeps the plain header. */
@@ -284,7 +285,7 @@
       var novena = every.find(function (a) { return /novena|neuvaine|novene|nowenna/.test(a.pathname); });
       var intention = every.find(function (a) { return a.hash === '#find-a-prayer'; });
       /* What stands before the search in the list of prayers are places with a picture of their own, as on the homepage: the library in its mountain, and the angel.
-         From every page two taps lead there. */
+         Only a list that needs the room itself covers them on a computer. The list of prayers names both first. */
       var SCENES = ['library', 'angels'], prayers = Array.prototype.slice.call(intention.closest('.nav-sub').querySelectorAll('a')), doors = make('div', 'sc-menu-doors');
       prayers.slice(0, Math.min(prayers.indexOf(intention), SCENES.length)).forEach(function (a) { doors.append(follow(a, make('a', 'sc-menu-door'))); });
       every.forEach(function (a) { if (!a.hash && address(a) === address(location) && !a.matches('.nav-parent')) a.setAttribute('aria-current', 'page'); });

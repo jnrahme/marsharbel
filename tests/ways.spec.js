@@ -83,14 +83,16 @@ test('the menu shows both places with their picture: two taps from any page, and
 
 test('on a computer the list names both first, and the pictures stand below it where there is room', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop', 'the wide form of the menu');
-  for (const [path, width, height] of [['/news', 1366, 768], ['/saint-charbel-prayer-for-anxiety', 1440, 900], ['/ar/news', 1366, 768], ['/de/gebete', 1366, 768], ['/news', 1280, 700]]) {
+  for (const [path, width, height] of [['/news', 1366, 768], ['/saint-charbel-prayer-for-anxiety', 1440, 900], ['/ar/news', 1366, 768], ['/de/gebete', 1366, 768], ['/news', 1280, 700], ['/fr/prieres', 1180, 746], ['/news', 1024, 600]]) {
     await page.setViewportSize({ width, height });
     await page.goto(path, { waitUntil: 'load' });
     await page.locator('.sc-menu-btn').click();
     await page.waitForTimeout(700);
-    if (path === '/news') await expect(page.locator('.sc-menu-doors')).toBeVisible({ visible: height > 749 });
+    if (path === '/news') await expect(page.locator('.sc-menu-doors'), 'also in the window of a small laptop').toBeVisible();
+    let pictures = 0;
     for (const place of await page.locator('.nav-group > .sc-menu-place').all()) {
       await place.focus();
+      pictures += await page.locator('.sc-menu-doors').isVisible();
       const clash = await page.evaluate(() => {
         const box = document.querySelector('.sc-menu-doors'), list = document.querySelector('[aria-expanded="true"] + .nav-sub');
         if (!box.getClientRects().length || getComputedStyle(box).visibility === 'hidden' || !list) return '';
@@ -99,6 +101,7 @@ test('on a computer the list names both first, and the pictures stand below it w
       });
       expect(clash, `${path} ${width}`).toBe('');
     }
+    expect(pictures, `${path} ${width}: most lists leave them their place`).toBeGreaterThanOrEqual(3);
   }
 });
 

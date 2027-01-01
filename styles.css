@@ -4740,13 +4740,12 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-sheet { scrollbar-gutter: stable; --sc-row: clamp(2.875rem, (100dvh - 16.5rem) / 8, 4.625rem); --sc-words: clamp(14.5rem, 21.5vw, 20rem); --sc-air: clamp(2rem, 4vw, 3.5rem); display: grid; grid-template: minmax(max-content, 1fr) auto / minmax(0, 1fr) auto; column-gap: var(--sc-air); padding: .75rem max(4.4vw, 50% - 42rem) 2.5rem max(6.6vw, 50% - 42rem); background: linear-gradient(100deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 60%) border-box, linear-gradient(100deg, #fff7e3 30%, #f4e9d8 160%) border-box; }
   .sc-menu-wide[dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-sheet { padding-inline: max(6.6vw, 50% - 42rem) max(4.4vw, 50% - 42rem); }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-tiles, .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-face { display: none; }
-  /* The two doors stand below the pages of every place, where the window is high enough for both. */
+  /* The two doors stand below the pages of the chosen place, in low windows too. nav.js measures the list. */
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-doors { grid-area: 1 / 1 / 3 / 2; align-self: end; justify-self: end; grid-template-columns: repeat(2, minmax(0, 13rem)); box-sizing: border-box; width: calc(100% - var(--sc-words) - var(--sc-air)); margin: 0; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-door { min-height: 106px; padding: 76px 10px 9px; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-scene { height: 82px; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-door:last-child .sc-menu-scene { object-position: 50% 14%; } /* His robe belongs to him. */
-  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-doors.sc-menu-full { visibility: hidden; } /* A long list needs their place. */
-  @media (max-height: 749px) { .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-doors { display: none; } }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-doors.sc-menu-full { visibility: hidden; } /* A long list needs their place. The list of prayers names both first. */
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .links { position: relative; grid-area: 1 / 1; padding-inline-end: calc(100% - var(--sc-words)); }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar :is(.links > a, .nav-parent).sc-menu-place { min-height: var(--sc-row); padding-block: 2px; color: #837c71; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-place > .sc-menu-name { font-size: min(var(--sc-row) * .62, var(--sc-words) * .152); line-height: 1; overflow-wrap: normal; }

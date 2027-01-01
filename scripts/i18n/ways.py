@@ -38,6 +38,7 @@ LINE = re.compile(r'<a\b(?![^>]*\bnav-parent)[^>]*\bhref="((?:\.\./)*|\./|/(?:[a
 MARKED = re.compile(r'(<a\b[^>]*?) hreflang="en" aria-label="([^"]*)" href="/prayer-library"([^>]*)>((?:(?!</a>)[\s\S])*) <span class="enc-language">([^<]*)</span></a>')
 TITLE = re.compile(r'<section class="hero"[^>]*>(?:(?!</section>)[\s\S])*?</h1>')
 HERO = re.compile(r'<section class="hero"[^>]*>[\s\S]*?</section>\n?')
+MOUNTAIN = re.compile(r'<section\b[^>]*\bid="prayer-valley"[\s\S]*?</section>\n*')  # What the door of the English library lies under.
 # The twelve caves. Their prayers lead back to the mountain, in every language that has them.
 CAVES = tuple('saint-charbel-' + name for name in ('prayer-for-the-sick', 'prayer-for-healing', 'prayer-for-anxiety', 'prayer-for-depression', 'prayer-for-family', 'prayer-for-a-miracle',
                                                    'prayer-for-students', 'prayer-for-pregnancy', 'prayer-for-addiction', 'novena', 'chaplet')) + ('litany-of-saint-charbel',)
@@ -145,6 +146,13 @@ def both(say):
     return f'<section class="way-near way-both">{mountain}{angel}</section>\n'
 
 
+def near(say, lang, name):
+    """(the doors of this page, the part they stand directly under). None for a page that has no door."""
+    if lang == 'en' and name in (LIBRARY[1:], 'daily-prayer'):
+        return (door(say), MOUNTAIN) if name == LIBRARY[1:] else (both(say), HERO)
+    return (at_entrance(say, name), HERO) if name in ENTRANCES else None
+
+
 def about(text):
     """(language, address without slashes) as the page names them itself."""
     lang, address = LANGUAGE.search(text), CANONICAL.search(text)
@@ -202,25 +210,25 @@ def _without(text, part, fits):
     return text[:at] + text[at + len(part):] if at >= 0 and text.find(part, at + 1) < 0 and fits(at) else text
 
 
-def _without_menu(text, say, lang):
+def _without_menu(text, say, lang, name):
     header = HEADER.search(text)
     if not header:
         return text
-    for here in (False, True):
-        for prefix in (('./', '../', '../../', '/') if lang == 'en' else ('/',)):
-            line = menu_line(say, lang, here, prefix)
-            at = text.find(line, header.start(), header.end())
-            if at < 0 or text.count(line, header.start(), header.end()) != 1:
-                continue
-            before = [m for m in PLACE.finditer(text, header.start(), at)]
-            library = [m for m in re.finditer(r'<a\b[^>]*\bhref="([^"]*)"[^>]*>' + INSIDE, text[:at]) if m.end() == at]
-            address = say['to-library'] if lang != 'en' else prefix + LIBRARY[1:]
-            if not before or not library or library[0][1] != address:
-                continue  # It stands somewhere else: that is no line of ours.
-            group = _english_library(say, text[before[-1].start():at])
-            if here:
-                group = group.replace('class="active nav-parent"', 'class="nav-parent"', 1)
-            return text[:before[-1].start()] + group + text[at + len(line):]
+    here = f'/{name}' == say['to-angels']  # Only the page itself is marked in its menu.
+    for prefix in (('./', '../', '../../', '/') if lang == 'en' else ('/',)):
+        line = menu_line(say, lang, here, prefix)
+        at = text.find(line, header.start(), header.end())
+        if at < 0 or text.count(line, header.start(), header.end()) != 1:
+            continue
+        before = [m for m in PLACE.finditer(text, header.start(), at)]
+        library = [m for m in re.finditer(r'<a\b[^>]*\bhref="([^"]*)"[^>]*>' + INSIDE, text[:at]) if m.end() == at]
+        address = say['to-library'] if lang != 'en' else prefix + LIBRARY[1:]
+        if not before or not library or library[0][1] != address:
+            continue  # It stands somewhere else: that is no line of ours.
+        group = _english_library(say, text[before[-1].start():at])
+        if here:
+            group = group.replace('class="active nav-parent"', 'class="nav-parent"', 1)
+        return text[:before[-1].start()] + group + text[at + len(line):]
     return text
 
 
@@ -233,14 +241,16 @@ def strip(raw, root=ROOT):
     say = words(root, lang)
     if not say or 'class="way-' not in text and escape(say['angels'], quote=False) not in text:
         return raw
-    bare = _without_menu(text, say, lang)
+    bare = _without_menu(text, say, lang, name)
     if lang == 'en' and IN_SOURCE['library'] in text:
         say = {**say, **IN_SOURCE}
     title = TITLE.search(bare)
     if title and name in caves(root, lang):
         bare = _without(bare, way_back(say, lang), lambda at: at == title.end())
-    for part in (door(say), both(say)) if lang == 'en' else (at_entrance(say, name),):
-        bare = _without(bare, part, lambda at: '<main' in bare[:at] and '</main>' in bare[at:])
+    doors = near(say, lang, name)
+    above = doors and doors[1].search(bare)
+    if above:
+        bare = _without(bare, doors[0], lambda at: at == above.end())
     return raw if bare == text else bare.encode('utf-8') if binary else bare
 
 
