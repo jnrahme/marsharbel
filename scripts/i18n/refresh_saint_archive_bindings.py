@@ -13,16 +13,19 @@ def refresh(root, *, verify_only=False):
  def sig(b):return tuple(b.get(k) for k in ['selector','source','kind','nodeIndex','attribute'])
  existing={sig(b):b for b in old['bindings']}
  import re
+ # The oldest cards are sealed: they keep every word and every key. Only the name of the calendar may stand in a link.
+ def plain(b):return sig({**b,'selector':re.sub(r'( > p:nth-of-type\(1\) > span:nth-of-type\(1\)) > a:nth-of-type\(1\)$',r'\1',b['selector'])})
+ sealed=tuple(f'#saint-day-{date} ' for date,item in items.items() if 'copy' not in item)
+ for date in sealed:
+  words=[{plain(b) for b in book['bindings'] if b['selector'].startswith(date)} for book in (old,new)]
+  if words[0]!=words[1]:raise ValueError('Historical archive words changed: '+date)
  for b in new['bindings']:
   if sig(b) in existing:b['key']=existing[sig(b)]['key'];continue
   match=re.match(r'#saint-day-(\d{4}-\d{2}-\d{2}) > (.*)',b['selector'])
   if not match:raise ValueError('Unreviewed archive chrome changed: '+b['selector'])
   date,selector=match.groups();item=items[date]
   if 'copy' not in item:
-   # The oldest cards keep every word and every key. Only the name of the calendar may stand in a link now.
-   before=existing.get(sig({**b,'selector':re.sub(r'( > span:nth-of-type\(1\)) > a:nth-of-type\(1\)$',r'\1',b['selector'])}))
-   if not before:raise ValueError('Historical archive binding changed: '+date)
-   b['key']=before['key'];continue
+   b['key']=next(o['key'] for o in old['bindings'] if plain(o)==plain(b));continue
   if '> time:' in selector:field='date'
   elif '> span:' in selector:field='calendar'
   elif selector.startswith('h3:'):field='name'

@@ -138,7 +138,7 @@ class ArchiveHistory(unittest.TestCase):
   words=('.metadata.description-','.this-week-s-saints.the-same-dated-cards-','.editorial-standard.every-entry-')
   for lang in json.loads((ROOT/'locales/registry.json').read_text())['homePublicationLocales']:
    copy_=json.loads((ROOT/f'locales/{lang}/saint-of-the-day-master-copy.json').read_text());lines=[v for k,v in copy_.items() if any(w in k for w in words)]
-   self.assertEqual(len(lines),3,lang);self.assertNotRegex(' '.join(lines),r'20\d\d|Gospel',lang)
+   self.assertEqual(len(lines),3,lang);self.assertNotRegex(' '.join(lines),r'20\d\d|Gospel|links the sources|traditions differ',lang)
  def test_catalog_key_coverage(self):
   base=json.loads((ROOT/'locales/en/saint-of-the-day-master-copy.json').read_text())
   for l in ['ar','de','es','fr','hi','it','pl','pt','ru','th','zh-Hans']:self.assertEqual(set(base),set(json.loads((ROOT/f'locales/{l}/saint-of-the-day-master-copy.json').read_text())))
@@ -211,4 +211,13 @@ class VerifyOnlyArchiveBindings(unittest.TestCase):
    with patch.object(make_bindings,'ROOT',root), patch.object(Path,'write_bytes',side_effect=AssertionError('unexpected write')), patch.object(Path,'write_text',side_effect=AssertionError('unexpected write')):
     with self.assertRaisesRegex(ValueError,'locales/ar/saint-of-the-day-master-copy'):
      refresh(root,verify_only=True)
+   (root/catalog).write_bytes(before[catalog])
+   # The sealed cards lose no word and get none, also when the list is written anew. Only the name of the calendar may be a link or not.
+   page=before[Path('saint-of-the-day.html')].decode();i=page.index('id="saint-day-2026-11-17"');j=page.index('</article>',i);card=page[i:j]
+   link=re.search(r'<a href="https://www\.stmaron\.org/s/[^"]*">(Maronite calendar)</a>',card);story=re.search(r'\n *<p class="news-lead-summary">.*?</p>',card)
+   for changed,fails in ((card.replace(story[0],''),True),(card.replace('remembers','honors',1),True),(card.replace('</h3>','</h3><p>New</p>'),True),(card.replace(link[0],link[1]),False)):
+    self.assertNotEqual(changed,card);(root/'saint-of-the-day.html').write_text(page[:i]+changed+page[j:])
+    if fails:
+     with self.assertRaisesRegex(ValueError,'Historical archive words changed'):refresh(root)
+    else:refresh(root)
 if __name__=='__main__':unittest.main()
