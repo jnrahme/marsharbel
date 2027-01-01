@@ -1157,6 +1157,8 @@
   let availableVoicePacks = [];
   let activeVoicePack = null;
   const clipAvailability = new Map();
+  const RECORDINGS = '3b17d3dc';  // Written by scripts/build-storybook-audio-manifest.mjs: new recordings under the same names get new addresses.
+  const clipAddress = (pack, file) => absUrl(`${pack.base}/${file}?v=${RECORDINGS}`);
   let playbackRate = 1;
   let readingStartTime = 0;
   let elapsedTimer = null;
@@ -1351,8 +1353,7 @@
       if (!pages.every(page => Boolean(page.audio))) {
         return false;
       }
-      const probeUrl = absUrl(`${pack.base}/page-01.mp3`);
-      return checkClipAvailability(probeUrl);
+      return checkClipAvailability(clipAddress(pack, 'page-01.mp3'));
     }));
     availableVoicePacks = candidates.filter((_, idx) => checks[idx]);
     if (!availableVoicePacks.length) {
@@ -1567,7 +1568,7 @@
 
   const getClipUrl = page => {
     if (!page.audio || !activeVoicePack || activeVoicePack.type !== 'clips') return null;
-    return absUrl(`${activeVoicePack.base}/${page.audio}`);
+    return clipAddress(activeVoicePack, page.audio);
   };
 
   const checkClipAvailability = async clipUrl => {

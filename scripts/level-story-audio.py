@@ -6,14 +6,16 @@
 
 The words, the speed, the length and the file names stay. Each page comes to about -17 LUFS. A page that was spoken more
 softly than the rest of its book stays a little softer. Inside a page the quiet sentences come nearer to the loud ones.
-Needs ffmpeg and numpy. Afterwards: node scripts/build-storybook-audio-manifest.mjs, then npm run regen.
+A recording that does not come out right stays as it was and is named at the end. Needs ffmpeg and numpy. Afterwards: node scripts/build-storybook-audio-manifest.mjs, then npm run regen.
 """
 import argparse
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -43,12 +45,16 @@ def fingerprint(path):
 
 
 def renew_notes():
-    """The books note the size and the fingerprint of every recording. They follow the files."""
+    """The books note the size, the fingerprint and the length of every recording. They follow the files."""
     for note in sorted((ROOT / 'content/books').glob('*/book.json')):
         book = json.loads(note.read_text(encoding='utf-8'))
         for asset in book['assets']:
             if asset['kind'] == 'audio':
-                asset.update(bytes=(ROOT / asset['path']).stat().st_size, sha256=fingerprint(ROOT / asset['path']))
+                path = ROOT / asset['path']
+                asset.update(bytes=path.stat().st_size, sha256=fingerprint(path))
+                length = round(len(samples(path)) / 8)
+                if abs(length - asset['durationMs']) > 250:   # Another recording, not only another loudness.
+                    asset['durationMs'] = length
         fresh = json.dumps(book, ensure_ascii=False, indent=2) + '\n'
         if any(asset['kind'] == 'audio' for asset in book['assets']) and fresh != note.read_text(encoding='utf-8'):
             note.write_text(fresh, encoding='utf-8')
@@ -84,13 +90,17 @@ def same_recording(old, new):
     return shift / 8, float(both[at] / (numpy.linalg.norm(a) * numpy.linalg.norm(b))), abs(len(a) - len(b)) / 8
 
 
-def level(path, goal, now):
-    """Writes the levelled recording beside the old one and returns its path and its numbers."""
+def outside(one):
+    """True for a page that is too quiet, too loud, too near to the limit or too uneven."""
+    return not LEVEL[0] <= one[0] <= LEVEL[1] or one[1] > EVEN or one[2] > PEAK + .3
+
+
+def level(path, goal, now, fresh):
+    """Writes the levelled recording to another place and returns its numbers."""
     rate = re.search(r'Audio: mp3.*?, (\d+) Hz', ffmpeg('-i', path, '-f', 'null', '-')).group(1)
     # Slow on purpose: it follows the sentences, not the syllables, so nobody hears it work.
     before = f'volume={-23 - now[0]:.2f}dB,acompressor=threshold=-30dB:ratio=1.7:knee=6:attack=40:release=600:detection=rms'
     gain = goal - loudness(path, before)[0]
-    fresh = path.with_suffix('.level.mp3')
     for _ in range(4):
         chain = f'{before},volume={gain:.2f}dB,aresample=192000,alimiter=limit={LIMIT}:attack=4:release=60:level=disabled,aresample={rate}'
         ffmpeg('-y', '-i', path, '-af', chain, '-ac', 1, '-c:a', 'libmp3lame', '-q:a', 1, '-map_metadata', -1, fresh)
@@ -98,7 +108,7 @@ def level(path, goal, now):
         if abs(after[0] - goal) < .2:
             break
         gain += goal - after[0]
-    return fresh, after
+    return after
 
 
 def main():
@@ -106,40 +116,39 @@ def main():
     args.add_argument('--write', action='store_true')
     args.add_argument('only', nargs='*', help='folders, for example media/storybook-pio/en')
     args = args.parse_args()
-    registry, wrong, written = json.loads(REGISTRY.read_text(encoding='utf-8')), [], 0
-    with ThreadPoolExecutor(6) as pool:
-        for base, files in recordings().items():
-            if args.only and base not in args.only:
-                continue
-            now = list(pool.map(loudness, files))
-            middle = sum(one[0] for one in now) / len(now)
-            goals = [TARGET + max(-1.5, min(1, SOFTER * (one[0] - middle))) for one in now]
-            todo = [i for i, one in enumerate(now) if not LEVEL[0] <= one[0] <= LEVEL[1] or one[2] > PEAK + .3 or one[1] > EVEN]
-            if args.write and todo:
-                def work(i):
-                    fresh, after = level(files[i], goals[i], now[i])
-                    shift, alike, longer = same_recording(files[i], fresh)
-                    if abs(shift) > 15 or alike < .95 or longer > 60 or abs(after[0] - goals[i]) > .5 or after[2] > PEAK + .3:
-                        fresh.unlink()
-                        return f'{files[i].relative_to(ROOT)}: not the same recording (moved {shift:.0f} ms, alike {alike:.3f}, longer {longer:.0f} ms, {after})'
-                    old = registry.get(fingerprint(files[i]))
-                    fresh.replace(files[i])
-                    return old and (fingerprint(files[i]), old)
-                for result in pool.map(work, todo):
-                    if isinstance(result, str):
-                        wrong.append(result)
-                    else:
-                        written += 1
-                        if result:   # An approved length belongs to the recording, and the length is the same.
-                            registry[result[0]] = result[1]
+    wrong, renewed = [], []               # renewed: the fingerprints of each replaced file, before and after
+    with tempfile.TemporaryDirectory() as work, ThreadPoolExecutor(6) as pool:
+        def replace(path, goal, now):
+            fresh = Path(work) / str(path.relative_to(ROOT)).replace('/', '-')
+            after = level(path, goal, now, fresh)
+            shift, alike, longer = same_recording(path, fresh)
+            if abs(shift) > 15 or alike < .95 or longer > 60 or abs(after[0] - goal) > .5 or outside(after):
+                return f'{path.relative_to(ROOT)}: left as it was (moved {shift:.0f} ms, alike {alike:.3f}, longer {longer:.0f} ms, {after})'
+            renewed.append((fingerprint(path), fingerprint(fresh)))
+            shutil.move(fresh, path)
+
+        try:
+            for base, files in recordings().items():
+                if args.only and base not in args.only:
+                    continue
                 now = list(pool.map(loudness, files))
-                todo = []
-            print(f'{base:46s} {len(files):2d} pages  {min(o[0] for o in now):6.1f} to {max(o[0] for o in now):6.1f} LUFS  spread up to {max(o[1] for o in now):4.1f}  peak {max(o[2] for o in now):5.1f}  to level: {len(todo)}')
-            wrong += [f'{files[i].relative_to(ROOT)}: {now[i][0]:.1f} LUFS, spread {now[i][1]:.1f}, peak {now[i][2]:.1f}' for i in todo]
-    if args.write:
-        REGISTRY.write_text(json.dumps(registry, indent=2), encoding='utf-8')
-        renew_notes()
-    print(f'{written} recordings written')
+                middle = sum(one[0] for one in now) / len(now)
+                if args.write and any(map(outside, now)):
+                    todo = [(path, TARGET + max(-1.5, min(1, SOFTER * (one[0] - middle))), one) for path, one in zip(files, now) if outside(one)]
+                    wrong += filter(None, pool.map(replace, *zip(*todo)))
+                    now = list(pool.map(loudness, files))
+                left = [f'{path.relative_to(ROOT)}: {one[0]:.1f} LUFS, spread {one[1]:.1f}, peak {one[2]:.1f}' for path, one in zip(files, now) if outside(one)]
+                print(f'{base:46s} {len(files):2d} pages  {min(o[0] for o in now):6.1f} to {max(o[0] for o in now):6.1f} LUFS  spread up to {max(o[1] for o in now):4.1f}  peak {max(o[2] for o in now):5.1f}  to level: {len(left)}')
+                wrong += left
+        finally:                          # Also after an error or a stop: what is replaced is noted.
+            pool.shutdown(cancel_futures=True)
+            if renewed:
+                registry = json.loads(REGISTRY.read_text(encoding='utf-8'))
+                registry.update({new: registry[old] for old, new in renewed if old in registry})   # An approved length belongs to the recording.
+                REGISTRY.write_text(json.dumps(registry, indent=2), encoding='utf-8')
+            if args.write:
+                renew_notes()
+    print(f'{len(renewed)} recordings written')
     if wrong:
         sys.exit('\n'.join(wrong))
 

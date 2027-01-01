@@ -241,17 +241,27 @@ for (const { player, family } of players) {
   }
 }
 
+// storybook.js asks for each recording with this number behind its name. It changes with the recordings, so that no browser and no
+// delivery network plays old and new pages in one book. The reader of the Rosary books takes the fingerprint of the page from the list.
+const clipsOf = book => Object.values(book.languages).flatMap(language => Object.values(language.channels)).filter(c => c.type === 'clips');
+const files = [...new Set(Object.values(manifest.books).flatMap(clipsOf).flatMap(c => [...Object.values(c.pages).map(p => p.src), ...(c.unmapped || [])]))].sort();
+const number = createHash('sha256').update(files.map(f => createHash('sha256').update(readFileSync(join(ROOT, f))).digest('hex')).join()).digest('hex').slice(0, 8);
+const reader = join(ROOT, 'storybook.js'), code = readFileSync(reader, 'utf8'), numbered = code.replace(/(const RECORDINGS = ')\w*(';)/, `$1${number}$2`);
+if (!numbered.includes(`const RECORDINGS = '${number}';`)) errors.push('storybook.js: the line with RECORDINGS is missing');
+
 const out = JSON.stringify(manifest, null, 2) + '\n';
 const target = join(ROOT, 'storybook-audio-manifest.json');
 if (CHECK) {
   const prior = existsSync(target) ? readFileSync(target, 'utf8') : '';
   if (prior !== out) errors.push('storybook-audio-manifest.json is stale: run scripts/build-storybook-audio-manifest.mjs');
+  if (numbered !== code) errors.push('storybook.js: RECORDINGS is stale: run scripts/build-storybook-audio-manifest.mjs');
 }
 if (errors.length) {
   console.error(errors.map(e => `ERROR ${e}`).join('\n'));
   process.exit(1);
 }
 if (!CHECK) writeFileSync(target, out);
+if (!CHECK && numbered !== code) writeFileSync(reader, numbered);
 const clips = Object.values(manifest.books).reduce((n, b) => n + Object.values(b.languages).reduce((m, l) => m + Object.values(l.channels).filter(c => c.type === 'clips').length, 0), 0);
 const tts = Object.values(manifest.books).reduce((n, b) => n + Object.values(b.languages).reduce((m, l) => m + Object.values(l.channels).filter(c => c.type === 'device-speech').length, 0), 0);
 console.log(`${CHECK ? 'checked' : 'wrote'} storybook-audio-manifest.json: ${Object.keys(manifest.books).length} books, ${clips} recorded channels, ${tts} device-speech channels`);

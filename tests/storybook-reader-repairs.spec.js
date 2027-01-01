@@ -123,7 +123,7 @@ for (const [name, late] of [['the fifth dot while the book is read', 0], ['two q
   test(`${name}: the page that is open is the page that is read`, async ({ page }) => {
     await page.addInitScript(() => {
       window.clips = [];
-      window.Audio = function (src) { return { src, currentTime: 0, pause() {}, play() { window.clips.push(`${src.split('/').pop()} on ${document.getElementById('story-step').textContent}`); return Promise.resolve(); } }; };
+      window.Audio = function (src) { return { src, currentTime: 0, pause() {}, play() { window.clips.push(`${src.split('/').pop().split('?')[0]} on ${document.getElementById('story-step').textContent}`); return Promise.resolve(); } }; };
     });
     await page.addInitScript(() => { window.__MARSHARBEL_QA__ = { kind: 'monitoring', runner: 'reader-repairs' }; });
     await page.route(/\.mp3(\?|$)/, async r => { if (late) await new Promise(done => setTimeout(done, late)); await r.fulfill({ status: 200, contentType: 'audio/mpeg', body: '' }); });

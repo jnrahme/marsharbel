@@ -591,3 +591,19 @@ test('locale page: error stops identically but renders no unreviewed English sta
   expect(indicatorVisible).toBe(false); // released behavior preserved until reviewed translations land
   expect(speaksOf(await speechLog(page))).toHaveLength(0);
 });
+
+test('each reader asks for a recording with the number of this very recording', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  // The delivery network and the browsers keep recordings for some time. Without the number a book would mix old and new pages.
+  await useFixture(page);
+  const number = async path => {
+    const asked = page.waitForRequest(request => request.method() === 'GET' && /\/page-01\.mp3/.test(request.url()));
+    await page.goto(path);
+    await page.locator('#story-read').click();
+    return new URL((await asked).url()).searchParams.get('v');
+  };
+  const file = name => readFileSync(join(__dirname, '..', ...name.split('/')));
+  const print = require('node:crypto').createHash('sha256').update(file('media/storybook-joyful-annunciation/en/page-01.mp3')).digest('hex');
+  expect(await number('/joyful-annunciation')).toBe(print.slice(0, 8));
+  expect(await number('/peter-story')).toBe(/const RECORDINGS = '(\w{8})';/.exec(file('storybook.js').toString())[1]);
+});
