@@ -46,6 +46,8 @@ const angle=card=>card.evaluate(e=>e.book?.open||0);
 const drawn=card=>card.evaluate(e=>{const mount=e.shadowRoot?.querySelector('.mount');return mount?getComputedStyle(mount).transform:'none';});
 // The words under a book, as they are seen: 1 whole, 0 gone.
 const words=page=>page.locator(book+' .promo-body').evaluateAll(all=>all.map(e=>+getComputedStyle(e).opacity));
+// One book further in the first row, as a finger does it. A row that is read from right to left goes the other way.
+const swipe=page=>page.locator('.promo-grid').first().evaluate(e=>e.scrollBy({left:(document.dir==='rtl'?-1:1)*e.firstElementChild.offsetWidth,behavior:'instant'}));
 // Where the three paper cranes are and how large: [x, y, size] in points of their canvas.
 const flight=page=>page.locator('.shelf-flight').evaluate(e=>JSON.stringify(e.birds?.map(b=>b.at?.map(v=>+v.toFixed(2)))||null));
 const landed=page=>page.locator('.shelf-flight').evaluate(e=>e.birds.every(({at:[,y,size]})=>Math.abs(y+size*.26-e.clientHeight)<2));
@@ -621,9 +623,15 @@ test('the first leaf bears the painting of the cover, the right way round in bot
   for (const route of ['/stories','/ar/stories']) {
     await open(page,route);
     await shelf(page);
-    const card=first(page);
+    const card=first(page), shown=()=>card.evaluate(e=>+getComputedStyle(e.shadowRoot.querySelector('.page b')).opacity);
+    // In a wide row the first book has its turn a little below the middle. The scroll opens a book half: there the painting would
+    // be a dark strip beside the cover.
+    await page.evaluate(()=>{if(innerWidth>1000) scrollBy({top:-.23*innerHeight,behavior:'instant'});});
+    await expect.poll(()=>angle(card)).toBeGreaterThan(25);
+    expect(await shown(),route).toBe(0);
     await card.locator('a').focus();
     await expect.poll(()=>angle(card)).toBeGreaterThan(40);
+    await expect.poll(shown,route).toBe(1);
     expect(await card.evaluate(e=>{
       const print=e.shadowRoot.querySelector('.page b'), leaf=print.parentNode, over=q=>new DOMMatrix(getComputedStyle(q).transform).m11;
       return [getComputedStyle(print).backgroundImage.includes(e.querySelector('img').currentSrc),over(print)*over(leaf)>0,
@@ -699,19 +707,24 @@ test('who comes back from a story finds its book again',async({page},info)=>{
   await expect(page.locator('#shelf-jesus .shelf-head')).toBeInViewport();
 });
 
-test('a page that the browser translates stands still with all its words, and lives again',async({page},info)=>{
+test('a page that the browser translates stands still, every word still comes with its book, and it lives again',async({page},info)=>{
   test.skip(info.project.name!=='phone','Where the words of the neighbours wait');
   await open(page);
   await shelf(page);
-  await expect.poll(async()=>(await words(page)).filter(v=>v===0).length).toBeGreaterThan(0);
-  // The new language has no words for the stop button: without it nothing moves, and nothing may stay away.
+  const two=async()=>(await words(page)).slice(0,2);
+  await expect.poll(two).toEqual([1,0]);
+  // The new language has no words for the stop button: without it nothing moves. No word may stay away for that.
   await page.evaluate(()=>{document.documentElement.lang='sv';});
-  await expect(page.locator('.is-real,.is-aside')).toHaveCount(0);
-  await expect.poll(async()=>new Set(await words(page)).size).toBe(1);
-  expect(await words(page)).not.toContain(0);
+  await expect(page.locator('.is-real')).toHaveCount(0);
+  await swipe(page);
+  await expect.poll(two).toEqual([0,1]);
+  // Nobody swipes a sheet of paper.
+  await page.emulateMedia({media:'print'});
+  await expect.poll(async()=>(await words(page)).every(v=>v===1)).toBe(true);
+  await page.emulateMedia({media:null});
   await page.evaluate(()=>{document.documentElement.lang='en';});
   await expect(page.locator('.is-real').first()).toBeAttached();
-  await expect.poll(()=>angle(first(page))).toBeGreaterThan(20);
+  await expect.poll(()=>angle(page.locator(book).nth(1))).toBeGreaterThan(20);
 });
 
 test('words wait only beside the window: not after two fingers enlarge the page, not after the phone becomes a wide window',async({page},info)=>{
@@ -726,12 +739,12 @@ test('words wait only beside the window: not after two fingers enlarge the page,
     await page.locator('.promo-grid').first().evaluate(async e=>{e.scrollIntoView({block:'center',behavior:'instant'});for(let i=0;i<12;i++){e.scrollLeft+=30;await new Promise(done=>requestAnimationFrame(done));}});
     await expect(page.locator('.is-real').first()).toBeAttached();
     await page.waitForTimeout(400);
-    await expect(page.locator('.is-aside')).toHaveCount(0);
+    expect((await words(page)).every(v=>v===1)).toBe(true);
     return;
   }
   await open(page);
   await shelf(page);
-  await expect(page.locator('.is-aside')).not.toHaveCount(0);
+  await expect.poll(async()=>(await words(page)).slice(0,2)).toEqual([1,0]);
   // Two fingers enlarge the page twice and go to its right half: Safari then measures everything from there (seen in WebKit
   // with a real zoom). The book in the middle keeps its words and does not turn away.
   await page.evaluate(()=>{const box=Element.prototype.getBoundingClientRect;Element.prototype.getBoundingClientRect=function(){const r=box.call(this);r.x-=window.pan||0;return r;};window.pan=195;dispatchEvent(new Event('scroll'));});
@@ -741,18 +754,63 @@ test('words wait only beside the window: not after two fingers enlarge the page,
   await page.evaluate(()=>{window.pan=0;dispatchEvent(new Event('scroll'));});
   await page.setViewportSize({width:1440,height:900});
   await shelf(page);
-  await expect(page.locator('.is-aside')).toHaveCount(0);
   await expect.poll(async()=>(await words(page)).every(v=>v===1)).toBe(true);
 });
 
 test('on a phone the book in the middle has its words, a neighbour gets them when it comes there',async({page},info)=>{
   test.skip(info.project.name!=='phone','A row that is swiped');
+  // Arabic and German stand still, and the window cuts the words of their neighbours just the same.
+  for (const route of ['/stories','/ar/stories','/de/stories']) {
+    await open(page,route);
+    await shelf(page);
+    const two=async()=>(await words(page)).slice(0,2);
+    await expect.poll(two,route).toEqual([1,0]);
+    await swipe(page);
+    await expect.poll(two,route).toEqual([0,1]);
+    if(route!=='/stories') await expect(page.locator('.is-real')).toHaveCount(0);
+  }
+});
+
+test('on a wide window the links under a row of books stand on one line',async({page},info)=>{
+  test.skip(info.project.name!=='laptop','A row that is swiped shows one link');
+  for (const route of ['/stories','/ar/stories','/de/stories']) {
+    await open(page,route);
+    const rows=await page.locator('.promo-grid').evaluateAll(grids=>grids.flatMap(grid=>{
+      const rows=new Map();
+      for(const card of grid.children) {
+        const top=Math.round(card.getBoundingClientRect().top);
+        rows.set(top,[...rows.get(top)||[],card.querySelector('.promo-link').getBoundingClientRect().bottom]);
+      }
+      return [...rows.values()];
+    }));
+    expect(rows.flat().length,route).toBe(route==='/stories'?40:21);
+    for(const row of rows) expect(Math.max(...row)-Math.min(...row),route).toBeLessThan(1);
+  }
+});
+
+test('a book stands on its board: the wood is dark along its whole foot, not only under its middle',async({page})=>{
+  // A shelf that stands still: there the foot is a straight line.
+  await open(page,'/de/stories');
+  await shelf(page);
+  const cover=first(page).locator('picture'), box=await cover.boundingBox();
+  const picture=(await page.screenshot({clip:{x:box.x,y:Math.ceil(box.y+box.height),width:box.width,height:30}})).toString('base64');
+  const light=await page.evaluate(async picture=>{
+    const image=new Image(), canvas=document.createElement('canvas'), pen=canvas.getContext('2d');
+    image.src='data:image/png;base64,'+picture;
+    await image.decode();
+    canvas.width=image.width; canvas.height=image.height; pen.drawImage(image,0,0);
+    const mean=(x,y,w,h)=>{const {data}=pen.getImageData(...[x*image.width,y*image.height/30,w*image.width,h*image.height/30].map(Math.round));let sum=0;for(let i=0;i<data.length;i+=4) sum+=data[i]+data[i+1]+data[i+2];return sum/data.length;};
+    // Under both ends and the middle: right at the foot, beside the open board in front of it.
+    return [.01,.47,.93].map(x=>mean(x,0,.06,2)/mean(x,24,.06,4));
+  },picture);
+  for(const part of light) expect(part,JSON.stringify(light)).toBeLessThan(.45);
+  // A book that lives carries this shadow with its cover.
+  const near=e=>getComputedStyle(e).boxShadow.match(/rgba\(18, 5, 0, [\d.]+\) 0px 2px 3px/g)?.length;
+  expect(await cover.evaluate(near)).toBe(1);
   await open(page);
   await shelf(page);
-  const two=async()=>(await words(page)).slice(0,2);
-  await expect.poll(two).toEqual([1,0]);
-  await page.locator('.promo-grid').first().evaluate(e=>e.scrollBy({left:e.firstElementChild.offsetWidth,behavior:'instant'}));
-  await expect.poll(two).toEqual([0,1]);
+  await expect(page.locator('.is-real').first()).toBeAttached();
+  await expect.poll(()=>first(page).locator('picture').evaluate(near)).toBe(1);
 });
 
 test('when the page of a story does not come, the book closes again and its cover gives its name back',async({page},info)=>{

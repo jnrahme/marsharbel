@@ -76,8 +76,7 @@ body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card {
   overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; transition: none;
 }
 body.is-story-shelf .shelf-section .promo-card::after {
-  content: ''; position: absolute; z-index: -1; top: calc(var(--base) - 14px); left: calc(50% - var(--cover) * .53); width: calc(var(--cover) * 1.15); height: 28px;
-  background: radial-gradient(closest-side, #120500e0, #12050080 55%, #0000);
+  content: ''; position: absolute; z-index: -1; top: calc(var(--base) - 4px); inset-inline: calc(50% - var(--cover) * .48); height: 1px; background: #12050070; box-shadow: 2px 4px 9px 5px #120500b0;
 }
 
 /* Other boards; one is a third of a pitch. */
@@ -95,7 +94,7 @@ body.is-story-shelf .shelf-section .promo-card picture {
   background: var(--light), var(--stuff) 0 0 / 200px, var(--cloth);
   background-blend-mode: normal, normal, hard-light, normal;
   --edge: calc(var(--way) * 1px);
-  box-shadow: inset 0 0 0 1px #0003, inset 0 1px #ffffff2e, calc(4 * var(--edge)) 0 0 -3px #f7e8c2, calc(5 * var(--edge)) 0 0 -3px #cbb07a, calc(6 * var(--edge)) 0 0 -3px #f7e8c2, calc(7 * var(--edge)) 0 0 -3px #cbb07a, calc(8 * var(--edge)) 0 0 -3px #f1dfb2, calc(9 * var(--edge)) 0 0 -3px #b99c66, calc(8 * var(--edge)) 0 var(--cloth), calc(9 * var(--edge)) 1px #0007, 18px 12px 24px #120500c4;
+  box-shadow: inset 0 0 0 1px #0003, inset 0 1px #ffffff2e, calc(4 * var(--edge)) 0 0 -3px #f7e8c2, calc(5 * var(--edge)) 0 0 -3px #cbb07a, calc(6 * var(--edge)) 0 0 -3px #f7e8c2, calc(7 * var(--edge)) 0 0 -3px #cbb07a, calc(8 * var(--edge)) 0 0 -3px #f1dfb2, calc(9 * var(--edge)) 0 0 -3px #b99c66, calc(8 * var(--edge)) 0 var(--cloth), calc(9 * var(--edge)) 1px #0007, 0 2px 3px #120500c0, 18px 12px 24px #120500c4;
 }
 html[dir=rtl] body.is-story-shelf .shelf-section .promo-card picture { --turn: 270deg; border-radius: 5px 2px 2px 5px; }
 body.is-story-shelf .shelf-section [data-binding=leather] picture { --stuff: url(/media/shelf/leather.webp); }
@@ -117,7 +116,7 @@ body.is-story-shelf main .shelf-section .promo-kicker { position: static; paddin
 body.is-story-shelf main :is(#_, .shelf-section) .promo-card .promo-body h4 { font-family: var(--face), Georgia, serif; font-size: min(1.45rem, var(--pitch) * .12); }
 body.is-story-shelf main :is(#_, .shelf-section) .promo-card .promo-body p { display: block; font-size: .98rem; text-wrap: balance; }
 /* The arrow follows the last word. */
-body.is-story-shelf .shelf-section .promo-card .promo-link { display: block; padding: .7rem 0 .3rem; line-height: 1.6; text-wrap: balance; scroll-margin-block: 5rem 20px; -webkit-tap-highlight-color: #0000; }
+body.is-story-shelf .shelf-section .promo-card .promo-link { display: block; align-self: end; padding: .7rem 0 .3rem; line-height: 1.6; text-wrap: balance; scroll-margin-block: 5rem 20px; -webkit-tap-highlight-color: #0000; }
 body.is-story-shelf .shelf-section .promo-link span[aria-hidden] { display: inline; padding: .16em .32em; border-radius: 1em; }
 body.is-story-shelf .promo-link::after { z-index: 2; }
 body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card:has(:focus-visible) { outline: 3px solid #74451a; outline-offset: -6px; box-shadow: inset 0 0 0 3px #fff3cf; }
@@ -146,8 +145,9 @@ body.is-story-shelf .promo-card:nth-child(5n of :not([hidden])) { --at: 4; }
   body.is-story-shelf :is(#shelf-lebanon, #shelf-jesus, #shelf-modern) { --row: 4; }
   body.is-story-shelf .shelf-head { margin-inline: -9px; }
   body.is-story-shelf .shelf-head::after { inset-inline: 24px; }
-  body.is-story-shelf .shelf-section .promo-grid { grid-template-columns: repeat(var(--row, 5), minmax(0, 1fr)); padding-inline: 15px; overflow-x: clip; border-bottom: 18px solid #7c4a22; border-image: url(/media/shelf/board.webp) 0 0 44 / 0 0 18px repeat; }
+  body.is-story-shelf .shelf-section .promo-grid { grid-template-columns: repeat(var(--row, 5), minmax(0, 1fr)); align-items: stretch; padding-inline: 15px; overflow-x: clip; border-bottom: 18px solid #7c4a22; border-image: url(/media/shelf/board.webp) 0 0 44 / 0 0 18px repeat; }
   body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card { grid-column: auto; }
+  body.is-story-shelf .shelf-section .promo-body { flex: 1; grid-template-rows: auto auto 1fr; }
   body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card:only-child { --at: 2; grid-column: 3; }
   /* The last one fills its row. */
   body.is-story-shelf .promo-card:is(:last-child, :nth-last-child(1 of :not([hidden]))) { --pad: 100vw; }

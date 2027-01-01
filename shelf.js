@@ -30,8 +30,8 @@
 @media print{.shelf-flight{display:none}}
 [data-binding=leather]{--stuff:url(/media/shelf/leather.webp)}
 .promo-card>.promo-body{transition:opacity .22s}
-.is-aside>.promo-body{opacity:0}
-.promo-card.promo-card.promo-card.is-real>picture{box-shadow:inset 0 0 0 1px #0003,inset 0 1px #ffffff40!important}
+@media screen and (max-width:32em){.is-aside:not(:focus-within)>.promo-body{opacity:0}}
+.promo-card.promo-card.promo-card.is-real>picture{box-shadow:inset 0 0 0 1px #0003,inset 0 1px #ffffff40,0 2px 3px #120500c0!important}
 .wakes>picture{transition:box-shadow .3s}
 @media(hover:none){.is-real .promo-link{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}}`;
   document.head.append(style);
@@ -133,8 +133,8 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;transform-orig
     book.real = false;
     book.mount.style.transform = '';
     book.open = book.speed = 0;
-    book.held = book.over = book.out = false;
-    book.card.classList.remove('is-real', 'is-aside');
+    book.held = book.over = false;
+    book.card.classList.remove('is-real');
   }
   // Everything is measured from the upper left corner of the closed cover. A book read from right to left is the same book in a
   // mirror; only its cover, with the painting and the title, is mirrored once more.
@@ -170,6 +170,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;transform-orig
     page.style.transform = `${eye}translateZ(${-board}px)`;
     leaf.style.transform = turn(open * .16, -board + .4);
     leaf2.style.transform = lit.style.transform = turn(open * .4, -board + .8); // The light lies on the first leaf.
+    leaf2.firstChild.style.opacity = smooth(open / 12 - 2.7); // No black strip of a painting beside the cover.
     lit.style.opacity = spill.style.opacity = shine;
     bloom.style.opacity = shine * .8;
     // The light of the last book ends with its row: a row that grew with it would snap to and fro and never rest.
@@ -201,11 +202,9 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;transform-orig
     const row = book.row, middle = tall / 2, center = box.left + box.width / 2 - row.middle, height = box.top + box.height * .5;
     book.w = box.width; book.h = box.height;
     const place = (height - middle) / middle;                  // 1: at the lower edge of the window, -1: at the upper one
-    let ask, out = false;
+    let ask;
     if (row.swipe) {
       const aside = (center - row.focus) / row.pitch;
-      // On a phone the window cuts the words of the neighbours: they wait until their book is in the middle.
-      out = row.pitch * 1.6 > wide && Math.abs(aside) > .55 && !book.focus;
       book.yaw = -clamp(aside, -1.5, 1.5) * 20 - way * 8;
       ask = 32 * smooth(1.16 - Math.abs(place) * 1.25) * smooth(1.12 - Math.abs(aside) * 1.75);
     } else {
@@ -214,7 +213,6 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;transform-orig
       const turn = .46 - .92 * book.column / Math.max(1, row.columns - 1);
       ask = 30 * smooth(1.05 - Math.abs(place - turn) * 2.9);
     }
-    if (out !== book.out) book.card.classList.toggle('is-aside', book.out = out);
     if (book.finger && now - book.finger > 95) book.held = true;
     if (book.over) ask = Math.max(16, Math.acos(clamp(book.reach, 0, 1)) * 57.3 * .92); // The edge of the cover goes with the mouse.
     if (book.focus) ask = Math.max(ask, 46);
@@ -272,11 +270,14 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;transform-orig
   }, { rootMargin: '15% 20%' });
   shelf.querySelectorAll('.shelf-section>.promo-grid').forEach(grid => {
     const row = { grid, focus: 0, books: [] };
+    // On a phone the window cuts the words of the neighbours: they wait until their book is in the middle, also where nothing moves.
+    const turns = new IntersectionObserver(all => all.forEach(e => e.target.classList.toggle('is-aside', !e.isIntersecting)), { root: grid, rootMargin: '0px -45%' });
     rows.push(row);
     grid.querySelectorAll('.promo-card').forEach(card => {
       const cover = card.querySelector('picture'), link = card.querySelector('.promo-link');
       const book = { id: books.size, row, card, cover, link, image: cover.querySelector('img'), living: 'living' in card.dataset, open: 0, speed: 0, front: 0 };
       books.set(card, card.book = book);
+      turns.observe(card);
       row.books.push(book);
       const free = () => { book.finger = 0; book.held = false; wake(); };
       card.addEventListener('pointerdown', e => {
