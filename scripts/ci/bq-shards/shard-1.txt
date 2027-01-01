@@ -412,9 +412,9 @@
 [laptop] › vigil.spec.js › the passage: cave, candle, snow › dark glass exists only while the cave draws, and desktop leaves altar and cross free
 [laptop] › vigil.spec.js › the passage: cave, candle, snow › the cave opens before #why-people-pray and the sanctuary stands free for about 0.6 window heights
 [laptop] › vigil.spec.js › very slow frames cannot stretch the opening past five seconds
-[laptop] › ways.spec.js › a page that stands still for a moment keeps the fine picture; a phone that is really slow gets a lighter one, and at last a still one
-[laptop] › ways.spec.js › nothing of the moving picture is loaded before the page is there, somebody moves and a door is near
-[laptop] › ways.spec.js › the libraries without the mountain: both doors are low and side by side, and the first prayer stays near
+[laptop] › ways-live.spec.js › a phone is turned while the doors live, are stopped or rest behind the menu: no picture is pulled out of shape
+[laptop] › ways.spec.js › a link into the finder shows its heading and the first prayer, not the lower half of a door
+[laptop] › ways.spec.js › one tap leads from the homepage to the caves and to the angel
 [phone] › accessibility-gate.spec.js › a11y gate /accessibility
 [phone] › accessibility-gate.spec.js › a11y gate /fr/
 [phone] › accessibility-gate.spec.js › a11y gate /miracles/
@@ -850,9 +850,9 @@
 [phone] › vigil.spec.js › the living sky with a stand-in engine › the engine also starts where the browser cannot say when its shaders are ready, and no phone counts in 16 bits
 [phone] › vigil.spec.js › the passage: cave, candle, snow › dark glass exists only while the cave draws, and desktop leaves altar and cross free
 [phone] › vigil.spec.js › the passage: cave, candle, snow › the cave paints nothing behind Meet him, and keeps away from the edges of that card the more the page hurries
-[phone] › ways.spec.js › a page that stands still for a moment keeps the fine picture; a phone that is really slow gets a lighter one, and at last a still one
-[phone] › ways.spec.js › nothing of the moving picture is loaded before the page is there, somebody moves and a door is near
-[phone] › ways.spec.js › the libraries without the mountain: both doors are low and side by side, and the first prayer stays near
+[phone] › ways-live.spec.js › a phone is turned while the doors live, are stopped or rest behind the menu: no picture is pulled out of shape
+[phone] › ways.spec.js › a link into the finder shows its heading and the first prayer, not the lower half of a door
+[phone] › ways.spec.js › one tap leads from the homepage to the caves and to the angel
 [small-phone] › accessibility-gate.spec.js › a11y gate /accessibility
 [small-phone] › accessibility-gate.spec.js › a11y gate /es/
 [small-phone] › accessibility-gate.spec.js › a11y gate /gallery
@@ -1265,9 +1265,9 @@
 [small-phone] › vigil.spec.js › the living sky with a stand-in engine › the engine also starts where the browser cannot say when its shaders are ready, and no phone counts in 16 bits
 [small-phone] › vigil.spec.js › the opening ends, rests without frames, and answers the visitor
 [small-phone] › vigil.spec.js › the passage: cave, candle, snow › dark glass exists only while the cave draws, and desktop leaves altar and cross free
-[small-phone] › ways.spec.js › a page that stands still for a moment keeps the fine picture; a phone that is really slow gets a lighter one, and at last a still one
-[small-phone] › ways.spec.js › nothing of the moving picture is loaded before the page is there, somebody moves and a door is near
-[small-phone] › ways.spec.js › the libraries without the mountain: both doors are low and side by side, and the first prayer stays near
+[small-phone] › ways-live.spec.js › a phone is turned while the doors live, are stopped or rest behind the menu: no picture is pulled out of shape
+[small-phone] › ways.spec.js › a link into the finder shows its heading and the first prayer, not the lower half of a door
+[small-phone] › ways.spec.js › one tap leads from the homepage to the caves and to the angel
 [tablet] › accessibility-gate.spec.js › a11y gate /ar/novena
 [tablet] › accessibility-gate.spec.js › a11y gate /art
 [tablet] › accessibility-gate.spec.js › a11y gate /de/novene
@@ -1689,9 +1689,9 @@
 [tablet] › vigil.spec.js › the living sky with a stand-in engine › the flight mixes old frames in when it is calm, and starts fresh after a turn or a jump
 [tablet] › vigil.spec.js › the living sky with a stand-in engine › the rosary hangs quietly after a rest, however short the last step before it was
 [tablet] › vigil.spec.js › the lower edge cuts nothing of the opening in half, in any language
-[tablet] › ways.spec.js › a page that stands still for a moment keeps the fine picture; a phone that is really slow gets a lighter one, and at last a still one
-[tablet] › ways.spec.js › nothing of the moving picture is loaded before the page is there, somebody moves and a door is near
-[tablet] › ways.spec.js › the libraries without the mountain: both doors are low and side by side, and the first prayer stays near
+[tablet] › ways-live.spec.js › a phone is turned while the doors live, are stopped or rest behind the menu: no picture is pulled out of shape
+[tablet] › ways.spec.js › a link into the finder shows its heading and the first prayer, not the lower half of a door
+[tablet] › ways.spec.js › one tap leads from the homepage to the caves and to the angel
 [wide-desktop] › accessibility-gate.spec.js › a11y gate /ar/joyful-annunciation
 [wide-desktop] › accessibility-gate.spec.js › a11y gate /it/
 [wide-desktop] › accessibility-gate.spec.js › a11y gate /miracles/
@@ -2101,6 +2101,6 @@
 [wide-desktop] › vigil.spec.js › the passage: cave, candle, snow › links jumping to #why-people-pray or #monthly-prayer land right, cold and after the room opens
 [wide-desktop] › vigil.spec.js › the passage: cave, candle, snow › the stone lintel crosses over the snow photograph and restores daylight after it
 [wide-desktop] › vigil.spec.js › without scripts both main buttons stand on the first screen of a phone, in any language
-[wide-desktop] › ways.spec.js › a page that stands still for a moment keeps the fine picture; a phone that is really slow gets a lighter one, and at last a still one
-[wide-desktop] › ways.spec.js › nothing of the moving picture is loaded before the page is there, somebody moves and a door is near
-[wide-desktop] › ways.spec.js › the libraries without the mountain: both doors are low and side by side, and the first prayer stays near
+[wide-desktop] › ways-live.spec.js › a phone is turned while the doors live, are stopped or rest behind the menu: no picture is pulled out of shape
+[wide-desktop] › ways.spec.js › a link into the finder shows its heading and the first prayer, not the lower half of a door
+[wide-desktop] › ways.spec.js › one tap leads from the homepage to the caves and to the angel

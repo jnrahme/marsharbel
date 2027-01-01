@@ -401,9 +401,9 @@
 [laptop] › vigil.spec.js › the phone search button has a finger-sized target that covers no menu link
 [laptop] › vigil.spec.js › the three years stand in one row
 [laptop] › vigil.spec.js › title and main action work from the first moment
-[laptop] › ways.spec.js › after the movement was stopped on another page the doors are complete as still pictures
-[laptop] › ways.spec.js › on every phone the first prayer ends within two windows, also when the verse of the mountain is open
-[laptop] › ways.spec.js › the two doors stand directly under the opening of every homepage, large, and each picture is the link
+[laptop] › ways-live.spec.js › nothing moves in its place while the doors arrive
+[laptop] › ways.spec.js › every prayer of the mountain has its way back on the first screen
+[laptop] › ways.spec.js › the door of the library lies: low on a phone, the whole foot beside the name, and nothing of it runs into its neighbours
 [phone] › accessibility-gate.spec.js › a11y gate /
 [phone] › accessibility-gate.spec.js › a11y gate /de/
 [phone] › accessibility-gate.spec.js › a11y gate /en/biography
@@ -836,9 +836,9 @@
 [phone] › vigil.spec.js › the passage: cave, candle, snow › the haze of the cave never lies over the title and the buttons of the opening
 [phone] › vigil.spec.js › the small label under the portrait is dark enough for the shadow it stands in /
 [phone] › vigil.spec.js › where the browser cannot say when a program is ready, the cave asks nothing before its fence is passed, takes turns with the others, and stays away where the sky was slow
-[phone] › ways.spec.js › after the movement was stopped on another page the doors are complete as still pictures
-[phone] › ways.spec.js › on every phone the first prayer ends within two windows, also when the verse of the mountain is open
-[phone] › ways.spec.js › the two doors stand directly under the opening of every homepage, large, and each picture is the link
+[phone] › ways-live.spec.js › nothing moves in its place while the doors arrive
+[phone] › ways.spec.js › every prayer of the mountain has its way back on the first screen
+[phone] › ways.spec.js › the door of the library lies: low on a phone, the whole foot beside the name, and nothing of it runs into its neighbours
 [small-phone] › accessibility-gate.spec.js › a11y gate /ar/novena
 [small-phone] › accessibility-gate.spec.js › a11y gate /ar/prayers
 [small-phone] › accessibility-gate.spec.js › a11y gate /ar/stories
@@ -1270,9 +1270,9 @@
 [small-phone] › vigil.spec.js › the way through the cave › the visitor passes no monk and comes no nearer than 2.5 m to one, on a computer
 [small-phone] › vigil.spec.js › the way through the cave › the visitor passes no monk and comes no nearer than 2.5 m to one, on a phone
 [small-phone] › vigil.spec.js › visitors reach the letter, the search and the prayer quickly on a phone
-[small-phone] › ways.spec.js › after the movement was stopped on another page the doors are complete as still pictures
-[small-phone] › ways.spec.js › on every phone the first prayer ends within two windows, also when the verse of the mountain is open
-[small-phone] › ways.spec.js › the two doors stand directly under the opening of every homepage, large, and each picture is the link
+[small-phone] › ways-live.spec.js › nothing moves in its place while the doors arrive
+[small-phone] › ways.spec.js › every prayer of the mountain has its way back on the first screen
+[small-phone] › ways.spec.js › the door of the library lies: low on a phone, the whole foot beside the name, and nothing of it runs into its neighbours
 [tablet] › accessibility-gate.spec.js › a11y gate /ar/prayers
 [tablet] › accessibility-gate.spec.js › a11y gate /de/gebete
 [tablet] › accessibility-gate.spec.js › a11y gate /mystery-meditation
@@ -1675,9 +1675,9 @@
 [tablet] › vigil.spec.js › the passage: cave, candle, snow › the stone lintel crosses over the snow photograph and restores daylight after it
 [tablet] › vigil.spec.js › the phone search button has a finger-sized target that covers no menu link
 [tablet] › vigil.spec.js › the small label under the portrait is dark enough for the shadow it stands in /
-[tablet] › ways.spec.js › after the movement was stopped on another page the doors are complete as still pictures
-[tablet] › ways.spec.js › on every phone the first prayer ends within two windows, also when the verse of the mountain is open
-[tablet] › ways.spec.js › the two doors stand directly under the opening of every homepage, large, and each picture is the link
+[tablet] › ways-live.spec.js › nothing moves in its place while the doors arrive
+[tablet] › ways.spec.js › every prayer of the mountain has its way back on the first screen
+[tablet] › ways.spec.js › the door of the library lies: low on a phone, the whole foot beside the name, and nothing of it runs into its neighbours
 [wide-desktop] › accessibility-gate.spec.js › a11y gate /it/preghiere
 [wide-desktop] › accessibility-gate.spec.js › a11y gate /saint-charbel-prayer-for-healing
 [wide-desktop] › accessibility-gate.spec.js › a11y gate /saints
@@ -2099,6 +2099,6 @@
 [wide-desktop] › vigil.spec.js › the passage: cave, candle, snow › the cave opens before #why-people-pray and the sanctuary stands free for about 0.6 window heights
 [wide-desktop] › vigil.spec.js › the small label under the portrait is dark enough for the shadow it stands in /th/
 [wide-desktop] › vigil.spec.js › the way through the cave › the visitor passes no monk and comes no nearer than 2.5 m to one, on a phone
-[wide-desktop] › ways.spec.js › after the movement was stopped on another page the doors are complete as still pictures
-[wide-desktop] › ways.spec.js › on every phone the first prayer ends within two windows, also when the verse of the mountain is open
-[wide-desktop] › ways.spec.js › the two doors stand directly under the opening of every homepage, large, and each picture is the link
+[wide-desktop] › ways-live.spec.js › nothing moves in its place while the doors arrive
+[wide-desktop] › ways.spec.js › every prayer of the mountain has its way back on the first screen
+[wide-desktop] › ways.spec.js › the door of the library lies: low on a phone, the whole foot beside the name, and nothing of it runs into its neighbours

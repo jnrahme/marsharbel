@@ -101,7 +101,7 @@ const colours = async (page, x, y, width, height) => {
 const onHim = page => page.evaluate(async () => {
   const { scene } = document.querySelector('.angel-view canvas'), box = s => document.querySelector(s).getBoundingClientRect(); scene.hold(0, 14);
   const { side, fit: [x, y, w, h] } = scene.state, glass = box('.angel-open .angel-glass'), view = box('.angel-view'), flip = document.documentElement.dir === 'rtl' && side === 'wide', cloth = side === 'tall' ? .5658 : .6121;
-  const read = async name => { window.maps ??= {}; return maps[side + name] ??= await (async () => { const img = await createImageBitmap(await (await fetch(`/media/prayer/angel-${side}-${name}.webp`)).blob()), c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d'); g.drawImage(img, 0, 0); return g.getImageData(0, 0, img.width, img.height); })(); };
+  const read = async name => { window.maps ??= {}; return maps[side + name] ??= await (async () => { const get = async cache => createImageBitmap(await (await fetch(`/media/prayer/angel-${side}-${name}.webp`, { cache })).blob()), img = await get('default').catch(() => get('reload')) /* a computer with too much to do may fail once */, c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d'); g.drawImage(img, 0, 0); return g.getImageData(0, 0, img.width, img.height); })(); };
   const kinds = await read('kinds'), robe = await read('robe'), at = (m, u, v) => { const i = (Math.min(m.height - 1, Math.floor(v * m.height)) * m.width + Math.min(m.width - 1, Math.floor(u * m.width))) * 4; return m.data.subarray(i, i + 4); };
   let n = 0, foot = 0, silk = 0;
   for (let i = 0; i < 48; i++) for (let j = 0; j < 48; j++) {

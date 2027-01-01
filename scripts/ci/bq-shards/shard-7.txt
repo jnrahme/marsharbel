@@ -435,9 +435,9 @@
 [laptop] › vigil.spec.js › the passage: cave, candle, snow › the stone lintel crosses over the snow photograph and restores daylight after it
 [laptop] › vigil.spec.js › visitors reach the letter, the search and the prayer quickly on a phone
 [laptop] › vigil.spec.js › without a graphics card the painted sky stays and nothing keeps running
-[laptop] › ways.spec.js › no name is torn apart, in no language and with no size of letters, and every door stays in the middle of its phone
-[laptop] › ways.spec.js › the door of the library lies: low on a phone, the whole foot beside the name, and nothing of it runs into its neighbours
-[laptop] › ways.spec.js › without WebGL the doors are complete as still pictures
+[laptop] › ways-live.spec.js › with less motion the doors are complete as still pictures
+[laptop] › ways.spec.js › on every phone the first prayer ends within two windows, also when the verse of the mountain is open
+[laptop] › ways.spec.js › whoever comes with the Tab key sees the whole frame of a door
 [phone] › accessibility-gate.spec.js › a11y gate /ar/novena
 [phone] › accessibility-gate.spec.js › a11y gate /art
 [phone] › accessibility-gate.spec.js › a11y gate /en/novena
@@ -840,9 +840,9 @@
 [phone] › vigil.spec.js › the living sky with a stand-in engine › the pilgrims film is not loaded, and the photograph gives way only while the sky lives
 [phone] › vigil.spec.js › the small label under the portrait is dark enough for the shadow it stands in /ar/
 [phone] › vigil.spec.js › title and main action work from the first moment
-[phone] › ways.spec.js › no name is torn apart, in no language and with no size of letters, and every door stays in the middle of its phone
-[phone] › ways.spec.js › the door of the library lies: low on a phone, the whole foot beside the name, and nothing of it runs into its neighbours
-[phone] › ways.spec.js › without WebGL the doors are complete as still pictures
+[phone] › ways-live.spec.js › with less motion the doors are complete as still pictures
+[phone] › ways.spec.js › on every phone the first prayer ends within two windows, also when the verse of the mountain is open
+[phone] › ways.spec.js › whoever comes with the Tab key sees the whole frame of a door
 [small-phone] › accessibility-gate.spec.js › a11y gate /
 [small-phone] › accessibility-gate.spec.js › a11y gate /ar/
 [small-phone] › accessibility-gate.spec.js › a11y gate /en/novena
@@ -1250,9 +1250,9 @@
 [small-phone] › vigil.spec.js › the passage: cave, candle, snow › the cave opens before #why-people-pray and the sanctuary stands free for about 0.6 window heights
 [small-phone] › vigil.spec.js › the small label under the portrait is dark enough for the shadow it stands in /
 [small-phone] › vigil.spec.js › very slow frames cannot stretch the opening past five seconds
-[small-phone] › ways.spec.js › no name is torn apart, in no language and with no size of letters, and every door stays in the middle of its phone
-[small-phone] › ways.spec.js › the door of the library lies: low on a phone, the whole foot beside the name, and nothing of it runs into its neighbours
-[small-phone] › ways.spec.js › without WebGL the doors are complete as still pictures
+[small-phone] › ways-live.spec.js › with less motion the doors are complete as still pictures
+[small-phone] › ways.spec.js › on every phone the first prayer ends within two windows, also when the verse of the mountain is open
+[small-phone] › ways.spec.js › whoever comes with the Tab key sees the whole frame of a door
 [tablet] › accessibility-gate.spec.js › a11y gate /
 [tablet] › accessibility-gate.spec.js › a11y gate /litany-of-saint-charbel
 [tablet] › accessibility-gate.spec.js › a11y gate /pl/
@@ -1701,9 +1701,9 @@
 [tablet] › vigil.spec.js › the passage: cave, candle, snow › dark glass exists only while the cave draws, and desktop leaves altar and cross free
 [tablet] › vigil.spec.js › the passage: cave, candle, snow › the monthly prayer fold opens without a jump, answers once with a flame pulse, and holds the cave
 [tablet] › vigil.spec.js › very slow frames cannot stretch the opening past five seconds
-[tablet] › ways.spec.js › no name is torn apart, in no language and with no size of letters, and every door stays in the middle of its phone
-[tablet] › ways.spec.js › the door of the library lies: low on a phone, the whole foot beside the name, and nothing of it runs into its neighbours
-[tablet] › ways.spec.js › without WebGL the doors are complete as still pictures
+[tablet] › ways-live.spec.js › with less motion the doors are complete as still pictures
+[tablet] › ways.spec.js › on every phone the first prayer ends within two windows, also when the verse of the mountain is open
+[tablet] › ways.spec.js › whoever comes with the Tab key sees the whole frame of a door
 [wide-desktop] › accessibility-gate.spec.js › a11y gate /ar/
 [wide-desktop] › accessibility-gate.spec.js › a11y gate /de/
 [wide-desktop] › accessibility-gate.spec.js › a11y gate /de/rosenkranz
@@ -2102,6 +2102,6 @@
 [wide-desktop] › vigil.spec.js › the living sky with a stand-in engine › a device that stays too slow keeps a still picture of everything
 [wide-desktop] › vigil.spec.js › the passage: cave, candle, snow › the monthly prayer fold opens without a jump, answers once with a flame pulse, and holds the cave
 [wide-desktop] › vigil.spec.js › the small label under the portrait is dark enough for the shadow it stands in /ar/
-[wide-desktop] › ways.spec.js › no name is torn apart, in no language and with no size of letters, and every door stays in the middle of its phone
-[wide-desktop] › ways.spec.js › the door of the library lies: low on a phone, the whole foot beside the name, and nothing of it runs into its neighbours
-[wide-desktop] › ways.spec.js › without WebGL the doors are complete as still pictures
+[wide-desktop] › ways-live.spec.js › with less motion the doors are complete as still pictures
+[wide-desktop] › ways.spec.js › on every phone the first prayer ends within two windows, also when the verse of the mountain is open
+[wide-desktop] › ways.spec.js › whoever comes with the Tab key sees the whole frame of a door

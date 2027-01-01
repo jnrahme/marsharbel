@@ -54,4 +54,4 @@ The section wraps, so a third `<a class="way-door">` finds its place by itself: 
 
 ## Checks
 
-`scripts/qa/test_ways.py` (names, addresses, menus of all pages, the exact inverse), `tests/ways.spec.js` (taps, loading, stop button, layout, contrast), `check_design_parity.py` (`ways_problems`), and the older tests of the homepage order and of the menu.
+`scripts/qa/test_ways.py` (names, addresses, menus of all pages, the exact inverse), `tests/ways.spec.js` (where the doors stand and lead, layout, contrast), `tests/ways-live.spec.js` (loading, stop button, still pictures; `SOFT_CARD=1` tries on a Mac how the build server draws them without a graphics card), `check_design_parity.py` (`ways_problems`), and the older tests of the homepage order and of the menu.

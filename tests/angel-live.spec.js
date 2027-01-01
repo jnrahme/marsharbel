@@ -1,5 +1,6 @@
 // Praying with the Angels on a real graphics card, in every browser that is installed here. GitHub's machines have no card: there these tests are skipped,
-// and angel-prayers.spec.js uses a stand-in. Only WebKit does not say that it draws with the processor: there they run on GitHub too, very slowly.
+// and angel-prayers.spec.js uses a stand-in. Only WebKit does not say that it draws with the processor: there they run on GitHub too, very slowly, a picture a second and more.
+// So these get more time there. What needs hundreds of pictures, or says how long something takes, is asked with a card only.
 const { test, expect, chromium, firefox, webkit } = require('@playwright/test');
 const { readFileSync } = require('node:fs');
 const { ROUTES, MUTE, unreadable } = require('./angel-prayers.cjs');
@@ -9,13 +10,13 @@ const START = { chromium: () => chromium.launch({ args: [process.platform === 'd
 test.describe.configure({ mode: 'serial' });
 
 for (const kind of Object.keys(START)) test.describe(kind, () => {
-  let browser, real = false;
+  let browser, real = false; const slow = kind === 'webkit' && process.platform === 'linux', wait = ms => slow ? Math.max(300_000, ms) : ms, soon = ms => slow ? 60_000 : ms;
   test.beforeAll(async ({}, info) => {
     if (info.project.name !== 'laptop') return; browser = await START[kind]().catch(() => null); if (!browser) return;
     const page = await browser.newPage(); real = await page.evaluate(() => { const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }), d = gl?.getExtension('WEBGL_debug_renderer_info'); return !!gl && !/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); }); await page.close();
   });
   test.afterAll(() => browser?.close());
-  test.beforeEach(({}, info) => { test.skip(info.project.name !== 'laptop', 'opens its own windows'); test.skip(!browser, `${kind} is not installed`); test.skip(!real, 'needs a real graphics card'); });
+  test.beforeEach(({}, info) => { test.skip(info.project.name !== 'laptop', 'opens its own windows'); test.skip(!browser, `${kind} is not installed`); test.skip(!real, 'needs a real graphics card'); test.setTimeout(wait(30_000)); });
 
   // fresh: the programs are changed by a hair, so that no browser takes them from its memory, as on a first visit.
   async function open(info, size, { fresh = false, route = ROUTES.en, code = '' } = {}) {
@@ -31,7 +32,7 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
     if (code) await context.route('**/angel-scene.js*', r => r.fulfill({ body: code, contentType: 'text/javascript' }));
     if (fresh) { const n = String(Math.floor(Math.random() * 9e5) + 1e5), code = readFileSync(path.join(__dirname, '..', 'angel-scene.js'), 'utf8').replaceAll('o=vec4(', `o=1.00${n}*vec4(`); await context.route('**/angel-scene.js*', r => r.fulfill({ body: code, contentType: 'text/javascript' })); }
     const page = await context.newPage(); page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (/^angel /.test(m.text())) errors.push(m.text()); });
-    await page.goto(route, { waitUntil: 'load' }); await expect(page.locator('.angel-view')).toHaveClass(/is-live/, { timeout: 25_000 }); await page.waitForFunction(() => { const s = document.querySelector('.angel-view canvas').scene.state; return s.side; }, null, { timeout: 25_000 });
+    await page.goto(route, { waitUntil: 'load' }); await expect(page.locator('.angel-view')).toHaveClass(/is-live/, { timeout: soon(25_000) }); await page.waitForFunction(() => { const s = document.querySelector('.angel-view canvas').scene.state; return s.side; }, null, { timeout: soon(25_000) });
     return { page, errors, end: () => context.close() };
   }
   const jump = (page, windows) => page.evaluate(windows => { const far = parseFloat(getComputedStyle(document.querySelector('.angel-open')).marginBlockEnd); scrollTo({ top: windows === 'landed' ? far : windows * innerHeight, behavior: 'instant' }); }, windows);
@@ -44,7 +45,7 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
 
   const at = (page, place, time = 9) => picture(page, 0, time, 78, 168, place), changed = (a, b) => a.map((p, i) => Math.max(...p.map((v, k) => Math.abs(v - b[i][k]))));
   test('blue Earth, green light, grey Moon and grey plain, then green silk, brown leather and white skin; and it is never too bright for eyes at night', async ({}, info) => {
-    test.setTimeout(60_000); const { page, errors, end } = await open(info, PHONE), blue = ([r, g, b]) => b > r * 1.25 && b > 40, grey = ([r, g, b]) => r > 50 && Math.abs(r - b) < 26 && Math.abs(r - g) < 26, dark = ([r, g, b]) => r + g + b < 60;
+    test.setTimeout(wait(90_000)); const { page, errors, end } = await open(info, PHONE), blue = ([r, g, b]) => b > r * 1.25 && b > 40, grey = ([r, g, b]) => r > 50 && Math.abs(r - b) < 26 && Math.abs(r - g) < 26, dark = ([r, g, b]) => r + g + b < 60;
     const earth = await at(page, 0), light = await at(page, .27), moon = await at(page, .4), ground = await at(page, .54), far = await at(page, .73), there = await at(page, 1, 12), later = await picture(page, 1, 60);
     expect(share(earth, blue)).toBeGreaterThan(.08); expect(share(earth, green)).toBeLessThan(.05); expect(share(light, ([r, g, b]) => g > r && g > b * 1.15 && g > 24), 'the light that carries us').toBeGreaterThan(.2); expect(share(light, dark), 'and the night around it').toBeGreaterThan(.2);
     expect(share(moon, grey)).toBeGreaterThan(.3); expect(share(ground, grey), 'craters fill the window').toBeGreaterThan(.8); expect(share(far, green), 'his robe, far off').toBeGreaterThan(.06); expect(share(far, green)).toBeLessThan(.4); expect(share(far, grey), 'on a wide plain').toBeGreaterThan(.3); expect(far.filter(brown).length).toBeGreaterThan(20);
@@ -54,7 +55,7 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
   });
 
   test('the way has no jump: no small step changes the picture much more than the steps beside it', async ({}, info) => {
-    test.setTimeout(90_000); for (const size of [PHONE, WIDE]) {
+    test.skip(slow, '500 pictures'); test.setTimeout(90_000); for (const size of [PHONE, WIDE]) {
       const { page, end } = await open(info, size), steps = await page.evaluate(async () => {
         const canvas = document.querySelector('.angel-view canvas'), c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }), out = []; c.width = 98; c.height = Math.round(98 * canvas.height / canvas.width); g.imageSmoothingQuality = 'high'; let last;
         for (let i = 0; i <= 250; i++) { canvas.scene.hold(0, 9, i / 250); g.drawImage(canvas, 0, 0, c.width, c.height); const d = g.getImageData(0, 0, c.width, c.height).data; if (last) { let n = 0; for (let k = 0; k < d.length; k++) n += Math.abs(d[k] - last[k]); out.push(n / d.length); } last = d; if (i % 25 === 0) await new Promise(go => setTimeout(go)); } return out;
@@ -75,8 +76,8 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
     for (const [size, other] of [[PHONE, [844, 390]], [WIDE, [768, 1024]]]) {
       const { page, errors, end } = await open(info, size), first = [size.viewport.width, size.viewport.height]; await jump(page, 'landed');
       for (const [width, height] of [other, first]) {
-        await page.setViewportSize({ width, height }); await expect.poll(() => page.evaluate(() => document.querySelector('.angel-view canvas').scene.state.side), { timeout: 8000 }).toBe(width / height >= 1.25 ? 'wide' : 'tall');
-        await expect.poll(() => page.evaluate(() => { const { foot, W, H } = document.querySelector('.angel-view canvas').scene.state; return !!foot && foot.left > -2 && foot.right < innerWidth + 2 && foot.sole > 0 && foot.sole < innerHeight && Math.abs(W / H - innerWidth / innerHeight) < .02; }), { timeout: 8000, message: `${width}x${height}: his foot is whole` }).toBe(true);
+        await page.setViewportSize({ width, height }); await expect.poll(() => page.evaluate(() => document.querySelector('.angel-view canvas').scene.state.side), { timeout: soon(8000) }).toBe(width / height >= 1.25 ? 'wide' : 'tall');
+        await expect.poll(() => page.evaluate(() => { const { foot, W, H } = document.querySelector('.angel-view canvas').scene.state; return !!foot && foot.left > -2 && foot.right < innerWidth + 2 && foot.sole > 0 && foot.sole < innerHeight && Math.abs(W / H - innerWidth / innerHeight) < .02; }), { timeout: soon(8000), message: `${width}x${height}: his foot is whole` }).toBe(true);
       }
       expect(errors).toEqual([]); await end();
     }
@@ -125,7 +126,7 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
   });
 
   test('the night beside him stays dark: no speck at the edge of his picture is drawn out into a line', async ({}, info) => {
-    test.setTimeout(60_000); const { page, errors, end } = await open(info, { viewport: { width: 820, height: 1180 }, deviceScaleFactor: 2 }), lines = await page.evaluate(async () => {
+    test.setTimeout(wait(60_000)); const { page, errors, end } = await open(info, { viewport: { width: 820, height: 1180 }, deviceScaleFactor: 2 }), lines = await page.evaluate(async () => {
       const canvas = document.querySelector('.angel-view canvas'), c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }), out = [], w = c.width = canvas.width, h = c.height = canvas.height;
       for (let i = 76; i <= 90; i++) { // a level line in the dark that begins at the side of the window: lighter than six rows above it and below it
         canvas.scene.hold(0, 9, i / 100); g.drawImage(canvas, 0, 0); const d = g.getImageData(0, 0, w, h).data, v = (x, y) => { const k = (y * w + x) * 4; return (d[k] + d[k + 1] + d[k + 2]) / 3; };
@@ -137,7 +138,7 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
   });
 
   test('the live picture begins where the still picture ends, in windows of every shape', async ({}, info) => {
-    test.setTimeout(120_000);
+    test.setTimeout(wait(120_000));
     for (const [width, height] of [[390, 844], [320, 568], [360, 640], [768, 1024], [820, 1180], [1366, 768], [1920, 950], [1024, 900]]) {
       const { page, end } = await open(info, { viewport: { width, height } });
       await page.addStyleTag({ content: '.angel-view ~ *, .angel-memory > figcaption, main > :not(.angel-memory), .topbar, .skip-link, .angel::after { visibility: hidden !important; } .angel-view canvas { transition: none !important; }' });
@@ -148,7 +149,7 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
   });
 
   test('a first visit never waits for the scene, nothing jumps, and the largest paint comes before it', async ({}, info) => {
-    test.setTimeout(120_000); const silent = [], slow = kind === 'webkit' && process.platform === 'linux'; // Without a card (see above) the order counts, not the time: how long a processor draws says nothing about a phone.
+    test.setTimeout(wait(120_000)); const silent = []; // Without a card the order counts, not the time: how long a processor draws says nothing about a phone.
     // Other work on this computer may disturb a visit; a scene that blocks would disturb every one.
     for (let i = 0; i < (slow ? 1 : 6) && !silent.some(ms => ms < 52); i++) { const { page, errors, end } = await open(info, PHONE, { fresh: true }); await page.waitForTimeout(500); const s = await page.evaluate(() => seen); silent.push(s.silent); expect(s.shift).toBe(0); if (s.paint) expect(s.paint).toBeLessThan(s.asked); expect(errors).toEqual([]); await end(); }
     if (!slow) expect(Math.min(...silent), `the longest silence of each visit, in ms: ${silent.map(Math.round)}`).toBeLessThan(52);

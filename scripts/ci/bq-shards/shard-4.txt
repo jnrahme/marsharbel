@@ -412,9 +412,9 @@
 [laptop] › vigil.spec.js › the living sky with a stand-in engine › the clouds drift from the first moment, rest when nobody is there, and stop at once in a hidden tab
 [laptop] › vigil.spec.js › the opening ends on time even when frames arrive slowly
 [laptop] › vigil.spec.js › without scripts both main buttons stand on the first screen of a phone, in any language
-[laptop] › ways.spec.js › every name can be read on its picture, and enlarged letters stay inside
-[laptop] › ways.spec.js › on the page of the daily prayer both doors stand side by side as arches
-[laptop] › ways.spec.js › when somebody saves data the doors are complete as still pictures
+[laptop] › ways-live.spec.js › nothing of the moving picture is loaded before the page is there, somebody moves and a door is near
+[laptop] › ways.spec.js › in a wide window the names leave the pictures free: the well, the toes, and the arrow beside the sandal
+[laptop] › ways.spec.js › the libraries without the mountain: both doors are low and side by side, and the first prayer stays near
 [phone] › accessibility-gate.spec.js › a11y gate /de/stories
 [phone] › accessibility-gate.spec.js › a11y gate /gallery
 [phone] › accessibility-gate.spec.js › a11y gate /videos
@@ -826,9 +826,9 @@
 [phone] › vigil.spec.js › the living rosary with a stand-in engine › the rosary hangs in the middle on phones and upright tablets, and beside the title on wider screens
 [phone] › vigil.spec.js › the living sky with a stand-in engine › the film of the opening fades out before its lower edge
 [phone] › vigil.spec.js › the passage: cave, candle, snow › the stone lintel crosses over the snow photograph and restores daylight after it
-[phone] › ways.spec.js › every name can be read on its picture, and enlarged letters stay inside
-[phone] › ways.spec.js › on the page of the daily prayer both doors stand side by side as arches
-[phone] › ways.spec.js › when somebody saves data the doors are complete as still pictures
+[phone] › ways-live.spec.js › nothing of the moving picture is loaded before the page is there, somebody moves and a door is near
+[phone] › ways.spec.js › in a wide window the names leave the pictures free: the well, the toes, and the arrow beside the sandal
+[phone] › ways.spec.js › the libraries without the mountain: both doors are low and side by side, and the first prayer stays near
 [small-phone] › accessibility-gate.spec.js › a11y gate /de/novene
 [small-phone] › accessibility-gate.spec.js › a11y gate /en/biography
 [small-phone] › accessibility-gate.spec.js › a11y gate /pl/
@@ -1248,9 +1248,9 @@
 [small-phone] › vigil.spec.js › the sky is painted again at once after a resize, and less motion is obeyed while scrolling
 [small-phone] › vigil.spec.js › the small label under the portrait is dark enough for the shadow it stands in /th/
 [small-phone] › vigil.spec.js › the three years stand in one row
-[small-phone] › ways.spec.js › every name can be read on its picture, and enlarged letters stay inside
-[small-phone] › ways.spec.js › on the page of the daily prayer both doors stand side by side as arches
-[small-phone] › ways.spec.js › when somebody saves data the doors are complete as still pictures
+[small-phone] › ways-live.spec.js › nothing of the moving picture is loaded before the page is there, somebody moves and a door is near
+[small-phone] › ways.spec.js › in a wide window the names leave the pictures free: the well, the toes, and the arrow beside the sandal
+[small-phone] › ways.spec.js › the libraries without the mountain: both doors are low and side by side, and the first prayer stays near
 [tablet] › accessibility-gate.spec.js › a11y gate /accessibility
 [tablet] › accessibility-gate.spec.js › a11y gate /ar/
 [tablet] › accessibility-gate.spec.js › a11y gate /es/
@@ -1676,9 +1676,9 @@
 [tablet] › vigil.spec.js › the way through the cave › the visitor passes no monk and comes no nearer than 2.5 m to one, on a computer
 [tablet] › vigil.spec.js › title and main action work from the first moment
 [tablet] › vigil.spec.js › visitors reach the letter, the search and the prayer quickly on a phone
-[tablet] › ways.spec.js › every name can be read on its picture, and enlarged letters stay inside
-[tablet] › ways.spec.js › on the page of the daily prayer both doors stand side by side as arches
-[tablet] › ways.spec.js › when somebody saves data the doors are complete as still pictures
+[tablet] › ways-live.spec.js › nothing of the moving picture is loaded before the page is there, somebody moves and a door is near
+[tablet] › ways.spec.js › in a wide window the names leave the pictures free: the well, the toes, and the arrow beside the sandal
+[tablet] › ways.spec.js › the libraries without the mountain: both doors are low and side by side, and the first prayer stays near
 [wide-desktop] › accessibility-gate.spec.js › a11y gate /de/gebete
 [wide-desktop] › accessibility-gate.spec.js › a11y gate /de/novene
 [wide-desktop] › accessibility-gate.spec.js › a11y gate /pl/modlitwy
@@ -2099,6 +2099,6 @@
 [wide-desktop] › vigil.spec.js › the passage: cave, candle, snow › between the stone and the snow lies a dark ground in the page itself, so that a quick hand uncovers no clouds
 [wide-desktop] › vigil.spec.js › the sky is painted again at once after a resize, and less motion is obeyed while scrolling
 [wide-desktop] › vigil.spec.js › the small label under the portrait is dark enough for the shadow it stands in /
-[wide-desktop] › ways.spec.js › every name can be read on its picture, and enlarged letters stay inside
-[wide-desktop] › ways.spec.js › on the page of the daily prayer both doors stand side by side as arches
-[wide-desktop] › ways.spec.js › when somebody saves data the doors are complete as still pictures
+[wide-desktop] › ways-live.spec.js › nothing of the moving picture is loaded before the page is there, somebody moves and a door is near
+[wide-desktop] › ways.spec.js › in a wide window the names leave the pictures free: the well, the toes, and the arrow beside the sandal
+[wide-desktop] › ways.spec.js › the libraries without the mountain: both doors are low and side by side, and the first prayer stays near

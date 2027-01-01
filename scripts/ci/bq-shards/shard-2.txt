@@ -437,9 +437,9 @@
 [laptop] › vigil.spec.js › the passage: cave, candle, snow › the cave paints nothing behind Meet him, and keeps away from the edges of that card the more the page hurries
 [laptop] › vigil.spec.js › the way through the cave › the visitor passes no monk and comes no nearer than 2.5 m to one, on a computer
 [laptop] › vigil.spec.js › the way through the cave › the visitor passes no monk and comes no nearer than 2.5 m to one, on a phone
-[laptop] › ways.spec.js › a phone is turned while the doors live, are stopped or rest behind the menu: no picture is pulled out of shape
-[laptop] › ways.spec.js › on a computer the list names both first, and the pictures stand below it where there is room
-[laptop] › ways.spec.js › the menu shows both places with their picture: two taps from any page, and they are the first lines of the list
+[laptop] › ways-live.spec.js › after the movement was stopped on another page the doors are complete as still pictures
+[laptop] › ways.spec.js › every name can be read on its picture, and enlarged letters stay inside
+[laptop] › ways.spec.js › the angel stands directly under the mountain and before the finder, and under the entrance of the other libraries, with the mountain beside him
 [phone] › accessibility-gate.spec.js › a11y gate /de/gebete
 [phone] › accessibility-gate.spec.js › a11y gate /de/novene
 [phone] › accessibility-gate.spec.js › a11y gate /de/rosenkranz
@@ -844,9 +844,9 @@
 [phone] › vigil.spec.js › the part that the cave leaves out behind the card never has a negative height
 [phone] › vigil.spec.js › the passage: cave, candle, snow › the monthly prayer fold opens without a jump, answers once with a flame pulse, and holds the cave
 [phone] › vigil.spec.js › without scripts both main buttons stand on the first screen of a phone, in any language
-[phone] › ways.spec.js › a phone is turned while the doors live, are stopped or rest behind the menu: no picture is pulled out of shape
-[phone] › ways.spec.js › on a computer the list names both first, and the pictures stand below it where there is room
-[phone] › ways.spec.js › the menu shows both places with their picture: two taps from any page, and they are the first lines of the list
+[phone] › ways-live.spec.js › after the movement was stopped on another page the doors are complete as still pictures
+[phone] › ways.spec.js › every name can be read on its picture, and enlarged letters stay inside
+[phone] › ways.spec.js › the angel stands directly under the mountain and before the finder, and under the entrance of the other libraries, with the mountain beside him
 [small-phone] › accessibility-gate.spec.js › a11y gate /saint-charbel-prayer-for-healing
 [small-phone] › accessibility-sitemap.spec.js › axe /abouna-yaacoub-prayer
 [small-phone] › accessibility-sitemap.spec.js › axe /ar/charbel-film-premiere
@@ -1256,9 +1256,9 @@
 [small-phone] › vigil.spec.js › the living sky with a stand-in engine › the golden motes know where the words of the opening are
 [small-phone] › vigil.spec.js › the page behind an open gallery picture stays where it was
 [small-phone] › vigil.spec.js › without scripts both main buttons stand on the first screen of a phone, in any language
-[small-phone] › ways.spec.js › a phone is turned while the doors live, are stopped or rest behind the menu: no picture is pulled out of shape
-[small-phone] › ways.spec.js › on a computer the list names both first, and the pictures stand below it where there is room
-[small-phone] › ways.spec.js › the menu shows both places with their picture: two taps from any page, and they are the first lines of the list
+[small-phone] › ways-live.spec.js › after the movement was stopped on another page the doors are complete as still pictures
+[small-phone] › ways.spec.js › every name can be read on its picture, and enlarged letters stay inside
+[small-phone] › ways.spec.js › the angel stands directly under the mountain and before the finder, and under the entrance of the other libraries, with the mountain beside him
 [tablet] › accessibility-gate.spec.js › a11y gate /en/biography
 [tablet] › accessibility-gate.spec.js › a11y gate /history
 [tablet] › accessibility-gate.spec.js › a11y gate /it/novena
@@ -1666,9 +1666,9 @@
 [tablet] › vigil.spec.js › the living sky with a stand-in engine › the film of the opening fades out before its lower edge
 [tablet] › vigil.spec.js › the living sky with a stand-in engine › the golden motes know where the words of the opening are
 [tablet] › vigil.spec.js › the small label under the portrait is dark enough for the shadow it stands in /ar/
-[tablet] › ways.spec.js › a phone is turned while the doors live, are stopped or rest behind the menu: no picture is pulled out of shape
-[tablet] › ways.spec.js › on a computer the list names both first, and the pictures stand below it where there is room
-[tablet] › ways.spec.js › the menu shows both places with their picture: two taps from any page, and they are the first lines of the list
+[tablet] › ways-live.spec.js › after the movement was stopped on another page the doors are complete as still pictures
+[tablet] › ways.spec.js › every name can be read on its picture, and enlarged letters stay inside
+[tablet] › ways.spec.js › the angel stands directly under the mountain and before the finder, and under the entrance of the other libraries, with the mountain beside him
 [wide-desktop] › accessibility-gate.spec.js › a11y gate /accessibility
 [wide-desktop] › accessibility-gate.spec.js › a11y gate /art
 [wide-desktop] › accessibility-gate.spec.js › a11y gate /en/prayers
@@ -2099,6 +2099,6 @@
 [wide-desktop] › vigil.spec.js › the way through the cave › the visitor passes no monk and comes no nearer than 2.5 m to one, on a computer
 [wide-desktop] › vigil.spec.js › very slow frames cannot stretch the opening past five seconds
 [wide-desktop] › vigil.spec.js › visitors reach the letter, the search and the prayer quickly on a phone
-[wide-desktop] › ways.spec.js › a phone is turned while the doors live, are stopped or rest behind the menu: no picture is pulled out of shape
-[wide-desktop] › ways.spec.js › on a computer the list names both first, and the pictures stand below it where there is room
-[wide-desktop] › ways.spec.js › the menu shows both places with their picture: two taps from any page, and they are the first lines of the list
+[wide-desktop] › ways-live.spec.js › after the movement was stopped on another page the doors are complete as still pictures
+[wide-desktop] › ways.spec.js › every name can be read on its picture, and enlarged letters stay inside
+[wide-desktop] › ways.spec.js › the angel stands directly under the mountain and before the finder, and under the entrance of the other libraries, with the mountain beside him

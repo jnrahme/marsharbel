@@ -728,8 +728,8 @@ test.describe('header safeguards', () => {
   test('very large letters leave the name clear of the seal at 1920', async ({page}) => {
     await page.setViewportSize({width:1920,height:1080});
     await open(page,'/');
-    await page.evaluate(() => scrollTo({top:2500,behavior:'instant'}));
-    await page.waitForTimeout(400);
+    // The bar floats when somebody turns back. First the page has to see the way down: without a graphics card no fixed moment is long enough for that.
+    await page.evaluate(() => new Promise(go => { addEventListener('scroll', () => requestAnimationFrame(() => requestAnimationFrame(go)), {once:true}); scrollTo({top:2500,behavior:'instant'}); }));
     await page.evaluate(() => scrollBy({top:-350,behavior:'instant'}));
     await expect(page.locator('html')).toHaveClass(/sc-menu-afloat/);
     for (const px of [28,32]) {
