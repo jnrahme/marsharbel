@@ -5008,16 +5008,16 @@ body.layout-open > main.site-shell > .sc-doors .doors-view::before { content: ""
 body.layout-open > main.site-shell > .sc-doors .doors-card:first-child .doors-view img, body.layout-open > main.site-shell > .sc-doors .doors-card:first-child .doors-view::before { --up: 0%; --down: 0%; inset-block-start: 0; margin-block-start: 0; transform-origin: 50% 0; }
 body.layout-open > main.site-shell > .sc-doors .doors-view::after { content: ""; position: absolute; z-index: 2; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255, 247, 227, .3), inset 0 1rem 1.5rem -.25rem rgba(23, 16, 9, .6), inset .5rem 0 .75rem -.5rem rgba(23, 16, 9, .5), inset -.5rem 0 .75rem -.5rem rgba(23, 16, 9, .5); }
 body.layout-open > main.site-shell > .sc-doors .doors-card:last-child .doors-view::before { inset-block-start: 0; inset-inline: -100%; width: 300%; height: 100%; margin: 0; aspect-ratio: auto; }
-/* His face needs a higher one. The last is wide, like the half round above a door. */
+/* His face needs a higher one. The last two are wide, like the half round above a door: the cross on its tower and the coast stay whole. */
 body.layout-open > main.site-shell > .sc-doors .doors-card:first-child > .doors-window { --tall: 120%; }
 body.layout-open > main.site-shell > .sc-doors .doors-card:first-child .doors-view { --round: 41.67%; aspect-ratio: 5 / 6; }
-body.layout-open > main.site-shell > .sc-doors .doors-card:last-child > .doors-window { --tall: 55.56%; }
-body.layout-open > main.site-shell > .sc-doors .doors-card:last-child .doors-view { --round: 90%; --cut: 9 / 5; --half: -27.78%; aspect-ratio: 9 / 5; }
+body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(n + 4) > .doors-window { --tall: 55.56%; }
+body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(n + 4) .doors-view { --round: 90%; --cut: 9 / 5; --half: -27.78%; aspect-ratio: 9 / 5; }
 /* What shines in each: the glory behind the saint, the lit arch over his tomb, the flame, the cross on the tower, the sun on the stone. */
 body.layout-open > main.site-shell > .sc-doors .doors-card { --light: radial-gradient(26% 24% at 0% 24%, rgba(255, 214, 110, .85), transparent), radial-gradient(26% 24% at 100% 24%, rgba(255, 214, 110, .85), transparent); }
 body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(2) { --light: radial-gradient(78% 44% at 50% 62%, transparent 84%, rgba(255, 226, 168, .62) 95%, transparent 107%), radial-gradient(75% 14% at 50% 57%, rgba(255, 132, 52, .6), transparent); }
 body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(3) { --light: radial-gradient(22% 17% at 43% 59%, rgba(255, 214, 130, .9), transparent), radial-gradient(85% 52% at 43% 58%, rgba(255, 140, 50, .5), transparent); }
-body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(4) { --light: radial-gradient(1.8% 20% at 36.6% 21.8%, #fff, transparent), radial-gradient(36% 1% at 36.6% 21.8%, #fff, transparent), radial-gradient(30% 17% at 36.6% 21.8%, rgba(178, 208, 255, .85), transparent); }
+body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(4) { --star: radial-gradient(1.8% 20% at 36.6% 21.8%, #fff, transparent), radial-gradient(36% 1% at 36.6% 21.8%, #fff, transparent), radial-gradient(30% 17% at 36.6% 21.8%, rgba(178, 208, 255, .85), transparent); --wide-star: radial-gradient(.8% 30% at 48.2% 26%, #fff, transparent), radial-gradient(17% 1.6% at 48.2% 26%, #fff, transparent), radial-gradient(14% 27% at 48.2% 26%, rgba(178, 208, 255, .85), transparent); --light: var(--wide-star); }
 body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(5) { --light: linear-gradient(104deg, transparent 40%, rgba(255, 244, 205, .62) 50%, transparent 60%); }
 body.layout-open > main.site-shell > .sc-doors .doors-window::before { content: "+"; position: absolute; z-index: 2; inset-inline: calc(50% - 1.25rem) auto; inset-block-start: 0; margin-block-start: calc(var(--tall) - 1.25rem); box-sizing: border-box; width: 2.5rem; height: 2.5rem; border: 1px solid rgba(112, 84, 39, .6); border-radius: 50%; background: #fffaf0; box-shadow: 0 .25rem .75rem rgba(91, 73, 55, .28); color: #705427; font: 400 1.5rem/2.25rem 'Manrope', sans-serif; text-align: center; transition: background .3s ease, color .3s ease; }
 body.layout-open > main.site-shell > .sc-doors .doors-card[open] > .doors-window::before { content: "\2212"; border-color: #705427; background: #705427; color: #fffaf0; }
@@ -5036,6 +5036,7 @@ body.layout-open > main.site-shell > .sc-doors .doors-links { position: relative
 body.layout-open > main.site-shell > .sc-doors .doors-links::before { content: ""; position: absolute; inset-block-start: calc(-.5rem - 1px); inset-inline-start: calc(var(--at) - .5rem); width: 1rem; height: 1rem; rotate: 45deg; border: 1px solid; border-color: rgba(169, 133, 63, .6) transparent transparent rgba(169, 133, 63, .6); background: linear-gradient(135deg, #ffe9b8 50%, transparent 50%); }
 body.layout-open > main.site-shell > .sc-doors .doors-links a { gap: .75rem; min-height: 2.75rem; padding: .25rem 0; font-size: 1.0625rem; hyphens: auto; }
 body.layout-open > main.site-shell > .sc-doors .enc-legend { margin: -.75rem 0 1.5rem; padding: 0 min(2rem, 7cqi); color: #57463a; font-size: .875rem; line-height: 1.5; }
+@container library (min-width: 12rem) { body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(4) { --light: var(--star); } }
 @supports not selector(details::details-content) {
   /* A browser that cannot place the inside of a fold shows the five as a list. */
   @container library (min-width: 12rem) {
@@ -5060,7 +5061,7 @@ body.layout-open > main.site-shell > .sc-doors .enc-legend { margin: -.75rem 0 1
     body.layout-open > main.site-shell > .sc-doors .doors-card::details-content { grid-column: 1 / -1; }
     body.layout-open > main.site-shell > .sc-doors .doors-card:last-child > .doors-window { grid-column: 1 / -1; }
     body.layout-open > main.site-shell > .sc-doors .doors-card:not(:last-child) > .doors-window { --tall: 150%; }
-    body.layout-open > main.site-shell > .sc-doors .doors-card:not(:last-child) .doors-view { --round: 33.34%; aspect-ratio: 2 / 3; }
+    body.layout-open > main.site-shell > .sc-doors .doors-card:not(:last-child) .doors-view { --round: 33.34%; --cut: 5 / 9; --half: -90%; aspect-ratio: 2 / 3; }
   }
   @container library (width < 15rem) { body.layout-open > main.site-shell > .sc-doors .doors-window > h3 { font-size: 1.125rem; } }
   @container library (30rem <= width < 44rem) {
@@ -5071,7 +5072,7 @@ body.layout-open > main.site-shell > .sc-doors .enc-legend { margin: -.75rem 0 1
     body.layout-open > main.site-shell > .sc-doors > .doors-grid > .doors-card:nth-child(n + 4) { --at: calc((100% + var(--gap)) / 2 * (var(--n) - 2.5) - var(--gap) / 2); }
     body.layout-open > main.site-shell > .sc-doors > .doors-grid > .doors-card:nth-child(n + 4) > .doors-window { --tall: 55.56%; grid-column: span 3; }
     body.layout-open > main.site-shell > .sc-doors > .doors-grid > .doors-card:nth-child(n + 4) .doors-view { --round: 90%; --cut: 9 / 5; --half: -27.78%; aspect-ratio: 9 / 5; }
-    body.layout-open > main.site-shell > .sc-doors > .doors-grid > .doors-card:nth-child(4) { --light: radial-gradient(.8% 30% at 48.2% 26%, #fff, transparent), radial-gradient(17% 1.6% at 48.2% 26%, #fff, transparent), radial-gradient(14% 27% at 48.2% 26%, rgba(178, 208, 255, .85), transparent); }
+    body.layout-open > main.site-shell > .sc-doors > .doors-grid > .doors-card:nth-child(4) { --light: var(--wide-star); }
   }
   @container library (min-width: 44rem) {
     body.layout-open > main.site-shell > .sc-doors > .doors-grid { --gap: 1.5rem; grid-template-columns: repeat(5, minmax(0, 1fr)); }

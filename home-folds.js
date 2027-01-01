@@ -33,7 +33,13 @@
       var calm = document.documentElement.hasAttribute('data-sc-still') || matchMedia('(prefers-reduced-motion:reduce)').matches;
       var links = card.querySelectorAll('.doors-links a');
       var above = function (el) { return el.getBoundingClientRect().top - barOfMenu; };
-      var below = function (el) { return el.getBoundingClientRect().bottom + 24 - innerHeight; };
+      // In the row of five the links of the window before are still leaving while these come: what counts is where these will stand.
+      var row = Math.max.apply(null, [].map.call(windows.querySelectorAll('summary'), function (other) {
+        var box = other.getBoundingClientRect();
+        return Math.abs(box.top - pressed.getBoundingClientRect().top) < 4 ? box.bottom : 0;
+      }));
+      var panel = pressed.nextElementSibling, leaving = panel.getBoundingClientRect().top - parseFloat(getComputedStyle(panel).marginTop) - row;
+      var below = function (el) { return el.getBoundingClientRect().bottom - leaving + 24 - innerHeight; };
       // The whole window stays in view. Where it is too tall for that (large letters, a low screen), its name and the first three links do.
       var room = Math.max(above(pressed), Math.min(above(pressed.querySelector('h3')), below(links[Math.min(2, links.length - 1)])));
       var move = Math.min(room, below(card.lastElementChild));
