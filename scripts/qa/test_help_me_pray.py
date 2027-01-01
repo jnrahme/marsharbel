@@ -146,6 +146,7 @@ class TestLocaleMasterDigest(unittest.TestCase):
         self.assertEqual(master['digest'], hashlib.sha256(body.encode()).hexdigest(),
                          'locale master digest stale - rerun the digest step after content changes')
         # The digest above covers the list only. Each file with prayers has to be the one that the list names, and each prayer the one its own number names.
+        # Not compared: help-me-pray.html and its English bindings. They hold no translated prayer, and their numbers in the list have been old since #730.
         prayers = [name for name in master['catalogs'] if name.endswith('/help-me-pray-prayers.json')]
         self.assertGreater(len(prayers), 9)
         for name in prayers:
