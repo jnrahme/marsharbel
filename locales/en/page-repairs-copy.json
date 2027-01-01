@@ -12,7 +12,8 @@
   "lebanese-mountain-prayers.second-line": "My Lord and my God, I stand in awe of You. Fear the one who fears You, fear the one who does not fear You.",
   "powerful-secret-prayers.intro": "The Lebanese mountain prayers are published as an excerpt.",
   "powerful-secret-prayers.excerpt": "Published as an excerpt; we do not guess at missing lines.",
-  "gallery.code.sepiaPortrait": "8-saint-charbel-sepia-portrait.jpg"
+  "gallery.code.sepiaPortrait": "8-saint-charbel-sepia-portrait.jpg",
+  "all-saints-and-all-souls.meaning": "All Saints is the solemnity of every saint in heaven: the famous ones with churches and feast days, and the countless ones nobody canonized. The book of Revelation gives the day its horizon - “a great multitude, which no man could number, of all nations and tribes and peoples and tongues, standing before the throne” (Revelation 7:9, Douay-Rheims). The Catechism teaches that the saints in glory “contemplate God, praise him and constantly care for those whom they have left on earth” (CCC 2683), which is why the Church asks their intercession rather than treating them as gone."
  },
  "values": {
   "feedback.html": {
@@ -34,6 +35,9 @@
   },
   "gallery.html": {
    "8-saint-charbel-sepia-portrait.jpg": 1
+  },
+  "all-saints-and-all-souls.html": {
+   "All Saints is the solemnity of every saint in heaven: the famous ones with churches and feast days, and the countless ones nobody canonized. The book of Revelation gives the day its horizon - “a great multitude, which no man could number, of all nations and tribes and peoples and tongues, standing before the throne” (Revelation 7:9, Douay-Rheims). The Catechism teaches that the saints in glory “contemplate God, praise him and constantly care for those whom they have left on earth” (CCC 2683), which is why the Church asks their intercession rather than treating them as gone.": 1
   }
  }
 }

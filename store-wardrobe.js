@@ -6,7 +6,7 @@
     onmessage = ({ data: [id, photo, size] }) => createImageBitmap(photo, { ...FINER, ...size }).then(img => postMessage([id, img], [img]), () => postMessage([id]));
     return;
   }
-  const own = document.currentScript?.src;
+  const own = document.currentScript?.src; if (!window.storeSway) return; // The photographs stay.
   const { PI, sin, cos, exp, abs, min, max, round, floor, sqrt, sign, hypot } = Math;
   const calm = window.scMotion?.() || matchMedia('(prefers-reduced-motion: reduce)'), paper = matchMedia('print,(forced-colors:active)'), SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
   const clamp = (v, a, b) => max(a, min(b, v)), mix = (a, b, k) => a + (b - a) * k, ease = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
@@ -25,8 +25,8 @@
     toddler: { top: .129, low: .869, peg: .18, drop: 0, size: .80, ink: [.157, .64], shoulder: [.30, .184, .744, .288, .404, .24], thick: .004, loft: .024, heavy: .34, zoom: [2.15, .36], front: [2.85, .31], back: [2.15, .35], medal: [2.15, .37] }
   };
 
-  // How it swings on its hanger: swings in a second, how soon they die away, the widest lean, how easily it gives.
-  const sway = k => k.hat ? [2.3, .6, .075, .4] : [2.15 - 1.1 * k.heavy, .29 + .15 * k.heavy, .27 - .2 * k.heavy, .95 - .55 * k.heavy];
+  // The cloth moves as it does on the shirt rack. Heavy pieces keep the time of a hoodie.
+  const { spring, lean, cloth, TEE, HOODIE } = storeSway, gives = g => ({ denim: .6, caps: .3 })[g.kind] || 1, sway = k => (k.heavy > .5 ? HOODIE : TEE).slice();
 
   // ---- The net of one kind of garment, cut from the outline of its photograph.
   const FINE = 128;
@@ -367,7 +367,7 @@ void main(){
     let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, cast, box = null, frame_ = { x: 0, y: 0, w: 300, h: 300 }, keep = [0, 1e5, 1e5, 1], rod = [0, 0], words = { left: 0, right: 1e5, top: 0, glass: [0, 0, 0, 0] }, fine = 1, busy = false, tick = 0, was = 0, time = 0, awake = 0, span = 1;
     // The line stands at turnAt, a fraction between two pieces. One place is as wide at every depth, so the hanger stays under the finger.
     const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }, rope = { y: 0, v: 0 }; let detail, near = 0, F = 1000, pace = 150, far = EYE, room = [[400, 0], [400, 0]], turnAt = 0, turnV = 0, front = 0, apart = 0, offered, doubt = 0;
-    const make = i => ({ i, kind: null, key: '', art: [null, null], net: null, fit: 1, yaw: 0, spin: 0, spinV: 0, r: 0, w: 0, a: 0, b: 0, bv: 0, h: 0, hv: 0, lean: 0, stir: 0, face: 0, swap: 0, lift: 0, hx: 0, hy: 0, hz: 0, flat: 1, scale: 1, fade: 0, seed: i * 2.399, sway: sway({ heavy: .2 }) });
+    const make = i => ({ i, kind: null, key: '', art: [null, null], net: null, fit: 1, yaw: 0, spin: 0, spinV: 0, av: 0, a: 0, b: 0, bv: 0, h: 0, hv: 0, stir: 0, face: 0, swap: 0, lift: 0, hx: 0, hy: 0, hz: 0, flat: 1, scale: 1, fade: 0, seed: i * 2.399, sway: sway({ heavy: .2 }) }), PLACE = .6; // Lengths of a shirt from one piece to the next, as on the rack.
     const items = Array.from({ length: N }, (_, i) => make(i)), spare = garden ? [] : [make(-1), make(N)]; // The rail ends with an empty hanger on each side.
     const bent = d => garden ? ((d % N) + N * 1.5) % N - N / 2 : d; // The line goes round, the rail has two ends.
 
@@ -570,16 +570,15 @@ void main(){
       g.p = new Float32Array(n.n * 4); if (g.tex) gl.deleteTexture(g.tex); g.tex = texture(5, g.p, { inner: gl.RGBA32F, form: gl.RGBA, type: gl.FLOAT, w: n.nx, h: n.ny, mips: false, near: true });
       hang(g); g.h = g.yaw; pose(g);
     }
-    const spring = (o, x, v, to, hz, damp, dt) => { const w = 2 * PI * hz; o[v] += (w * w * (to - o[x]) - 2 * damp * w * o[v]) * dt; o[x] += o[v] * dt; };
     const lineY = x => SAG * x * x + rope.y * (1 - x * x) * cos(3 * x);
-    // From one place away to the middle a piece grows, turns to us and gets its light, all by its place alone.
+    // On its way to the middle a piece grows, turns to us and gets its light.
     function hang(g) {
       const d = g.d = bent(g.i - turnAt), X = d * pace, edge = g.edge = ease(0, 1, abs(d)), [end, soft] = room[X < 0 ? 0 : 1];
       g.visible = soft ? ease(end, end - soft, abs(X)) : abs(X) < end ? 1 : 0;
       g.hz = garden ? 0 : -.165 * edge;
       g.hx = X * (cam.z - g.hz) / F;
       g.scale = g.fit * (1 - .25 * edge);
-      g.yaw = g.spin + .51 * sin(PI * g.swap) ** 2 * (1 - edge) - (garden ? .17 : .5) * sign(d) * edge;
+      g.yaw = g.spin + .51 * sin(PI * g.swap) ** 2 * (1 - edge) - (garden ? .12 : .3) * sign(d) * edge;
       if (!garden) return;
       // Use the chord between the actual two bites of the pegs, even on the reverse.
       const k = KINDS[g.kind], x = clamp(g.hx / span, -1.4, 1.4), r = k.peg * k.size * g.scale, step = r * cos(g.yaw) / span, a = lineY(x - step), b = lineY(x + step);
@@ -590,9 +589,9 @@ void main(){
 
     // Lean and turn travel from the shoulders down each row; loose sleeves swing on a little further.
     function pose(g) {
-      const { nx, ny, body, free, low } = g.net, p = g.p, slack = (g.b - g.lean) * .3;
+      const { nx, ny, body, free, low } = g.net, p = g.p, slack = (g.b - g.a) * .3;
       for (let j = 0; j < ny; j++) {
-        const t = low[j], f = ease(.18, .95, t), yaw = g.yaw + (g.h - g.yaw) * f, roll = mix(g.lean, g.b, f), a = garden ? mix(g.tilt, roll, ease(.065, .295, t)) : roll;
+        const t = low[j], f = ease(.18, .95, t), yaw = g.yaw + (g.h - g.yaw) * f, roll = mix(g.a, g.b, f), a = garden ? mix(g.tilt, roll, ease(.065, .295, t)) : roll;
         const c = cos(yaw), s = sin(yaw), ca = cos(a), sa = sin(a), lift = garden ? g.rise / g.scale * (1 - ease(.052, .22, t)) : 0, stir = g.stir * t * t;
         for (let i = 0; i < nx; i++) {
           const n = j * nx + i, b = n * 4, X = body[n * 3], Y = body[n * 3 + 1], Z = body[n * 3 + 2] + stir * sin(X * 23 + Y * 6 + g.seed), x = X * ca - Y * sa + free[n] * t * slack;
@@ -603,17 +602,9 @@ void main(){
       }
       g.fresh = true;
     }
-    // ---- Weight. The hanger goes where the line goes, the cloth would rather stay where it is. r is how far the body is behind its hanger, w its own speed,
-    // both in places; b is the hem, which follows the body, and h its turn, which follows the hook. The way of the hanger alone drives them.
-    const calmDown = g => Object.assign(g, { r: 0, w: 0, a: 0, b: 0, bv: 0, hv: 0, lean: 0, stir: 0 });
-    function swing(g, v, dt) {
-      const [hz, damp, most, gives] = g.sway, w = 2 * PI * hz, twist = garden ? .1 : .42;
-      g.w -= (w * w * g.r + 2 * damp * w * (g.w - .55 * v)) * dt;
-      g.r += (g.w - v) * dt;
-      g.a = most * Math.tanh(gives * g.r / most); g.lean = g.a * .55;
-      spring(g, 'b', 'bv', g.a * 1.08, hz * 1.6, .36, dt);
-      spring(g, 'h', 'hv', g.yaw, garden ? 3 : 2.3, .4, dt); g.h = clamp(g.h, g.yaw - twist, g.yaw + twist);
-    }
+    // ---- Weight. The way of the hanger alone drives the cloth. Denim is stiffer than cotton, and a cap hardly gives.
+    const calmDown = g => Object.assign(g, { av: 0, a: 0, b: 0, bv: 0, hv: 0, stir: 0 });
+    function swing(g, v, dt) { cloth(g, lean(v * PLACE) * gives(g), g.yaw, g.sway, garden ? .03 : .1, dt); }
     // One picture. The line says where it stands; its way is gone in small even steps, so the weight is the same on every screen.
     function step(gap) {
       const serene = still(), quiet = serene || !awake, from = turnAt, to = line(gap, serene), times = quiet ? 1 : max(1, Math.ceil(gap / .0085)), dt = gap / times, speed = quiet ? 0 : (to - from) / gap;
@@ -624,10 +615,10 @@ void main(){
           time += dt;
           for (const a of ['x', 'y', 'z']) spring(cam, a, 'v' + a, go[a], .95, 1, dt);
           apart += ((near ? 1 : 0) - apart) * (1 - exp(-dt * 7));
-          spring(rope, 'y', 'v', .0022 * min(6, abs(speed)), 2.3, .2, dt); // The line tightens while it is pulled and gives again when it stops.
+          spring(rope, 'y', 'v', .0016 * min(6, abs(speed)), 2.3, .9, dt); // The line tightens while it is pulled and gives again when it stops.
         }
         for (const g of items) if (g.kind) turn(g, quiet, speed, dt, n === times && gap);
-        for (const g of spare) { hang(g); if (quiet) calmDown(g); else swing(g, -speed, dt); }
+        for (const g of spare) { hang(g); if (quiet) calmDown(g); else swing(g, speed, dt); }
       }
       turnV = speed;
       return quiet ? 0 : items.reduce((m, g) => max(m, g.kind ? g.moving : 0), abs(cam.vz) + abs(cam.vy) + abs(rope.v) * 2);
@@ -651,9 +642,9 @@ void main(){
         if (g.next && g.swap >= .5) change(g);
         if (g.swap >= 1) g.swap = 0;
       }
-      hang(g); swing(g, -speed, dt);
+      hang(g); swing(g, speed, dt);
       if (!gap) return;
-      const moving = max(abs(speed) * .4, abs(g.w + speed), abs(g.r) * 5, abs(g.bv), abs(g.b) * 4, abs(g.hv) * .5, abs(g.h - g.yaw) * 3, abs(g.spinV), g.swap), flat = named ? ease(.16, .01, moving) * (1 - g.edge) : 0;
+      const moving = max(abs(speed) * .4, abs(g.av), abs(g.a) * 4, abs(g.bv), abs(g.b) * 4, abs(g.hv) * .5, abs(g.h - g.yaw) * 3, abs(g.spinV), g.swap), flat = named ? ease(.16, .01, moving) * (1 - g.edge) : 0;
       g.stir += (min(.02, .006 * abs(g.bv) + .004 * abs(g.hv)) - g.stir) * (1 - exp(-gap * 12));
       g.flat += (flat - g.flat) * (1 - exp(-gap * (g.flat > flat ? 13 : 5)));
       g.fade += (fade - g.fade) * (1 - exp(-gap * 12));
@@ -692,9 +683,9 @@ void main(){
           const hook = g.d * pace * (cam.z + .087) / F;
           put(P.solid, { uCord: [hook, 0] });
           place(M.hook, hook, 0, 0, 0, 0, 1, alpha);
-          place(M.stem, g.hx, 0, g.hz, g.yaw, g.lean, g.scale, alpha, inset);
+          place(M.stem, g.hx, 0, g.hz, g.yaw, g.a, g.scale, alpha, inset);
         }
-        place(hanger ? M.hanger : M[g.kind], g.hx, g.hy + (g.rise || 0), g.hz, g.yaw, garden ? g.tilt : g.lean, g.scale, alpha, inset);
+        place(hanger ? M.hanger : M[g.kind], g.hx, g.hy + (g.rise || 0), g.hz, g.yaw, garden ? g.tilt : g.a, g.scale, alpha, inset);
       }
     }
     function cloths(cast_, fringe) {
@@ -851,18 +842,18 @@ void main(){
         return [frame_.x + frame_.w / 2 + (at(0) - cam.x) / z, frame_.y + frame_.h / 2 - (at(1) - cam.y) / z];
       },
       look(on) { if (seen_ === on) return; seen_ = on; if (on) wake(); else { cancelAnimationFrame(raf); raf = last = 0; } },
-      push(dx) { items[front].w += dx * .05; wake(.4); },
+      push(dx) { const g = items[front]; g.av += dx * .02 * gives(g); wake(.4); },
       touch(x, y, vx, vy) { // A hand that brushes over the piece in front.
         const g = items[front], k = (cam.z - g.hz) / F; if (!g.net || still()) return;
         const X = (cam.x + (x - frame_.x - frame_.w / 2) * k - g.hx) / g.scale, low = clamp((g.hy - cam.y + (y - frame_.y - frame_.h / 2) * k) / g.scale - KINDS[g.kind].drop, 0, .7), by = exp(-X * X * 9) * low * clamp(vx, -30, 30);
-        g.w = clamp(g.w + by * .06, -1.6, 1.6); g.hv = clamp(g.hv - by * X * .5, -2, 2);
+        g.av = clamp(g.av + by * .03 * gives(g), -.6, .6); g.hv = clamp(g.hv - by * X * .3, -1, 1);
         if (vx || vy) wake(.4);
       },
       wake, paint, ready: null,
       destroy() { if (dead) return; dead = true; cancelAnimationFrame(raf); gl.getExtension('WEBGL_lose_context')?.loseContext(); onLost?.(); },
       missing(keys) { items.forEach((g, i) => { g.gone = !!g.kind && (g.next ?? g).key !== keys[i]; }); wake(1); }, // What was not chosen does not stay on the rail when its picture is late.
       get front() { const g = items[front], wrong = offered && g.key !== offered; return { key: !wrong && g.art[g.face] ? g.key : '', old: !!wrong && !!shown(g), sides: g.art.map(Boolean), stands: !g.next && !wrong && !!shown(g), aligned: abs(bent(g.i - turnAt)) < .1 && cos(g.spin - g.face * PI) > .98 && g.fade < .1 && !g.swap }; },
-      get state() { const k = items[front].fit; return { ready, awake, flat: items[front].flat, fine, busy, pace, turnAt, turnV, want: round(turnAt + bent(front - turnAt)), cam: { x: cam.x, y: cam.y / k, z: cam.z / k, vx: cam.vx, vy: cam.vy / k, vz: cam.vz / k }, items: items.map(g => [g.kind, g.key, g.spin, g.lift, !!g.net, g.fade, g.art.map(Boolean), !!shown(g) && (!offered || g.i !== front || g.key === offered), g.yaw, g.d * pace, g.lean, g.b]) }; }
+      get state() { const k = items[front].fit; return { ready, awake, flat: items[front].flat, fine, busy, pace, turnAt, turnV, want: round(turnAt + bent(front - turnAt)), cam: { x: cam.x, y: cam.y / k, z: cam.z / k, vx: cam.vx, vy: cam.vy / k, vz: cam.vz / k }, items: items.map(g => [g.kind, g.key, g.spin, g.lift, !!g.net, g.fade, g.art.map(Boolean), !!shown(g) && (!offered || g.i !== front || g.key === offered), g.yaw, g.d * pace, g.a, g.b]) }; }
     };
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead) { dead = true; cancelAnimationFrame(raf); onLost?.(); } });
     api.ready = Promise.resolve().then(build).then(() => { if (dead) return false; ready = true; onReady?.(); return true; }).catch(e => { if (!dead) { if (!gl.isContextLost()) console.warn('wardrobe', e.message); api.destroy(); } return false; });
@@ -886,45 +877,32 @@ void main(){
     let was = {}, shown = false, met = false, inside = false, asked = 0, late = 0, gaps = 0;
     section.prepend(canvas);
 
-    // ---- The line. A finger or a mouse holds it one to one. Let go, the phone's own momentum carries it on: a track that nobody sees scrolls under the
-    // finger, and its steps are the steps of the line. Nothing writes to the track while it runs. A tap on a name, the entrance and a slow finger let the
-    // line glide by itself, from the place and with the speed it has. The rail has two ends; the washing line goes round and round.
-    const n = garden ? designs.length : kinds.length, HOME = 20, track = document.createElement('div');
-    let at = 0, shownAt = 0, speed = 0, lifted = 0, goal = 0, soft = 0, hand = null, run = 0, off = 0, offV = 0, whole = 0, last = 0, rests = 0, pace = 150, named = 0, leads = false, moved = false, refit = false, busy = false, drawn = false, patience = 0;
-    track.className = 'collection-track'; track.tabIndex = -1; track.setAttribute('aria-hidden', 'true');
-    track.style.cssText = 'position:absolute;inset:0;visibility:hidden;display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent'; track.style.scrollSnapType = 'x mandatory';
-    for (let i = garden ? 2 * HOME : n - 1; i >= 0; i--) track.appendChild(document.createElement('i')).style.cssText = `flex:0 0 ${i ? 'var(--pace)' : '100%'};scroll-snap-align:start`;
-    const wrap = i => (i % n + n) % n, held = i => garden ? i : clamp(i, 0, n - 1), moving = () => hand || run || at !== goal;
-    const seat = to => { const x = (garden ? HOME : to) * pace; if (track.scrollLeft !== x) track.scrollLeft = x; };
+    // ---- The line. A hand holds it one to one. Let go, it glides on to the next piece, a hard flick to the one after it.
+    // The rail has two ends; the washing line goes round and round.
+    const n = garden ? designs.length : kinds.length, track = document.createElement('div');
+    let at = 0, shownAt = 0, speed = 0, lifted = 0, goal = 0, soft = 0, idle = 0, hand = null, run = 0, pace = 150, named = 0, leads = false, moved = false, refit = false, busy = false, drawn = false, patience = 0;
+    track.className = 'collection-track'; track.style.webkitTapHighlightColor = '#0000'; track.tabIndex = -1; track.setAttribute('aria-hidden', 'true');
+    const wrap = i => (i % n + n) % n, held = i => garden ? i : clamp(i, 0, n - 1), moving = () => hand || at !== goal;
+    const off = i => garden ? ((i - at) % n + n * 1.5) % n - n / 2 : i - at;
     const glide = to => { goal = held(to); run = soft = 0; begin(); };
     const begin = () => { busy = true; api.wake(.3); };
-    function rest() { busy = false; seat(goal); if (refit) { refit = false; resize = requestAnimationFrame(fit); } }
+    function rest() { busy = false; if (refit) { refit = false; resize = requestAnimationFrame(fit); } }
     // A spring without a bounce, exact for any length of a picture: [place, speed] after dt.
     const settle = (x, v, to, w, dt) => { const a = x - to, b = v + w * a, e = exp(-w * dt); return [to + (a + b * dt) * e, (b - w * (a + b * dt)) * e]; };
     function move(gap, quiet) {
       let dt = gap;
-      const before = shownAt, raw = track.scrollLeft / pace;
+      const before = shownAt;
       if (!met) { leads = !quiet; return shownAt = at = quiet ? goal : goal - .9; } // It waits beside its place until it is seen.
       if (hand) at = hand.to;
-      else if (quiet) { if (run) goal = held(round(at)); at = goal; speed = run = 0; }
+      else if (quiet) { at = goal; speed = run = 0; }
       else {
-        // The picture in which the finger was lifted already has its last way in it, and only the rest of its time to go on.
-        const behind = run === 2 && off, most = max(.195, abs(at - before));
+        // The picture in which the finger was lifted already has its last way in it.
+        const most = max(.195, abs(at - before));
         if (lifted) { dt = clamp((performance.now() - lifted) / 1000, .001, dt); lifted = 0; }
-        if (run) {
-          if (run === 1) { off = raw - at - speed * dt; whole = round(off - sign(speed) * .3); offV = 0; run = 2; } // The first picture without the finger goes on with its speed.
-          else [off, offV] = settle(off, offV, whole, 8, dt); // What is not a whole place is made up on the way.
-          at = raw - off;
-        } else [at, speed] = settle(at, speed, goal, soft || 8.6 + .9 * abs(goal - at), dt);
-        // Never more than the eye can follow from one picture to the next. What the phone is ahead is made up afterwards.
-        if (abs(at - before) > most) { at = before + sign(at - before) * most; off = raw - at; offV = behind && (off - behind) / dt; }
-        if (run) {
-          speed = (at - before) / gap; rests = raw === last ? rests + dt : 0;
-          if (!garden && (min(raw, at) <= .001 && speed < 0 || max(raw, at) >= n - 1.001 && speed > 0) || rests > .09) { goal = held(round(raw - whole)); run = 0; speed = clamp(speed, -7, 7); }
-        }
-        else if (abs(goal - at) < .0015 && abs(speed) < .03) { at = goal; speed = soft = 0; }
+        [at, speed] = settle(at, speed, goal, soft || 8.6 + .9 * abs(goal - at), dt);
+        if (abs(at - before) > most) at = before + sign(at - before) * most; // Never more than the eye can follow from one picture to the next.
+        if (abs(goal - at) < .0015 && abs(speed) < .03) { at = goal; speed = soft = run = 0; }
       }
-      last = raw;
       if (!moving()) { if (busy) rest(); } else if (!hand) api.wake(.1);
       // The name follows the piece that is nearest to the middle. Chosen by its name, the piece comes to the name.
       const near = held(round(at));
@@ -940,9 +918,10 @@ void main(){
     stage.prepend(track);
     // Every word that changes here makes the browser lay out the whole product grid. Out of sight it may rest.
     setTimeout(() => { if (catalog?.offsetHeight) Object.assign(catalog.style, { contentVisibility: 'auto', containIntrinsicSize: `auto ${catalog.offsetHeight}px` }); }, 400);
+    const parts = ['.collection-info', '.collection-choices', 'figcaption'].map(name => section.querySelector(name));
     function plain() {
       if (end.signal.aborted) return;
-      end.abort(); cancelAnimationFrame(resize); shown = false; asked++; clearTimeout(late); clearTimeout(gaps); watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo', 'is-changing', 'is-late'); canvas.remove(); track.remove(); delete section.wardrobe; api?.destroy();
+      end.abort(); cancelAnimationFrame(resize); shown = false; asked++; clearTimeout(late); clearTimeout(gaps); clearTimeout(idle); hand = null; watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo', 'is-changing', 'is-late'); canvas.remove(); track.remove(); delete section.wardrobe; api?.destroy(); parts.forEach(part => { part.style.minHeight = ''; });
     }
     const side = (piece, pattern, view) => Number(views(piece, pattern)[1]?.view === view);
     // Only the entrance fades. A photo stays opaque until its garment is facing us.
@@ -959,7 +938,7 @@ void main(){
       if (going !== undefined && going !== clear) inner.style.setProperty('--glass', (clear = going) ? 'none' : ''); // See the wall in the shader.
       // A frame can observe the new preference before the media change is delivered.
       if (paper.matches || calm.matches || waiting() || navigator.connection?.saveData) return watch();
-      // The button waits until its piece hangs in the middle. When the line rests and a picture is late, the photograph of the page stands in for it.
+      // When a picture is late, the photograph of the page stands in for it.
       const ready = right(), wait = !ready && !moving(), sold = !!offer && !offer.hidden, tardy = wait && performance.now() > patience && !api.front.old; // Never while the print of the design before is still there.
       section.classList.toggle('is-changing', leads || sold && !ready && !tardy);
       section.classList.toggle('is-late', tardy);
@@ -981,8 +960,8 @@ void main(){
           if (round !== asked) return;
           let img;
           try { img = retry ? await small(source = await picture(src)) : await unpack(src, square(wide)); if (!kept.has(src)) kept.set(src, Object.assign(new Image(), { src })); } catch { if (retry) { slot[j] = null; return; } continue; }
-          // While somebody swipes only the named piece is hung. The others wait for the hand and its momentum.
-          while ((hand?.side || run) && drawn && i !== named && round === asked) await pause(30);
+          // While somebody swipes only what is near or comes to the middle is hung.
+          while ((hand?.side || run) && drawn && abs(off(i)) > 1.5 && i !== wrap(goal) && round === asked) await pause(30);
           if (round !== asked) { img.close?.(); return; }
           if (api.wear(i, piece, j ? [null, img] : [img, null], { key: piece + '/' + pattern, twirl: true, single: pair.length === 1, source: retry && source }) !== false) {
             if (now().piece === piece && now().pattern === pattern) { greet(); close(); }
@@ -1002,7 +981,7 @@ void main(){
       const changed = piece !== was.piece || pattern !== was.pattern || key !== was.key;
       was = { piece, pattern, view, key }; named = here;
       if (!brought && (first || here !== wrap(goal) || moving())) {
-        hand = null; glide(garden ? round(at + ((here - at) % n + n * 1.5) % n - n / 2) : here); seat(goal);
+        hand = null; glide(round(at + off(here)));
         leads = met && drawn && round(at) !== goal;
       }
       if (changed) patience = brought ? 0 : performance.now() + 300;
@@ -1036,15 +1015,33 @@ void main(){
     });
     seen.observe(stage, { childList: true, attributes: true, attributeFilter: ['class'] });
     if (offer) seen.observe(offer, { attributes: true, attributeFilter: ['hidden'] });
+    // The card is as high as its longest words, so the page below stays where it is.
+    function reserve() {
+      const options = [...select.options], sets = [
+        [buttons.flatMap(b => options.map(option => [b.dataset.piece, option])), (copy, [piece, option]) => section.collectionPanel?.(copy, piece, option)],
+        [options, (copy, option) => { copy.querySelector('.collection-select>span').textContent = option.textContent; }],
+        [[...flip.querySelectorAll('[data-show]')], (copy, shown) => copy.querySelectorAll('button, [data-show]').forEach(el => { el.hidden = el.dataset.show && el.dataset.show !== shown.dataset.show; })]
+      ].map(([list, write], i) => list.map(words => {
+        const copy = parts[i].cloneNode(true);
+        copy.style.cssText = `position:absolute;width:${parts[i].getBoundingClientRect().width}px;visibility:hidden`;
+        write(copy, words);
+        return copy;
+      }));
+      parts.forEach((part, i) => part.after(...sets[i]));
+      parts.forEach((part, i) => {
+        part.style.minHeight = max(...sets[i].map(copy => copy.getBoundingClientRect().height)) + 'px';
+        sets[i].forEach(copy => copy.remove());
+      });
+    }
     function fit() {
       if (busy && drawn) { refit = true; return; } // Not while somebody swipes.
+      reserve();
       const r = section.getBoundingClientRect(), s = stage.getBoundingClientRect();
       const head = section.querySelector('.collection-heading').getBoundingClientRect(), side = head.right <= s.left || head.left >= s.right;
       const card = section.querySelector('.collection-choices').getBoundingClientRect(), info = section.querySelector('.collection-info').getBoundingClientRect();
       const high = r.height, x = s.left - r.left + (side && !garden ? r.width * .028 : 0), middle = x + s.width / 2, right = side && garden ? head.left - r.left - 5 : r.width + 200;
       canvas.style.height = high + 'px';
       pace = round(garden && min(innerWidth, innerHeight) >= 600 ? min(middle - 103, r.width - middle - 103, right - middle - 103, .62 * s.width) : (side ? .435 : .43) * s.width);
-      track.style.setProperty('--pace', pace + 'px'); seat(goal);
       api.size({ width: r.width, height: high }, { x, y: s.top - r.top, w: s.width, h: s.height }, {
         left: side && !garden ? head.right - r.left + 4 : -200, right,
         top: side ? -200 : head.bottom - r.top - 16, bottom: head.bottom - r.top - 8,
@@ -1060,17 +1057,17 @@ void main(){
       drawn = shown && !photo && visible && !document.hidden && !document.documentElement.classList.contains('sc-menu-open'); api.look(drawn);
       if (drawn || !met) return;
       // Out of sight the line is where it was going, and the button is there.
-      if (run) goal = held(round(at));
       hand = null; at = goal; speed = run = 0; leads = false; if (busy) rest();
     }
-    const wide = new ResizeObserver(() => { cancelAnimationFrame(resize); resize = requestAnimationFrame(fit); });
-    wide.observe(section); wide.observe(stage); wide.observe(section.querySelector('.collection-info')); fit();
+    const again = () => { cancelAnimationFrame(resize); resize = requestAnimationFrame(fit); }, wide = new ResizeObserver(again);
+    for (const el of [section, stage, parts[0], section.querySelector('.collection-heading')]) wide.observe(el);
+    fit(); document.fonts.ready.then(() => { if (!end.signal.aborted) again(); });
     const eye = new IntersectionObserver(l => {
       const e = l.at(-1); visible = e.isIntersecting;
       inside = e.intersectionRatio > .3 || e.intersectionRect.height > innerHeight * .45;
       watch(); greet();
     }, { rootMargin: '-60px', threshold: [0, .1, .2, .3, .4, .5] });
-    const menu = new MutationObserver(watch);
+    const menu = new MutationObserver(list => { watch(); if (list.some(m => m.target === catalog)) again(); }); // The shop has other words.
     observeCatalog(menu);
     menu.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     eye.observe(canvas); watchers.push(seen, wide, eye, menu);
@@ -1090,19 +1087,28 @@ void main(){
     on(track, 'pointerdown', e => {
       if (!shown || !met || !e.isPrimary || e.button) return;
       const mouse = e.pointerType === 'mouse';
-      if (moving()) { begin(); if (!garden) seat(held(round(at))); }
-      hand = { id: e.pointerId, mouse, x: e.clientX, y: e.clientY, at, to: at, from: track.scrollLeft, goal: run ? null : goal, t: e.timeStamp };
+      if (moving()) begin();
+      hand = { id: e.pointerId, mouse, x: e.clientX, y: e.clientY, at, to: at, goal, t: e.timeStamp };
       moved = abs(speed) > .8; trail = [[e.timeStamp, e.clientX]]; run = speed = 0;
       if (mouse) track.style.cursor = 'grabbing';
     });
+    function pull(to) { const past = to - held(to); hand.to = past ? held(to) + sign(past) * 2.3 * (1 - 1 / (abs(past) * .24 + 1)) : to; } // The ends give way like rubber.
+    // Let go slowly the piece it was pulled towards comes; who pulls back gets the nearest.
+    function release(v, from, tail) {
+      const way = sign(v), pulled = at - from; let to = round(at);
+      if (abs(v) * pace > 280 || tail && v) { to = way * Math.ceil(at * way + abs(v) * .02 - .12); if ((to - at) * way <= 0) to += way; }
+      else if (abs(pulled) > .2 && v * sign(pulled) > -.3) to = round(at + sign(pulled) * .3);
+      glide(to + 0); // Never minus zero.
+      const far = abs(goal - at); run = 1; soft = clamp(abs(v) / max(far, .01), 10, 15);
+      speed = v * (goal - at) > 0 ? way * min(abs(v), soft * far) : held(at) === at ? 0 : v;
+    }
     function drag(x, y, t) {
       if (!hand) return;
       const dx = x - hand.x, dy = y - hand.y;
-      if (!hand.side && max(abs(dx), abs(dy)) > (hand.mouse ? 4 : 9)) hand.side = abs(dx) > abs(dy) || track.scrollLeft !== hand.from ? 'x' : 'y';
+      if (!hand.side && max(abs(dx), abs(dy)) > (hand.mouse ? 4 : 9)) hand.side = abs(dx) > abs(dy) ? 'x' : 'y';
       if (hand.side === 'y' && !hand.mouse) return drop(t);
       if (!hand.side && abs(dx) < abs(dy)) return;
-      const to = hand.at - dx / pace, past = to - held(to);
-      hand.to = past ? held(to) + sign(past) * 2.3 * (1 - 1 / (abs(past) * .24 + 1)) : to; // The ends give way like rubber.
+      pull(hand.at - dx / pace);
       if (hand.side) moved = true;
       trail.push([t, x]); while (t - trail[0][0] > 90) trail.shift();
       begin();
@@ -1112,19 +1118,36 @@ void main(){
       const h = hand, [t0, x0] = trail[0], [t1, x1] = trail.at(-1); hand = null; at = h.to; lifted = t1; track.style.cursor = '';
       if (h.side !== 'x' && at === goal && !busy) return;
       speed = t - t1 < 60 && t1 > t0 ? clamp((x0 - x1) / max(t1 - t0, 8) * 1000 / pace, -12, 12) * (held(at) === at ? 1 : .3) : 0;
-      if (h.side !== 'x') return glide(h.goal !== null && t - h.t < 350 ? h.goal : round(at)); // A tap lets it go on, a longer hold stops it.
-      const quick = abs(speed) * pace > 280;
-      if (!h.mouse && quick && track.scrollLeft !== h.from) { run = 1; rests = 0; last = -1; return begin(); }
-      const v = speed, to = round(at + v * .2); glide(quick && to === round(h.at) ? to + sign(v) : to);
+      if (h.side !== 'x') return glide(t - h.t < 350 ? h.goal : round(at)); // A tap lets it go on, a longer hold stops it.
+      release(speed, h.at);
     }
     on(window, 'pointermove', e => { if (hand && e.pointerId === hand.id) { if (hand.mouse && !(e.buttons & 1)) drop(e.timeStamp); else drag(e.clientX, e.clientY, e.timeStamp); } });
     on(window, 'pointerup', e => { if (hand && e.pointerId === hand.id) drop(e.timeStamp); });
-    on(window, 'pointercancel', e => { if (hand && e.pointerId === hand.id && !hand.touch) drop(e.timeStamp); }); // The browser scrolls the track now; a finger still tells where it is.
-    on(track, 'touchstart', () => { if (hand) hand.touch = true; });
+    on(window, 'pointercancel', e => { if (hand && e.pointerId === hand.id) drop(e.timeStamp); }); // The browser scrolls or enlarges the page now.
+    on(window, 'blur', () => { if (hand && !hand.wheel) drop(performance.now()); });
     track.addEventListener('mousedown', e => { if (!e.button) e.preventDefault(); }, { signal: end.signal }); // It takes no focus and selects no words.
-    on(track, 'touchmove', e => { const f = e.targetTouches[0]; if (e.touches.length > 1) drop(e.timeStamp); else if (f) drag(f.clientX, f.clientY, e.timeStamp); });
-    for (const k of ['touchend', 'touchcancel']) on(track, k, e => drop(e.timeStamp));
-    on(track, 'wheel', e => { if (met && abs(e.deltaX) > abs(e.deltaY) && !run && !hand) { off = track.scrollLeft / pace - at; whole = round(off); offV = 0; run = 2; rests = 0; last = -1; begin(); } });
+    // A trackpad sends a long tail after its push; it is not waited for. A wheel goes piece by piece.
+    let peak = 0, felt = 0, turned = 0, way = 0, time = 0;
+    track.addEventListener('wheel', e => {
+      if (!shown || !met || e.ctrlKey || abs(e.deltaX) <= abs(e.deltaY)) return;
+      e.preventDefault(); // Or the browser goes back a page.
+      if (hand && !hand.wheel) return;
+      const by = e.deltaX * (e.deltaMode ? 40 : 1) / pace, gap = e.timeStamp - felt; felt = e.timeStamp;
+      turned = by * peak < 0 ? turned + abs(by) : 0;
+      if (gap > 140 || turned > .02) peak = way = time = 0; // It turned.
+      if (gap < 140) { way = way / 2 + by; time = time / 2 + max(gap, 8); } // Single steps come unevenly.
+      const rate = way / (time || 1);
+      if (!hand) {
+        if (!peak && gap > 30 && abs(by) * pace > 80) return glide(goal + sign(by));
+        if (peak && rate / peak < .7) { peak *= exp(-gap / 550); return; } // What does not fade is a hand.
+        hand = { wheel: true, side: 'x', at, to: at, way: at, goal, t: felt }; peak = 0; trail = []; run = speed = 0;
+      }
+      const mine = hand; mine.way += by; pull(mine.way); if (abs(rate) > abs(peak)) peak = rate; trail.push([felt, by]); while (felt - trail[0][0] > 90) trail.shift(); begin();
+      const go = tail => { if (hand !== mine) return; const span = felt - trail[0][0], v = span > 20 ? trail.slice(1).reduce((sum, p) => sum + p[1], 0) / span * 1000 : 0; hand = null; at = mine.to; release(clamp(v, -11, 11) * (held(at) === at ? 1 : 0), mine.at, tail); };
+      clearTimeout(idle);
+      const faded = turned ? 1 : rate / peak, ahead = mine.to * sign(by); // A push that fades near a piece ends there.
+      if (faded < .3 || faded < .6 && Math.ceil(ahead) - ahead < .15 + abs(rate) * 30) go(true); else idle = setTimeout(go, 90);
+    }, { passive: false, signal: end.signal });
     on(track, 'click', e => { // A tap turns the piece in the middle, or brings the one beside it.
       if (moved) { moved = false; return; }
       const r = track.getBoundingClientRect(), near = held(round(at)), i = stage.classList.contains('is-enlarged') ? near : held(near + round((e.clientX - r.left - r.width / 2) / pace));
@@ -1135,7 +1158,7 @@ void main(){
     section.wardrobe = api;
   }
   if (navigator.connection?.saveData) return;
-  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=7' });
+  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=8' });
   if (catalog) new IntersectionObserver(l => catalog.classList.toggle('is-near', l.at(-1).isIntersecting), { rootMargin: '1500px' }).observe(catalog);
   sheet.onload = () => sheet.sheet.cssRules.length && document.querySelectorAll('.store-page .collection').forEach((section, i) => setTimeout(() => { // Without its styles a canvas would push the page apart.
     const pending = new AbortController();

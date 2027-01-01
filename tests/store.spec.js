@@ -1878,6 +1878,8 @@ test('what a visitor downloads stays small', async ({}, info) => {
   expect(pictures.reduce((bytes, file) => bytes + fs.statSync(file).size, 0)).toBeLessThanOrEqual(450 * 1024);
   expect(size('store-rail.css')).toBeLessThanOrEqual(4 * 1024);
   expect(size('store-rail.js')).toBeLessThanOrEqual(6 * 1024);
+  expect(size('store-sway.js'), 'the one movement of the rack and the stands').toBeLessThanOrEqual(1024);
+  for (const file of ['store-rack.js', 'store-wardrobe.js']) expect(fs.readFileSync(path.join(ROOT, file), 'utf8'), file + ' hangs from store-sway.js and has no springs of its own').toMatch(/^(?=[^]*= storeSway)(?![^]*const spring = )/);
   expect(size('store-rack.js'), 'fetched only when the clothes come near').toBeLessThanOrEqual(13 * 1024);
 });
 
@@ -2362,7 +2364,7 @@ test('a hand on the live clothes: the line stays under it, a tap turns the piece
   const adult = page.locator('#clothing'), kids = page.locator('#kids'), pressed = piece => expect(adult.locator('button[data-piece="' + piece + '"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(adult).toHaveClass(/is-live/, live);
   const track = adult.locator('.collection-track');
-  await expect(track, 'sideways it lends its momentum, up and down it scrolls the page').toHaveCSS('touch-action', 'manipulation');
+  await expect(track, 'sideways the hand has it, up and down it scrolls the page').toHaveCSS('touch-action', 'pan-y pinch-zoom');
   await expect(track).toHaveAttribute('aria-hidden', 'true');
   await expect(track).toHaveAttribute('tabindex', '-1');
   const at = async name => (await book(page, name)).at, rests = (name, place) => expect.poll(() => at(name), { message: name + ' comes to rest', timeout: 15000 }).toBe(place);

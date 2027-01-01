@@ -253,6 +253,10 @@ def render_page(root,registry,lang,family,route,catalog=None):
     if diff:raise ValueError(f'{family} {lang}: mirror structure diverged: {diff}')
     from i18n.portrait import apply as portrait_words  # The portrait is no photograph. Every pin stays on the reviewed words.
     rendered=portrait_words(family,lang,rendered)
+    from i18n.arabic_library_sources import take_out  # Prayers and verses without a Catholic source in Arabic wait for a native reader.
+    rendered=take_out(family,lang,rendered)
+    from i18n.english_passages import mark as mark_english  # News that waits for its translation stands there in English.
+    rendered=mark_english(family,rendered)
     if lang in registry.get('limitedLaunchLocales', []) or family == 'angel-prayers-master':  # Its button finds its words in the head.
         from i18n.prayer_runtime import share_head
         rendered=share_head(rendered,root,lang)

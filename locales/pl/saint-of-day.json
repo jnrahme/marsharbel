@@ -1,31 +1,4 @@
 {
-  "2026-12-28": {
-    "heading": "Święty dnia",
-    "calendar": "Kalendarz maronicki",
-    "name": "Pokłon Mędrców",
-    "story": "28 grudnia Kościół maronicki wspomina wizytę Mędrców. Mateusz opowiada, że podążali za gwiazdą, znaleźli Dzieciątko Jezus z Maryją i złożyli Mu dary. Ich wizyta zachęca nas, by pomyśleć, co dziś możemy ofiarować Bogu.",
-    "provenance": "Na podstawie Mt 2,1–12.",
-    "infoCta": "Przeczytaj o wizycie Mędrców",
-    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
-  },
-  "2026-12-29": {
-    "heading": "Święty dnia",
-    "calendar": "Kalendarz maronicki",
-    "name": "Ucieczka do Egiptu i dzieci z Betlejem",
-    "story": "29 grudnia kalendarz maronicki wspomina ucieczkę Świętej Rodziny do Egiptu i dzieci zabite w Betlejem. W Ewangelii według Mateusza Józef zabiera Maryję i Jezusa w bezpieczne miejsce po ostrzeżeniu we śnie. Możemy dziś pomodlić się za dzieci i rodziny zmuszone opuścić dom.",
-    "provenance": "Na podstawie Mt 2,13–18.",
-    "infoCta": "Przeczytaj o ucieczce do Egiptu",
-    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
-  },
-  "2026-12-30": {
-    "heading": "Święty dnia",
-    "calendar": "Kalendarz maronicki",
-    "name": "Powrót z Egiptu",
-    "story": "30 grudnia Kościół maronicki wspomina powrót Świętej Rodziny z Egiptu. Mateusz opowiada, że Józef dowiedział się we śnie, że może wrócić z Jezusem i Maryją. Pomódlmy się za rodziny czekające na bezpieczny powrót do domu.",
-    "provenance": "Na podstawie Mt 2,19–21.",
-    "infoCta": "Przeczytaj o powrocie z Egiptu",
-    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
-  },
   "2026-12-31": {
     "heading": "Święty dnia",
     "calendar": "Kalendarz maronicki",
@@ -69,6 +42,33 @@
     "story": "4 stycznia kalendarz maronicki wspomina świętą Elżbietę Annę Seton. Urodziła się w Nowym Jorku 28 sierpnia 1774 roku, owdowiała, przyjęła wiarę katolicką i wraz z założonymi przez siebie Siostrami Miłosierdzia św. Józefa poświęciła się wychowaniu dziewcząt i pomocy ubogim dzieciom. Zmarła w 1821 roku, a papież Paweł VI kanonizował ją 14 września 1975 roku. Jej życie zachęca nas do troski o dzieci w potrzebie.",
     "provenance": "Krótki rys na podstawie biografii Dykasterii Spraw Kanonizacyjnych i Vatican News.",
     "infoCta": "Przeczytaj o świętej Elżbiecie Annie Seton",
+    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+  },
+  "2027-01-05": {
+    "heading": "Święty dnia",
+    "calendar": "Kalendarz maronicki",
+    "name": "Wigilia Chwalebnego Objawienia Pańskiego",
+    "story": "5 stycznia kalendarz maronicki obchodzi Wigilię Chwalebnego Objawienia Pańskiego, dzień poprzedzający święto. Kalendarz wymienia tego dnia osobno także św. Pawła, pierwszego pustelnika, św. Synkletykę z Aleksandrii i św. Jana Neumanna. W przeddzień święta możemy przygotować serca na przyjęcie Chrystusa.",
+    "provenance": "Wigilię wymienia kalendarz biurkowy eparchii na rok 2027. Paweł, Synkletyka i Jan Neumann to osobne wspomnienia.",
+    "infoCta": "Przeczytaj u św. Łukasza o Janie Chrzcicielu",
+    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+  },
+  "2027-01-06": {
+    "heading": "Święty dnia",
+    "calendar": "Kalendarz maronicki",
+    "name": "Chwalebne Objawienie Pańskie",
+    "story": "6 stycznia Kościół maronicki obchodzi Chwalebne Objawienie Pańskie, święto nakazane. Święto przypomina chrzest Pana w Jordanie, o którym opowiada czytana tego dnia Ewangelia według św. Łukasza. To dzień, by wspomnieć nasz chrzest i podziękować za niego Bogu.",
+    "provenance": "Na podstawie Łk 3,15–22.",
+    "infoCta": "Przeczytaj u św. Łukasza o chrzcie Pana",
+    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+  },
+  "2027-01-07": {
+    "heading": "Święty dnia",
+    "calendar": "Kalendarz maronicki",
+    "name": "Pochwały świętego Jana Chrzciciela",
+    "story": "7 stycznia, nazajutrz po Chwalebnym Objawieniu Pańskim, kalendarz maronicki obchodzi Pochwały świętego Jana Chrzciciela. Jan przygotował drogę Panu i ochrzcił Go w Jordanie. Jego przykład zachęca nas, byśmy wskazywali innym Chrystusa.",
+    "provenance": "OCA opisuje zwyczaj czczenia Poprzednika nazajutrz po Teofanii.",
+    "infoCta": "Przeczytaj o świętym Janie Chrzcicielu",
     "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
   }
 }

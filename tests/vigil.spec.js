@@ -1909,7 +1909,7 @@ test('someone who is further down keeps their line when the room opens above the
     let come;
     const later = new Promise(done => { come = done; });
     await page.route('**/vigil-cave.js*', async r => { await later; await r.fallback(); });
-    await page.goto(route);
+    await page.goto(route, { waitUntil: 'domcontentloaded' }); // On a busy computer the page asks for the cave before it has loaded, and then it would wait for it.
     await lit(page);
     await page.locator('.vg-sky').waitFor({ state: 'attached' });
     await page.evaluate(() => document.fonts.ready);
@@ -2516,7 +2516,7 @@ test('the grotto stands in free sky, takes no clicks, and nobody loses their lin
     let come;
     const later = new Promise(done => { come = done; });
     await page.route('**/vigil-candles.js*', async r => { await later; await r.fallback(); });
-    await page.goto(route);
+    await page.goto(route, { waitUntil: 'domcontentloaded' }); // As above: the candles are held back.
     await lit(page);
     const y = await page.evaluate(() => document.body.scrollHeight * 0.5);
     await down(page, y);

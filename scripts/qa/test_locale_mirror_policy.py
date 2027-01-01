@@ -12,6 +12,7 @@ from i18n.page_repairs import sealed_english
 from i18n.seo_continuations import pinned_preimage
 from i18n.store_nav import strip as store_strip
 from test_static_language_fallback import StaticLanguageFallback, GeneratedNavNegatives, GeneratedLocaleNav  # noqa: E402,F401 - runs in this CI step too
+from test_catholic_sources import ArabicPages, CatholicSources  # noqa: E402,F401 - runs in this CI step too
 
 class LocaleMirrorPolicy(unittest.TestCase):
     def setUp(self):
@@ -132,8 +133,9 @@ class LocaleMirrorPolicy(unittest.TestCase):
         original = strip(ROOT, library, english)
         self.assertEqual(hashlib.sha256(original).hexdigest(),
                          '7d254097441b64f766487589681e774fae5ca76238dec06775e7564785261f40')
+        # The Arabic page without the twelve entries that wait for a native reader (docs/arabic-library-sources.md).
         self.assertEqual(hashlib.sha256((ROOT / 'ar' / library).read_bytes()).hexdigest(),
-                         'e57ba4996ebc42f43ff9c8fed25a1ca8ebf304c37ccb77cea3a2d14db00015de')
+                         '5ce607a370f1a1caac1ccdcfb20124797292102bfdb61884e3761734b231061b')
         self.assertEqual(strip(ROOT, library, original), original)
         self.assertEqual(strip(ROOT, 'other.html', english), english)
         for needle in (b'prayer-valley-title', b'valley-first-tall', b'data-search="students"', b'prayer-well.js',
@@ -164,17 +166,6 @@ class LocaleMirrorPolicy(unittest.TestCase):
                 self.assertEqual(len(source), 1)
                 if card['id'] not in led_on:
                     self.assertRegex(source[0], named)
-
-    def test_no_prayer_page_names_a_protestant_bible_or_prayer_book(self):
-        import re
-        other = re.compile(r'(?<![A-Za-z])(KJV|NKJV|NIV|ESV|NRSV|NASB|ASV|King James|New International Version|English Standard Version|'
-                           r'Book of Common Prayer|Nicene and Post-Nicene)(?![A-Za-z])')
-        pages = ['prayer-library.html', 'litany-of-saint-charbel.html', 'angel-prayers.html', 'daily-prayer.html',
-                 *(page.name for page in ROOT.glob('saint-charbel-*.html') if re.search('prayer|novena|chaplet', page.name))]
-        self.assertGreater(len(pages), 20)
-        for page in pages:
-            with self.subTest(page=page):
-                self.assertEqual(other.findall((ROOT / page).read_text()), [])
 
     def test_healing_english_snippet_preserves_reviewed_arabic_preimage(self):
         import hashlib
