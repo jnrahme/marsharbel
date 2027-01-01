@@ -10,8 +10,8 @@
     },
     {
       "prayer": "glory-be",
-      "text": "Ehre sei dem Vater und dem Sohn und dem Heiligen Geist, wie im Anfang, so auch jetzt und alle Zeit und in Ewigkeit. Amen.",
-      "textSha256": "ec212e63bcc8bbe8e284cd3e65957c98eb92afc3d02edaea43f8b8d7d6d9edf2",
+      "text": "Ehre sei dem Vater und dem Sohn und dem Heiligen Geist. Wie im Anfang, so auch jetzt und alle Zeit und in Ewigkeit. Amen.",
+      "textSha256": "f6e621ffc00641acee3ba90a0992b0fb3ee34b60a7861ea517a32fdb493694ab",
       "status": "active-standard",
       "rowRef": "de:glory-be"
     }
