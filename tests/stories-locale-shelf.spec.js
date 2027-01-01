@@ -51,7 +51,7 @@ for (const [lang, rows] of Object.entries(SHELVES)) {
 }
 
 test('the cards show the face of Christ on the cross, scourged and risen', async ({page}, info) => {
-  test.skip(!['phone', 'laptop'].includes(info.project.name), 'The crop depends on the shape of a card, not on the device');
+  test.skip(!['phone', 'laptop'].includes(info.project.name), 'Check a swipe row and a grid');
   // Where the head stands in each painting, as a part of its height.
   const heads = {'/media/mysteries/s5.webp': 0.2, '/media/mysteries/g1.webp': 0.19, '/media/mysteries/s2.webp': 0.33, '/media/mysteries/l4.webp': 0.1};
   for (const route of ['/stories', '/de/stories']) {
@@ -60,9 +60,16 @@ test('the cards show the face of Christ on the cross, scourged and risen', async
       const seen = await page.locator(`.promo-card img[src$="${picture.split('/').pop()}"]`).evaluate(async (img, at) => {
         img.loading = 'eager';
         await img.decode();
-        const box = [img.clientWidth, img.clientHeight], scale = Math.max(box[0] / img.naturalWidth, box[1] / img.naturalHeight);
-        const spare = img.naturalHeight * scale - box[1], from = parseFloat(getComputedStyle(img).objectPosition.split(' ')[1]) / 100 * spare;
-        return (at * img.naturalHeight * scale - from) / box[1];  // 0 is the upper edge of the card, 1 the lower edge of its picture.
+        // The frame is padding on the cover. Measure the painting inside it,
+        // including the letterbox space when the full canvas is contained.
+        const style = getComputedStyle(img);
+        const top = parseFloat(style.paddingTop);
+        const width = img.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        const height = img.clientHeight - top - parseFloat(style.paddingBottom);
+        const fit = style.objectFit === 'contain' ? Math.min : Math.max;
+        const painted = img.naturalHeight * fit(width/img.naturalWidth, height/img.naturalHeight);
+        const offset = parseFloat(style.objectPosition.split(' ')[1])/100 * (height-painted);
+        return (top + offset + at*painted)/img.clientHeight;
       }, head);
       expect(seen, `${route} ${picture}`).toBeGreaterThan(0.06);
       expect(seen, `${route} ${picture}`).toBeLessThan(0.8);

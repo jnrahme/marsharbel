@@ -1,65 +1,162 @@
-/* The story shelves in every language, beside storybook-joy.css. */
-
-/* The paintings of the Rosary books are upright and a card is wide. The middle of the canvas showed Christ on the
-   cross, risen and scourged without his head, so each painting says how far from its top the card begins. */
-body.is-story-shelf .promo-card img:is([src$="/j5.webp"], [src$="/l4.webp"]) { object-position: 50% 0; }
-body.is-story-shelf .promo-card img:is([src$="/s4.webp"], [src$="/s5.webp"], [src$="/g1.webp"], [src$="/g5.webp"]) { object-position: 50% 8%; }
-body.is-story-shelf .promo-card img:is([src$="/j2.webp"], [src$="/l3.webp"], [src$="/s2.webp"], [src$="/g2.webp"], [src$="/g3.webp"], [src$="/g4.webp"]) { object-position: 50% 18%; }
-/* This painting has a round top on white paper. A little larger, its corners lie outside the card. */
-body.is-story-shelf .promo-card img[src$="/g2.webp"] { scale: 1.2; }
-body.is-story-shelf .promo-card img:is([src$="/j1.webp"], [src$="/l1.webp"], [src$="/s1.webp"], [src$="/s3.webp"]) { object-position: 50% 40%; }
-
-/* A title that is one long word (Kinderbücher) stays whole on the narrowest phone, and letters of 200 % break a
-   long word instead of pushing the page wider than the window. */
-@media (max-width: 700px) { body.is-story-shelf .hero h1 { font-size: min(3.2rem, 14vw); } }
 body.is-story-shelf main :is(h1, h2, h3, h4) { overflow-wrap: anywhere; }
-body.is-story-shelf .shelf-more .promo-link > span:first-child { min-width: 0; overflow-wrap: anywhere; }
-/* translate.js writes the pale gold of dark pages into its line "install this app"; on this cream it had a contrast of 1.6. */
+body.is-story-shelf .shelf-more .promo-link > span:first-child { overflow-wrap: anywhere; }
+/* Against the pale gold of translate.js. */
 body.is-story-shelf .footer a[href="#install-app"] { color: #754719 !important; }
-
 body.is-story-shelf .promo-link span[aria-hidden] { flex: none; }
 
-/* Letters with signs above and below their line: the heading typeface of the language and more room between the lines.
-   At 1.5 the signs of a fourth line, which is cut off, still showed under a Thai card. */
+/* High and low signs need room. */
+html:is([lang=ar], [lang=th], [lang=hi]) body.is-story-shelf { --lead: 1.3; }
+html[dir=rtl] body.is-story-shelf { --way: -1; }
 html:is([lang=ar], [lang=th], [lang=hi]) body.is-story-shelf main :is(h1, h2, .shelf-head h3, .shelf-section .promo-body h4) { line-height: 1.35; }
-html[lang=ar] body.is-story-shelf .shelf-section .promo-body h4 { font-family: 'Noto Naskh Arabic', 'Noto Sans Arabic', serif; }
-html[lang=th] body.is-story-shelf .shelf-section .promo-body h4 { font-family: 'Noto Serif Thai', serif; }
-html[lang=hi] body.is-story-shelf .shelf-section .promo-body h4 { font-family: 'Noto Serif Devanagari', serif; }
+html[lang=ar] body.is-story-shelf { --face: 'Noto Naskh Arabic', 'Noto Sans Arabic'; }
+html[lang=th] body.is-story-shelf { --face: 'Noto Serif Thai'; }
+html[lang=hi] body.is-story-shelf { --face: 'Noto Serif Devanagari'; }
 html:is([lang=th], [lang=hi]) body.is-story-shelf .shelf-section .promo-body p { line-height: 1.75; }
+/* Safari breaks Thai only between boxes. */
+html[lang=th] body.is-story-shelf main :is(h1, h2, h3, h4) thai-word { display: inline-block; max-width: 100%; white-space: normal; }
 
-/* Translated shelves (scripts/i18n/stories_shelf.py): the Rosary books in their four sets of five, and the way to the
-   English shelf. */
-body.is-story-shelf .shelf-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* "For children and families" is a label under the title and no chapter of its own; the days stand under the name of a row. */
-html[data-authored-mirror="stories-master"] .shelf > h2 { font-family: inherit; font-weight: 800; font-size: .84rem; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; color: #754719; margin: 0; }
-html[data-authored-mirror="stories-master"]:is([lang=ar], [lang=th], [lang=hi], [lang=zh-Hans]) .shelf > h2 { font-size: 1.05rem; letter-spacing: normal; }
-body.is-story-shelf .shelf-days { display: block; margin-top: .3rem; font-size: clamp(1.15rem, 1.9vw, 1.45rem); line-height: 1.3; letter-spacing: 0; color: #6b4a2a; }
-body.is-story-shelf .shelf-set .promo-card { grid-column: span 4; }
-body.is-story-shelf .shelf-set .promo-card:nth-child(-n+2),
-body.is-story-shelf .shelf-section .promo-card:only-child { grid-column: span 6; }
-body.is-story-shelf .shelf-set .promo-card:nth-child(-n+2) img,
-body.is-story-shelf .shelf-section .promo-card:only-child img { aspect-ratio: 16 / 10; }
-body.is-story-shelf .shelf-more { margin-top: clamp(2.4rem, 5vw, 3.4rem); }
+/* Only for the ear. */
+body.is-story-shelf :is(.shelf-said, .shelf-search-label, .shelf-tools:has(input:placeholder-shown) .shelf-count) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+body.is-story-shelf .shelf-days { display: block; font-size: .62em; line-height: 1.4; color: #f3dfb8; }
+body.is-story-shelf .shelf-more { margin-top: 3rem; }
+body.is-story-shelf .shelf-more h2 { font-size: min(clamp(1.9rem, 4vw, 2.6rem), 9.6vw); }
 body.is-story-shelf .shelf-more p { position: relative; width: fit-content; max-width: 100%; margin: 1.1rem 0 0; }
 body.is-story-shelf .shelf-more .promo-link { gap: .45rem; border-radius: 1.6rem; }
-/* A book that stands alone fills its board. */
-@media (min-width: 1001px) {
-  html[data-authored-mirror="stories-master"] .shelf-section .promo-card:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-  html[data-authored-mirror="stories-master"] .shelf-section .promo-card:only-child .promo-body { justify-content: center; gap: 1rem; padding: clamp(1.8rem, 4vw, 3.4rem); }
-  html[data-authored-mirror="stories-master"] .shelf-section .promo-card:only-child h4 { font-size: clamp(2.1rem, 3vw, 2.9rem); }
-  html[data-authored-mirror="stories-master"] .shelf-section .promo-card:only-child p { -webkit-line-clamp: 8; font-size: 1.08rem; }
-  html[data-authored-mirror="stories-master"] .shelf-section .promo-card:only-child .promo-link { margin-top: .4rem; }
+
+/* Morning. */
+body.is-story-shelf {
+  --way: 1; --face: 'Cormorant Garamond'; overflow-x: clip;
+  --pitch: min(clamp(73vw, 15rem, 92vw), 20rem, 56vh);
+  --air: 34px; --pad: 1.6rem;
+  --flight: 1rem;
+  background: radial-gradient(ellipse 75% 310px at 70% 80px, #fdfbe2, transparent 70%),
+    linear-gradient(#f6c376, #fde6ac 150px, #fdf3d6 430px, #fcf0d8 780px);
 }
-@media (max-width: 1000px) {
-  body.is-story-shelf .shelf-set .promo-card { grid-column: span 6; }
-  body.is-story-shelf .shelf-set .promo-card:last-child:nth-child(odd),
-  body.is-story-shelf .shelf-section .promo-card:only-child { grid-column: 1 / -1; }
-  body.is-story-shelf .shelf-set .promo-card:last-child:nth-child(odd) img { aspect-ratio: 16 / 9; }
+body.is-story-shelf .hero { padding: .9rem 0 0; border: 0; gap: .45rem; justify-items: center; text-align: center; }
+body.is-story-shelf .hero h1 { max-width: none; font-size: min(clamp(2rem, min(9.6vw, 8vh), 3.8rem), 13.7vw); }
+body.is-story-shelf .hero .kicker { padding: 0; border: 0; }
+body.is-story-shelf .shelf { padding-top: .5rem; }
+body.is-story-shelf .shelf > h2 { font-size: clamp(1rem, min(4.5vw, 6vh), 1.8rem); font-weight: 600; line-height: 1.25; text-align: center; color: #57391f; }
+body.is-story-shelf .shelf-tools { position: relative; align-items: center; max-width: 36rem; margin: .6rem auto 0; }
+body.is-story-shelf .shelf-search { max-width: none; }
+body.is-story-shelf .shelf-search input { min-height: 48px; padding-inline: 2.7rem .6rem; font-size: 1rem; border-radius: 99px; background: #fffaf0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%237b4e24'%3E%3Cpath d='M8.6 8.6 6.3 6.3a2.7 2.7 0 1 0-.1.1'/%3E%3C/svg%3E") 1rem / 22px no-repeat; }
+body.is-story-shelf .shelf-count { min-height: 0; margin: 0 auto; }
+body.is-story-shelf .shelf-jump { justify-content: center; gap: .45rem; margin: .55rem 0 0; scroll-padding: 1.2rem; }
+body.is-story-shelf .shelf-jump a { font-size: .82rem; padding-inline: .7rem; gap: .4rem; }
+body.is-story-shelf .shelf-n { padding-inline-start: .4rem; }
+
+/* A case. */
+body.is-story-shelf .shelf-section { --cover: calc(var(--pitch) * var(--part, .84)); --tall: calc(var(--cover) * 4 / 3); --base: calc(var(--air) + var(--tall)); --deep: calc(var(--base) + 52px); margin-top: 3rem; padding: 0; }
+body.is-story-shelf .shelf-section:first-of-type { margin-top: calc(var(--flight) + .3rem); }
+body.is-story-shelf .shelf-section::after { content: none; }
+body.is-story-shelf .shelf-head {
+  position: relative; z-index: 2; margin: 0; padding: .65rem 1.2rem .75rem; text-align: center;
+  background: linear-gradient(#ffd9943d, #0000 12%, #1205008c), url(/media/shelf/board.webp) 0 0 / 1200px 210% #7a4f28;
+  border-radius: 4px 4px 0 0; box-shadow: inset 0 1px #ffe3aa, 0 3px 7px #120500b0;
 }
+body.is-story-shelf .shelf-head h3 { font: 700 min(clamp(1.6rem, 3.2vw, 2.2rem), 11vw)/1.1 var(--face), Georgia, serif; color: #fff0c9; text-shadow: 0 -1px 1px #2a0f00e0, 0 1px #ffffff2e; }
+body.is-story-shelf .shelf-head::after {
+  content: ''; position: absolute; inset: 100% 0 auto; height: var(--deep); pointer-events: none;
+  background: linear-gradient(#120500b0, #12050057 22px, #0000 90px), radial-gradient(76% 96% at 50% 46%, #0000 44%, #12050099);
+}
+/* Every book brings its wood. */
+body.is-story-shelf .shelf-section .promo-card::before {
+  content: ''; position: absolute; z-index: -2; inset: 0 calc(var(--pad) * -1) auto; height: var(--deep);
+  --x: calc(var(--pad) - var(--way) * (var(--at, 0) + var(--start, 0)) * var(--pitch));
+  background: linear-gradient(#a9713a, #6b3f1b 7px, #120500b0 0, #0000 81px),
+    url(/media/shelf/board.webp) var(--x) calc(var(--base) - 18px) / calc(var(--pitch) * 5) 70px repeat-x,
+    url(/media/shelf/wall.webp) var(--x) 0 / calc(var(--pitch) * 8 / 3) calc(var(--base) - 17px) repeat-x,
+    linear-gradient(#472a18 calc(var(--base) - 18px), #b37e47 0 calc(var(--base) + 30px), #94632f 0);
+}
+body.is-story-shelf .shelf-section .promo-grid { position: relative; gap: 0; padding: 0; isolation: isolate; align-items: start; }
+body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card {
+  overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; transition: none;
+}
+body.is-story-shelf .shelf-section .promo-card::after {
+  content: ''; position: absolute; z-index: -1; top: calc(var(--base) - 4px); inset-inline: calc(50% - var(--cover) * .48); height: 1px; background: #12050070; box-shadow: 2px 4px 9px 5px #120500b0;
+}
+
+/* A board is a third of a pitch. */
+body.is-story-shelf .shelf-section:nth-of-type(2n) { --start: 5 / 3; }
+body.is-story-shelf .shelf-section:nth-of-type(3n) { --start: 7 / 3; }
+
+/* A book. */
+body.is-story-shelf .shelf-section .promo-card picture {
+  --turn: 90deg; --stuff: url(/media/shelf/linen.webp);
+  position: relative; z-index: 1; align-self: center; width: var(--cover); height: var(--tall); margin: var(--air) 0 52px;
+  display: flex; flex-direction: column; align-items: center; overflow: visible; pointer-events: none;
+  padding: calc(var(--cover) * .1) calc(var(--cover) * .05) calc(var(--cover) * .07); padding-inline-start: calc(var(--cover) * .115);
+  border-radius: 2px 5px 5px 2px;
+  --light: linear-gradient(105deg, #fff3d033, #0000 42%, #12050057), linear-gradient(var(--turn), #0005, #ffffff2e 2.4%, #0000 4.4%, #0005 6.6%, #ffffff2e 8.2%, #0000 10.5%);
+  background: var(--light), var(--stuff) 0 0 / 200px, var(--cloth);
+  background-blend-mode: normal, normal, hard-light, normal;
+  --edge: calc(var(--way) * 1px);
+  box-shadow: inset 0 0 0 1px #0003, inset 0 1px #ffffff2e, calc(4 * var(--edge)) 0 0 -3px #f7e8c2, calc(5 * var(--edge)) 0 0 -3px #cbb07a, calc(6 * var(--edge)) 0 0 -3px #f7e8c2, calc(7 * var(--edge)) 0 0 -3px #cbb07a, calc(8 * var(--edge)) 0 0 -3px #f1dfb2, calc(9 * var(--edge)) 0 0 -3px #b99c66, calc(8 * var(--edge)) 0 var(--cloth), calc(9 * var(--edge)) 1px #0007, 0 2px 3px #120500c0, 18px 12px 24px #120500c4;
+}
+html[dir=rtl] body.is-story-shelf .shelf-section .promo-card picture { --turn: 270deg; border-radius: 5px 2px 2px 5px; }
+body.is-story-shelf .shelf-section [data-binding=leather] picture { --stuff: url(/media/shelf/leather.webp); }
+body.is-story-shelf .shelf-section [data-binding=half] picture { background-image: var(--light), var(--stuff), linear-gradient(var(--turn), var(--spine) 10.6%, #0006 10.7%, #0000 12.5%); }
+body.is-story-shelf .promo-card picture::before {
+  content: ''; position: absolute; inset: 3.4% 3.6%; inset-inline-start: 11.5%; border: 1px solid var(--gold); outline: 1px solid var(--gold); outline-offset: 2px; border-radius: 1px; opacity: .72;
+}
+body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card picture img {
+  position: relative; flex: none; width: min(100% - 14px, var(--cover) * .84 * var(--r, 1.5)); aspect-ratio: auto var(--r, 1.5); object-fit: contain;
+  color: var(--gold); border: 1px solid #0006; border-radius: var(--arch, 1px); box-shadow: 0 0 0 2px var(--gold), 0 -1px 2px 3px #0005, 0 1px 1px 3px #ffffff2e; transform: none; transition: none;
+}
+body.is-story-shelf .promo-card picture[data-title]::after {
+  content: attr(data-title); content: attr(data-title) / ''; position: relative; flex: 1; display: grid; place-content: center; padding: .25em .4em 0; text-align: center; white-space: pre-line; text-wrap: balance;
+  font: 700 calc(var(--cover) * var(--type, .11))/var(--lead, 1.02) var(--face), Georgia, serif; color: var(--gold); text-shadow: 0 -1px #0007, 0 1px #ffffff2e;
+}
+
+body.is-story-shelf .shelf-section .promo-body { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 1rem 8px 1.4rem; gap: .35rem; text-align: center; }
+body.is-story-shelf main .shelf-section .promo-kicker { position: static; padding: 0; background: none; box-shadow: none; }
+body.is-story-shelf main :is(#_, .shelf-section) .promo-card .promo-body h4 { font-family: var(--face), Georgia, serif; font-size: clamp(min(1rem, var(--pitch) * .14), var(--pitch) * .12, 1.45rem); }
+body.is-story-shelf main :is(#_, .shelf-section) .promo-card .promo-body p { display: block; font-size: .98rem; text-wrap: balance; }
+/* The arrow follows the last word. */
+body.is-story-shelf .shelf-section .promo-card .promo-link { display: block; align-self: end; padding: .7rem 0 .3rem; line-height: 1.6; text-wrap: balance; scroll-margin-block: 5rem 20px; -webkit-tap-highlight-color: #0000; }
+body.is-story-shelf .shelf-section .promo-link span[aria-hidden] { display: inline; padding: .16em .32em; border-radius: 1em; }
+body.is-story-shelf .promo-link::after { z-index: 2; }
+body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card:has(:focus-visible) { outline: 3px solid #74451a; outline-offset: -6px; box-shadow: inset 0 0 0 3px #fff3cf; }
+body.is-story-shelf :is(.shelf-note, .shelf-words) { max-width: 62ch; margin: 1rem auto 0; text-align: center; text-wrap: balance; color: #554436; line-height: 1.6; }
+body.is-story-shelf .shelf-tools:has(input:not(:placeholder-shown)) ~ .shelf-words { display: none; }
+
+/* The wood goes on. */
+body.is-story-shelf .promo-card:nth-child(5n+2 of :not([hidden])) { --at: 1; }
+body.is-story-shelf .promo-card:nth-child(5n+3 of :not([hidden])) { --at: 2; }
+body.is-story-shelf .promo-card:nth-child(5n+4 of :not([hidden])) { --at: 3; }
+body.is-story-shelf .promo-card:nth-child(5n of :not([hidden])) { --at: 4; }
+@media screen and (max-width: 62.5em) {
+  body.is-story-shelf :is(.shelf-head, .shelf-section .promo-grid) { margin-inline: calc(50% - 50vw); border-radius: 0; }
+  body.is-story-shelf .shelf-section .promo-grid { display: flex; padding-inline: var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0; scrollbar-width: none; overscroll-behavior-x: contain; }
+  body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card { flex: 0 0 var(--pitch); scroll-snap-align: center; }
+}
+@media (hover: hover) { body.is-story-shelf .shelf-section .promo-grid { scrollbar-width: thin; scrollbar-color: #8a5a2c #f1dcb4; } }
 @media (max-width: 700px) {
-  body.is-story-shelf .shelf-section .promo-card:only-child { flex-basis: 100%; }
-  body.is-story-shelf .shelf-set .promo-card:nth-child(n) img { aspect-ratio: 4 / 3; }
+  body.is-story-shelf { --pad: calc(50vw - var(--pitch) / 2); }
+  body.is-story-shelf .shelf-jump { justify-content: start; margin-inline: calc(50% - 50vw); padding-inline: 1.2rem; }
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html[dir=rtl] body.is-story-shelf .shelf-section .promo-card:hover .promo-link span[aria-hidden] { transform: translateX(-4px); }
+/* Paper. A Mac prints soft shadows as grey boxes. */
+@media print {
+  body.is-story-shelf .shelf-section { --pitch: 23vw; --flight: 0px; }
+  body.is-story-shelf .shelf-section .promo-grid { display: grid; }
+  body.is-story-shelf :is(.shelf-tools, .shelf-jump), body.is-story-shelf .shelf-head::after, body.is-story-shelf .promo-card::before, body.is-story-shelf .promo-card::after { display: none; }
+  body.is-story-shelf .promo-card { break-inside: avoid; }
+  body.is-story-shelf .promo-card img { box-shadow: 0 0 0 2px var(--gold) !important; }
+  body.is-story-shelf .promo-card picture::after { color: #000 !important; }
 }
+@media screen and (min-width: 62.56em) {
+  body.is-story-shelf .shelf-section { --part: .82; --pitch: calc((min(1180px, 100vw - 2.4rem) - 30px) / var(--row, 5)); }
+  body.is-story-shelf :is(#shelf-lebanon, #shelf-jesus, #shelf-modern) { --row: 4; }
+  body.is-story-shelf .shelf-head { margin-inline: -9px; }
+  body.is-story-shelf .shelf-head::after { inset-inline: 24px; }
+  body.is-story-shelf .shelf-section .promo-grid { grid-template-columns: repeat(var(--row, 5), minmax(0, 1fr)); align-items: stretch; padding-inline: 15px; overflow-x: clip; border-bottom: 18px solid #7c4a22; border-image: url(/media/shelf/board.webp) 0 0 44 / 0 0 18px repeat; }
+  body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card { grid-column: auto; }
+  body.is-story-shelf .shelf-section .promo-body { flex: 1; grid-template-rows: auto auto 1fr; }
+  body.is-story-shelf main :is(#_, .shelf-section) .promo-grid .promo-card:only-child { --at: 2; grid-column: 3; }
+  /* The last one fills its row. */
+  body.is-story-shelf .promo-card:is(:last-child, :nth-last-child(1 of :not([hidden]))) { --pad: 100vw; }
+  body.is-story-shelf .shelf-section .promo-grid::before, body.is-story-shelf .shelf-section .promo-grid::after { content: ''; position: absolute; z-index: 7; inset: 0 auto 0 0; width: 15px; background: linear-gradient(90deg, #ffe3b059, #0000 30% 62%, #12050099), url(/media/shelf/wall.webp) -14px 0 / 900px; box-shadow: 0 0 9px #12050099; }
+  body.is-story-shelf .shelf-section .promo-grid::after { inset: 0 0 0 auto; }
+}
+/* Room for birds and search. */
+@media (scripting: enabled) { body.is-story-shelf { --sc-scene: shelf; --flight: clamp(78px, min(11vw, 20vh), 128px); } body.is-story-shelf .shelf-tools[hidden] { display: flex; visibility: hidden; } }

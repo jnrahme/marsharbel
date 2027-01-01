@@ -57,6 +57,8 @@ The push hook executes each Python test file directly. Keep the guarded `unittes
 
 When running the full QA suite and the pre-push hook on the same commit, run them in separate clean worktrees or one after the other. The citation check deliberately changes a tracked history file for one test before restoring it. A concurrent reader can fail on those temporary bytes.
 
+Never run the tests with `GIT_DIR` or `GIT_WORK_TREE` set, or in a copy whose git folder uses the shared store. Some tests make a repository and name its author; in such a copy they write both into the `.git/config` of every checkout. `scripts/qa/run_test_files.sh` takes these variables away.
+
 For a sealed English page, check the original fingerprint through the same restoration steps as the production reader. Test the exact permitted change independently and reject altered or duplicate tags. Keep the reviewed fingerprint intact.
 
 ## Embedded-player focus and header menus
@@ -106,7 +108,9 @@ Re-derive factual claims from primary sources before shipping (Holy See, whc.une
 
 ## Storybook visual and navigation standard (Joey, 2026-09-27)
 
-The `/stories` shelf and every storybook reader should be easy for a child to navigate and feel warm and happy to look at. Keep large illustrated shelf cards, clear whole-card click targets, a direct return route to the shelf, visible next/previous controls and generous readable story text. Use the shared `storybook-joy.css` on each new book, with `is-story-page` on its body. Keep one shared player; do not add a parallel control. After changes, inspect desktop and phone pixels and exercise card, page-turn and return interactions.
+The `/stories` shelf and every storybook reader should be easy for a child to navigate and feel warm and happy to look at. Keep large illustrated shelf cards, clear whole-card click targets, a direct return route to the shelf, visible next/previous controls and generous readable story text. Use the shared `storybook-joy.css` on each new book, with `is-story-page` on its body. Keep one shared player; do not add a parallel control. After changes, inspect desktop and phone pixels and exercise card, page-turn and return interactions. Keep each painting whole inside its frame and let the original shelf link navigate immediately, including during a cover turn.
+
+Since 2026-12-30 the shelf is a wooden case with real books. `content/covers.json` holds the binding of each book (colour of the cloth, of the gold, material); the shelf and the reader show the same cover, three to four, and the build stops when a book has none. The books come right after the title; words for grown-ups stand below the first shelf or later. A book opens with the scroll, in both directions, and under a finger that rests; a finger that scrolls opens nothing. Nothing on the shelf runs by a clock except the birds, once.
 
 ## Localization and mirrors
 
