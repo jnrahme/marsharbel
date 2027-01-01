@@ -9,6 +9,8 @@ NOW = b"summary.setAttribute('aria-label', ` ${messages.settings} `.toLowerCase(
 
 def label_in_name_preimage(rel, raw):
     """storybook.js as it was before. Any other file comes back unchanged and is judged by the seal asked next."""
+    from i18n.recording_address_artifact_continuation import recording_address_preimage
+    raw = recording_address_preimage(rel, raw)  # The later change is taken back first.
     if rel != 'storybook.js' or hashlib.sha256(raw).hexdigest() != CANDIDATE_SHA256:
         return raw
     if raw.count(NOW) != 1:
