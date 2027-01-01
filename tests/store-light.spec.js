@@ -299,7 +299,8 @@ for (const handle of ['saint-charbel-organic-tote-bag','iron-sharpens-iron-poste
     const result = await page.evaluate(async handle => {
       const item = window.scStore3D.thing(window.canvas(120,150),{handle});
       if (!await item.ready()) throw Error(handle);
-      const turn = async by => { item.turn(by,0); await window.next(); await new Promise(r => setTimeout(r,300)); return item.angle(); };
+      // It leaves its edge in the first picture after a pause. Without a graphics card that picture itself can take longer than the pause.
+      const turn = async by => { item.turn(by,0); await window.next(); await new Promise(r => setTimeout(r,300)); await window.next(); return item.angle(); };
       const far = await turn(30);
       item.side('front'); await window.next();
       const edge = await turn(Math.PI/2);

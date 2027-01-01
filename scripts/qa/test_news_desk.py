@@ -1062,6 +1062,15 @@ class EnglishPassageTests(unittest.TestCase):
         # A phone shows two lines of the summary. They end at the right place only when the paragraph itself runs from the left.
         self.assertEqual([node['class'] for node in marked if node.name == 'p'], [['news-row-summary']])
 
+    def test_the_news_feed_carries_the_whole_english_summary(self):
+        from bs4 import BeautifulSoup
+        items = {item['id']: item for item in json.loads((ROOT/'content/news-feed/ar.json').read_text())['items']}
+        self.assertEqual([ident for ident, item in items.items() if not item['summary']], [])
+        rows = BeautifulSoup((ROOT/'ar/news.html').read_text(), 'html.parser').select('.news-row:has(.news-row-summary[lang="en"])')
+        self.assertTrue(rows)
+        for row in rows:
+            self.assertEqual(items[row['id']]['summary'], row.select_one('.news-row-summary').get_text())
+
     def test_a_passage_that_cannot_be_marked_stops_the_build(self):
         from i18n.english_passages import FAMILY, mark
         page = '<p>\u2066\u2068Two words\u2069, one line.\u2069 \u0646\u0635</p>'
