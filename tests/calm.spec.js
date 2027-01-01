@@ -16,7 +16,7 @@ test.use({ serviceWorkers: 'block', launchOptions: async ({ browserName }, use) 
 } });
 test.beforeEach(async ({ context, baseURL }, info) => {
   test.skip(!['phone', 'laptop'].includes(info.project.name), 'The tests also check four widths and two text sizes.');
-  test.setTimeout(soft ? 180000 : 60000);
+  test.setTimeout(soft ? 300000 : 60000);
   await context.route(u => /^https?:/.test(u.protocol) && u.origin !== new URL(baseURL).origin, route => route.abort());
   await arabicLetters(context);
   await context.addInitScript(() => {
@@ -63,7 +63,12 @@ async function rested(read) {
   }, { timeout: 90000, intervals: [120] }).toBeGreaterThan(soft ? 6000 : 1200);
   return was;
 }
-for (const path of urls) test('one clear, named target on ' + path, async ({ page }) => {
+// After a stop every scene paints its finished picture once. A graphics card has half a second for it; without one, pictures come up to a second apart.
+const settled = (page, count) => soft ? rested(count) : page.waitForTimeout(500);
+// Without a graphics card one picture of a large window can take a minute on the phone, whose screen is three times as fine.
+// There the phone checks the narrow windows and the laptop the wide ones. Everywhere else both check all of them.
+const windows = (narrow, all = [[320, 568], [390, 664], [820, 1180], [1366, 768]]) => soft ? all.filter(([width]) => width < 800 === narrow) : all;
+for (const path of urls) test('one clear, named target on ' + path, async ({ page }, info) => {
   await open(page, path);
   const lang = await page.evaluate(() => document.documentElement.lang), words = require('../locales/' + lang + '/common.json');
   const control = page.locator(button);
@@ -75,7 +80,7 @@ for (const path of urls) test('one clear, named target on ' + path, async ({ pag
   await expect(control).toHaveAccessibleName(words['motion.stop']);
   for (const px of [16, 32]) {
     await page.evaluate(px => document.documentElement.style.fontSize = px + 'px', px);
-    for (const [width, height] of [[320, 568], [390, 664], [820, 1180], [1366, 768]]) {
+    for (const [width, height] of windows(info.project.name === 'phone')) {
       await page.setViewportSize({ width, height });
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
       const error = await control.evaluate((el, size) => {
@@ -324,7 +329,7 @@ for (const path of ['/', '/saint-charbel-novena-day-9', '/news', '/store', '/ang
     await expect.poll(count, { timeout: wait(10000) }).toBeGreaterThan(8);
     const control = page.locator(button);
     await control.evaluate(el => el.click());
-    await page.waitForTimeout(500);
+    await settled(page, count);
     const still = await page.evaluate(() => window.draws);
     await page.mouse.move(210, 250);
     await page.waitForTimeout(600);
@@ -458,7 +463,7 @@ for (const [route, room, flame] of [['/news', false, false], ['/saint-charbel-no
 }
 
 test('the floating bar keeps every 44 pixel target separate in all twelve languages', async ({ context }) => {
-  test.setTimeout(150000);
+  test.setTimeout(soft ? 300000 : 150000);
   async function check(page, code) {
     await page.setViewportSize({ width: 320, height: 568 });
     const words = require('../locales/' + code + '/common.json');
@@ -546,7 +551,7 @@ for (const path of ['/art', '/art/lebanese-saints']) {
 
 test.describe('reading after a stop', () => {
   // The whole opening of the homepage on a software card.
-  test.beforeEach(() => test.setTimeout(soft ? 240000 : 150000));
+  test.beforeEach(() => test.setTimeout(soft ? 400000 : 150000));
   const clickMotion = page => page.locator(button).evaluate(el => el.click());
   const at = (page, top) => page.evaluate(top => scrollTo({ top, behavior: 'instant' }), top);
   const y = page => page.evaluate(() => scrollY);
