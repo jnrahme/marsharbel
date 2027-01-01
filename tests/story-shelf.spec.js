@@ -15,9 +15,10 @@ test.beforeEach(async ({context,baseURL},info)=>{
   await context.addInitScript(()=>{
     window.__MARSHARBEL_QA__={runner:'books'};
     // The shelf only asks whether there is a graphics card and draws nothing with it. Where there is none this one stands in:
-    // drawing the page with a card in software would take a second for each picture.
+    // drawing the page with a card in software would take a second for each picture. What stands on the shelves asks for more than
+    // the interface; it gets the true answer and stays still.
     const get=HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext=function(kind,...rest){return get.call(this,kind,...rest) || (kind==='webgl2'?{getExtension:()=>null}:null);};
+    HTMLCanvasElement.prototype.getContext=function(kind,...rest){return get.call(this,kind,...rest) || (kind==='webgl2' && !rest.length?{getExtension:()=>null}:null);};
   });
   await context.route(u=>/^https?:/.test(u.protocol) && u.origin!==new URL(baseURL).origin,r=>r.abort());
   await arabicLetters(context);
@@ -50,7 +51,7 @@ const words=page=>page.locator(book+' .promo-body').evaluateAll(all=>all.map(e=>
 const swipe=page=>page.locator('.promo-grid').first().evaluate(e=>e.scrollBy({left:(document.dir==='rtl'?-1:1)*e.firstElementChild.offsetWidth,behavior:'instant'}));
 // Where the three paper cranes are and how large: [x, y, size] in points of their canvas.
 const flight=page=>page.locator('.shelf-flight').evaluate(e=>JSON.stringify(e.birds?.map(b=>b.at?.map(v=>+v.toFixed(2)))||null));
-const landed=page=>page.locator('.shelf-flight').evaluate(e=>e.birds.every(({at:[,y,size]})=>Math.abs(y+size*.26-e.clientHeight)<2));
+const landed=page=>page.locator('.shelf-flight').evaluate(e=>e.birds.every(({at:[,y,size]})=>Math.abs(y+size*.26+11-e.clientHeight)<2));
 // At rest nothing asks for another frame. How many are asked for while two whole frames pass, however long these take, and a moment more?
 const asked=page=>page.evaluate(()=>new Promise(done=>{
   const ask=window.requestAnimationFrame;
@@ -76,7 +77,7 @@ test('morning unfolds over the first case and settles with no work left running'
   const a=await flight(page);
   expect(JSON.parse(a)).toHaveLength(3);
   await expect.poll(()=>flight(page)).not.toBe(a);
-  // Down on the board: each keel (a quarter of its size under its middle) touches the lower edge of the sky.
+  // Down on the wood: each keel (a quarter of its size under its middle) stands eleven points behind the front edge of the case.
   await rested(page);
   expect(await landed(page)).toBe(true);
   const end=await flight(page);
@@ -138,7 +139,7 @@ test('the first book looks in under the birds, and the words for grown-ups come 
     const top=e=>e.getBoundingClientRect().top+scrollY, p=[...document.querySelectorAll('main p')], says=start=>p.find(e=>e.textContent.startsWith(start));
     const covers=[...document.querySelectorAll('.promo-card picture')], part=id=>top(document.querySelector('#shelf-'+id+' .shelf-head'));
     return {ages:says('Read-aloud storybooks')?.textContent,agesAt:top(says('Read-aloud storybooks')),
-      between:part('lebanon')-Math.max(...[...document.querySelectorAll('#shelf-mysteries .promo-link')].map(e=>top(e)+e.offsetHeight)),jesus:part('jesus'),cover:top(covers[0]),tall:covers[0].offsetHeight,window:innerHeight,title:top(document.querySelector('h1')),
+      between:top(document.querySelector('#shelf-lebanon .shelf-piece'))-Math.max(...[...document.querySelectorAll('#shelf-mysteries .promo-link')].map(e=>top(e)+e.offsetHeight)),jesus:part('jesus'),cover:top(covers[0]),tall:covers[0].offsetHeight,window:innerHeight,title:top(document.querySelector('h1')),
       short:says('Short answer:')?.textContent.trim(),shortAt:top(says('Short answer:')),last:top(covers.at(-1)),
       every:says('Every saint here')?.textContent.trim(),everyAt:top(says('Every saint here')),saints:part('lebanon')};
   });
@@ -147,7 +148,7 @@ test('the first book looks in under the birds, and the words for grown-ups come 
   expect(at.window-at.cover).toBeGreaterThan(at.tall*.5);
   expect(at.shortAt).toBeGreaterThan(at.last);
   // One sentence stands after the first case, the others after the second, and "Choose a story below" still has stories below.
-  // All of them together filled half a phone: nobody saw that another shelf follows.
+  // All of them together filled half a phone: nobody saw that another shelf follows. What one sees next is the cedar on its top.
   expect(at.agesAt).toBeGreaterThan(at.cover);
   expect(at.agesAt).toBeLessThan(at.saints);
   expect(at.everyAt).toBeGreaterThan(at.saints);

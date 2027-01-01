@@ -582,3 +582,7 @@ The wood, cloth and leather in `media/shelf/` are cut from scans of real materia
 | `wall.webp` | [Coated Pine](https://polyhaven.com/a/coated_pine) | Charlotte Baglioni, Rico Cilliers |
 | `linen.webp` | [Rough Linen](https://polyhaven.com/a/rough_linen) | colormass, Rico Cilliers |
 | `leather.webp` | [Leather White](https://polyhaven.com/a/leather_white) | Rob Tuytel |
+
+### The living pieces on the children's bookshelf (2026-12-31)
+
+The cedar with the oil lamp, the fishing boat, the inkwell with its quill and the rose in a glass in `media/shelf/pieces/` are models made for this site in Blender with scripts of our own. Their colours are worked out by the same scripts; no photograph, scan or model of anybody else is in them. They show no person and no real object: the lamp, the boat and the letter follow the common shapes of their time and are not presented as relics or finds. Each piece has five files: the model (`.bin`), its colours (`.webp`), its fine relief (`-n.webp`) and two still pictures (`-720.webp`, `-1080.webp`).

@@ -28,7 +28,7 @@ body.is-story-shelf {
   --way: 1; --face: 'Cormorant Garamond'; overflow-x: clip;
   --pitch: min(clamp(73vw, 15rem, 92vw), 20rem, 56vh);
   --air: 34px; --pad: 1.6rem;
-  --flight: 1rem;
+  --flight: 2rem;
   background: radial-gradient(ellipse 75% 310px at 70% 80px, #fdfbe2, transparent 70%),
     linear-gradient(#f6c376, #fde6ac 150px, #fdf3d6 430px, #fcf0d8 780px);
 }

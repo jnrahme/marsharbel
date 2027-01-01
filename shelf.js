@@ -134,8 +134,8 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;transform-orig
     book.held = book.over = false;
     book.card.classList.remove('is-real');
   }
-  // Everything is measured from the upper left corner of the closed cover. A book read from right to left is the same book in a
-  // mirror; only its cover, with the painting and the title, is mirrored once more.
+  // Measured from the upper left corner of the closed cover. A book read from right to left is the same in a mirror; only its
+  // cover is mirrored once more.
   function pose(book) {
     const { w, h, parts, open } = book, t = w * (.125 + book.id * 7 % 5 * .012), ex = rtl ? w - book.ex : book.ex, ey = book.ey, yaw = way * book.yaw;
     const now = [open, yaw, ex, ey].map(v => v.toFixed(2)).join();
@@ -171,7 +171,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;transform-orig
     leaf2.firstChild.style.opacity = smooth(open / 12 - 2.7); // No dark strip beside the cover.
     lit.style.opacity = spill.style.opacity = shine;
     bloom.style.opacity = shine * .8;
-    // The light of the last book ends with its row: a row that grew with it would snap to and fro and never rest.
+    // The light of the last book ends with its row, or the row would snap to and fro and never rest.
     const long = .8 + shine * .6;
     spill.style.transform = `translateX(${way * Math.min(w * .5, book.room + w * (1 - long) / 2)}px)scale(${way * long},${.9 + shine * .3})`;
     bloom.style.transform = `translateX(${way * Math.min(w * (Math.cos(open / 57.3) - .32), book.room + w * .25)}px)scale(.5,1)`;
@@ -238,7 +238,7 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;transform-orig
       const target = goal(book, box, now);
       book.front += ((book.leaving && book.living ? 1 : 0) - book.front) * (1 - Math.exp(-dt / 60));
       book.yaw *= 1 - book.front;
-      // A spring: soft at both ends, at rest after about 300 ms.
+      // A spring, at rest after about 300 ms.
       const stiff = book.held || book.leaving ? 210 : 300, damp = 2 * Math.sqrt(stiff) * .92;
       for (let rest = dt; rest > 0; rest -= 8) {
         const s = Math.min(8, rest) / 1000;
@@ -314,10 +314,9 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;transform-orig
       row.swipe = style.display === 'flex';
       row.pitch = Math.min(...shown.map(book => book.card.offsetWidth)); // One book may have the room of two.
       row.side = parseFloat(style.paddingInlineStart) + row.pitch / 2;
-      // How far the row can be swiped.
       row.far = shown.reduce((sum, book) => sum + book.card.offsetWidth, 2 * row.side - row.pitch - grid.clientWidth);
       row.columns = Math.round(grid.clientWidth / row.pitch);
-      // The place of a book in its row, as one reads.
+      // Its place, as one reads.
       for (const book of shown) {
         const { offsetLeft: x, offsetWidth: wide } = book.card;
         book.column = Math.round((rtl ? grid.clientWidth - x - wide : x) / row.pitch);
@@ -338,6 +337,8 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;transform-orig
     fly();
     wake();
     idle(prepare);
+    pieces?.sync();
+    if (!still() && !asked && shelf.querySelector('.shelf-piece')) { asked = true; idle(() => load('/shelf-pieces.js', () => { pieces = window.scShelfPieces?.({ still, hidden }); })); }
   }
   observer.observe(sky);
   books.forEach((book, card) => observer.observe(card));
@@ -348,11 +349,12 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;transform-orig
   new MutationObserver(size).observe(shelf, { subtree: true, attributeFilter: ['hidden'] }); // The search takes books out of their row.
   const pause = () => hidden() ? cancel() : (wake(), idle(prepare));
   new MutationObserver(pause).observe(root, { attributeFilter: ['class'] });
-  new MutationObserver(sync).observe(root, { attributeFilter: ['lang'] }); // A translated page may lack the words of the stop button.
+  new MutationObserver(sync).observe(root, { attributeFilter: ['lang'] }); // When a browser translates the page.
   document.addEventListener('visibilitychange', pause);
   addEventListener('pageshow', sync);
   motion.addEventListener('change', sync);
   print.addEventListener('change', sync);
+  let pieces = null, asked = false;
   const load = (src, onload) => document.head.append(Object.assign(document.createElement('script'), { src, onload }));
   size();
   sync();
