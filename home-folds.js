@@ -31,7 +31,7 @@
     card.addEventListener('toggle', function () {
       if (!card.open) return;
       var calm = document.documentElement.hasAttribute('data-sc-still') || matchMedia('(prefers-reduced-motion:reduce)').matches;
-      var links = card.querySelectorAll('.doors-links a');
+      var links = card.querySelectorAll('.doors-links a[href]');
       var above = function (el) { return el.getBoundingClientRect().top - barOfMenu; };
       // In the row of five the links of the window before are still leaving while these come: what counts is where these will stand.
       var row = Math.max.apply(null, [].map.call(windows.querySelectorAll('summary'), function (other) {
@@ -51,7 +51,7 @@
   var forms = new ResizeObserver(function (entries) {
     entries.forEach(function (entry) {
       var wide = entry.target.querySelector('source'), fits = entry.contentRect.width > entry.contentRect.height * 1.5;
-      if (matchMedia(wide.media).matches !== fits) wide.media = fits ? 'all' : 'not all';
+      if (matchMedia(wide.media).matches !== fits) wide.media = fits ? 'all' : '(max-width:0px)';
     });
   });
   windows.querySelectorAll('source').forEach(function (wide) { forms.observe(wide.closest('.doors-view')); });
