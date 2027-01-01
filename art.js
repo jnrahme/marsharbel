@@ -455,6 +455,7 @@
   window.artGallery = {
     state, neighbours,
     showWalk(ready) {
+      root.classList.add('walk-decided');
       box.hidden = !ready;
       tour.hidden = !ready;
     },
@@ -480,8 +481,7 @@
     if (!location.hash && !scrollY && (search.value || filter.value)) catalogue.scrollIntoView({ behavior: 'instant' });
     const load = () => import('/art-gallery.js?v=20261230-1').catch(() => {
       // The searchable catalogue and its links work without the optional room renderer.
-      const gallery = document.querySelector('[data-gallery]');
-      if (gallery) gallery.hidden = true;
+      window.artGallery.showWalk(false);
     });
     if (calm.matches) calm.addEventListener('change', load, { once: true });
     else load();

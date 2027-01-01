@@ -123,7 +123,25 @@ precision mediump float; in float A; out vec4 o; void main(){ float r=length(gl_
   const words = text => { const c = document.createElement('canvas'); c.width = 1160; c.height = 232; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = serif(128); g.fillText(text, 580, 122); return texture(c); };
   // Four pictures travel at a time, always the ones nearest to the visitor. Before the doors that is only what can be seen there.
   const requests = new AbortController();
-  const ready = []; let busy = 0; const fetchArt = list => { for (const q of list) { if (busy > 3) return; if (q.asked) continue; q.asked = true; busy++; fetch(q.pic.url, { signal: requests.signal }).then(x => { if (!x.ok) throw Error(x.status); return x.blob(); }).then(x => createImageBitmap(x)).then(x => requests.signal.aborted ? x.close() : ready.push([q, x])).catch(() => { q.dead = true; }).finally(() => { busy--; }); } };
+  const ready = [];
+  let busy = 0;
+  function fetchArt(list) {
+    for (const q of list) {
+      if (busy > 3) return;
+      if (q.asked) continue;
+      q.asked = true;
+      busy++;
+      fetch(q.pic.url, { signal: requests.signal })
+        .then(response => {
+          if (!response.ok) throw Error(response.status);
+          return response.blob();
+        })
+        .then(blob => createImageBitmap(blob))
+        .then(bitmap => requests.signal.aborted ? bitmap.close() : ready.push([q, bitmap]))
+        .catch(() => { q.dead = true; rest = ''; })
+        .finally(() => { busy--; wake(); });
+    }
+  }
   // ---- The visitor. Keep the catalogue order even where two facing walls share a row.
   const v = { s: opts.start ?? ENTRY, vs: 0, to: opts.start ?? ENTRY, yaw: 0, pitch: 0, shift: 0, x: 0, y: EYE, z: ENTRY, focus: null, near: 0, open: .30, px: 0, py: 0 }; const byId = new Map(parts.flatMap(p => p.pics).map(q => [q.pic.id, q]));
   const all = rooms.flatMap(room => room.pictures.map(pic => byId.get(pic.id))), min = end + 2.6;
@@ -220,17 +238,29 @@ precision mediump float; in float A; out vec4 o; void main(){ float r=length(gl_
   const now = () => [motion.matches, v.to, v.focus?.pic.id, v.px, v.py, v.frameWidth, v.frameHeight, v.frameOffset, v.entryLens, hover?.pic.id, ready.length, canvas.width, canvas.height].join(); let rest = '', odd = 0;
   const quiet = t => !busy && !ready.length && Math.abs(v.vz || 0) + Math.abs(v.vx || 0) + Math.abs(v.vy || 0) + Math.abs(v.vyaw || 0) + Math.abs(v.vp || 0) + Math.abs(v.vo || 0) + Math.abs(v.vlens || 0) + Math.abs(v.vshift || 0) < .004 && ![...heroes, ...all].some(q => q.tex && t - q.born < 800);
   let raf = 0;
-  const loop = t => {
-    if (!run) return;
-    raf = requestAnimationFrame(loop);
-    if (opts.hidden?.()) { was = 0; return; }
+  function wake() {
+    if (run && !raf) raf = requestAnimationFrame(loop);
+  }
+  function loop(t) {
+    raf = 0;
+    if (!run || opts.hidden?.()) { was = 0; return; }
     const still = motion.matches;
+    // A stopped room wakes only for new input, a decoded picture or Play.
+    if (!still) wake();
     if (rest === now() && (still || v.z > 1 || (odd ^= 1))) { was = 0; return; }
     frozen = still ? (frozen ?? t) : null;
     api.frame(frozen ?? t);
     rest = (still ? !ready.length : quiet(t)) ? now() : '';
+  }
+  api.wake = wake;
+  api.start = () => { if (!run) was = 0; run = true; wake(); };
+  api.stop = () => { run = false; cancelAnimationFrame(raf); raf = 0; };
+  api.end = () => {
+    api.stop();
+    requests.abort();
+    for (const [, bitmap] of ready) bitmap.close();
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
   };
-  api.start = () => { if (raf && run) return; run = true; was = 0; raf = requestAnimationFrame(loop); }; api.stop = () => { run = false; cancelAnimationFrame(raf); raf = 0; }; api.end = () => { api.stop(); requests.abort(); for (const [, bitmap] of ready) bitmap.close(); gl.getExtension('WEBGL_lose_context')?.loseContext(); };
   api.size = () => {
     const { clientWidth: width, clientHeight: height } = canvas;
     const scale = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.75 : 1.6) * fine;
@@ -344,6 +374,7 @@ function mount(rooms, resume) {
   }
   let announced;
   function say() {
+    view.wake();
     const n = roomIndex(), q = v.focus, inside = n >= 0;
     progress.style.transform = 'scaleX(' + Math.min(1, position() / length) + ')';
     const key = q ? q.pic.id + ':' + wall : n;
@@ -575,7 +606,7 @@ function mount(rooms, resume) {
 
   let near = false;
   function play() {
-    if (near && !document.hidden) view.start();
+    if (near && !document.hidden && !blocked()) view.start();
     else view.stop();
   }
   const visibility = new IntersectionObserver(entries => {
@@ -583,6 +614,10 @@ function mount(rooms, resume) {
     play();
   });
   visibility.observe(viewport);
+  motion.addEventListener('change', play, { signal });
+  const overlays = new MutationObserver(play);
+  overlays.observe(document.documentElement, { attributeFilter: ['class'] });
+  overlays.observe(document.body, { subtree: true, attributeFilter: ['open'] });
   document.addEventListener('visibilitychange', play, { signal });
   const upright = () => canvas.clientWidth < canvas.clientHeight * .8, was = upright();
   const resize = new ResizeObserver(() => {
@@ -598,6 +633,7 @@ function mount(rooms, resume) {
       measure();
       if (v.focus) framePicture();
       view.size();
+      view.wake();
     }
   });
   resize.observe(canvas);
@@ -636,6 +672,7 @@ function mount(rooms, resume) {
       clearTimeout(settle);
       events.abort();
       visibility.disconnect();
+      overlays.disconnect();
       resize.disconnect();
       view.end();
     }

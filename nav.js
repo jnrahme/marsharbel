@@ -187,6 +187,7 @@
   /* Safari runs this script before the styles have come, and a style sheet counts for it only when none is on the way any more, also none that
      a script has asked for. What reads styles waits until it can read their mark: the colour of the header, at the latest when all is loaded,
      or a mark of its own, however long that takes. */
+  var pageLanguage = document.documentElement.lang;
   function styled(run, mark) {
     var place = mark ? document.documentElement : document.querySelector('.topbar');
     function look() {
@@ -272,7 +273,7 @@
     function address(link) { return link.pathname.replace(/(\.html|\/)$/, ''); }
 
     function build() {
-      var words = (window.SC_MENU_WORDS || {})[root.lang];
+      var words = (window.SC_MENU_WORDS || {})[pageLanguage];
       if (!words) return plain();
       if (root.classList.contains('sc-menu')) return;
       /* The handlers above stay with the old groups. In the menu a list opens by other rules. */
@@ -307,7 +308,7 @@
       write(seal, words['navigation.beginNovena'], novena.querySelector(NOTE)).lastChild.classList.add('sc-menu-long');
       /* The tote of the store hangs at the end of the line on every page. What is in it, the store writes down in this browser.
          The store speaks English: in the other languages its tote appears as soon as it holds something. */
-      var english = /^en/.test(root.lang), foreign = !english && every.map(function (a) { return a.querySelector(NOTE); }).find(Boolean);
+      var english = /^en/.test(pageLanguage), foreign = !english && every.map(function (a) { return a.querySelector(NOTE); }).find(Boolean);
       var tote = make('a', 'sc-menu-tote', icon('<path d="M5.6 8.4h12.8l1.1 11.9h-15z"/><path d="M8.7 11.2V7.1a3.3 3.3 0 0 1 6.6 0v4.1"/>') + '<span class="sc-menu-held" aria-hidden="true"></span>');
       function fill(e) {
         var n = e.detail;
