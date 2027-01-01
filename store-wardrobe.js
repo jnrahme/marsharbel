@@ -143,6 +143,14 @@
     return { nx, ny, n, area: [u0, v0, (nx - 1) * dx, (ny - 1) * dy], body, free, low: Float32Array.from({ length: ny }, (_, j) => clamp((v0 + j * dy - k.top) / (k.low - k.top), 0, 1)) };
   }
 
+  // Base cloth sampled from the catalogue photos, keyed by the variant colour.
+  const dyes = {
+    Sand: 0xe5d2b2, MediumDenimWash: 0x6a819c, White: 0xfafafa, AthleticHeather: 0xc7c7c7, Pink: 0xfbd3dc,
+    HeatherColumbiaBlue: 0x6393f9, DarkGreyHeather: 0x252524, Black: 0x1d1d1d, Evergreen: 0x3a5c3e,
+    CharcoalBlack: 0x3d3b37, BrownKhaki: 0x4f3e35, NavyWhite: 0x29333e, Maroon: 0x672338,
+    ForestGreen: 0x213b2c, Charcoal: 0x56514d, Navy: 0x0d1423, LightBlue: 0xa1c4de, Stone: 0xeaddb9,
+    HeatherGrey: 0xb0b0b0, FrenchNavy: 0x111d2e, Oat: 0xddd5c5, KhakiGreen: 0x60645a, StoneGrey: 0xaeb1b0, Stargazer: 0x47606c
+  };
   const MAX = min(innerWidth, innerHeight) < 600 ? 720 : 1080;
   async function picture(src) { const img = new Image(); img.src = src; await img.decode(); return img; }
   let hand, sent = 0; const orders = new Map(), blobs = new Map(), kept = new Map();
@@ -264,7 +272,6 @@ void main(){
     o=vec4(cloth*(1.-.34*contact),(uFringe>.5?b/.55:1.)*stay);
   }
 }`];
-    // The moving cord and its pegs share the same catenary and travelling pulse.
     const SOLID = [COMMON + `
 in vec3 p,n;in float m;uniform vec4 uAt;uniform vec3 uBend;uniform vec2 uCord;uniform float uInset;
 out vec3 vp,vn,local;flat out float kind;
@@ -331,7 +338,6 @@ void main(){
     c*=1.-olive*vec3(.44,.396,.33)*rise(.52,.38,at.x);
     c=mix(c,vec3(1.,.944,.85),.09+.4*rise(.46,.85,at.x));
   }else{
-    // The arch rises behind the title. Light grazes the stone just left of the hanger.
     vec2 stone=vec2(uv.x,mix(uv.y,.535-at.y*.447,uBox.w));
     if(uBox.w<.5)stone.x=uv.x-.22*rise(.0,.55,uv.x)*rise(1.42,.64,uv.x);
     c=texture(uStone,stone,frost).rgb;
@@ -531,7 +537,6 @@ void main(){
       n.edge = texture(1, Uint8Array.from(smooth(smooth(d)), v => clamp(v / (.043 * FINE), 0, 1) * 255), { inner: gl.R8, form: gl.RED, w: FINE, h: FINE, mips: false });
       return n;
     }
-    // Until a photograph of its kind is there a piece is cut from the outline alone.
     const blanks = {};
     function blank(kind) {
       const { cut: way, dye } = KINDS[kind], c = document.createElement('canvas'), pen = c.getContext('2d'), n = c.width = c.height = 256;
@@ -571,7 +576,6 @@ void main(){
       hang(g); g.h = g.yaw; pose(g);
     }
     const lineY = x => SAG * x * x + rope.y * (1 - x * x) * cos(3 * x);
-    // On its way to the middle a piece grows, turns to us and gets its light.
     function hang(g) {
       const d = g.d = bent(g.i - turnAt), X = d * pace, edge = g.edge = ease(0, 1, abs(d)), [end, soft] = room[X < 0 ? 0 : 1];
       g.visible = soft ? ease(end, end - soft, abs(X)) : abs(X) < end ? 1 : 0;
@@ -605,7 +609,6 @@ void main(){
     // ---- Weight. The way of the hanger alone drives the cloth. Denim is stiffer than cotton, and a cap hardly gives.
     const calmDown = g => Object.assign(g, { av: 0, a: 0, b: 0, bv: 0, hv: 0, stir: 0 });
     function swing(g, v, dt) { cloth(g, lean(v * PLACE) * gives(g), g.yaw, g.sway, garden ? .03 : .1, dt); }
-    // One picture. The line says where it stands; its way is gone in small even steps, so the weight is the same on every screen.
     function step(gap) {
       const serene = still(), quiet = serene || !awake, from = turnAt, to = line(gap, serene), times = quiet ? 1 : max(1, Math.ceil(gap / .0085)), dt = gap / times, speed = quiet ? 0 : (to - from) / gap;
       for (let n = 1; n <= times; n++) {
@@ -689,7 +692,7 @@ void main(){
         for (const side of [1, -1]) {
           if (side < 0 && g.single) continue;
           const j = side > 0 ? 0 : 1, art = detail?.key === g.key && detail.side === j ? detail.tex : worn(g, j) || worn(g, 1 - j) || blanks[g.kind]; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, art);
-          put(P.cloth, { uArea: g.net.area, uPrint: k.ink, uGrip: [k.top, k.peg || k.clips || 2], uLay: [k.size, k.top, k.drop, g.flat], uPeg: [g.hx, g.hy, g.hz, g.scale], uYaw: g.yaw, uForm: [side, k.thick * k.size, k.loft * k.size], uTone: [dim, 1150, 1 - (1 - g.fade) * g.visible, worn(g, j) ? g.plain : 1], uBare: !g.plain && g.bare || KINDS[g.kind].dye, uFringe: fringe ? 1 : 0 }); draw(cast_ ? M.shade : M.cloth);
+          put(P.cloth, { uArea: g.net.area, uPrint: k.ink, uGrip: [k.top, k.peg || k.clips || 2], uLay: [k.size, k.top, k.drop, g.flat], uPeg: [g.hx, g.hy, g.hz, g.scale], uYaw: g.yaw, uForm: [side, k.thick * k.size, k.loft * k.size], uTone: [dim, 1150, 1 - (1 - g.fade) * g.visible, worn(g, j) ? g.plain : 1], uBare: g.dye || !g.plain && g.bare || k.dye, uFringe: fringe ? 1 : 0 }); draw(cast_ ? M.shade : M.cloth);
         }
       });
     }
@@ -749,7 +752,6 @@ void main(){
       paint(); if (!still() && awake > 0) wake(); else last = 0;
     }
     const wake = (t = 0) => { awake = max(awake, t); if (!raf && ready && seen_ && !dead) raf = requestAnimationFrame(frame); };
-    // From where one piece fills its frame: the height of the eye and the width of a pixel.
     function view(kind) {
       const k = KINDS[kind], high = (k.low - k.top) * k.size, wide = k.hat ? .74 : k.clips ? .87 : garden ? (k === KINDS.baby ? .78 : .88) : k === KINDS['high-neck'] ? 1.24 : 1.19;
       const top = garden ? .118 : .082;
@@ -760,7 +762,6 @@ void main(){
       }
       return [-(k.drop + high / 2) + (garden ? .028 : .034), max((high + (garden ? .145 : .258)) / frame_.h, wide / frame_.w)];
     }
-    // The eye stands still while the pieces go by, each with its own size. The longest one says how high the rail is.
     function aim() {
       const g = items[front], kind = g.kind, base = view(garden ? 'baby' : 'high-neck')[1], [mid, unit] = view(garden ? kind : 'pants');
       F = 1.02 / max(.0001, max(1.23 / frame_.h, 1 / frame_.w)) * EYE * (phone ? 1.02 : 1); // The lens stays; the eye walks.
@@ -789,7 +790,9 @@ void main(){
       },
       wear: (i, ...a) => wear(items[i], ...a),
       free(i) { const g = items[i]; g.art.forEach(scrap); g.art = [null, null]; }, // Far away the small print is enough.
-      choose(i) { // The piece that is named beside the stage.
+      choose(i, color) {
+        const dye = dyes[color?.replace(/[^a-z]/gi, '')];
+        items[i].dye = Number.isInteger(dye) && [16, 8, 0].map(n => (dye >> n & 255) / 255);
         if (front !== i) { const old = front; front = i; if (items[old].face) api.face(old, false); } // One that was turned shows its first side again when it is left.
         near = 0; aim(); wake(.45);
       },
@@ -863,11 +866,10 @@ void main(){
     const line = buttons.flatMap(({ dataset: { piece } }) => [...select.options].map(({ value: pattern }) => ({ kind: piece, pattern, key: piece + '/' + pattern, views: views(piece, pattern) }))).filter(p => p.views.length);
     const shot = () => stage.querySelector('img'), now = () => shot().dataset;
     const canvas = document.createElement('canvas'); canvas.className = 'collection-live'; canvas.setAttribute('aria-hidden', 'true');
-    const end = new AbortController(), on = (el, type, then) => el.addEventListener(type, then, { signal: end.signal, passive: true }), watchers = [], pause = ms => new Promise(go => { setTimeout(go, ms); });
+    const end = new AbortController(), on = (el, type, then) => el.addEventListener(type, then, { signal: end.signal, passive: true }), watchers = [];
     let was = {}, shown = false, met = false, inside = false, late = 0;
     section.prepend(canvas);
 
-    // ---- The line. A hand holds it one to one. Let go, it glides on to the next piece, a hard flick to the one after it.
     const n = line.length, track = document.createElement('div');
     let at = 0, shownAt = 0, speed = 0, lifted = 0, goal = 0, soft = 0, idle = 0, hand = null, run = 0, pace = 150, named = 0, leads = false, moved = false, refit = false, busy = false, drawn = false, reach = 1;
     track.className = 'collection-track'; track.style.webkitTapHighlightColor = '#0000'; track.tabIndex = -1; track.setAttribute('aria-hidden', 'true');
@@ -885,7 +887,6 @@ void main(){
       if (hand) at = hand.to;
       else if (quiet) { at = goal; speed = run = 0; }
       else {
-        // The picture in which the finger was lifted already has its last way in it.
         const most = max(abs(goal - at) > 2 ? .3 : .195, abs(at - before));
         if (lifted) { dt = clamp((performance.now() - lifted) / 1000, .001, dt); lifted = 0; }
         // It is drawn from at most three places ahead, so a long way runs evenly, in about a second.
@@ -896,14 +897,13 @@ void main(){
         if (abs(goal - at) < .0015 && abs(speed) < .03) { at = goal; speed = soft = run = 0; }
       }
       if (!moving()) { if (busy) rest(); } else if (!hand) api.wake(.1);
-      // The name follows the piece that is nearest to the middle. Chosen by its name, the piece comes to the name.
       const near = round(at);
       if (leads) leads = at !== goal && !(hand && (hand.side || performance.now() - hand.t > 350)); // Whoever catches it on the way chooses with the hand.
       if (!leads && wrap(near) !== named) pick(wrap(near));
       return shownAt = at;
     }
     const choose = i => { const { kind, pattern } = line[i]; select.value = pattern; buttons.find(b => b.dataset.piece === kind).click(); };
-    function pick(i) { const held = document.activeElement === flip; choose(i); if (held && flip.hidden) buttons.find(b => b.dataset.piece === line[i].kind).focus({ preventScroll: true }); seen.takeRecords(); follow(true); }
+    function pick(i) { choose(i); seen.takeRecords(); follow(true); }
 
     const api = window.scWardrobe(canvas, { garden, pieces: line.map(p => ({ kind: p.kind, key: p.key, single: p.views.length === 1 })), line: move, still: () => calm.matches, covered: () => section.classList.contains('is-photo'), onLost: plain, onPaint: check, onReady() { shown = true; follow(); watch(); } });
     if (!api) { canvas.remove(); return; }
@@ -916,7 +916,6 @@ void main(){
       end.abort(); cancelAnimationFrame(resize); shown = false; clearTimeout(late); clearTimeout(idle); hand = null; watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo', 'is-changing'); shot().style.translate = ''; canvas.remove(); track.remove(); delete section.wardrobe; api?.destroy(); parts.forEach(part => { part.style.minHeight = ''; });
     }
     const side = (piece, pattern, view) => Number(views(piece, pattern)[1]?.view === view);
-    // Only the entrance fades. A photo stays opaque until its garment is facing us.
     let returning = false;
     function photo() {
       returning = true;
@@ -925,9 +924,8 @@ void main(){
     }
     function frame() { const model = now().view === 'model'; section.classList.toggle('is-photo', model); shot().style.translate = model && at !== goal ? off(named) * pace + 'px' : ''; }
     function real() { const { piece, pattern, view } = now(), g = api.front; return g.key === `${piece}/${pattern}` && g.stands && g.sides[side(piece, pattern, view)] && (g.aligned || !returning && !stage.classList.contains('is-enlarged')); }
-    // A print that does not come leaves plain cloth on the line, and after a while the button no longer waits for it.
-    let missed = '', clear = false;
-    const right = () => now().view === 'model' || missed === shot().src || real();
+    let missed = false, clear = false;
+    const right = () => now().view === 'model' || missed || shot().complete && !shot().naturalWidth || real();
     function check(going) {
       if (!shown) return;
       if (going !== undefined && going !== clear) inner.style.setProperty('--glass', (clear = going) ? 'none' : ''); // See the wall in the shader.
@@ -935,12 +933,11 @@ void main(){
       if (calmly() || navigator.connection?.saveData) return watch();
       const ready = right(), live = section.classList.contains('is-live');
       if (ready) { clearTimeout(late); late = 0; returning = false; section.classList.add('is-live'); }
-      else if (live && !moving()) late ||= setTimeout(() => { late = 0; if (shown && !moving() && !right()) { missed = shot().src; check(); } }, 1500);
+      else if (live) late ||= setTimeout(() => { missed = true; check(); }, 6000);
       section.classList.toggle('is-changing', leads && round(at) !== goal || live && !ready && !!offer && !offer.hidden);
       frame();
     }
     const greet = () => { if (drawn && inside && !met && was.piece) { met = true; at = goal - .9; soft = 2.7; speed = 2.43; leads = true; begin(); } };
-    // ---- The photographs. What is near, or where the line is going, comes first and whole, then a small print of all others.
     const MANY = min(innerWidth, innerHeight) < 600 ? 256 : 384, done = new Set(), failed = new Set(), asked = new Set();
     const calmly = () => calm.matches || paper.matches || waiting();
     function wanted() {
@@ -985,12 +982,14 @@ void main(){
     function follow(brought) {
       const { piece, pattern, view } = now(), here = line.findIndex(p => p.key === piece + '/' + pattern), first = !was.piece;
       const unseen = was.view === 'model' && view !== 'model';
-      was = { piece, view }; named = here;
+      if (shot() !== was.img) { clearTimeout(late); late = 0; missed = false; }
+      was = { piece, view, img: shot() }; named = here;
       if (!brought && (first || here !== wrap(goal) || moving())) {
         hand = null; glide(round(at + off(here)));
         leads = met && drawn;
       }
-      api.choose(here);
+      const p = offer?.product;
+      api.choose(here, (p?.last || p?.variants.find(v => v.open) || p?.variants[0])?.picks.Color);
       for (const el of [...section.querySelector('.collection-info').children, flip]) { const words = el.hidden + el.textContent; if (words !== told.get(el) && !first && !calm.matches) el.animate?.({ opacity: [.5, 1] }, 160); told.set(el, words); } // Words that stay the same do not blink.
       api.face(here, view !== 'model' && !!side(piece, pattern, view), unseen); close();
       check();
@@ -1001,6 +1000,7 @@ void main(){
       if (!real()) photo();
       api.near((/always|love/.test(pattern) && (view === 'back' || piece === 'toddler') && k.medal) || k[view] || k.zoom, shot(), side(piece, pattern, view));
     }
+    stage.addEventListener('error', () => check(), { capture: true, signal: end.signal });
     stage.addEventListener('load', close, { capture: true, signal: end.signal });
     const seen = new MutationObserver(list => {
       const photo = list.some(m => [...m.addedNodes].some(n => n.tagName === 'IMG'));
@@ -1067,7 +1067,6 @@ void main(){
     on(document, 'visibilitychange', watch); on(calm, 'change', watch); on(paper, 'change', watch);
     if (navigator.connection?.addEventListener) on(navigator.connection, 'change', watch);
     watch();
-    // The hand on the line. A finger that goes up or down scrolls the page, and the line goes on.
     let over = null, trail = [];
     on(stage, 'click', () => {
       if (!section.classList.contains('is-live') || !stage.classList.contains('is-enlarged')) return;
@@ -1145,12 +1144,11 @@ void main(){
       const r = track.getBoundingClientRect(), near = round(at), i = stage.classList.contains('is-enlarged') ? near : near + round((e.clientX - r.left - r.width / 2) / pace);
       if (i !== near) choose(wrap(i)); else if (!flip.hidden) flip.click(); else api.push(22);
     });
-    // Nobody buys what he does not see: until the named piece is the nearest, the button does nothing.
     offer?.addEventListener('click', e => { if (section.classList.contains('is-changing')) { e.preventDefault(); e.stopPropagation(); } }, { capture: true, signal: end.signal });
     section.wardrobe = api;
   }
   if (navigator.connection?.saveData) return;
-  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=9' });
+  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=10' });
   if (catalog) new IntersectionObserver(l => catalog.classList.toggle('is-near', l.at(-1).isIntersecting), { rootMargin: '1500px' }).observe(catalog);
   sheet.onload = () => sheet.sheet.cssRules.length && document.querySelectorAll('.store-page .collection').forEach((section, i) => setTimeout(() => { // Without its styles a canvas would push the page apart.
     const pending = new AbortController();
