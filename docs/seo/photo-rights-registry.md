@@ -554,3 +554,17 @@ The pictures in `media/prayer/` (the cave, the one who prays seen from behind, i
 ### Clothing line and alcove study (2026-12-29)
 
 OpenAI ImageGen made the empty limestone wall in `media/store/garden/stone.webp` and the empty evening recess in `media/store/room/alcove.webp` for this store study at the owner's request. Both are imagined settings. Neither depicts a specific house, person or product. The clothing, prints and photographs of models come from the existing collection files.
+
+### Windows of the library on the homepage (2027-01-01)
+
+`media/library/` holds cuts of pictures that this site already shows. Nothing else was changed in them. The rights are those of the originals: website display only, as the owner reported them, no visible credit. Source: the entries of each original above.
+
+| Cut | Original | What it shows |
+| --- | --- | --- |
+| window-life.webp | media/saints/olm-charbel-july.webp | Saint Charbel, the portrait of the Order |
+| window-tomb.webp | media/tour/annaya-tomb-icon.webp | his tomb at Annaya |
+| window-prayer.webp | media/annaya/charbel-oil-lamp-hermitage.webp | the oil lamp in the hermitage |
+| window-places.webp, window-places-wide.webp | media/tour/annaya-night-aerial.webp | the church of Saint Charbel at Annaya at night |
+| window-story.webp, window-story-wide.webp | media/tour/annaya-hermitage-view.webp | the view to the coast near the hermitage; no caption names the building |
+
+The light that moves in the windows is drawn by the page. It is not part of the pictures.

@@ -271,8 +271,8 @@
       "kind": "audio",
       "path": "media/storybook-magdalene/en/page-01.mp3",
       "mime": "audio/mpeg",
-      "bytes": 325060,
-      "sha256": "038d8e86643de1ed85f7cc48b868ea72b8bbe9c15c409d4c0f481c4f633735cd",
+      "bytes": 399592,
+      "sha256": "265dfe299b64b208487b23d66829e4a990bba396e37f7a7e437752f2d56bcba0",
       "access": "public",
       "durationMs": 29283
     },
@@ -313,8 +313,8 @@
       "kind": "audio",
       "path": "media/storybook-magdalene/en/page-03.mp3",
       "mime": "audio/mpeg",
-      "bytes": 287473,
-      "sha256": "2aa94f761aef7b2bd7b61e28efd84dd51f70b185a4768af2c413eff77e40dad9",
+      "bytes": 378391,
+      "sha256": "612559884fa1b0c318869f96f5d69582d0e854a010f2e59cea893fcec63baaa0",
       "access": "public",
       "durationMs": 31556
     },
@@ -334,8 +334,8 @@
       "kind": "audio",
       "path": "media/storybook-magdalene/en/page-04.mp3",
       "mime": "audio/mpeg",
-      "bytes": 309245,
-      "sha256": "bbf83bc90e5376394c01f24132e3332c459356bac0aa0b6b2f4a6a09113b6765",
+      "bytes": 403538,
+      "sha256": "c95aab482800da0866c902fcdd708b8b63088d623176320e7ef4505229b90f55",
       "access": "public",
       "durationMs": 33228
     },
@@ -355,8 +355,8 @@
       "kind": "audio",
       "path": "media/storybook-magdalene/en/page-05.mp3",
       "mime": "audio/mpeg",
-      "bytes": 353381,
-      "sha256": "684a130afa046ca7ac3dc98a7c93dcf626ab1224c9d7487b64d4b27e20fc0568",
+      "bytes": 443360,
+      "sha256": "b17e5030a7c30fa046d99e0385546a5d81c90e13f67fae0f0f19f5cf8c5dc194",
       "access": "public",
       "durationMs": 35918
     },
@@ -376,8 +376,8 @@
       "kind": "audio",
       "path": "media/storybook-magdalene/en/page-06.mp3",
       "mime": "audio/mpeg",
-      "bytes": 347260,
-      "sha256": "ec852681bfd6430d92f61df4791087600c62dd52e0573bd2b610074b1c9aa754",
+      "bytes": 435406,
+      "sha256": "3545063588395c78549d75d06d0fe71c408755e9c35625ac1600e958916b38fd",
       "access": "public",
       "durationMs": 35631
     },
@@ -439,8 +439,8 @@
       "kind": "audio",
       "path": "media/storybook-magdalene/en/page-09.mp3",
       "mime": "audio/mpeg",
-      "bytes": 260256,
-      "sha256": "d42a2b8239f0edff888bc511b789998af6efda3cf260529fca6903e914f36622",
+      "bytes": 318272,
+      "sha256": "34d125bb0777ac6615cd19a1b8589fd9e820ad1369f73c4fbebd65991dc0ce67",
       "access": "public",
       "durationMs": 23798
     },
@@ -460,8 +460,8 @@
       "kind": "audio",
       "path": "media/storybook-magdalene/en/page-10.mp3",
       "mime": "audio/mpeg",
-      "bytes": 388449,
-      "sha256": "692554556086295d3fb30a9448af6681e3cb49bd4380b2da21e62b92ad0e1646",
+      "bytes": 486941,
+      "sha256": "43fd602e8c7e4b1c0ece241074004cc1fb06136dc29ff1c90693e119275cf3d7",
       "access": "public",
       "durationMs": 37878
     }

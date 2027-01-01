@@ -8,10 +8,11 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from i18n.label_in_name_artifact_continuation import (
     BEFORE, CANDIDATE_SHA256, NOW, PREVIOUS_SHA256, label_in_name_preimage,
 )
+from i18n.recording_address_artifact_continuation import recording_address_preimage
 
 
 class LabelInNameContinuation(unittest.TestCase):
-    raw = (ROOT / 'storybook.js').read_bytes()
+    raw = recording_address_preimage('storybook.js', (ROOT / 'storybook.js').read_bytes())  # The later addresses of the recordings are taken back first.
 
     def test_the_one_edit_is_taken_back_exactly(self):
         self.assertEqual(hashlib.sha256(self.raw).hexdigest(), CANDIDATE_SHA256)

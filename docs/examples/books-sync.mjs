@@ -37,7 +37,8 @@ for (const b of manifest.books) {
     const dest = path.join(cache, 'media', a.path);
     const cur = await have(dest);
     if (cur && sha(cur) === a.sha256) { stats.mediaSkipped++; continue; }
-    const buf = await get(mediaBase + a.path);        // URL = media.base + asset.path, never stored in the data
+    // URL = media.base + asset.path, never stored in the data. The fingerprint behind it asks the delivery network for exactly this version.
+    const buf = await get(`${mediaBase}${a.path}?v=${a.sha256.slice(0, 8)}`);
     if (sha(buf) !== a.sha256) throw new Error(`hash mismatch ${a.path}`);
     await fs.mkdir(path.dirname(dest), { recursive: true }); await fs.writeFile(dest, buf); stats.media++;
   }

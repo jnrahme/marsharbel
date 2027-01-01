@@ -69,11 +69,10 @@
     <section class="section sc-doors" id="library" aria-labelledby="sc-doors-title">
       <h2 id="sc-doors-title">[[directory-heading]]</h2>
       <div class="home-first-links"><a class="home-hero-link home-hero-cta2" href="./mystery-meditation">[[rosary-today]]</a> <a class="home-hero-link" href="./prayer-library">[[all-prayers]]</a></div>
-      <nav class="home-hero-quick reveal" aria-label="[[quick-label]]">[[quick-links]]</nav>
       <div class="doors-grid">
       <details class="doors-card">
-        <summary class="doors-photo">
-          <img src="./media/annaya/annaya-church-dusk-entrance.webp" alt="" loading="lazy" style="object-position:center 60%">
+        <summary class="doors-window">
+          <span class="doors-view"><img src="./media/library/window-life.webp" alt="" width="480" height="864" loading="lazy" decoding="async"></span>
           <h3>[[life-door]]</h3>
         </summary>
         <ul class="doors-links">
@@ -81,16 +80,16 @@
         </ul>
       </details>
       <details class="doors-card">
-        <summary class="doors-photo">
-          <img src="./media/optimized/saint-charbel-v1.webp" alt="" loading="lazy" style="object-position:center 30%">
+        <summary class="doors-window">
+          <span class="doors-view"><img src="./media/library/window-tomb.webp" alt="" width="480" height="864" loading="lazy" decoding="async"></span>
           <h3>[[miracles-door]]</h3>
         </summary>
         <ul class="doors-links">
 [[miracles-links]]        </ul>
       </details>
       <details class="doors-card">
-        <summary class="doors-photo">
-          <img src="./gallery/charbel-rendition-01-faithful.webp" alt="" loading="lazy" style="object-position:center 18%">
+        <summary class="doors-window">
+          <span class="doors-view"><img src="./media/library/window-prayer.webp" alt="" width="480" height="864" loading="lazy" decoding="async"></span>
           <h3>[[prayer-door]]</h3>
         </summary>
         <ul class="doors-links">
@@ -98,22 +97,23 @@
         </ul>
       </details>
       <details class="doors-card">
-        <summary class="doors-photo">
-          <img src="./media/tour/annaya-night-aerial.webp" alt="" loading="lazy" style="object-position:center 45%">
+        <summary class="doors-window">
+          <span class="doors-view"><picture><source media="(min-width: 37.4em) and (max-width: 53.19em)" srcset="./media/library/window-places-wide.webp"><img src="./media/library/window-places.webp" alt="" width="480" height="864" loading="lazy" decoding="async"></picture></span>
           <h3>[[places-door]]</h3>
         </summary>
         <ul class="doors-links">
 [[places-links]]        </ul>
       </details>
       <details class="doors-card">
-        <summary class="doors-photo">
-          <img src="./media/annaya/harissa-basilica.webp" alt="" loading="lazy" style="object-position:center 62%">
+        <summary class="doors-window">
+          <span class="doors-view"><picture><source media="(max-width: 53.19em)" srcset="./media/library/window-story-wide.webp"><img src="./media/library/window-story.webp" alt="" width="480" height="864" loading="lazy" decoding="async"></picture></span>
           <h3>[[wider-door]]</h3>
         </summary>
         <ul class="doors-links">
 [[wider-links]]        </ul>
       </details>
       </div>
+      <nav class="home-hero-quick reveal" aria-label="[[quick-label]]">[[quick-links]]</nav>
     </section>
 
 <div class="home-pair">

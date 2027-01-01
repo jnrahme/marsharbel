@@ -12,33 +12,33 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-joyful-annunciation/en/page-01.mp3",
-                  "bytes": 259461,
+                  "bytes": 291332,
                   "frameSpanMs": 27600,
-                  "sha256": "f75eed5fcb732710ece7bb3844cf8aebe71c74bd18c8275c2dc52c48e1e9c55c",
+                  "sha256": "55a7e19cf9b49efb6a34a309c7424af1437725d41dc7c59081743abe1f4cfe8a",
                   "decodedMs": 27520,
                   "durationSource": "studio-receipt-7ff858aa"
                 },
                 "2": {
                   "src": "media/storybook-joyful-annunciation/en/page-02.mp3",
-                  "bytes": 452085,
+                  "bytes": 522068,
                   "frameSpanMs": 51120,
-                  "sha256": "04da3c30e21373f5671db5e02429dc7c0054be8283e8a3ccabaafac6a7d98319",
+                  "sha256": "95453a7de485e8c8b23f0fddbd2c880dfea8ee874b68e2a4fa44b6274036dcae",
                   "decodedMs": 51040,
                   "durationSource": "studio-receipt-7ff858aa"
                 },
                 "3": {
                   "src": "media/storybook-joyful-annunciation/en/page-03.mp3",
-                  "bytes": 770373,
+                  "bytes": 875228,
                   "frameSpanMs": 82320,
-                  "sha256": "862456174b2d28bee65827e32509a20568c9d379a842c8d37b566ea345f5b465",
+                  "sha256": "d6b7f0477dce07cd483ef86ec89b701ace9afed3891d9f77d8a77732a1ff53d9",
                   "decodedMs": 82240,
                   "durationSource": "studio-receipt-7ff858aa"
                 },
                 "4": {
                   "src": "media/storybook-joyful-annunciation/en/page-04.mp3",
-                  "bytes": 361605,
+                  "bytes": 424364,
                   "frameSpanMs": 40368,
-                  "sha256": "affa7d8765c5313bc4d04ee5d5f43c4b577795b7404ca7ce320ba24cefe13a38",
+                  "sha256": "e58547883bb169b4ff747a273ddaf1ba0305a909846529078b71330ac55da353",
                   "decodedMs": 40280,
                   "durationSource": "studio-receipt-7ff858aa"
                 }
@@ -2070,63 +2070,63 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-francis/en-directed/page-01.mp3",
-                  "bytes": 342477,
+                  "bytes": 376172,
                   "frameSpanMs": 28536,
-                  "sha256": "131c6498ff32c5e48fee214ec247fffc93f60a864da6be93523b3d4c79d43fed"
+                  "sha256": "614dc54741dfb0d408546cc3b68994854f92efe5e376b67f4ab30bac7b634ef5"
                 },
                 "2": {
                   "src": "media/storybook-francis/en-directed/page-02.mp3",
-                  "bytes": 388557,
+                  "bytes": 410012,
                   "frameSpanMs": 32376,
-                  "sha256": "ee530bd389f9a3e726fd7c950401118efe675f3c3dd5dd0b49dc619c987b61a9"
+                  "sha256": "8b24e7b4c2e7352fd95ab7ddf203cb57ee15b984246c7fa8c31f4685575476b5"
                 },
                 "3": {
                   "src": "media/storybook-francis/en-directed/page-03.mp3",
-                  "bytes": 326637,
+                  "bytes": 363500,
                   "frameSpanMs": 27216,
-                  "sha256": "5fee696844c9035e596f21c6139b218d0a1c9fad1377841ffa6c1b8c007d067f"
+                  "sha256": "8fb8418fb1460c2803850f44e49359f4c70b9d6289528734c3b83f0bfb3b1c83"
                 },
                 "4": {
                   "src": "media/storybook-francis/en-directed/page-04.mp3",
-                  "bytes": 300141,
+                  "bytes": 328532,
                   "frameSpanMs": 25008,
-                  "sha256": "13309b0b4ea5e4cf24f0e2c5897d058fa784c3a630b47a5910ad988a9e4368c6"
+                  "sha256": "fbd630255cb0987cd9bab42651d26528d375cae00c2c0448b1b6fa87fd7575fd"
                 },
                 "5": {
                   "src": "media/storybook-francis/en-directed/page-05.mp3",
-                  "bytes": 337293,
+                  "bytes": 367172,
                   "frameSpanMs": 28104,
-                  "sha256": "4a191409dacb7ea01d91b3f6b948a81a63dcef0e8f9d64b69164fc7dbb0c050b"
+                  "sha256": "3a0d82f87d107e35dc70f90984d9884cb86b3d6a1e34008bfd9d873b1e61792e"
                 },
                 "6": {
                   "src": "media/storybook-francis/en-directed/page-06.mp3",
-                  "bytes": 341901,
+                  "bytes": 369740,
                   "frameSpanMs": 28488,
-                  "sha256": "398fd84e7edb3b54542dbf1bc02d747c0e584ab59bdfa8ea8428553719341e7d"
+                  "sha256": "d7b22b11861a75ffea85d218cb725b0dfa172c7bad0ed3ca303a815154ab6683"
                 },
                 "7": {
                   "src": "media/storybook-francis/en-directed/page-07.mp3",
-                  "bytes": 366093,
+                  "bytes": 401324,
                   "frameSpanMs": 30504,
-                  "sha256": "50d88b78185f0622391db79aa76718815371e4eec38b589b9bb3868592fd95da"
+                  "sha256": "753fa475da9ebea3d179c5a98d713078932c6f082e0f5b57183e204294c4b513"
                 },
                 "8": {
                   "src": "media/storybook-francis/en-directed/page-08.mp3",
-                  "bytes": 353997,
+                  "bytes": 393020,
                   "frameSpanMs": 29496,
-                  "sha256": "d0d85885262c523951498f1bdc2f1bde59301894d8dc168fa7a6dbeb8a37b8ad"
+                  "sha256": "69579f9267c52b77f353d30cb7b6e145d0100648726dc57c6206cde575d6c3ac"
                 },
                 "9": {
                   "src": "media/storybook-francis/en-directed/page-09.mp3",
-                  "bytes": 355437,
+                  "bytes": 391460,
                   "frameSpanMs": 29616,
-                  "sha256": "8a7ce438b054c17f1adeaaab12b4d4cea8f41834f1471aff913e20efd5e029e8"
+                  "sha256": "7b41edbd4fe55c9a02ab1e062a662ec59459b29df60e1d4d5b6016a5476b14d9"
                 },
                 "10": {
                   "src": "media/storybook-francis/en-directed/page-10.mp3",
-                  "bytes": 658413,
+                  "bytes": 716972,
                   "frameSpanMs": 54864,
-                  "sha256": "b3c0ee6f49e084750e61af49b4458c5b2f948ba98047bf3fc4d9fa428e714fd6"
+                  "sha256": "fdc65892ddc7c84df011012d1b1475acb0b00ac39dbe7eff08476dabea3a34b0"
                 }
               }
             },
@@ -2149,33 +2149,33 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-joseph/en-directed/page-01.mp3",
-                  "bytes": 315693,
+                  "bytes": 352844,
                   "frameSpanMs": 26304,
-                  "sha256": "502f27355a07739de47fe0e204ad86419955702a3c0ed4757a666a3e338dcb7c"
+                  "sha256": "bab0aa97bce36d559a5a1d5fd989493145c8958b6799186289b843199b690e7d"
                 },
                 "2": {
                   "src": "media/storybook-joseph/en-directed/page-02.mp3",
-                  "bytes": 317997,
+                  "bytes": 354548,
                   "frameSpanMs": 26496,
-                  "sha256": "3c57e55b550deb3b303b99faaf69ed2bc86e0fcd3ee87a96b1589bb7aeca4685"
+                  "sha256": "bde36e0657a5eb1bfb0b69c6234c3f916ad9b3fc4b09ad34aeed2bb0b8a5ec3c"
                 },
                 "3": {
                   "src": "media/storybook-joseph/en-directed/page-03.mp3",
-                  "bytes": 330957,
+                  "bytes": 378812,
                   "frameSpanMs": 27576,
-                  "sha256": "9865bd9bfac8dd533ecb33945f8521edec04cee5a0d9a37c316e634ae4a83ea6"
+                  "sha256": "b31781e36ffe4e5fdc9e7fe9e10f18fa27975ee7686786ee6e0dbdd09432338f"
                 },
                 "4": {
                   "src": "media/storybook-joseph/en-directed/page-04.mp3",
-                  "bytes": 306477,
+                  "bytes": 346148,
                   "frameSpanMs": 25536,
-                  "sha256": "7a4100aa30d9f95ebdba357a9cba8951b4dea19d95c759348ffd9a8ef063acb7"
+                  "sha256": "2e4278376bd6a2d1044c7aae7448d37feac4127d2f95682358fe42c15540da7b"
                 },
                 "5": {
                   "src": "media/storybook-joseph/en-directed/page-05.mp3",
-                  "bytes": 294957,
+                  "bytes": 330284,
                   "frameSpanMs": 24576,
-                  "sha256": "2c2cffbc7fbf0ce814bbee476a730e5a01e347ff340ed6e4533e685040ce581a"
+                  "sha256": "453bd4e53cd7f93ac2c1d5a54e690d7fdf1d02dd5d022e9655e2075464beaf41"
                 },
                 "6": {
                   "src": "media/storybook-joseph/en-directed/page-06.mp3",
@@ -2185,27 +2185,27 @@
                 },
                 "7": {
                   "src": "media/storybook-joseph/en-directed/page-07.mp3",
-                  "bytes": 324621,
+                  "bytes": 349772,
                   "frameSpanMs": 27048,
-                  "sha256": "bfe69750f9f4e5f66d903214c56edd1b4933b6ac965443a513ff9bb0cfee703d"
+                  "sha256": "f0f8af2cadbfb2b463d83984e8d70f404f4300567fce22929adc8427b069cd07"
                 },
                 "8": {
                   "src": "media/storybook-joseph/en-directed/page-08.mp3",
-                  "bytes": 420237,
+                  "bytes": 471140,
                   "frameSpanMs": 35016,
-                  "sha256": "1690cab1186bf3652f96b4e90a470d03b567bc97604a2c56cd3b722dda3f817a"
+                  "sha256": "9d01ce2d7b0bb508a60eb38bbb1f52830ffe04532613f5e4c5a126f20fec6cc7"
                 },
                 "9": {
                   "src": "media/storybook-joseph/en-directed/page-09.mp3",
-                  "bytes": 401517,
+                  "bytes": 434060,
                   "frameSpanMs": 33456,
-                  "sha256": "c1fbbf9730192788cfd0b0c6715867c4898f4df42b3f602beeb92f900628da45"
+                  "sha256": "703d654e44c34668331d22b7863cc45402858ec4d821464aec97e61a017ab0d5"
                 },
                 "10": {
                   "src": "media/storybook-joseph/en-directed/page-10.mp3",
-                  "bytes": 701037,
+                  "bytes": 733484,
                   "frameSpanMs": 58416,
-                  "sha256": "e8454656442061194afe2b99cb42bc9b35e21a612226687aa0d510b71fc90df3"
+                  "sha256": "07261cd94f7400680d466f26142d6a6f0c994eeb9e895a8236ded4d446d6cbe8"
                 }
               }
             },
@@ -2234,33 +2234,33 @@
                 },
                 "2": {
                   "src": "media/storybook-anthony/en-directed/page-02.mp3",
-                  "bytes": 317997,
+                  "bytes": 352340,
                   "frameSpanMs": 26496,
-                  "sha256": "9a99972b6b7319470d8785e1659c556765c7de4fe05f221360e450e9b0230df7"
+                  "sha256": "87ac1cc9bec0b5ea0b6e2db9c6e2fe0cb03c74ec2475b16c3c6e1ddba499a600"
                 },
                 "3": {
                   "src": "media/storybook-anthony/en-directed/page-03.mp3",
-                  "bytes": 336141,
+                  "bytes": 374108,
                   "frameSpanMs": 28008,
-                  "sha256": "eb1ba03147fe99d8f05770568d9bfbfb0037f73876f31f8c42e7995f76f3a6ae"
+                  "sha256": "b9c8bd38c99b245c5d9c4f8c9dedf9a8e667e6cdccae023db987825e33368906"
                 },
                 "4": {
                   "src": "media/storybook-anthony/en-directed/page-04.mp3",
-                  "bytes": 305037,
+                  "bytes": 325724,
                   "frameSpanMs": 25416,
-                  "sha256": "3825f248d44b95770e649874f3bc6ff5864031021387be88beb5a93720e72c52"
+                  "sha256": "1d7b0e96ca926cdfa864ffe6e3e508a8b5e3eb12bad2b2debda2e03a19c420e5"
                 },
                 "5": {
                   "src": "media/storybook-anthony/en-directed/page-05.mp3",
-                  "bytes": 402381,
+                  "bytes": 450572,
                   "frameSpanMs": 33528,
-                  "sha256": "575fa560723695ea40148605675ddc8eaaad0026c42e96d1d93d2c3d5763769b"
+                  "sha256": "2932d8ddba12c430b47ff015322fb39bf98209d50da4fc731572a8822a0861a5"
                 },
                 "6": {
                   "src": "media/storybook-anthony/en-directed/page-06.mp3",
-                  "bytes": 367821,
+                  "bytes": 411692,
                   "frameSpanMs": 30648,
-                  "sha256": "096bebc96301897a9f84ba170bec49eae444cc373fc63b43dc192b7b74c55194"
+                  "sha256": "7cac2e5bfbd643aac51fbf26317c4e9dc1152d059e78112ce3e1018d7bbce91e"
                 },
                 "7": {
                   "src": "media/storybook-anthony/en-directed/page-07.mp3",
@@ -2270,21 +2270,21 @@
                 },
                 "8": {
                   "src": "media/storybook-anthony/en-directed/page-08.mp3",
-                  "bytes": 392013,
+                  "bytes": 441548,
                   "frameSpanMs": 32664,
-                  "sha256": "19e2aab7e591572150cf67bc1adb7a81544d0c9e450232c1fd81cb67217d174a"
+                  "sha256": "4a10128a746735b26e3c2543f9ae880f7cedae4958d7f072e6ad3686f93a6f6c"
                 },
                 "9": {
                   "src": "media/storybook-anthony/en-directed/page-09.mp3",
-                  "bytes": 356013,
+                  "bytes": 397124,
                   "frameSpanMs": 29664,
-                  "sha256": "e5571aa46442b361cfa4498e9342be1876876a59edc05aefa446b3e889f4b7fa"
+                  "sha256": "5a7fe423cc381d8d2816b19deef33c78ebcff2393c9341cc0d932890fc0a8a19"
                 },
                 "10": {
                   "src": "media/storybook-anthony/en-directed/page-10.mp3",
-                  "bytes": 651213,
+                  "bytes": 681260,
                   "frameSpanMs": 54264,
-                  "sha256": "57b89cc4ab099c5996c7d9a3dc7f4469d970f168c416a2353a2ff0550d1e5cec"
+                  "sha256": "96dcd708905b35773aab8aae6406504a7743c80cda92a67edf3a2d93914963ff"
                 }
               }
             },
@@ -2307,21 +2307,21 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-therese/en-directed-v2/page-01.mp3",
-                  "bytes": 251757,
+                  "bytes": 295532,
                   "frameSpanMs": 20976,
-                  "sha256": "c845d0d69bde6c632f0f87e2eb5c65897b115a8020f69e8aac3a165d1faa1fdb"
+                  "sha256": "344e664d8d0d02c7e6a81ccd4704352c6e0a26f05966f5412a248f1244792c32"
                 },
                 "2": {
                   "src": "media/storybook-therese/en-directed-v2/page-02.mp3",
-                  "bytes": 393741,
+                  "bytes": 416492,
                   "frameSpanMs": 32808,
-                  "sha256": "c6eeeb3a5728837420c11aefacc3c6b07cff96224bab473aba0e55f5feb2d40d"
+                  "sha256": "1c9f87c416e1be8f6576aafc7cea55e0ebe68a8cca05a8d72fb5d7062e218743"
                 },
                 "3": {
                   "src": "media/storybook-therese/en-directed-v2/page-03.mp3",
-                  "bytes": 404973,
+                  "bytes": 439532,
                   "frameSpanMs": 33744,
-                  "sha256": "d0139f9365946c634a9de14e9c06a796a216931e47c0e22040647a52727f59d7"
+                  "sha256": "356521197c92cb0ba2ee1a33d75141cd56e2e54b5ca43c91f02a51a3d1d415c9"
                 },
                 "4": {
                   "src": "media/storybook-therese/en-directed-v2/page-04.mp3",
@@ -2331,39 +2331,39 @@
                 },
                 "5": {
                   "src": "media/storybook-therese/en-directed-v2/page-05.mp3",
-                  "bytes": 330381,
+                  "bytes": 372860,
                   "frameSpanMs": 27528,
-                  "sha256": "af0349f8c50bee76971d05ce7fd4de2422c9bd0255207efa79f4ab52e3b2df13"
+                  "sha256": "90915f925d60b82406a639933f861c8097f36b03c1d7677c7270d1e95631458e"
                 },
                 "6": {
                   "src": "media/storybook-therese/en-directed-v2/page-06.mp3",
-                  "bytes": 410157,
+                  "bytes": 468284,
                   "frameSpanMs": 34176,
-                  "sha256": "f687c0b4f4c2d489744c633c057188ef46e8b7b3defc2912208e50a9aee8e6fe"
+                  "sha256": "12971c271dc07b07abbcc3dd7f0cbe15626437e8c3b0c0b41ed0271110a2c7ad"
                 },
                 "7": {
                   "src": "media/storybook-therese/en-directed-v2/page-07.mp3",
-                  "bytes": 381357,
+                  "bytes": 407972,
                   "frameSpanMs": 31776,
-                  "sha256": "bd2ad385c3397707dc5e6354847523980989f7addc1d9760456ac012e5fc316d"
+                  "sha256": "46b3abf4a4286056a31431318725d5b23a02c0fe9b57dbe90c2110d7359c37f5"
                 },
                 "8": {
                   "src": "media/storybook-therese/en-directed-v2/page-08.mp3",
-                  "bytes": 316557,
+                  "bytes": 347132,
                   "frameSpanMs": 26376,
-                  "sha256": "3325ab603434aa0d8b4df13c46211f972f969adcfac37380e4af4a8b7a3aa0fa"
+                  "sha256": "998fe5f08e6f05160ef6bc75bea95524980ae3bef8d9bd91705b7d060739869a"
                 },
                 "9": {
                   "src": "media/storybook-therese/en-directed-v2/page-09.mp3",
-                  "bytes": 392877,
+                  "bytes": 456716,
                   "frameSpanMs": 32736,
-                  "sha256": "fcd5af01e4c4f0d34cfe61884a4685fb589d418472c162e39d183f5cb83fdab8"
+                  "sha256": "05ff76becc4b2e7a3cd9f4ec1dfeb3742a6a00853f92fc81d7125dfb05796e50"
                 },
                 "10": {
                   "src": "media/storybook-therese/en-directed-v2/page-10.mp3",
-                  "bytes": 594477,
+                  "bytes": 640940,
                   "frameSpanMs": 49536,
-                  "sha256": "77915f59e2835791204cc21c412d9a29a60c8b45795481ebee7f6989d85a9c78"
+                  "sha256": "9f2b07d366e69a5dc824a734ae4dc78e3d3e1e6c152866a15d16bc59cb426187"
                 }
               }
             },
@@ -2386,63 +2386,63 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-massabki/en/page-01.mp3",
-                  "bytes": 229317,
+                  "bytes": 283028,
                   "frameSpanMs": 33144,
-                  "sha256": "50046de131a21ca2092e9d81863cdbb135c1cf718e47b177cb816b7f2fbdcc56"
+                  "sha256": "fa52f23f59dc711180135d373ac70fd12bbe29a9b3e1b2871feadc805289937e"
                 },
                 "2": {
                   "src": "media/storybook-massabki/en/page-02.mp3",
-                  "bytes": 236733,
+                  "bytes": 294572,
                   "frameSpanMs": 33672,
-                  "sha256": "c4d1ddc7564e7d5e21f52c7066024605f16634c4f59cd5256069da8ba897e2cb"
+                  "sha256": "cdb511f5d87870423a9ded403c48db74e15c96a6947b804e22912848d286351a"
                 },
                 "3": {
                   "src": "media/storybook-massabki/en/page-03.mp3",
-                  "bytes": 215277,
+                  "bytes": 267116,
                   "frameSpanMs": 31824,
-                  "sha256": "696afc8996e50ee87db396dcfeda95b74f511b1dbc8037c32d07bc794bb7a6cf"
+                  "sha256": "7f55ed949f5b23a62efbe589db79ee6d2fbe7877675c31c2fd5ea49704cb0a37"
                 },
                 "4": {
                   "src": "media/storybook-massabki/en/page-04.mp3",
-                  "bytes": 221757,
+                  "bytes": 273716,
                   "frameSpanMs": 32856,
-                  "sha256": "010a56397bd0842cab9d946e4015ad322b0854f49007d42b7f85678f6b567d20"
+                  "sha256": "0de0c839eb71f6bd5b31e2f42945701d9da3d47fb55d0812386f93f4e904fc4a"
                 },
                 "5": {
                   "src": "media/storybook-massabki/en/page-05.mp3",
-                  "bytes": 236493,
+                  "bytes": 291644,
                   "frameSpanMs": 34224,
-                  "sha256": "09d30614dbaaac76085c0fd31930d75b2c7515aebb204482a10709ba2bc7e703"
+                  "sha256": "79906d89fef3bf6fef7bbf99eef90955f57126afe2e8232e30b0794c19b4d84f"
                 },
                 "6": {
                   "src": "media/storybook-massabki/en/page-06.mp3",
-                  "bytes": 252045,
+                  "bytes": 311516,
                   "frameSpanMs": 37488,
-                  "sha256": "adf0beddbd3d5ce257c628875bd144f7a42b800c9423adebc7c208c5f30b5a94"
+                  "sha256": "722fe5c53684ee2eb85c8d7eab4e477d7f226df639ed816bfe54d0b55229f708"
                 },
                 "7": {
                   "src": "media/storybook-massabki/en/page-07.mp3",
-                  "bytes": 246141,
+                  "bytes": 310004,
                   "frameSpanMs": 38064,
-                  "sha256": "52526f8e31836a02e1dbbeebbef668d2b55fb0fe615dfb7afa93035927fada44"
+                  "sha256": "855a425322176d7523b123571086c3d20efec5c648c5bc06673d80e7768b9308"
                 },
                 "8": {
                   "src": "media/storybook-massabki/en/page-08.mp3",
-                  "bytes": 254037,
+                  "bytes": 312332,
                   "frameSpanMs": 35664,
-                  "sha256": "a1f72dc444024ad280ebf392fad44c6345bf560122c49b0b2b45b5cc99302138"
+                  "sha256": "a9595dfdbd8e2aeb4a9ebc9716843d411729e3d93e7dd1839669ac3f1537337b"
                 },
                 "9": {
                   "src": "media/storybook-massabki/en/page-09.mp3",
-                  "bytes": 230925,
+                  "bytes": 286892,
                   "frameSpanMs": 33432,
-                  "sha256": "29e53a7775332f1e799025eb7f6c767d5cce6a7a3726a1acccbec073f90dd4b0"
+                  "sha256": "8841a8aa447c2e9679fb9ecd34e3da9bcee9dd08343a628e02fec6d1814d0c06"
                 },
                 "10": {
                   "src": "media/storybook-massabki/en/page-10.mp3",
-                  "bytes": 276213,
+                  "bytes": 346076,
                   "frameSpanMs": 40296,
-                  "sha256": "0feebe6e228f6feef55f203ed1844b5881c5206df23486195ba33be1248524c7"
+                  "sha256": "9edf223664e60de8f7104dce456524f8d8527435035ead6e5521d431feda8786"
                 }
               }
             },
@@ -2626,99 +2626,99 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-pio/en/page-01.mp3",
-                  "bytes": 181893,
+                  "bytes": 231788,
                   "frameSpanMs": 24768,
-                  "sha256": "3274ac4dae01849daf1e46ebc1c6082afc254e171a7a46e87c99d00ab09242c0"
+                  "sha256": "20827496b2c90205a5d1687c6a9a80f37bea45d363d1e4df00099b20d848263a"
                 },
                 "2": {
                   "src": "media/storybook-pio/en/page-02.mp3",
-                  "bytes": 155397,
+                  "bytes": 196124,
                   "frameSpanMs": 20832,
-                  "sha256": "bfef34e0333974e22b9f6f24a7e1068b4578c542ff058b35bd8546782a3302ee"
+                  "sha256": "3b74c1d910ffadb39a968cd474902ec08691263b15fb71812445c0bebfea2b81"
                 },
                 "3": {
                   "src": "media/storybook-pio/en/page-03.mp3",
-                  "bytes": 193101,
+                  "bytes": 244724,
                   "frameSpanMs": 26376,
-                  "sha256": "75e03b8335006f6279eb0e282f7b3324442e87d4d911c8e652ca423383796f3d"
+                  "sha256": "cca5a605025fd5bdb99896a26537f12c676f4f8ad076eb03763eff7d8ca70b83"
                 },
                 "4": {
                   "src": "media/storybook-pio/en/page-04.mp3",
-                  "bytes": 182589,
+                  "bytes": 234332,
                   "frameSpanMs": 26064,
-                  "sha256": "caa4d6412ad86a3e1c92d240bea9a1609798504fcf0435f8ea87d4c121839c57"
+                  "sha256": "c31def5ad39cb138c94f9aec656ca9e8ed5e4e13db076e9008998e37de462391"
                 },
                 "5": {
                   "src": "media/storybook-pio/en/page-05.mp3",
-                  "bytes": 192933,
+                  "bytes": 244988,
                   "frameSpanMs": 26856,
-                  "sha256": "f7ac6776319f42d0cc173fc766a0770f9ace0d219a68e95e3b27e392a6769195"
+                  "sha256": "8203d048184da7c9e0519a02b3290f89da1a64a5ae92412b6067d58b2f6c8fb7"
                 },
                 "6": {
                   "src": "media/storybook-pio/en/page-06.mp3",
-                  "bytes": 204789,
+                  "bytes": 259460,
                   "frameSpanMs": 28152,
-                  "sha256": "aba8122b686291b69bba9be19095a79a214d95ae2441e7532fdd1891e908fd39"
+                  "sha256": "bb5e86939786341fe473250e63731fa36754ca35fa66c3a08da24a2f2599f2b3"
                 },
                 "7": {
                   "src": "media/storybook-pio/en/page-07.mp3",
-                  "bytes": 200445,
+                  "bytes": 255692,
                   "frameSpanMs": 27312,
-                  "sha256": "ba1b4eb4460f3aebfb60e82d8502942ef5d08a7b1a66307f54fc3658376ec5d5"
+                  "sha256": "e29caa3303d36235f43f22b6a734d5c20dd528a5eb909d2bfa00e7cb687d1cc2"
                 },
                 "8": {
                   "src": "media/storybook-pio/en/page-08.mp3",
-                  "bytes": 209949,
+                  "bytes": 266180,
                   "frameSpanMs": 29016,
-                  "sha256": "065936ba3f7c34c322f119a58ba0879a9dccd176a40c628b047f145b588a9477"
+                  "sha256": "1c6d6b1c63a8224e1e6203f9ae3b8143f9543e81591133eb280b6559e51aeaf9"
                 },
                 "9": {
                   "src": "media/storybook-pio/en/page-09.mp3",
-                  "bytes": 186933,
+                  "bytes": 238676,
                   "frameSpanMs": 26040,
-                  "sha256": "7320d694778cd42ae0f160c910172957478c6ee55856b5953427c9baba388333"
+                  "sha256": "838a1c5b5079594d40913946c70f953b0a69d889f62fe93ae0b7c14c0853597e"
                 },
                 "10": {
                   "src": "media/storybook-pio/en/page-10.mp3",
-                  "bytes": 275997,
+                  "bytes": 349700,
                   "frameSpanMs": 37248,
-                  "sha256": "bce4056a0ad68759ff41be57ac0ca31a68ebe139cc5a66f362b8c424eaadc91a"
+                  "sha256": "7da44d31fa62b61c32fc49049ab2472689cb6f9e028e9ca91bc3f854af17a92d"
                 },
                 "11": {
                   "src": "media/storybook-pio/en/page-11.mp3",
-                  "bytes": 209781,
+                  "bytes": 265076,
                   "frameSpanMs": 28464,
-                  "sha256": "0c626733065276feec3c470a9fda0429d0aa8aaa8c1f9b1041e8642ca0497636"
+                  "sha256": "10b5264fa0b174961208922b3e7206f910bf1284717c144eb0dab18e11bd2baf"
                 },
                 "12": {
                   "src": "media/storybook-pio/en/page-12.mp3",
-                  "bytes": 287589,
+                  "bytes": 366716,
                   "frameSpanMs": 39240,
-                  "sha256": "85cdcc7333834765aa41ff08aa88b3ce4b71be6ff6d45d2fb33f082e2998252d"
+                  "sha256": "a54157c9bea4651cc9f2bd69a70c4d40acee54021ec2ce7af8f686b2a5a87074"
                 },
                 "13": {
                   "src": "media/storybook-pio/en/page-13.mp3",
-                  "bytes": 212949,
+                  "bytes": 273740,
                   "frameSpanMs": 30240,
-                  "sha256": "dee9a1163e4d240278482b9462c853ed6de4d13d58a28cda4df5d5daabfb2e3f"
+                  "sha256": "d76e46b5d211728c9e9fab59d60c0f488a9ce32c026ffdde9e8fbfd7896fe8a1"
                 },
                 "14": {
                   "src": "media/storybook-pio/en/page-14.mp3",
-                  "bytes": 141861,
+                  "bytes": 182396,
                   "frameSpanMs": 19416,
-                  "sha256": "5ce1e1c37b9afc1e2ec466cac83ccd68dac155e6f98df5fc04b62a774b9bf803"
+                  "sha256": "5802127dc84ef7abc985d1b4788f4fc46f6e8080875b64f9149520534be42211"
                 },
                 "15": {
                   "src": "media/storybook-pio/en/page-15.mp3",
-                  "bytes": 185181,
+                  "bytes": 234068,
                   "frameSpanMs": 24960,
-                  "sha256": "6b9853c00a5d865c2c2f3ebc3c3755aaa49094175955f7419af07a4821e628b6"
+                  "sha256": "33979307d1b51db87f907c599e1f712cbcc303b7d4d90d4fa676263bcfe23560"
                 },
                 "16": {
                   "src": "media/storybook-pio/en/page-16.mp3",
-                  "bytes": 245949,
+                  "bytes": 316124,
                   "frameSpanMs": 35472,
-                  "sha256": "64b2e8cd22f8ee2108f1f1234b175c7cff3a7c3534e73958ff19a4ff64b5cce1"
+                  "sha256": "b2ff51801f9a206fed6bfc6e51aa4e7d101f88dcda439f122de95b41d65d429d"
                 }
               }
             },
@@ -2741,69 +2741,69 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-jpii/en/page-01.mp3",
-                  "bytes": 177213,
+                  "bytes": 220436,
                   "frameSpanMs": 24096,
-                  "sha256": "371354d4833b6aa52ef17e2ddfac1ebb86217f748bf3af60ba71ba70a5309601"
+                  "sha256": "b7b3bbce183f27f9d8138a5d5445519fd4568a00df322eef5b9f4e9c04ba78fd"
                 },
                 "2": {
                   "src": "media/storybook-jpii/en/page-02.mp3",
-                  "bytes": 246717,
+                  "bytes": 311348,
                   "frameSpanMs": 35424,
-                  "sha256": "e5b7e8f23a013efacb3391f3fd74bcbea5f2ad6ab5a600b3f964945bcd5424ed"
+                  "sha256": "b77cc3b61f7cff91efcefc49c04b02130ee0fd08c5d22f001ba301fcc8bbe903"
                 },
                 "3": {
                   "src": "media/storybook-jpii/en/page-03.mp3",
-                  "bytes": 261405,
+                  "bytes": 323828,
                   "frameSpanMs": 36312,
-                  "sha256": "92eb7684524248d6958ad5391ab52ed4719f3fffecde2d2c5c54b948b6eb1e97"
+                  "sha256": "e52d1dda3ed59f0eba440df13e5b69ef03dedb9373cb0f66d7785bc7a8b4318f"
                 },
                 "4": {
                   "src": "media/storybook-jpii/en/page-04.mp3",
-                  "bytes": 175917,
+                  "bytes": 220076,
                   "frameSpanMs": 25224,
-                  "sha256": "441602ad881837d6a9d2c7b25bcca3f05322414fbc4f82a7d5eac47a9ef42cf8"
+                  "sha256": "ae4f95f5751ac99501f50d8922b438220d4464d0007295cfa307879747f8f502"
                 },
                 "5": {
                   "src": "media/storybook-jpii/en/page-05.mp3",
-                  "bytes": 289533,
+                  "bytes": 362468,
                   "frameSpanMs": 40584,
-                  "sha256": "0aea8b6ef32c922b3542b6866fa92815e0dfa7dd8ece9daa0abb3c5c116b942b"
+                  "sha256": "041054da4b6bdfb8b69df78e36e2d6f847ec34ea012c4493b63611dde02f043f"
                 },
                 "6": {
                   "src": "media/storybook-jpii/en/page-06.mp3",
-                  "bytes": 218613,
+                  "bytes": 276452,
                   "frameSpanMs": 29976,
-                  "sha256": "9e2d3604c4971e9f10c927a86ef38d05469e870cd71a39d0e980013dc2aa693e"
+                  "sha256": "7cc86d2eb7be9f016b59b606ba7e00878d542ee67b07901b548bed904c44ebfd"
                 },
                 "7": {
                   "src": "media/storybook-jpii/en/page-07.mp3",
-                  "bytes": 242085,
+                  "bytes": 304820,
                   "frameSpanMs": 34440,
-                  "sha256": "5e6228e76bdcaf6beeefedb38fe8bd401d4a3efbcea422293c0d0ea14093c8e5"
+                  "sha256": "a9aa115b73d420a922fc7df169f9c87f9faa4f32807e2c75cefcabce777f7b25"
                 },
                 "8": {
                   "src": "media/storybook-jpii/en/page-08.mp3",
-                  "bytes": 234717,
+                  "bytes": 298220,
                   "frameSpanMs": 32472,
-                  "sha256": "5f1ea0fed1bf2628892602fb46505c16dce805e7e3532c8abf6623f5fbbc88ea"
+                  "sha256": "72b090b6c4b8e6c25970da29cc4dd84b85a00d2b0e3163139659e8713cce95e5"
                 },
                 "9": {
                   "src": "media/storybook-jpii/en/page-09.mp3",
-                  "bytes": 250557,
+                  "bytes": 313820,
                   "frameSpanMs": 35592,
-                  "sha256": "9b4f9650b489af27f98a0de6d4094fb3cb60dac2682babeccb4c5b6bc7b8552e"
+                  "sha256": "91400ec6cde930b6ad09f9616cb88b8e7df1ba9a686316b6260cd270d6f05e1d"
                 },
                 "10": {
                   "src": "media/storybook-jpii/en/page-10.mp3",
-                  "bytes": 197613,
+                  "bytes": 249116,
                   "frameSpanMs": 28512,
-                  "sha256": "c75323dab20350459c1d4c11ad38425e516a4cc498f4c5e6a441d58ef5248b54"
+                  "sha256": "938f826e542415bd738235593a802f63818596c892205fb82a7f4ca9daacd46e"
                 },
                 "11": {
                   "src": "media/storybook-jpii/en/page-11.mp3",
-                  "bytes": 236349,
+                  "bytes": 291284,
                   "frameSpanMs": 33336,
-                  "sha256": "87845ad7b3ac2e900abd9ccfce252f763e5dfd13bd2aa9e4d841a41cd8202c5b"
+                  "sha256": "602ae13d85890fa5fa2812375efda1080863c70419fa922bdbec4dd2f2e348e6"
                 }
               }
             },
@@ -2826,63 +2826,63 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-hardini/en/page-01.mp3",
-                  "bytes": 372333,
+                  "bytes": 515588,
                   "frameSpanMs": 50112,
-                  "sha256": "2bf8d96a8c62b6135d0df20e2b210a4d8c89407c0a2ed3306f31af31f13df23a"
+                  "sha256": "82eccef6570e6c1d1af7c2e0fa7b77b49a6114df1694889171526143ed4fdfa0"
                 },
                 "2": {
                   "src": "media/storybook-hardini/en/page-02.mp3",
-                  "bytes": 373029,
+                  "bytes": 499556,
                   "frameSpanMs": 49488,
-                  "sha256": "2419e2ec99d33259c5c77815a087420b1ead8a9a15c23d6c34574d249b102d44"
+                  "sha256": "a1e0947965669a750c1ef7d6fe2203dc188393d8bab8e13ef17719c6c52716f9"
                 },
                 "3": {
                   "src": "media/storybook-hardini/en/page-03.mp3",
-                  "bytes": 379005,
+                  "bytes": 519860,
                   "frameSpanMs": 51048,
-                  "sha256": "e8fb335a0e6853f57a67ea279cfe036b149a2dd35b237a29bb5d9fda88a9b6b9"
+                  "sha256": "aa45aa799273d48b9ab8a02ac8f64f5f1301ff6c697c4dec9cc6473d68b71886"
                 },
                 "4": {
                   "src": "media/storybook-hardini/en/page-04.mp3",
-                  "bytes": 379053,
+                  "bytes": 515972,
                   "frameSpanMs": 48552,
-                  "sha256": "ef08922cb208bb46818e53b263d199baf430993c707b139e3b46d81622dc1f89"
+                  "sha256": "4bca33a4c3035d4787ff2517fab0462cf7752e63a63b79b0496a338346ff68a2"
                 },
                 "5": {
                   "src": "media/storybook-hardini/en/page-05.mp3",
-                  "bytes": 334845,
+                  "bytes": 467444,
                   "frameSpanMs": 45888,
-                  "sha256": "01f66c519f4cdf8bb570e34c612a586ba108f09586e2c696b84858a283e8cc4c"
+                  "sha256": "ab9a5e1ee18cd3cb79421682cb24f6347541cfc7770135b55f13a87dbed3e84f"
                 },
                 "6": {
                   "src": "media/storybook-hardini/en/page-06.mp3",
-                  "bytes": 368949,
+                  "bytes": 511316,
                   "frameSpanMs": 49560,
-                  "sha256": "d4c6b7483d54249c972cd7e9dca9ae0dfad9294761b220604297687430919328"
+                  "sha256": "14f65dd72b57a53d1a712f8ca5c2b9a081336cd4fb56fe6b581849b3b02c9260"
                 },
                 "7": {
                   "src": "media/storybook-hardini/en/page-07.mp3",
-                  "bytes": 352845,
+                  "bytes": 486476,
                   "frameSpanMs": 47040,
-                  "sha256": "39e00abe96ccdb15890476ee9fb715e85ad771a6885a7cb0fd40abb7784560b2"
+                  "sha256": "ad607fb43372224503fa4a1fc78f2ee42e82cfa26ff6db44fa5417d13cd41dc9"
                 },
                 "8": {
                   "src": "media/storybook-hardini/en/page-08.mp3",
-                  "bytes": 391317,
+                  "bytes": 525932,
                   "frameSpanMs": 50400,
-                  "sha256": "95446ac273e1e20ce1d1b34b70de6ddc5c4e7fac39b23fa8cbe51863c0b72415"
+                  "sha256": "0a4ac567693bfcf84480827fa679694f3e8064685a3a4eaa3aed1f6c2eabf9e7"
                 },
                 "9": {
                   "src": "media/storybook-hardini/en/page-09.mp3",
-                  "bytes": 425157,
+                  "bytes": 586460,
                   "frameSpanMs": 55200,
-                  "sha256": "5a2267a7cfe73f5a5d2d0499049029655341e915ab66e24e5f41925cdba791de"
+                  "sha256": "5f52d77b951de8a62b84738f8b1e54a6ee4dceeb6fed6e082956abd4e0c2e984"
                 },
                 "10": {
                   "src": "media/storybook-hardini/en/page-10.mp3",
-                  "bytes": 568221,
+                  "bytes": 772436,
                   "frameSpanMs": 74448,
-                  "sha256": "a28cf8c75b1990f4487c46fe704121f138b4f90c6fd717f0963183a18df61c46"
+                  "sha256": "6eab96dfcf56d3f5c4432f3636f7cf50630be9f725b3b4c0c065e68468a4eb96"
                 }
               }
             },
@@ -2905,63 +2905,63 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-augustine/en/page-01.mp3",
-                  "bytes": 378189,
+                  "bytes": 277028,
                   "frameSpanMs": 31512,
-                  "sha256": "9529bbb5332b46c9915dc07827c4800d6ec97d550d79fbe7e39edb5b4a42d365"
+                  "sha256": "33691176624dc131cbdc706f5d88b2a077eafed6bd5770b828b4c65e96b16bbc"
                 },
                 "2": {
                   "src": "media/storybook-augustine/en/page-02.mp3",
-                  "bytes": 360621,
+                  "bytes": 260084,
                   "frameSpanMs": 30048,
-                  "sha256": "72e3ae792168b87959177c68f51ef7673442176fb748c5d3bd66f098c48c038c"
+                  "sha256": "88e0827da8ad8bfe1306ff43409fce35c9855fbef550d233abfca848bb83cfe3"
                 },
                 "3": {
                   "src": "media/storybook-augustine/en/page-03.mp3",
-                  "bytes": 323181,
+                  "bytes": 235340,
                   "frameSpanMs": 26928,
-                  "sha256": "91e2bb9173da1b5bc1948a2f0670a08d96f701db391c9944a96dd039a5c02942"
+                  "sha256": "7f118c36a60457f3aee9a06176a7d4e4ac190422509693ad98fcc2181b599355"
                 },
                 "4": {
                   "src": "media/storybook-augustine/en/page-04.mp3",
-                  "bytes": 316557,
+                  "bytes": 235796,
                   "frameSpanMs": 26376,
-                  "sha256": "e3d8a4a1be6a94ec2e55604845d1b64ee74945a61974a3203579be710b992305"
+                  "sha256": "ea26ad7ab2ea1ad3b0fda46e7449206dea11923237a00aa709eef57d7c3cd4ee"
                 },
                 "5": {
                   "src": "media/storybook-augustine/en/page-05.mp3",
-                  "bytes": 381069,
+                  "bytes": 268940,
                   "frameSpanMs": 31752,
-                  "sha256": "e41881148de618a7e2aa96e19f9b3dfd9d801b4d6a6f6bec1ded771d2adc88ac"
+                  "sha256": "f40feef4415fc35b5d3e2b4899db09ba1609a22b5c06fc250c13638d9971a50f"
                 },
                 "6": {
                   "src": "media/storybook-augustine/en/page-06.mp3",
-                  "bytes": 325773,
+                  "bytes": 235100,
                   "frameSpanMs": 27144,
-                  "sha256": "76021af2a3295d4ddae66d5476c7a705ebdd75ddf4ded1989b446de0cb63bfc4"
+                  "sha256": "296c0ed71030ce100ad28abed2cef5a9bdfd6f5157142ad93f4a1d0efc5677c6"
                 },
                 "7": {
                   "src": "media/storybook-augustine/en/page-07.mp3",
-                  "bytes": 308205,
+                  "bytes": 238988,
                   "frameSpanMs": 25680,
-                  "sha256": "08898eef0c3d9ea42800a33a848c1e4321a71b970fa014563eb6e51e8fe94e9d"
+                  "sha256": "51f47454c30d66ff8f7c78a59c6826465741f8d3d153402e4bfcaacd6c57e6ff"
                 },
                 "8": {
                   "src": "media/storybook-augustine/en/page-08.mp3",
-                  "bytes": 249453,
+                  "bytes": 177500,
                   "frameSpanMs": 20784,
-                  "sha256": "431d23c3e59bde73b6ebb386fcd8df66e20de7ffd317aa0ad90c6e443f7b8421"
+                  "sha256": "0592ed6624ce4de3ac817c662cbdd9726981e781e970707d1df5d6ff8252acf6"
                 },
                 "9": {
                   "src": "media/storybook-augustine/en/page-09.mp3",
-                  "bytes": 364365,
+                  "bytes": 278996,
                   "frameSpanMs": 30360,
-                  "sha256": "63c155ce35fd7b6ad00dbfcf7459159028091d432b6612f6f5e44e2ab994c2d0"
+                  "sha256": "7061a74b1a8261c6ede6e0f1d0383ac22f0ec9819216a99eed2e91fe7f61a27e"
                 },
                 "10": {
                   "src": "media/storybook-augustine/en/page-10.mp3",
-                  "bytes": 590733,
+                  "bytes": 428588,
                   "frameSpanMs": 49224,
-                  "sha256": "d138fc66645664dcd862f3507afa2434ef35bd71c45f92bc6698ec85a99675cb"
+                  "sha256": "d53e37ddae5cf5d0855e5a821f1d21596be087c56ffd7955591aea0e643b2113"
                 }
               }
             },
@@ -2984,63 +2984,63 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-marina/en/page-01.mp3",
-                  "bytes": 453933,
+                  "bytes": 350036,
                   "frameSpanMs": 37824,
-                  "sha256": "6c9f38c1170d50f9ed8df45d9013deac626c7217c7dc07c7de3afe5030aa2a6a"
+                  "sha256": "0b344ba163b6a51e119b4b8cf10aef85296820af20854f5deeeee46c696c9783"
                 },
                 "2": {
                   "src": "media/storybook-marina/en/page-02.mp3",
-                  "bytes": 265293,
+                  "bytes": 193196,
                   "frameSpanMs": 22104,
-                  "sha256": "459e5fa0a8a3844e59378d3fc23e8cdc1783dea88cfbdbc9eeb3a3a9512daf30"
+                  "sha256": "ed4f2cee4e24e0f72479ac64ae0bcaa6de3034a3bea44e3c14e7fa2be3a592a8"
                 },
                 "3": {
                   "src": "media/storybook-marina/en/page-03.mp3",
-                  "bytes": 341613,
+                  "bytes": 239708,
                   "frameSpanMs": 28464,
-                  "sha256": "8a37442b862d6ceb00da575b504b7cebcaee005e05fedfd97db3ca4ce4500d1f"
+                  "sha256": "e4f65cf352dff166718fe81f82c757b7c2e0ef9ded009cef7163d91b79c53006"
                 },
                 "4": {
                   "src": "media/storybook-marina/en/page-04.mp3",
-                  "bytes": 233613,
+                  "bytes": 171524,
                   "frameSpanMs": 19464,
-                  "sha256": "198852a7eac9105d04219e0af330aa6881aef84f3c9b0dec196f4617a02f519d"
+                  "sha256": "b49d703dec6ad00b71202063e706c1237a9d6c162cd8bcd32dea135e8e5690ad"
                 },
                 "5": {
                   "src": "media/storybook-marina/en/page-05.mp3",
-                  "bytes": 389421,
+                  "bytes": 271292,
                   "frameSpanMs": 32448,
-                  "sha256": "304806fe812c269fdf07801adc32c0a0f42b0ee940cc841bf7e70686d47a19d8"
+                  "sha256": "9231c42dc6692f86ac0a84ad441ed6ffb5d1fbf4f9ee55655d066b2a9d2d5087"
                 },
                 "6": {
                   "src": "media/storybook-marina/en/page-06.mp3",
-                  "bytes": 307341,
+                  "bytes": 215180,
                   "frameSpanMs": 25608,
-                  "sha256": "0bfc473f88b22a2aae554b8ff4c1309fcdb9fc8645ad6791be15b3f8248d2f44"
+                  "sha256": "b3a7bf6804463fd58b3c9836083fdd153b1ea71f0869c0b65c95e7da2e7c5190"
                 },
                 "7": {
                   "src": "media/storybook-marina/en/page-07.mp3",
-                  "bytes": 281709,
+                  "bytes": 200684,
                   "frameSpanMs": 23472,
-                  "sha256": "8cca52f3ecf2581f49e775646e7689d7fd73b6e0ca6213504e6ed57b504a85df"
+                  "sha256": "908c255967cbbd0997b4c39fb9d8084fcfa1d82ab2ff361ef2d15c41629f32c9"
                 },
                 "8": {
                   "src": "media/storybook-marina/en/page-08.mp3",
-                  "bytes": 448461,
+                  "bytes": 321068,
                   "frameSpanMs": 37368,
-                  "sha256": "90dedcd640325bdf2efab3985829c67bbd637fc50c041691241b3f71d08baa5a"
+                  "sha256": "e5825e2ad43cbbee0b3b35c3a015e2f1c220feab810f23fbaf2c3c110f8e21f8"
                 },
                 "9": {
                   "src": "media/storybook-marina/en/page-09.mp3",
-                  "bytes": 424557,
+                  "bytes": 318908,
                   "frameSpanMs": 35376,
-                  "sha256": "aaee1d70b11fefd3bf259e6d113262966921c8b2e62a380ea927d4ee1296884e"
+                  "sha256": "fc11fd2add36bfefd0b3e2b3a5a3a422ffc3ecf4bde994a7a3fdf99aae207365"
                 },
                 "10": {
                   "src": "media/storybook-marina/en/page-10.mp3",
-                  "bytes": 646893,
+                  "bytes": 456356,
                   "frameSpanMs": 53904,
-                  "sha256": "c2200ce5a99d4f8ede469398d028545b42a12b40d822c11643ee5ec902468cc6"
+                  "sha256": "2fafcce5118d8c685bf4c37a512fe929b31ced0bdf53fdbcabc7cbc7842264a0"
                 }
               }
             },
@@ -3063,63 +3063,63 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-maroun/en/page-01.mp3",
-                  "bytes": 241485,
+                  "bytes": 336164,
                   "frameSpanMs": 32952,
-                  "sha256": "23d90a7a65e5fbe471b51675c6dcbd9c356b2229c9c9ab169ea84294fa4f84d8"
+                  "sha256": "9771879e63fbb245fb122d47e6dea7d78dea8ee8345c7183b75a2be1e336fd99"
                 },
                 "2": {
                   "src": "media/storybook-maroun/en/page-02.mp3",
-                  "bytes": 250077,
+                  "bytes": 335564,
                   "frameSpanMs": 32160,
-                  "sha256": "a62b5697b1e304a85f449449013be3ede330895df8eb0ead96310947d87579ce"
+                  "sha256": "315e72be926cc37eada1e07cb1166fe036786abf824b9c27eb5f04e2ffb35e1c"
                 },
                 "3": {
                   "src": "media/storybook-maroun/en/page-03.mp3",
-                  "bytes": 261861,
+                  "bytes": 364724,
                   "frameSpanMs": 36168,
-                  "sha256": "750b5725b7419410558883c8eb2405e71d78e3ae7b6f1dbafa1bfe42fea5aee0"
+                  "sha256": "1e88072db114253faad2e43a4921b2bcb6d4ac452e18051897c68406ce6b6622"
                 },
                 "4": {
                   "src": "media/storybook-maroun/en/page-04.mp3",
-                  "bytes": 233661,
+                  "bytes": 318932,
                   "frameSpanMs": 30912,
-                  "sha256": "15ce1f8b116e482831bf01d19c8933a1748038f00dcc3b8d6524b52cbacd5f54"
+                  "sha256": "f95b2d4ae8fd1751924bad1651f1749e3c756cae18794fd8530cdcb1ae9fb9fc"
                 },
                 "5": {
                   "src": "media/storybook-maroun/en/page-05.mp3",
-                  "bytes": 275181,
+                  "bytes": 380060,
                   "frameSpanMs": 37320,
-                  "sha256": "89cd4eadd894e74a1a4b5160ca34bc87eb5c42eb8d551ceb64d0880bbcb181b8"
+                  "sha256": "8e27033e4a6ade88eeccc651cb6a1041de71a449871f1e6bd740fe6c629c12f0"
                 },
                 "6": {
                   "src": "media/storybook-maroun/en/page-06.mp3",
-                  "bytes": 249165,
+                  "bytes": 345644,
                   "frameSpanMs": 33768,
-                  "sha256": "7c8ed378ec7925df711f152c333410b6d245d581353a3b820b61f68d67a596ad"
+                  "sha256": "0d5ccb113fa526350f15ea8d3c65f2b9baeb2eea231a767102bbb9bc1920a550"
                 },
                 "7": {
                   "src": "media/storybook-maroun/en/page-07.mp3",
-                  "bytes": 256221,
+                  "bytes": 353276,
                   "frameSpanMs": 34320,
-                  "sha256": "35a36f5c196fb384fcf53f7fe0436f589d7584935a83686ce4104e0b302f5703"
+                  "sha256": "2f8cce388cb58030e8fafcd438f5e75c29b801a0de906869c2197cb5db1092be"
                 },
                 "8": {
                   "src": "media/storybook-maroun/en/page-08.mp3",
-                  "bytes": 246429,
+                  "bytes": 332204,
                   "frameSpanMs": 31848,
-                  "sha256": "8986a6e1ea6a7b5d58e3ced309d7ad92b2c081289c34bae830e9156dff72d8be"
+                  "sha256": "c697436de7548f2b22cea991a42ff352bc12d3db462beb540ae945bb424cd793"
                 },
                 "9": {
                   "src": "media/storybook-maroun/en/page-09.mp3",
-                  "bytes": 293325,
+                  "bytes": 400364,
                   "frameSpanMs": 39360,
-                  "sha256": "790de0aa1c725b29506bb9c553389bc97ec9e3f7881029053ceefaa074154cc1"
+                  "sha256": "6993e7323b863336e9597926322ac6b3665b1cd9a462da23fb0b772e4f16ed87"
                 },
                 "10": {
                   "src": "media/storybook-maroun/en/page-10.mp3",
-                  "bytes": 460029,
+                  "bytes": 644372,
                   "frameSpanMs": 65688,
-                  "sha256": "63d3bcafe12901e60222b452f69f4886463459c10f810dd0e0d0bcd5d5b53278"
+                  "sha256": "1f56a0083e4b48c11765adce143b940282032c052fe0e3aa49eb6b970871887c"
                 }
               }
             },
@@ -3182,9 +3182,9 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-magdalene/en/page-01.mp3",
-                  "bytes": 325060,
+                  "bytes": 399592,
                   "frameSpanMs": 29309,
-                  "sha256": "038d8e86643de1ed85f7cc48b868ea72b8bbe9c15c409d4c0f481c4f633735cd"
+                  "sha256": "265dfe299b64b208487b23d66829e4a990bba396e37f7a7e437752f2d56bcba0"
                 },
                 "2": {
                   "src": "media/storybook-magdalene/en/page-02.mp3",
@@ -3194,27 +3194,27 @@
                 },
                 "3": {
                   "src": "media/storybook-magdalene/en/page-03.mp3",
-                  "bytes": 287473,
+                  "bytes": 378391,
                   "frameSpanMs": 31582,
-                  "sha256": "2aa94f761aef7b2bd7b61e28efd84dd51f70b185a4768af2c413eff77e40dad9"
+                  "sha256": "612559884fa1b0c318869f96f5d69582d0e854a010f2e59cea893fcec63baaa0"
                 },
                 "4": {
                   "src": "media/storybook-magdalene/en/page-04.mp3",
-                  "bytes": 309245,
+                  "bytes": 403538,
                   "frameSpanMs": 33254,
-                  "sha256": "bbf83bc90e5376394c01f24132e3332c459356bac0aa0b6b2f4a6a09113b6765"
+                  "sha256": "c95aab482800da0866c902fcdd708b8b63088d623176320e7ef4505229b90f55"
                 },
                 "5": {
                   "src": "media/storybook-magdalene/en/page-05.mp3",
-                  "bytes": 353381,
+                  "bytes": 443360,
                   "frameSpanMs": 35944,
-                  "sha256": "684a130afa046ca7ac3dc98a7c93dcf626ab1224c9d7487b64d4b27e20fc0568"
+                  "sha256": "b17e5030a7c30fa046d99e0385546a5d81c90e13f67fae0f0f19f5cf8c5dc194"
                 },
                 "6": {
                   "src": "media/storybook-magdalene/en/page-06.mp3",
-                  "bytes": 347260,
+                  "bytes": 435406,
                   "frameSpanMs": 35657,
-                  "sha256": "ec852681bfd6430d92f61df4791087600c62dd52e0573bd2b610074b1c9aa754"
+                  "sha256": "3545063588395c78549d75d06d0fe71c408755e9c35625ac1600e958916b38fd"
                 },
                 "7": {
                   "src": "media/storybook-magdalene/en/page-07.mp3",
@@ -3230,15 +3230,15 @@
                 },
                 "9": {
                   "src": "media/storybook-magdalene/en/page-09.mp3",
-                  "bytes": 260256,
+                  "bytes": 318272,
                   "frameSpanMs": 23824,
-                  "sha256": "d42a2b8239f0edff888bc511b789998af6efda3cf260529fca6903e914f36622"
+                  "sha256": "34d125bb0777ac6615cd19a1b8589fd9e820ad1369f73c4fbebd65991dc0ce67"
                 },
                 "10": {
                   "src": "media/storybook-magdalene/en/page-10.mp3",
-                  "bytes": 388449,
+                  "bytes": 486941,
                   "frameSpanMs": 37904,
-                  "sha256": "692554556086295d3fb30a9448af6681e3cb49bd4380b2da21e62b92ad0e1646"
+                  "sha256": "43fd602e8c7e4b1c0ece241074004cc1fb06136dc29ff1c90693e119275cf3d7"
                 }
               }
             },
@@ -3280,33 +3280,33 @@
                 },
                 "2": {
                   "src": "media/storybook-jude/en/page-02.mp3",
-                  "bytes": 203000,
+                  "bytes": 249027,
                   "frameSpanMs": 18469,
-                  "sha256": "9fbfef29186a0cac05497b36c00320bcdb4d7f5969cf05c2574bcb4bc31c905e"
+                  "sha256": "1af30535af49685fcb30e1b1d4eeaeee26dbea2a79519260fde3bb29a2b8659c"
                 },
                 "3": {
                   "src": "media/storybook-jude/en/page-03.mp3",
-                  "bytes": 147422,
+                  "bytes": 194039,
                   "frameSpanMs": 15073,
-                  "sha256": "345b3e2f3a2ec600720d86f136b70a064f0b84e3f1600093f85e54d73921f77a"
+                  "sha256": "51f5ded9db11a5ce8e06825c5c49e05fff92f6152dacf2ff8979d371c8cd15cc"
                 },
                 "4": {
                   "src": "media/storybook-jude/en/page-04.mp3",
-                  "bytes": 222340,
+                  "bytes": 275888,
                   "frameSpanMs": 21185,
-                  "sha256": "b1090d7b3e7c79848070bad812a6bc97d06fb980cb9a4ebad5b22e41ea965735"
+                  "sha256": "9be13511798cf31f4da54b51c68f1d77b1c33778fbad1ef587ccc98429536fb9"
                 },
                 "5": {
                   "src": "media/storybook-jude/en/page-05.mp3",
-                  "bytes": 283617,
+                  "bytes": 356448,
                   "frameSpanMs": 27638,
-                  "sha256": "0c93428f7b2c6bc443553bcdd1ee84a5a9e4f54e69461ef31ca1f9d0d02d567b"
+                  "sha256": "8a2cf3f7257067d40b22401455077579c1ef6afae8e2bf039dc3ff83c967e940"
                 },
                 "6": {
                   "src": "media/storybook-jude/en/page-06.mp3",
-                  "bytes": 189932,
+                  "bytes": 237050,
                   "frameSpanMs": 17345,
-                  "sha256": "00ba592ea17e4295fb7b7565cfb29e2940dd56fb10a517004c4c4834365563dc"
+                  "sha256": "ea8b346f24b68d2ba57f030db59f85162ccd92e1b39895293a6eec6cdc147db7"
                 },
                 "7": {
                   "src": "media/storybook-jude/en/page-07.mp3",
@@ -3316,21 +3316,21 @@
                 },
                 "8": {
                   "src": "media/storybook-jude/en/page-08.mp3",
-                  "bytes": 152525,
+                  "bytes": 192616,
                   "frameSpanMs": 14838,
-                  "sha256": "1992ad1f9e4d0514e707719b2bd2fc93b7591335f116f9167a07876827accca7"
+                  "sha256": "9bdf989b14941dcc2c2e5b7da8c0cd193baa4ec5cf266586f5d9e88dbca2cb4c"
                 },
                 "9": {
                   "src": "media/storybook-jude/en/page-09.mp3",
-                  "bytes": 237337,
+                  "bytes": 299009,
                   "frameSpanMs": 22674,
-                  "sha256": "0821b92dc8a623c3f328aa92d3de0264e7db0a5522a066dc8f808e79bdc907fa"
+                  "sha256": "aeda8c583333f37109b4a73cedb0846974ee9b1f8329a92cc26826a9ef2dda08"
                 },
                 "10": {
                   "src": "media/storybook-jude/en/page-10.mp3",
-                  "bytes": 425523,
+                  "bytes": 561350,
                   "frameSpanMs": 47778,
-                  "sha256": "e124567594ba1afc36108028b2e0eea6e05fecaa21cbd194d45bd589270abc11"
+                  "sha256": "a52d98878bbb08c2fd05519c18ce8fb5731c3476d612b773f0f7152c31c0a6f4"
                 }
               }
             },
@@ -3353,63 +3353,63 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-peter/en-directed-r1/page-01.mp3",
-                  "bytes": 438957,
+                  "bytes": 492644,
                   "frameSpanMs": 36576,
-                  "sha256": "5d5db4a872312935b8ba39c3e73b76148928a35032bb6d70888e26fe021c4857"
+                  "sha256": "b295a360350fe5635565ce5ed3e3c0ac7332da9b8cfc2a9216b1c443a5323804"
                 },
                 "2": {
                   "src": "media/storybook-peter/en-directed-r1/page-02.mp3",
-                  "bytes": 629901,
+                  "bytes": 667844,
                   "frameSpanMs": 52488,
-                  "sha256": "0c7193ccb2046e9ec17e1262bb753dc34294e16ebf4e535d6b0a070ad59c6bb3"
+                  "sha256": "5a46eaca07b56ee6eb4c0c565d9180c7c0bdaa99080e4ea71d15675d865b4089"
                 },
                 "3": {
                   "src": "media/storybook-peter/en-directed-r1/page-03.mp3",
-                  "bytes": 447597,
+                  "bytes": 473924,
                   "frameSpanMs": 37296,
-                  "sha256": "ab5f078056975ea19f44b135ba0bf3a708d1fa370f379baef3f7fe5072f30b5e"
+                  "sha256": "af868cdbbed12b296c1a76d08ee8516dbe0c21ca93f88a5ed2e41d927c0efff2"
                 },
                 "4": {
                   "src": "media/storybook-peter/en-directed-r1/page-04.mp3",
-                  "bytes": 508941,
+                  "bytes": 573548,
                   "frameSpanMs": 42408,
-                  "sha256": "a24615a73bcbe6934a582a94057d314704471065b7c9681cb3068aa738394d2d"
+                  "sha256": "293fb6712ffda4865506842b10233a0dc323c848afaa28b54ca3a285400449fb"
                 },
                 "5": {
                   "src": "media/storybook-peter/en-directed-r1/page-05.mp3",
-                  "bytes": 472077,
+                  "bytes": 496556,
                   "frameSpanMs": 39336,
-                  "sha256": "07632218c647c2d9ecd70f7f8c2eb37fdb10a34963f6c33a5615c6009fddcebf"
+                  "sha256": "bb607af0350f3da7a86671e0b719462711dac6c343e08c4b137ea964e1cdd729"
                 },
                 "6": {
                   "src": "media/storybook-peter/en-directed-r1/page-06.mp3",
-                  "bytes": 462861,
+                  "bytes": 504812,
                   "frameSpanMs": 38568,
-                  "sha256": "1eeb70392609ecdd643b95549a7997d62ae928cd764bbe3771d718e44c33733b"
+                  "sha256": "b54d3f86367d9a25ded797d4eb86f60434f8358b57f5459a2576e9825ec04371"
                 },
                 "7": {
                   "src": "media/storybook-peter/en-directed-r1/page-07.mp3",
-                  "bytes": 446733,
+                  "bytes": 508700,
                   "frameSpanMs": 37224,
-                  "sha256": "a6b8d0956eb5268a5fb260ef1a5f3b5f8a61ed19dc6effdf4853a07ae648cabf"
+                  "sha256": "58a381b00a09f4ba5134d6bc1a80e304e9bd66dbbeefd59e67da13a128a5e034"
                 },
                 "8": {
                   "src": "media/storybook-peter/en-directed-r1/page-08.mp3",
-                  "bytes": 458253,
+                  "bytes": 510572,
                   "frameSpanMs": 38184,
-                  "sha256": "9f406ea61e2b2d0cb456f5d0f4a7bddcccd75bddf172729df30ffbdeb0c99cbf"
+                  "sha256": "d7a7c9930bb0fc8af6e694171a24543e822f5ad0ff5754c3b34343607951632f"
                 },
                 "9": {
                   "src": "media/storybook-peter/en-directed-r1/page-09.mp3",
-                  "bytes": 553869,
+                  "bytes": 583652,
                   "frameSpanMs": 46152,
-                  "sha256": "2c8de17575175b7356094e05734cfcdbfd9b1b3d1d15f52748383bec613fe119"
+                  "sha256": "71aabaa1fd1c9353f5aa5695293967d1efb5dcbbd781a6ba2d471692bbcf1eda"
                 },
                 "10": {
                   "src": "media/storybook-peter/en-directed-r1/page-10.mp3",
-                  "bytes": 850221,
+                  "bytes": 903260,
                   "frameSpanMs": 70848,
-                  "sha256": "edb89b6e72a7e7a616e9c3e63b55fc8ce10b53f82c30b2153dc8950ed370ec4c"
+                  "sha256": "f7873dee15c4d0b9cd635010b96e82fbdad65cd3f21d63ac422153100a137e48"
                 }
               }
             },
@@ -3432,63 +3432,63 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-rafqa/en/page-01.mp3",
-                  "bytes": 252429,
+                  "bytes": 355724,
                   "frameSpanMs": 34200,
-                  "sha256": "70e9a9bba82273a60ecc76302b3c4c17f2251d3ddfb8b0e6f5004754b9500648"
+                  "sha256": "6bdbf412e76ab5f92574fbf9fb55b84ea829fae648894e85a65d71b877ec6287"
                 },
                 "2": {
                   "src": "media/storybook-rafqa/en/page-02.mp3",
-                  "bytes": 248133,
+                  "bytes": 343484,
                   "frameSpanMs": 33888,
-                  "sha256": "200474cf0d5c80b043467c5691a91f2616b8f67ae0fb42fbdfe63d806d53e621"
+                  "sha256": "40ad1542eb1013d3b2aad282db64aca554e9a2732af9d82a0b20aa9065eb0e0e"
                 },
                 "3": {
                   "src": "media/storybook-rafqa/en/page-03.mp3",
-                  "bytes": 257277,
+                  "bytes": 347636,
                   "frameSpanMs": 33288,
-                  "sha256": "bb707b45646cf9f28b1b053d769b81aca2fb544e9b3d12344925ba40ec5b7a1d"
+                  "sha256": "ab29e5ba2ba01d46510eb54ee35a4358a751e7c1274edfec3e2f55972813cf2d"
                 },
                 "4": {
                   "src": "media/storybook-rafqa/en/page-04.mp3",
-                  "bytes": 239013,
+                  "bytes": 318356,
                   "frameSpanMs": 31248,
-                  "sha256": "ff2fd5435625b6ee63ec50a32c62b5184158fd6484c031440b36c45c95028ba9"
+                  "sha256": "6e1f71df72d845c757a4bc938124601b2bfc12d3b963a954f7a60e117cd23ce2"
                 },
                 "5": {
                   "src": "media/storybook-rafqa/en/page-05.mp3",
-                  "bytes": 266397,
+                  "bytes": 367964,
                   "frameSpanMs": 36288,
-                  "sha256": "1fa8b2b177b8f3f0d8c0cbd8a883d7f9d14b4ef7b3e65457af16448313e6a558"
+                  "sha256": "336b1d86885580995b39cca0c2fa0bbd9b02eeb7a993d0b62c4215a6559d897a"
                 },
                 "6": {
                   "src": "media/storybook-rafqa/en/page-06.mp3",
-                  "bytes": 235197,
+                  "bytes": 320060,
                   "frameSpanMs": 31368,
-                  "sha256": "2c0d99276f470c6ab105a61f01c359bebbe61a13b17390dc9137c79e92c53bb6"
+                  "sha256": "7cce239389f56e8e80fe2f4b797612b578b181499b4d3787e8eb4bae791d3a4c"
                 },
                 "7": {
                   "src": "media/storybook-rafqa/en/page-07.mp3",
-                  "bytes": 266685,
+                  "bytes": 372884,
                   "frameSpanMs": 36768,
-                  "sha256": "f27194751e57450474bdb3241c849ed28c4b8995bf9f63477a61520c2114767b"
+                  "sha256": "f504b30d5569f1991e147a970ad68c9bd671cbc529e002e49b453e94a5629d32"
                 },
                 "8": {
                   "src": "media/storybook-rafqa/en/page-08.mp3",
-                  "bytes": 229821,
+                  "bytes": 319436,
                   "frameSpanMs": 31920,
-                  "sha256": "228c3d705071d138d012c92c73ef1ef193a8019c4c5fbd97df5ec019004171bd"
+                  "sha256": "04ca7ca0c5a7e9ab51ca25788b8dab79c03713bf7347c66e7ff4f49130599da6"
                 },
                 "9": {
                   "src": "media/storybook-rafqa/en/page-09.mp3",
-                  "bytes": 224421,
+                  "bytes": 304604,
                   "frameSpanMs": 29712,
-                  "sha256": "9089b3f6219e2ef217989a55584608c59d83dbef1a78c7c4eb24b9246be0b312"
+                  "sha256": "6dc4c797e8560284bf3bdab0b9dadbc9f826cb4c4f8449b95350d83591f47c2f"
                 },
                 "10": {
                   "src": "media/storybook-rafqa/en/page-10.mp3",
-                  "bytes": 443997,
+                  "bytes": 606668,
                   "frameSpanMs": 60672,
-                  "sha256": "85c8cdf8512eb31b7a27fad1c07353bacb1398fd169bb5de65af2ed05198c3cf"
+                  "sha256": "4aac6bcab4ee435827ea110017e7775659976d18e2ef7fad72faae3c912a0390"
                 }
               }
             },
@@ -3511,63 +3511,63 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-charbel-v2/en/page-01.mp3",
-                  "bytes": 329733,
+                  "bytes": 412844,
                   "frameSpanMs": 44616,
-                  "sha256": "45302e4183f80a26e87914e5465ef2f2d50cf902b47f4a483090ff21ca28807b"
+                  "sha256": "22ddee4050bba260d00f877b64e349cb673571397e7cde80198b7de14f8f163e"
                 },
                 "2": {
                   "src": "media/storybook-charbel-v2/en/page-02.mp3",
-                  "bytes": 289941,
+                  "bytes": 363572,
                   "frameSpanMs": 40056,
-                  "sha256": "0cd82cdeb05319029d59b96c0ebde6d849a2302ce4ca1eb773724e764af51989"
+                  "sha256": "fdc38cd6d4b0f56accba3561287db7d2e9a36de2516f8e3109e12345aeb4b1eb"
                 },
                 "3": {
                   "src": "media/storybook-charbel-v2/en/page-03.mp3",
-                  "bytes": 241821,
+                  "bytes": 300020,
                   "frameSpanMs": 32184,
-                  "sha256": "4c0a252113a1b539f3af26067edd9ab07ebebc448b1fc8c4c17334c2d65ae4c3"
+                  "sha256": "8b77422712a1639a56a990ca853fd770b1bb0fd64612b88746917b82ca3e3fe3"
                 },
                 "4": {
                   "src": "media/storybook-charbel-v2/en/page-04.mp3",
-                  "bytes": 264885,
+                  "bytes": 330596,
                   "frameSpanMs": 36624,
-                  "sha256": "3e5cf097c5a81da7d580370d0b3333e585b395333af3a8c6816be7f42739a805"
+                  "sha256": "7442a52afd9ab4fd197d5524f21e0068429eb25b9d3f9d190234a7b204720671"
                 },
                 "5": {
                   "src": "media/storybook-charbel-v2/en/page-05.mp3",
-                  "bytes": 292245,
+                  "bytes": 357980,
                   "frameSpanMs": 39696,
-                  "sha256": "479043654c7d44587be17fa7ad6b6e2a305d5a2db10c4e4abe8be085d0dbcb07"
+                  "sha256": "e232a7e64059cbbb3865fe9d43ac697ac8fbf54025ea8969c9edef053942e67f"
                 },
                 "6": {
                   "src": "media/storybook-charbel-v2/en/page-06.mp3",
-                  "bytes": 280077,
+                  "bytes": 349604,
                   "frameSpanMs": 38592,
-                  "sha256": "187a6070753d16d272189b97756769f052ae9e47ae33db8368c1eee33c111d18"
+                  "sha256": "a5a34cea43471720888a01b864ea8410e9bddfe2b3576310416fd23d620c17e4"
                 },
                 "7": {
                   "src": "media/storybook-charbel-v2/en/page-07.mp3",
-                  "bytes": 275469,
+                  "bytes": 342212,
                   "frameSpanMs": 37416,
-                  "sha256": "1050d7b92fbad8b758e2ea50c0dfaf9218634bd48a1b81e2bec4279e985b5215"
+                  "sha256": "3459408290c8feaec078ef299e13897c8b06c422070942fa31b6f7dc422986a8"
                 },
                 "8": {
                   "src": "media/storybook-charbel-v2/en/page-08.mp3",
-                  "bytes": 319149,
+                  "bytes": 395612,
                   "frameSpanMs": 42888,
-                  "sha256": "ae76ee4f6243a7ae7887e0f0c7ccbe90cfc4997415eac1bd62c3439ad99f78eb"
+                  "sha256": "e022fae198accab8722e7b985dce5236651e0ac641372a55e382b68f698b3278"
                 },
                 "9": {
                   "src": "media/storybook-charbel-v2/en/page-09.mp3",
-                  "bytes": 310581,
+                  "bytes": 387140,
                   "frameSpanMs": 42096,
-                  "sha256": "312526ef62584ffd4f93287fcf40f8aa74ed5e71a8f44ec006e55dbb6156bc4f"
+                  "sha256": "39cb154b29897904ea49fabd077b661830b9ddc25e4f2e952061f43c5dccc6d5"
                 },
                 "10": {
                   "src": "media/storybook-charbel-v2/en/page-10.mp3",
-                  "bytes": 280917,
+                  "bytes": 349292,
                   "frameSpanMs": 39264,
-                  "sha256": "4125a7dd1f71e5192af4e9906240796aa968fd05a6d809dbddaf40f0afeef396"
+                  "sha256": "1dc225732675f029f211ba9b7c713c224deaa5958c1990f1dda4aae80b5d0ed7"
                 }
               }
             },
@@ -3630,63 +3630,63 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-lucy/en/page-01.mp3",
-                  "bytes": 472365,
+                  "bytes": 305348,
                   "frameSpanMs": 29520,
-                  "sha256": "e3f84ae15a273b85aca1580cfc6bad98a5fbf96c2f62ba38d1fa715c6e99f358"
+                  "sha256": "fac9f1bc8edaa26fd801d548c5a6aa838cc862cce782b19441f13a4ce662f1a8"
                 },
                 "2": {
                   "src": "media/storybook-lucy/en/page-02.mp3",
-                  "bytes": 416301,
+                  "bytes": 266204,
                   "frameSpanMs": 26016,
-                  "sha256": "10b706675fc2f441391c4588d41edc8f3d949f9fd09f961e2243c79603aa8cbd"
+                  "sha256": "60b9c29a191df4056f3a9a162a1fe52ceab541fb407b111811f13d4c14c17847"
                 },
                 "3": {
                   "src": "media/storybook-lucy/en/page-03.mp3",
-                  "bytes": 493485,
+                  "bytes": 320084,
                   "frameSpanMs": 30840,
-                  "sha256": "fa0008f8ff99bded086dcf839c717c4a486faab275c2948a18427b062e1e22a7"
+                  "sha256": "702f5db0f2aaa553cfe1e55284c8421c14cf8f869d7563defd1f2e0ba08bab6a"
                 },
                 "4": {
                   "src": "media/storybook-lucy/en/page-04.mp3",
-                  "bytes": 452013,
+                  "bytes": 284660,
                   "frameSpanMs": 28248,
-                  "sha256": "3ebdd40a5047c232d922fbb318bc3ef1d88a32edd37bf2be8c586efc11c7f18f"
+                  "sha256": "8c20a9eb5069fe08ac174216c4eff838b42a592344bc847bbfeb115441f34bce"
                 },
                 "5": {
                   "src": "media/storybook-lucy/en/page-05.mp3",
-                  "bytes": 408237,
+                  "bytes": 263612,
                   "frameSpanMs": 25512,
-                  "sha256": "b69265517039adf9d18b2b161f7636891ee8d645e671402d69a46223ac5970fd"
+                  "sha256": "ce168fc894d6a1e55a56ec187ac5044d31de6f2363ae72b7c3c6a41447a33f6f"
                 },
                 "6": {
                   "src": "media/storybook-lucy/en/page-06.mp3",
-                  "bytes": 481197,
+                  "bytes": 306140,
                   "frameSpanMs": 30072,
-                  "sha256": "c19cb743d4b1997c24911bae5d6f0d775816847320158f04d18e51bef567b3a7"
+                  "sha256": "6c202ed3e3858675fa00abdf68322229b56bad92a3378b88bdfaf8eb4c6615cb"
                 },
                 "7": {
                   "src": "media/storybook-lucy/en/page-07.mp3",
-                  "bytes": 492717,
+                  "bytes": 312044,
                   "frameSpanMs": 30792,
-                  "sha256": "d8fed9c1e8c699fdf63179548fb6a193e7a330b7af56cc616fd489c2ec8558fc"
+                  "sha256": "e62c77c812afc00bd4a3c1ba711d72222bd81bf309a41dacc9905edac4baa5c1"
                 },
                 "8": {
                   "src": "media/storybook-lucy/en/page-08.mp3",
-                  "bytes": 456621,
+                  "bytes": 289580,
                   "frameSpanMs": 28536,
-                  "sha256": "8b6c4a12fb856e093f380eee77620260f83b1fb13d5aedb2088ac1a7ddfb3b58"
+                  "sha256": "89672c262ae61c7ba2f0c58f67e336478bca663e6650c9a855497eb74ddf4f99"
                 },
                 "9": {
                   "src": "media/storybook-lucy/en/page-09.mp3",
-                  "bytes": 557997,
+                  "bytes": 365636,
                   "frameSpanMs": 34872,
-                  "sha256": "4e70c1b3458ffdac235f36fbdb8a373156f3c250a77002ae4f348406f7c458c5"
+                  "sha256": "796a99465f281a15080d1035ece1ae7a60bbc21ce8d53bf78e7c34d82d86e707"
                 },
                 "10": {
                   "src": "media/storybook-lucy/en/page-10.mp3",
-                  "bytes": 676269,
+                  "bytes": 409004,
                   "frameSpanMs": 42264,
-                  "sha256": "064c6a87db277bab136599822a55a8e756007436526a96b2344e745ccbde4e64"
+                  "sha256": "0e98b3759f660a8c0c108f3b194543036d07f28ab0f58b861c77989cf1301cea"
                 }
               }
             },
@@ -3709,63 +3709,63 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-george/en/page-01.mp3",
-                  "bytes": 430893,
+                  "bytes": 277244,
                   "frameSpanMs": 26928,
-                  "sha256": "d563e7f779dea36525a6e8303aea1e8c3bf3e8999a034d4736532b4b340ee3da"
+                  "sha256": "50aaf7489f76739e6a37a02faf741a954be8bda01b8d3b33c237208bd81bb857"
                 },
                 "2": {
                   "src": "media/storybook-george/en/page-02.mp3",
-                  "bytes": 403629,
+                  "bytes": 266588,
                   "frameSpanMs": 25224,
-                  "sha256": "b32b0868214f9d265c687f70052fc98d7de64624449c91e1cafdd93bee2db55b"
+                  "sha256": "9bd02e10bd9285956d3e166b30a4c926a55512f75a32109f3797c614438aaf43"
                 },
                 "3": {
                   "src": "media/storybook-george/en/page-03.mp3",
-                  "bytes": 445101,
+                  "bytes": 290084,
                   "frameSpanMs": 27816,
-                  "sha256": "64889a9e94671faecc3c798b7221e925e0ce7777e975b6e6a29744edbf13000d"
+                  "sha256": "7995d9602af3bd32a27879c6ae699d73355749e07d9318b7c5f5352628f97597"
                 },
                 "4": {
                   "src": "media/storybook-george/en/page-04.mp3",
-                  "bytes": 418221,
+                  "bytes": 275132,
                   "frameSpanMs": 26136,
-                  "sha256": "abbcd230ab83ad256a50b1d661fe626064ea46aa478d9d0e008920d5c8362a7f"
+                  "sha256": "1dfdd6a1a898d871668ed41d46aaf71d794035a71ace77dd301f009161943e6d"
                 },
                 "5": {
                   "src": "media/storybook-george/en/page-05.mp3",
-                  "bytes": 400941,
+                  "bytes": 262796,
                   "frameSpanMs": 25056,
-                  "sha256": "0faf5b4951b59bc58defed3457050a8fc76fd5e319855fab5be4290450c46b8d"
+                  "sha256": "7537817543a401f452a924a050f19d8516d62c6a0889bdd41243cf7e413e717b"
                 },
                 "6": {
                   "src": "media/storybook-george/en/page-06.mp3",
-                  "bytes": 413229,
+                  "bytes": 262892,
                   "frameSpanMs": 25824,
-                  "sha256": "ec5b3b0f6bf77991302cfc6cf952338c26b1fa8b2e63b931418d12e6c22b1880"
+                  "sha256": "92c9ed79273d8ce604365096776d22cde9d9c4c1eecd154cde2c9ebc66917554"
                 },
                 "7": {
                   "src": "media/storybook-george/en/page-07.mp3",
-                  "bytes": 415917,
+                  "bytes": 272420,
                   "frameSpanMs": 25992,
-                  "sha256": "10d8e004dfd8067a7f888f1c4d679dfadbb3c6c2449c216d87ad20f13c5c6570"
+                  "sha256": "7f666797d0d03b34e80c5a494a3e0f7835d44ec07a84ff55ef72e805dd12d0d3"
                 },
                 "8": {
                   "src": "media/storybook-george/en/page-08.mp3",
-                  "bytes": 444333,
+                  "bytes": 288860,
                   "frameSpanMs": 27768,
-                  "sha256": "e0c9e99ec2f03255ab6bb3f2dcc59e2ac7a7ccb9b59094ac0210d3b56b437baf"
+                  "sha256": "f1ce92fb39a4bdfb0bb9899d7c9d69bd7f5a8f8a565bcb58240c80a9721b1557"
                 },
                 "9": {
                   "src": "media/storybook-george/en/page-09.mp3",
-                  "bytes": 492333,
+                  "bytes": 323372,
                   "frameSpanMs": 30768,
-                  "sha256": "3acc1ebdb946a56b3fcc3d9eed3c484b7f734c10ed088bf1535f85584cdd5422"
+                  "sha256": "ec2125209e5c74bd5077eaea65e449f8f3e6b22a936e630168e9a99c16e6c762"
                 },
                 "10": {
                   "src": "media/storybook-george/en/page-10.mp3",
-                  "bytes": 642477,
+                  "bytes": 401060,
                   "frameSpanMs": 40152,
-                  "sha256": "c06021f985417f386abe23fd634a781fc73b2d62d58e4bb5a2f815d8e77ad3e9"
+                  "sha256": "99e70947d8855452b34f68d25ba330f021c2d74334d1bf61c74c891a7f832139"
                 }
               }
             },
@@ -3788,63 +3788,63 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-catherine/en/page-01.mp3",
-                  "bytes": 473901,
+                  "bytes": 310364,
                   "frameSpanMs": 29616,
-                  "sha256": "f655c6e58b2eff156e80f477b728903e820156abc5357862fdb811166c621ee3"
+                  "sha256": "a371ec3081022817308b293a4c9441244544f2e5c10fb90856c63716f30ac478"
                 },
                 "2": {
                   "src": "media/storybook-catherine/en/page-02.mp3",
-                  "bytes": 310701,
+                  "bytes": 205004,
                   "frameSpanMs": 19416,
-                  "sha256": "6cad1d8888c39fe3ccb1cd920215542703aa95296ebad624f66b86a7b2343abd"
+                  "sha256": "18a9935b0be1528f5cfcce76fc91c51aca49c6b54e12389e3c709cd6d12ac92d"
                 },
                 "3": {
                   "src": "media/storybook-catherine/en/page-03.mp3",
-                  "bytes": 401325,
+                  "bytes": 260228,
                   "frameSpanMs": 25080,
-                  "sha256": "ebdfe648e08a57820c44cc97dcfa46cfa9c75ccef0a86efe780b5ec3c7ab84f1"
+                  "sha256": "b29591ec36c0a4cb0d4534a2eca6c2db12fd575e5abefa0fbb3287bdc685da12"
                 },
                 "4": {
                   "src": "media/storybook-catherine/en/page-04.mp3",
-                  "bytes": 402093,
+                  "bytes": 261644,
                   "frameSpanMs": 25128,
-                  "sha256": "04d6ecc5e38d77f9bb800c1288a52ceede48d07c9939f33c0e49091d067be906"
+                  "sha256": "6b03219e0c68d0ff478bb8f520ff4a38c070b16bb90d3c4e399552d2f8de1bf3"
                 },
                 "5": {
                   "src": "media/storybook-catherine/en/page-05.mp3",
-                  "bytes": 312237,
+                  "bytes": 201356,
                   "frameSpanMs": 19512,
-                  "sha256": "00c8cf535017153ad66c99b4559d2ab675cea3e95f20dbe0e76139258ea412d9"
+                  "sha256": "4728bb68276de2854b4463a98c98233a1cb586da30a8ad51171bfa4af91952a5"
                 },
                 "6": {
                   "src": "media/storybook-catherine/en/page-06.mp3",
-                  "bytes": 398253,
+                  "bytes": 259028,
                   "frameSpanMs": 24888,
-                  "sha256": "1cedec0da45c88ba8901c6b343033aae45d87b182cc5f69ad36c27c4d5dcbcfc"
+                  "sha256": "9300219b5f1dd2f9efaad57cd0b333cde7c99a0b7e47f4f6bf2f00d44d3462c2"
                 },
                 "7": {
                   "src": "media/storybook-catherine/en/page-07.mp3",
-                  "bytes": 358701,
+                  "bytes": 235412,
                   "frameSpanMs": 22416,
-                  "sha256": "ea0e512057cc85f13164d3f81ca6b4fef8575564d2a2384233c0ebd1c56b6fff"
+                  "sha256": "be380ce0fa3d976f37b1cfd3a6a3e2abd1873854cb7b880a9b6e5bf0af1cff08"
                 },
                 "8": {
                   "src": "media/storybook-catherine/en/page-08.mp3",
-                  "bytes": 478509,
+                  "bytes": 311084,
                   "frameSpanMs": 29904,
-                  "sha256": "be1eb0fea7a9b76cce7834a6d9c0b897bce300e3e6e77b59350fe17676435aae"
+                  "sha256": "03e144c68bf0a3bdd0ad54149de80f313a67b1585744d977fa84a26827feba99"
                 },
                 "9": {
                   "src": "media/storybook-catherine/en/page-09.mp3",
-                  "bytes": 460077,
+                  "bytes": 298388,
                   "frameSpanMs": 28752,
-                  "sha256": "92bb3ab7732109d33250bc6595f68a16fdbffe3d8968ae43a0d750bf8a6f460d"
+                  "sha256": "5c58809f32a94f8c443c43adb20ec47fc47f0e8d3a387b505c882a46e371493d"
                 },
                 "10": {
                   "src": "media/storybook-catherine/en/page-10.mp3",
-                  "bytes": 655917,
+                  "bytes": 412916,
                   "frameSpanMs": 40992,
-                  "sha256": "4265a1c56d76fc0db13914863466e65135e72275e38c63dd3cc2cfe0f941119b"
+                  "sha256": "cb3916cde35a757e8ef9cbd3a79fe2f02065166023b4d4c672f5d7a581e4d592"
                 }
               }
             },
@@ -3867,63 +3867,63 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-nicholas/en/page-01.mp3",
-                  "bytes": 377901,
+                  "bytes": 244148,
                   "frameSpanMs": 23616,
-                  "sha256": "c648d764e9129a9bd5994d2380865c7be1c256555afc57ae6cbf98bf86582fc0"
+                  "sha256": "c8de7b8f05b21dd6cf275a1dbb50de267deb0924bb963acd701ab79bfd2f24f6"
                 },
                 "2": {
                   "src": "media/storybook-nicholas/en/page-02.mp3",
-                  "bytes": 422445,
+                  "bytes": 272108,
                   "frameSpanMs": 26400,
-                  "sha256": "f232877eeb3772eaf4f125c3aa3550414be9a809273b0bbd46aeeea7c606d354"
+                  "sha256": "92d07340be97510d50a3319668c33eca2f913907c5f727307c458662884c81ae"
                 },
                 "3": {
                   "src": "media/storybook-nicholas/en/page-03.mp3",
-                  "bytes": 548013,
+                  "bytes": 355244,
                   "frameSpanMs": 34248,
-                  "sha256": "7a6be0652d22630ba3a808d2983c3bad5c0066e039b102d63507205570d323b6"
+                  "sha256": "008bfa9aa128e8d8ce7474bfc4563ecddd6546f44c751be1ef81a6f06b7a5c4d"
                 },
                 "4": {
                   "src": "media/storybook-nicholas/en/page-04.mp3",
-                  "bytes": 453165,
+                  "bytes": 296612,
                   "frameSpanMs": 28320,
-                  "sha256": "65de4c9ad539e7d61a6dff560d0676fba8a8133c9bcc7f5003210fec3ed37628"
+                  "sha256": "12f92c38391d88723005b588fc68a479f6339fb93c4418e9bce98ecfdf76d9ee"
                 },
                 "5": {
                   "src": "media/storybook-nicholas/en/page-05.mp3",
-                  "bytes": 293037,
+                  "bytes": 187676,
                   "frameSpanMs": 18312,
-                  "sha256": "0ab5d9f751fc58874786b1be75973708f548867331104366d51f7f95242dfda8"
+                  "sha256": "ac72f768259942c5f95119fe254565286c250d7b6ca80863de1478fc7f2e9f38"
                 },
                 "6": {
                   "src": "media/storybook-nicholas/en/page-06.mp3",
-                  "bytes": 397101,
+                  "bytes": 261260,
                   "frameSpanMs": 24816,
-                  "sha256": "f48af76eaa00eb0303cc21e2d2ac570833e77482bce42ff87e2674a4826b2611"
+                  "sha256": "47611272146ede512d31e87978a33474e5deeac52cde075b7e61bd59cbe438e5"
                 },
                 "7": {
                   "src": "media/storybook-nicholas/en/page-07.mp3",
-                  "bytes": 482349,
+                  "bytes": 311396,
                   "frameSpanMs": 30144,
-                  "sha256": "9c4ad059af7f848a0db3750ee7bd108b45a1c2e3760b34d14377276c97e1cad2"
+                  "sha256": "d050233dec1689d130bcf2398abe20155e1184a97b34eeb20860f1b5696bd712"
                 },
                 "8": {
                   "src": "media/storybook-nicholas/en/page-08.mp3",
-                  "bytes": 404013,
+                  "bytes": 261668,
                   "frameSpanMs": 25248,
-                  "sha256": "77afee89535454dea484c6f70fafd7883e203db966eab41f5602f27807855d81"
+                  "sha256": "e5f66a89b7e2b62887f81091194229ac1b5db8c85348a1d3602babca83ed5e99"
                 },
                 "9": {
                   "src": "media/storybook-nicholas/en/page-09.mp3",
-                  "bytes": 495405,
+                  "bytes": 320252,
                   "frameSpanMs": 30960,
-                  "sha256": "7333b0c0e853b1f6a0e1c6e9f49ddc7cf55df83886ca221de25e945a2591d808"
+                  "sha256": "928f49b8f9b0391494e14c3885eb2aaa5e1c568494000ab6108ac8123be49d43"
                 },
                 "10": {
                   "src": "media/storybook-nicholas/en/page-10.mp3",
-                  "bytes": 651309,
+                  "bytes": 409628,
                   "frameSpanMs": 40704,
-                  "sha256": "4311955993af37f2ea593b7fe665a48c06b3d75020c2c434bc780c7a722e5189"
+                  "sha256": "7683021a476b955a86f902934c1aeac78e97ef0c4610bc6d1677edc532c1a8f2"
                 }
               }
             },
@@ -3946,63 +3946,63 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-estephan-nehme/en/page-01.mp3",
-                  "bytes": 398253,
+                  "bytes": 260036,
                   "frameSpanMs": 24888,
-                  "sha256": "d952f6ff0aea91d7d1818de17df3606dd68cac681b259360e83f290a62527be5"
+                  "sha256": "71691c5a697501c857dd9f3270a4cbecb7cdfbc0e4d41a36656ac19295687776"
                 },
                 "2": {
                   "src": "media/storybook-estephan-nehme/en/page-02.mp3",
-                  "bytes": 357549,
+                  "bytes": 227708,
                   "frameSpanMs": 22344,
-                  "sha256": "b3a14c8b8d8c52d69bab95c4fb3f4b5580479c0f8d1636f2e5c8b3a68ad7a3a9"
+                  "sha256": "b098d188d463f77338ced1d7b4517ca010203ef3c4fae1c551072cf18076cbe5"
                 },
                 "3": {
                   "src": "media/storybook-estephan-nehme/en/page-03.mp3",
-                  "bytes": 261165,
+                  "bytes": 169388,
                   "frameSpanMs": 16320,
-                  "sha256": "303e244c5ce887cc660668a74e280ea084ceb22f0bef0c18e5ddcda60bd9dccc"
+                  "sha256": "f4a008462ebb6d1509eebfcbec1192c50cee40bfefe9b3e968b4aa935c0e8a08"
                 },
                 "4": {
                   "src": "media/storybook-estephan-nehme/en/page-04.mp3",
-                  "bytes": 354093,
+                  "bytes": 231404,
                   "frameSpanMs": 22128,
-                  "sha256": "d0b196b195813485967aa7836a275986d8832919e222700b35c9c20f18887f19"
+                  "sha256": "2c30ef19d4c769879e87b7a0bd8a5c74a883f5503d7fc14e387bd94270f5bce6"
                 },
                 "5": {
                   "src": "media/storybook-estephan-nehme/en/page-05.mp3",
-                  "bytes": 382893,
+                  "bytes": 245852,
                   "frameSpanMs": 23928,
-                  "sha256": "8aab9841bc49551ed2a2224c257a66dc2f64d9820b63991a204957c058941e1d"
+                  "sha256": "1aca6d0ff7a8139381c2a97b6306c6d1e676406398745b5d24f3f6c4a14b6d63"
                 },
                 "6": {
                   "src": "media/storybook-estephan-nehme/en/page-06.mp3",
-                  "bytes": 299949,
+                  "bytes": 195404,
                   "frameSpanMs": 18744,
-                  "sha256": "3f1fddca2d29fc37b19c01b51f52a2c7b8b5e9e436de5485ce196686de011e8f"
+                  "sha256": "68c137bb4bbd067f9ff38f411de8f5743aca521f15940267c6632459c56614a5"
                 },
                 "7": {
                   "src": "media/storybook-estephan-nehme/en/page-07.mp3",
-                  "bytes": 348717,
+                  "bytes": 223100,
                   "frameSpanMs": 21792,
-                  "sha256": "989050387134d307d68ef94b876d378a2fae76be87eef2e0583ca60e53bafc9f"
+                  "sha256": "7c3db5351d35a32b78c78ef851e94ace72cea189207d30358f4a403af9dacb62"
                 },
                 "8": {
                   "src": "media/storybook-estephan-nehme/en/page-08.mp3",
-                  "bytes": 347949,
+                  "bytes": 225068,
                   "frameSpanMs": 21744,
-                  "sha256": "fa3b1156dcd81499862d09331da9c6fa859ea84e7b8fa9e3821828bfe209dc02"
+                  "sha256": "278e38ca050ab894731147a747af5d0dbdbe32f2ed8a44aed6cf889e878bbfcf"
                 },
                 "9": {
                   "src": "media/storybook-estephan-nehme/en/page-09.mp3",
-                  "bytes": 389421,
+                  "bytes": 248708,
                   "frameSpanMs": 24336,
-                  "sha256": "dedaaf35fee978ee24d5e58acc0e6be1707a96853fafdfaa7628b65f7b34395d"
+                  "sha256": "032dd556bf09d5a23a832f0a8d81add26ea44ef6ffb2197170045e26bf4bdf60"
                 },
                 "10": {
                   "src": "media/storybook-estephan-nehme/en/page-10.mp3",
-                  "bytes": 339885,
+                  "bytes": 220076,
                   "frameSpanMs": 21240,
-                  "sha256": "0db439edfa3b1086c6e3684c7ce510cad0d4ea246f49fa80a4ae65e4f4440d5a"
+                  "sha256": "7e2d7bfefee0a3fe58992cc40f5ff34830553959e20bc91e0925feda8704f414"
                 }
               }
             },
@@ -4025,63 +4025,63 @@
               "pages": {
                 "1": {
                   "src": "media/storybook-michael/en/page-01.mp3",
-                  "bytes": 302637,
+                  "bytes": 192644,
                   "frameSpanMs": 18912,
-                  "sha256": "b5987d2c06855391a1f9e8a52434999d2134fd548161cb629f4dd76aaeba6c4e"
+                  "sha256": "50fb30ae59b779e2a0a5fa43e7ed85570fef35a2e367b10540f5347df926c0ac"
                 },
                 "2": {
                   "src": "media/storybook-michael/en/page-02.mp3",
-                  "bytes": 183597,
+                  "bytes": 115172,
                   "frameSpanMs": 11472,
-                  "sha256": "1ef55c832a4993ea670593d0678737bb97b883741eac528dbbabd19d99556315"
+                  "sha256": "a4441be76c3cce37c6999b032e6f2b1a1bf7fc0af97ea3fd8ab89794652b7f94"
                 },
                 "3": {
                   "src": "media/storybook-michael/en/page-03.mp3",
-                  "bytes": 322989,
+                  "bytes": 206972,
                   "frameSpanMs": 20184,
-                  "sha256": "5904ba9b9ab22ffd349a91004502cc34648fad846f2f98c46779b5ed53d150e1"
+                  "sha256": "be79e86a64977d6cea5df7c55759b3179d01cb34b21693a3aacf1f4363f40796"
                 },
                 "4": {
                   "src": "media/storybook-michael/en/page-04.mp3",
-                  "bytes": 266925,
+                  "bytes": 169028,
                   "frameSpanMs": 16680,
-                  "sha256": "ad2e745b37f16e23dc54d94babcbb54e9191389a6589de74c251a7528304c73f"
+                  "sha256": "475f849bf784b99478040efc7d063d395aae2705ea3171fbe605a88ea5df9040"
                 },
                 "5": {
                   "src": "media/storybook-michael/en/page-05.mp3",
-                  "bytes": 350253,
+                  "bytes": 226580,
                   "frameSpanMs": 21888,
-                  "sha256": "9fc906873823cd2b31db61b4766bd10a3d285a6357ac0d44b8b74e46dc6c02fb"
+                  "sha256": "9722e5b505d0493cd6ae931afa27fd561ec06a59c9070f594e06c2da2a6e9272"
                 },
                 "6": {
                   "src": "media/storybook-michael/en/page-06.mp3",
-                  "bytes": 364845,
+                  "bytes": 234260,
                   "frameSpanMs": 22800,
-                  "sha256": "91a8d39ad415cb5fcbbbc1bfda39e92e9d260492c35d7e7c54f2f13827b7a66e"
+                  "sha256": "4c74fcc3b32fbc05ced5db3dae7a8f8a686d10cbb7e2472479a46c73904e094d"
                 },
                 "7": {
                   "src": "media/storybook-michael/en/page-07.mp3",
-                  "bytes": 254637,
+                  "bytes": 165092,
                   "frameSpanMs": 15912,
-                  "sha256": "44f831466cdecb27b77f65e21ca0ceead05bb79ad9f9afb15aebb1b0194ce3e3"
+                  "sha256": "750249f7c5e3e92410c669e8e0bd3710a81d51bd51932ef6f765bf1d55df03e7"
                 },
                 "8": {
                   "src": "media/storybook-michael/en/page-08.mp3",
-                  "bytes": 301101,
+                  "bytes": 190940,
                   "frameSpanMs": 18816,
-                  "sha256": "915f611359185057bcac25ac95418adac2c7002e367b32393f7f18c9fe12ec75"
+                  "sha256": "c0d19560804dae664f50045d480680e0c336d803cd8bbd7830ce000c038af7f9"
                 },
                 "9": {
                   "src": "media/storybook-michael/en/page-09.mp3",
-                  "bytes": 340269,
+                  "bytes": 219500,
                   "frameSpanMs": 21264,
-                  "sha256": "7474f6f60fbde8ddcaf2ed26bdb434c79541f7b8cccbc189bade506562bcf646"
+                  "sha256": "332f380325be7bf4ad71764df0c9102d25c33b6d347dbf36ba013bbdd047c9f4"
                 },
                 "10": {
                   "src": "media/storybook-michael/en/page-10.mp3",
-                  "bytes": 294957,
+                  "bytes": 189284,
                   "frameSpanMs": 18432,
-                  "sha256": "a947e80bceb8bd556ceeef543769731e9d5192ded3b18df50285a32be3bf74f9"
+                  "sha256": "60efab9732914f303a58d5066638d01db76bb942473bd3ad4d47da57df111f3a"
                 }
               }
             },
