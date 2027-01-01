@@ -1,0 +1,9 @@
+# Seven saint cards stand on a Maronite or Catholic source
+
+The cards of 7, 8, 9, 11, 13 and 14 January and of 9 February 2027, on the twelve homepages and in the archive ([Saint of the Day](https://marsharbel.com/saint-of-the-day) and its eleven translations), named an Orthodox site as their source. Now they name and link the Synaxarion of the Lebanese Maronite Order, the Roman Martyrology or the Gospel. What the new source does not say is taken out. No address, title, name or date changed, and there are no new sentences.
+
+- Every card in the archive whose day comes from a calendar of the Eparchy of Saint Maron now links that calendar from the words "Maronite calendar": 162 cards, in twelve languages. The cards on the homepages had this link already.
+- The Italian prayer for the dead on `/it/tutti-i-santi` stands as the Compendium of the Catechism prints it, and the page names it.
+- The rule behind it: [catholic-sources.md](../../catholic-sources.md). `scripts/qa/test_catholic_sources.py` counts the cards that still wait for such a source.
+
+After deployment: open the archive in English, Arabic and French, then submit the twelve archive pages and `/it/tutti-i-santi` to IndexNow.
