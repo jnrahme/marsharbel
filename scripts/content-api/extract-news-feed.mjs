@@ -26,7 +26,7 @@ export function parseFeed(html) {
     const img = body.match(/<img([^>]*)\/>/);
     const at = (attrs, name) => { const x = attrs.match(new RegExp(`\\s${name}="([^"]*)"`)); return x ? ent(x[1]) : null; };
     const t = body.match(/<h3 class="news-row-title"><a class="card-cover news-row-link" href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/);
-    const sum = body.match(/<p class="news-row-summary">([\s\S]*?)<\/p>/);
+    const sum = body.match(/<p class="news-row-summary"[^>]*>([\s\S]*?)<\/p>/);
     const meta = body.match(/<p class="news-row-meta"><span class="chip chip-[^"]*">([\s\S]*?)<\/span> <time datetime="([^"]*)">([\s\S]*?)<\/time><\/p>/);
     const href = t ? ent(t[1]) : null;
     items.push({

@@ -79,7 +79,9 @@ def preimage(root,path,current):
             if (root/rel).read_bytes()!=home.git(root,'show',head+':'+rel):
                 raise ValueError('MB16 film: raw native HEAD fidelity differs '+rel)
         from i18n.guide_nav import without_film_nav  # The shared header comes off byte for byte before anything is compared.
-        if current!=without_film_nav((root/PATH).read_text(encoding='utf-8')).encode():raise ValueError('MB16 film: caller differs from native candidate')
+        from i18n.film_availability_dec14 import strip as earlier_date  # The caller hands over the page with the earlier check date back.
+        native=earlier_date(PATH,(root/PATH).read_bytes()).decode()
+        if current!=without_film_nav(native).encode():raise ValueError('MB16 film: caller differs from native candidate')
         home.preimage(root,'index.html',(root/'index.html').read_bytes())
         original=home.git(root,'show',home.BASE+':'+PATH)
         if home.sha(original)!=record['originalSha256']:raise ValueError('MB16 film: original fixed-base hash differs')

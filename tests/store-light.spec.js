@@ -228,6 +228,7 @@ test('a lost context tells the page, and one canvas serves many pieces', async (
 /* The clothes rack (store-rack.js): drawn from photographs that may come late or not at all. */
 test('the clothes rack hangs without a photograph that fails, rests when nothing moves and says when it is lost', async ({ page }) => {
   const wrong = await bench(page, { block: ['**/missing-*.webp'] });
+  await page.addScriptTag({ url: '/store-sway.js' });
   await page.addScriptTag({ url: '/store-rack.js' });
   await page.evaluate(() => {
     const c = window.canvas(360, 420), shots = ['CharbelH', 'IronT', 'StillT'], said = window.said = [], bad = window.bad = [];
@@ -252,6 +253,7 @@ test('the clothes rack hangs without a photograph that fails, rests when nothing
 test('a photograph that never answers does not keep the rack dark, and a finger touches the garment it sees', async ({ page }) => {
   const wrong = await bench(page);
   await page.route('**/silent-*', () => {});
+  await page.addScriptTag({ url: '/store-sway.js' });
   await page.addScriptTag({ url: '/store-rack.js' });
   await page.evaluate(() => {
     const c = window.canvas(700, 420), list = ['a-tee', 'b-hoodie', 'c-tee', 'd-hoodie', 'e-tee'].map((handle, i) => ({ handle, pictures: i === 1 ? ['silent-back', 'silent-front'] : handle.endsWith('tee') ? ['IronT', 'StillT'] : ['CharbelH', 'CharbelH'] }));
@@ -297,7 +299,8 @@ for (const handle of ['saint-charbel-organic-tote-bag','iron-sharpens-iron-poste
     const result = await page.evaluate(async handle => {
       const item = window.scStore3D.thing(window.canvas(120,150),{handle});
       if (!await item.ready()) throw Error(handle);
-      const turn = async by => { item.turn(by,0); await window.next(); await new Promise(r => setTimeout(r,300)); return item.angle(); };
+      // It leaves its edge in the first picture after a pause. Without a graphics card that picture itself can take longer than the pause.
+      const turn = async by => { item.turn(by,0); await window.next(); await new Promise(r => setTimeout(r,300)); await window.next(); return item.angle(); };
       const far = await turn(30);
       item.side('front'); await window.next();
       const edge = await turn(Math.PI/2);

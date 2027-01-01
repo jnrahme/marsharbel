@@ -100,7 +100,7 @@ The test store stays password-on and unpublished. Apply these before any product
 - **Joey rejects AI-looking merch art** ("AI slop") on tees, mugs, and totes (14–17 Nov 2026 and the 20 Nov audit). New work may use a tattoo / pencil-sketch / crosshatched ink look as a style guide only, not a copy of someone else's drawing.
 - **Keep the original Jesus Saves face** exactly as it is. Do not swap faces. Do not use Dürer, "peaceful" face options, or other face-option files (APPLY.md; Joey, 20–22 Nov 2026). An earlier 20 Nov note that he preferred a peaceful public-domain Christ after rejecting a tortured-looking face is superseded for Jesus Saves by this keep-the-original rule.
 - **No captions or footers on the art.**
-- Scripture must be a standard translation, checked word for word: cite **1 Peter 1:18-19** (not 1:19 alone); Iron Sharpens Iron uses a standard rendering (for example NIV/NASB/NABRE "one person sharpens another"), not The Message's "one friend sharpens another"; **WITH HIS STRIPES** for the KJV Isaiah 53:5 design (20 Nov 2026 audit and Joey's "fix all of them").
+- Scripture must be a standard translation, checked word for word: cite **1 Peter 1:18-19** (not 1:19 alone); Iron Sharpens Iron uses a standard rendering (for example NIV/NASB/NABRE "one person sharpens another"), not The Message's "one friend sharpens another"; **WITH HIS STRIPES** for the KJV Isaiah 53:5 design (20 Nov 2026 audit and Joey's "fix all of them"). Since 31 Dec 2026 a verse on the website stands only as a Catholic Bible prints it (section 4). Whether the shirts and mugs that follow the KJV, NIV or NASB change is an open question for Joey.
 - Liked references: black streetwear designs A Pray For Us and B Saint Charbel Back (halftone face). Design C Heart of Annaya was rejected (14–17 Nov 2026).
 - Saint Benedict Medal: apply **v2** (12×12 back), not v1. The Iron Sharpens Iron alternate "as one friend" files are reference only; do not apply unless asked (APPLY.md).
 - Live backs A, B, J1, and J2 are dark-garment (CREAM) only in the v5 set; there is no light-garment INK file for those four. Live D has both.
@@ -116,6 +116,7 @@ Rosary, prayers, saints, accuracy, and AI.
 ### Accuracy and sources
 
 - Re-derive factual claims from primary sources before shipping (Holy See, UNESCO, and other cited sources). Do not ship claims from memory or from competitor sites (site repo `AGENTS.md`).
+- **Every prayer and every Bible verse comes from a Catholic or Maronite source** (Joey, 31 Dec 2026: "this is 100% crucial"). For a prayer a Maronite source first, then another Catholic one, then our best judgment. A verse only as a Catholic Bible of that language prints it. Which Bible that is: site repo `docs/catholic-sources.md`.
 - Original content only: nothing copied from competitors, no thin or AI-looking pages.
 - Use "Letters", never "testimonials".
 - Journalist-quality pages: images, videos, links, references. Pictures on every page.
@@ -631,7 +632,6 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - Chromium on GitHub's Linux rounds every letter to whole pixels. The titles passed on the Mac and failed there, although no phone rounds. A test of line breaks starts its browser with `--font-render-hinting=none`.
 - The same rounding pushed the button "Try again" below its words in the tote at 320 px; two pixels were left. To find such a place at home, add `* { letter-spacing: .4px !important }` to the page: about what the rounding adds. If the layout breaks, give it more room; do not loosen the test.
 
-
 ## The angel page in eleven languages (2026-12-29)
 
 - Mistake: I started a language build with a changed word list that was not committed, and changed another one while it ran. The proof of the travel pages compares such files with HEAD and stopped after five minutes. Rule: commit catalogs, lists and tests by name first, and change no file of the repository while a language build runs.
@@ -800,6 +800,19 @@ On a direct link to a clothing section, Chromium focused the original button whe
 - A completed payment erased the evidence used to hold an ambiguous Undo. A quantity decrease also left a hidden piece that Undo could reuse without creating a new one. Check the old row’s stored position as well as any pending checkout, and apply the same review rule when a hidden piece becomes visible again.
 - The sale tests left the document open after the mock checkout returned 204. Clearing storage in the same tab removed the order without notifying that tab. Its remembered checkout made every other read ask for review on a fresh order. Pause only while an unpaid order record exists. Check a new choice of the same size and of a different size, then verify the next checkout contains only those new pieces.
 - I left one byte of room in the cart download on the Mac. The same file measured 5,375 bytes with zlib 1.2.12 and 5,387 with the Node distribution’s 1.3.1 build. GitHub rejected it. Removing the generated banner kept every executable byte intact. Check both compressors and report the measured size and zlib version when the limit is exceeded.
+
+## 2026-12-31 — Prayers and verses from Catholic sources
+
+- Three saints' pages had stood on Anglican books for months, each with an honest source line: the Creed of 1662, Cranmer's prayer of Saint John Chrysostom, Pusey's Augustine. The line was true and the source was wrong. Ask whose book it is, not only whether there is one.
+- The Arabic library named the Douay-Rheims Bible over verses that follow the Protestant Van Dyck Bible word for word. A label proves nothing. Compare the words with the book.
+- A Catholic translator is not a Catholic print. Figueiredo of London 1866 and Wujek of Warsaw 1923 are Bible Society prints without the seven books. Look for Tobit and Maccabees in the list of books, and for the approval at the front.
+- In seven languages no page had a Protestant wording, and still 26 verses were wrong: translations of our own of the English verse, printed as Scripture. The same on the angel page in Hindi, Thai and Chinese, with a source line that said so. A verse is copied from a Catholic Bible of that language, or it is not there.
+- "Traditional", "public domain" and "widely published" had hidden that nobody knew the source. An entry of a library needs a book or a page that a reader can open.
+- `git grep -E '\bword\b'` finds nothing on a Mac, without an error. Use `git grep -P`. Before you believe that a search found nothing, let it find something that you know is there.
+- archive.org can answer 200 with a page picture that is cut off in the middle. Look at the picture, and ask for another width.
+- The proofs of sealed pages compare with the last commit. Commit a change of `scripts/i18n/page_repairs.json` first, then run them.
+- The first test for Protestant prints knew "Wujka 1923" and passed two pages that said "Wujka, wyd. 1923" and "Figueiredo, 1866". Give a pattern the exact line of the page that it must refuse, and see it fail there before you believe it.
+- After the blocks with a source line, read the paragraphs. A verse in the middle of a sentence had the words of the NIV on one page and no name of a Bible on another, and three more Arabic pages opened with Van Dyck's words under the name Douay-Rheims.
 
 ## The shelf of real books (2026-12-30)
 

@@ -9,6 +9,8 @@ const labels = require('../locales/en/common.json');
 const urls = ['/', '/ar/', '/saint-charbel-novena-day-9', '/ar/novena', '/history', '/saints', '/news', '/ar/news',
   '/angel-prayers', '/store', '/rosary-minibook', '/testimonies'];
 const button = '.sc-motion';
+// Here and not only in the hook: on a busy machine the new window itself can take longer than the usual 30 seconds.
+test.describe.configure({ timeout: soft ? 300000 : 60000 });
 test.use({ serviceWorkers: 'block', launchOptions: async ({ browserName }, use) => {
   if (browserName !== 'chromium') return use({});
   await use({ args: soft
@@ -16,7 +18,6 @@ test.use({ serviceWorkers: 'block', launchOptions: async ({ browserName }, use) 
 } });
 test.beforeEach(async ({ context, baseURL }, info) => {
   test.skip(!['phone', 'laptop'].includes(info.project.name), 'The tests also check four widths and two text sizes.');
-  test.setTimeout(soft ? 180000 : 60000);
   await context.route(u => /^https?:/.test(u.protocol) && u.origin !== new URL(baseURL).origin, route => route.abort());
   await arabicLetters(context);
   await context.addInitScript(() => {
@@ -63,7 +64,22 @@ async function rested(read) {
   }, { timeout: 90000, intervals: [120] }).toBeGreaterThan(soft ? 6000 : 1200);
   return was;
 }
-for (const path of urls) test('one clear, named target on ' + path, async ({ page }) => {
+// A stopped scene has painted its finished picture and does not answer the mouse. Without a graphics card pictures come up to a second apart,
+// and one that waited for its file can come many seconds later. Then the scene is asked again, three times at most: one that moves or answers never passes.
+async function deaf(page, read, move) {
+  for (let left = soft ? 3 : 1; left--;) {
+    const still = await read();
+    await move();
+    await page.waitForTimeout(650);
+    const now = await read();
+    if (now === still || !left) return expect(now, 'pictures of a stopped scene').toBe(still);
+    await rested(read);
+  }
+}
+// Without a graphics card one picture of a large window can take a minute on the phone, whose screen is three times as fine.
+// There the phone checks the narrow windows and the laptop the wide ones. Everywhere else both check all of them.
+const windows = (narrow, all = [[320, 568], [390, 664], [820, 1180], [1366, 768]]) => soft ? all.filter(([width]) => width < 800 === narrow) : all;
+for (const path of urls) test('one clear, named target on ' + path, async ({ page }, info) => {
   await open(page, path);
   const lang = await page.evaluate(() => document.documentElement.lang), words = require('../locales/' + lang + '/common.json');
   const control = page.locator(button);
@@ -75,7 +91,7 @@ for (const path of urls) test('one clear, named target on ' + path, async ({ pag
   await expect(control).toHaveAccessibleName(words['motion.stop']);
   for (const px of [16, 32]) {
     await page.evaluate(px => document.documentElement.style.fontSize = px + 'px', px);
-    for (const [width, height] of [[320, 568], [390, 664], [820, 1180], [1366, 768]]) {
+    for (const [width, height] of windows(info.project.name === 'phone')) {
       await page.setViewportSize({ width, height });
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
       const error = await control.evaluate((el, size) => {
@@ -136,6 +152,34 @@ test('a stop survives reload, page and language changes, and the system always w
   await expect(page.locator('#sc-bar')).toBeVisible();
   await expect(page.locator(button)).toBeHidden();
   await expect(page.locator('html')).toHaveAttribute('data-sc-still', '');
+});
+test('a page that the browser itself translates keeps the button and its words', async ({ page }) => {
+  await open(page, '/news');
+  const control = page.locator(button), speak = lang => page.evaluate(lang => { document.documentElement.lang = lang; }, lang);
+  await expect(control).toHaveAccessibleName(labels['motion.stop']);
+  // Chrome writes the language it translates into on the page. The site has no words in Dutch.
+  await speak('nl');
+  await control.click();
+  await expect(control).toBeVisible();
+  await expect(control).toHaveAccessibleName(labels['motion.play']);
+  await control.click();
+  await expect(control).toHaveAccessibleName(labels['motion.stop']);
+  // Arabic is a language of the site whose two words still wait for a native reader. No button there with English words.
+  await speak('ar');
+  await expect(control).toBeHidden();
+  await speak('en');
+  await expect(control).toBeVisible();
+});
+test('a page that is translated before its first scene still gets the button', async ({ page }) => {
+  // The home page leads here. The mountain is out of sight, so it asks for the button only when the visitor goes up to it.
+  await page.goto('/prayer-library#find-a-prayer');
+  await expect(page.locator('#sc-bar .sc-menu-btn')).toBeVisible();
+  await page.waitForLoadState('load');
+  await page.waitForTimeout(600);
+  await expect(page.locator(button)).toHaveCount(0);
+  await page.evaluate(() => { document.documentElement.lang = 'nl'; scrollTo({ top: 0, behavior: 'instant' }); });
+  await expect(page.locator(button)).toHaveAccessibleName(labels['motion.stop'], { timeout: wait(15000) });
+  await expect(page.locator(button)).toBeVisible();
 });
 test('the wish of the system arrives also while the scenes keep asking for it', async ({ page }) => {
   await open(page, '/saint-charbel-novena-day-9');
@@ -280,11 +324,8 @@ for (const path of ['/', '/saint-charbel-novena-day-9', '/news', '/store', '/ang
     await expect.poll(count, { timeout: wait(10000) }).toBeGreaterThan(8);
     const control = page.locator(button);
     await control.evaluate(el => el.click());
-    await page.waitForTimeout(500);
-    const still = await page.evaluate(() => window.draws);
-    await page.mouse.move(210, 250);
-    await page.waitForTimeout(600);
-    expect(await page.evaluate(() => window.draws)).toEqual(still);
+    if (soft) await rested(count); else await page.waitForTimeout(500);
+    await deaf(page, count, () => page.mouse.move(210, 250));
     const before = await count();
     await control.evaluate(el => el.click());
     await expect.poll(count, { timeout: wait(8000) }).toBeGreaterThan(before + 3);
@@ -302,10 +343,9 @@ for (const [path, section] of [['/', '#monthly-prayer'], ['/store', '#candleligh
     await page.locator(section).evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     // A new section can paint its finished picture once.
     await page.waitForTimeout(800);
-    const still = await rested(count);
-    await page.mouse.move(135, 322);
-    await page.waitForTimeout(600);
-    expect(await count()).toBe(still);
+    await rested(count);
+    await deaf(page, count, () => page.mouse.move(135, 322));
+    const still = await count();
     await control.evaluate(el => el.click());
     await expect.poll(count, { timeout: wait(10000) }).toBeGreaterThan(still + 3);
   });
@@ -326,13 +366,14 @@ test('the real rack settles even mid-glide and the same clothes still turn', asy
   await page.locator('.rail-next').click();
   await page.locator(button).evaluate(el => el.click());
   await page.waitForTimeout(500);
-  const rest = await rested(count);
+  await rested(count);
   const rail = page.locator('#vespers .rail');
-  await rail.hover();
-  await expect(rail).toHaveCSS('cursor', 'pointer');
-  await page.mouse.move(2, 2);
-  await page.waitForTimeout(650);
-  expect(await count()).toBe(rest);
+  await deaf(page, count, async () => {
+    await rail.hover();
+    await expect(rail).toHaveCSS('cursor', 'pointer');
+    await page.mouse.move(2, 2);
+  });
+  const rest = await count();
   await page.locator('.rail-flip').click();
   await expect.poll(count).toBeGreaterThan(rest);
   await page.locator(button).evaluate(el => el.click());
@@ -414,7 +455,7 @@ for (const [route, room, flame] of [['/news', false, false], ['/saint-charbel-no
 }
 
 test('the floating bar keeps every 44 pixel target separate in all twelve languages', async ({ context }) => {
-  test.setTimeout(150000);
+  test.setTimeout(soft ? 300000 : 150000);
   async function check(page, code) {
     await page.setViewportSize({ width: 320, height: 568 });
     const words = require('../locales/' + code + '/common.json');
@@ -483,18 +524,17 @@ for (const path of ['/art', '/art/lebanese-saints']) {
     const position = await room.innerText();
     await page.locator(button).evaluate(el => el.click());
     await quiet(page);
-    const stopped = await rested(draws);
-    await page.mouse.move(183, 216);
-    await page.waitForTimeout(650);
-    expect(await draws()).toBe(stopped);
+    await rested(draws);
+    await deaf(page, draws, () => page.mouse.move(183, 216));
+    const stopped = await draws();
     await expect(canvas).toBeInViewport();
     await expect(room).toHaveText(position);
     await next.click();
     await expect(room).not.toHaveText(position);
     await expect.poll(draws).toBeGreaterThan(stopped);
-    const second = await rested(draws);
-    await page.waitForTimeout(500);
-    expect(await draws()).toBe(second);
+    await rested(draws);
+    await deaf(page, draws, () => page.mouse.move(186, 219));
+    const second = await draws();
     await page.locator(button).evaluate(el => el.click());
     await expect.poll(draws).toBeGreaterThan(second + 100);
   });
@@ -502,7 +542,7 @@ for (const path of ['/art', '/art/lebanese-saints']) {
 
 test.describe('reading after a stop', () => {
   // The whole opening of the homepage on a software card.
-  test.beforeEach(() => test.setTimeout(soft ? 240000 : 150000));
+  test.beforeEach(() => test.setTimeout(soft ? 400000 : 150000));
   const clickMotion = page => page.locator(button).evaluate(el => el.click());
   const at = (page, top) => page.evaluate(top => scrollTo({ top, behavior: 'instant' }), top);
   const y = page => page.evaluate(() => scrollY);

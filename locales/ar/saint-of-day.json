@@ -1,31 +1,4 @@
 {
-  "2026-12-28": {
-    "heading": "Saint of the Day",
-    "calendar": "Maronite calendar",
-    "name": "The Adoration of the Magi",
-    "story": "On December 28, the Maronite Church remembers the visit of the Magi. Matthew tells how they followed a star, found the child Jesus with Mary, and offered him gifts. Their visit gives us a moment to ask what we can offer God today.",
-    "provenance": "Based on Matthew 2:1–12.",
-    "infoCta": "Read about the visit of the Magi",
-    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
-  },
-  "2026-12-29": {
-    "heading": "Saint of the Day",
-    "calendar": "Maronite calendar",
-    "name": "The Flight into Egypt and the Children of Bethlehem",
-    "story": "On December 29, the Maronite calendar remembers the Holy Family’s flight into Egypt and the children killed at Bethlehem. In Matthew’s Gospel, Joseph takes Mary and Jesus to safety after a warning in a dream. Today we can pray for children and families forced to leave home.",
-    "provenance": "Based on Matthew 2:13–18.",
-    "infoCta": "Read about the flight into Egypt",
-    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
-  },
-  "2026-12-30": {
-    "heading": "Saint of the Day",
-    "calendar": "Maronite calendar",
-    "name": "The Return from Egypt",
-    "story": "On December 30, the Maronite Church remembers the Holy Family’s return from Egypt. Matthew tells how Joseph learned in a dream that he could return with Jesus and Mary. The journey gives us a reason to pray for families waiting to go home safely.",
-    "provenance": "Based on Matthew 2:19–21.",
-    "infoCta": "Read about the return from Egypt",
-    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
-  },
   "2026-12-31": {
     "heading": "Saint of the Day",
     "calendar": "Maronite calendar",
@@ -69,6 +42,33 @@
     "story": "On January 4, the Maronite calendar lists Saint Elizabeth Ann Seton. Born in New York on August 28, 1774, she was widowed and embraced the Catholic faith, and with the Sisters of Charity of Saint Joseph, which she founded, she devoted herself to the education of girls and the support of poor children. She died in 1821 and was canonized by Pope Paul VI on September 14, 1975. Her life invites us to care for children in need.",
     "provenance": "Brief account based on the Dicastery for the Causes of Saints biography and Vatican News.",
     "infoCta": "Read about Saint Elizabeth Ann Seton",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2027-01-05": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Vigil of the Glorious Epiphany of the Lord",
+    "story": "On January 5, the Maronite calendar keeps the Vigil of the Glorious Epiphany of the Lord, the day before the feast. The calendar also lists Saint Paul, the First Hermit, Saint Syncletica of Alexandria and Saint John Neumann separately on this date. On the eve of the feast, we can prepare our hearts to welcome Christ.",
+    "provenance": "The 2027 Eparchial Desk Calendar names the vigil. Paul, Syncletica and John Neumann are distinct listings.",
+    "infoCta": "Read Luke’s account of John the Baptist",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2027-01-06": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "The Glorious Epiphany of the Lord",
+    "story": "On January 6, the Maronite Church celebrates the Glorious Epiphany of the Lord, a Holy Day of Obligation. The feast recalls the Lord’s baptism in the Jordan, which the day’s Gospel reading from Luke recounts. It is a day to remember our own baptism and to thank God for it.",
+    "provenance": "Based on Luke 3:15–22.",
+    "infoCta": "Read Luke’s account of the Lord’s baptism",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2027-01-07": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "The Praises of Saint John the Baptist",
+    "story": "On January 7, the day after the Glorious Epiphany, the Maronite calendar keeps the Praises of Saint John the Baptist. John prepared the way for the Lord and baptized him in the Jordan. His example invites us to point others toward Christ.",
+    "provenance": "The OCA describes the custom of honoring the Forerunner on the day after Theophany.",
+    "infoCta": "Read about Saint John the Baptist",
     "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
   }
 }

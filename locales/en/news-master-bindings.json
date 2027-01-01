@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "news.html",
-  "masterSha256": "d1fb39d849873846aea30419c09d694ac45d527a3e2cf33d06116b426a5d3f55",
+  "masterSha256": "e7e6c67bcf3a87f2aea0e3a27cba5f93988fcb46e82f9f99b72191a176e8970a",
   "sourceRevision": "764dd3d",
   "bindings": [
     {
@@ -3552,6 +3552,55 @@
       "source": "Annaya-Kfarbaal municipality ceremony as reported by Lebanon24 (Arabic), December 1, 2026",
       "kind": "text",
       "nodeIndex": 0
+    },
+    {
+      "key": "news.latest-news.source",
+      "selector": "#credit-fides-missionaries-killed-2026-12-30 > span:nth-of-type(2)",
+      "source": "Source:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.fides-2026.title",
+      "selector": "#fides-missionaries-killed-2026-12-30 > div:nth-of-type(1) > h3:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Fides: 21 Catholic missionaries and pastoral workers killed in 2026, among them a Maronite priest in Lebanon",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.fides-2026.summary",
+      "selector": "#fides-missionaries-killed-2026-12-30 > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Fides News Agency's annual report, published December 30, counts 21 Catholic missionaries and pastoral workers killed in 2026, up from 17 in 2025: one bishop, nine priests, one religious sister and ten laypeople. They include Father Pierre al-Rai, Maronite parish priest of Qlayaa in southern Lebanon, who died on March 9 of injuries from an Israeli bombardment, and Chadi Ammar, a 20-year-old Order of Malta volunteer killed a few days later by an Israeli airstrike. The list covers Catholics involved in pastoral work who died violently, whether or not out of hatred of the faith. Fides says deciding who is a martyr is not its role.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.fides-2026.date",
+      "selector": "#fides-missionaries-killed-2026-12-30 > div:nth-of-type(1) > p:nth-of-type(2) > time:nth-of-type(1)",
+      "source": "December 30, 2026",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.fides-2026.chip",
+      "selector": "#fides-missionaries-killed-2026-12-30 > div:nth-of-type(1) > p:nth-of-type(2) > span:nth-of-type(1)",
+      "source": "Update",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.fides-2026.title",
+      "selector": "#credit-fides-missionaries-killed-2026-12-30 > span:nth-of-type(1)",
+      "source": "Fides: 21 Catholic missionaries and pastoral workers killed in 2026, among them a Maronite priest in Lebanon",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.fides-2026.source",
+      "selector": "#credit-fides-missionaries-killed-2026-12-30 > a:nth-of-type(1)",
+      "source": "Fides News Agency annual report as reported by Vatican News, December 30, 2026",
+      "kind": "text",
+      "nodeIndex": 0
     }
   ],
   "messages": {
@@ -3862,6 +3911,11 @@
     "news.annaya-square.summary": "On December 1, 2026, the Annaya-Kfarbaal municipality inaugurated \"Pope Leo XIV Square\" on the first anniversary of the Pope's visit to Lebanon and his stop at Saint Charbel's tomb in Annaya, under the patronage and in the presence of Apostolic Nuncio Mgr Paolo Borgia. The ceremony, held in the courtyard of the municipal building, unveiled a mosaic of the Pope and a bronze candle like the one he lit at the tomb. The Nuncio, Bishop Michel Aoun, Fr Milad Tarabieh (superior of the Monastery of Saint Maron) and Mayor Mark Abboud together unveiled the monument, and attendees then prayed at the monastery. Mayor Abboud announced that the municipal council had decided to make Pope Leo XIV an honorary citizen of Annaya. Mgr Borgia said, as reported, that the Pope was glad to visit the tomb and had inaugurated a church of Saint Charbel in Peru, and he promised to pass on news of the square to the Pope.",
     "news.annaya-square.date": "December 1, 2026",
     "news.annaya-square.chip": "Saint Charbel",
-    "news.annaya-square.source": "Annaya-Kfarbaal municipality ceremony as reported by Lebanon24 (Arabic), December 1, 2026"
+    "news.annaya-square.source": "Annaya-Kfarbaal municipality ceremony as reported by Lebanon24 (Arabic), December 1, 2026",
+    "news.fides-2026.title": "Fides: 21 Catholic missionaries and pastoral workers killed in 2026, among them a Maronite priest in Lebanon",
+    "news.fides-2026.summary": "Fides News Agency's annual report, published December 30, counts 21 Catholic missionaries and pastoral workers killed in 2026, up from 17 in 2025: one bishop, nine priests, one religious sister and ten laypeople. They include Father Pierre al-Rai, Maronite parish priest of Qlayaa in southern Lebanon, who died on March 9 of injuries from an Israeli bombardment, and Chadi Ammar, a 20-year-old Order of Malta volunteer killed a few days later by an Israeli airstrike. The list covers Catholics involved in pastoral work who died violently, whether or not out of hatred of the faith. Fides says deciding who is a martyr is not its role.",
+    "news.fides-2026.date": "December 30, 2026",
+    "news.fides-2026.chip": "Update",
+    "news.fides-2026.source": "Fides News Agency annual report as reported by Vatican News, December 30, 2026"
   }
 }

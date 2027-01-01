@@ -1971,7 +1971,7 @@ test('a cotton tee stays below its hook on the way from Found to Always', async 
     console.log('hem',motion);
     expect(motion.key).toBe('toddler/always');
     expect(motion.aligned).toBe(true);
-    expect(motion.samples).toBeGreaterThan(370); // Only the hanging pieces reach the GPU.
+    expect(motion.samples).toBeGreaterThan(280); // The cloth is quiet sooner than it was. Only the hanging pieces reach the GPU.
     expect(motion.max).toBeGreaterThan(2);
     expect(motion.max).toBeLessThan(25);
     expect(motion.low).toBeGreaterThan(.40);
@@ -2177,7 +2177,7 @@ for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
   });
 }
 // ---- The weight of the cloth. Two cross-sections of the mesh that goes to the card, picture by picture, while the line glides one place on.
-// The hanger alone drives them: the cloth stays behind when it starts, swings through when it stops, the hem later and wider than the shoulders.
+// The hanger alone drives them: a piece leans back as one whole when it is pulled, and sways out once, a little, when it stops. More than that looked like rubber (Joey, 31 December 2026).
 for (const [hash, going] of [['kids', ['love', 'always']], ['clothing', ['crew', 'denim']]]) {
   test('the cloth stays behind its hanger, swings through and comes to rest, without a change of its dye, in ' + hash, async ({}, info) => {
     const at = await open(info, PHONE, hash, { before:steadyClock });
@@ -2250,15 +2250,17 @@ for (const [hash, going] of [['kids', ['love', 'always']], ['clothing', ['crew',
       }, [kids,going]);
       for (const t of traces) {
         console.log('swing',JSON.stringify(t));
-        expect.soft(t.frames,t.id).toBeGreaterThan(50);
-        expect.soft(t.hem,t.id + ': the hem stays behind').toBeGreaterThan(3);
-        expect.soft(t.hem,t.id).toBeLessThan(18);
+        expect.soft(t.frames,t.id).toBeGreaterThan(38);
+        expect.soft(t.hem,t.id + ': the hem stays behind').toBeGreaterThan(.8);
+        expect.soft(t.hem,t.id + ': as on the shirt rack').toBeLessThan(10);
         expect.soft(t.hem - t.shoulders,t.id + ': wider than the shoulders').toBeGreaterThan(1);
+        expect.soft(t.hem - t.shoulders,t.id + ': but in one piece with them').toBeLessThan(4);
         expect.soft(t.delay,t.id + ': and later').toBeGreaterThanOrEqual(32);
         expect.soft(t.delay,t.id).toBeLessThan(300);
         expect.soft(t.start,t.id + ': at once, without a wait').toBeLessThan(420);
-        expect.soft(t.back,t.id + ': swings through').toBeLessThan(-.8);
-        expect.soft(t.quiet,t.id + ': quiet 1.2 seconds after the line').toBeLessThan(.65);
+        expect.soft(t.back,t.id + ': sways out').toBeLessThan(-.9);
+        expect.soft(t.back,t.id + ': softly').toBeGreaterThan(-4);
+        expect.soft(t.quiet,t.id + ': quiet 1.2 seconds after the line').toBeLessThan(.3);
         expect.soft(t.tint,t.id).toBeLessThan(.04);
         expect.soft(t.drift,t.id).toBeLessThan(.025);
       }
@@ -2513,7 +2515,7 @@ test('the sale photograph lasts through a stalled and failed catalog and gives i
     await expect(page.locator('#store-shut')).toBeVisible({ timeout: 10000 });
     await expect(photo).toHaveCSS('opacity', '1');
     await expect(section.locator('.collection-offer')).toBeHidden();
-    await expect(page.locator('#store-shut a')).toHaveAttribute('href', /\/collections\/all$/);
+    await expect(page.locator('#store-shut a')).toHaveAttribute('href', 'https://aca2dx-ts.myshopify.com/collections/all?utm_source=marsharbel&utm_medium=referral&utm_campaign=store&utm_content=collections-all');
     state.down = false;
     await page.locator('#store-again').click();
     await section.evaluate(e => e.scrollIntoView({ behavior: 'instant' }));
@@ -2600,6 +2602,65 @@ for (const hash of ['clothing', 'kids']) test('the hanger stays under the finger
   } finally { await at.end(); }
 });
 
+// Joey, 31 December 2026: the movement "looks extremely bad". A swipe goes on in its own direction, stops on a piece without passing it, soon, and no print is bent on the way.
+for (const hash of ['clothing', 'kids']) test('a swipe stops on the next piece in one direction, soon, and the cloth keeps its shape, in ' + hash, async ({}, info) => {
+  const at = await glass(info, hash), { page, section, pace, middle: m, y } = at;
+  try {
+    let from = 0;
+    for (const [name, places, ms, want] of [['short', -.55, 170, [1]], ['back', .55, 170, [-1]], ['long', -1.1, 330, [1, 2]], ['hard flick', -1.2, 110, [1, 2]], ['small quick flick', .16, 45, [-1]], ['tiny quick flick', -.09, 24, [1]]]) {
+      const half = Math.round(places * pace / 2), way = Math.sign(-places);
+      await section.evaluate(e => { e.shape = []; e.still = false; (function look() { const s = e.wardrobe.state; e.shape.push([performance.now(), s.turnAt, Math.max(...s.items.map(g => Math.abs(g[11]))) * 180 / Math.PI, Math.max(...s.items.map(g => Math.abs(g[11] - g[10]))) * 180 / Math.PI]); if (!e.still) requestAnimationFrame(look); })(); });
+      let up; await at.watch(async () => { await finger(page, stroke([m - half, y], [m + half, y], ms)); up = await page.evaluate(() => performance.now()); }, 1600);
+      const seen = await section.evaluate(e => { e.still = true; return e.shape; }), end = seen.at(-1)[1], free = seen.filter(p => p[0] > up);
+      const back = Math.max(0, ...seen.slice(1).map((p, i) => (seen[i][1] - p[1]) * way)), past = Math.max(...seen.map(p => (p[1] - end) * way)), rest = Math.max(0, ...free.filter(p => Math.abs(p[1] - end) > .01).map(p => p[0] - up));
+      console.log(hash, name, { places: end - from, back: +back.toFixed(3), past: +past.toFixed(3), rest: Math.round(rest), lean: +Math.max(...seen.map(p => p[2])).toFixed(1), bent: +Math.max(...seen.map(p => p[3])).toFixed(1) });
+      expect.soft(want, name + ' ends on').toContain(end - from);
+      expect.soft(back, name + ': never backwards').toBeLessThan(.02);
+      expect.soft(past, name + ': never past its place').toBeLessThan(.02);
+      expect.soft(rest, name + ': ms until it stands').toBeLessThan(800);
+      expect.soft(Math.max(...seen.map(p => p[2])), name + ': degrees of the hem, as on the shirt rack').toBeLessThan(14);
+      expect.soft(Math.max(...seen.map(p => p[3])), name + ': degrees between shoulders and hem').toBeLessThan(7);
+      from = end;
+    }
+    expect(at.errors).toEqual([]);
+  } finally { await at.end(); }
+});
+
+// Who changes his mind and pulls slowly back gets the nearest piece, without a turn on the way; a window that loses the mouse lets go.
+for (const hash of ['clothing', 'kids']) test('a pull that is taken back, and a mouse lost to another window, let go of the line, in ' + hash, async ({}, info) => {
+  const at = await glass(info, hash), { page, section, pace, middle: m, y } = at;
+  try {
+    const half = Math.round(pace * .3), out = stroke([m + half, y], [m - half, y], 160), back = stroke([m - half, y], [m + Math.round(pace * .05), y], 420, 200);
+    let up; const seen = await at.watch(async () => { await finger(page, [...out, ...back]); up = await page.evaluate(() => performance.now()); }, 1200);
+    expect(await section.evaluate(e => e.wardrobe.state.turnAt), 'back where it was').toBe(0);
+    expect(seen.length).toBeGreaterThan(20);
+    await page.mouse.move(m, y); await page.mouse.down(); await page.mouse.move(m - half, y, { steps: 6 });
+    await page.evaluate(() => dispatchEvent(new Event('blur')));
+    await expect.poll(() => section.evaluate(e => { const s = e.wardrobe.state; return !s.awake && Number.isInteger(s.turnAt); }), { timeout: 8000 }).toBe(true);
+    await page.mouse.up(); expect(at.errors).toEqual([]);
+  } finally { await at.end(); }
+});
+
+// The rail of the adults did not leave its first place under a trackpad.
+for (const hash of ['clothing', 'kids']) test('a trackpad moves the line, its long tail does not carry it on, and up and down it scrolls the page, in ' + hash, async ({}, info) => {
+  const at = await open(info, WIDE, hash), { page, section } = at;
+  try {
+    await expect(section).toHaveClass(/is-live/, { timeout: 12000 });
+    await section.locator('.collection-stage').evaluate(e => { const r = e.getBoundingClientRect(); scrollBy({ top: r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' }); });
+    const place = () => section.evaluate(e => { const s = e.wardrobe.state; return s.awake ? null : s.turnAt; }), top = () => page.evaluate(() => scrollY), { pace } = await at.state();
+    await expect.poll(place, { timeout: 12000 }).toBe(0);
+    const { x, y, width, height } = await section.locator('.collection-stage').boundingBox(); await page.mouse.move(x + width / 2, y + height * .45);
+    const before = await top();
+    for (const [way, want] of [[1, 1], [1, 2], [-1, 1], [-1, 0]]) {
+      for (const part of [.05, .12, .16, .16, .12, .04, .03, .02, .02, .015, .01, .01, .008, .006]) { await page.mouse.wheel(way * part * pace, 0); await page.waitForTimeout(12); }
+      await expect.poll(place, { timeout: 8000 }).toBe(want);
+    }
+    expect(await top(), 'sideways the page stands still').toBe(before);
+    await page.mouse.wheel(0, 240); await expect.poll(top).toBeGreaterThan(before + 100);
+    expect((await at.state()).turnAt).toBe(0); expect(at.errors).toEqual([]);
+  } finally { await at.end(); }
+});
+
 for (const hash of ['clothing', 'kids']) test('nothing jumps: a flick, a far tap, two quick taps, a hold in the middle of a glide, in ' + hash, async ({}, info) => {
   const at = await glass(info, hash), { page, section, pace, middle: m, y } = at, kids = hash === 'kids';
   const press = k => section.evaluate((e, k) => { if (e.id === 'kids') { const s = e.querySelector('select'); s.selectedIndex = k; s.dispatchEvent(new Event('change')); } else e.querySelectorAll('.collection-pieces button')[k].click(); }, k);
@@ -2610,7 +2671,7 @@ for (const hash of ['clothing', 'kids']) test('nothing jumps: a flick, a far tap
       'a far tap': () => press(kids ? 3 : 4),
       'two quick taps': async () => { await press(kids ? 2 : 1); await page.waitForTimeout(140); await press(kids ? 6 : 3); },
       'a hold in the middle of a glide': async () => { await press(0); await page.waitForTimeout(150); await finger(page, stroke([m, y], [m - 46, y], 260), { hold: 220 }); },
-      'a look from near and on': async () => { await section.locator('.collection-zoom').evaluate(b => b.click()); await page.waitForTimeout(900); await press(kids ? 1 : 2); }
+      'a look from near and on': async () => { await section.locator('.collection-zoom').evaluate(b => b.click()); await page.waitForTimeout(900); const now = await section.evaluate(e => e.wardrobe.state.turnAt); await press(kids ? 1 : now < 2 ? 4 : 0); }
     };
     for (const [name, scene] of Object.entries(scenes)) {
       const seen = await at.watch(scene, 1900), list = steps(seen), free = list.filter(p => !p.held), held = list.filter(p => p.held);
@@ -2776,5 +2837,170 @@ for (const id of ['clothing', 'kids']) test('the entrance starts at once from be
     expect(await section.evaluate(e => e.wardrobe.state.turnAt)).toBe(0);
     for (const top of [-1.4, .07, 1.2, .3]) { await go(top); await page.waitForTimeout(400); }
     expect(Math.max(0, ...steps(await look()).map(p => Math.abs(p.way))), 'scrolling past starts nothing').toBeLessThan(.5);
+  } finally { await at.end(); }
+});
+
+// One thing in every picture, made inside the page, so that the time between two of them is that of the screen: a wheel step, a move of the hand, or nothing (0).
+async function perPicture(section, list, kind = 'wheel') {
+  return section.evaluate(async (e, { list, kind }) => {
+    const track = e.querySelector('.collection-track'), seen = [], picture = () => new Promise(requestAnimationFrame), r = track.getBoundingClientRect(), y = r.top + r.height * .45; let x = r.left + r.width / 2;
+    const hand = type => (type === 'pointerdown' ? track : window).dispatchEvent(new PointerEvent(type, { pointerId: 7, pointerType: 'mouse', isPrimary: true, button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerup' ? 0 : 1, clientX: x, clientY: y, bubbles: true, cancelable: true }));
+    await picture(); if (kind === 'hand') hand('pointerdown');
+    for (const by of list) {
+      if (kind === 'hand') { x -= by; hand('pointermove'); } else if (by) track.dispatchEvent(new WheelEvent('wheel', { deltaX: by, clientX: x, clientY: y, bubbles: true, cancelable: true }));
+      await picture(); seen.push(e.wardrobe.state.turnAt);
+    }
+    if (kind === 'hand') hand('pointerup');
+    const held = seen.length; for (let i = 0; i < 90; i++) { await picture(); seen.push(e.wardrobe.state.turnAt); }
+    return { held: seen.slice(0, held), free: seen.slice(held - 1) };
+  }, { list, kind });
+}
+const many = (n, by) => Array(n).fill(by), sum = list => list.reduce((a, b) => a + b, 0), widest = list => Math.max(...list.slice(1).map((v, i) => Math.abs(v - list[i])));
+
+for (const hash of ['clothing', 'kids']) test('a pull that turns, a late picture, a mouse wheel and a quick hand just past a piece, in ' + hash, async ({}, info) => {
+  const at = await open(info, WIDE, hash), { page, section } = at;
+  try {
+    await expect(section).toHaveClass(/is-live/, { timeout: 12000 });
+    await section.locator('.collection-stage').evaluate(e => { const r = e.getBoundingClientRect(); scrollBy({ top: r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' }); });
+    const place = () => section.evaluate(e => { const s = e.wardrobe.state; return s.awake ? null : s.turnAt; }), { pace } = await at.state();
+    await expect.poll(place, { timeout: 12000 }).toBe(0);
+    const past = await perPicture(section, many(19, 1.05 * pace / 19), 'hand'); // Let go .05 past the first piece, with more than three places a second.
+    expect(Math.min(...past.free.slice(1).map((v, i) => v - past.free[i])), 'it goes on and does not slide back').toBeGreaterThan(-.003);
+    expect(past.free[2] - past.free[0], 'and does not stand still at once').toBeGreaterThan(.02);
+    await expect.poll(place, { timeout: 8000 }).toBe(2);
+    const turn = [...many(8, 12), ...many(70, -3)], turned = await perPicture(section, turn);
+    expect(Math.abs(turned.held.at(-1) - 2 - sum(turn) / pace), 'the slow way back is the way of the hand').toBeLessThan(.05);
+    await expect.poll(async () => Number.isInteger(await place()), { timeout: 8000 }).toBe(true);
+    let from = await place(); const late = [...many(20, 4), 0, 0, 0, 16, ...many(20, 4)], pulled = await perPicture(section, late);
+    expect(Math.abs(pulled.held.at(-1) - from - sum(late) / pace), 'one late picture does not end the pull').toBeLessThan(.03);
+    await expect.poll(async () => Number.isInteger(await place()), { timeout: 8000 }).toBe(true);
+    from = await place(); const notch = await perPicture(section, [-120]);
+    expect(widest([from, ...notch.held, ...notch.free]), 'a notch of the wheel is a glide').toBeLessThan(.2);
+    await expect.poll(place, { timeout: 8000 }).toBe(from - 1);
+    expect(at.errors).toEqual([]);
+  } finally { await at.end(); }
+});
+
+// An independent check on 1 January 2027: half of the pushes ran up to 128 px past the piece and came back.
+for (const hash of ['clothing', 'kids']) test('a push on a trackpad ends on a piece without running past it, in ' + hash, async ({}, info) => {
+  test.setTimeout(90000);
+  const at = await open(info, WIDE, hash), { section } = at;
+  try {
+    await expect(section).toHaveClass(/is-live/, { timeout: 12000 });
+    await section.locator('.collection-stage').evaluate(e => { const r = e.getBoundingClientRect(); scrollBy({ top: r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' }); });
+    const place = () => section.evaluate(e => { const s = e.wardrobe.state; return s.awake ? null : s.turnAt; }), { pace } = await at.state();
+    await expect.poll(place, { timeout: 12000 }).toBe(0);
+    let from = 0, way = 1;
+    for (const size of [.35, .34, .36, .35, .5, .5, .25, .35]) { // The hand's part in places, then the tail of the trackpad.
+      const hand = Array.from({ length: 8 }, (_, i) => Math.sin(Math.PI * (i + .5) / 8)), push = hand.map(v => v / sum(hand) * size * pace);
+      for (let v = size * pace / 7; v > .5; v *= Math.exp(-16 / 325)) push.push(v);
+      const { held, free } = await perPicture(section, push.map(v => v * way)), seen = [from, ...held, ...free].map(v => (v - from) * way);
+      await expect.poll(async () => Number.isInteger(await place()), { timeout: 8000 }).toBe(true);
+      const end = (await place() - from) * way, past = Math.max(...seen) - end, back = Math.max(...seen.slice(1).map((v, i) => seen[i] - v));
+      console.log(hash, 'push', size, { places: end, past: +past.toFixed(3), back: +back.toFixed(3) });
+      expect.soft(end, 'a push brings another piece').toBeGreaterThan(0);
+      expect.soft(past, 'never past its place').toBeLessThan(.02); expect.soft(back, 'never backwards').toBeLessThan(.02);
+      from = await place(); way = -way;
+    }
+    expect(at.errors).toEqual([]);
+  } finally { await at.end(); }
+});
+
+// The same check: who swiped on without a rest passed empty hangers, though their photographs were there.
+for (const hash of ['clothing', 'kids']) test('a photograph that has come is hung while somebody swipes on and on, in ' + hash, async ({}, info) => {
+  let come; const gate = new Promise(go => { come = go; }), first = { clothing: 'denim-charbel', kids: 'baby-always' }[hash]; let held = 0;
+  const at = await open(info, WIDE, hash, { routes: { '**/media/store/collection/*': async r => { if (!r.request().url().includes(first)) { held++; await gate; } return r.continue().catch(() => {}); } } }), { section } = at;
+  try {
+    await expect(section).toHaveClass(/is-live/, { timeout: 12000 });
+    await section.locator('.collection-stage').evaluate(e => { const r = e.getBoundingClientRect(); scrollBy({ top: r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' }); });
+    await expect.poll(() => held).toBeGreaterThan(2);
+    await expect.poll(() => section.evaluate(e => e.wardrobe.state.turnAt), { timeout: 12000 }).toBe(0);
+    await at.page.exposeFunction('photographsCome', () => come());
+    const { seen, came } = await section.evaluate(async (e, kids) => {
+      const track = e.querySelector('.collection-track'), nap = ms => new Promise(go => setTimeout(go, ms)), picture = () => new Promise(requestAnimationFrame), r = track.getBoundingClientRect(), y = r.top + r.height * .45, m = r.left + r.width / 2, { pace } = e.wardrobe.state, seen = []; let come;
+      const hand = (type, x) => (type === 'pointerdown' ? track : window).dispatchEvent(new PointerEvent(type, { pointerId: 7, pointerType: 'mouse', isPrimary: true, button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerup' ? 0 : 1, clientX: x, clientY: y, bubbles: true, cancelable: true }));
+      let on = true; (async () => { while (on) { await picture(); const t = performance.now(), { items, turnAt } = e.wardrobe.state; seen.push([t, items.some((g, i) => Math.abs(kids ? ((i - turnAt) % 7 + 10.5) % 7 - 3.5 : i - turnAt) < 1 && !g[6][0] && !g[6][1])]); } })();
+      const drag = async (places, ms, then) => { const t0 = performance.now(); hand('pointerdown', m + places / 2 * pace); for (let u = 0; u < 1;) { await picture(); u = Math.min(1, (performance.now() - t0) / ms); hand('pointermove', m + places * (.5 - u) * pace); if (then) { then(); then = null; } } hand('pointerup', m - places / 2 * pace); };
+      await drag(.6, 130); await nap(280);
+      await drag(1.8, 1100, () => { come = performance.now(); window.photographsCome(); }); await nap(280); // They come while the hand holds the line,
+      for (let i = 0; i < 4; i++) { await drag(kids ? .6 : -.6, 130); await nap(280); } // and nobody rests after it.
+      on = false; return { seen, came: come };
+    }, hash === 'kids');
+    const empty = seen.filter(p => p[1]).map(p => Math.round(p[0] - came)), late = empty.filter(t => t > 200);
+    console.log(hash, 'swiping on', JSON.stringify({ pictures: seen.length, before: empty.filter(t => t < 0).length, late: late.length, last: empty.at(-1) }));
+    expect(empty.length, 'the photographs were late').toBeGreaterThan(0);
+    expect(late, 'an empty hanger beside the middle, ms after the photographs came').toEqual([]);
+    expect(at.errors).toEqual([]);
+  } finally { come(); await at.end(); }
+});
+
+for (const hash of ['clothing', 'kids']) test('a phone that is turned and a scene that is stopped while a finger holds the line, in ' + hash, async ({}, info) => {
+  const at = await glass(info, hash), { page, section, middle: m, y } = at, whole = () => section.evaluate(e => { const s = e.wardrobe?.state; return !s || !s.awake && Number.isInteger(s.turnAt); });
+  try {
+    let lift = await finger(page, stroke([m + 30, y], [m - 40, y], 200), { lift: false });
+    await page.setViewportSize({ width: 844, height: 390 }); await page.waitForTimeout(400); await lift();
+    await page.setViewportSize(PHONE.viewport); await expect.poll(whole, { timeout: 8000 }).toBe(true); await expect(section).toHaveClass(/is-live/);
+    await section.locator('.collection-stage').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await page.waitForTimeout(600);
+    const r = await section.locator('.collection-stage').boundingBox(), Y = Math.round(r.y + r.height * .45);
+    lift = await finger(page, stroke([m + 30, Y], [m - 40, Y], 200), { lift: false });
+    await page.locator('.sc-motion').evaluate(b => b.click()); await page.waitForTimeout(300); await lift();
+    await expect(section, 'stopped, the photograph is there').not.toHaveClass(/is-live/); await expect(section.locator('.collection-stage img')).toHaveCSS('opacity', '1');
+    await page.locator('.sc-motion').evaluate(b => b.click()); await expect(section).toHaveClass(/is-live/, { timeout: 10000 }); // A stopped scene is not drawn, so its place shows only now.
+    await expect.poll(whole, { timeout: 8000 }).toBe(true); expect(at.errors).toEqual([]);
+  } finally { await at.end(); }
+});
+
+test('without the shared movement the photographs stay, and a page without a price row keeps its pickers', async ({}, info) => {
+  const cases = { 'no store-sway.js': { '**/store-sway.js*': r => r.abort() }, 'no price row': { '**/store': async r => { const page = await r.fetch(), body = (await page.text()).replace(/<div class="collection-offer"[^]*?<\/div>/g, ''); expect(body).not.toContain('class="collection-offer"'); return r.fulfill({ response: page, body }); } } };
+  for (const [name, routes] of Object.entries(cases)) {
+    const at = await open(info, PHONE, 'clothing', { routes }), { section, page } = at;
+    try {
+      await page.waitForTimeout(1500); if (/sway/.test(name)) await expect(section.locator('canvas'), name).toHaveCount(0);
+      await section.locator('button[data-piece="crew"]').click(); await section.locator('select').selectOption('found');
+      const image = section.locator('.collection-stage img'); await expect(image, name).toHaveAttribute('data-piece', 'crew'); await expect(image, name).toHaveAttribute('data-pattern', 'found');
+      await expect(section.locator('.collection-info [data-piece="crew"] h3'), name).toBeVisible(); expect(at.errors, name).toEqual([]);
+    } finally { await at.end(); }
+  }
+});
+
+// One test for each window: a slow machine then has its time for each one.
+const WINDOWS = [[320, 200], [360, 100], [360, 150], [390, 100], [390, 150], [430, 100], [430, 150], [1366, 100]];
+for (const id of ['clothing', 'kids']) for (const [width, letters] of WINDOWS) test(`the page below stays where it is while every piece goes by, in ${id}, ${width} px, letters ${letters}%`, async ({}, info) => {
+  test.slow();
+  const at = await open(info, width > 1000 ? { ...WIDE, hasTouch: true } : { ...PHONE, viewport: { width, height: 844 } }, '', { setup: salePage, before: `addEventListener('DOMContentLoaded', () => document.documentElement.style.setProperty('font-size', '${letters}%', 'important'))` }), { page } = at, section = page.locator('#' + id), name = `${width} px, letters ${letters}%`;
+  try {
+    await section.locator('.collection-stage').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await expect(section, name).toHaveClass(/is-live/, { timeout: 12000 });
+    await expect(section.locator('.collection-offer button')).toBeVisible();
+    await expect.poll(() => section.evaluate(e => e.wardrobe.state.awake), { timeout: 12000 }).toBe(0);
+    await section.evaluate(e => { // Every picture: how high the stand is, and whose words are on the card.
+      const seen = window.highs = { heights: new Set(), words: new Set(), rows: new Set() }, row = e.querySelector('.collection-offer');
+      requestAnimationFrame(function look() { seen.heights.add(Math.round(e.getBoundingClientRect().height * 10) / 10); seen.words.add(e.querySelector('h3:not([hidden] *)').textContent); seen.rows.add(Math.round(row.getBoundingClientRect().bottom - e.getBoundingClientRect().top)); requestAnimationFrame(look); });
+    });
+    const box = await section.locator('.collection-stage').boundingBox(), y = Math.round(box.y + box.height * .45), m = Math.round(box.x + box.width / 2), many = id === 'kids' ? 7 : 5;
+    for (let i = 1; i < many; i++) { await finger(page, stroke([m + 60, y], [m - 60, y], 160)); await page.waitForTimeout(700); }
+    const { heights, words, rows } = await page.evaluate(() => ({ heights: [...highs.heights], words: [...highs.words], rows: [...highs.rows] }));
+    console.log(id, name, heights, words.length);
+    expect(words.length, name + ': every piece was in front').toBe(many);
+    expect(heights, name + ': one height before, during and after').toHaveLength(1);
+    if (id === 'clothing') expect(Math.max(...rows) - Math.min(...rows), name + ': price and button keep their place').toBeLessThanOrEqual(1);
+    // Every piece in every design, and again after the letters were made smaller or larger on the living page.
+    const every = () => section.evaluate(async (e, wide) => {
+      const select = e.querySelector('select'), high = new Set();
+      for (const { value } of select.options) for (const button of e.querySelectorAll('.collection-pieces button')) {
+        select.value = value; select.dispatchEvent(new Event('change')); button.click(); await 0;
+        high.add(Math.round((wide ? e.querySelector('.collection-info') : e).getBoundingClientRect().height));
+      }
+      return [...high];
+    }, width > 1000);
+    const all = await every(); expect(all, name + ': every piece in every design').toHaveLength(1);
+    for (const other of [letters === 100 ? 130 : 100, letters]) {
+      await page.evaluate(size => document.documentElement.style.setProperty('font-size', size + '%', 'important'), other);
+      await section.locator('.collection-stage').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' })); // Larger letters above push it out of the window, and unseen it does not draw.
+      await expect.poll(() => section.evaluate(e => e.wardrobe.state.awake), { timeout: 12000 }).toBe(0); await page.waitForTimeout(300);
+      const now = await every(); expect(now, `${name}, then ${other}%`).toHaveLength(1);
+      if (other === letters) expect(now, name + ': the room goes back with the letters').toEqual(all); else expect(Math.sign(now[0] - all[0]), `${name}, then ${other}%`).toBe(Math.sign(other - letters));
+    }
+    expect(at.errors).toEqual([]);
   } finally { await at.end(); }
 });

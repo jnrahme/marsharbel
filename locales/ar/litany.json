@@ -51,8 +51,8 @@
       "text": "طلبة مار شربل"
     },
     "12": {
-      "source": "A traditional form. Prayed aloud, the italic lines are the response; praying alone, let each one land before moving on.",
-      "text": "صيغة تقليدية، بترجمة عربية عن النص الإنكليزي. عند الصلاة بصوت عالٍ، تكون العبارات المائلة هي الجواب. وعند الصلاة منفردًا، تمهّل مع كل عبارة قبل الانتقال إلى التالية."
+      "source": "A private devotion: we have found no edition of it by the Church. Prayed aloud, the italic lines are the response; praying alone, let each one land before moving on.",
+      "text": "ترجمة عربية عن النص الإنكليزي. عند الصلاة بصوت عالٍ، تكون العبارات المائلة هي الجواب. وعند الصلاة منفردًا، تمهّل مع كل عبارة قبل الانتقال إلى التالية."
     },
     "13": {
       "source": "Lord, have mercy on us.",
@@ -415,7 +415,7 @@
       "text": "لنصلّ."
     },
     "103": {
-      "source": "Lord, infinitely Holy and glorified in Saint Charbel, grant us the grace of loving and serving You, following his example. Hear our petitions, through his intercession, and deliver us from all evil of body and soul. Amen.",
+      "source": "Lord, infinitely Holy and glorified in Saint Charbel, grant us the grace of loving and serving You, following his example. Hear our demands, through his intercession, and deliver us from all evil of body and soul. Amen.",
       "text": "أيها الرب القدّوس بلا حدّ، الممجّد في مار شربل، امنحنا نعمة أن نحبّك ونخدمك مقتدين بمثاله. استجب لطلباتنا بشفاعته، ونجّنا من كل شرّ في الجسد والنفس. آمين."
     },
     "104": {
@@ -563,12 +563,12 @@
       "text": "المصادر"
     },
     "140": {
-      "source": "Charbel's Friends: Litany of Saint Charbel - a traditional form of the twenty-nine invocations and the closing collect",
-      "text": "أصدقاء شربل: طلبة مار شربل - صيغة تقليدية للنداءات التسعة والعشرين والصلاة الختامية"
+      "source": "Charbel's Friends: Litany of Saint Charbel - the twenty-nine invocations and the closing collect",
+      "text": "أصدقاء شربل: طلبة مار شربل"
     },
     "141": {
-      "source": "Mothers for Priests: Litany of Saint Charbel (PDF) - independent printing of the same text, invocation for invocation",
-      "text": "أمهات من أجل الكهنة: طلبة مار شربل (PDF) - طبعة مستقلة للنص نفسه، نداءً بنداء"
+      "source": "Mothers for Priests: Litany of Saint Charbel (PDF) - the same text, taken from Charbel's Friends",
+      "text": "أمهات من أجل الكهنة: طلبة مار شربل (PDF) - النص نفسه، نداءً بنداء"
     }
   }
 }

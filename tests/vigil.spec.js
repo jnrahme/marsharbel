@@ -1909,7 +1909,7 @@ test('someone who is further down keeps their line when the room opens above the
     let come;
     const later = new Promise(done => { come = done; });
     await page.route('**/vigil-cave.js*', async r => { await later; await r.fallback(); });
-    await page.goto(route);
+    await page.goto(route, { waitUntil: 'domcontentloaded' }); // On a busy computer the page asks for the cave before it has loaded, and then it would wait for it.
     await lit(page);
     await page.locator('.vg-sky').waitFor({ state: 'attached' });
     await page.evaluate(() => document.fonts.ready);
@@ -2516,7 +2516,7 @@ test('the grotto stands in free sky, takes no clicks, and nobody loses their lin
     let come;
     const later = new Promise(done => { come = done; });
     await page.route('**/vigil-candles.js*', async r => { await later; await r.fallback(); });
-    await page.goto(route);
+    await page.goto(route, { waitUntil: 'domcontentloaded' }); // As above: the candles are held back.
     await lit(page);
     const y = await page.evaluate(() => document.body.scrollHeight * 0.5);
     await down(page, y);
@@ -2691,6 +2691,20 @@ test('less motion, or a lost engine, gives the page back as it was', async ({ pa
     expect(await waxDrawn(page, 400)).toBe(0);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
   }
+});
+
+test('no rule asks for inline styles inside :has()', async ({}, info) => {
+  test.skip(info.project.name !== 'laptop', 'Once is enough.');
+  // One such rule, for the dusk above the footer, cost a slow phone with Chrome a third of every picture in which a scene moved anything.
+  const fs = require('fs'), home = require('path').join(__dirname, '..'), found = [];
+  const files = fs.readdirSync(home).filter(name => name.endsWith('.css'));
+  expect(files).toContain('vigil.css');
+  for (const name of files) for (const part of fs.readFileSync(home + '/' + name, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').split(':has(').slice(1)) {
+    let deep = 1, end = 0;
+    while (deep && end < part.length) deep += { '(': 1, ')': -1 }[part[end++]] || 0;
+    if (part.slice(0, end).includes('[style')) found.push(name + ' :has(' + part.slice(0, end));
+  }
+  expect(found).toEqual([]);
 });
 
 test('the file for the browser is made from its readable source', async ({}, info) => {
@@ -2875,7 +2889,7 @@ test('after a reload the place of the grotto is dark at once, before a candle is
   let come;
   const later = new Promise(done => { come = done; });
   await page.route('**/vigil-candles.js*', async r => { await later; await r.fallback(); });
-  await page.reload();
+  await page.reload({ waitUntil: 'commit' }); // On a busy computer the page asks for the candles before it has loaded, and then it would wait for them.
   await lit(page);
   await expect.poll(() => dark(page), { timeout: 20000 }).toBe('dark');
   await expect(page.locator('.vg-dusk')).toHaveCount(0);

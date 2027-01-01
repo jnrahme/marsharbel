@@ -129,9 +129,10 @@
 .sc-vigil :is(.vg-dusk, .vg-ground), .sc-vigil.vg-wax .footer[style*="--vg-room"]::before { background: linear-gradient(transparent, rgba(212, 181, 142, .3) calc(var(--vg-dusk) * .17), rgba(112, 84, 39, .36) calc(var(--vg-dusk) * .32), rgba(71, 51, 37, .7) calc(var(--vg-dusk) * .5), rgba(71, 51, 37, .9) calc(var(--vg-dusk) * .68), #1c150e var(--vg-dusk), #120e0b); }
 .sc-vigil .vg-candles { position: absolute; z-index: 0; top: 0; left: 0; width: 100%; height: 160vh; }
 .sc-vigil.vg-wax .footer[style*="--vg-room"] { padding-top: 20px; border-top-color: transparent; background: linear-gradient(180deg, #120e0b, #171411); box-shadow: 0 1px #171411; } /* The shadow: no light line under it where the page ends within a pixel. */
-/* After a reload its place is dark at once, until the dusk itself is there. */
+/* After a reload its place is dark at once, until the dusk itself is there. It says so with a class:
+   when a rule asks for [style] inside :has(), Chrome goes through the whole page at every step of every scene. */
 .sc-vigil.vg-wax .footer[style*="--vg-room"]::before { inset: calc(-1 * var(--vg-room)) 0 100%; }
-.sc-vigil.vg-wax body:has(> .vg-dusk[style]) > .footer::before { background: none; }
+.sc-vigil.vg-wax body:has(> .vg-set) > .footer::before { background: none; }
 .sc-vigil.vg-near { cursor: pointer; }
 /* Free sky above a page, for the cave and for the candles. It opens only where nobody sees it, and never on paper. */
 .sc-vigil [style*="--vg-room"] { margin-top: var(--vg-room) !important; }
@@ -472,8 +473,8 @@
     .sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card::before { content: ""; position: absolute; inset-inline-start: 1.9rem; inset-block-start: 3.7rem; width: 15px; height: 3.1rem; border-radius: 3px 3px 2px 2px; background: linear-gradient(90deg, #bda98f, var(--vg-ivory) 45%, #bda98f); }
     .sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card::after { content: ""; position: absolute; inset-inline-start: calc(1.9rem - 2.6rem); inset-block-start: .25rem; width: calc(5.2rem + 15px); height: 5.2rem; background: radial-gradient(5px 12px at 50% 2.6rem, var(--vg-ivory) 45%, transparent), radial-gradient(9px 18px at 50% 2.45rem, var(--vg-gold) 40%, transparent), radial-gradient(circle closest-side, rgba(211, 178, 110, .5), transparent); }
     .sc-vigil[data-vg-wide][data-vg-page="saint-charbel-novena"] :is(#main-content, main) .prayer-grid:has(> :nth-child(9)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .sc-vigil[data-vg-page^="saint-charbel-prayer-for"] :is(#main-content, main) .card.story:has(> p:only-child > em:only-child) { padding: min(2.3rem, 9vw) min(2.1rem, 7vw); overflow-wrap: break-word; border: 1px solid rgba(143, 114, 84, .34); border-radius: 18px; outline: 1px solid rgba(143, 114, 84, .5); outline-offset: -10px; background: var(--panel); box-shadow: 0 18px 44px rgba(143, 114, 84, .16); }
-    .sc-vigil[data-vg-page^="saint-charbel-prayer-for"]:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) main .card.story > p:only-child:has(> em:only-child) { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.5; color: var(--theme-ink); }
+    .sc-vigil[data-vg-page^="saint-charbel-prayer-for"] :is(#main-content, main) .card.story:not(:has(> :not(p, .prayer-amen))):has(> p:only-of-type > em:only-child) { padding: min(2.3rem, 9vw) min(2.1rem, 7vw); overflow-wrap: break-word; border: 1px solid rgba(143, 114, 84, .34); border-radius: 18px; outline: 1px solid rgba(143, 114, 84, .5); outline-offset: -10px; background: var(--panel); box-shadow: 0 18px 44px rgba(143, 114, 84, .16); }
+    .sc-vigil[data-vg-page^="saint-charbel-prayer-for"]:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) main .card.story:not(:has(> :not(p, .prayer-amen))) > p:only-of-type:has(> em:only-child) { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.5; color: var(--theme-ink); }
     .sc-vigil main #nine-days > nav.cta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(5.2rem, calc(33.3% - .6rem)), 1fr)); gap: .6rem; }
     .sc-vigil main #nine-days > nav.cta-row > .btn { min-width: 0; padding-inline: .4rem; text-align: center; }
     .sc-vigil[data-vg-wide] main #nine-days > nav.cta-row { grid-template-columns: repeat(9, minmax(0, 1fr)); }

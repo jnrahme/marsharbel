@@ -5,6 +5,17 @@
   "source": "/ar/news",
   "items": [
     {
+      "id": "fides-missionaries-killed-2026-12-30",
+      "date": "2026-12-30",
+      "dateLabel": "30 كانون الأول 2026",
+      "category": "تحديث",
+      "title": "Fides: 21 Catholic missionaries and pastoral workers killed in 2026, among them a Maronite priest in Lebanon (بالإنجليزية)",
+      "summary": "Fides News Agency's annual report, published December 30, counts 21 Catholic missionaries and pastoral workers killed in 2026, up from 17 in 2025: one bishop, nine priests, one religious sister and ten laypeople. They include Father Pierre al-Rai, Maronite parish priest of Qlayaa in southern Lebanon, who died on March 9 of injuries from an Israeli bombardment, and Chadi Ammar, a 20-year-old Order of Malta volunteer killed a few days later by an Israeli airstrike. The list covers Catholics involved in pastoral work who died violently, whether or not out of hatred of the faith. Fides says deciding who is a martyr is not its role.",
+      "href": "https://www.vaticannews.va/en/church/news/2026-12/fides-21-missionaries-killed-in-2026.html",
+      "external": true,
+      "image": null
+    },
+    {
       "id": "maronite-bishops-council-2026-12-02",
       "date": "2026-12-02",
       "dateLabel": "2 كانون الأول 2026",
