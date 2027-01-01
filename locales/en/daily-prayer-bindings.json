@@ -1,8 +1,8 @@
 {
   "version": 1,
   "master": "daily-prayer.html",
-  "masterSha256": "6c056709bcb5c342d8ad1878895721eb1f498dd09c76ed175a82ba23497cdf1c",
-  "sourceRevision": "d51852d0",
+  "masterSha256": "0c43c2a2ba1b5593e562ed2c7bf1d48fd3ffc070a1fcb17159733a999fd48e64",
+  "sourceRevision": "4bbe05dd",
   "bindings": [
     {
       "key": "daily-prayer.metadata.title-daily-prayer-by-email-saint-charbel",
@@ -397,6 +397,34 @@
       "nodeIndex": 0
     },
     {
+      "key": "daily-prayer.header.media",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Media",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "daily-prayer.header.music",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Music",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "daily-prayer.header.video",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Video",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "daily-prayer.header.gallery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Gallery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
       "key": "daily-prayer.body.daily-prayer",
       "selector": "#main-content > section:nth-of-type(1) > span:nth-of-type(1)",
       "source": "Daily Prayer",
@@ -411,7 +439,7 @@
       "nodeIndex": 0
     },
     {
-      "key": "daily-prayer.begin-every-morning-in-p.one-short-email-at-6-am-a-prayer-and-the-day-s-rosary-to-pra",
+      "key": "daily-prayer.begin-every-morning-in-p.saint-charbel-s-daily-prayer-is-a-free-email-at-6-am-one-sho",
       "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
       "source": "Saint Charbel's daily prayer is a free email at 6 AM: one short prayer, the day's rosary, and a prayer asking his intercession. You confirm by email, and every message has a one-tap unsubscribe.",
       "kind": "text",
@@ -493,6 +521,27 @@
       "source": "Saint Charbel prayers",
       "kind": "text",
       "nodeIndex": 0
+    },
+    {
+      "key": "daily-prayer.from-the-daily-email.for-the-evening-see-the",
+      "selector": "#main-content > p:nth-of-type(1)",
+      "source": "For the evening, see the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "daily-prayer.from-the-daily-email.night-prayer-page",
+      "selector": "#main-content > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "night prayer page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "daily-prayer.from-the-daily-email.text",
+      "selector": "#main-content > p:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 2
     },
     {
       "key": "daily-prayer.receive-the-daily-prayer.receive-the-daily-prayer",
@@ -620,9 +669,13 @@
     "daily-prayer.header.the-hermitage": "The Hermitage",
     "daily-prayer.header.saint-charbel-trail": "Saint Charbel Trail",
     "daily-prayer.header.news": "News",
+    "daily-prayer.header.media": "Media",
+    "daily-prayer.header.music": "Music",
+    "daily-prayer.header.video": "Video",
+    "daily-prayer.header.gallery": "Gallery",
     "daily-prayer.body.daily-prayer": "Daily Prayer",
     "daily-prayer.begin-every-morning-in-p.begin-every-morning-in-prayer": "Begin Every Morning in Prayer",
-    "daily-prayer.begin-every-morning-in-p.one-short-email-at-6-am-a-prayer-and-the-day-s-rosary-to-pra": "Saint Charbel's daily prayer is a free email at 6 AM: one short prayer, the day's rosary, and a prayer asking his intercession. You confirm by email, and every message has a one-tap unsubscribe.",
+    "daily-prayer.begin-every-morning-in-p.saint-charbel-s-daily-prayer-is-a-free-email-at-6-am-one-sho": "Saint Charbel's daily prayer is a free email at 6 AM: one short prayer, the day's rosary, and a prayer asking his intercession. You confirm by email, and every message has a one-tap unsubscribe.",
     "daily-prayer.what-arrives-each-mornin.what-arrives-each-morning": "What arrives each morning",
     "daily-prayer.what-arrives-each-mornin.a-prayer-to-open-the-day": "A prayer to open the day",
     "daily-prayer.what-arrives-each-mornin.a-short-morning-prayer-you-can-pray-in-a-quiet-minute-or-car": "A short morning prayer you can pray in a quiet minute, or carry with you through the day.",
@@ -634,6 +687,9 @@
     "daily-prayer.from-the-daily-email.o-god-infinitely-holy-and-glorified-in-your-saints-you-inspi": "O God, infinitely holy and glorified in Your saints, You inspired Saint Charbel to live and die in perfect union with Christ. Through his intercession, grant me the grace I seek in faith and trust: [name your intention]. Help me to walk in conversion, humility, and perseverance, and to surrender completely to Your will. Through Christ our Lord. Amen.",
     "daily-prayer.from-the-daily-email.general-intercession-prayer-from-our": "General Intercession Prayer - from our",
     "daily-prayer.from-the-daily-email.saint-charbel-prayers": "Saint Charbel prayers",
+    "daily-prayer.from-the-daily-email.for-the-evening-see-the": "For the evening, see the",
+    "daily-prayer.from-the-daily-email.night-prayer-page": "night prayer page",
+    "daily-prayer.from-the-daily-email.text": ".",
     "daily-prayer.receive-the-daily-prayer.receive-the-daily-prayer": "Receive the daily prayer",
     "daily-prayer.receive-the-daily-prayer.free-always": "Free, always.",
     "daily-prayer.receive-the-daily-prayer.no-account-no-password-your-email-is-used-only-for-the-daily": "No account, no password. Your email is used only for the daily prayer, and every email carries a one-tap unsubscribe.",
