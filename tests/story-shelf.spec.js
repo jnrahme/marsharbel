@@ -228,6 +228,9 @@ test('the wood goes on from book to book, also when the search takes some away a
   await page.goto('/stories');
   const starts=await page.locator('.shelf-section>.promo-grid').evaluateAll(all=>all.map(e=>getComputedStyle(e).getPropertyValue('--start')));
   starts.slice(1).forEach((start,i)=>expect(start,'case '+(i+2)).not.toBe(starts[i]));
+  // A graphics card draws the edge of a piece half clear, and what hides under the board shines through there as a dark line. The wall
+  // ends above the board. (The browser of the tests draws without a card, at whole points: there the line cannot be seen.)
+  expect(await page.locator(book).evaluateAll(all=>[...new Set(all.map(e=>getComputedStyle(e,'::before').backgroundRepeat.split(', ').slice(1,3).join()))])).toEqual(['repeat-x,repeat-x']);
   // The shadow of a book lies on the wood of its neighbour.
   expect(await first(page).evaluate(e=>+getComputedStyle(e,'::before').zIndex<+getComputedStyle(e,'::after').zIndex)).toBe(true);
   // The one book of a shelf stands in the middle of its case.

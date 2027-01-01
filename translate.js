@@ -114,13 +114,12 @@ window.scMotion = (function () {
   window.addEventListener('pageshow', hold);
 })();
 
-// Travel and the shelf share this deferred script, including their translated
-// pages. Keep the scene out of the first image's fetch and paint.
+// The children's shelf and its translated pages all load this deferred script.
+// Keep the scene out of the first image's fetch and paint.
 (function () {
-  if (!document.querySelector('body.travel-page,body.is-story-shelf')) return;
+  if (!document.querySelector('body.is-story-shelf')) return;
   function ready() {
-    var name = getComputedStyle(document.body).getPropertyValue('--sc-scene').trim();
-    if (!/^(way|shelf)$/.test(name) || !window.IntersectionObserver || !window.ResizeObserver) return;
+    if (getComputedStyle(document.body).getPropertyValue('--sc-scene').trim() !== 'shelf' || !window.IntersectionObserver || !window.ResizeObserver) return;
     var main = document.querySelector('main');
     var photo = main && main.querySelector('img'), observer, limit, started;
     function start() {
@@ -129,8 +128,7 @@ window.scMotion = (function () {
       if (observer) observer.disconnect();
       clearTimeout(limit);
       var script = document.createElement('script');
-      if (name === 'way') document.body.classList.add('way-ready');
-      script.src = name === 'way' ? '/way.js' : '/shelf.js';
+      script.src = '/shelf.js';
       document.head.appendChild(script);
     }
     function afterPaint() { requestAnimationFrame(function () { requestAnimationFrame(start); }); }

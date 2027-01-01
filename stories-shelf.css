@@ -68,7 +68,7 @@ body.is-story-shelf .shelf-section .promo-card::before {
   --x: calc(var(--pad) - var(--way) * (var(--at, 0) + var(--start, 0)) * var(--pitch));
   background: linear-gradient(#a9713a, #6b3f1b 7px, #120500b0 0, #0000 81px),
     url(/media/shelf/board.webp) var(--x) calc(var(--base) - 18px) / calc(var(--pitch) * 5) 70px repeat-x,
-    url(/media/shelf/wall.webp) var(--x) 0 / calc(var(--pitch) * 8 / 3) calc(var(--base) - 17px),
+    url(/media/shelf/wall.webp) var(--x) 0 / calc(var(--pitch) * 8 / 3) calc(var(--base) - 17px) repeat-x,
     linear-gradient(#472a18 calc(var(--base) - 18px), #b37e47 0 calc(var(--base) + 30px), #94632f 0);
 }
 body.is-story-shelf .shelf-section .promo-grid { position: relative; gap: 0; padding: 0; isolation: isolate; align-items: start; }
