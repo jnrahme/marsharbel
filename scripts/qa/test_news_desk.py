@@ -624,7 +624,8 @@ class NewsMetadataTests(unittest.TestCase):
     SITEMAP_REVISION = '2026-12-30'
     # The Arabic movie twin link changed on Nov28; editorial revision stays Nov17.
     # On Dec26 the page got one spelling of the village and its signs for links into English.
-    AR_SITEMAP_REVISION = '2026-12-30'
+    # On Jan1 the sentences of the English card of Dec30 got their language and direction.
+    AR_SITEMAP_REVISION = '2027-01-01'
 
     def assert_news_metadata(self, html, lastmod, revision=None):
         if revision is None:
