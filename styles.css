@@ -4770,7 +4770,8 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-sub > * { break-inside: avoid; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-end { grid-area: 2 / 1; justify-content: start; column-gap: 2.25rem; align-items: end; }
 }
-@media screen and (scripting: enabled) and (min-width: 1100px) {
+/* Everything here is measured in letters, so the window is asked in letters too: 1100 and 1700 px with the usual ones. With larger ones the lists ran under the photograph. */
+@media screen and (scripting: enabled) and (min-width: 68.75em) {
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-view { grid-area: 1 / 2 / 3 / 3; position: relative; isolation: isolate; display: block; width: clamp(15rem, 43vw - 12.5rem, 30rem); min-height: 24rem; max-height: 54rem; border-radius: 26px; background: #231d16; box-shadow: 0 24px 60px rgba(91, 73, 55, .28); overflow: hidden; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .links > a :is(.enc-language, .launch-english-qualifier) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* The photograph says it. */
   #sc-bar#sc-bar#sc-bar .sc-menu-tall { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -4782,7 +4783,7 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   [dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-step > .sc-menu-icon { transform: scaleX(-1); }
   #sc-bar#sc-bar#sc-bar .sc-menu-step > .sc-menu-flame { width: 13px; height: 21px; }
 }
-@media screen and (scripting: enabled) and (min-width: 1700px) {
+@media screen and (scripting: enabled) and (min-width: 106.25em) {
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-sheet { --sc-row: clamp(2.875rem, (100dvh - 16.5rem) / 8, 5.5rem); --sc-words: 24rem; --sc-air: 4rem; padding-inline: max(6.6vw, 50% - 56rem) max(4.4vw, 50% - 56rem); }
   .sc-menu-wide[dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-sheet { padding-inline: max(6.6vw, 50% - 56rem) max(4.4vw, 50% - 56rem); }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-view { width: 35rem; max-height: 60rem; }

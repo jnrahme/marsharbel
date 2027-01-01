@@ -114,6 +114,43 @@ test('on a computer the list names both first, and the pictures stand below it w
   }
 });
 
+test('with larger letters set in the browser, no list of the open menu runs under the photograph and no name is cut', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'the wide form of the menu');
+  const cdp = await page.context().newCDPSession(page);
+  for (const path of ['/saints', '/de/gebete']) for (const standard of [16, 20, 24, 32]) {
+    await cdp.send('Page.setFontSizes', { fontSizes: { standard } });
+    await page.setViewportSize({ width: 1920, height: 900 });
+    await page.goto(path, { waitUntil: 'load' });
+    await expect(page.locator('html')).toHaveCSS('font-size', standard + 'px');
+    await letters(page);
+    await page.locator('.sc-menu-btn').click();
+    for (const width of [1920, 1700, 1440, 1280, 1100]) {
+      await page.setViewportSize({ width, height: 900 });
+      await letters(page);
+      const [wide, wrong] = await page.evaluate(() => {
+        const wrong = [], box = selector => { const r = document.querySelector(selector).getBoundingClientRect(); return r.width ? r : null; };
+        const meet = (a, b) => a && b && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+        const wide = document.documentElement.classList.contains('sc-menu-wide');
+        if (wide) for (const word of document.querySelectorAll('.nav-group > .sc-menu-place')) {
+          word.focus();
+          const photo = box('.sc-menu-view'), doors = box('.sc-menu-doors'), seen = getComputedStyle(document.querySelector('.sc-menu-doors')).visibility === 'visible';
+          const lines = [...document.querySelectorAll('[aria-expanded="true"] + .nav-sub a')].flatMap(a => { const r = document.createRange(); r.selectNodeContents(a); return [...r.getClientRects()]; });
+          const say = why => wrong.push(`${word.textContent.trim()}: ${why}`);
+          if (!lines.length) say('no list');
+          if (lines.some(line => meet(line, photo))) say('the list runs under the photograph');
+          if (lines.some(line => line.left < 0 || line.right > innerWidth)) say('the list leaves the window');
+          if (seen && lines.some(line => meet(line, doors))) say('the list lies on the pictures');
+          if (seen && meet(doors, photo)) say('the pictures lie on the photograph');
+          if (seen && [...document.querySelectorAll('.sc-menu-door')].some(a => a.scrollWidth > a.clientWidth + 1)) say('a name is cut');
+        }
+        return [wide, wrong];
+      });
+      expect(wrong, `${path} letters of ${standard} px, window of ${width}`).toEqual([]);
+      if (standard === 16 || width === 1920) expect(wide, `${path} ${standard} ${width}: the wide form`).toBe(true);
+    }
+  }
+});
+
 test('the angel stands directly under the mountain and before the finder, and under the entrance of the other libraries, with the mountain beside him', async ({ page }) => {
   await page.goto('/prayer-library', { waitUntil: 'load' });
   const order = await page.evaluate(() => ['.prayer-valley', '.way-near', '#find-a-prayer'].map(s => document.querySelector(s).getBoundingClientRect().top + scrollY));
