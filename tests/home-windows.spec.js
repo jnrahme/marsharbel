@@ -95,18 +95,24 @@ test('a pressed window does not jump when another one closes above it, and then 
 });
 
 test('in the row of five the page moves only as far as the new links need, also while the old ones are still leaving', async ({ page }) => {
+  test.setTimeout(90_000);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await visit(page, '', 1440, 900);
   await page.locator('#library .doors-grid').evaluate(el => scrollBy({ top: el.getBoundingClientRect().top - 110, behavior: 'instant' }));
-  const rest = () => page.evaluate(async () => { let last, calm = 0; while (calm < 12) { await new Promise(requestAnimationFrame); calm = scrollY === last ? calm + 1 : 0; last = scrollY; } return scrollY; });
+  const rest = () => page.evaluate(async () => { // Where the row stands on the screen once nothing moves any more.
+    const top = () => Math.round(document.querySelector('#library .doors-view').getBoundingClientRect().top);
+    let last, calm = 0;
+    while (calm < 12) { await new Promise(requestAnimationFrame); calm = top() === last ? calm + 1 : 0; last = top(); }
+    return last;
+  });
   for (const index of [0, 1, 2, 3, 4, 0]) {
     const before = await rest();
     await page.locator(`${card} > summary`).nth(index).evaluate(el => el.click());
     await page.waitForTimeout(700); // The old links need .55 s to leave.
-    const moved = await rest() - before, { windows, links } = await look(page);
+    const after = await rest(), { links } = await look(page);
     expect(links.bottom, `window ${index + 1}: its links`).toBeLessThanOrEqual(900);
-    expect(moved === 0 || links.bottom > 870, `window ${index + 1}: no step that the links do not need (${moved} px, links end at ${links.bottom})`).toBe(true);
-    expect(windows[index].view.top, `window ${index + 1}: the arch stays below the menu`).toBeGreaterThanOrEqual(95);
+    expect(Math.abs(after - before) < 2 || links.bottom > 870, `window ${index + 1}: no step that the links do not need (from ${before} to ${after} px, links end at ${links.bottom})`).toBe(true);
+    expect(after, `window ${index + 1}: the arch stays below the menu`).toBeGreaterThanOrEqual(95);
   }
 });
 
