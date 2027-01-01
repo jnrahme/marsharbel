@@ -10,9 +10,10 @@ const OWN = Object.keys(LIBRARY).filter(Boolean).map(library); // These have no 
 
 // With a graphics card the pictures live here as they do for a visitor. Without one they stand still, and a test sees what such a visitor sees. Whether and how they live: ways-live.spec.js.
 test.use({ serviceWorkers: 'block', launchOptions: async ({ browserName }, use) => use(soft || browserName !== 'chromium' ? {} : card) });
+// Here and not only in the hook: on a busy machine the new window itself can take longer than the usual 30 seconds.
+test.describe.configure({ timeout: wait(120000) });
 test.beforeEach(async ({ context, baseURL }, info) => {
   test.skip(!['phone', 'laptop'].includes(info.project.name), 'other sizes are set inside the tests');
-  test.setTimeout(wait(120000));
   await local(context, baseURL);
 });
 

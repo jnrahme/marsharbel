@@ -1,4 +1,4 @@
-// What both files about the ways share: ways.spec.js (where the doors stand and where they lead) and ways-live.spec.js (their living pictures).
+// What both files about the ways share: ways.spec.js (where the doors stand and where they lead) and ways-live.spec.js (their living pictures). The tests of the angel take their patience from here, too.
 const arabicLetters = require('./arabic-letters');
 
 // The build server has no graphics card: it draws the same pictures many times slower. What is asked of a page stays the same there, only the patience is longer.
@@ -8,7 +8,7 @@ const card = { args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blockli
 
 module.exports = {
   soft, card,
-  wait: ms => soft ? ms * 3 : ms,
+  wait: ms => soft ? ms * 5 : ms,
   home: lang => lang ? `/${lang}/` : '/',
   doors: '.home-ways > .way-door',
   async local(context, baseURL) {

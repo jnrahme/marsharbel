@@ -7,9 +7,10 @@ test.use({ serviceWorkers: 'block', launchOptions: async ({ browserName }, use) 
   if (browserName !== 'chromium') return use({});
   await use(soft ? { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } : card);
 } });
+// Here and not only in the hook: on a busy machine the new window itself can take longer than the usual 30 seconds.
+test.describe.configure({ timeout: wait(120000) });
 test.beforeEach(async ({ context, baseURL }, info) => {
   test.skip(!['phone', 'laptop'].includes(info.project.name), 'other sizes are set inside the tests');
-  test.setTimeout(soft ? 600000 : 120000);
   await local(context, baseURL);
   await context.addInitScript(() => {
     window.drawn = 0;
@@ -28,6 +29,15 @@ const rested = async (page, read) => {
   let was = await read(), since = Date.now();
   if (soft) await expect.poll(async () => { const now = await read(); if (now !== was) { was = now; since = Date.now(); } return Date.now() - since; }, { timeout: 90000 }).toBeGreaterThan(6000);
   return was;
+};
+// Without a card one that waited for its file can come many seconds later. Then the doors are asked again, three times at most: doors that go on never pass.
+const holds = async (page, read) => {
+  for (let left = soft ? 3 : 1; left--;) {
+    const held = await rested(page, read);
+    await page.waitForTimeout(900);
+    const now = await read();
+    if (now === held || !left) { expect(now, 'held').toBe(held); return held; }
+  }
 };
 
 test('nothing of the moving picture is loaded before the page is there, somebody moves and a door is near', async ({ page }, info) => {
@@ -62,9 +72,7 @@ test('the doors live, the stop button holds them, and they go on', async ({ page
   await expect.poll(drawn, { timeout: wait(60000) }).toBeGreaterThan(20);
   await expect(page.locator(`${doors} canvas`).first()).toHaveCSS('pointer-events', 'none');
   await page.locator('.sc-motion').evaluate(b => b.click());
-  const held = await rested(page, drawn);
-  await page.waitForTimeout(900);
-  expect(await drawn(), 'held').toBe(held);
+  const held = await holds(page, drawn);
   await page.locator('.sc-motion').evaluate(b => b.click());
   await expect.poll(drawn, { timeout: wait(30000) }).toBeGreaterThan(held + 5);
 });

@@ -7,7 +7,7 @@ const { ROUTES, MUTE, unreadable } = require('./angel-prayers.cjs');
 const path = require('node:path');
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true }, WIDE = { viewport: { width: 1366, height: 768 } };
 const START = { chromium: () => chromium.launch({ args: [process.platform === 'darwin' ? '--use-angle=metal' : '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist'] }), firefox: () => firefox.launch(), webkit: () => webkit.launch() };
-test.describe.configure({ mode: 'serial' });
+test.describe.configure({ mode: 'serial', timeout: process.platform === 'linux' ? 300_000 : 30_000 }); // A browser can take long to open there.
 
 for (const kind of Object.keys(START)) test.describe(kind, () => {
   let browser, real = false; const slow = kind === 'webkit' && process.platform === 'linux', wait = ms => slow ? Math.max(300_000, ms) : ms, soon = ms => slow ? 60_000 : ms;
