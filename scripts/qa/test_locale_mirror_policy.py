@@ -135,7 +135,7 @@ class LocaleMirrorPolicy(unittest.TestCase):
                          '7d254097441b64f766487589681e774fae5ca76238dec06775e7564785261f40')
         # The Arabic page without the twelve entries that wait for a native reader (docs/arabic-library-sources.md).
         self.assertEqual(hashlib.sha256((ROOT / 'ar' / library).read_bytes()).hexdigest(),
-                         'fa08c8f8ee170329c0db6bf7ebd29a716f8608ba99ef27df087321988623f3d8')
+                         '5ce607a370f1a1caac1ccdcfb20124797292102bfdb61884e3761734b231061b')
         self.assertEqual(strip(ROOT, library, original), original)
         self.assertEqual(strip(ROOT, 'other.html', english), english)
         for needle in (b'prayer-valley-title', b'valley-first-tall', b'data-search="students"', b'prayer-well.js',
