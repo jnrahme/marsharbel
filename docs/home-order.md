@@ -4,7 +4,7 @@ The twelve homepages have one order. It was approved by Joey on December 25, 202
 
 1. Heaven: title, one sentence, two buttons. Directly under it, since December 30, the doors to the mountain of prayer and to the angel (`#places-of-prayer`, [home-doors.md](home-doors.md)). 2. Meet him (`#start-here`). 3. Why people pray to him (`#why-people-pray`).
 4. The candle (`#monthly-prayer`). 5. The snow (`.home-travel`). 6. Today (`#today`): the saint, then "Made For Your Home" with the Rosary. 7. Watch and listen (`#watch-and-listen`): the story for children, then the latest film.
-8. Letters (`#letters`). 9. The library (`#library`): folded picture cards, gallery, medal, news, `#key-facts`, `#life-in-brief`, `#questions`, `#sources`, languages, follow. 10. The footer with the real date of the last change.
+8. Letters (`#letters`). 9. The library (`#library`): five folded windows with its links, gallery, medal, news, `#key-facts`, `#life-in-brief`, `#questions`, `#sources`, languages, follow. 10. The footer with the real date of the last change.
 
 ## Where it is written
 
@@ -18,6 +18,7 @@ The twelve homepages have one order. It was approved by Joey on December 25, 202
 - The two labels under the saint card stand in `locales/<language>/saint-review-labels.json`.
 - `scripts/i18n/last_change.py` sets the date at the foot. Nobody writes it by hand.
 - Saint of the Day finds its place by `data-saint-place`. News keeps one lead and three lines; older rows fold under "Earlier news" with their dates, newest first (`scripts/build_news_desk.py`). `data-order` on the fold keeps the order of the news desk; `restore` and the news seed read it.
+- The windows of the library: pictures in `media/library/`, looks between `library:start` and `library:end` in `styles.css`, one open at a time by `home-folds.js`. They count their columns in letters: five in a row, three and two, two and two and one, one by one. A pressed window stays where it is; then the page moves so far that its links can be read, and with very large letters the name leads, not the picture. A wide window gets the wide picture, also when only the letters made it wide. Their lights move only where the visitor can stop them. `tests/home-windows.spec.js` measures every form.
 - `scripts/qa/compare_home_order.py <commit>` compares the twelve pages with an older commit and asks a reason for every difference.
 
 ## Translating what is still English

@@ -97,7 +97,7 @@ for (const path of ['/', '/de/', '/ar/']) {
             const box = range.getBoundingClientRect(), letter = parseFloat(getComputedStyle(el).fontSize);
             /* Seven letters in a line are little, two are a column. */
             if (box.width < letter * 1.9 && box.height > letter * 8) found.push(`column of letters: ${words.slice(0, 30)}`);
-            const card = el.closest('.doors-photo');
+            const card = el.closest('.doors-window');
             if (card && (box.top < card.getBoundingClientRect().top - 2 || box.bottom > card.getBoundingClientRect().bottom + 2)) found.push(`cut: ${words}`);
           }
           return found;

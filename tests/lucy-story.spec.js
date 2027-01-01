@@ -58,12 +58,12 @@ test('page eight Read Aloud plays the corrected v3 recording', async ({ page }) 
   await page.goto('/lucy-story');
   for (let i = 0; i < 7; i++) await page.locator('#story-next').click();
   await expect(page.locator('#story-title')).toHaveText(book.pages[7].title);
-  const clip = page.waitForResponse(response => /storybook-lucy\/en\/page-08\.mp3$/.test(response.url()) && response.request().method() === 'HEAD');
+  const clip = page.waitForResponse(response => /storybook-lucy\/en\/page-08\.mp3(\?|$)/.test(response.url()) && response.request().method() === 'HEAD');
   await page.locator('#story-read').click();
   expect((await clip).ok()).toBe(true);
   await expect.poll(() => page.evaluate(() => window.lucyTestTrack?.currentTime || 0)).toBeGreaterThan(0.35);
   const track = await page.evaluate(() => ({src: window.lucyTestTrack.currentSrc, duration: window.lucyTestTrack.duration}));
-  expect(track.src).toMatch(/storybook-lucy\/en\/page-08\.mp3$/);
+  expect(track.src).toMatch(/storybook-lucy\/en\/page-08\.mp3(\?|$)/);
   expect(track.duration).toBeGreaterThan(28.3);
   expect(track.duration).toBeLessThan(28.7);
 });
