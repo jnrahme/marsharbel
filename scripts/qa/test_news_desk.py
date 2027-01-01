@@ -1056,14 +1056,17 @@ class EnglishPassageTests(unittest.TestCase):
         copy = json.loads((ROOT/'locales/ar/news-master-copy.json').read_text())
         english = {text[1:text.index('\u2069')] for text in copy.values() if text.startswith('\u2066')}
         html = (ROOT/'ar/news.html').read_text()
-        marked = BeautifulSoup(html, 'html.parser').main.select('span[lang="en"][dir="ltr"]')
+        marked = BeautifulSoup(html, 'html.parser').main.select('[lang="en"][dir="ltr"]')
         self.assertEqual({node.get_text() for node in marked}, english)
         self.assertNotIn('\u2066', html)
+        # A phone shows two lines of the summary. They end at the right place only when the paragraph itself runs from the left.
+        self.assertEqual([node['class'] for node in marked if node.name == 'p'], [['news-row-summary']])
 
     def test_a_passage_that_cannot_be_marked_stops_the_build(self):
         from i18n.english_passages import FAMILY, mark
         page = '<p>\u2066\u2068Two words\u2069, one line.\u2069 \u0646\u0635</p>'
         self.assertEqual(mark(FAMILY, page), '<p><span lang="en" dir="ltr">Two words, one line.</span> \u0646\u0635</p>')
+        self.assertEqual(mark(FAMILY, '<p class="x">\u2066\u2068Two words\u2069.\u2069</p>'), '<p class="x" lang="en" dir="ltr">Two words.</p>')
         self.assertIs(mark('music-master', page), page)
         for broken in ('<p>\u0646\u0635 \u2066Words\u2069</p>', '<p>\u2066Words</p>', '<p title="\u2066Words\u2069"></p>'):
             with self.subTest(page=broken), self.assertRaises(ValueError):
