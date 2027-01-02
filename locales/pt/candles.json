@@ -44,5 +44,108 @@
     "prayer": "Jesus, manso de coração, ensinai-me a escutar sem me defender. Dai-me a graça de tomar a iniciativa de pedir perdão.",
     "reflection": "Recorde uma conversa que precisa de um novo começo.",
     "alt": "Jesus aponta para o seu Sagrado Coração"
+  },
+  "edition": "Figueiredo, São Paulo, 1950",
+  "feast": "Leitura da festa maronita · Eparquia de São Maron de Brooklyn, 2027",
+  "commonMartyrs": "Comum romano dos mártires · Lecionário 718, 5",
+  "litany": "Resposta citada de Jubileu 2025, Ladainha dos Santos. Nome acrescentado conforme a rubrica.",
+  "litanyUrl": "https://www.iubilaeum2025.va/content/dam/iubilaeum2025/pellegrinaggio/preghiera-porta-santa/POR_Preghiera-Porta-Santa.pdf#page=3",
+  "readings": {
+    "mt4v20": {
+      "reference": "Mateus 4, 20",
+      "verse": "E êles sem mais detença, deixadas as rêdes, o seguiram."
+    },
+    "mt5v14": {
+      "reference": "Mateus 5, 14",
+      "verse": "Vós sois a luz do mundo. Não pode esconder-se uma cidade que está situada sôbre um monte:"
+    },
+    "mt20v16": {
+      "reference": "Mateus 20, 16",
+      "verse": "Assim serão últimos os primeiros, e primeiros os últimos: Porque são muitos os chamados, e poucos os escolhidos."
+    },
+    "mt25v13": {
+      "reference": "Mateus 25, 13",
+      "verse": "Vigiai pois, porque não sabeis o dia, nem a hora."
+    },
+    "lk5v11": {
+      "reference": "Lucas 5, 11",
+      "verse": "E como chegaram à terra as barcas, deixando tudo, foram-no seguindo."
+    },
+    "lk10v42": {
+      "reference": "Lucas 10, 42",
+      "verse": "Entretanto só uma coisa é necessária. Maria escolheu a melhor parte, que lhe não será tirada."
+    },
+    "lk12v7": {
+      "reference": "Lucas 12, 7",
+      "verse": "E até os cabelos da vossa cabeça, todos estão contados. Pois não temais: Porque de maior valia sois vós outros que muitos pardais."
+    },
+    "jn12v26": {
+      "reference": "João 12, 26",
+      "verse": "Se alguém me serve, siga-me: E onde eu estiver, estará ali também o que me serve: Se alguém me servir meu Pai o honrará."
+    },
+    "phil1v21": {
+      "reference": "Filipenses 1, 21",
+      "verse": "Porque para mim o viver é Cristo, e o morrer lucro."
+    }
+  },
+  "maroun": {
+    "name": "São Maron",
+    "alt": "Maron ao lado de uma tenda na encosta",
+    "invocation": "São Maron, rogai por nós."
+  },
+  "hardini": {
+    "name": "São Nimatullah al-Hardini",
+    "alt": "Padre Nimatullah à sua mesa de trabalho",
+    "invocation": "São Nimatullah al-Hardini, rogai por nós."
+  },
+  "rafqa": {
+    "name": "Santa Rafqa",
+    "alt": "Rafqa ajuda uma criança com a lição",
+    "invocation": "Santa Rafqa, rogai por nós."
+  },
+  "nehme": {
+    "name": "Beato Estephan Nehme",
+    "alt": "Irmão Estephan leva uma enxada junto ao muro do jardim",
+    "invocation": "Beato Estephan Nehme, rogai por nós."
+  },
+  "massabki": {
+    "name": "Santos irmãos Massabki",
+    "alt": "Os três irmãos Massabki em Damasco",
+    "invocation": "Santos Francisco, Abdel-Mooti e Rafael Massabki, rogai por nós."
+  },
+  "marina": {
+    "name": "Santa Marina de Qadisha",
+    "alt": "Marina de hábito monástico com uma criança no colo",
+    "invocation": "Santa Marina de Qadisha, rogai por nós."
+  },
+  "yaacoub": {
+    "name": "Beato Abouna Yaacoub",
+    "alt": "Uma vela acesa ao pé de uma cruz de madeira",
+    "invocation": "Beato Abouna Yaacoub, rogai por nós."
+  },
+  "douaihy": {
+    "name": "Beato patriarca Estephan Douaihy",
+    "alt": "Caminho de pedra até um mosteiro de Qadisha",
+    "invocation": "Beato patriarca Estephan Douaihy, rogai por nós."
+  },
+  "melki": {
+    "name": "Beato Leonardo Melki",
+    "alt": "Um mosteiro na neve à noite",
+    "invocation": "Beato Leonardo Melki, rogai por nós."
+  },
+  "saleh": {
+    "name": "Beato Tomás Saleh",
+    "alt": "A entrada de pedra de uma capela",
+    "invocation": "Beato Tomás Saleh, rogai por nós."
+  },
+  "hoayek": {
+    "name": "Beato patriarca Elias Hoayek",
+    "alt": "Uma aldeia nas montanhas do Líbano",
+    "invocation": "Beato patriarca Elias Hoayek, rogai por nós."
+  },
+  "johnmaroun": {
+    "name": "São João Maron",
+    "alt": "Um mosteiro no alto da colina ao entardecer",
+    "invocation": "São João Maron, rogai por nós."
   }
 }

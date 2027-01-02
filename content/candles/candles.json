@@ -7,5 +7,250 @@
     {"id":"mary","address":"/light/mary","status":"live","picture":"Catalogue/1-Black-and-Gold/02-Mother-Child.png"},
     {"id":"joseph","address":"/light/joseph","status":"live","picture":"Catalogue/1-Black-and-Gold/07-Joseph.png"},
     {"id":"heart","address":"/light/heart","status":"live","picture":"House-style/Collection/07-Sacred-Heart.png"}
+  ],
+  "pageArt": "Crops from the site’s storybooks. Landscapes and objects are symbolic.",
+  "pages": [
+    {
+      "id": "maroun",
+      "address": "/light/maroun",
+      "status": "live",
+      "picture": "media/storybook-maroun/images/page-01.webp",
+      "languages": [
+        "en",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "pl",
+        "ru",
+        "hi",
+        "th",
+        "zh-Hans"
+      ],
+      "reading": "jn12v26",
+      "calendarPage": 18
+    },
+    {
+      "id": "hardini",
+      "address": "/light/hardini",
+      "status": "live",
+      "picture": "media/storybook-hardini/images/page-02.webp",
+      "languages": [
+        "en",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "pl",
+        "ru",
+        "hi",
+        "th",
+        "zh-Hans"
+      ],
+      "reading": "mt4v20",
+      "calendarPage": 106
+    },
+    {
+      "id": "rafqa",
+      "address": "/light/rafqa",
+      "status": "live",
+      "picture": "media/storybook-rafqa/images/page-03.webp",
+      "languages": [
+        "en",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "pl",
+        "ru",
+        "hi",
+        "th",
+        "zh-Hans"
+      ],
+      "reading": "lk10v42",
+      "calendarPage": 30
+    },
+    {
+      "id": "nehme",
+      "address": "/light/nehme",
+      "status": "live",
+      "picture": "media/storybook-estephan-nehme/images/page-05.webp",
+      "languages": [
+        "en",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "pl",
+        "ru",
+        "hi",
+        "th",
+        "zh-Hans"
+      ],
+      "reading": "mt20v16",
+      "calendarPage": 76
+    },
+    {
+      "id": "massabki",
+      "address": "/light/massabki",
+      "status": "live",
+      "picture": "media/storybook-massabki/images/page-05.webp",
+      "languages": [
+        "en",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "pl",
+        "ru",
+        "hi",
+        "th",
+        "zh-Hans"
+      ],
+      "reading": "lk12v7",
+      "calendarPage": 60
+    },
+    {
+      "id": "marina",
+      "address": "/light/marina",
+      "status": "live",
+      "picture": "media/storybook-marina/images/page-06.webp",
+      "languages": [
+        "en",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "pl",
+        "ru",
+        "hi",
+        "th",
+        "zh-Hans"
+      ],
+      "reading": "mt25v13",
+      "calendarPage": 62
+    },
+    {
+      "id": "yaacoub",
+      "address": "/light/yaacoub",
+      "status": "live",
+      "picture": "media/storybook-massabki/images/page-07.webp",
+      "languages": [
+        "en",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "pl",
+        "ru",
+        "hi",
+        "th",
+        "zh-Hans"
+      ],
+      "reading": "lk5v11",
+      "calendarPage": 56
+    },
+    {
+      "id": "douaihy",
+      "address": "/light/douaihy",
+      "status": "live",
+      "picture": "media/storybook-marina/images/page-09.webp",
+      "languages": [
+        "en",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "pl",
+        "ru",
+        "hi",
+        "th",
+        "zh-Hans"
+      ],
+      "reading": "phil1v21",
+      "calendarPage": 42
+    },
+    {
+      "id": "melki",
+      "address": "/light/melki",
+      "status": "live",
+      "picture": "media/storybook-charbel-v2/images/page-08.webp",
+      "languages": [
+        "en",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "pl",
+        "ru",
+        "hi",
+        "th",
+        "zh-Hans"
+      ],
+      "reading": "jn12v26",
+      "calendarPage": 52,
+      "commonMartyrs": true
+    },
+    {
+      "id": "saleh",
+      "address": "/light/saleh",
+      "status": "live",
+      "picture": "media/storybook-rafqa/images/page-02.webp",
+      "languages": [
+        "en",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "pl",
+        "ru",
+        "hi",
+        "th",
+        "zh-Hans"
+      ],
+      "reading": "jn12v26",
+      "calendarPage": 52,
+      "commonMartyrs": true
+    },
+    {
+      "id": "hoayek",
+      "address": "/light/hoayek",
+      "status": "live",
+      "picture": "media/storybook-charbel-v2/images/page-02.webp",
+      "languages": [
+        "en",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "pl",
+        "ru",
+        "hi",
+        "th",
+        "zh-Hans"
+      ],
+      "reading": "mt5v14",
+      "calendarPage": 50
+    },
+    {
+      "id": "johnmaroun",
+      "address": "/light/john-maroun",
+      "status": "live",
+      "picture": "media/storybook-rafqa/images/page-05.webp",
+      "languages": [
+        "en",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "pl",
+        "ru",
+        "hi",
+        "th",
+        "zh-Hans"
+      ],
+      "reading": "mt5v14",
+      "calendarPage": 24
+    }
   ]
 }

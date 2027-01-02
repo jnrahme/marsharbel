@@ -44,5 +44,108 @@
     "prayer": "Jesús, manso de corazón, enséñame a escuchar sin ponerme a la defensiva. Dame la gracia de dar el primer paso para pedir perdón.",
     "reflection": "Recuerda una conversación que convendría retomar.",
     "alt": "Jesús señala su Sagrado Corazón"
+  },
+  "edition": "Torres Amat, 1884",
+  "feast": "Lectura de la fiesta maronita · Eparquía de San Marón de Brooklyn, 2027",
+  "commonMartyrs": "Común romano de mártires · Leccionario 718, 5",
+  "litany": "Respuesta tomada de Jubileo 2025, Letanías de los Santos. Nombre añadido según la rúbrica.",
+  "litanyUrl": "https://www.iubilaeum2025.va/content/dam/iubilaeum2025/pellegrinaggio/preghiera-porta-santa/ES_Preghiera-Porta-Santa.pdf#page=3",
+  "readings": {
+    "mt4v20": {
+      "reference": "Mateo 4, 20",
+      "verse": "Al instante los dos dejadas las redes, le siguieron."
+    },
+    "mt5v14": {
+      "reference": "Mateo 5, 14",
+      "verse": "Vosotros sois la luz del mundo. No se puede encubrir una ciudad edificada sobre un monte:"
+    },
+    "mt20v16": {
+      "reference": "Mateo 20, 16",
+      "verse": "De esta suerte los postreros en este mundo serán primeros en el reino de los cielos, y los primeros, postreros: muchos empero son los llamados, mas pocos los escogidos."
+    },
+    "mt25v13": {
+      "reference": "Mateo 25, 13",
+      "verse": "Así que, velad vosotros, ya que no sabeis ni el dia, ni la hora."
+    },
+    "lk5v11": {
+      "reference": "Lucas 5, 11",
+      "verse": "Y ellos, sacando las barcas á tierra, dejadas todas las cosas, le siguieron."
+    },
+    "lk10v42": {
+      "reference": "Lucas 10, 42",
+      "verse": "Y á la verdad que una sola cosa es necesaria, que es la salvacion eterna. María ha escogido la mejor suerte, de que jamás será privada."
+    },
+    "lk12v7": {
+      "reference": "Lucas 12, 7",
+      "verse": "Hasta los cabellos de vuestra cabeza están todos contados. Por tanto no teneis que temer que Dios os olvide: mas valeis vosotros que muchos pajarillos."
+    },
+    "jn12v26": {
+      "reference": "Juan 12, 26",
+      "verse": "El que me sirve, sígame: que donde yo estoy, allí estará tambien el que me sirve; y á quien me sirviere, le honrará mi Padre."
+    },
+    "phil1v21": {
+      "reference": "Filipenses 1, 21",
+      "verse": "Porque mi vivir es todo para servir á Christo, y el morir tambien, y además es una ganancia mia, pues me lleva á él."
+    }
+  },
+  "maroun": {
+    "name": "San Marón",
+    "alt": "Marón junto a una tienda en la ladera",
+    "invocation": "San Marón, ruega por nosotros."
+  },
+  "hardini": {
+    "name": "San Nimatullah al-Hardini",
+    "alt": "El padre Nimatullah en su escritorio",
+    "invocation": "San Nimatullah al-Hardini, ruega por nosotros."
+  },
+  "rafqa": {
+    "name": "Santa Rafqa",
+    "alt": "Rafqa ayuda a un niño con la lección",
+    "invocation": "Santa Rafqa, ruega por nosotros."
+  },
+  "nehme": {
+    "name": "Beato Estephan Nehme",
+    "alt": "El hermano Estephan lleva una azada junto al muro del jardín",
+    "invocation": "Beato Estephan Nehme, ruega por nosotros."
+  },
+  "massabki": {
+    "name": "Los santos hermanos Massabki",
+    "alt": "Los tres hermanos Massabki en Damasco",
+    "invocation": "Santos Francisco, Abdel-Mooti y Rafael Massabki, rogad por nosotros."
+  },
+  "marina": {
+    "name": "Santa Marina de la Qadisha",
+    "alt": "Marina con hábito monástico y un niño en brazos",
+    "invocation": "Santa Marina de la Qadisha, ruega por nosotros."
+  },
+  "yaacoub": {
+    "name": "Beato Abouna Yaacoub",
+    "alt": "Una vela encendida al pie de una cruz de madera",
+    "invocation": "Beato Abouna Yaacoub, ruega por nosotros."
+  },
+  "douaihy": {
+    "name": "Beato patriarca Estephan Douaihy",
+    "alt": "Camino de piedra hacia un monasterio de la Qadisha",
+    "invocation": "Beato patriarca Estephan Douaihy, ruega por nosotros."
+  },
+  "melki": {
+    "name": "Beato Leonardo Melki",
+    "alt": "Un monasterio en la nieve de noche",
+    "invocation": "Beato Leonardo Melki, ruega por nosotros."
+  },
+  "saleh": {
+    "name": "Beato Tomás Saleh",
+    "alt": "La puerta de piedra de una capilla",
+    "invocation": "Beato Tomás Saleh, ruega por nosotros."
+  },
+  "hoayek": {
+    "name": "Beato patriarca Elías Hoayek",
+    "alt": "Una aldea en las montañas del Líbano",
+    "invocation": "Beato patriarca Elías Hoayek, ruega por nosotros."
+  },
+  "johnmaroun": {
+    "name": "San Juan Marón",
+    "alt": "Un monasterio en la colina al atardecer",
+    "invocation": "San Juan Marón, ruega por nosotros."
   }
 }
