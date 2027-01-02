@@ -1,0 +1,102 @@
+{
+ "6": {
+  "file": "06_jesus-saves_REFINE-1130_BC3001_back_black-garment_GOLD+CREAM+RED_3600x4800_12.00x16.00in_300dpi.png",
+  "lead": {
+   "light_mass": 387.1,
+   "ink_sq_in": 5.54,
+   "cream_sq_in": 5.13
+  },
+  "L1_heavy": {
+   "light_mass": 1453.2,
+   "ink_sq_in": 24.12,
+   "cream_sq_in": 19.24
+  },
+  "whole_back": {
+   "ink_sq_in": 53.9,
+   "cream_sq_in": 44.9
+  },
+  "L1_to_lead": 3.75,
+  "heavy_cap_in": 3.6,
+  "lead_caps_in": [
+   1.73
+  ]
+ },
+ "8": {
+  "file": "08_pray-for-us_REFINE-1130_BC3501_back_black-garment_PALE-SILVER+CREAM+RED_3600x4800_12.00x16.00in_300dpi.png",
+  "lead": {
+   "light_mass": 346.9,
+   "ink_sq_in": 4.92,
+   "cream_sq_in": 4.26
+  },
+  "L1_heavy": {
+   "light_mass": 1307.8,
+   "ink_sq_in": 21.48,
+   "cream_sq_in": 17.34
+  },
+  "whole_back": {
+   "ink_sq_in": 38.4,
+   "cream_sq_in": 29.5
+  },
+  "L1_to_lead": 3.77,
+  "heavy_cap_in": 3.33,
+  "lead_caps_in": [
+   1.73
+  ]
+ },
+ "12": {
+  "file": "12_by-his-wounds_REFINE-1130_BC3001_back_black-garment_GOLD+CREAM+PALE-GOLD+RED_3600x4800_12.00x16.00in_300dpi.png",
+  "lead": {
+   "light_mass": 262.7,
+   "ink_sq_in": 3.85,
+   "cream_sq_in": 3.15
+  },
+  "L1_heavy": {
+   "light_mass": 1472.6,
+   "ink_sq_in": 24.69,
+   "cream_sq_in": 19.47
+  },
+  "pre": {
+   "light_mass": 112.3,
+   "ink_sq_in": 2.25,
+   "cream_sq_in": 0.19
+  },
+  "whole_back": {
+   "ink_sq_in": 54.3,
+   "cream_sq_in": 44.1
+  },
+  "L1_to_lead": 5.61,
+  "heavy_cap_in": 3.33,
+  "lead_caps_in": [
+   0.6,
+   1.1
+  ]
+ },
+ "14": {
+  "file": "14_it-is-finished_REFINE-1130_BC3001_back_black-garment_PALE-SILVER+CREAM+SILVER+RED_3600x4800_12.00x16.00in_300dpi.png",
+  "lead": {
+   "light_mass": 55.3,
+   "ink_sq_in": 1.62,
+   "cream_sq_in": 0.0
+  },
+  "L1_heavy": {
+   "light_mass": 1663.4,
+   "ink_sq_in": 26.51,
+   "cream_sq_in": 22.16
+  },
+  "verse": {
+   "light_mass": 123.9,
+   "ink_sq_in": 4.42,
+   "cream_sq_in": 0.0
+  },
+  "L1_to_verse": 13.43,
+  "whole_back": {
+   "ink_sq_in": 43.4,
+   "cream_sq_in": 29.6
+  },
+  "L1_to_lead": 30.08,
+  "heavy_cap_in": 3.16,
+  "lead_caps_in": [
+   1.1
+  ]
+ }
+}
