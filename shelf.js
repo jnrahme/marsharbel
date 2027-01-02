@@ -302,7 +302,6 @@ i{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;transform-orig
         // The browser carries the cover over to such a reader.
         cover.style.viewTransitionName = 'sc-book';
         setTimeout(() => { stay(book); wake(); }, 6000); // No network: the book closes again.
-        try { sessionStorage.setItem('scBook', JSON.stringify({ href: link.href, at: Date.now() })); } catch { /* Storage is optional. */ }
       });
     });
   });
