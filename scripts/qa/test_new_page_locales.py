@@ -118,6 +118,26 @@ class NewPageLocales(unittest.TestCase):
         self.write('content/candles/candles.json', {'candles': [dict(row, status='draft')]})
         self.assertTrue(any('pageMirrors' in e for e in self.errors([page])))
 
+    def test_reading_candle_requires_the_declared_languages_and_their_exact_verses(self):
+        page = 'light/maroun.html'
+        config = 'content/candles/candles.json'
+        row = next(r for r in json.loads((ROOT / config).read_text())['pages'] if r['id'] == 'maroun')
+        self.write(config, {'candles': [], 'pages': [row]})
+        self.registry['locales'] = json.loads((ROOT / 'locales/registry.json').read_text())['locales']
+        self.write('locales/registry.json', self.registry)
+        for code in row['languages']:
+            path = f'locales/{code}/candles.json'
+            self.write(path, json.loads((ROOT / path).read_text()))
+        html = (ROOT / page).read_text()
+        (self.root / 'light').mkdir()
+        (self.root / page).write_text(html)
+        self.assertEqual(self.errors([page]), [])
+        (self.root / page).write_text(html.replace('"prayer":"', '"prayer":"x', 1))
+        self.assertTrue(any('en candle text' in error for error in self.errors([page])))
+        (self.root / page).write_text(html)
+        self.write(config, {'candles': [], 'pages': [dict(row, languages=['en'])]})
+        self.assertTrue(any('languages' in error for error in self.errors([page])))
+
     def test_candle_template_rejects_literal_text_and_labels(self):
         from check_i18n_policy import candle_template_errors
         path = self.root / 'src/pages/candle.tpl'

@@ -44,5 +44,108 @@
     "prayer": "Gesù, mite di cuore, insegnami ad ascoltare senza difendermi. Dammi la grazia di fare il primo passo per chiedere perdono.",
     "reflection": "Ricorda una conversazione che ha bisogno di un nuovo inizio.",
     "alt": "Gesù indica il suo Sacro Cuore"
+  },
+  "edition": "Martini, Firenze, Passigli, 1836",
+  "feast": "Lettura della festa maronita · Eparchia di San Marone di Brooklyn, 2027",
+  "commonMartyrs": "Comune romano dei martiri · Lezionario 718, 5",
+  "litany": "Risposta tratta da Giubileo 2025, Litanie dei Santi. Nome aggiunto secondo la rubrica.",
+  "litanyUrl": "https://www.iubilaeum2025.va/content/dam/iubilaeum2025/pellegrinaggio/preghiera-porta-santa/IT_Preghiera-Porta-Santa.pdf#page=3",
+  "readings": {
+    "mt4v20": {
+      "reference": "Matteo 4, 20",
+      "verse": "Ed essi, subito abbandonate le reti, lo seguirono."
+    },
+    "mt5v14": {
+      "reference": "Matteo 5, 14",
+      "verse": "Voi siete la luce del mondo. Non può essere ascosa una città situata sopra di un monte."
+    },
+    "mt20v16": {
+      "reference": "Matteo 20, 16",
+      "verse": "Così saranno ultimi i primi, e primi gli ultimi: imperocché molti sono i chiamati, ma pochi gli eletti."
+    },
+    "mt25v13": {
+      "reference": "Matteo 25, 13",
+      "verse": "Vegliate adunque, perché non sapete il giorno, né l’ora."
+    },
+    "lk5v11": {
+      "reference": "Luca 5, 11",
+      "verse": "E tirate a riva le barche, abbandonata ogni cosa, lo seguitarono."
+    },
+    "lk10v42": {
+      "reference": "Luca 10, 42",
+      "verse": "Eppure una sola è necessaria. Maria ha eletto la miglior parte, che non le sarà levata."
+    },
+    "lk12v7": {
+      "reference": "Luca 12, 7",
+      "verse": "Anzi tutti i capelli della vostra testa son noverati. Non temete adunque: voi siete da più di molti passerotti."
+    },
+    "jn12v26": {
+      "reference": "Giovanni 12, 26",
+      "verse": "Chi mi serve, mi segua: e dove son io, ivi sarà ancora colui, che mi serve. E chi servirà a me, sarà onorato dal Padre mio."
+    },
+    "phil1v21": {
+      "reference": "Filippesi 1, 21",
+      "verse": "Imperocché il mio vivere è Cristo, e il morire un guadagno."
+    }
+  },
+  "maroun": {
+    "name": "San Marone",
+    "alt": "Marone accanto a una tenda sul pendio",
+    "invocation": "San Marone, prega per noi."
+  },
+  "hardini": {
+    "name": "San Nimatullah al-Hardini",
+    "alt": "Padre Nimatullah alla scrivania",
+    "invocation": "San Nimatullah al-Hardini, prega per noi."
+  },
+  "rafqa": {
+    "name": "Santa Rafqa",
+    "alt": "Rafqa aiuta un bambino a studiare",
+    "invocation": "Santa Rafqa, prega per noi."
+  },
+  "nehme": {
+    "name": "Beato Estephan Nehme",
+    "alt": "Fratel Estephan porta una zappa vicino al muro del giardino",
+    "invocation": "Beato Estephan Nehme, prega per noi."
+  },
+  "massabki": {
+    "name": "Santi fratelli Massabki",
+    "alt": "I tre fratelli Massabki a Damasco",
+    "invocation": "Santi Francesco, Abdel-Mooti e Raffaele Massabki, pregate per noi."
+  },
+  "marina": {
+    "name": "Santa Marina della Qadisha",
+    "alt": "Marina in abito monastico con un bambino in braccio",
+    "invocation": "Santa Marina della Qadisha, prega per noi."
+  },
+  "yaacoub": {
+    "name": "Beato Abouna Yaacoub",
+    "alt": "Una candela accesa ai piedi di una croce di legno",
+    "invocation": "Beato Abouna Yaacoub, prega per noi."
+  },
+  "douaihy": {
+    "name": "Beato patriarca Estephan Douaihy",
+    "alt": "Un sentiero di pietra verso un monastero nella Qadisha",
+    "invocation": "Beato patriarca Estephan Douaihy, prega per noi."
+  },
+  "melki": {
+    "name": "Beato Leonardo Melki",
+    "alt": "Un monastero nella neve di notte",
+    "invocation": "Beato Leonardo Melki, prega per noi."
+  },
+  "saleh": {
+    "name": "Beato Tommaso Saleh",
+    "alt": "Il portale di pietra di una cappella",
+    "invocation": "Beato Tommaso Saleh, prega per noi."
+  },
+  "hoayek": {
+    "name": "Beato patriarca Elia Hoayek",
+    "alt": "Un villaggio sui monti del Libano",
+    "invocation": "Beato patriarca Elia Hoayek, prega per noi."
+  },
+  "johnmaroun": {
+    "name": "San Giovanni Marone",
+    "alt": "Un monastero in collina al tramonto",
+    "invocation": "San Giovanni Marone, prega per noi."
   }
 }
