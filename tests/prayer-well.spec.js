@@ -478,6 +478,7 @@ test('the Amen link brings the whole ring into the window once, even with Arabic
 });
 
 test('the blessing link opened in a new tab asks the prayer that sent it', async ({ context, page }) => {
+  test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(prayers[2]);
   const link = await amen(page);
@@ -488,13 +489,18 @@ test('the blessing link opened in a new tab asks the prayer that sent it', async
     await expect(blank.locator('.pv-still-saint')).toHaveCount(0);
     expect(await record(blank)).toBeNull();
   } finally { await blank.close(); }
-  const next = context.waitForEvent('page');
-  await link.click({ button: 'middle' });
-  const target = await next;
+  // On Linux the test tool sometimes loses a tab that a middle click opened: its page is asked for and answered, but the tab never shows up here. Then the visitor's click is made again.
+  let target;
+  await expect(async () => {
+    await target?.close();
+    const next = context.waitForEvent('page', { timeout: 4000 });
+    await link.click({ button: 'middle' });
+    target = await next;
+    await target.waitForURL('**' + entry(''), { timeout: 4000 });
+  }).toPass({ timeout: 75000 });
   try {
     await target.bringToFront();
     await target.emulateMedia({ reducedMotion: 'reduce' });
-    await target.waitForURL('**' + entry(''));
     await expect.poll(async () => (await record(target))?.page).toBe(prayers[2]);
     await expect(target.locator('.pv-verse')).toBeVisible();
   } finally { await target.close(); }
