@@ -46,13 +46,13 @@
     }
     /* Short upright phones fit the finder by sharing the label row with
        the result count. With large type the form stays in one column. */
-    @media screen and (orientation: portrait) and (min-height: 440px) and (max-height: 559px) and (max-width: 390px) {
+    @media screen and (orientation: portrait) and (min-height: 440px) and (max-height: 569px) and (max-width: 390px) {
       @container valley (width < 18.5em) {
         .pv-figure .pv-stage:not(.is-waiting) { --art-height: 150vw; }
       }
       .pv-blessing .pv-verse { font-size: .875rem; line-height: 1.2; }
       .pv-blessing .pv-verse cite { margin-top: 2px; }
-      .pv-figure .pv-caption { line-height: 1.22; border-radius: 12px; padding-block: 3px; }
+      .pv-figure .pv-caption { margin-top: 2px; line-height: 1.2; border-radius: 12px; padding: 2px 4px; }
       main .prayer-valley { margin-bottom: 0; }
       #find-a-prayer { container: finder / inline-size; }
       @container finder (min-width: 19em) {

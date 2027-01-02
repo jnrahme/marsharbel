@@ -86,7 +86,7 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
   test('a turned phone and a turned tablet get the picture for their new shape', async ({}, info) => {
     for (const [size, other] of [[PHONE, [844, 390]], [WIDE, [768, 1024]]]) {
       const { page, errors, end } = await open(info, size), first = [size.viewport.width, size.viewport.height]; await jump(page, 'landed');
-      for (const [width, height] of [other, first]) {
+      for (const [width, height] of [first, other, first]) { // first of all he has landed: a phone that is turned in the same moment as the jump keeps the words that stand there then
         await page.setViewportSize({ width, height }); await expect.poll(() => page.evaluate(() => document.querySelector('.angel-view canvas').scene.state.side), { timeout: soon(8000) }).toBe(width / height >= 1.25 ? 'wide' : 'tall');
         await expect.poll(() => page.evaluate(() => { const { foot, W, H } = document.querySelector('.angel-view canvas').scene.state; return !!foot && foot.left > -2 && foot.right < innerWidth + 2 && foot.sole > 0 && foot.sole < innerHeight && Math.abs(W / H - innerWidth / innerHeight) < .02; }), { timeout: soon(8000), message: `${width}x${height}: his foot is whole` }).toBe(true);
       }
@@ -127,11 +127,11 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
       });
     }, [place, time]);
     const mean = v => v.reduce((a, b) => a + b) / v.length, alike = (a, b) => { const A = mean(a), B = mean(b), sum = f => a.reduce((n, _, i) => n + f(a[i] - A, b[i] - B), 0); return sum((x, y) => x * y) / Math.sqrt(sum(x => x * x) * sum((_, y) => y * y)); };
-    const near = mean((await look(.8, 9)).flatMap(row => row.light));
+    let near = 0; for (const time of [9, 12, 20, 40]) near += mean((await look(.8, time)).flatMap(row => row.light)) / 4; // four moments: how bright his folds are at a single one is chance (37 to 45 of 255) and different on every card
     for (const place of [.64, .66]) for (const time of [9, 40]) {
       const where = `at ${place}, ${time} s`, now = await look(place, time), later = await look(place, time + 2), all = now.flatMap(row => row.light), then = later.flatMap(row => row.light);
       expect(now[0].wide / now[3].wide, `${where}: it comes down from above us`).toBeGreaterThan(1.05); expect(alike(now[0].light, now[3].light), `${where}: its folds go their own way`).toBeLessThan(.95);
-      expect(all.filter((v, i) => Math.abs(v - then[i]) > 5).length / all.length, `${where}: it moves`).toBeGreaterThan(.1); expect(mean(all) / near, `${where}: the same dark silk as near him`).toBeLessThan(1.3);
+      expect(all.filter((v, i) => Math.abs(v - then[i]) > 5).length / all.length, `${where}: it moves`).toBeGreaterThan(.1); expect(mean(all) / near, `${where}: the same dark silk as near him`).toBeLessThan(1.6); // 1.2 to 1.35 on a Mac and in Linux, 2.1 to 2.2 while it still was a bright pole
     }
     expect(errors).toEqual([]); await end();
   });
