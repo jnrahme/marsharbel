@@ -127,11 +127,11 @@ for (const kind of Object.keys(START)) test.describe(kind, () => {
       });
     }, [place, time]);
     const mean = v => v.reduce((a, b) => a + b) / v.length, alike = (a, b) => { const A = mean(a), B = mean(b), sum = f => a.reduce((n, _, i) => n + f(a[i] - A, b[i] - B), 0); return sum((x, y) => x * y) / Math.sqrt(sum(x => x * x) * sum((_, y) => y * y)); };
-    const near = mean((await look(.8, 9)).flatMap(row => row.light));
+    let near = 0; for (const time of [9, 12, 20, 40]) near += mean((await look(.8, time)).flatMap(row => row.light)) / 4; // four moments: how bright his folds are at a single one is chance (37 to 45 of 255) and different on every card
     for (const place of [.64, .66]) for (const time of [9, 40]) {
       const where = `at ${place}, ${time} s`, now = await look(place, time), later = await look(place, time + 2), all = now.flatMap(row => row.light), then = later.flatMap(row => row.light);
       expect(now[0].wide / now[3].wide, `${where}: it comes down from above us`).toBeGreaterThan(1.05); expect(alike(now[0].light, now[3].light), `${where}: its folds go their own way`).toBeLessThan(.95);
-      expect(all.filter((v, i) => Math.abs(v - then[i]) > 5).length / all.length, `${where}: it moves`).toBeGreaterThan(.1); expect(mean(all) / near, `${where}: the same dark silk as near him`).toBeLessThan(1.3);
+      expect(all.filter((v, i) => Math.abs(v - then[i]) > 5).length / all.length, `${where}: it moves`).toBeGreaterThan(.1); expect(mean(all) / near, `${where}: the same dark silk as near him`).toBeLessThan(1.6); // 1.2 to 1.35 on a Mac and in Linux, 2.1 to 2.2 while it still was a bright pole
     }
     expect(errors).toEqual([]); await end();
   });
