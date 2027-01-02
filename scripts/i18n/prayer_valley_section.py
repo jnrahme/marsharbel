@@ -15,7 +15,7 @@ HERO = re.compile(rb'    <section class="hero">\n(.*?)    </section>\n\n', re.S)
 KEYWORDS = re.compile(rb'          <span hidden>[^<]+</span>\n')
 MICHAEL = re.compile(rb'<a href="https://archivum\.pecsiegyhazmegye\.hu/[^>]+>[^<]+</a>')
 BASE_STYLE = re.compile(rb'  <style id="pv-base">.*?</style>\n', re.S)
-BASE_SHA = '11d344c938eba6d5bed27ed8b8911352eb19af016e3931c15704f10fdefd4cf0'
+BASE_SHA = '9cc6d655d62f8ba4ba9788f4a13fec1d14a51a9eec9d9e0a183b854450aa5252'
 # The words of the English prayers follow named Catholic and Maronite sources since 31 December 2026. The Arabic library
 # keeps the words before them until a native reader has read the new ones: every changed line and its reviewed message.
 FACT = rb'<dt>%s</dt><dd>'
