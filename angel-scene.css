@@ -1,21 +1,19 @@
-/* Words on frosted glass over one scene: docs/angel-scene.md. Four sizes of type; every space is a multiple of 8 px. */
+/* See docs/angel-scene.md. */
 .angel-page { background: #f3ede3; }
 .angel {
-  --air-title: 1; --air-verse: 1.28; --air-text: 1.55; --air-small: 1.5; /* heights of a line */
+  --air-title: 1; --air-verse: 1.28; --air-text: 1.55; --air-small: 1.5;
   --ink: #f7f8fb; --soft: #e9edf5; --gold: #fbeed2; --pane: rgba(9, 13, 21, .72); --solid: #0c111b; --rim: rgba(255, 255, 255, .16); --lamp: rgba(255, 231, 186, .13);
-  position: relative; display: flex; flex-direction: column; padding: 0 16px 240px; margin-block-start: calc(-1 * var(--sc-top, 0px)); color: var(--ink); isolation: isolate;
+  position: relative; display: flex; flex-direction: column; overflow-x: clip; padding: 0 16px 240px; margin-block-start: calc(-1 * var(--sc-top, 0px)); color: var(--ink); isolation: isolate;
 }
 .angel-memory { display: contents; }
-.angel-sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: #05070c; }
+.angel-sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: #05070c; overflow-anchor: none; }
 .angel-view { --h: 100vh; position: sticky; top: 0; height: var(--h); overflow: hidden; background: #000; }
 @supports (height: 1lvh) { .angel-view { --h: 100lvh; } }
 .angel-view :is(img, canvas) { position: absolute; display: block; max-width: none; border-radius: 0; }
 .angel-view canvas { inset: 0; width: 100%; height: 100%; }
-/* First the Earth, exactly where the journey begins (flight() in angel-scene.js). */
 .angel-view img { left: 50%; top: 43%; width: min(144%, 1.44 * var(--h)); height: auto; aspect-ratio: 1; transform: translate(-50%, -50%); }
 @media (min-aspect-ratio: 5/4) { .angel-view img { left: 62%; top: 50%; width: min(89.28%, 1.44 * var(--h)); } [dir="rtl"] .angel-view img { left: 38%; } }
-/* Where nothing moves: his foot, above the first words or beside them (fit() in angel-scene.js). */
-.angel { --more: 0px; --head: 328px; --tall: 100svh; --sole: max(min(69vw, 49.5vh, 6 * var(--tall) - 3013px), var(--tall) - var(--head) - var(--more)); } /* Below the plain header (docs/angel-scene.md). */
+.angel { --more: 0px; --head: 328px; --tall: 100svh; --sole: max(min(69vw, 49.5vh, 6 * var(--tall) - 3013px), var(--tall) - var(--head) - var(--more)); }
 .angel-view { --w: clamp(101.5vw, 104.2vh, 125.8vw); --l: 0px; --t: min(0px, var(--sole) - 1.2893 * var(--w)); --s: none; }
 @media (min-width: 600px) { .angel { --head: 408px; } }
 @media (min-aspect-ratio: 5/4) { .angel-sky { top: -12rem; } }
@@ -40,7 +38,6 @@
 }
 .angel :is(h1, h2, p, blockquote) { margin: 0; color: inherit; }
 .angel :is(h1, .angel-verse) { font-family: 'Cormorant Garamond', 'Noto Naskh Arabic', 'Noto Serif Devanagari', 'Noto Serif Thai', serif; }
-.angel-open .angel-glass { container-type: inline-size; } /* No word of the title is wider than its glass, whatever size of letters a reader has chosen. */
 .angel h1 { font-size: min(max(2.25rem, 11.5vw), 16vw, 4.5rem, 19cqi); font-weight: 600; line-height: var(--air-title); letter-spacing: -.01em; text-wrap: balance; }
 .angel blockquote { padding: 0; border: 0; background: none; quotes: none; }
 .angel .angel-verse { font-size: clamp(1.375rem, 6.6vw, 1.875rem); font-weight: 600; line-height: var(--air-verse); }
@@ -49,29 +46,30 @@
 .angel h2 { margin-block-end: 8px; color: var(--gold); }
 .angel .source-meta { margin-block-start: 16px; color: var(--soft); font-weight: 500; }
 .angel figcaption { margin-block-start: 40px; color: var(--soft); font-weight: 500; }
-.angel-open { display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - 7.5rem); /* Below the plain header. */ padding-block: calc(var(--sole) + 20px) 16px; box-sizing: border-box; } /* The words begin below the sole, however large the letters are. */
-.angel-open::before { content: ''; position: absolute; inset: 0 0 auto; height: calc(var(--sc-top, 0px) + max(56px, 3.5rem)); background: linear-gradient(rgba(5, 7, 12, .8) 24%, rgba(5, 7, 12, .46) 52%, rgba(5, 7, 12, .14) 78%, transparent); }
-.angel-open .angel-glass { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 8px; }
+.angel-skip { display: none; }
+.angel .angel-skip .btn { border-color: var(--gold); transition: none; }
+.angel-open { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - 7.5rem); padding-block: calc(var(--sole) + 20px) 16px; box-sizing: border-box; }
+.angel-open::before { content: ''; position: absolute; inset: 0 calc(50% - 50vw) auto; height: calc(var(--sc-top, 0px) + max(56px, 3.5rem)); background: linear-gradient(rgba(5, 7, 12, .8) 24%, rgba(5, 7, 12, .6) 52%, rgba(5, 7, 12, .16) 78%, transparent); }
+.angel-open .angel-glass { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 8px; margin-block-start: 0; container-type: inline-size; }
 .angel-open :is(h1, p) { flex: 1 0 100%; }
 .angel-open p { color: var(--soft); }
 .angel figcaption p + p { margin-block-start: 16px; }
 .angel figcaption p { font-size: inherit; line-height: inherit; }
 .angel .angel-lead { color: var(--ink); font-size: 1.0625rem; line-height: var(--air-text); font-weight: 400; }
 .angel-open .share-bar { display: contents; }
-.angel-open .share-status { flex: 1 0 100%; margin: 0; } /* The word that the link is copied stands below both buttons, not between them. */
+.angel-open .share-status { flex: 1 0 100%; margin: 0; }
 .angel :is(.btn, .share-bar button) { display: inline-flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: flex-start; box-sizing: border-box; min-height: 48px; margin: 0; gap: 0 .4em; border: 1px solid var(--rim); border-radius: 24px; padding: 8px 24px; background: rgba(255, 255, 255, .10); color: var(--ink); font-family: inherit; font-size: .875rem; font-weight: 700; line-height: 1.25; letter-spacing: .01em; box-shadow: none; }
 .angel .cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 24px; }
-/* Letters with signs above and below need air, and none of them may be pulled apart. */
 .angel:lang(ar) { --air-title: 1.3; --air-verse: 1.8; --air-text: 1.8; --air-small: 1.75; }
 .angel:is(:lang(hi), :lang(th)) { --more: 2.5rem; --air-title: 1.4; --air-verse: 1.6; --air-text: 1.75; --air-small: 1.75; }
 .angel:lang(zh) { --air-title: 1.25; --air-verse: 1.6; --air-text: 1.75; --air-small: 1.65; }
-.angel:lang(zh) h1 { font-size: min(max(2rem, 10.4vw), 16vw, 3.5rem, 13.6cqi); } /* The seven signs of the title stand in one line. */
+.angel:lang(zh) h1 { font-size: min(max(2rem, 10.4vw), 16vw, 3.5rem, 13.6cqi); }
 .angel:is(:lang(ar), :lang(hi), :lang(th), :lang(zh)) :is(h1, h2, p, figcaption, .btn, button) { letter-spacing: normal; }
-.angel:lang(hi) .angel-verse { white-space: pre-line; } /* The lines of the source. */
-.angel thai-word-wide { display: inline-block; max-inline-size: 100%; white-space: normal; vertical-align: top; } /* Long Thai words stay whole where a line has room for them. */
-@media (scripting: enabled) { .angel-open { min-height: calc(100svh + 80px); } } /* The row of buttons lies just below the first screen. */
+.angel:lang(hi) .angel-verse { white-space: pre-line; }
+.angel thai-word-wide { display: inline-block; max-inline-size: 100%; white-space: normal; vertical-align: top; }
+@media (scripting: enabled) { .angel-open { min-height: calc(100svh + 80px); } }
 @media (min-width: 600px) and (min-aspect-ratio: 4/5) { .angel h1 { font-size: min(3.25rem, 19cqi); } }
-@media (scripting: enabled) and (min-width: 600px) and (min-aspect-ratio: 4/5) { .angel-open { min-height: calc(100svh + 7rem); } } /* Nearly square: a little lower, so that the robe stays in sight. */
+@media (scripting: enabled) and (min-width: 600px) and (min-aspect-ratio: 4/5) { .angel-open { min-height: calc(100svh + 7rem); } }
 @supports not (height: 1svh) { .angel { --tall: 100vh; } .angel-open { min-height: calc(100vh - 7.5rem); } .angel-glass { margin-block-start: 72vh; } }
 @supports not ((text-wrap: balance) and (mask-image: none)) {
   .angel:is(:lang(hi), :lang(th)) { --more: 3rem; }
@@ -85,17 +83,16 @@
   }
 }
 @supports (margin: round(1svh, 8px)) { .angel-glass { margin-block-start: round(72svh, 8px); } }
-.angel-open .angel-glass { margin-block-start: 0; }
 .angel .angel-memory > figcaption { margin-block-start: 24px; }
 @media (max-width: 359px) { .angel-glass { padding: 16px; } }
 @media (max-width: 359px), (max-width: 900px) and (min-aspect-ratio: 5/4) { .angel-open :is(.btn, .share-bar button) { padding-inline: 16px; } }
-@media (max-width: 900px) and (min-aspect-ratio: 5/4) { .angel:lang(zh) h1 { font-size: min(2.25rem, 24cqi); } } /* Beside him the seven signs take two lines. */
-@media (max-width: 479px) { .angel-open:is(:lang(es), :lang(fr), :lang(it), :lang(pl), :lang(pt)) :is(.btn, .share-bar button) { padding-inline: 16px; } } /* Longer words, still side by side. */
-/* Wide windows: the words stand beside him (docs/angel-scene.md). */
+@media (max-width: 900px) and (min-aspect-ratio: 5/4) { .angel:lang(zh) h1 { font-size: min(2.25rem, 24cqi); } }
+@media (max-width: 479px) { .angel-open:is(:lang(es), :lang(fr), :lang(it), :lang(pl), :lang(pt)) :is(.btn, .share-bar button) { padding-inline: 16px; } }
+/* Wide windows. */
 @media (min-aspect-ratio: 5/4) {
-  .angel { --room: min(39.2vw, 97vw - 91vh - clamp(0px, (1rem - 20px) * 99, 6vh)); --pad: clamp(16px, min(6vw, var(--room) - 19rem), 96px); --side: min(30rem, 32vw, var(--room) - var(--pad) - 8px); --low: clamp(0px, (6.2rem + clamp(64px, (100vw - 900px) * 99, 52px + 2 * clamp(16px, 2.2vw, 32px)) - var(--side)) * 9999, 9999px); }
-  .angel-open { justify-content: center; min-height: 100svh; padding-block: max(var(--sc-top, 0px) + 16px, min(var(--low), clamp(87vh, 52vw + 5vh, 97.5vh) + 12px)) 28svh; }
-  .angel-open .angel-glass { width: min(100%, max(var(--side), var(--low))); margin-inline: 0 auto; padding: clamp(16px, 2.2vw, 32px); }
+  .angel { --sole: calc(clamp(87vh, 52vw + 5vh, 97.5vh) + 12px); --up: 0; --down: 4rem; --sign: fixed; --low-sign: max(3vh, min(var(--low), 11.5rem + var(--more) + 21vh)); --clear: calc(16rem + min(var(--low), 13.7rem + 1.3 * var(--more))); --room: min(39.2vw, 97vw - 91vh - clamp(0px, (1rem - 20px) * 99, 6vh)); --pad: clamp(16px, min(6vw, var(--room) - 19rem), 96px); --side: min(30rem, 32vw, var(--room) - var(--pad) - 8px); --low: clamp(0px, (6.2rem + clamp(64px, (100vw - 900px) * 99, 52px + 2 * clamp(16px, 2.2vw, 32px)) - var(--side)) * 9999, 9999px); }
+  .angel-open { justify-content: center; min-height: 100svh; padding-block: max(var(--sc-top, 0px) + 16px, min(var(--low), var(--sole))) 28svh; }
+  .angel-open .angel-glass { width: min(100%, max(var(--side), var(--low))); margin-inline: min(var(--low), max(0px, 50% - 18rem)) auto; padding: clamp(16px, 2.2vw, 32px); }
   .angel h1 { font-size: min(2.25rem, 19cqi); }
 }
 @media (min-width: 821px) and (min-aspect-ratio: 5/4) {
@@ -103,26 +100,42 @@
   .angel-glass { width: min(30rem, 32vw); margin-inline: 0 auto; padding: clamp(20px, 2.2vw, 32px); }
 }
 @media (min-width: 821px) and (min-aspect-ratio: 3/2) and (min-height: 541px) { .angel-open { padding-block-end: 12svh; } .angel h1 { font-size: min(max(2.25rem, 11.5vw), 4.5rem, 19cqi); } }
-/* The light ends in ivory; one calm dusk leads to the foot of the page. */
 .angel::after { content: ''; position: absolute; inset: auto 0 0; height: 420px; z-index: -1; background: linear-gradient(transparent, rgba(243, 237, 227, .5) 34%, rgba(243, 237, 227, .9) 58%, #f3ede3 74%); }
 .angel-page > .footer { margin-top: 0; padding-block: 7.5rem 2.6rem; border-top: 0; color: #ddd0bd; background: linear-gradient(#f3ede3, #ebe2d5 20px, #cdbfaa 44px, #94826b 70px, #5f4e3c 96px, #3a2f26 124px, #28211c 160px, #171411); }
 .angel-page > .footer a, .angel-page > .footer .notranslate a { color: #d3b26e; overflow-wrap: anywhere; hyphens: auto; line-height: max(24px, 1.4em); }
-@media (scripting: none) { .angel .btn.read-aloud-btn { display: none; } } /* Without a script it could not speak. */
-/* A phone on its side: the words beside his foot, in smaller letters. */
+@media (scripting: none) { .angel .btn.read-aloud-btn { display: none; } }
+/* The way. */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .is-way { --way: 550svh; }
+  .angel-open:has(:focus-visible) { opacity: 1 !important; }
+  .angel-open { margin-block-end: var(--way, 20px); }
+  .is-there > .angel-open { margin-block-end: var(--way); transform: translateY(var(--way)); }
+  .is-way.is-there > .angel-open::before { content: none; }
+  .angel:not(.is-there) .angel-open .angel-glass { top: clamp(-1 * var(--low, 0px), max(var(--sc-top, 0px) + 16px, 100svh - 11.5rem - var(--more)) - var(--sole), 0px); margin-block-end: -16px; border-color: transparent; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-align: center; }
+  .angel:not(.is-there) .angel-open .angel-glass::before { content: ''; position: absolute; z-index: -1; inset: -13rem -9rem -5rem; background: radial-gradient(closest-side, rgba(4, 6, 10, .86) 45%, transparent); }
+  .angel:not(.is-there) .angel-open :is(h1, p, .angel-skip) { position: relative; top: var(--up, -4.6rem); }
+  .angel:not(.is-there) .angel-open :is(.read-aloud-btn, .share-bar button) { flex: 0 1 max(50% - 4px, 7.4rem); justify-content: center; position: relative; top: var(--down, 0); }
+  .angel:not(.is-there) .angel-open :is(.btn, button) { background: var(--pane); }
+  .angel:not(.is-there) .angel-open :is(.read-aloud-btn, .share-bar button):not(:focus-visible, [aria-pressed="true"]) { opacity: 0; pointer-events: none; }
+  .angel:not(.is-there) .angel-skip { display: block; flex: 1 0 100%; height: 0; }
+  .angel:not(.is-there) .angel-open .angel-glass::after { content: ''; position: var(--sign, absolute); bottom: var(--low-sign, calc(100% + 5rem)); left: calc(50% - 10px); width: 20px; height: clamp(0px, (100svh - var(--clear, 30rem)) * 99, 8rem); background: radial-gradient(#fff7e3 1.5px, rgba(211, 178, 110, .5) 3px, transparent 9px) 0 0 / 20px 20px no-repeat, linear-gradient(transparent, #fff7e3) 50% 0 / 2px 5rem no-repeat; animation: angel-sign 2.6s .4s infinite both; pointer-events: none; }
+}
+@keyframes angel-sign { from { background-position: 0 -20px, 50% -5.4rem; } 60% { opacity: 1; } 85%, to { background-position: 0 6.7rem, 50% 2.35rem; opacity: 0; } }
+/* Low windows. */
 @media (max-height: 540px) and (min-aspect-ratio: 5/4) {
   .angel { --room: min(35.4vw, 97vw - 97vh); --pad: clamp(12px, 2.4vw, 48px); padding-inline: var(--pad); }
   .angel-open { padding-block-end: 8px; }
 }
 @media (min-width: 600px) and (max-height: 540px) and (min-aspect-ratio: 5/4) { .angel-glass { width: min(100%, max(min(22rem, 38vw), var(--low))); margin-inline: 0 auto; padding: 16px; } }
-@media (max-width: 12em) { .angel-glass { hyphens: auto; hyphenate-limit-chars: 11 4 3; } } /* Very large letters: only long words are divided, with a hyphen. */
-@media (forced-colors: active) { .angel-page > .topbar { background: Canvas !important; } } /* The browser chooses the colours of the signs, so it chooses their ground. */
-/* On paper only the words. */
+@media (max-width: 12em) { .angel-glass { hyphens: auto; hyphenate-limit-chars: 11 4 3; } }
+@media (forced-colors: active) { .angel-page > .topbar { background: Canvas !important; } }
+/* Paper. */
 @media print {
   body.angel-page > .topbar { display: none !important; }
   .angel-sky, .angel-view, .angel::after, .angel-open::before, .angel .share-bar, .angel :is(.btn, .share-bar button) { display: none; }
   .angel { --ink: #000; --soft: #000; --gold: #000; padding: 0; margin: 0; color: #000; }
   .angel .angel-glass { width: auto; max-width: none; margin: 0 0 1rem; padding: 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; break-inside: avoid; }
-  .angel-open { min-height: 0; padding: 0; }
-  .angel-page > .footer { padding-block: 1rem 0; background: none; } /* No empty last sheet. */
+  .angel-open { min-height: 0; padding: 0; opacity: 1 !important; }
+  .angel-page > .footer { padding-block: 1rem 0; background: none; }
   .angel-page > .footer, .angel-page > .footer * { color: #000 !important; transition: none !important; }
 }

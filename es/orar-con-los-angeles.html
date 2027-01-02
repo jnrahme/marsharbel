@@ -34,6 +34,7 @@
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="Un solo pie de piel blanca y resplandeciente, grande como una montaña, en una gruesa sandalia de cuero marrón con dos tiras estrechas, una alrededor del dedo gordo y otra sobre el empeine. Está posado sobre el suelo gris de la luna. Encima cuelga el borde de una túnica de seda verde, bajo un cielo negro." property="og:image:alt"/>
+<script>try { if (navigator.connection?.saveData || !window.WebGL2RenderingContext || localStorage.scStill === '1') new MutationObserver((_, eye) => { const main = document.querySelector('.angel'); if (main) { eye.disconnect(); main.className = 'angel is-there'; } }).observe(document, { childList: true, subtree: true }); } catch { /* Storage is optional. */ }</script>
 <link as="font" crossorigin="" href="/media/fonts/cormorant-garamond-latin-v1.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/media/fonts/manrope-latin-v1.woff2" rel="preload" type="font/woff2"/>
 <link href="/styles.css?v=20261002-share-2" rel="stylesheet"/>
@@ -81,9 +82,10 @@
 <a href="/es/stories">Libros para niños</a>
 </div></div>
 <div class="nav-group">
-<a aria-expanded="false" aria-haspopup="true" class="nav-parent" hreflang="en" aria-label="Oración (en inglés)" href="/prayer-library">Oración<span aria-hidden="true" class="nav-chev"></span> <span class="enc-language">(en inglés)</span></a>
+<a aria-expanded="false" aria-haspopup="true" class="active nav-parent" href="/es/oraciones">Oración<span aria-hidden="true" class="nav-chev"></span></a>
 <div class="nav-sub">
-<a hreflang="en" aria-label="Biblioteca de oraciones (en inglés)" href="/prayer-library">Biblioteca de oraciones <span class="enc-language">(en inglés)</span></a>
+<a href="/es/oraciones">Biblioteca de oraciones</a>
+<a aria-current="page" class="active" href="/es/orar-con-los-angeles">Orar con los ángeles</a>
 <a hreflang="en" aria-label="Encuentra una oración por intención (en inglés)" href="/prayer-library#find-a-prayer">Encuentra una oración por intención <span class="enc-language">(en inglés)</span></a>
 <a hreflang="en" aria-label="Oración por los enfermos (en inglés)" href="/saint-charbel-prayer-for-the-sick">Oración por los enfermos <span class="enc-language">(en inglés)</span></a>
 <a hreflang="en" aria-label="Oración por la sanación (en inglés)" href="/saint-charbel-prayer-for-healing">Oración por la sanación <span class="enc-language">(en inglés)</span></a>
@@ -131,11 +133,12 @@
 <div aria-hidden="true" class="lang-switcher-slot"></div>
 </div>
 </header>
-<main class="angel" id="main-content" tabindex="-1">
+<main class="angel is-way" id="main-content" tabindex="-1">
 <header class="angel-open" data-eye="0">
 <div class="angel-glass">
 <h1>Orar con los ángeles</h1>
 <p>Lee despacio. Detente en una línea.</p>
+<div class="angel-skip"><a class="btn subtle" href="#prayers">Oraciones <span aria-hidden="true">↓</span></a></div>
 <button aria-pressed="false" class="btn subtle read-aloud-btn" type="button">Leer en voz alta</button>
 </div>
 </header>
@@ -156,7 +159,7 @@
 <p>En el camino: fotografías de la Tierra (NASA EPIC Team) y de la Luna (NASA/GSFC/Arizona State University).</p>
 </figcaption>
 </figure>
-<article class="angel-glass angel-prayer" data-eye="0.09">
+<article class="angel-glass angel-prayer" data-eye="0.09" id="prayers">
 <h2>En cuantos pasos dieres</h2>
 <blockquote><p class="angel-verse">Porque él mandó a sus ángeles que cuidasen de ti: los cuales te guardarán en cuantos pasos dieres. Te llevarán en las palmas de sus manos; no sea que tropiece tu pie en alguna piedra.</p></blockquote>
 <p class="source-meta">Salmo 90, 11-12 (91 en la numeración moderna), Torres Amat, París 1836, ortografía actualizada</p>

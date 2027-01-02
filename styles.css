@@ -4274,7 +4274,7 @@ body.layout-open > main.site-shell > .sc-latest-episode .sc-latest-episode-credi
 body.layout-open > main.site-shell > :not(.home-cinematic-hero) .btn { border-radius: 12px; }
 body.layout-open > main.site-shell > :not(.home-cinematic-hero, .sc-doors, .sc-latest-episode) { overflow-wrap: break-word; }
 }
-@media screen and (max-width: 480px) { body.layout-open > main.site-shell > :not(.home-cinematic-hero, .sc-doors, .sc-latest-episode) :is(h2, h3, p, li, a, span, strong, label, figcaption) { overflow-wrap: anywhere; } body.layout-open > main.site-shell > .sc-doors { padding-inline: max(4vw, min(.84rem, 4.2vw)); } body.layout-open > main.site-shell .home-portrait { padding: 2vw 2vw 3vw; } }
+@media screen and (max-width: 480px) { body.layout-open > main.site-shell > :not(.home-cinematic-hero, .home-ways, .sc-doors, .sc-latest-episode) :is(h2, h3, p, li, a, span, strong, label, figcaption) { overflow-wrap: anywhere; } body.layout-open > main.site-shell > .sc-doors { padding-inline: max(4vw, min(.84rem, 4.2vw)); } body.layout-open > main.site-shell .home-portrait { padding: 2vw 2vw 3vw; } }
 @media screen {
 /* The great table of contents: ivory doors standing in the light. */
 body.layout-open > main.site-shell > .sc-doors { --doors-ink: #473325; --doors-muted: #57463a; --doors-gold: #705427; --doors-line: rgba(143, 114, 84, .42); --theme-ink: #231d16; --theme-ink-soft: #473325; color: #231d16; border-radius: 28px; background: linear-gradient(180deg, rgba(255, 247, 227, .94), rgba(243, 237, 227, .94)); box-shadow: 0 0 0 7px rgba(255, 247, 227, .2), 0 26px 70px rgba(91, 73, 55, .3); }
@@ -4676,6 +4676,11 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   #sc-bar#sc-bar#sc-bar .sc-menu-tile > svg { position: absolute; top: 14px; inset-inline-end: 18px; }
   #sc-bar#sc-bar#sc-bar .sc-menu-tile > .sc-menu-flame { width: 18px; height: 28px; }
   #sc-bar#sc-bar#sc-bar .sc-menu-tile > .sc-menu-icon { top: 15px; width: 24px; height: 24px; color: #705427; }
+  /* Two places of prayer have their picture here, as on the homepage: the library in its mountain, and the angel. */
+  #sc-bar#sc-bar#sc-bar .sc-menu-doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.2rem), 1fr)); gap: 12px; margin-block: 14px 0; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-door { position: relative; isolation: isolate; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: end; min-height: 138px; padding: 92px 12px 11px; border: 1px solid #d3b26e; border-radius: 10rem 10rem 20px 20px / 84px 84px 20px 20px; background: #171411; color: #fff7e3; font-size: min(.9375rem, 8.2vw); font-weight: 600; line-height: 1.2; text-align: center; overflow: hidden; overflow-wrap: break-word; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-scene { position: absolute; z-index: -1; inset: 0 0 auto; width: 100%; height: 98px; object-fit: cover; -webkit-mask: linear-gradient(#000 74%, transparent); mask: linear-gradient(#000 74%, transparent); }
+  #sc-bar#sc-bar#sc-bar .sc-menu-door :is(.enc-language, .launch-english-qualifier) { color: #ddd0bd; }
   /* The places */
   #sc-bar#sc-bar#sc-bar .links { position: static; display: block; margin: 0; padding: 0; overflow: visible; visibility: inherit; animation: none; }
   #sc-bar#sc-bar#sc-bar :is(.links > a, .nav-parent, .nav-sub a) { box-sizing: border-box; display: block; align-content: center; width: auto; max-width: none; min-height: 44px; margin: 0; padding: 5px 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: #473325; font-size: 1.0625rem; font-weight: 500; line-height: 1.3; white-space: normal; overflow-wrap: break-word; }
@@ -4720,12 +4725,22 @@ html > body.is-story-page .footer a { color: #d4b58e; }
     #sc-bar#sc-bar#sc-bar .sc-menu-tile { justify-content: center; min-height: 60px; padding: 8px 56px 8px 18px; }
     [dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-tile { padding: 8px 18px 8px 56px; }
     #sc-bar#sc-bar#sc-bar .sc-menu-tile > svg, #sc-bar#sc-bar#sc-bar .sc-menu-tile > .sc-menu-icon { top: 50%; translate: 0 -50%; }
+    #sc-bar#sc-bar#sc-bar .sc-menu-door { align-items: start; justify-content: center; min-height: 72px; padding: 8px 45% 8px 18px; border-radius: 20px; text-align: start; }
+    [dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-door { padding: 8px 18px 8px 45%; }
+    #sc-bar#sc-bar#sc-bar .sc-menu-scene { inset: 0 0 0 auto; width: 46%; height: 100%; -webkit-mask: linear-gradient(90deg, transparent, #000 40%); mask: linear-gradient(90deg, transparent, #000 40%); }
+    [dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-scene { inset: 0 auto 0 0; -webkit-mask: linear-gradient(270deg, transparent, #000 40%); mask: linear-gradient(270deg, transparent, #000 40%); }
   }
 
   /* Computers: the words, their pages and a tall photograph side by side. */
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-sheet { scrollbar-gutter: stable; --sc-row: clamp(2.875rem, (100dvh - 16.5rem) / 8, 4.625rem); --sc-words: clamp(14.5rem, 21.5vw, 20rem); --sc-air: clamp(2rem, 4vw, 3.5rem); display: grid; grid-template: minmax(max-content, 1fr) auto / minmax(0, 1fr) auto; column-gap: var(--sc-air); padding: .75rem max(4.4vw, 50% - 42rem) 2.5rem max(6.6vw, 50% - 42rem); background: linear-gradient(100deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 60%) border-box, linear-gradient(100deg, #fff7e3 30%, #f4e9d8 160%) border-box; }
   .sc-menu-wide[dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-sheet { padding-inline: max(6.6vw, 50% - 42rem) max(4.4vw, 50% - 42rem); }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-tiles, .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-face { display: none; }
+  /* The two doors stand below the pages of the chosen place, in low windows too. nav.js measures the list. */
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-doors { grid-area: 1 / 1 / 3 / 2; align-self: end; justify-self: end; grid-template-columns: repeat(2, minmax(0, 13rem)); box-sizing: border-box; width: calc(100% - var(--sc-words) - var(--sc-air)); margin: 0; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-door { min-height: 106px; padding: 76px 10px 9px; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-scene { height: 82px; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-door:last-child .sc-menu-scene { object-position: 50% 14%; } /* His robe belongs to him. */
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-doors.sc-menu-full { visibility: hidden; } /* A long list needs their place. The list of prayers names both first. */
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .links { position: relative; grid-area: 1 / 1; padding-inline-end: calc(100% - var(--sc-words)); }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar :is(.links > a, .nav-parent).sc-menu-place { min-height: var(--sc-row); padding-block: 2px; color: #837c71; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-place > .sc-menu-name { font-size: min(var(--sc-row) * .62, var(--sc-words) * .152); line-height: 1; overflow-wrap: normal; }
@@ -4750,7 +4765,8 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-sub > * { break-inside: avoid; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-end { grid-area: 2 / 1; justify-content: start; column-gap: 2.25rem; align-items: end; }
 }
-@media screen and (scripting: enabled) and (min-width: 1100px) {
+/* Everything here is measured in letters, so the window is asked in letters too: 1100 and 1700 px with the usual ones. With larger ones the lists ran under the photograph. */
+@media screen and (scripting: enabled) and (min-width: 68.75em) {
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-view { grid-area: 1 / 2 / 3 / 3; position: relative; isolation: isolate; display: block; width: clamp(15rem, 43vw - 12.5rem, 30rem); min-height: 24rem; max-height: 54rem; border-radius: 26px; background: #231d16; box-shadow: 0 24px 60px rgba(91, 73, 55, .28); overflow: hidden; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .links > a :is(.enc-language, .launch-english-qualifier) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* The photograph says it. */
   #sc-bar#sc-bar#sc-bar .sc-menu-tall { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -4762,10 +4778,13 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   [dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-step > .sc-menu-icon { transform: scaleX(-1); }
   #sc-bar#sc-bar#sc-bar .sc-menu-step > .sc-menu-flame { width: 13px; height: 21px; }
 }
-@media screen and (scripting: enabled) and (min-width: 1700px) {
+@media screen and (scripting: enabled) and (min-width: 106.25em) {
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-sheet { --sc-row: clamp(2.875rem, (100dvh - 16.5rem) / 8, 5.5rem); --sc-words: 24rem; --sc-air: 4rem; padding-inline: max(6.6vw, 50% - 56rem) max(4.4vw, 50% - 56rem); }
   .sc-menu-wide[dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-sheet { padding-inline: max(6.6vw, 50% - 56rem) max(4.4vw, 50% - 56rem); }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-view { width: 35rem; max-height: 60rem; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-doors { grid-template-columns: repeat(2, minmax(0, 17rem)); }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-door { min-height: 152px; padding-block-start: 116px; font-size: 1.0625rem; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-scene { height: 124px; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-sub a { font-size: 1.1875rem; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-group:not(:has(.nav-sub > :nth-child(9))) > .nav-sub a { font-size: 1.4375rem; }
 }
@@ -4794,7 +4813,7 @@ html > body.is-story-page .footer a { color: #d4b58e; }
 @media print {
   .topbar { position: static !important; transform: none !important; transition: none !important; } /* A header that floats would lie on the words of the sheet where the reader stopped. */
   .topbar > .nav > :not(.brand, :has(.brand)) { display: none !important; } /* Nobody can press a menu on paper, and on a phone it filled the first sheet. */
-  .topbar :is(.sc-menu-btn, .sc-menu-begin, .sc-menu-tote, .sc-menu-tiles, .sc-menu-view, .sc-menu-go, .sc-menu-face, .sc-menu-tongue, .sc-menu-short, .sc-menu-icon) { display: none; }
+  .topbar :is(.sc-menu-btn, .sc-menu-begin, .sc-menu-tote, .sc-menu-doors, .sc-menu-tiles, .sc-menu-view, .sc-menu-go, .sc-menu-face, .sc-menu-tongue, .sc-menu-short, .sc-menu-icon) { display: none; }
   .topbar :is(.sc-menu-tools, .sc-menu-sheet, .sc-menu-end) { display: contents; }
 }
 /* menu:end */
@@ -5232,6 +5251,125 @@ body.layout-open > main.site-shell > .home-pair > .home-medal { flex: 1 1 0; min
 body.layout-open > main.site-shell > .home-pair .home-gallery-card { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); align-items: center; }
 }
 /* order:end */
+/* ways:start */
+/* The doors to the two places of prayer that nobody found: the mountain with its caves, and the angel. On the homepage they stand directly under the
+   opening. One place has one picture and one name everywhere: here, in the menu, in the library. A third door finds its place by itself. docs/home-doors.md */
+@media screen {
+.way-door { --letters: clamp(1.9rem, 8.6vw, 2.35rem); position: relative; isolation: isolate; display: grid; align-items: end; box-sizing: border-box; overflow: hidden; overflow-wrap: break-word; color: #fff7e3; text-decoration: none; background: #171411; -webkit-tap-highlight-color: transparent; }
+.way-view { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; }
+.way-view img, .way-live { position: absolute; inset: 0; width: 100%; height: 100%; }
+.way-view img { object-fit: cover; }
+.way-live { pointer-events: none; }
+/* The dark belongs to the name and grows with it, so the letters can be read on every picture and in every size. */
+.way-words { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; min-inline-size: 0; padding: 5rem 1.3rem 1.4rem 1.5rem; background: linear-gradient(180deg, rgba(23, 20, 17, 0), rgba(23, 20, 17, .62) 4.2rem, rgba(23, 20, 17, .93) calc(100% - 1.6rem)); }
+.way-name { flex: 1 1 5.4em; max-inline-size: 100%; font-size: var(--letters); } /* Never narrower than its longest word: before a word breaks, the arrow goes below. */
+.way-door .way-name > h2 { margin: 0; color: #fff7e3; font-size: 1em; line-height: 1.06; text-wrap: balance; text-shadow: 0 1px 1rem rgba(23, 20, 17, .7); }
+.way-door .way-name > h2:lang(en) { font-family: 'Cormorant Garamond', 'Times New Roman', serif; } /* An English name on a page of another language keeps its letters and begins where the others begin. */
+[dir="rtl"] .way-name > h2 { text-align: right; }
+.way-name > :is(.way-note, .launch-english-qualifier) { display: block; margin: .5rem 0 0; color: #f3ede3; font-size: max(.45em, .9375rem); font-weight: 500; line-height: 1.3; }
+/* Enlarged letters grow as far as the longest word of the language has room in its door. --long: how wide that word is, counted in its own letters. */
+@supports (width: 1cqi) {
+.way-door { --long: 5.4; --side: min(1rem, max(16px, 5.3cqi)); container-type: inline-size; }
+.way-door:lang(de) { --long: 7; }
+.way-words { padding-right: calc(1.3 * var(--side)); padding-left: calc(1.5 * var(--side)); }
+.way-name { font-size: min(var(--letters), (100cqi - 2.8 * var(--side)) / var(--long)); }
+}
+.way-go { flex: none; display: grid; place-items: center; width: clamp(2.4rem, 11.8vw, 2.9rem); height: clamp(2.4rem, 11.8vw, 2.9rem); border-radius: 50%; color: #231d16; background: linear-gradient(180deg, #fff7e3, #d3b26e); font-size: 1.25rem; line-height: 1; }
+.way-door { scroll-margin-block: 20px; } /* Who comes with the Tab key sees the whole frame. */
+.way-door:focus-visible { outline: 3px solid #705427; outline-offset: 11px; }
+/* On the homepage: arches of a chapel in the light of heaven. */
+body.layout-open > main.site-shell > .home-ways { --w: min(90vw, 27rem); --h: min(75vh, 1.9 * var(--w)); display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1.9rem, 5vh, 3rem); width: var(--w); margin: calc(16px - 5.8rem) calc((100% - var(--w)) / 2) clamp(3rem, 12vh, 7rem); }
+.home-ways > .way-door { width: var(--w); min-height: var(--h); border-radius: calc(var(--w) / 2) calc(var(--w) / 2) 1.7rem 1.7rem; box-shadow: 0 0 0 1px #d3b26e, 0 0 0 7px #fff7e3, 0 0 0 8px rgba(211, 178, 110, .85), 0 30px 70px rgba(91, 73, 55, .42), 0 0 90px rgba(255, 247, 227, .5); }
+.home-ways > [data-way="mountain"] img { object-position: 50% 82%; }
+.home-ways > [data-way="angel"] img { object-position: 0 77.5%; }
+/* Under the mountain and under the entrance of the pages of prayers: the same door to the angel. It lies, and his foot stands beside the name. On a phone it is low:
+   whoever came for a prayer finds the first one within two windows. --room is 1rem where the window can hold the whole picture, else 0, and then --slim makes one line of
+   the name. Both count with the small height of a window: nothing changes its size when the bars of a browser come and go. */
+.way-near { --high: 100vh; --room: clamp(0px, (var(--high) - 650px) * 99, 1rem); --slim: clamp(0px, (650px - var(--high)) * 99, 100vw); --more: clamp(0px, var(--high) - 44rem, 1rem);
+  --letter: clamp(1.35rem, 6.4vw, 1.8rem); --fade: calc(1rem + 2.6 * var(--room)); --end: clamp(.4rem, 100% - 1.15rem - 4.7 * var(--letter), var(--fade)); display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem; --over: calc(.5rem + .5 * var(--room) + .5 * var(--more)); margin: var(--over) 0 calc(.5rem + .85 * var(--room) + .5 * var(--more)); }
+.hero + .way-near { padding-block-start: var(--over); } /* What stands under an entrance has no margin there. */
+.way-near > .way-door { box-shadow: 0 0 0 1px #d3b26e, 0 0 0 6px #fff7e3, 0 0 0 7px rgba(211, 178, 110, .85), 0 18px 44px rgba(91, 73, 55, .3); }
+.way-near:not(.way-both) > .way-door { width: 100%; min-height: calc(3.5rem + 4.8 * var(--room) + 3.55 * var(--more)); border-radius: 1.5rem; }
+.way-near:not(.way-both) .way-view img { inset-inline: calc(.42 * var(--slim)) 0; width: calc(100% - .42 * var(--slim)); object-position: 100% 60%; -webkit-mask: linear-gradient(90deg, transparent, #000 calc(.3 * var(--slim))); mask: linear-gradient(90deg, transparent, #000 calc(.3 * var(--slim))); }
+.way-near:not(.way-both) .way-words { align-self: stretch; flex-flow: column; align-items: start; justify-content: center; gap: calc(.5 * var(--room)); box-sizing: border-box; width: fit-content; max-width: 100%; padding-block: .3rem; padding-inline: 1.15rem var(--end); border-radius: 1.5rem; background: linear-gradient(var(--from, 90deg), rgba(18, 14, 11, .84), rgba(18, 14, 11, .72) calc(100% - var(--end)), rgba(18, 14, 11, .3) calc(100% - var(--end) + .5 * var(--fade)), rgba(18, 14, 11, 0) calc(100% - var(--end) + var(--fade))); }
+[dir="rtl"] .way-near { --from: 270deg; }
+[dir="rtl"] .way-near:not(.way-both) .way-view img { transform: scaleX(-1); } /* As on his own page: the name begins on the right, so he stands on the left. */
+.way-near:not(.way-both) .way-name { flex: 0 1 auto; min-inline-size: 0; max-inline-size: calc(5.4em + var(--slim)); font-size: var(--letter); }
+.way-near:not(.way-both) .way-name > h2 { max-inline-size: calc(4.7em + var(--slim)); }
+.way-near:not(.way-both) .way-note { margin-block-start: .2rem; }
+.way-near:not(.way-both) .way-go { overflow: hidden; width: calc(2 * var(--room)); height: calc(2 * var(--room)); font-size: 1rem; }
+/* On the page of the daily prayer both stand side by side, with enlarged letters one below the other. */
+.way-near.way-both { --over: 0px; margin-block: 2.25rem; }
+.way-both > .way-door { --letters: clamp(1.25rem, 5.6vw, 2rem); --long: 3.2; flex: 1 1 6.2rem; max-width: 20rem; min-height: min(66vw, 27rem); border-radius: 10rem 10rem 1.2rem 1.2rem; }
+.way-both .way-view img { object-position: 45% 76%; }
+.way-both .way-words { flex-direction: column; align-items: start; justify-content: end; padding: 3.5rem var(--side, 1rem) 1rem; background: linear-gradient(180deg, rgba(23, 20, 17, 0), rgba(23, 20, 17, .78) 3.1rem, rgba(23, 20, 17, .93)); }
+.way-both .way-name { flex: none; min-inline-size: 0; }
+.way-both .way-go { display: none; }
+/* The library of a language that has no mountain: the door of its homepage has shown the mountain, so it can be entered here, beside the angel. Both are low, because the prayers follow. */
+.way-near.way-pair { --over: .9rem; gap: 1.3rem; margin-block: 0 1.2rem; }
+.way-pair > .way-door { --letters: clamp(1.05rem, 4.7vw, 1.35rem); --long: 5.4; --side: min(.75rem, 12px); align-items: start; max-width: none; min-height: 0; border-radius: 1.2rem; }
+.way-pair > .way-door:lang(de) { --long: 7; flex-basis: 8.8rem; }
+.way-pair .way-view img { height: 6rem; object-position: 50% 70%; -webkit-mask: linear-gradient(#000 68%, transparent); mask: linear-gradient(#000 68%, transparent); }
+.way-pair .way-words { padding: 5.4rem var(--side, .75rem) .8rem; background: none; }
+.way-pair .way-note { margin-block-start: .25rem; font-size: min(max(.45em, .9375rem), (100cqi - 2 * var(--side)) / 6.4); } /* Its longest word, in Russian and in Arabic. */
+/* A prayer of the mountain leads back to it: the light in one of its caves, and the name. #_ belongs to nothing; it lifts the rule above those of the prayer rooms. */
+.way-back { margin: 0 0 1rem; } /* In a prayer room its own rules place it like the words below. */
+:is(.way-back, #_#_#_) { --wide: min(1.25rem, 20px); --thin: min(.85rem, 13.6px); display: inline-flex; align-items: center; justify-self: start; gap: min(.7rem, 11.2px); box-sizing: border-box; max-width: 100%; min-height: 3rem; padding: .2rem var(--wide) .2rem var(--thin); border: 1px solid #d3b26e; border-radius: 1.6rem; background: #fff7e3; color: #231d16; font-size: min(1em, 8.6vw); font-weight: 700; line-height: 1.25; overflow-wrap: break-word; text-decoration: none; }
+:is(.way-back, #_#_#_):lang(de) { font-size: min(1em, 6.4vw); } /* Its name is one long word. */
+/* The picture leaves where a phone has very large letters: the room belongs to the name. */
+.way-back::before { --round: clamp(0px, (100vw - 14rem) * 99, min(2.5rem, 40px)); content: ""; order: -1; flex: none; width: var(--round); height: var(--round); border-radius: 50%; background: #171411 url("/media/menu/library-round.webp") 50% / cover; }
+.way-back::after { content: ""; order: -2; flex: none; box-sizing: border-box; width: min(.55rem, 11px); height: min(.55rem, 11px); margin-inline-start: 2.4px; border: solid #705427; border-width: 0 0 2px 2px; transform: rotate(45deg); }
+[dir="rtl"] :is(.way-back, #_#_#_) { padding: .2rem var(--thin) .2rem var(--wide); }
+[dir="rtl"] .way-back::after { border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.way-back:focus-visible { outline: 3px solid #705427; outline-offset: 3px; }
+/* On a phone the words follow close below it, and the card ends soon after the last button: the prayer stays as near as it was. Its upper edge keeps the place of the first words, below the lamp. */
+@media (width < 37.5em) {
+  :is(.way-back, #_#_#_) { margin-block: 0 .5rem; }
+  .hero:has(> .way-back) > :is(.share-bar, #_#_#_) { margin-block-end: 0; }
+}
+}
+@media screen and (min-width: 600px) {
+body.layout-open > main.site-shell > .home-ways { width: fit-content; max-width: 100vw; margin-inline: auto; --h: max(22rem, min(80vh, 54rem, 1.72 * (50vw - 2.6rem))); --w: max(min(50vw - 2.6rem, .66 * var(--h)), min(16rem, 100vw - 5.2rem)); gap: clamp(1.6rem, 5.5vw, 6rem); }
+.home-ways > .way-door { --letters: clamp(1.7rem, 2.6vw, 2.5rem); }
+.way-near:not(.way-both) { --letter: clamp(1.9rem, 4.2vw, 3.2rem); --fade: clamp(4rem, 16vw, 14rem); --end: var(--fade); --room: 1rem; --slim: 0px; --over: 3rem; margin-block: 3rem; }
+.way-near:not(.way-both) > .way-door { min-height: clamp(15rem, 36vw, 27rem); border-radius: 2rem; }
+.way-near:not(.way-both) .way-view img { inset-inline: 12% 0; width: 88%; -webkit-mask: linear-gradient(90deg, transparent, #000 26%); mask: linear-gradient(90deg, transparent, #000 26%); } /* His foot leaves room for the name and the arrow. */
+.way-near:not(.way-both) .way-words { flex-flow: wrap; align-content: end; align-items: center; justify-content: start; gap: 1rem 1.5rem; width: fit-content; padding-block: 2rem 2.2rem; padding-inline-start: 2.4rem; border-radius: 2rem; }
+.way-near:not(.way-both) .way-name, .way-near:not(.way-both) .way-name > h2 { max-inline-size: 5.5em; }
+.way-near:not(.way-both) .way-note { margin-block-start: .5rem; }
+.way-near:not(.way-both) .way-go { width: 2.9rem; height: 2.9rem; font-size: 1.25rem; }
+.way-near.way-pair { --over: 2rem; gap: 1.6rem; margin-block: 0 3rem; }
+.way-pair > .way-door { --letters: clamp(1.6rem, 2.5vw, 2.4rem); --side: 1.6rem; align-items: end; min-height: clamp(13rem, 23vw, 20rem); border-radius: 2rem; }
+.way-pair .way-view img { height: calc(100% - 4rem); object-position: 50% 80%; -webkit-mask: linear-gradient(#000 84%, transparent); mask: linear-gradient(#000 84%, transparent); } /* The well and his toes stand above the names. */
+.way-pair > .way-door + .way-door img { object-position: 100% 66%; }
+.way-pair .way-words { padding-block: 1.6rem 1.2rem; background: linear-gradient(180deg, rgba(23, 20, 17, 0), rgba(23, 20, 17, .8) 1.5rem, rgba(23, 20, 17, .93)); }
+}
+@supports (width: 1cqi) { @media screen and (min-width: 600px) { .way-pair > .way-door { --side: min(1.6rem, max(16px, 7cqi)); } } } /* Enlarged letters: the edge gives way before the name does. */
+/* A window without room for it. The page of the angels stands in the list below, too. */
+@media screen and (max-width: 480px) and (max-height: 539px) { #prayer-valley ~ .way-near { display: none; } }
+/* Whoever comes back from a prayer finds the verse open in the mountain. It takes some of the room: then the door stays low in more windows. */
+@media screen and (max-width: 599px) { #prayer-valley:has([data-well]) ~ .way-near { --room: clamp(0px, (var(--high) - 700px) * 99, 1rem); --slim: clamp(0px, (700px - var(--high)) * 99, 100vw); --more: 0px; --over: calc(.45rem + .5 * var(--room)); margin-block-end: calc(.4rem + .85 * var(--room)); }
+#prayer-valley:has([data-well]) ~ .way-near > .way-door { min-height: calc(3.4rem + 4.8 * var(--room)); } }
+@media screen and (max-width: 350px) and (max-height: 619px) { #prayer-valley:has([data-well]) ~ .way-near { display: none; } }
+@media screen and (max-width: 599px) { #prayer-valley ~ .way-near + .section > h2::before, #prayer-valley ~ .way-near + .section > h2::after { content: none; } } /* Between the low door and the finder is no room for the gold thread of vigil.css. */
+@media screen and (min-width: 600px) and (max-width: 767px) { .way-near:not(.way-both) .way-words { flex-flow: column; align-items: start; justify-content: end; gap: .8rem; } } /* Here the arrow stands below the name, not on his toes. */
+@media screen and (min-width: 600px) and (max-width: 679px) { .way-pair > .way-door { min-height: 15rem; } .way-pair .way-view img { height: calc(100% - 5.8rem); } } /* His name takes two lines. */
+@media screen { .way-near.way-near:has(+ :target) { margin-block-end: 7rem; } } /* A link into the finder shows its heading, not the lower half of a door above it. */
+@media screen and (min-width: 821px) { body.layout-open > main.site-shell > .home-ways { margin-block-start: max(-2.4rem, -6vh); } } /* They look in from below and stay clear of the cross. */
+@media screen and (hover: hover) {
+.way-door:hover .way-go { background: #fff7e3; }
+.way-back:hover { background: #ffffff; border-color: #705427; }
+}
+@supports (height: 1svh) {
+@media screen { body.layout-open > main.site-shell > .home-ways { --h: min(75svh, 1.9 * var(--w)); } .way-near { --high: 100svh; } }
+@media screen and (min-width: 600px) { body.layout-open > main.site-shell > .home-ways { --h: max(22rem, min(80svh, 54rem, 1.72 * (50vw - 2.6rem))); } }
+}
+@media screen and (forced-colors: active) { .way-door, .way-back { border: 1px solid; } .way-words { background: Canvas; } .home-ways .way-words { padding-top: 1rem; } .way-back::after { border-color: currentColor; } }
+@media print {
+.home-ways, .way-near, .way-back { display: none; } /* Nobody can press a door on paper. */
+main { min-height: .02px; } /* No size at all, but a changed one: then the browser does not move the page when the doors leave and return, and an open Share sheet stays (scroll anchoring, suppression triggers). */
+}
+/* ways:end */
 /* "EN" behind a link says that its page is in English. scripts/i18n/english_links.py sets the sign, in the colour of the words around
    it, and beside it the written note for those who listen. In a row the two letters take no width of their own: they stand in room that
    the words keep free at their end. So the last word and its sign are never parted, however narrow the row is. */

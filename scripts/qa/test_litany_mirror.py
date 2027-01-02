@@ -18,7 +18,8 @@ from i18n import page_repairs
 def fc(t):return inject_control(page_repairs.apply(ROOT,_read_json_fc(ROOT/'locales/registry.json'),t),ROOT,_read_json_fc(ROOT/'locales/same-page-manifest.pending.json'),_read_json_fc(ROOT/'locales/same-page-copy.json'))
 class LitanyMirrorTests(unittest.TestCase):
     def test_structure_prayer_and_schema(self):
-        en=BeautifulSoup((ROOT/'litany-of-saint-charbel.html').read_text(),'html.parser')
+        from i18n.ways import strip as without_ways  # The way back to the mountain is the last step of every language.
+        en=BeautifulSoup(without_ways((ROOT/'litany-of-saint-charbel.html').read_text()),'html.parser')
         ar=BeautifulSoup(render_litany(ROOT)[ROOT/'ar/litany-of-saint-charbel.html'],'html.parser')
         self.assertEqual(fc(ensure_runtime_labels(mark_nav(travel_frame(tour_nav(render_litany(ROOT)[ROOT/'ar/litany-of-saint-charbel.html'],ROOT,'ar'),ROOT,'ar','/ar/litany-of-saint-charbel',read_json(ROOT/'locales/registry.json')),'ar'),ROOT,'ar',read_json(ROOT/'locales/registry.json'))),_sf((ROOT/'ar/litany-of-saint-charbel.html').read_text()))
         self.assertEqual([n.name for n in en.select('main *')],[n.name for n in ar.select('main *')])

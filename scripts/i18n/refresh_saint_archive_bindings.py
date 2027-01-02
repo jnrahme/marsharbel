@@ -7,18 +7,23 @@ FAMILY='saint-of-the-day-master'
 def refresh(root, *, verify_only=False):
  import i18n.make_bindings as mb
  mb.ROOT=root
+ # The page must show its records exactly. The oldest cards are sealed there: every word, every address, and only the name of the calendar stands in a link.
+ from build_saint_day_archive import render_block
+ if render_block(root) not in (root/'saint-of-the-day.html').read_text():raise ValueError('The archive page differs from its records')
  path=root/f'locales/en/{FAMILY}-bindings.json';old=json.loads(path.read_text());new,_=build('saint-of-the-day.html',FAMILY,'saintDay')
  catalogs={p.parent.name:json.loads(p.read_text()) for p in root.glob(f'locales/*/{FAMILY}-copy.json')}
  result={l:dict(c) for l,c in catalogs.items()};history=json.loads((root/'locales/saint-day-archive.json').read_text());items={e['date']:e for e in history['entries']}
  def sig(b):return tuple(b.get(k) for k in ['selector','source','kind','nodeIndex','attribute'])
  existing={sig(b):b for b in old['bindings']}
  import re
+ def plain(b):return sig({**b,'selector':re.sub(r'( > p:nth-of-type\(1\) > span:nth-of-type\(1\)) > a:nth-of-type\(1\)$',r'\1',b['selector'])})
  for b in new['bindings']:
   if sig(b) in existing:b['key']=existing[sig(b)]['key'];continue
   match=re.match(r'#saint-day-(\d{4}-\d{2}-\d{2}) > (.*)',b['selector'])
   if not match:raise ValueError('Unreviewed archive chrome changed: '+b['selector'])
   date,selector=match.groups();item=items[date]
-  if 'copy' not in item:raise ValueError('Historical archive binding changed: '+date)
+  if 'copy' not in item:
+   b['key']=next(o['key'] for o in old['bindings'] if plain(o)==plain(b));continue
   if '> time:' in selector:field='date'
   elif '> span:' in selector:field='calendar'
   elif selector.startswith('h3:'):field='name'

@@ -66,7 +66,7 @@ class BothDirections(unittest.TestCase):
 
     def test_old_order_and_back(self):
         pieces = cut(plan('order'), self.page)
-        new_only = {name: pieces[name] for name in ('sponsor-summary', 'sponsor-visit', 'sponsor-logo', 'sponsor-role', 'sponsor-heading', 'sponsor-footer', 'sponsor-route', 'top', 'dates', 'life', 'face-alt', 'face-caption', 'last-change', 'news-older', 'news-older-order', 'news-older-title', 'prepare-text', 'who')}
+        new_only = {name: pieces[name] for name in ('sponsor-summary', 'sponsor-visit', 'sponsor-logo', 'sponsor-role', 'sponsor-heading', 'sponsor-footer', 'sponsor-route', 'top', 'dates', 'life', 'face-alt', 'face-caption', 'last-change', 'news-older', 'news-older-order', 'news-older-title', 'prepare-text', 'who', 'ways-prayer', 'ways-library', 'ways-angels')}
         self.assertNotEqual(self.old, self.page)
         old_pieces = cut(plan('before'), self.old)
         self.assertNotIn('autocomplete="off"', old_pieces['letter-form'])
@@ -109,7 +109,7 @@ class BothDirections(unittest.TestCase):
             self.assertEqual(found, ['(max-width:700px)' + home_order.SEEN_AT_ONCE, '(min-width:701px)' + home_order.SEEN_AT_ONCE], lang)
 
     def test_new_order(self):
-        order = ('home-cinematic-hero', 'id="start-here"', 'id="why-people-pray"', 'id="monthly-prayer"', 'class="home-travel"',
+        order = ('home-cinematic-hero', 'id="places-of-prayer"', 'id="start-here"', 'id="why-people-pray"', 'id="monthly-prayer"', 'class="home-travel"',
                  'id="today"', 'id="watch-and-listen"', 'data-charbel-files-latest-episode', 'id="letters"', 'id="library"',
                  'class="home-gallery"', 'class="home-medal"', 'id="latest-news"', 'id="key-facts"', 'id="life-in-brief"',
                  'id="questions"', 'id="sources"', 'class="home-independent"', 'id="prayers-in-your-language"', 'id="follow-us"', '<footer')

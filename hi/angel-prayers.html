@@ -26,6 +26,7 @@
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="चमकती सफ़ेद त्वचा वाला एक ही पैर, पहाड़ जितना बड़ा, भूरे चमड़े के मोटे सैंडल में, जिसकी दो पतली पट्टियाँ हैं: एक अँगूठे के चारों ओर और दूसरी पैर के ऊपरी हिस्से पर। वह चंद्रमा की धूसर ज़मीन पर टिका है। उसके ऊपर, काले आकाश के नीचे, हरे रेशमी वस्त्र का किनारा लटकता है।" property="og:image:alt"/>
+<script>try { if (navigator.connection?.saveData || !window.WebGL2RenderingContext || localStorage.scStill === '1') new MutationObserver((_, eye) => { const main = document.querySelector('.angel'); if (main) { eye.disconnect(); main.className = 'angel is-there'; } }).observe(document, { childList: true, subtree: true }); } catch { /* Storage is optional. */ }</script>
 <link as="font" crossorigin="" href="/media/fonts/cormorant-garamond-latin-v1.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/media/fonts/manrope-latin-v1.woff2" rel="preload" type="font/woff2"/>
 <link href="/styles.css?v=20261002-share-2" rel="stylesheet"/>
@@ -63,9 +64,10 @@
 <a href="/hi/stories">बच्चों की पुस्तकें</a>
 </div></div>
 <div class="nav-group">
-<a aria-expanded="false" aria-haspopup="true" class="nav-parent" hreflang="en" aria-label="प्रार्थना (अंग्रेज़ी में)" href="/prayer-library">प्रार्थना<span aria-hidden="true" class="nav-chev"></span> <span class="enc-language">(अंग्रेज़ी में)</span></a>
+<a aria-expanded="false" aria-haspopup="true" class="active nav-parent" hreflang="en" aria-label="प्रार्थना (अंग्रेज़ी में)" href="/prayer-library">प्रार्थना<span aria-hidden="true" class="nav-chev"></span> <span class="enc-language">(अंग्रेज़ी में)</span></a>
 <div class="nav-sub">
 <a hreflang="en" aria-label="प्रार्थना संग्रह (अंग्रेज़ी में)" href="/prayer-library">प्रार्थना संग्रह <span class="enc-language">(अंग्रेज़ी में)</span></a>
+<a aria-current="page" class="active" href="/hi/angel-prayers">स्वर्गदूतों के साथ प्रार्थना</a>
 <a hreflang="en" aria-label="प्रार्थना के उद्देश्य के अनुसार खोजें (अंग्रेज़ी में)" href="/prayer-library#find-a-prayer">प्रार्थना के उद्देश्य के अनुसार खोजें <span class="enc-language">(अंग्रेज़ी में)</span></a>
 <a hreflang="en" aria-label="बीमारों के लिए प्रार्थना (अंग्रेज़ी में)" href="/saint-charbel-prayer-for-the-sick">बीमारों के लिए प्रार्थना <span class="enc-language">(अंग्रेज़ी में)</span></a>
 <a hreflang="en" aria-label="चंगाई के लिए प्रार्थना (अंग्रेज़ी में)" href="/saint-charbel-prayer-for-healing">चंगाई के लिए प्रार्थना <span class="enc-language">(अंग्रेज़ी में)</span></a>
@@ -113,11 +115,12 @@
 <div aria-hidden="true" class="lang-switcher-slot"></div>
 </div>
 </header>
-<main class="angel" id="main-content" tabindex="-1">
+<main class="angel is-way" id="main-content" tabindex="-1">
 <header class="angel-open" data-eye="0">
 <div class="angel-glass">
 <h1>स्वर्गदूतों के साथ प्रार्थना</h1>
 <p>धीरे-धीरे पढ़ें। किसी एक पंक्ति पर ठहरें।</p>
+<div class="angel-skip"><a class="btn subtle" href="#prayers">प्रार्थनाएँ <span aria-hidden="true">↓</span></a></div>
 <button aria-pressed="false" class="btn subtle read-aloud-btn" type="button">सुनें</button>
 </div>
 </header>
@@ -138,7 +141,7 @@
 <p>रास्ते में: पृथ्वी (NASA EPIC Team) और चंद्रमा (NASA/GSFC/Arizona State University) की तस्वीरें।</p>
 </figcaption>
 </figure>
-<article class="angel-glass angel-prayer" data-eye="0.09">
+<article class="angel-glass angel-prayer" data-eye="0.09" id="prayers">
 <h2>तुम जहाँ कहीं भी जाओगे</h2>
 <blockquote><p class="angel-verse">क्योंकि वह अपने दूतों को आदेश देगा कि तुम जहाँ कहीं भी जाओगे, वे तुम्हारी रक्षा करें। वे तुम्हें अपने हाथों पर उठा लेंगे कि कहीं तुम्हारे पैरों को पत्थर से चोट न लगे।</p></blockquote>
 <p class="source-meta">स्तोत्र 91:11-12 (लातीनी क्रमांकन में 90); जयेसु हिन्दी बाइबिल, कैथलिक संस्करण (jayesu.com)</p>

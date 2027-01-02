@@ -100,6 +100,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="One foot of white, shining skin, as large as a mountain, in a thick brown leather sandal with two narrow straps, one around the big toe and one across the instep. It stands on the grey ground of the moon. Above it hangs the hem of a green silk robe, under a black sky." />
+  <script>try { if (navigator.connection?.saveData || !window.WebGL2RenderingContext || localStorage.scStill === '1') new MutationObserver((_, eye) => { const main = document.querySelector('.angel'); if (main) { eye.disconnect(); main.className = 'angel is-there'; } }).observe(document, { childList: true, subtree: true }); } catch { /* Storage is optional. */ }</script>
   <link rel="preload" href="./media/fonts/cormorant-garamond-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./media/fonts/manrope-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css?v=20261002-share-2" />
@@ -146,9 +147,10 @@
         <a href="./stories">Children's Books</a>
         </div></div>
         <div class="nav-group">
-        <a class="nav-parent" href="./prayer-library" aria-haspopup="true" aria-expanded="false">Prayer<span class="nav-chev" aria-hidden="true"></span></a>
+        <a class="active nav-parent" href="./prayer-library" aria-haspopup="true" aria-expanded="false">Prayer<span class="nav-chev" aria-hidden="true"></span></a>
         <div class="nav-sub">
         <a href="./prayer-library">Prayer Library</a>
+        <a class="active" href="./angel-prayers" aria-current="page">Praying with the Angels</a>
         <a href="./prayer-library#find-a-prayer">Find a Prayer by Intention</a>
         <a href="./saint-charbel-prayer-for-the-sick">Prayer for the Sick</a>
         <a href="./saint-charbel-prayer-for-healing">Prayer for Healing</a>
@@ -198,11 +200,12 @@
     </div>
   </header>
 
-  <main id="main-content" class="angel" tabindex="-1">
+  <main id="main-content" class="angel is-way" tabindex="-1">
     <header class="angel-open" data-eye="0">
       <div class="angel-glass">
         <h1>Praying with the Angels</h1>
         <p>Read slowly. Pause over one line.</p>
+        <div class="angel-skip"><a class="btn subtle" href="#prayers">Prayers <span aria-hidden="true">&darr;</span></a></div>
         <button class="btn subtle read-aloud-btn" type="button" aria-pressed="false">Read Aloud</button>
       </div>
     </header>
@@ -223,7 +226,7 @@
         <p>On the way there: photographs of the Earth (NASA EPIC Team) and the Moon (NASA/GSFC/Arizona State University).</p>
       </figcaption>
     </figure>
-    <article class="angel-glass angel-prayer" data-eye="0.09">
+    <article class="angel-glass angel-prayer" data-eye="0.09" id="prayers">
       <h2>Kept in all thy ways</h2>
       <blockquote><p class="angel-verse">For he hath given his angels charge over thee; to keep thee in all thy ways. In their hands they shall bear thee up: lest thou dash thy foot against a stone.</p></blockquote>
       <p class="source-meta">Psalm 90:11-12 (91 in modern numbering), Douay-Rheims</p>

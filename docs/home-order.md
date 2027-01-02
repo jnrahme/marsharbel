@@ -2,7 +2,7 @@
 
 The twelve homepages have one order. It was approved by Joey on December 25, 2026.
 
-1. Heaven: title, one sentence, two buttons. 2. Meet him (`#start-here`). 3. Why people pray to him (`#why-people-pray`).
+1. Heaven: title, one sentence, two buttons. Directly under it, since December 30, the doors to the mountain of prayer and to the angel (`#places-of-prayer`, [home-doors.md](home-doors.md)). 2. Meet him (`#start-here`). 3. Why people pray to him (`#why-people-pray`).
 4. The candle (`#monthly-prayer`). 5. The snow (`.home-travel`). 6. Today (`#today`): the saint, then "Made For Your Home" with the Rosary. 7. Watch and listen (`#watch-and-listen`): the story for children, then the latest film.
 8. Letters (`#letters`). 9. The library (`#library`): five folded windows with its links, gallery, medal, news, `#key-facts`, `#life-in-brief`, `#questions`, `#sources`, languages, follow. 10. The footer with the real date of the last change.
 

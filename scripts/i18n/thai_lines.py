@@ -12,8 +12,9 @@ builder of the search index does the same.
 "wide" ones stay whole in windows from 480 pixels on, and in the small words under the three years. To add a word, look
 where a browser really cuts it, write it into the list, build, and look at the heading at 320 pixels with 200 %.
 
-The verses of the angel prayers are set as large as headings, and the words under their picture stand in a narrow card.
-"verses" and "versesWide" are further words for these two alone;
+The verses of the angel prayers are set as large as headings, the line below each of them names its source in long
+words, and the words under their picture and on the last card stand in a narrow card.
+"verses" and "versesWide" are further words for these four alone;
 angel-scene.css says how wide a line has to be before the wide ones stay whole there.
 """
 from functools import lru_cache
@@ -26,7 +27,8 @@ TAG = re.compile(r'</?thai-word(?:-wide)?>')
 PART = re.compile(r'(?P<same><(script|style)\b[\s\S]*?</\2>|<h1 class="reveal">[^<]*</h1>)'  # The title of an opening: nothing is cut there.
                   r'|<(h[1-4])\b[^>]*>[\s\S]*?</\3>'
                   r'|(?<=</strong>)<span>[^<]*</span>'  # The words under the three years.
-                  r'|(?P<verse><p class="angel-verse">[^<]*</p>|<figcaption class="angel-glass"[^>]*>[\s\S]*?</figcaption>)')
+                  r'|(?P<verse><p class="angel-verse">[^<]*</p>(?:(?:</blockquote>)?\s*<p class="source-meta">[\s\S]*?</p>)?|<figcaption class="angel-glass"[^>]*>[\s\S]*?</figcaption>'
+                  r'|<section class="angel-glass angel-prayer"[^>]*>\s*<h2>[^<]*</h2>\s*<p>[^<]*</p>)')
 TEXT = re.compile(r'(?<=>)[^<]+(?=<)')
 
 

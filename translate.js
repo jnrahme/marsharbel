@@ -2,7 +2,9 @@
 // choice before it knows whether a graphics card is available.
 window.scMotion = (function () {
   var motion, button, ready, stopped = false, late = false, sawStop = false, plain = false;
-  var root = document.documentElement, own = root.lang, key = 'scStill', system, colors, news, supportsMenu, words;
+  var root = document.documentElement, key = 'scStill', system, colors, news, supportsMenu, words;
+  // The language of the page is the one of its own address, as in nav.js. Whoever translates the page can write another one into it before any script runs.
+  var folder = /^[^:]+:\/\/[^\/]+\/([a-z]{2}|zh-Hans)(?=[\/?#]|$)/.exec((document.querySelector('link[rel="canonical"]') || window.location).href), own = folder ? folder[1] : 'en';
   function required() {
     // Scenes that gave way to the colors of the system come back with the next page. Until then there is nothing to start.
     plain = plain || colors.matches;

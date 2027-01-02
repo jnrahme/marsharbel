@@ -22,6 +22,8 @@ PINS = (
 def strip(path, raw):
     if path != PATH:
         return raw
+    from i18n.ways import strip as without_ways  # The line in the menu and the door under the mountain lead to the same page. They come off first.
+    raw = without_ways(raw)
     found = [len(part.findall(raw)) for part in PARTS]
     if found == [0, 0] and b'angel-prayers' not in raw:
         return raw

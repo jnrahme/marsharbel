@@ -602,6 +602,8 @@ def check(root=ROOT):
             if code == 'en':
                 from i18n.store_nav import wording as store_nav_wording
                 additions -= store_nav_wording(root, page)
+                from i18n.ways import wording as ways_wording
+                additions -= ways_wording(root, page)
             shared = read_json(root/'locales/en/shared-links.json')
             credit = shared_link_credit(page, shared['dailyPrayer'], 'daily-prayer')
             if credit: additions -= Counter({shared['dailyPrayer']: credit})

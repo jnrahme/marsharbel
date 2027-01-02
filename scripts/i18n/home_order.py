@@ -23,11 +23,11 @@ import re
 
 from bs4 import BeautifulSoup
 
-from i18n import last_change
+from i18n import last_change, ways
 
 PATH = 'index.html'
 PLANS = Path(__file__).with_name('home_plans')
-FILES = ('scripts/i18n/home_order.py', 'scripts/i18n/last_change.py', 'scripts/i18n/film_card_recheck.py', *(f'scripts/i18n/home_plans/{name}.txt' for name in ('before', 'order', 'left')))
+FILES = ('scripts/i18n/home_order.py', 'scripts/i18n/last_change.py', 'scripts/i18n/ways.py', 'scripts/i18n/film_card_recheck.py', *(f'scripts/i18n/home_plans/{name}.txt' for name in ('before', 'order', 'left')))
 MARK = 'id="why-people-pray"'  # An address that only today's order has.
 NAME = re.compile(r'\[\[([a-z0-9-]+)\]\]')
 LEFT = re.compile(r'\[\[([a-z0-9-]+)\]\]\n(.*?)\n\[\[/\]\]\n', re.S)
@@ -277,6 +277,8 @@ def arrange(raw, soup, copy, lang="en", root=PLANS.parents[2]):
     pieces['sponsor-logo'] = escape(sponsor['logoAlt'])
     pieces['sponsor-route'] = read_json(root / 'locales/registry.json')['sponsorRoutes'][lang]
     pieces['last-change'] = last_change.sentence(copy)
+    names = ways.words(root, lang)  # The two doors under the opening have the names that both places have everywhere.
+    pieces.update({f'ways-{piece}': escape(names[piece], quote=False) for piece in ('prayer', 'library', 'angels')})
     pieces['top'] = HERO.sub(lambda m: m[0] + SEEN_AT_ONCE, pieces['top'])
     page = BeautifulSoup(fill(rendered_plan('order'), pieces), 'html.parser')
     page.select_one('#home-letter-form')['autocomplete'] = 'off'

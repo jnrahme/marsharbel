@@ -12,12 +12,18 @@ from i18n.page_repairs import sealed_english
 from i18n.seo_continuations import pinned_preimage
 from i18n.store_nav import strip as store_strip
 from test_static_language_fallback import StaticLanguageFallback, GeneratedNavNegatives, GeneratedLocaleNav  # noqa: E402,F401 - runs in this CI step too
-from test_catholic_sources import ArabicPages, CatholicSources  # noqa: E402,F401 - runs in this CI step too
+import test_catholic_sources  # noqa: E402
+from test_catholic_sources import ArabicPages, CatholicSources, SaintCards  # noqa: E402,F401 - runs in this CI step too
 
 class LocaleMirrorPolicy(unittest.TestCase):
     def setUp(self):
         self.registry=json.loads((ROOT/'locales/registry.json').read_text())
         self.policy=json.loads((ROOT/'config/locale-mirror-policy.json').read_text())
+
+    def test_every_test_of_the_sources_runs_in_this_step(self):
+        cases={name for name,value in vars(test_catholic_sources).items() if isinstance(value,type) and issubclass(value,unittest.TestCase)}
+        self.assertGreater(len(cases),2)
+        self.assertEqual(cases-set(globals()),set(),'name it in the import above')
 
     def test_registered_english_escape_for_non_equivalent_miracles_hub(self):
         from i18n.same_page_injection import with_english_sources, _english_source_cache
@@ -134,7 +140,8 @@ class LocaleMirrorPolicy(unittest.TestCase):
         self.assertEqual(hashlib.sha256(original).hexdigest(),
                          '7d254097441b64f766487589681e774fae5ca76238dec06775e7564785261f40')
         # The Arabic page without the twelve entries that wait for a native reader (docs/arabic-library-sources.md).
-        self.assertEqual(hashlib.sha256((ROOT / 'ar' / library).read_bytes()).hexdigest(),
+        from i18n.ways import strip as without_ways  # The menu and the door to the angels have published words only. Everything else waits.
+        self.assertEqual(hashlib.sha256(without_ways((ROOT / 'ar' / library).read_bytes())).hexdigest(),
                          '5ce607a370f1a1caac1ccdcfb20124797292102bfdb61884e3761734b231061b')
         self.assertEqual(strip(ROOT, library, original), original)
         self.assertEqual(strip(ROOT, 'other.html', english), english)
@@ -171,7 +178,8 @@ class LocaleMirrorPolicy(unittest.TestCase):
         import hashlib
         from i18n.en_healing_snippet import EDITS, PATH, strip
         from i18n.inline_signup import strip as signup_strip  # the pin is read without the EN signup block
-        raw = signup_strip(PATH, (ROOT / PATH).read_bytes())
+        from i18n.ways import strip as without_ways
+        raw = without_ways(signup_strip(PATH, (ROOT / PATH).read_bytes()))
         preimage = strip(PATH, raw)
         self.assertNotEqual(preimage, raw)
         self.assertEqual(hashlib.sha256(preimage).hexdigest(),

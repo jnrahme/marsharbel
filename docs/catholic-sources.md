@@ -61,3 +61,12 @@ older Bibles and like the Hebrew in the Hindi, Thai and Chinese ones.
 - Maronite prayers: in English the liturgical texts of the [Eparchy of Saint Maron of Brooklyn](https://www.stmaron.org/liturgical-texts), in Arabic the lectionary at [bkerki.org](https://bkerki.org/) and [sawtabba.com](https://www.sawtabba.com/).
 
 More about single pages: [angel prayers](angel-prayers-sources.md), [Arabic library](arabic-library-sources.md).
+
+## Cards of the Saint of the Day
+
+The Lebanese Maronite Order, Saint Charbel's own, prints its Synaxarion for every day of the year in Arabic and English:
+`https://olm.org.lb/en/liturgical-calendar/2027-01-08/synaxarion`. Take it first, then the Roman Martyrology. Tell only what
+the named source tells: a detail that it does not have is taken out, in every language. The day itself comes from the calendar
+of the Eparchy of Saint Maron, and every card links it, on the homepage and in the archive: the Order can have the same saint
+on another day, and a day of obligation in one eparchy need not be one in all. Cards that still lean on an Orthodox
+site are counted in `scripts/qa/test_catholic_sources.py`; that number may only go down.

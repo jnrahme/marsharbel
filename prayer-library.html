@@ -123,13 +123,13 @@
     }
     /* Short upright phones fit the finder by sharing the label row with
        the result count. With large type the form stays in one column. */
-    @media screen and (orientation: portrait) and (min-height: 440px) and (max-height: 559px) and (max-width: 390px) {
+    @media screen and (orientation: portrait) and (min-height: 440px) and (max-height: 569px) and (max-width: 390px) {
       @container valley (width < 18.5em) {
         .pv-figure .pv-stage:not(.is-waiting) { --art-height: 150vw; }
       }
       .pv-blessing .pv-verse { font-size: .875rem; line-height: 1.2; }
       .pv-blessing .pv-verse cite { margin-top: 2px; }
-      .pv-figure .pv-caption { line-height: 1.22; border-radius: 12px; padding-block: 3px; }
+      .pv-figure .pv-caption { margin-top: 2px; line-height: 1.2; border-radius: 12px; padding: 2px 4px; }
       main .prayer-valley { margin-bottom: 0; }
       #find-a-prayer { container: finder / inline-size; }
       @container finder (min-width: 19em) {
@@ -153,7 +153,7 @@
     }
   </style>
   <noscript><style media="screen">.pv-stage:not([data-well]) .pv-verse { display: block !important; }</style></noscript>
-  <link rel="stylesheet" href="/prayer-valley.css?v=20261230-13" />
+  <link rel="stylesheet" href="/prayer-valley.css?v=20261231-1" />
   <link rel="preload" as="image" href="/media/prayer/valley-first-tall.avif" type="image/avif" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" fetchpriority="low" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/prayer-library" />
@@ -194,6 +194,7 @@
         <a class="active nav-parent" href="./prayer-library" aria-haspopup="true" aria-expanded="false">Prayer<span class="nav-chev" aria-hidden="true"></span></a>
         <div class="nav-sub">
         <a class="active" href="./prayer-library" aria-current="page">Prayer Library</a>
+        <a href="./angel-prayers">Praying with the Angels</a>
         <a href="./prayer-library#find-a-prayer">Find a Prayer by Intention</a>
         <a href="./saint-charbel-prayer-for-the-sick">Prayer for the Sick</a>
         <a href="./saint-charbel-prayer-for-healing">Prayer for Healing</a>
@@ -303,6 +304,7 @@
       </figure>
     </section>
 
+<section class="way-near"><a class="way-door" href="/angel-prayers"><div class="way-view"><picture><source srcset="/media/ways/angel-wide.avif" type="image/avif"/><img alt="" decoding="async" height="689" loading="lazy" src="/media/ways/angel-wide.webp" width="1600"/></picture></div><div class="way-words"><div class="way-name"><h2>Praying with the Angels</h2></div><span aria-hidden="true" class="way-go">→</span></div></a></section>
     <section class="section" id="find-a-prayer">
       <h2>Find a Prayer for What You Are Carrying</h2>
       <p class="section-sub">Type a word - sick, exams, anxiety, family, forgiveness - and the matching prayers stay. Every prayer page on this site is listed here.</p>

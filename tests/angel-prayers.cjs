@@ -12,7 +12,7 @@ async function unreadable(page) {
     document.body.classList.remove('mute');
     for (const e of document.querySelectorAll('main :is(h1, h2, p, figcaption, .btn, .share-bar button), .topbar :is(.brand, .sc-menu-btn), .footer a')) {
       const range = document.createRange(), s = getComputedStyle(e); range.selectNodeContents(e);
-      if (!e.textContent.trim() || s.visibility === 'hidden') continue;
+      if (!e.textContent.trim() || s.visibility === 'hidden' || +s.opacity === 0 || +getComputedStyle(e.closest('.angel-open') || e).opacity < .9) continue; // A title that is leaving is not read any more, a button that waits is not there yet.
       for (const r of range.getClientRects()) {
         if (r.width <= 4 || r.height <= 6 || r.top < 0 || r.bottom > innerHeight || r.right > innerWidth) continue;
         const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
@@ -89,7 +89,7 @@ const paper = page => page.addInitScript(() => {
 });
 
 // Where his foot stands in the window once we have landed, in pixels: its edges, the highest point of the hem over it, its sole.
-const foot = (page, time = 40) => page.evaluate(time => { const { scene } = document.querySelector('.angel-view canvas'); scene.hold(scene.where(), time); return scene.state.foot; }, time);
+const foot = async (page, time = 40) => { await page.waitForFunction(() => document.querySelector('.angel-view canvas').scene?.state.side); return page.evaluate(time => { const { scene } = document.querySelector('.angel-view canvas'); scene.hold(scene.where(), time); return scene.state.foot; }, time); };
 
 // What a strip of the window shows: rows of [red, green, blue], one for each point.
 const colours = async (page, x, y, width, height) => {
@@ -101,7 +101,7 @@ const colours = async (page, x, y, width, height) => {
 const onHim = page => page.evaluate(async () => {
   const { scene } = document.querySelector('.angel-view canvas'), box = s => document.querySelector(s).getBoundingClientRect(); scene.hold(0, 14);
   const { side, fit: [x, y, w, h] } = scene.state, glass = box('.angel-open .angel-glass'), view = box('.angel-view'), flip = document.documentElement.dir === 'rtl' && side === 'wide', cloth = side === 'tall' ? .5658 : .6121;
-  const read = async name => { window.maps ??= {}; return maps[side + name] ??= await (async () => { const img = await createImageBitmap(await (await fetch(`/media/prayer/angel-${side}-${name}.webp`)).blob()), c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d'); g.drawImage(img, 0, 0); return g.getImageData(0, 0, img.width, img.height); })(); };
+  const read = async name => { window.maps ??= {}; return maps[side + name] ??= await (async () => { const get = async cache => createImageBitmap(await (await fetch(`/media/prayer/angel-${side}-${name}.webp`, { cache })).blob()), img = await get('default').catch(() => get('reload')) /* a computer with too much to do may fail once */, c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d'); g.drawImage(img, 0, 0); return g.getImageData(0, 0, img.width, img.height); })(); };
   const kinds = await read('kinds'), robe = await read('robe'), at = (m, u, v) => { const i = (Math.min(m.height - 1, Math.floor(v * m.height)) * m.width + Math.min(m.width - 1, Math.floor(u * m.width))) * 4; return m.data.subarray(i, i + 4); };
   let n = 0, foot = 0, silk = 0;
   for (let i = 0; i < 48; i++) for (let j = 0; j < 48; j++) {

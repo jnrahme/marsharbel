@@ -621,6 +621,7 @@ class NewsMetadataTests(unittest.TestCase):
     # Authored content revision and actual regenerated sitemap day are distinct.
     # Keep both exact; the sitemap generator's one-day skew is not a backdate.
     # On Dec 26 the gallery headline, summary and credit were corrected to describe the portrait.
+    # On Dec 30 the menu of every page got the way to Praying with the Angels.
     SITEMAP_REVISION = '2026-12-30'
     # The Arabic movie twin link changed on Nov28; editorial revision stays Nov17.
     # On Dec26 the page got one spelling of the village and its signs for links into English.

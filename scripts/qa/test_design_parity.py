@@ -148,6 +148,8 @@ class LastingRulesTest(unittest.TestCase):
             'a word hidden in the room': ('/* room:end */', 'main > .hero > h1 { visibility: hidden; }\n/* room:end */'), 'a color behind a nested block': ("@media (width >= 22.1em) { --fit: 8.51; }", "@media (width >= 22.1em) { --fit: 8.51; } color: black;"),
             'a word hidden on paper': ('/* paper:end */', '@media print { main p { display: none; } }\n/* paper:end */'), 'a lost mark': ('/* room:end */\n', ''), 'a lost paper mark': ('/* paper:start */\n', ''),
             'a missing picture': ('--first: url(/media/prayer/first-tall.webp);', '--first: url(/media/prayer/first-gone.webp);'), 'Latin fonts for Arabic titles': ("font-family: 'Noto Naskh Arabic', 'Room Naskh', 'Room Naskh Apple', serif; ", ''), 'a second room': ('/* heaven:end */', '/* room:start */\nmain p { opacity: 0; }\n/* room:end */\n/* heaven:end */'),
+            'a lost mark of the doors': ('/* ways:start */\n', ''), 'a door that moves by itself': ('/* ways:end */', '.way-door { transition: transform 1s; }\n/* ways:end */'),
+            'a foreign color on a door': ('/* ways:end */', '.way-door { color: #00ff00; }\n/* ways:end */'), 'a picture from the stylesheet': ('/* ways:end */', '.way-view { background: url("/media/ways/caves.webp"); }\n/* ways:end */'),
         }
         with tempfile.TemporaryDirectory() as folder:
             copy = Path(folder)

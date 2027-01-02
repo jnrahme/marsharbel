@@ -297,9 +297,9 @@
       }
     }
   }
-  @media (max-width: 390px) {
+  @media (max-width: 480px) {
     .prayer-valley { margin-bottom: 4px; }
-    .pv-caption { width: 100%; padding: 6px; margin-top: 4px; font-size: .8125rem; line-height: 1.35; }
+    .pv-caption { width: 100%; padding: 6px 8px; border-radius: 12px; margin-top: 4px; font-size: .8125rem; line-height: 1.35; }
     .prayer-valley ~ .section .prayer-grid > .prayer-card { min-inline-size: 0; overflow-wrap: anywhere; }
     #main-content:has(> .prayer-valley) {
       #find-a-prayer { margin-inline: -8px; padding-top: 4px; }

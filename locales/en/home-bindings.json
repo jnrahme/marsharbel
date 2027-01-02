@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "index.html",
-  "masterSha256": "b4ba72f96805f1feda765459e1ba2eec16871f85b22d27534480896ed6f92f19",
+  "masterSha256": "664d3328c93c23bc941851d26687d703d322b09fb884cdc8ded59c37f684f1bf",
   "bindings": [
     {
       "key": "home.header.saint-charbel",
@@ -3331,7 +3331,7 @@
     {
       "key": "home.saintDay.2027-01-07.provenance",
       "selector": "template[data-saint-date=\"2027-01-07\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "The OCA describes the custom of honoring the Forerunner on the day after Theophany.",
+      "source": "Based on Matthew 3:1–17.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -3843,7 +3843,7 @@
     "home.saintDay.2027-01-07.calendar": "Maronite calendar",
     "home.saintDay.2027-01-07.name": "The Praises of Saint John the Baptist",
     "home.saintDay.2027-01-07.story": "On January 7, the day after the Glorious Epiphany, the Maronite calendar keeps the Praises of Saint John the Baptist. John prepared the way for the Lord and baptized him in the Jordan. His example invites us to point others toward Christ.",
-    "home.saintDay.2027-01-07.provenance": "The OCA describes the custom of honoring the Forerunner on the day after Theophany.",
+    "home.saintDay.2027-01-07.provenance": "Based on Matthew 3:1–17.",
     "home.saintDay.2027-01-07.infoCta": "Read about Saint John the Baptist",
     "home.saintDay.2027-01-07.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
   }

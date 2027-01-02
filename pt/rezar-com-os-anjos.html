@@ -34,6 +34,7 @@
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="Um único pé de pele branca e luminosa, grande como uma montanha, em uma sandália grossa de couro marrom com duas tiras estreitas, uma em volta do dedão e outra sobre o peito do pé. Ele pousa sobre o chão cinzento da lua. Acima pende a barra de uma veste de seda verde, sob um céu negro." property="og:image:alt"/>
+<script>try { if (navigator.connection?.saveData || !window.WebGL2RenderingContext || localStorage.scStill === '1') new MutationObserver((_, eye) => { const main = document.querySelector('.angel'); if (main) { eye.disconnect(); main.className = 'angel is-there'; } }).observe(document, { childList: true, subtree: true }); } catch { /* Storage is optional. */ }</script>
 <link as="font" crossorigin="" href="/media/fonts/cormorant-garamond-latin-v1.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/media/fonts/manrope-latin-v1.woff2" rel="preload" type="font/woff2"/>
 <link href="/styles.css?v=20261002-share-2" rel="stylesheet"/>
@@ -81,9 +82,10 @@
 <a href="/pt/stories">Livros infantis</a>
 </div></div>
 <div class="nav-group">
-<a aria-expanded="false" aria-haspopup="true" class="nav-parent" hreflang="en" aria-label="Oração (em inglês)" href="/prayer-library">Oração<span aria-hidden="true" class="nav-chev"></span> <span class="enc-language">(em inglês)</span></a>
+<a aria-expanded="false" aria-haspopup="true" class="active nav-parent" href="/pt/oracoes">Oração<span aria-hidden="true" class="nav-chev"></span></a>
 <div class="nav-sub">
-<a hreflang="en" aria-label="Biblioteca de orações (em inglês)" href="/prayer-library">Biblioteca de orações <span class="enc-language">(em inglês)</span></a>
+<a href="/pt/oracoes">Biblioteca de orações</a>
+<a aria-current="page" class="active" href="/pt/rezar-com-os-anjos">Rezar com os anjos</a>
 <a hreflang="en" aria-label="Encontre uma oração por intenção (em inglês)" href="/prayer-library#find-a-prayer">Encontre uma oração por intenção <span class="enc-language">(em inglês)</span></a>
 <a hreflang="en" aria-label="Oração pelos doentes (em inglês)" href="/saint-charbel-prayer-for-the-sick">Oração pelos doentes <span class="enc-language">(em inglês)</span></a>
 <a hreflang="en" aria-label="Oração pela cura (em inglês)" href="/saint-charbel-prayer-for-healing">Oração pela cura <span class="enc-language">(em inglês)</span></a>
@@ -131,11 +133,12 @@
 <div aria-hidden="true" class="lang-switcher-slot"></div>
 </div>
 </header>
-<main class="angel" id="main-content" tabindex="-1">
+<main class="angel is-way" id="main-content" tabindex="-1">
 <header class="angel-open" data-eye="0">
 <div class="angel-glass">
 <h1>Rezar com os anjos</h1>
 <p>Leia devagar. Detenha-se em uma linha.</p>
+<div class="angel-skip"><a class="btn subtle" href="#prayers">Orações <span aria-hidden="true">↓</span></a></div>
 <button aria-pressed="false" class="btn subtle read-aloud-btn" type="button">Ler em voz alta</button>
 </div>
 </header>
@@ -156,7 +159,7 @@
 <p>No caminho: fotografias da Terra (NASA EPIC Team) e da Lua (NASA/GSFC/Arizona State University).</p>
 </figcaption>
 </figure>
-<article class="angel-glass angel-prayer" data-eye="0.09">
+<article class="angel-glass angel-prayer" data-eye="0.09" id="prayers">
 <h2>Em todos os teus caminhos</h2>
 <blockquote><p class="angel-verse">Porquanto mandou aos Anjos acerca de ti: Que te guardem em todos os teus caminhos. Eles te levarão nas suas mãos: Para que não suceda que o teu pé tropece em pedra.</p></blockquote>
 <p class="source-meta">Salmo 90, 11-12 (91 na numeração moderna), tradução de António Pereira de Figueiredo, São Paulo, 1950</p>

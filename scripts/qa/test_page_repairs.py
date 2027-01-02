@@ -19,7 +19,8 @@ REGISTRY = json.loads((ROOT / 'locales/registry.json').read_text())
 LANGUAGES = [code for code in REGISTRY['locales'] if code != REGISTRY['defaultLocale']]
 PAGES = {path.relative_to(ROOT).as_posix(): path.read_text(encoding='utf-8') for code in LANGUAGES for path in sorted((ROOT / code).rglob('*.html'))}
 KEPT = re.compile(r'<(thai-word(?:-wide)?)>([^<]*)</\1>')
-VERSE = r'(?:<p class="angel-verse">[\s\S]*?</p>|<figcaption class="angel-glass"[^>]*>[\s\S]*?</figcaption>)'
+VERSE = (r'(?:<p class="angel-verse">[\s\S]*?</p>(?:(?:</blockquote>)?\s*<p class="source-meta">[\s\S]*?</p>)?|<figcaption class="angel-glass"[^>]*>[\s\S]*?</figcaption>'
+         r'|<section class="angel-glass angel-prayer"[^>]*>\s*<h2>[\s\S]*?</h2>\s*<p>[\s\S]*?</p>)')
 
 
 def structured(page):
@@ -325,7 +326,7 @@ class ThaiWords(unittest.TestCase):
         self.pages = {name: page for name, page in PAGES.items() if name.startswith('th/')}
         listed = json.loads((ROOT / thai_lines.LIST).read_text(encoding='utf-8'))
         self.words = listed['words'] + listed['wide']
-        self.verses = self.words + listed['verses'] + listed['versesWide']  # In the large verses of the angel prayers and in the card under their picture.
+        self.verses = self.words + listed['verses'] + listed['versesWide']  # In the large verses of the angel prayers, in the line with their source, in the card under their picture and in the last card.
 
     def test_listed_words_are_whole_in_every_heading(self):
         for name, page in self.pages.items():
@@ -334,7 +335,7 @@ class ThaiWords(unittest.TestCase):
                 self.assertFalse([word for word in self.words if word in rest], f'{name}: {heading[:200]}')
         self.assertGreater(sum(len(KEPT.findall(page)) for page in self.pages.values()), 100)
         verses = re.findall(VERSE, self.pages['th/angel-prayers.html'])
-        self.assertEqual(len(verses), 9)
+        self.assertEqual(len(verses), 10)
         for verse in verses:
             self.assertFalse([word for word in self.verses if word in KEPT.sub('', verse)], verse)
 

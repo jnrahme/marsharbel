@@ -181,6 +181,28 @@ test('a page that is translated before its first scene still gets the button', a
   await expect(page.locator(button)).toHaveAccessibleName(labels['motion.stop'], { timeout: wait(15000) });
   await expect(page.locator(button)).toBeVisible();
 });
+for (const lang of ['nl', 'fr']) for (const moment of ['before the menu is here', 'before any script runs']) test(`a page that is translated ${moment} still gets the menu and the button: ${lang}`, async ({ page }) => {
+  // The site has no words in Dutch. It has French ones, but the links of this page stay the links of the English page.
+  let words; const hold = new Promise(done => { words = done; });
+  await page.route('**/menu-words.js*', async route => { await hold; await route.continue(); });
+  // A translating service can send the page with its own language in it. The address of the page stays.
+  if (moment === 'before any script runs') await page.addInitScript(lang => new MutationObserver((_, watch) => {
+    if (!document.querySelector('script[src*="nav.js"]')) return;
+    watch.disconnect();
+    document.documentElement.lang = window.translated = lang;
+  }).observe(document, { childList: true, subtree: true }), lang);
+  await page.goto('/news', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('script[src^="/menu-words.js"]')).toBeAttached(); // nav.js has asked for its words.
+  if (moment === 'before the menu is here') await page.evaluate(lang => { document.documentElement.lang = lang; }, lang);
+  else expect(await page.evaluate(() => window.translated), 'the language was another one before nav.js ran').toBe(lang);
+  await expect(page.locator('#sc-bar')).toHaveCount(0);
+  words();
+  await expect(page.locator('#sc-bar .sc-menu-btn')).toBeVisible();
+  await expect(page.locator('#sc-bar .sc-menu-btn')).toHaveText(labels['navigation.menu']);
+  await expect(page.locator('.sc-menu-tote')).toHaveJSProperty('hidden', false);
+  await expect(page.locator(button)).toBeVisible();
+  if (lang === 'nl') await expect(page.locator(button)).toHaveAccessibleName(labels['motion.stop']);
+});
 test('the wish of the system arrives also while the scenes keep asking for it', async ({ page }) => {
   await open(page, '/saint-charbel-novena-day-9');
   await expect(page.locator(button)).toBeVisible();
@@ -262,13 +284,14 @@ test('the angel lands at once when stopped and skips the journey on a return vis
   const state = () => view.locator('canvas').evaluate(el => el.scene.state);
   await open(page, '/angel-prayers');
   await expect(view).toHaveClass(/is-live/, { timeout: wait(15000) });
-  const start = await state();
-  expect(start.time).toBeLessThan(start.way);
+  expect((await state()).place, 'it begins with the Earth').toBe(0);
+  const height = () => page.evaluate(() => document.documentElement.scrollHeight), long = await height();
   await page.locator(button).click();
   await page.waitForTimeout(500);
   const still = await state();
   expect(still.drawing).toBe(false);
-  expect(still.time).toBeGreaterThanOrEqual(start.way);
+  expect(still.place, 'his foot is there').toBe(1);
+  expect(long - await height(), 'and no empty stretch is left').toBeGreaterThan(page.viewportSize().height * 5);
   await page.waitForTimeout(600);
   expect((await state()).time).toBe(still.time);
   await page.reload();
@@ -281,7 +304,7 @@ test('the angel lands at once when stopped and skips the journey on a return vis
   await page.locator(button).click();
   await expect(view).toHaveClass(/is-live/, { timeout: wait(15000) });
   const moving = await state();
-  expect(moving.time).toBeGreaterThanOrEqual(moving.way);
+  expect(moving.place, 'he stands where he stood').toBe(1);
   await expect.poll(async () => (await state()).time).toBeGreaterThan(moving.time + .3);
 });
 
@@ -719,8 +742,8 @@ test.describe('header safeguards', () => {
   test('very large letters leave the name clear of the seal at 1920', async ({page}) => {
     await page.setViewportSize({width:1920,height:1080});
     await open(page,'/');
-    await page.evaluate(() => scrollTo({top:2500,behavior:'instant'}));
-    await page.waitForTimeout(400);
+    // The bar floats when somebody turns back. First the page has to see the way down: without a graphics card no fixed moment is long enough for that.
+    await page.evaluate(() => new Promise(go => { addEventListener('scroll', () => requestAnimationFrame(() => requestAnimationFrame(go)), {once:true}); scrollTo({top:2500,behavior:'instant'}); }));
     await page.evaluate(() => scrollBy({top:-350,behavior:'instant'}));
     await expect(page.locator('html')).toHaveClass(/sc-menu-afloat/);
     for (const px of [28,32]) {

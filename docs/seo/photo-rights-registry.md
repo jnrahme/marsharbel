@@ -555,6 +555,10 @@ The pictures in `media/prayer/` (the cave, the one who prays seen from behind, i
 
 OpenAI ImageGen made the empty limestone wall in `media/store/garden/stone.webp` and the empty evening recess in `media/store/room/alcove.webp` for this store study at the owner's request. Both are imagined settings. Neither depicts a specific house, person or product. The clothing, prints and photographs of models come from the existing collection files.
 
+### Pictures of the two doors (2026-12-30)
+
+`media/ways/` (the mountain with its lamps at dusk, the cave mouths, the walking monk, the angel), `media/menu/library.webp`, `media/menu/library-round.webp` and `media/menu/angels.webp` are cuts and finished stills of two scenes that are on record above: the mountain of the prayer library (`media/prayer/`, 2026-12-29) and the scene of the angel prayers. Nothing was generated anew. They show no real place and no real person, carry no words, and lead to the two pages that say what the scenes are.
+
 ### Windows of the library on the homepage (2027-01-01)
 
 `media/library/` holds cuts of pictures that this site already shows. Nothing else was changed in them. The rights are those of the originals: website display only, as the owner reported them, no visible credit. Source: the entries of each original above.

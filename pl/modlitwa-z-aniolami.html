@@ -34,6 +34,7 @@
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="Jedna stopa o białej, jaśniejącej skórze, wielka jak góra, w grubym sandale z brązowej skóry z dwoma wąskimi paskami: jednym wokół dużego palca, drugim na podbiciu. Stoi na szarym gruncie Księżyca. Nad nią zwisa brzeg szaty z zielonego jedwabiu, pod czarnym niebem." property="og:image:alt"/>
+<script>try { if (navigator.connection?.saveData || !window.WebGL2RenderingContext || localStorage.scStill === '1') new MutationObserver((_, eye) => { const main = document.querySelector('.angel'); if (main) { eye.disconnect(); main.className = 'angel is-there'; } }).observe(document, { childList: true, subtree: true }); } catch { /* Storage is optional. */ }</script>
 <link as="font" crossorigin="" href="/media/fonts/cormorant-garamond-latin-v1.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/media/fonts/manrope-latin-v1.woff2" rel="preload" type="font/woff2"/>
 <link href="/styles.css?v=20261002-share-2" rel="stylesheet"/>
@@ -81,9 +82,10 @@
 <a href="/pl/stories">Książki dla dzieci</a>
 </div></div>
 <div class="nav-group">
-<a aria-expanded="false" aria-haspopup="true" class="nav-parent" hreflang="en" aria-label="Modlitwa (po angielsku)" href="/prayer-library">Modlitwa<span aria-hidden="true" class="nav-chev"></span> <span class="enc-language">(po angielsku)</span></a>
+<a aria-expanded="false" aria-haspopup="true" class="active nav-parent" href="/pl/modlitwy">Modlitwa<span aria-hidden="true" class="nav-chev"></span></a>
 <div class="nav-sub">
-<a hreflang="en" aria-label="Biblioteka modlitw (po angielsku)" href="/prayer-library">Biblioteka modlitw <span class="enc-language">(po angielsku)</span></a>
+<a href="/pl/modlitwy">Biblioteka modlitw</a>
+<a aria-current="page" class="active" href="/pl/modlitwa-z-aniolami">Modlitwa z aniołami</a>
 <a hreflang="en" aria-label="Znajdź modlitwę według intencji (po angielsku)" href="/prayer-library#find-a-prayer">Znajdź modlitwę według intencji <span class="enc-language">(po angielsku)</span></a>
 <a hreflang="en" aria-label="Modlitwa za chorych (po angielsku)" href="/saint-charbel-prayer-for-the-sick">Modlitwa za chorych <span class="enc-language">(po angielsku)</span></a>
 <a hreflang="en" aria-label="Modlitwa o uzdrowienie (po angielsku)" href="/saint-charbel-prayer-for-healing">Modlitwa o uzdrowienie <span class="enc-language">(po angielsku)</span></a>
@@ -131,11 +133,12 @@
 <div aria-hidden="true" class="lang-switcher-slot"></div>
 </div>
 </header>
-<main class="angel" id="main-content" tabindex="-1">
+<main class="angel is-way" id="main-content" tabindex="-1">
 <header class="angel-open" data-eye="0">
 <div class="angel-glass">
 <h1>Modlitwa z aniołami</h1>
 <p>Czytaj powoli. Zatrzymaj się przy jednym wersie.</p>
+<div class="angel-skip"><a class="btn subtle" href="#prayers">Modlitwy <span aria-hidden="true">↓</span></a></div>
 <button aria-pressed="false" class="btn subtle read-aloud-btn" type="button">Czytaj na głos</button>
 </div>
 </header>
@@ -156,7 +159,7 @@
 <p>Po drodze: fotografie Ziemi (NASA EPIC Team) i Księżyca (NASA/GSFC/Arizona State University).</p>
 </figcaption>
 </figure>
-<article class="angel-glass angel-prayer" data-eye="0.09">
+<article class="angel-glass angel-prayer" data-eye="0.09" id="prayers">
 <h2>Na wszystkich drogach twoich</h2>
 <blockquote><p class="angel-verse">Abowiem Aniołom swoim rozkazał o tobie: aby cię strzegli na wszystkich drogach twoich. Na ręku będą cię nosić: byś snać nie obraził o kamień nogi twojej.</p></blockquote>
 <p class="source-meta">Psalm 90, 11-12 (91 w dzisiejszej numeracji), Biblia Jakuba Wujka, Warszawa 1886, pisownia uwspółcześniona</p>

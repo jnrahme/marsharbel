@@ -15,7 +15,7 @@ HERO = re.compile(rb'    <section class="hero">\n(.*?)    </section>\n\n', re.S)
 KEYWORDS = re.compile(rb'          <span hidden>[^<]+</span>\n')
 MICHAEL = re.compile(rb'<a href="https://archivum\.pecsiegyhazmegye\.hu/[^>]+>[^<]+</a>')
 BASE_STYLE = re.compile(rb'  <style id="pv-base">.*?</style>\n', re.S)
-BASE_SHA = '11d344c938eba6d5bed27ed8b8911352eb19af016e3931c15704f10fdefd4cf0'
+BASE_SHA = '9cc6d655d62f8ba4ba9788f4a13fec1d14a51a9eec9d9e0a183b854450aa5252'
 # The words of the English prayers follow named Catholic and Maronite sources since 31 December 2026. The Arabic library
 # keeps the words before them until a native reader has read the new ones: every changed line and its reviewed message.
 FACT = rb'<dt>%s</dt><dd>'
@@ -78,7 +78,7 @@ EDITS = (
     (b'  <noscript><style media="screen">.pv-stage:not([data-well]) .pv-verse { display: block !important; }</style></noscript>\n', b''),
     (b'  <link rel="preload" as="image" href="/media/prayer/valley-first-tall.avif" type="image/avif" media="(max-width: 480px), (max-width: 1087px) and (orientation: portrait)" fetchpriority="low" />\n', b''),
     (b'  <link rel="stylesheet" href="./styles.css?v=20261230-10" />\n', b''),
-    (b'  <link rel="stylesheet" href="/prayer-valley.css?v=20261230-13" />\n',
+    (b'  <link rel="stylesheet" href="/prayer-valley.css?v=20261231-1" />\n',
      b'  <link rel="preload" href="./media/fonts/cormorant-garamond-latin-v1.woff2" as="font" type="font/woff2" crossorigin />\n'
      b'  <link rel="preload" href="./media/fonts/manrope-latin-v1.woff2" as="font" type="font/woff2" crossorigin />\n'
      b'  <link rel="stylesheet" href="./styles.css?v=20261002-share-2" />\n'),

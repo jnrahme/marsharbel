@@ -28,7 +28,9 @@ class ArchiveAnnaya(unittest.TestCase):
         ):
             row = raw.split(f'id="saint-day-2026-12-{day}"'.encode())[1].split(b'</article>')[0]
             self.assertIn(link, row.split(b'class="news-lead-summary">')[1].split(b'</p>')[0])
-            self.assertEqual(row.count(b'href="https://'), 2)
+            # Once the calendar that has the day, and twice the source of the card: at its name and below.
+            self.assertEqual(row.count(b'href="https://www.stmaron.org/s/'), 1)
+            self.assertEqual(row.count(b'href="https://'), 3)
             self.assertIn(name, original)
             for replacement in (link + link, link.replace(b'/st-', b'/other-'), link.replace(name, b'Other')):
                 with self.assertRaises(ValueError):

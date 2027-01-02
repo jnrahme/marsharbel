@@ -34,6 +34,7 @@
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="Un solo piede dalla pelle bianca e luminosa, grande come una montagna, in un sandalo spesso di cuoio marrone con due fasce strette, una intorno all’alluce e una sul collo del piede. Poggia sul suolo grigio della luna. Sopra pende l’orlo di una veste di seta verde, sotto un cielo nero." property="og:image:alt"/>
+<script>try { if (navigator.connection?.saveData || !window.WebGL2RenderingContext || localStorage.scStill === '1') new MutationObserver((_, eye) => { const main = document.querySelector('.angel'); if (main) { eye.disconnect(); main.className = 'angel is-there'; } }).observe(document, { childList: true, subtree: true }); } catch { /* Storage is optional. */ }</script>
 <link as="font" crossorigin="" href="/media/fonts/cormorant-garamond-latin-v1.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/media/fonts/manrope-latin-v1.woff2" rel="preload" type="font/woff2"/>
 <link href="/styles.css?v=20261002-share-2" rel="stylesheet"/>
@@ -81,9 +82,10 @@
 <a href="/it/stories">Libri per bambini</a>
 </div></div>
 <div class="nav-group">
-<a aria-expanded="false" aria-haspopup="true" class="nav-parent" hreflang="en" aria-label="Preghiera (in inglese)" href="/prayer-library">Preghiera<span aria-hidden="true" class="nav-chev"></span> <span class="enc-language">(in inglese)</span></a>
+<a aria-expanded="false" aria-haspopup="true" class="active nav-parent" href="/it/preghiere">Preghiera<span aria-hidden="true" class="nav-chev"></span></a>
 <div class="nav-sub">
-<a hreflang="en" aria-label="Biblioteca delle preghiere (in inglese)" href="/prayer-library">Biblioteca delle preghiere <span class="enc-language">(in inglese)</span></a>
+<a href="/it/preghiere">Biblioteca delle preghiere</a>
+<a aria-current="page" class="active" href="/it/pregare-con-gli-angeli">Pregare con gli angeli</a>
 <a hreflang="en" aria-label="Trova una preghiera per intenzione (in inglese)" href="/prayer-library#find-a-prayer">Trova una preghiera per intenzione <span class="enc-language">(in inglese)</span></a>
 <a hreflang="en" aria-label="Preghiera per i malati (in inglese)" href="/saint-charbel-prayer-for-the-sick">Preghiera per i malati <span class="enc-language">(in inglese)</span></a>
 <a hreflang="en" aria-label="Preghiera per la guarigione (in inglese)" href="/saint-charbel-prayer-for-healing">Preghiera per la guarigione <span class="enc-language">(in inglese)</span></a>
@@ -131,11 +133,12 @@
 <div aria-hidden="true" class="lang-switcher-slot"></div>
 </div>
 </header>
-<main class="angel" id="main-content" tabindex="-1">
+<main class="angel is-way" id="main-content" tabindex="-1">
 <header class="angel-open" data-eye="0">
 <div class="angel-glass">
 <h1>Pregare con gli angeli</h1>
 <p>Leggi lentamente. Fermati su una riga.</p>
+<div class="angel-skip"><a class="btn subtle" href="#prayers">Preghiere <span aria-hidden="true">↓</span></a></div>
 <button aria-pressed="false" class="btn subtle read-aloud-btn" type="button">Leggi ad alta voce</button>
 </div>
 </header>
@@ -156,7 +159,7 @@
 <p>Lungo il cammino: fotografie della Terra (NASA EPIC Team) e della Luna (NASA/GSFC/Arizona State University).</p>
 </figcaption>
 </figure>
-<article class="angel-glass angel-prayer" data-eye="0.09">
+<article class="angel-glass angel-prayer" data-eye="0.09" id="prayers">
 <h2>In tutte le vie tue</h2>
 <blockquote><p class="angel-verse">Imperocchè egli ha commessa di te la cura ai suoi Angeli; ed eglino in tutte le vie tue saran tuoi custodi. Ti sosterranno colle lor mani, affinchè sgraziatamente tu non urti col tuo piede nel sasso.</p></blockquote>
 <p class="source-meta">Salmo 90, 11-12 (91 nella numerazione moderna), Bibbia Martini, 1835</p>

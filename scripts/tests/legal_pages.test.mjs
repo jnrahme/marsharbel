@@ -178,6 +178,7 @@ test('every entry that the site keeps in a browser is in the policy', () => {
     assert.doesNotMatch(code, /indexedDB|document\.cookie|cookieStore/, `${file} begins to keep cookies or a database of our own`);
     const keys = [
       /\b(?:get|set|remove)Item\(\s*['"`]([^'"`$]+)/g,
+      /\b(?:local|session)Storage\.(?!(?:getItem|setItem|removeItem|key|clear|length)\b)(\w+)/g, // localStorage.scStill is an entry too.
       /\b(?:[A-Z_]*KEY|RK|MEMO|WAITS|GONE|PIECE|ORDER|NEW|COPY|CACHE_NAME|key|preference|entry)\s*=(?![=>])\s*(?:[^;,\n]*?\?\s*)?['"`]([^'"`$]+)/g
     ].flatMap(find => [...code.matchAll(find)].map(m => file === 'store-tote.js' ? m[1] : m[1].replace(/v\d+$/, '')));
     if (file === 'store-tote.js') {
