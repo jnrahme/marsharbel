@@ -21,6 +21,8 @@ def checked_on(root):
 
 
 def render(root, copy):
+    if '{' not in copy[KEY]:  # an older English copy, as the old pins know it, has its date in the words
+        return copy[KEY]
     checked = checked_on(root)
     return copy[KEY].format(day=checked.day, month=copy[f'home.date.month-{checked.month}'])
 
