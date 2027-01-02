@@ -1,11 +1,12 @@
 #!/usr/bin/env node
+import { markQa } from '../qa/qa_marker.cjs';
 
 import { chromium } from 'playwright';
 
 const baseUrlArg = process.argv.find(arg => arg.startsWith('--base-url='));
 const baseUrl = (baseUrlArg ? baseUrlArg.split('=')[1] : 'http://127.0.0.1:4173').replace(/\/$/, '');
 
-const browser = await chromium.launch({ headless: true });
+const browser = markQa(await chromium.launch({ headless: true }));
 const context = await browser.newContext();
 const page = await context.newPage();
 

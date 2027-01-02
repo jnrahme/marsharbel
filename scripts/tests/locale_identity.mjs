@@ -1,3 +1,4 @@
+import { markQa } from '../qa/qa_marker.cjs';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
@@ -19,7 +20,7 @@ assert.equal(expected.disabled.length,manifest.languages.length-1);
 
 const base='http://127.0.0.1:4314';
 const server=spawn('node',['scripts/dev-server.mjs','--port=4314'],{stdio:'ignore'});
-const browser=await chromium.launch();
+const browser=markQa(await chromium.launch());
 try {
  for(let attempt=0;;attempt++) {
   try {if((await fetch(base+'/en/prayers')).ok)break;} catch {}

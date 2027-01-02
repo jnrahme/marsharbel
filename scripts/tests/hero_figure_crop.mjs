@@ -1,3 +1,4 @@
+import { markQa } from '../qa/qa_marker.cjs';
 // Standing face-crop gate (design-director spec): a person's head must keep at
 // least 6% headroom in any fixed hero box. The build keys fixed boxes off the
 // image's own ratio (is-portrait < 0.9, is-square-ish 0.9-1.3, landscape
@@ -30,7 +31,7 @@ const pages = readdirSync('.').filter(f => f.endsWith('.html'))
   .filter(f => !frozen.has(f))
   .filter(f => readFileSync(f, 'utf8').includes('class="hero-figure"'));
 assert.ok(pages.length > 40, `expected the hero-figure sweep to cover many pages, got ${pages.length}`);
-const browser = await chromium.launch();
+const browser = markQa(await chromium.launch());
 let figures = 0, portraits = 0, squareish = 0, landscape = 0;
 try {
   for (const file of pages) {

@@ -1,3 +1,4 @@
+import { markQa } from './qa/qa_marker.cjs';
 // The first picture of the prayer rooms, drawn by the room itself: the cave before the lamp is lit, with the one who prays already in it.
 //   node scripts/render-first-cave.mjs <address of a local server> <folder for the pictures> [folder with inside-tall.png and inside-wide.png]
 // Draw it again after every change of the light in prayer-room.js, or the change from the picture to the living room can be seen.
@@ -7,7 +8,7 @@ import { join } from 'node:path';
 import { chromium } from 'playwright';
 
 const [base, out, source] = process.argv.slice(2);
-const browser = await chromium.launch({ args: [process.platform === 'darwin' ? '--use-angle=metal' : '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist'] });
+const browser = markQa(await chromium.launch({ args: [process.platform === 'darwin' ? '--use-angle=metal' : '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist'] }));
 for (const [shape, window_, size] of [['tall', { width: 390, height: 844 }, [941, 1672]], ['wide', { width: 1366, height: 768 }, [1672, 941]]]) {
   const context = await browser.newContext({ viewport: window_, reducedMotion: 'reduce', serviceWorkers: 'block' });
   await context.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'draw' }; });

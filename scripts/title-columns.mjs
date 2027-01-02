@@ -1,10 +1,11 @@
+import { markQa } from './qa/qa_marker.cjs';
 // node scripts/title-columns.mjs <port> : the widths of a title column (in its own letters) in which no title of the prayer pages takes another number of lines while its letters are on their way.
 // For styles.css, `--fit` and `max-inline-size` of the prayer rooms, when a new title fails in tests/prayer-room.spec.js. Prints the safe ranges; take the middle of a wide one.
 import { readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 
 const port = Number(process.argv[2]); if (!port) throw Error('Which port does the site stand on? npm run dev prints it.');
-const pages = readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8').matchAll(/<loc>https:\/\/marsharbel\.com(\/[^<]*)<\/loc>/g), browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const pages = readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8').matchAll(/<loc>https:\/\/marsharbel\.com(\/[^<]*)<\/loc>/g), browser = markQa(await chromium.launch()), page = await browser.newPage({ viewport: { width: 390, height: 844 } });
 await page.route(url => url.hostname !== '127.0.0.1' || /\.(js|mp[34]|webp|avif|jpg|png)$/.test(url.pathname), route => route.abort());
 const all = { title: [], label: [] };
 for (const [, path] of pages) {

@@ -1,3 +1,4 @@
+import { markQa } from '../qa/qa_marker.cjs';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
@@ -5,7 +6,7 @@ import {readFileSync} from 'node:fs';
 const registry=JSON.parse(readFileSync(new URL('../../locales/registry.json',import.meta.url),'utf8'));
 const languages=registry.publicationSets.eucharistic.filter(code=>code!==registry.defaultLocale);
 const slugs=['lanciano','bolsena-orvieto','siena','santarem','sokolka','legnica','ludbreg','amsterdam','ivorra','faverney'];
-const browser=await chromium.launch();
+const browser=markQa(await chromium.launch());
 try {
  for (const width of (process.env.QA_WIDTH ? [Number(process.env.QA_WIDTH)] : [390,1440])) {
   const context=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block'});

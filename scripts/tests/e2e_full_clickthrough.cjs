@@ -1,3 +1,4 @@
+const { markQa } = require('../qa/qa_marker.cjs');
 /**
  * Comprehensive E2E click-through test for marsharbel.com (v4 — final)
  *
@@ -159,7 +160,7 @@ async function testPage(browser, pagePath) {
   console.log(`Base: ${BASE}`);
   console.log(`Time: ${new Date().toISOString()}\n`);
 
-  const browser = await chromium.launch({ headless: true });
+  const browser = markQa(await chromium.launch({ headless: true }));
 
   // ── Phase 1: Recursive crawl ──────────────────────────────
   console.log('[Phase 1] Crawling...');

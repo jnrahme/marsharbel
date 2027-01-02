@@ -1,3 +1,4 @@
+import { markQa } from './qa_marker.cjs';
 // P2, docs/specs/vigil-visual-revamp.md. Compare two local servers without changing either one.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -106,7 +107,7 @@ async function main(baseline, candidate, pairs = 10) {
   try {
     servers.push(await delivery(baseline));
     servers.push(await delivery(candidate, hints));
-    browser = await chromium.launch({ channel: 'chromium', args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
+    browser = markQa(await chromium.launch({ channel: 'chromium', args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }));
     for (let i = 0; i < pairs; i++) {
       for (const k of i % 2 ? [1, 0] : [0, 1]) {
         const sample = await measure(browser, servers[k].origin, k === 1);

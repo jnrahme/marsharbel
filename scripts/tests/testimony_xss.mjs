@@ -1,3 +1,4 @@
+import { markQa } from '../qa/qa_marker.cjs';
 // XSS probes for the testimony surface: (1) no HTML-injection sinks in testimony client code,
 // (2) hostile published rows render as inert text in a real browser.
 import assert from 'node:assert/strict';
@@ -30,7 +31,7 @@ const server = http.createServer(async (req, res) => {
 }).listen(0, '127.0.0.1');
 await new Promise(r => server.once('listening', r));
 const base = `http://127.0.0.1:${server.address().port}`;
-const browser = await chromium.launch();
+const browser = markQa(await chromium.launch());
 try {
   const page = await browser.newPage({ serviceWorkers: 'block' });
   const dialogs = []; page.on('dialog', d => { dialogs.push(d.message()); d.dismiss(); });

@@ -1,3 +1,4 @@
+const { markQa } = require('./qa_marker.cjs');
 // Guard G2 (docs/specs/vigil-visual-revamp.md). Opens every served page from a baseline server and a candidate
 // server and compares what a visitor gets. Decorative nodes marked data-sc-vigil are the only allowed addition.
 //   node scripts/qa/vigil_render_parity.cjs --base http://127.0.0.1:4310 --candidate http://127.0.0.1:4311 \
@@ -139,7 +140,7 @@ async function journeys(browser, failures) {
 
 (async () => {
   if (!routes.length) throw new Error('No pages selected.');
-  const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
+  const browser = markQa(await chromium.launch({ executablePath: process.env.CHROME || undefined }));
   const open = async (base, route) => {
     const context = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', locale: 'en-US', timezoneId: 'America/New_York', javaScriptEnabled: args.js !== 'off' });
     try {
