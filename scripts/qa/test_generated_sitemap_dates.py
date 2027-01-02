@@ -226,7 +226,8 @@ class SitemapUtcRolloverTests(unittest.TestCase):
   self.assertEqual(prep.count('gen sitemap-lastmod'), 1)
   self.assertLess(prep.index('gen pages-fixed-point'), prep.index('gen sitemap-lastmod'))
   sync = (ROOT / 'scripts/ci/sync_pr_with_stage.sh').read_text()
-  final_check = 'sitemap_lastmod.py --check --baseline origin/stage || exit 1'
+  self.assertIn('BASE_BRANCH="${AUTOSYNC_BASE:-stage}"', sync)
+  final_check = 'sitemap_lastmod.py --check --baseline "origin/$BASE_BRANCH" || exit 1'
   self.assertLess(sync.index('shared derived regen failed'), sync.index(final_check))
   self.assertLess(sync.index(final_check), sync.rindex('Regenerate derived files after merging stage'))
 

@@ -299,6 +299,9 @@ jobs:
       - name: Branch guard tests
         run: bash scripts/ci/timed.sh "Branch guard tests" python3 -m unittest discover -s scripts/qa -p 'test_branch_guard.py'
 
+      - name: Keep-PRs-fresh tests
+        run: bash scripts/ci/timed.sh "Keep-PRs-fresh tests" python3 -m unittest discover -s scripts/qa -p 'test_keep_prs_fresh.py'
+
       # A pull request that is behind stage fails the required qa check. Re-running
       # reads stage again, because this checkout fetches every branch.
       - name: Branch contains the current stage

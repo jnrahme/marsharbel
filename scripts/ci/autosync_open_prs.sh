@@ -25,6 +25,12 @@
 # the new tip instead of being dropped.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
+# AUTOSYNC_BASE: the branch PRs target (default stage; a scratch branch for proofs).
+# AUTOSYNC_OWN_EMAIL: when set, only touch PRs whose own commits are all by this
+# author (or the sync's own identity). Every PR here shares one GitHub login, so
+# the login cannot tell the agent's branches from the owner's.
+BASE_BRANCH="${AUTOSYNC_BASE:-stage}"
+export AUTOSYNC_BASE="$BASE_BRANCH"
 # The loop checks out each PR branch, which swaps scripts/ci/* for that branch's (older) copies.
 # Run from stage's copies in /tmp so the sync logic is always current, and give the runner an identity.
 if [ -z "${AUTOSYNC_COPY:-}" ]; then
@@ -35,7 +41,7 @@ git config --global user.name >/dev/null 2>&1 || git config --global user.name "
 git config --global user.email >/dev/null 2>&1 || git config --global user.email "autosync@users.noreply.github.com"
 
 # 1155: Arabic movie page, held for native review. Each sync re-runs QA (~19 min).
-SKIP_PR='^(947|939|578|579|559|806|1018|1155)$'
+SKIP_PR='^(947|939|578|579|559|806|1018|1155|1390|1448|1469|1475|1476)$'
 SKIP_BRANCH='^(bot/|promote/)'
 SUMMARY=()
 
@@ -64,11 +70,11 @@ autosync_push() {
   return 14
 }
 
-git fetch -q origin stage --prune
+git fetch -q origin "$BASE_BRANCH" --prune
 start_branch=$(git rev-parse --abbrev-ref HEAD)
 # The train = PRs with auto-merge on or activity in the last 14 days. Older parked
 # PRs (docs packs, previews) are left exactly as they are - syncing them is churn.
-if ! prs=$(gh pr list --base stage --state open --limit 100 --json number,headRefName,headRepository,isDraft,mergeable,updatedAt,autoMergeRequest --jq '.[] | select(.isDraft|not) | select((.autoMergeRequest != null) or ((now - (.updatedAt | fromdateiso8601)) < 1209600)) | "\(.number) \(.headRepository.nameWithOwner // "-") \(.headRefName) \(.mergeable)"'); then
+if ! prs=$(gh pr list --base "$BASE_BRANCH" --state open --limit 100 --json number,headRefName,headRepository,isDraft,mergeable,updatedAt,autoMergeRequest --jq '.[] | select(.isDraft|not) | select((.autoMergeRequest != null) or ((now - (.updatedAt | fromdateiso8601)) < 1209600)) | "\(.number) \(.headRepository.nameWithOwner // "-") \(.headRefName) \(.mergeable)"'); then
   echo "gh pr list failed" >&2
   exit 1
 fi
@@ -96,7 +102,15 @@ while read -r number repo branch mergeable; do
     SUMMARY+=("#$number $branch: fetch failed")
     continue
   fi
-  if ! behind=$(git rev-list --count "origin/${branch}..origin/stage" 2>/dev/null); then
+  if [ -n "${AUTOSYNC_OWN_EMAIL:-}" ]; then
+    authors=$(git log --no-merges --format=%ae "origin/${BASE_BRANCH}..origin/${branch}" 2>/dev/null | sort -u)
+    others=$(printf '%s\n' "$authors" | grep -vxF -e "$AUTOSYNC_OWN_EMAIL" -e "autosync@users.noreply.github.com" | grep -c .)
+    if ! printf '%s\n' "$authors" | grep -qxF "$AUTOSYNC_OWN_EMAIL" || [ "$others" != "0" ]; then
+      SUMMARY+=("#$number $branch: skipped (not only this agent's commits)")
+      continue
+    fi
+  fi
+  if ! behind=$(git rev-list --count "origin/${branch}..origin/${BASE_BRANCH}" 2>/dev/null); then
     SUMMARY+=("#$number $branch: behind-count failed")
     continue
   fi
@@ -163,7 +177,7 @@ while read -r number repo branch mergeable; do
   fi
   # The retry checks out sync-$number twice, so "checkout -" can land back on
   # that temp branch. Return to the branch we started on before deleting it.
-  git checkout -q "$start_branch" 2>/dev/null || git checkout -q -f "$start_branch" 2>/dev/null || git checkout -q stage 2>/dev/null || true
+  git checkout -q "$start_branch" 2>/dev/null || git checkout -q -f "$start_branch" 2>/dev/null || git checkout -q "$BASE_BRANCH" 2>/dev/null || true
   git branch -q -D "sync-$number" 2>/dev/null || true
 done <<< "$prs"
 

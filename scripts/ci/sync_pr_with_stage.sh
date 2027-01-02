@@ -12,6 +12,7 @@
 #    reviewed catalog - never the bot), 1 error.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
+BASE_BRANCH="${AUTOSYNC_BASE:-stage}"
 export TZ=UTC
 export LC_ALL=C.UTF-8
 export LANG=C.UTF-8
@@ -27,9 +28,9 @@ git config user.email >/dev/null 2>&1 || git config user.email "autosync@users.n
 # index only, after the generators have used the real install.
 preserve_node_modules_symlink() {
   local mode blob
-  mode=$(git ls-tree origin/stage -- node_modules | awk '{print $1}')
+  mode=$(git ls-tree "origin/$BASE_BRANCH" -- node_modules | awk '{print $1}')
   [ "$mode" = "120000" ] || return 0
-  blob=$(git rev-parse --verify "origin/stage:node_modules") || return 0
+  blob=$(git rev-parse --verify "origin/$BASE_BRANCH:node_modules") || return 0
   git rm -r -q --cached -f --ignore-unmatch -- node_modules
   git update-index --add --cacheinfo "120000,${blob},node_modules"
 }
@@ -41,9 +42,9 @@ if [ "${AUTOSYNC_PRESERVE_NODE_MODULES_ONLY:-}" = "1" ]; then
 fi
 
 DERIVED='^(search-index/.*\.json|sitemap\.xml|same-page-manifest\.js|api/v1/.*\.json|sitemaps/.*\.xml|feed\.xml|locales/[a-zA-Z-]+/saint-of-the-day-master-bindings\.json)$'
-git fetch -q origin stage || exit 1
-PRHEAD=$(git rev-parse HEAD); BASE=$(git merge-base origin/stage HEAD)
-if ! git merge --no-edit origin/stage >/tmp/sync-merge.log 2>&1; then
+git fetch -q origin "$BASE_BRANCH" || exit 1
+PRHEAD=$(git rev-parse HEAD); BASE=$(git merge-base "origin/$BASE_BRANCH" HEAD)
+if ! git merge --no-edit "origin/$BASE_BRANCH" >/tmp/sync-merge.log 2>&1; then
   bad=0
   for f in $(git diff --name-only --diff-filter=U); do
     if echo "$f" | grep -Eq "$DERIVED"; then git checkout --theirs "$f" && git add "$f" || exit 1
@@ -108,7 +109,7 @@ fi
 bash "${AUTOSYNC_REGEN:-scripts/ci/regen_shared_derived.sh}" || { echo "shared derived regen failed" >&2; exit 1; }
 # Validate the final composed result, not the intermediate sitemap. A broken
 # lastmod is a preparation failure; do not commit and push it to dispatch-gate.
-python3 scripts/sitemap_lastmod.py --check --baseline origin/stage || exit 1
+python3 scripts/sitemap_lastmod.py --check --baseline "origin/$BASE_BRANCH" || exit 1
 # Stage after the last writer. An add before regen_shared kept a restamped
 # bindings file and dropped the manifest rebuilt from the preserved bytes.
 # Exclude node_modules. npm ci turned the tracked symlink into a directory;
