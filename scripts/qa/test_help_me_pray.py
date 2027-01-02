@@ -145,6 +145,14 @@ class TestLocaleMasterDigest(unittest.TestCase):
         body = json.dumps(master.get('catalogs', {}), ensure_ascii=False, sort_keys=True)
         self.assertEqual(master['digest'], hashlib.sha256(body.encode()).hexdigest(),
                          'locale master digest stale - rerun the digest step after content changes')
+        # The digest above covers the list only. Each file with prayers has to be the one that the list names, and each prayer the one its own number names.
+        # Not compared: help-me-pray.html and its English bindings. They hold no translated prayer, and their numbers in the list have been old since #730.
+        prayers = [name for name in master['catalogs'] if name.endswith('/help-me-pray-prayers.json')]
+        self.assertGreater(len(prayers), 9)
+        for name in prayers:
+            self.assertEqual(master['catalogs'][name], hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), f'{name} has changed since it was listed')
+            for row in json.loads((ROOT / name).read_text(encoding='utf-8'))['rows']:
+                self.assertEqual(row['textSha256'], hashlib.sha256(row['text'].encode()).hexdigest(), f"{name}: {row['prayer']}")
 
     def test_no_english_need_label_in_non_en_renders(self):
         """Rendered locale pages show localized need labels, never the English ones."""

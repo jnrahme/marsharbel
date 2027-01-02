@@ -50,8 +50,10 @@ def signature(text, route, normalizers=(), context=None):
 def check_pair(master, locale, master_route, locale_route, normalizers=(), context=None):
     # The store is EN-only: drop its one shared-nav line from the English side only,
     # so a Store link on a translated page still counts as a structure change.
+    # The ways of ways.py come off both sides: every language gets them in its last step.
     from i18n.store_nav import strip as _store_strip
-    master = _store_strip(master)
+    from i18n.ways import strip as _without_ways
+    master, locale = _store_strip(master), _without_ways(locale)
     from i18n.thai_lines import plain  # Whole Thai words in headings: one more element around the same letters.
     from i18n.english_links import unsign  # The signs behind links into English: only on translated pages, and exactly the builder's own.
     from i18n.page_pictures import take  # A picture that a page got after its seal is no part of the shared structure.

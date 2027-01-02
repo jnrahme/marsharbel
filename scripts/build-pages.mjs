@@ -54,7 +54,11 @@ async function walk(dir) {
 const escapeText = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const catalogs = new Map();
 async function catalog(name) {
-  if (!catalogs.has(name)) catalogs.set(name, JSON.parse(await readFile(`locales/en/${name}-copy.json`, 'utf8')).copy);
+  if (!catalogs.has(name)) {
+    const data = JSON.parse(await readFile(`locales/en/${name}-copy.json`, 'utf8'));
+    // Keyed page masters carry their message IDs directly at the root.
+    catalogs.set(name, name.endsWith('-master') ? data : data.copy);
+  }
   return catalogs.get(name);
 }
 const shopPageFragment = shopConfig ? (await readFile(path.join(FRAG, 'shop-page-cta.txt'), 'utf8')).trim() : '';
@@ -101,10 +105,13 @@ if (buildArt) {
     await generatedFragment(name + '-nested', frags[name].trimEnd().replaceAll('href="./', 'href="../'));
   }
 }
-for (const file of files) {
+// Every piece of the store's rooms gets its own page from one template.
+const products = buildStore && (await readdir(SRC)).includes('store-product.tpl')
+  ? await (await import('./lib/store-products.mjs')).storeProducts(await catalog('store'), await catalog('store-products'), escapeText) : new Map();
+for (const file of [...files, ...[...products.keys()].map(name => path.join(SRC, name))]) {
   const rel = path.relative(SRC, file);
-  if (selected && !selected.includes(rel) && !art.has(rel)) continue;
-  const source = await readFile(file, 'utf8');
+  if (selected && !selected.includes(rel) && !art.has(rel) && !products.has(rel)) continue;
+  const source = products.get(rel) ?? await readFile(file, 'utf8');
   if (rel === 'store.html' && source.includes('{{> candle-designs}}')) {
     const { candleDesigns } = await import('./lib/candles.mjs');
     await generatedFragment('candle-designs', await candleDesigns(escapeText));

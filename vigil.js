@@ -17,6 +17,7 @@
   }
   var tier = listed(FULL) ? 'full' : listed(AMBIENT) ? 'ambient' : listed(QUIET) ? 'quiet' : 'off';
   var root = document.documentElement, rtl = root.dir === 'rtl';
+  if (navigator.wakeLock && document.querySelector('#stage-text,.angel-verse,.read-aloud-btn,.prayer-first,[data-prayer-text],.monthly-prayer-text,.prayer-sample-text,#section-commonPrayer,#the-litany,.prayer-grid:not(#selection .prayer-grid),link[hreflang="en"][href$="/saint-charbel-chaplet"]')) load('awake', function () {});
   if (tier === 'off' || root.classList.contains('sc-vigil')) return;
 
   var calm = window.matchMedia('(prefers-reduced-motion:reduce)');
@@ -35,23 +36,31 @@
   /* A script of ours. Each one is asked for once. */
   function load(name, done) {
     var script = document.createElement('script');
-    script.src = '/' + name + '.js?v=1';
+    script.src = '/' + name + '.js?v=3';
     script.onload = function () { done(true); };
     script.onerror = function () { done(false); };
     document.head.appendChild(script);
+  }
+  /* On some pages nav.js precedes the deferred translation script.
+     Read the saved choice before the scene creates its first picture. */
+  function scene(name) {
+    if (frugal || !window.WebGL2RenderingContext) return;
+    function begin() { if (!gone) load(name, function () {}); }
+    if (window.scMotion || document.readyState === 'complete') begin();
+    else addEventListener('load', begin, { once: true });
   }
   /* In a free moment of the page. */
   function free(f) { if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 400 }); else setTimeout(f, 60); }
 
   var sheet = document.createElement('link');
   sheet.rel = 'stylesheet';
-  sheet.href = '/vigil.css?v=1';
+  sheet.href = '/vigil.css?v=2';
   var styled = window.scStyled || free; /* Safari holds the styles of the page back while this one is on the way, and this one back for others. */
   sheet.onload = function () { styled(function () { try { keep(start); } catch (e) { undo(); } }, '--vg-look'); };
   sheet.onerror = function () { sheet.remove(); };
   styled(function () { document.head.appendChild(sheet); });
 
-  /* Someone who reads keeps his line when the look arrives, or when room is made above. On the open sky the next page keeps its place. */
+  /* Hold the line being read or the next page below an open sky. */
   function keep(change) {
     var mark = scrollY > 0 && document.elementFromPoint(innerWidth / 2, innerHeight / 2), own = scrollY - life.kept, top, back;
     if (mark && mark.closest('.topbar')) mark = null; /* The open menu lies over the page. */
@@ -60,7 +69,7 @@
     back = change();
     go(scrollY + (!back && mark ? mark.getBoundingClientRect().top - top : 0), own, !back);
   }
-  /* This is no movement of the visitor, and the menu hears of it. fresh: from now on he is held here. */
+  /* Tell the menu this scroll was ours. */
   function go(to, own, fresh) {
     if (Math.abs(to - scrollY) > 0.5) scrollTo({ top: to, behavior: 'instant' });
     life.kept = scrollY - own;
@@ -68,8 +77,7 @@
     dispatchEvent(new Event('vg-go'));
   }
 
-  /* The place of a reader (D111). The browser knows only a number, and after a reload the rooms are closed. So each entry of the history remembers for this tab how the page lay,
-     and it lies like that again in one frame with the look. */
+  /* D111. Restore the layout with the scroll position for each history entry. */
   var ROOM = '185vh', meet = document.getElementById('start-here'), why = document.getElementById('why-people-pray'), snow = document.querySelector('.home-travel');
   var was = {}, home = null, known = true, entry = '', later = 0, hand = false; /* was: his place before a reload, until all has loaded or he moves. */
   function folds() { return Array.from(document.querySelectorAll('details')); }
@@ -221,7 +229,7 @@
   }
 
   function start() {
-    /* The pilgrims' film does not belong to this look (D29). It is not loaded. */
+    /* The home film stays unloaded (D29). */
     var film = document.querySelector('.home-hero-media');
     if (film) { film.removeAttribute('data-src-mp4'); film.textContent = ''; film.load(); }
     if (plain.matches || gone) return;
@@ -239,13 +247,18 @@
     root.classList.add('sc-vigil');
     if (tier === 'full') {
       var hero = document.querySelector('.home-hero-v2');
-      if (!frugal) live();
+      if (!frugal) { if (window.scMotion) calm = window.scMotion(); live(); }
       if (hero && !frugal) rosary(hero);
       cord();
       if (hero && !frugal && !calm.matches && window.WebGL2RenderingContext) heavens(hero); else root.setAttribute('data-vg-still', '');
     } else {
       var place = document.querySelector('main:not(.media-hub):not(.gallery-page)'), head = place && place.querySelector('.hero'); /* Those two have their own halo. */
-      if (head && !body.classList.contains('travel-page')) glory(head); /* Light pages: a cream light would look like a stain. */
+      if (head && getComputedStyle(head).getPropertyValue('--room')) scene('prayer-room');
+      else {
+        var open = document.querySelector('main > .hero');
+        if (open && getComputedStyle(open).getPropertyValue('--sky')) scene('living-sky');
+        else if (head && !body.classList.contains('travel-page')) glory(head);
+      }
     }
     if (tier === 'full') {
       kindle();
@@ -266,7 +279,7 @@
       var w = head.clientWidth, h = Math.min(head.clientHeight, innerHeight), list = taken(head, head, w > 820 ? ',h1,p' : ''), key = JSON.stringify([w, h, list.length, list[0], list[list.length - 1]]);
       if (key === before) return;
       before = key;
-      var style = getComputedStyle(head), best = null, roof = Math.max(0, -parseFloat(style.marginTop)); /* The floating bar lies over the upper edge. */
+      var style = getComputedStyle(head), best = null, roof = Math.max(0, -parseFloat(style.marginTop));
       for (var size = Math.min(290, w * 0.24); size >= 58 && !best; size -= 8) {
         for (var y = size * 0.8 + roof; y <= Math.min(h - size, size * 0.8 + roof + 260) && !best; y += 14) {
           for (var x = w - size; x >= w * 0.4; x -= 14) {
@@ -287,13 +300,14 @@
       return dx * dx + dy * dy >= size * size;
     });
   }
-  function watch(boxes, again, slides) {
+  function watch(boxes, again, slides, signal) {
     var queued = 0;
     function soon() { if (!queued) queued = requestAnimationFrame(function () { queued = 0; again(); }); }
     if ('ResizeObserver' in window) { var ro = new ResizeObserver(soon); boxes.forEach(function (b) { if (b) ro.observe(b); }); }
-    addEventListener('resize', soon, { passive: true });
+    if (signal) signal.addEventListener('abort', function () { if (ro) ro.disconnect(); });
+    addEventListener('resize', soon, { passive: true, signal: signal });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
-    if (slides) slides.addEventListener('transitionend', function (e) { if (e.target.matches('.reveal')) soon(); }); /* Words that slid in have found their place. */
+    if (slides) slides.addEventListener('transitionend', function (e) { if (e.target.matches('.reveal')) soon(); }, { signal: signal });
   }
 
   /* Text is never hidden while waiting. */
@@ -339,13 +353,11 @@
     if (card) card.classList.remove('vg-lean');
   });
 
-  /* One life for all that moves (D62). One heartbeat draws the scenes in this order. They share the clock, the hand and the sleep, and each may say that it hides what is behind it.
-     Tired: a device too slow for the sky. Then everything rests. */
+  /* D62. All scenes share the clock, input, draw order and stop signal. */
   var ROOMS = 0, CAVE = 1, SKY = 2, ROSARY = 3, CANDLES = 4, EDGE = 5;
   var life = { usual: 17, clock: 0, moved: 0, until: 0, scrolled: 0, top: 0, kept: 0, held: false, tired: false, x: 0, y: 0, at: -9e9, px: 0, py: 0, hides: [] };
   var scenes = [], turns = [], turn = 0, last = 0, beat = 0;
-  /* A scene brings what it does to wake, to rest, with less motion, and to leave for good. */
-  function enter(who, scene) { scenes[who] = scene; quit.push(scene.leave); }
+  function enter(who, scene) { scenes[who] = scene; quit[who] = scene.leave; }
   function tell(what, e) { scenes.forEach(function (scene) { if (scene[what]) scene[what](e); }); }
   function next(who, draw) {
     turns[who] = draw;
@@ -362,8 +374,8 @@
   function heartbeat(now) {
     var due = turns;
     turn = 0; turns = [];
+    if (calm.matches) return tell('calm');
     if (away = covered()) return tell('rest');
-    if (calm.matches) return tell('calm'); /* A browser may drop the change event while the page scrolls. */
     life.clock += Math.min(0.05, (life.gap = now - last) / 1000) * breath(now);
     last = now;
     due.forEach(function (draw, who) { if (who === life.solo || !due[life.solo]) draw(now); else next(who, draw); });
@@ -378,8 +390,7 @@
     beat = now;
     return false;
   }
-  /* Told how long the pictures take, it says how long when that is too much, and -1 when a smaller picture was no help: then it is the pace of the browser,
-     and the fine picture comes back (D110). */
+  /* D110. Return -1 to restore detail when fewer pixels did not help. */
   function strain() {
     var sum = 0, n = 0, before = 0;
     return function (gap) {
@@ -395,8 +406,9 @@
   /* For a while everything is shown at the full rate. */
   function stay(more) { life.moved = Math.max(life.moved, performance.now() + more); }
   function wake(e) {
+    if (calm.matches) return;
     var rests = away;
-    if (away = covered()) return rests || tell('rest'); /* A hand on the menu wakes nothing. */
+    if (away = covered()) return rests || tell('rest');
     life.until = performance.now() + 45000;
     tell('wake', e);
   }
@@ -412,11 +424,22 @@
   function live() {
     ['scroll', 'pointermove', 'pointerdown', 'touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(function (name) { addEventListener(name, stir, { passive: true }); });
     document.addEventListener('visibilitychange', wake);
-    new MutationObserver(function () { /* The menu, or a scene for which the light at the edge makes way. */
+    new MutationObserver(function () {
       if (covered() === away) return void (away || !scenes[EDGE] || scenes[EDGE].wake());
       wake({ type: 'visibilitychange' });
     }).observe(root, { attributes: true, attributeFilter: ['class'] });
-    if (calm.addEventListener) calm.addEventListener('change', function () { if (calm.matches) tell('calm'); });
+    if (calm.addEventListener) calm.addEventListener('change', function () {
+      if (gone) return;
+      lifeId++;
+      if (calm.matches) return tell('calm');
+      note();
+      var hero = document.querySelector('.home-hero-v2');
+      waxed = false;
+      births = beadsReady ? 1 : 2;
+      if (hero && window.WebGL2RenderingContext) heavens(hero);
+      trail();
+      wake({ type: 'visibilitychange' });
+    });
   }
 
   /* One list of the pages and of the words on the open sky, for all scenes. In pixels of the page without any movement. */
@@ -441,7 +464,7 @@
     });
     land.words = [];
     document.querySelectorAll('.cinematic-content,.follow-us,.sc-latest-episode-credit').forEach(function (e) { land.words = land.words.concat(taken(root, e)); });
-    for (var n = scenes.length; n--;) if (scenes[n] && scenes[n].survey) scenes[n].survey(); /* From the grotto up: the doves have to know where the dusk begins. */
+    for (var n = scenes.length; n--;) if (scenes[n] && scenes[n].survey) scenes[n].survey();
   }
 
   /* Rooms of free sky above a page. They open and close only where nobody sees it: below the window, or above it while the page lies still (D65). */
@@ -505,8 +528,8 @@
     });
   }
 
-  /* The same place in another layout: the middle of the window is as far through the same page, or through the same room between two. The end stays the end.
-     scene: only rooms count, because the browser has found the words by itself. */
+  /* Preserve the midpoint within a section or gap and keep the end anchored.
+     For scenes the browser already anchors the words. */
   function again(was) {
     var now = edges(), old = was.edges, last = old.length - 1, middle = was.y + was.high / 2, n = old.findIndex(function (v) { return v > middle; });
     if (was.y < 2 || String(now) === String(old)) return was.y;
@@ -515,8 +538,7 @@
     if (was.scene && (n % 2 || !pages()[n / 2].style.getPropertyValue('--vg-room'))) return life.top;
     return now[n - 1] + (middle - old[n - 1]) / (old[n] - old[n - 1]) * (now[n] - now[n - 1]) - innerHeight / 2;
   }
-  /* A turned phone, or a window of another size. In a room the browser has no words to hold on to. Open rooms take their new size at once. Until somebody moves the page,
-     its place is the one before the first turn. Some phones go to their own place once more afterwards. */
+  /* Across successive resizes, remember the original spot until the reader moves. */
   var spot = null;
   function turned() {
     var own = scrollY;
@@ -555,31 +577,40 @@
   }
 
   /* After the sky and the rosary the cave is prepared in free moments, then the candles, before anyone scrolls: he may jump to the end. */
-  var births = 2, waxed = false;
+  var births = 2, waxed = false, beadsReady = false, lifeId = 0;
+  /* A deferred start belongs to the sky that asked for it. */
+  function current(start) {
+    var id = lifeId;
+    return function (ok) { if (id === lifeId) start(ok); };
+  }
   function born() {
     if (--births) return;
-    free(cave);
+    free(current(cave));
     enter(ROOMS, { wake: function () { if (rooms.length) next(ROOMS, settle); }, leave: function () { rooms = []; } });
-    setTimeout(follow, 2600);
+    setTimeout(current(follow), 2600);
   }
   /* The cave is there, or cannot come. */
   function follow() {
-    if (!waxed) free(candles);
+    if (!waxed) free(current(candles));
     waxed = true;
   }
 
   /* The living sky. Each gap between two sections is a pass between two towers of cloud. Where it cannot run, the painted sky stays. */
   function heavens(hero) {
+    var events = new AbortController();
     var canvas = make('vg-sky'), sky = null, going = false, last = 0, risen = false, W = 0, H = 0, left = false;
     var bar = document.querySelector('.topbar'), tap = null, press = null, gaps = [], full = [], closed = [], place = 0, ahead = 0, places = [], beside, head = 0, low = 0, base = 0;
     function pause() { rest(SKY); going = false; last = 0; }
     function leave() {
+      if (left) return;
       left = true;
+      events.abort();
+      delete scenes[SKY];
       pause();
       var old = sky;
       sky = null;
       canvas.remove();
-      root.setAttribute('data-vg-still', ''); /* The photograph of the monastery stands in for the clouds. */
+      root.setAttribute('data-vg-still', '');
       if (births > 0 || ground) unearth();
       if (births > 0) vacate();
       if (old) old.destroy();
@@ -669,21 +700,21 @@
     }
     function wake() { if (sky && !life.tired && !going) going = next(SKY, tick); }
     function listen() {
-      addEventListener('resize', function () { if (sky) { size(); survey(); still(); stir({}); } }, { passive: true });
-      watch([hero, hero.parentNode, document.querySelector('.footer')], survey, hero.parentNode);
+      addEventListener('resize', function () { if (sky) { size(); survey(); still(); stir({}); } }, { passive: true, signal: events.signal });
+      watch([hero, hero.parentNode, document.querySelector('.footer')], survey, hero.parentNode, events.signal);
       /* A short touch on the open sky puts a candle out or lights it, or sends light through the clouds. */
       function touched(e) { return life.find && /^(HTML|BODY|MAIN)$/.test(e.target.tagName) && life.find(e.pageX, e.pageY); }
-      addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') root.classList.toggle('vg-near', !!touched(e)); }, { passive: true });
-      addEventListener('pointerdown', function (e) { press = e.isPrimary && e.target.matches('html,body,main,.home-hero-v2,.home-hero-v2>*') && e; }, { passive: true });
+      addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') root.classList.toggle('vg-near', !!touched(e)); }, { passive: true, signal: events.signal });
+      addEventListener('pointerdown', function (e) { press = e.isPrimary && e.target.matches('html,body,main,.home-hero-v2,.home-hero-v2>*') && e; }, { passive: true, signal: events.signal });
       addEventListener('pointerup', function (e) {
         if (!press || e.timeStamp - press.timeStamp > 500 || Math.hypot(e.clientX - press.clientX, e.clientY - press.clientY) > 12) return;
         var it = touched(e);
         stir(e);
         if (it) life.use(it); else tap = { x: e.clientX, y: e.clientY, time: performance.now() };
-      }, { passive: true });
+      }, { passive: true, signal: events.signal });
     }
     function rise() {
-      if (calm.matches) leave(); /* Asking takes the change event away. */
+      if (calm.matches) leave();
       if (left) return;
       withEngine(function (ok) {
         if (left) return;
@@ -700,6 +731,7 @@
               if (window.scVigil3D.quick && !glass() && why && why.getBoundingClientRect().top > innerHeight * 1.3) { room([why], ROOM, true); cover(); lay(); }
               if (!done) return void requestAnimationFrame(compile);
               sky = made;
+              root.removeAttribute('data-vg-still');
               document.body.insertBefore(canvas, document.body.firstChild);
               size();
               survey();
@@ -713,7 +745,7 @@
         } catch (e) { leave(); }
       });
     }
-    setTimeout(rise, 24); /* One beat after the rosary starts, so no task crosses 50 ms. */
+    setTimeout(rise, 24);
   }
 
   /* A round point of light, drawn once. */
@@ -841,13 +873,13 @@
   /* Wax, stone and flames beside the pages, from the first section down. */
   function candles() {
     function none() { if (!scenes[CANDLES]) vacate(); }
-    if (gone || life.tired || calm.matches || !document.querySelector('.vg-sky')) return none(); /* Only where the sky lives: the graphics card has shown that it can. */
-    load('vigil-candles', function (ok) {
+    if (gone || life.tired || calm.matches || !document.querySelector('.vg-sky')) return none();
+    load('vigil-candles', current(function (ok) {
       try {
         if (ok && !gone && !calm.matches) window.scVigilCandles.start({ who: CANDLES, life: life, land: land, add: add, enter: enter, next: next, rest: rest, breath: breath, spare: spare, room: room, strain: strain });
       } catch (e) { /* The page is complete without them. */ }
       none();
-    });
+    }));
   }
 
   /* One decade at the page edge: a bead is lit for each tenth of the page. */
@@ -868,13 +900,14 @@
 
   /* A golden light glides down the free margin with the scrolling and shakes gold dust loose. It leads down to the cave. There the flames take over (D45, D66). */
   function trail() {
-    var canvas = make('vg-trail'), ctx = canvas.getContext && canvas.getContext('2d');
+    var events = new AbortController(), canvas = make('vg-trail'), ctx = canvas.getContext && canvas.getContext('2d');
     if (!ctx) return;
     document.body.appendChild(canvas);
     var bar = document.querySelector('.topbar'), line = document.querySelector('.vg-cord'), track = null, W = 0, H = 0, X = 0, big = 0, y = -1, going = false, last = 0, shine = 0, from = scrollY - life.kept, dust = [], over = false, grain = sprite(32, [[0, 'rgba(255,247,227,1)'], [0.32, 'rgba(211,178,110,.95)'], [0.6, 'rgba(211,178,110,.45)'], [1, 'rgba(211,178,110,0)']]);
     function pause() { rest(EDGE); going = false; last = 0; }
     function leave() {
       over = true;
+      events.abort();
       pause();
       root.classList.remove('vg-earth');
       canvas.remove();
@@ -941,11 +974,11 @@
       if (over) return;
       var H = innerHeight, earth = life.wax && scrollY > life.wax || (life.cave || ground) && meet.getBoundingClientRect().bottom < H * 0.75 && snow.getBoundingClientRect().top > 0;
       root.classList.toggle('vg-earth', !!earth);
-      if ((dust.length || e && e.type === 'scroll' && !earth) && !going && canvas.clientWidth) going = next(EDGE, tick); /* Dust that was stopped falls on. */
+      if ((dust.length || e && e.type === 'scroll' && !earth) && !going && canvas.clientWidth) going = next(EDGE, tick);
     }
     size();
     draw();
-    watch([canvas], function () { if (!over) { size(); if (W) draw(); } });
+    watch([canvas], function () { if (!over) { size(); if (W) draw(); } }, null, events.signal);
   }
 
   function rosary(hero) {
@@ -1072,7 +1105,7 @@
       var l = narrow ? 0 : Math.max(0, cx - R * 2.4), w = (narrow ? W : Math.min(W, cx + R * 2.4)) - l;
       var h = Math.min(H, narrow ? Math.max(topWord + 20, sun + R * 2.38) : cy + R * 2.5);
       [['left', l], ['width', w], ['height', h]].forEach(function (v) { stage.style[v[0]] = v[1] + 'px'; });
-      /* The part a hand can hold, never over words or the header. */
+      /* Never over the header or words. */
       if (hold) {
         hold.classList.toggle('vg-tall', !narrow);
         hold.classList.toggle('vg-arch', narrow);
@@ -1256,7 +1289,7 @@
     }
 
     function stop() { rest(ROSARY); frame = false; last = 0; }
-    function finish() { if (!ready) return; stop(); age = OPENING; energy = until = pulsePower = 0; if (shown) draw(); }
+    function finish() { if (!ready || calm.matches && age === OPENING && !energy && !until) return; stop(); age = OPENING; energy = until = pulsePower = 0; if (shown) draw(); }
     /* On computers it turns a little to the words. */
     function home() { return narrow ? 0 : aim; }
     /* Clock time decides when light rests, however slowly frames arrive. */
@@ -1291,13 +1324,13 @@
     var seen = new IntersectionObserver(function (e) {
       visible = e[e.length - 1].isIntersecting;
       if (!visible) finish(); else if (deep) wake(true);
-    }, { rootMargin: '-11% 0% 0%' }); /* Behind the menu bar it is out of sight too. */
+    }, { rootMargin: '-11% 0% 0%' });
     size();
     yaw = -0.82 * crest.dir; aim = 0.24;
     seen.observe(hero);
-    draw(); /* Everything has been made once before the canvas joins the page. */
+    draw();
     hero.insertBefore(canvas, hero.querySelector('.cinematic-content'));
-    function begin() { if (gone) return; ready = true; setTimeout(function () { var end = until; if (age < OPENING) { finish(); until = end; if (deep) wake(); } }, OPENING * 1000); if (calm.matches || life.tired) { yaw = home(); finish(); } else wake(deep); born(); }
+    function begin() { if (gone) return; ready = true; setTimeout(function () { var end = until; if (age < OPENING) { finish(); until = end; if (deep) wake(); } }, OPENING * 1000); if (calm.matches || life.tired) { yaw = home(); finish(); } else wake(deep); beadsReady = true; born(); }
     ctx.clearRect(0, 0, W, H);
     if (shown && window.WebGL2RenderingContext) deepen(begin);
     else begin();

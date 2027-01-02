@@ -51,7 +51,8 @@ class PrayerMirrorTests(unittest.TestCase):
         self.assertEqual(Shape(en).nodes, Shape(ar_parity).nodes)
         self.assertEqual(Shape(en).images, Shape(ar_parity).images)
         # The English master should not drift outside its keyed source.
-        original = (ROOT / 'saint-charbel-prayers.html').read_text()
+        from i18n.ways import strip as without_ways  # The door to the angels is the last step of every language.
+        original = without_ways((ROOT / 'saint-charbel-prayers.html').read_text())
         # The published English master alone has P0's managed crawlable
         # footer-locale bar. The shared prayer body must still match Arabic.
         self.assertEqual(len(BeautifulSoup(original,'html.parser').select('nav.footer-locales')),1)

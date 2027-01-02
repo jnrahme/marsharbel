@@ -25,7 +25,8 @@ from i18n.catalog import read_json
 
 class ChapletMirrorTests(unittest.TestCase):
     def test_final_render_matches_master_shape(self):
-        en=BeautifulSoup((ROOT/'saint-charbel-chaplet.html').read_text(),'html.parser')
+        from i18n.ways import strip as without_ways  # The way back to the mountain is the last step of every language.
+        en=BeautifulSoup(without_ways((ROOT/'saint-charbel-chaplet.html').read_text()),'html.parser')
         rendered=render_chaplet(ROOT)[ROOT/'ar/saint-charbel-chaplet.html'];ar=BeautifulSoup(rendered,'html.parser')
         self.assertEqual(fc(ensure_runtime_labels(mark_nav(travel_frame(tour_nav(rendered,ROOT,'ar'),ROOT,'ar','/ar/saint-charbel-chaplet',read_json(ROOT/'locales/registry.json')),'ar'),ROOT,'ar',read_json(ROOT/'locales/registry.json'))),_sf((ROOT/'ar/saint-charbel-chaplet.html').read_text()))
         self.assertEqual(len(en.select('main > section')),8)

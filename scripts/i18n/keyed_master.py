@@ -79,6 +79,12 @@ def apply_keyed_master(root, family, lang, catalog=None):
     from i18n.taratil_section import strip as _tar_strip  # EN-only taratil section: pins stay on the pre-section bytes
     original = _tar_strip(contract['master'], original)
     current = _tar_strip(contract['master'], current)
+    from i18n.angel_library_section import strip as _angel_strip  # the angel prayers in the English library: the Arabic one waits for a native reader
+    original = _angel_strip(contract['master'], original)
+    current = _angel_strip(contract['master'], current)
+    from i18n.prayer_valley_section import strip as library_before_valley
+    original = library_before_valley(root, contract['master'], original)
+    current = library_before_valley(root, contract['master'], current)
     if family == 'movie-master' and contract['master'] == 'saint-charbel-movie.html':
         from i18n.christmas_movie_continuation import preimage as movie_preimage
         original, current = movie_preimage(root, original, current)
@@ -108,6 +114,11 @@ def apply_keyed_master(root, family, lang, catalog=None):
         raw = pinned
     elif digest(disk).hexdigest() == contract['masterSha256']:
         raw = disk
+    elif family == 'news-master':
+        from i18n.news_months import before_split
+        if digest(before_split(root, pinned)).hexdigest() != contract['masterSha256']:
+            raise ValueError('news-master master changed: update bindings and reviewed locale catalogs')
+        raw = pinned
     else:
         raise ValueError(f'{family} master changed: update bindings and reviewed locale catalogs')
     english = read_json(root / f'locales/en/{family}-copy.json')
@@ -123,6 +134,9 @@ def apply_keyed_master(root, family, lang, catalog=None):
     soup = BeautifulSoup(raw, 'html.parser')
     pending=[]
     values = {b['key']: resolve_binding_value(root, family, lang, b, copy) for b in contract['bindings']}
+    if family == 'home':
+        from i18n.film_card_recheck import KEY, render
+        values[KEY] = render(root, copy)
     for binding in contract['bindings']:
         nodes=soup.select(binding['selector'])
         if len(nodes)!=1:raise ValueError(f'{family}: ambiguous binding {binding["key"]}')
@@ -155,4 +169,7 @@ def apply_keyed_master(root, family, lang, catalog=None):
             # source's word-separating space ("page." becomes "." in some locales).
             if leading and value[0] in '.,;:!?)\u00bb\u201d\u061b\u060c\u061f':leading=''
             text.replace_with(leading+value+old[len(old.rstrip()):])
+    if family == 'news-master':
+        from i18n.news_months import localize
+        localize(root, lang, soup)
     return raw,soup,copy

@@ -116,6 +116,17 @@ def render_home(root, registry, lang, catalog=None):
         raise ValueError(f'Home {lang}: the two links to a prayer for someone in need changed')
     for a in need:
         a['href'] = prayer_need_link(lang) or a['href']
+    # The library is the one of the reader's own language. The page of the angels follows its twins below. While it is only in English, so is its name.
+    from i18n import ways
+    names = ways.words(root, lang)
+    doors = soup.select('.home-ways > .way-door')
+    if [door['href'] for door in doors] != [ways.LIBRARY, ways.ANGELS]:
+        raise ValueError(f'Home {lang}: the doors under the opening changed')
+    for link in soup.select(f'main .way-door[href="{ways.LIBRARY}"], footer a[href="{ways.LIBRARY}"]'):
+        link['href'] = names['to-library']
+    if names['angels in English']:
+        for name in (doors[1].h2, soup.select_one(f'footer a[href="{ways.ANGELS}"] > span')):
+            name['lang'], name['dir'] = 'en', 'ltr'
     for a in soup.select('a[href]'):
         if a.has_attr('hreflang'): continue
         parts = urlsplit(a['href'])

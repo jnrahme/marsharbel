@@ -44,5 +44,108 @@
     "prayer": "Jésus, doux de cœur, apprends-moi à écouter sans me justifier. Accorde-moi la grâce de faire le premier pas pour demander pardon.",
     "reflection": "Pense à une conversation à reprendre.",
     "alt": "Jésus montrant son Sacré-Cœur"
+  },
+  "edition": "Glaire et Vigouroux, 1905",
+  "feast": "Lecture pour la fête maronite · Éparchie Saint-Maron de Brooklyn, 2027",
+  "commonMartyrs": "Commun romain des martyrs · Lectionnaire 718, 5",
+  "litany": "Réponse des litanies tirée du Rituel de l’initiation chrétienne des adultes. Nom ajouté selon la rubrique.",
+  "litanyUrl": "https://liturgie.catholique.fr/wp-content/uploads/sites/11/2020/05/EXTRAIT-RICA.pdf#page=2",
+  "readings": {
+    "mt4v20": {
+      "reference": "Matthieu 4, 20",
+      "verse": "Et eux aussitôt, quittant leurs filets, le suivirent."
+    },
+    "mt5v14": {
+      "reference": "Matthieu 5, 14",
+      "verse": "Vous êtes la lumière du monde. Une ville ne peut être cachée, quand elle est située sur une montagne."
+    },
+    "mt20v16": {
+      "reference": "Matthieu 20, 16",
+      "verse": "Ainsi les derniers seront les premiers, et les premiers seront les derniers ; car beaucoup sont appelés, mais peu sont élus."
+    },
+    "mt25v13": {
+      "reference": "Matthieu 25, 13",
+      "verse": "Veillez donc, parce que vous ne savez ni le jour ni l’heure."
+    },
+    "lk5v11": {
+      "reference": "Luc 5, 11",
+      "verse": "Et, les barques ramenées à terre, ils laissèrent tout, et le suivirent."
+    },
+    "lk10v42": {
+      "reference": "Luc 10, 42",
+      "verse": "Or une seule chose est nécessaire. Marie a choisi la meilleure part, qui ne lui sera pas ôtée."
+    },
+    "lk12v7": {
+      "reference": "Luc 12, 7",
+      "verse": "Les cheveux mêmes de votre tête sont tous comptés. Ne craignez donc point, vous valez plus que beaucoup de passereaux."
+    },
+    "jn12v26": {
+      "reference": "Jean 12, 26",
+      "verse": "Si quelqu’un me sert, qu’il me suive, et où je suis, là sera aussi mon serviteur. Si quelqu’un me sert, mon Père l’honorera."
+    },
+    "phil1v21": {
+      "reference": "Philippiens 1, 21",
+      "verse": "Car pour moi, vivre c’est le Christ, et mourir un gain."
+    }
+  },
+  "maroun": {
+    "name": "Saint Maroun",
+    "alt": "Maroun près d’une tente sur la colline",
+    "invocation": "Saint Maroun, priez pour nous."
+  },
+  "hardini": {
+    "name": "Saint Nimatullah al-Hardini",
+    "alt": "Le père Nimatullah à son bureau",
+    "invocation": "Saint Nimatullah al-Hardini, priez pour nous."
+  },
+  "rafqa": {
+    "name": "Sainte Rafqa",
+    "alt": "Rafqa aide un enfant à étudier",
+    "invocation": "Sainte Rafqa, priez pour nous."
+  },
+  "nehme": {
+    "name": "Bienheureux Estephan Nehme",
+    "alt": "Frère Estephan porte une houe près du mur du jardin",
+    "invocation": "Bienheureux Estephan Nehme, priez pour nous."
+  },
+  "massabki": {
+    "name": "Les saints frères Massabki",
+    "alt": "Les trois frères Massabki à Damas",
+    "invocation": "Saints François, Abdel-Mooti et Raphaël Massabki, priez pour nous."
+  },
+  "marina": {
+    "name": "Sainte Marina de la Qadisha",
+    "alt": "Marina en habit monastique porte un enfant",
+    "invocation": "Sainte Marina de la Qadisha, priez pour nous."
+  },
+  "yaacoub": {
+    "name": "Bienheureux Abouna Yaacoub",
+    "alt": "Une bougie allumée au pied d’une croix en bois",
+    "invocation": "Bienheureux Abouna Yaacoub, priez pour nous."
+  },
+  "douaihy": {
+    "name": "Bienheureux patriarche Estephan Douaihy",
+    "alt": "Un chemin de pierre menant à un monastère dans la Qadisha",
+    "invocation": "Bienheureux patriarche Estephan Douaihy, priez pour nous."
+  },
+  "melki": {
+    "name": "Bienheureux Léonard Melki",
+    "alt": "Un monastère dans la neige, la nuit",
+    "invocation": "Bienheureux Léonard Melki, priez pour nous."
+  },
+  "saleh": {
+    "name": "Bienheureux Thomas Saleh",
+    "alt": "Le portail en pierre d’une chapelle",
+    "invocation": "Bienheureux Thomas Saleh, priez pour nous."
+  },
+  "hoayek": {
+    "name": "Bienheureux patriarche Élias Hoayek",
+    "alt": "Un village dans les montagnes du Liban",
+    "invocation": "Bienheureux patriarche Élias Hoayek, priez pour nous."
+  },
+  "johnmaroun": {
+    "name": "Saint Jean Maroun",
+    "alt": "Un monastère sur une colline au crépuscule",
+    "invocation": "Saint Jean Maroun, priez pour nous."
   }
 }

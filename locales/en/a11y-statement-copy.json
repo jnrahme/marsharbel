@@ -1,12 +1,11 @@
 {
   "copy": {
-    "hero.intro": "Everyone should be able to read, pray, and listen on this site, including people who use screen readers, keyboards, voice control, magnification, or reduced motion. This page says what we aim for, what we have done, and where we fall short. Last updated December 27, 2026.",
+    "hero.intro": "Everyone should be able to read, pray, and listen on this site, including people who use screen readers, keyboards, voice control, magnification, or reduced motion. This page says what we aim for, what we have done, and where we fall short. Last updated December 30, 2026.",
     "done.size": "On the pages we tested, content fits a 320 pixel wide screen without sideways scrolling, and stays readable with letters twice as large or with larger text spacing.",
-    "done.motion": "If your device asks for reduced motion, the moving scenes on the homepage and in the store stand still, and we turn off animations.",
+    "done.motion": "On pages with moving scenes, use the round button beside Menu. The button is not yet available in Arabic or German. The two bars stop the movement and the triangle starts it again. Your browser remembers your choice if it allows storage. If your device asks for reduced motion, the scenes stay still and the button is hidden.",
     "done.automatic": "Before every release, an automatic check for WCAG 2.2 AA runs on about 50 pages, in phone and computer size.",
     "limits.captions": "The recording of Saint Charbel’s voice has no timed captions yet. Its page has a transcript in Arabic and English.",
-    "limits.motion": "The homepage and the store show moving scenes, and there is no button yet that stops them. The reduced motion setting of your device does.",
-    "footer.text": "Accessibility statement for marsharbel.com. Last updated December 27, 2026."
+    "footer.text": "Accessibility statement for marsharbel.com. Last updated December 30, 2026."
   },
   "values": {
     "accessibility.html": {
@@ -79,13 +78,12 @@
       "If something on this site is hard to use, please write to": 1,
       "jnrahme@gmail.com": 1,
       ". Tell us the page, what you were trying to do, and the device or assistive tool you use. We will look at every report and fix what we can.": 1,
-      "Everyone should be able to read, pray, and listen on this site, including people who use screen readers, keyboards, voice control, magnification, or reduced motion. This page says what we aim for, what we have done, and where we fall short. Last updated December 27, 2026.": 1,
+      "Everyone should be able to read, pray, and listen on this site, including people who use screen readers, keyboards, voice control, magnification, or reduced motion. This page says what we aim for, what we have done, and where we fall short. Last updated December 30, 2026.": 1,
       "On the pages we tested, content fits a 320 pixel wide screen without sideways scrolling, and stays readable with letters twice as large or with larger text spacing.": 1,
-      "If your device asks for reduced motion, the moving scenes on the homepage and in the store stand still, and we turn off animations.": 1,
+      "On pages with moving scenes, use the round button beside Menu. The button is not yet available in Arabic or German. The two bars stop the movement and the triangle starts it again. Your browser remembers your choice if it allows storage. If your device asks for reduced motion, the scenes stay still and the button is hidden.": 1,
       "Before every release, an automatic check for WCAG 2.2 AA runs on about 50 pages, in phone and computer size.": 1,
       "The recording of Saint Charbel’s voice has no timed captions yet. Its page has a transcript in Arabic and English.": 1,
-      "The homepage and the store show moving scenes, and there is no button yet that stops them. The reduced motion setting of your device does.": 1,
-      "Accessibility statement for marsharbel.com. Last updated December 27, 2026.": 1
+      "Accessibility statement for marsharbel.com. Last updated December 30, 2026.": 1
     },
     "translate.js": {
       "Accessibility": 1

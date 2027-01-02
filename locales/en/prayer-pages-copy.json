@@ -1,5 +1,46 @@
 {
-  "_note": "English copy for the nine saint prayer pages, exact per-page counts, freshness-checked. Starts empty; the C-0078 description PR adds the entries with the page edits. Also covers the Your Next Step sections on the Saint Charbel oil and healing devotional pages.",
+  "_note": "English copy for the nine saint prayer pages, exact per-page counts, freshness-checked. Starts empty; the C-0078 description PR adds the entries with the page edits. Also covers the Your Next Step sections on the Saint Charbel oil and healing devotional pages. The keys under copy hold the wording of the saint prayer pages that name a Catholic source for each prayer.",
+  "copy": {
+    "chrysostom.title": "Prayer of St. John Chrysostom | For Two or Three Gathered",
+    "chrysostom.intro": "Saint John Chrysostom, the “golden-mouthed” preacher of Antioch and Constantinople, left no single prayer that every historian can trace to his own pen. The prayer that carries his name is one the Church has said for well over a thousand years in the liturgy that bears it. This page gives it in an English text of the Ukrainian Catholic Church, with an honest note on what is and is not known of its origin.",
+    "chrysostom.about-the-text": "The words are those of the Divine Liturgy of Saint John Chrysostom as the Ukrainian Catholic Archeparchy of Philadelphia prints it in English. Only the sign of the cross and the note that the people answer Amen are left out. Nothing is added.",
+    "chrysostom.prayer-title": "You Have Given Us the Grace to Pray Together",
+    "chrysostom.prayer": "You have given us the grace to pray together in harmony and have promised to grant the requests of two or three who join their voices in Your name. Fulfill now for us, Your servants, these petitions for our benefit. Grant us in this present life the knowledge of Your truth, and in the age to come, bestow eternal life; For You are a good and loving God, and we give glory to You, Father, Son and Holy Spirit, now and for ever and ever. Amen.",
+    "chrysostom.how-to-pray": "Aloud with others if you can, a family at table or a group before it disperses. Pause on “these petitions for our benefit”: the prayer asks for what is good for us, and leaves it to God what that is.",
+    "chrysostom.source": "A short prayer of the Byzantine rite, said before the third antiphon of the Divine Liturgy of Saint John Chrysostom, here in the English text of the Ukrainian Catholic Archeparchy of Philadelphia. It carries the saint’s name by long tradition. That he wrote it himself is not proven.",
+    "chrysostom.fruit": "Confidence in prayer made together, with humility about the outcome. The prayer asks for the knowledge of God’s truth and for eternal life. It does not say that every request is granted as we word it.",
+    "chrysostom.together": "The prayer is written in the plural: “these petitions for our benefit.” It is made for two or three praying at once, and it is at its best that way.",
+    "chrysostom.condition": "“For our benefit” is the heart of the prayer. Ask for what you need, and leave the form of the answer to God.",
+    "chrysostom.faq-author": "Not that anyone can prove. The prayer carries his name because it belongs to the Divine Liturgy that bears his name.",
+    "chrysostom.faq-text-question": "Where does this English text come from?",
+    "chrysostom.faq-text": "From the Divine Liturgy of Saint John Chrysostom as the Ukrainian Catholic Archeparchy of Philadelphia publishes it in English. The prayer stands there before the third antiphon, and the people answer Amen.",
+    "chrysostom.faq-catholic": "Yes. Catholics of the Byzantine rite pray it in the Divine Liturgy of Saint John Chrysostom. This page uses a text published by one of their Churches, the Ukrainian Catholic Church.",
+    "chrysostom.faq-promise": "No. It recalls Christ’s promise to those who pray together in his name, and it asks that our petitions be fulfilled “for our benefit.” What is for our benefit is left to God.",
+    "chrysostom.source-pdf": "Ukrainian Catholic Archeparchy of Philadelphia, The Divine Liturgy of Saint John Chrysostom (PDF, page 2): the prayer before the third antiphon, the English text above",
+    "chrysostom.source-page": "Ukrainian Catholic Archeparchy of Philadelphia: its page on the Divine Liturgy of Saint John Chrysostom",
+    "massabki.about-the-texts": "The Creed is printed as the Compendium of the Catechism of the Catholic Church gives it in English. The psalm is Psalm 26 in the Vulgate numbering (Psalm 27 in modern Bibles), in the Douay-Rheims translation, which is in the public domain. Neither is recorded as a prayer of the brothers.",
+    "massabki.creed": "I believe in God the Father almighty, Creator of heaven and earth. And in Jesus Christ, His only Son, our Lord, Who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died, and was buried. He descended into hell; the third day He rose again from the dead; He ascended into heaven, and sits at the right hand of God the Father almighty, from thence He shall come to judge the living and the dead. I believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body and life everlasting. Amen.",
+    "massabki.creed-source": "The Apostles’ Creed in the English of the Compendium of the Catechism of the Catholic Church, on the website of the Holy See. It is offered here as a fitting profession of faith, not as a prayer of the Massabki brothers.",
+    "massabki.faq-creed": "The English text in the Compendium of the Catechism of the Catholic Church, on the website of the Holy See. The words said at Mass differ slightly.",
+    "massabki.source-creed": "Compendium of the Catechism of the Catholic Church, on the website of the Holy See: the Apostles’ Creed, the text above",
+    "augustine.intro": "Saint Augustine’s best-known prayers are not formulas written for others to recite. They are passages from his Confessions, a book addressed to God, in which he tells the story of his restless youth and his conversion. They have been prayed as prayers for sixteen centuries. This page gives two of them in English as the Holy See prints them: one in the Catechism of the Catholic Church, the other in an address of Pope Benedict XVI.",
+    "augustine.about-the-texts": "The first text stands in the Catechism of the Catholic Church, no. 30. The second was quoted by Pope Benedict XVI in his general audience of January 30, 2008. Each passage is whole, with nothing added.",
+    "augustine.restless": "You are great, O Lord, and greatly to be praised: great is your power and your wisdom is without measure. And man, so small a part of your creation, wants to praise you: this man, though clothed with mortality and bearing the evidence of sin and the proof that you withstand the proud. Despite everything, man, though but a small part of your creation, wants to praise you. You yourself encourage him to delight in your praise, for you have made us for yourself, and our heart is restless until it rests in you.",
+    "augustine.restless-source": "Confessions, Book I, chapter 1, the opening lines, written by Augustine as Bishop of Hippo around the years 397 to 400. The English is that of the Catechism of the Catholic Church, no. 30. Two slips of the web page are corrected: a small letter after a full stop, and a doubled “a.”",
+    "augustine.late-title": "\"Late Have I Loved You\"",
+    "augustine.late-1": "Late have I loved you, beauty so old and so new: late have I loved you. And see, you were within and I was in the external world and sought you there, and in my unlovely state I plunged into those lovely created things which you made. You were with me, and I was not with you. The lovely things kept me far from you, though if they did not have their existence in you, they had no existence at all.",
+    "augustine.late-2": "You called and cried aloud and shattered my deafness. You were radiant and resplendent, you put to flight my blindness. You were fragrant, and I drew in my breath and now pant after you. I tasted you, and I feel but hunger and thirst for you. You touched me, and I am set on fire to attain the peace which is yours.",
+    "augustine.late-how": "Take it one sentence at a time, and pause on “You were with me, and I was not with you.” It is a prayer of confession in the old sense: an honest account, addressed to God.",
+    "augustine.late-source": "Confessions, Book X, chapter 27, in the English of Pope Benedict XVI’s general audience of January 30, 2008. The Pope calls it one of the most beautiful and most famous prayers of the Confessions.",
+    "augustine.second-person": "Augustine speaks to God, not about Him. Say “you” aloud, the way he does.",
+    "augustine.pair": "“Our heart is restless” in the morning and “Late have I loved you” in the evening make a simple daily pattern.",
+    "augustine.faq-famous": "“You have made us for yourself, and our heart is restless until it rests in you,” from the first chapter of the Confessions.",
+    "augustine.faq-late": "Yes. It is from Book X of the Confessions, and it has been prayed on its own for centuries. Translators differ in single words.",
+    "augustine.faq-translation": "Both texts are taken from the website of the Holy See: the first from the Catechism of the Catholic Church, no. 30, the second from Pope Benedict XVI’s general audience of January 30, 2008.",
+    "augustine.source-catechism": "Catechism of the Catholic Church, no. 30, on the website of the Holy See: Confessions, Book I, chapter 1",
+    "augustine.source-audience": "Benedict XVI, general audience of January 30, 2008, on the website of the Holy See: Confessions, Book X, chapter 27",
+    "augustine.life-conversion": "In 383 he sailed for Rome, then Milan, where he held the imperial chair of rhetoric. There he began hearing Bishop Ambrose preach, and discovered that the Scriptures he had dismissed as crude could be read with depth. The crisis broke in August 386: in a Milan garden, in tears, he heard a child singing “tolle, lege” - take and read - opened Saint Paul's letters, and his eyes fell on the verse that ended his resistance: “put ye on the Lord Jesus Christ: and make not provision for the flesh in its concupiscences” (Romans 13:14, Douay-Rheims). He was baptized by Ambrose at the Easter Vigil of 387, his son Adeodatus beside him. Monica died that same year at Ostia, as they waited to sail home to Africa - content, her prayers answered."
+  },
   "values": {
     "daily-prayer.html": {
       "Saint Charbel's Christmas Week guide": 1
@@ -11,7 +52,12 @@
       "The traditional prayer to Saint Anthony of Padua: the Responsory 'Si quaeris miracula' in Latin and English, its history, and how to pray it.": 2
     },
     "massabki-brothers-prayer.html": {
-      "The Apostles' Creed and Psalm 26 in the Douay-Rheims: traditional prayers that fit the Massabki brothers, the Maronite martyrs of Damascus.": 2
+      "The Apostles' Creed and Psalm 26 in the Douay-Rheims: traditional prayers that fit the Massabki brothers, the Maronite martyrs of Damascus.": 2,
+      "The Creed is printed as the Compendium of the Catechism of the Catholic Church gives it in English. The psalm is Psalm 26 in the Vulgate numbering (Psalm 27 in modern Bibles), in the Douay-Rheims translation, which is in the public domain. Neither is recorded as a prayer of the brothers.": 1,
+      "I believe in God the Father almighty, Creator of heaven and earth. And in Jesus Christ, His only Son, our Lord, Who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died, and was buried. He descended into hell; the third day He rose again from the dead; He ascended into heaven, and sits at the right hand of God the Father almighty, from thence He shall come to judge the living and the dead. I believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body and life everlasting. Amen.": 1,
+      "The Apostles’ Creed in the English of the Compendium of the Catechism of the Catholic Church, on the website of the Holy See. It is offered here as a fitting profession of faith, not as a prayer of the Massabki brothers.": 1,
+      "The English text in the Compendium of the Catechism of the Catholic Church, on the website of the Holy See. The words said at Mass differ slightly.": 1,
+      "Compendium of the Catechism of the Catholic Church, on the website of the Holy See: the Apostles’ Creed, the text above": 1
     },
     "st-francis-of-assisi-prayer.html": {
       "The Canticle of the Sun by Saint Francis of Assisi, the one prayer he wrote himself: the full text, what it means, and how to pray it.": 2
@@ -26,10 +72,43 @@
       "Psalm 30 (31 in modern numbering) in the Douay-Rheims, a traditional prayer for Saint Marina of the Qadisha: the full text and why it fits her.": 2
     },
     "st-augustine-of-hippo-prayer.html": {
-      "Two prayers from Saint Augustine's Confessions: 'Our heart is restless' and 'Late have I loved you' - full texts, context, and how to pray them.": 2
+      "Two prayers from Saint Augustine's Confessions: 'Our heart is restless' and 'Late have I loved you' - full texts, context, and how to pray them.": 2,
+      "Saint Augustine’s best-known prayers are not formulas written for others to recite. They are passages from his Confessions, a book addressed to God, in which he tells the story of his restless youth and his conversion. They have been prayed as prayers for sixteen centuries. This page gives two of them in English as the Holy See prints them: one in the Catechism of the Catholic Church, the other in an address of Pope Benedict XVI.": 1,
+      "The first text stands in the Catechism of the Catholic Church, no. 30. The second was quoted by Pope Benedict XVI in his general audience of January 30, 2008. Each passage is whole, with nothing added.": 1,
+      "You are great, O Lord, and greatly to be praised: great is your power and your wisdom is without measure. And man, so small a part of your creation, wants to praise you: this man, though clothed with mortality and bearing the evidence of sin and the proof that you withstand the proud. Despite everything, man, though but a small part of your creation, wants to praise you. You yourself encourage him to delight in your praise, for you have made us for yourself, and our heart is restless until it rests in you.": 1,
+      "Confessions, Book I, chapter 1, the opening lines, written by Augustine as Bishop of Hippo around the years 397 to 400. The English is that of the Catechism of the Catholic Church, no. 30. Two slips of the web page are corrected: a small letter after a full stop, and a doubled “a.”": 1,
+      "\"Late Have I Loved You\"": 1,
+      "Late have I loved you, beauty so old and so new: late have I loved you. And see, you were within and I was in the external world and sought you there, and in my unlovely state I plunged into those lovely created things which you made. You were with me, and I was not with you. The lovely things kept me far from you, though if they did not have their existence in you, they had no existence at all.": 1,
+      "You called and cried aloud and shattered my deafness. You were radiant and resplendent, you put to flight my blindness. You were fragrant, and I drew in my breath and now pant after you. I tasted you, and I feel but hunger and thirst for you. You touched me, and I am set on fire to attain the peace which is yours.": 1,
+      "Take it one sentence at a time, and pause on “You were with me, and I was not with you.” It is a prayer of confession in the old sense: an honest account, addressed to God.": 1,
+      "Confessions, Book X, chapter 27, in the English of Pope Benedict XVI’s general audience of January 30, 2008. The Pope calls it one of the most beautiful and most famous prayers of the Confessions.": 1,
+      "Augustine speaks to God, not about Him. Say “you” aloud, the way he does.": 1,
+      "“Our heart is restless” in the morning and “Late have I loved you” in the evening make a simple daily pattern.": 1,
+      "“You have made us for yourself, and our heart is restless until it rests in you,” from the first chapter of the Confessions.": 1,
+      "Yes. It is from Book X of the Confessions, and it has been prayed on its own for centuries. Translators differ in single words.": 1,
+      "Both texts are taken from the website of the Holy See: the first from the Catechism of the Catholic Church, no. 30, the second from Pope Benedict XVI’s general audience of January 30, 2008.": 1,
+      "Catechism of the Catholic Church, no. 30, on the website of the Holy See: Confessions, Book I, chapter 1": 1,
+      "Benedict XVI, general audience of January 30, 2008, on the website of the Holy See: Confessions, Book X, chapter 27": 1
     },
     "st-john-chrysostom-prayer.html": {
-      "The Prayer of Saint Chrysostom: the short prayer for two or three gathered in Christ's name - full text from his liturgy and how to pray it.": 2
+      "The Prayer of Saint Chrysostom: the short prayer for two or three gathered in Christ's name - full text from his liturgy and how to pray it.": 2,
+      "Prayer of St. John Chrysostom | For Two or Three Gathered": 2,
+      "Saint John Chrysostom, the “golden-mouthed” preacher of Antioch and Constantinople, left no single prayer that every historian can trace to his own pen. The prayer that carries his name is one the Church has said for well over a thousand years in the liturgy that bears it. This page gives it in an English text of the Ukrainian Catholic Church, with an honest note on what is and is not known of its origin.": 1,
+      "The words are those of the Divine Liturgy of Saint John Chrysostom as the Ukrainian Catholic Archeparchy of Philadelphia prints it in English. Only the sign of the cross and the note that the people answer Amen are left out. Nothing is added.": 1,
+      "You Have Given Us the Grace to Pray Together": 1,
+      "You have given us the grace to pray together in harmony and have promised to grant the requests of two or three who join their voices in Your name. Fulfill now for us, Your servants, these petitions for our benefit. Grant us in this present life the knowledge of Your truth, and in the age to come, bestow eternal life; For You are a good and loving God, and we give glory to You, Father, Son and Holy Spirit, now and for ever and ever. Amen.": 1,
+      "Aloud with others if you can, a family at table or a group before it disperses. Pause on “these petitions for our benefit”: the prayer asks for what is good for us, and leaves it to God what that is.": 1,
+      "A short prayer of the Byzantine rite, said before the third antiphon of the Divine Liturgy of Saint John Chrysostom, here in the English text of the Ukrainian Catholic Archeparchy of Philadelphia. It carries the saint’s name by long tradition. That he wrote it himself is not proven.": 1,
+      "Confidence in prayer made together, with humility about the outcome. The prayer asks for the knowledge of God’s truth and for eternal life. It does not say that every request is granted as we word it.": 1,
+      "The prayer is written in the plural: “these petitions for our benefit.” It is made for two or three praying at once, and it is at its best that way.": 1,
+      "“For our benefit” is the heart of the prayer. Ask for what you need, and leave the form of the answer to God.": 1,
+      "Not that anyone can prove. The prayer carries his name because it belongs to the Divine Liturgy that bears his name.": 1,
+      "Where does this English text come from?": 1,
+      "From the Divine Liturgy of Saint John Chrysostom as the Ukrainian Catholic Archeparchy of Philadelphia publishes it in English. The prayer stands there before the third antiphon, and the people answer Amen.": 1,
+      "Yes. Catholics of the Byzantine rite pray it in the Divine Liturgy of Saint John Chrysostom. This page uses a text published by one of their Churches, the Ukrainian Catholic Church.": 1,
+      "No. It recalls Christ’s promise to those who pray together in his name, and it asks that our petitions be fulfilled “for our benefit.” What is for our benefit is left to God.": 1,
+      "Ukrainian Catholic Archeparchy of Philadelphia, The Divine Liturgy of Saint John Chrysostom (PDF, page 2): the prayer before the third antiphon, the English text above": 1,
+      "Ukrainian Catholic Archeparchy of Philadelphia: its page on the Divine Liturgy of Saint John Chrysostom": 1
     },
     "saint-charbel-oil.html": {
       "Your Next Step": 1,
@@ -72,6 +151,9 @@
       "EWTN Asia Pacific, 30 March 2026: welcome Mass on 1 March 2026 at Our Lady of the Assumption, Malate, with blessed oil distributed there": 1,
       "BusinessMirror, 4 April 2026: church visits scheduled from 25 March to 26 April 2026, and Cardinal Advincula at the Manila Cathedral on 25 March": 1,
       "Aleteia, 28 March 2026: the Philippines visit, and the report that the relic was to remain there": 1
+    },
+    "st-augustine-of-hippo.html": {
+      "In 383 he sailed for Rome, then Milan, where he held the imperial chair of rhetoric. There he began hearing Bishop Ambrose preach, and discovered that the Scriptures he had dismissed as crude could be read with depth. The crisis broke in August 386: in a Milan garden, in tears, he heard a child singing “tolle, lege” - take and read - opened Saint Paul's letters, and his eyes fell on the verse that ended his resistance: “put ye on the Lord Jesus Christ: and make not provision for the flesh in its concupiscences” (Romans 13:14, Douay-Rheims). He was baptized by Ambrose at the Easter Vigil of 387, his son Adeodatus beside him. Monica died that same year at Ostia, as they waited to sail home to Africa - content, her prayers answered.": 1
     }
   }
 }

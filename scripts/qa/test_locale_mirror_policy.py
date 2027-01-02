@@ -12,11 +12,18 @@ from i18n.page_repairs import sealed_english
 from i18n.seo_continuations import pinned_preimage
 from i18n.store_nav import strip as store_strip
 from test_static_language_fallback import StaticLanguageFallback, GeneratedNavNegatives, GeneratedLocaleNav  # noqa: E402,F401 - runs in this CI step too
+import test_catholic_sources  # noqa: E402
+from test_catholic_sources import ArabicPages, CatholicSources, SaintCards  # noqa: E402,F401 - runs in this CI step too
 
 class LocaleMirrorPolicy(unittest.TestCase):
     def setUp(self):
         self.registry=json.loads((ROOT/'locales/registry.json').read_text())
         self.policy=json.loads((ROOT/'config/locale-mirror-policy.json').read_text())
+
+    def test_every_test_of_the_sources_runs_in_this_step(self):
+        cases={name for name,value in vars(test_catholic_sources).items() if isinstance(value,type) and issubclass(value,unittest.TestCase)}
+        self.assertGreater(len(cases),2)
+        self.assertEqual(cases-set(globals()),set(),'name it in the import above')
 
     def test_registered_english_escape_for_non_equivalent_miracles_hub(self):
         from i18n.same_page_injection import with_english_sources, _english_source_cache
@@ -79,18 +86,101 @@ class LocaleMirrorPolicy(unittest.TestCase):
             from i18n.annaya_mass_dated import strip as _am_strip
             from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note is not a locale message
             from i18n.taratil_section import strip as _tar_strip  # EN-only taratil section is not a locale message
+            from i18n.angel_library_section import strip as _angel_strip  # the Arabic library waits for a native reader
             from i18n.home_order import PATH as _home, shared as _home_shared  # the homepage without its English-only parts
             from i18n.dec22_christmas_strip import strip as _dec22_strip
             from i18n.en_healing_snippet import strip as _healing_strip
-            master_bytes=_healing_strip(entry['master'],(ROOT/entry['master']).read_bytes())
+            from i18n.inline_signup import strip as _signup_strip  # EN-only signup block is not a locale message
+            from i18n.archive_links import restore as _archive_strip  # the two saint pages exist only in English
+            master_bytes=_angel_strip(entry['master'],_healing_strip(entry['master'],_signup_strip(entry['master'],(ROOT/entry['master']).read_bytes())))
+            from i18n.prayer_valley_section import strip as library_before_valley
+            master_bytes=library_before_valley(ROOT,entry['master'],master_bytes)
+            master_bytes=_archive_strip(entry['master'],master_bytes)
             if entry['master']==_home:master_bytes=_home_shared(master_bytes).encode()
             differences=check_pair(_dec22_strip(entry['master'],_tar_strip(entry['master'],_hws_strip(entry['master'],_am_strip(entry['master'],master_bytes)))).decode(),(ROOT/path).read_text(),entry['masterRoute'],entry['route'],normalizers,context)
             self.assertEqual(differences,[],f'{path}: divergence from {entry["master"]}')
 
+    def test_only_the_english_library_uses_each_mountain_message_once(self):
+        from collections import Counter
+        from tempfile import TemporaryDirectory
+        from check_i18n_policy import extract_html, prayer_valley_wording
+        library = 'prayer-library.html'
+        catalog = Path('locales/en/prayer-valley-copy.json')
+        source = Path('src/pages') / library
+        words = json.loads((ROOT / catalog).read_text())['copy']
+        verse = 'prayer-library.valley.verse-text'
+        words[verse] = f'"{words[verse]}"'
+        credited = prayer_valley_wording(ROOT, library)
+        self.assertEqual(credited, Counter(words.values()))
+        self.assertFalse(credited - extract_html((ROOT / library).read_text()))
+        self.assertFalse(prayer_valley_wording(ROOT, 'ar/' + library))
+        self.assertFalse(prayer_valley_wording(ROOT, 'prayers.html'))
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            for path in (catalog, source):
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / catalog).write_bytes((ROOT / catalog).read_bytes())
+            template = (ROOT / source).read_text()
+            token = '{{copy prayer-valley prayer-library.valley.plate-alt}}'
+            self.assertIn(token, template)
+            for wrong in ('', 'cave-healing', 'cave-unknown'):
+                (root / source).write_text(template.replace('cave-sick', wrong, 1))
+                with self.assertRaises(ValueError):
+                    prayer_valley_wording(root, library)
+            for replacement in ('', token * 2, token.replace('plate-alt', 'unknown')):
+                (root / source).write_text(template.replace(token, replacement))
+                with self.subTest(replacement=replacement), self.assertRaises(ValueError):
+                    prayer_valley_wording(root, library)
+
+    def test_prayer_library_waits_for_native_review_as_one_unit(self):
+        from i18n.angel_library_section import strip as angel_strip  # the angel prayers in the library wait as a unit of their own
+        from i18n.prayer_valley_section import PATH as library, strip
+        english = angel_strip(library, (ROOT / library).read_bytes())
+        original = strip(ROOT, library, english)
+        self.assertEqual(hashlib.sha256(original).hexdigest(),
+                         '7d254097441b64f766487589681e774fae5ca76238dec06775e7564785261f40')
+        # The Arabic page without the twelve entries that wait for a native reader (docs/arabic-library-sources.md).
+        # Read again on 2 January 2027: two entries got one hidden search word each, both published words (the page itself invites to type one of them).
+        from i18n.ways import strip as without_ways  # The menu and the door to the angels have published words only. Everything else waits.
+        self.assertEqual(hashlib.sha256(without_ways((ROOT / 'ar' / library).read_bytes())).hexdigest(),
+                         'c1f4e5c5a10f7e3e7c166f63754ea7f7514705444d7e62b8e16900d535d650be')
+        self.assertEqual(strip(ROOT, library, original), original)
+        self.assertEqual(strip(ROOT, 'other.html', english), english)
+        for needle in (b'prayer-valley-title', b'valley-first-tall', b'data-search="students"', b'prayer-well.js',
+                       b'pv-base', b'grid-row: 3;', b'prayer-library-print.css?v=20261230-11',
+                       b'prayer-scene.js', b'prayer-finder.js', b'1886.pdf', b'<span hidden>',
+                       b'id="p-healing"', b'drive from me the spirit', b'https://eeparchy.com/', b'Every prayer here comes from'):
+            self.assertIn(needle, english)
+            for replacement in (b'', needle * 2):
+                with self.subTest(needle=needle, replacement=replacement):
+                    with self.assertRaises(ValueError):
+                        strip(ROOT, library, english.replace(needle, replacement, 1))
+
+    def test_every_prayer_of_the_library_names_its_catholic_source(self):
+        # The owner's rule of 31 December 2026: every prayer and every Bible passage comes from a Catholic or Maronite source.
+        import re
+        from bs4 import BeautifulSoup
+        library = 'prayer-library.html'
+        words = json.loads((ROOT / 'locales/en/library-prayers-copy.json').read_text())['copy']
+        bound = re.findall(r'\{\{copy library-prayers ([\w.-]+)\}\}', (ROOT / 'src/pages' / library).read_text())
+        self.assertEqual(set(bound), set(words))
+        named = re.compile(r'Douay-Rheims|Catechism|Maronite Catholic Church|Eparchy of|Pope Benedict XVI|Pope Francis|EWTN|Diocese of')
+        led_on = {'p-feast-charbel', 'p-after-communion', 'p-before-confession'}  # They lead to a prayer that stands elsewhere with its source.
+        cards = BeautifulSoup((ROOT / library).read_text(), 'html.parser').select('.prayer-card')
+        self.assertGreater(len(cards), 20)
+        for card in cards:
+            source = [dt.find_next_sibling('dd').get_text() for dt in card.select('dt') if dt.get_text() == 'Source & tradition']
+            with self.subTest(prayer=card['id']):
+                self.assertEqual(len(source), 1)
+                if card['id'] not in led_on:
+                    self.assertRegex(source[0], named)
+
     def test_healing_english_snippet_preserves_reviewed_arabic_preimage(self):
         import hashlib
         from i18n.en_healing_snippet import EDITS, PATH, strip
-        raw = (ROOT / PATH).read_bytes()
+        from i18n.inline_signup import strip as signup_strip  # the pin is read without the EN signup block
+        from i18n.ways import strip as without_ways
+        raw = without_ways(signup_strip(PATH, (ROOT / PATH).read_bytes()))
         preimage = strip(PATH, raw)
         self.assertNotEqual(preimage, raw)
         self.assertEqual(hashlib.sha256(preimage).hexdigest(),

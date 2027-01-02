@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 import sys
 import unittest
+from urllib.parse import urlsplit
+from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -17,6 +19,8 @@ REGISTRY = json.loads((ROOT / 'locales/registry.json').read_text())
 LANGUAGES = [code for code in REGISTRY['locales'] if code != REGISTRY['defaultLocale']]
 PAGES = {path.relative_to(ROOT).as_posix(): path.read_text(encoding='utf-8') for code in LANGUAGES for path in sorted((ROOT / code).rglob('*.html'))}
 KEPT = re.compile(r'<(thai-word(?:-wide)?)>([^<]*)</\1>')
+VERSE = (r'(?:<p class="angel-verse">[\s\S]*?</p>(?:(?:</blockquote>)?\s*<p class="source-meta">[\s\S]*?</p>)?|<figcaption class="angel-glass"[^>]*>[\s\S]*?</figcaption>'
+         r'|<section class="angel-glass angel-prayer"[^>]*>\s*<h2>[\s\S]*?</h2>\s*<p>[\s\S]*?</p>)')
 
 
 def structured(page):
@@ -130,6 +134,24 @@ class EveryLanguage(unittest.TestCase):
                 sealed = repairs.restore(page, ROOT)
                 self.assertEqual(repairs.apply(ROOT, REGISTRY, sealed), page)
                 self.assertEqual(repairs.restore(page.encode(), ROOT), sealed.encode())
+
+
+class GalleryCredits(unittest.TestCase):
+    def test_sources_name_the_full_size_pictures_in_gallery_order(self):
+        for name in ('gallery.html', 'ar/gallery.html'):
+            with self.subTest(page=name):
+                raw = (ROOT / name).read_text(encoding='utf-8')
+                page = BeautifulSoup(raw, 'html.parser')
+                files = [Path(urlsplit(link['href']).path).name for link in page.select('main a.gallery-item')]
+                credits = [code.get_text(strip=True).strip('\u2066\u2068\u2069') for code in page.select('main li code')]
+                self.assertEqual(len(files), 9)
+                self.assertEqual(credits, files)
+                # The old filename belongs only in the earlier credit. A broad
+                # substitution would also undo the real portrait address.
+                sealed = BeautifulSoup(repairs.restore(raw, ROOT), 'html.parser')
+                self.assertEqual([a['href'] for a in page.select('a.gallery-item')],
+                                 [a['href'] for a in sealed.select('a.gallery-item')])
+                self.assertIn('user-link-3.jpg', sealed.select('main li code')[1].get_text())
 
 
 class EnglishPages(unittest.TestCase):
@@ -304,6 +326,7 @@ class ThaiWords(unittest.TestCase):
         self.pages = {name: page for name, page in PAGES.items() if name.startswith('th/')}
         listed = json.loads((ROOT / thai_lines.LIST).read_text(encoding='utf-8'))
         self.words = listed['words'] + listed['wide']
+        self.verses = self.words + listed['verses'] + listed['versesWide']  # In the large verses of the angel prayers, in the line with their source, in the card under their picture and in the last card.
 
     def test_listed_words_are_whole_in_every_heading(self):
         for name, page in self.pages.items():
@@ -311,6 +334,10 @@ class ThaiWords(unittest.TestCase):
                 rest = KEPT.sub('', heading)
                 self.assertFalse([word for word in self.words if word in rest], f'{name}: {heading[:200]}')
         self.assertGreater(sum(len(KEPT.findall(page)) for page in self.pages.values()), 100)
+        verses = re.findall(VERSE, self.pages['th/angel-prayers.html'])
+        self.assertEqual(len(verses), 10)
+        for verse in verses:
+            self.assertFalse([word for word in self.verses if word in KEPT.sub('', verse)], verse)
 
     def test_the_text_stays_letter_by_letter_as_it_is(self):
         # Invisible characters would travel along with a copied name, and a <wbr> puts a space into the name for screen readers.
@@ -318,10 +345,10 @@ class ThaiWords(unittest.TestCase):
             self.assertFalse(re.search('[\u200b\u2060\ufeff]', page), name)
             for heading in re.findall(r'<h[1-4]\b[^>]*>[\s\S]*?</h[1-4]>', page):
                 self.assertNotIn('<wbr', heading, name)
-            self.assertEqual(set(word for _, word in KEPT.findall(page)) - set(self.words), set(), name)
+            self.assertEqual(set(word for _, word in KEPT.findall(re.sub(VERSE, '', page))) - set(self.words), set(), name)
             self.assertEqual(page.count('<thai-word'), len(KEPT.findall(page)), name)
-            outside = KEPT.sub('', re.sub(r'<h[1-4]\b[^>]*>[\s\S]*?</h[1-4]>|(?<=</strong>)<span>[\s\S]*?</span>', '', page))
-            self.assertNotIn('thai-word', outside, f'{name}: only headings and the words under the years are marked')
+            outside = KEPT.sub('', re.sub(r'<h[1-4]\b[^>]*>[\s\S]*?</h[1-4]>|(?<=</strong>)<span>[\s\S]*?</span>|' + VERSE, '', page))
+            self.assertNotIn('thai-word', outside, f'{name}: only headings, large verses and the words under the years are marked')
 
     def test_the_look_and_the_search_know_the_element(self):
         for sheet in ('styles.css', 'home.css'):

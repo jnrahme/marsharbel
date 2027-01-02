@@ -4,7 +4,7 @@ Most translated pages and their catalogs are sealed by hashes. A word that is wr
 changed in the catalog. The build repairs the finished page instead, and restore() takes exactly these repairs
 off again before a seal is compared. Whatever is not recorded stays on the page and fails the seal.
 
-Seven kinds, always in this order:
+Eight kinds, always in this order:
   names  A name that is spelled wrong all over a language gets its right spelling: "names" in page_repairs.json.
   menu   A word of the menu that is still English, or wrong, becomes the word that the homepage of the language
          uses: locales/<language>/home-copy.json and common.json.
@@ -17,6 +17,7 @@ Seven kinds, always in this order:
          a colon. See thai_lines.py and french_lines.py.
   signs  A link that still opens an English page says so. See english_links.py. The homepages have theirs already.
   picture  A page without a picture gets one in its head. See page_pictures.py.
+  ways   The way to the library and to Praying with the Angels: in the menu, on the prayers, on the pages of prayers. See ways.py.
 
 A sealed English page is built from its source, which has the words of today already: {{copy page-repairs ...}} takes
 them from locales/en/page-repairs-copy.json, under <page>.<message>. Only restore() works on it: its sealed words stand
@@ -37,8 +38,8 @@ MODULE = 'scripts/i18n/page_repairs.py'
 RECORD = 'scripts/i18n/page_repairs.json'
 WORDS = 'locales/{}/page-repairs.json'
 ENGLISH = 'locales/en/page-repairs-copy.json'
-INPUTS = (MODULE, RECORD, ENGLISH, *(WORDS.format(lang) for lang in ('ar', 'es', 'fr', 'hi', 'pl', 'pt')), 'scripts/i18n/english_links.py',
-          'scripts/i18n/thai_lines.py', 'locales/th/keep-together.json', 'scripts/i18n/page_pictures.py', 'locales/guide-pictures.json', 'scripts/i18n/french_lines.py')  # Files that take part in every proof of a sealed page.
+INPUTS = (MODULE, RECORD, ENGLISH, *(WORDS.format(lang) for lang in ('ar', 'es', 'fr', 'hi', 'pl', 'pt', 'ru')), 'scripts/i18n/english_links.py',
+          'scripts/i18n/thai_lines.py', 'locales/th/keep-together.json', 'scripts/i18n/page_pictures.py', 'locales/guide-pictures.json', 'scripts/i18n/french_lines.py', 'scripts/i18n/ways.py')  # Files that take part in every proof of a sealed page.
 HEADER = re.compile(r'<header\b[\s\S]*?</header>')
 MAIN = re.compile(r'<main\b[\s\S]*?</main>')
 CANONICAL = re.compile(r'<link\b(?=[^>]*\brel="canonical")[^>]*\bhref="https://marsharbel\.com/([^"]*)"')
@@ -262,13 +263,20 @@ def pairs(root, name):
     old = record(root)['pages'].get(name, {}).get('words', {})
     if set(new) != set(old):
         raise ValueError(f'Page repairs: {name} has other names in {RECORD} than in its language: {sorted(set(new) ^ set(old))}')
-    return [(key, escape(old[key], quote=False), escape(new[key], quote=False)) for key in old]
+    def token(key, value):
+        text = escape(value, quote=False)
+        # A visible filename also occurs in the link to the full picture.
+        # Limit the repair and its inverse to the credit, never the URL.
+        return f'<code>{text}</code>' if key.startswith('code.') else text
+
+    return [(key, token(key, old[key]), token(key, new[key])) for key in old]
 
 
 def notes(root, name):
     """Links of the main part that lose the remark "in English", because they now open the reader's own page.
 
-    They hold markup and no new words.
+    They hold markup and no new words. A verse that waits for a native reader gives way to a comment in the same way:
+    docs/arabic-library-sources.md.
     """
     return [(f'note {i}', before, after) for i, (before, after) in enumerate(record(root)['pages'].get(name, {}).get('notes', []), 1)]
 
@@ -357,12 +365,13 @@ def public_form_markup(raw, name, *, restore=False):
 
 
 def apply(root, registry, text):
-    """One finished page with its repairs. English pages and pages without an address pass unchanged."""
-    from i18n import english_links, french_lines, page_pictures, thai_lines
+    """One finished page with its repairs. English pages and pages without an address pass unchanged, except for their ways."""
+    from i18n import english_links, french_lines, page_pictures, thai_lines, ways
     from i18n.page_mirror import twin_routes
     lang = LANGUAGE.search(text)
     if not lang or lang[1] == registry['defaultLocale'] or lang[1] not in registry['locales']:
-        return text
+        return ways.finish(root, text)
+    text = ways.strip(text, root)
     root, name, text = Path(root), page_name(text), english_links.unsign(page_pictures.take(text))  # A page from the disk has the signs and the picture of the last build.
     text = french_lines.plain(text) if lang[1] == 'fr' else text
     prepared = menu(root, lang[1], names(root, lang[1], text))
@@ -388,6 +397,7 @@ def apply(root, registry, text):
     done = english_links.sign(root, registry, done)  # Every other link leads to a page of the language by now.
     done = page_pictures.add(root, lang[1], name, done)
     done = public_form_markup(done, name)
+    done = ways.finish(root, done)
     kind = seals(root).get(name) if done != text else None
     if kind:
         part = (lambda page: MAIN.search(page)[0]) if kind == 'main' else (lambda page: page)
@@ -424,10 +434,10 @@ def restore_menu_links(text, root, lang, sealed):
 
 
 def restore(raw, root=ROOT):
-    """The page as it was sealed: apply() backwards. Pages without a record only lose their signs and the marks of thai_lines.py."""
-    from i18n import english_links, french_lines, page_pictures, thai_lines
+    """The page as it was sealed: apply() backwards. Pages without a record only lose their ways, their signs and the marks of thai_lines.py."""
+    from i18n import english_links, french_lines, page_pictures, thai_lines, ways
     binary = isinstance(raw, (bytes, bytearray))
-    text = thai_lines.plain(english_links.unsign(page_pictures.take(raw.decode('utf-8') if binary else raw)))
+    text = thai_lines.plain(english_links.unsign(page_pictures.take(ways.strip(raw.decode('utf-8') if binary else raw, root))))
     lang = LANGUAGE.search(text)
     text = french_lines.plain(text) if lang and lang[1] == 'fr' else text
     name = page_name(text)

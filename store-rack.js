@@ -6,7 +6,7 @@ window.scRack = (canvas, { list, cdn, still, onLost, onReady, onBad }) => {
   const clamp = (v, a, b) => max(a, min(b, v)), mix = (a, b, k) => a + (b - a) * k, ease = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
   let gl;
   try {
-    if (navigator.connection?.saveData) return null;
+    if (navigator.connection?.saveData || !window.storeSway) return null;
     gl = canvas.getContext('webgl2', { alpha: false, antialias: true, failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' });
     const d = gl.getExtension('WEBGL_debug_renderer_info');
     if (SOFT.test(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) || gl.isContextLost()) return null;
@@ -136,7 +136,7 @@ void main(){
   let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, soft, shadow, W = 2, H = 2, box = null, fine = 1, slow = 0, lower = 0, count = 0, was = 0;
   let want = 0, shown = 0, speed = 0, intro = 0, introV = 0, hover = -1, waits = true, awake = 0, unit = 300, railY = 200, half = 2;
   const FINE = 90, shapes = [];
-  const items = list.map((g, i) => ({ g, i, hood: g.handle.endsWith('-hoodie'), x: 0, was: null, a: 0, av: 0, b: 0, bv: 0, y: aside(i), yv: 0, h: aside(i), hv: 0, t: 0, tv: 0, front: false, lift: 0, tries: [0, 0], bad: [false, false], seed: (i * 2.399) % 6.28, tilt: sin(i * 4.7 + 1) * .045, swing: g.handle.endsWith('-hoodie') ? [1.1, .36] : [1.36, .31], art: [null, null], asked: [0, 0] }));
+  const items = list.map((g, i) => ({ g, i, hood: g.handle.endsWith('-hoodie'), x: 0, was: null, a: 0, av: 0, b: 0, bv: 0, y: aside(i), yv: 0, h: aside(i), hv: 0, t: 0, tv: 0, front: false, lift: 0, tries: [0, 0], bad: [false, false], seed: (i * 2.399) % 6.28, tilt: sin(i * 4.7 + 1) * .045, swing: g.handle.endsWith('-hoodie') ? storeSway.HOODIE : storeSway.TEE, art: [null, null], asked: [0, 0] }));
 
   function program([vs, fs]) {
     const p = gl.createProgram();
@@ -266,7 +266,7 @@ void main(){
   const lose = () => { if (!dead) { under.forEach(c => c.abort()); dead = true; cancelAnimationFrame(raf); onLost?.(); } };
 
   // ---- Springs. dt is one small step.
-  const spring = (o, x, v, to, hz, damp, dt) => { const w = 2 * PI * hz; o[v] += (w * w * (to - o[x]) - 2 * damp * w * o[v]) * dt; o[x] += o[v] * dt; };
+  const { spring, cloth } = storeSway;
   const faces = g => g.front && g.art[1] ? 1 : 0; // It turns once there is something to show.
   function pose() {
     shown = want; intro = min(1.1, items.length - 1 - want); introV = 0;
@@ -282,11 +282,10 @@ void main(){
       const x = place(d) + gap; if (g.was === null) g.was = x;
       g.x = calm ? x : g.x === 0 && g.was === x ? x : g.x + (x - g.x) * (1 - exp(-60 * dt)); const vx = calm ? 0 : clamp((g.x - g.was) / dt, -9, 9); g.was = g.x;
       const near = items[g.i - 1], next = items[g.i + 1], push = ((near ? near.a : g.a) + (next ? next.a : g.a) - 2 * g.a) * .22;
-      const lean = clamp(vx * .036, -.145, .145) * mix(1, .72, ease(.4, 1.4, abs(d))) + push;
+      const lean = storeSway.lean(vx) * mix(1, .72, ease(.4, 1.4, abs(d))) + push;
       const to = aside(d) + g.tilt * ease(.2, .9, abs(d)) + over * .34 * sign(d) + (g.t % 2) * PI;
       if (calm) { g.t = faces(g); Object.assign(g, { a: 0, b: 0, av: 0, bv: 0, y: aside(d) + g.t * PI, h: aside(d) + g.t * PI, lift: 1 }); return; }
-      spring(g, 't', 'tv', faces(g), .78, .92, dt); spring(g, 'a', 'av', lean, g.swing[0], g.swing[1], dt); spring(g, 'b', 'bv', g.a * 1.12 + lean * .4, g.swing[0] * 1.5, .25, dt);
-      spring(g, 'y', 'yv', to, 4.4, .78, dt); spring(g, 'h', 'hv', g.y, 2.3, .38, dt); g.h = clamp(g.h, g.y - .75, g.y + .75);
+      spring(g, 't', 'tv', faces(g), .78, .92, dt); spring(g, 'y', 'yv', to, 4.4, .78, dt); cloth(g, lean, g.y, g.swing, .75, dt);
       if (hangs(g)) g.lift += (1 - g.lift) * (1 - exp(-5 * dt));
     });
     speed = Math.max(speed * exp(-3 * dt), abs(want - shown) + abs(introV) + items.reduce((s, g) => s + (hangs(g) ? 1 - g.lift : 0) + abs(g.av) + abs(g.yv) * .4 + abs(g.hv) * .3 + abs(g.tv), 0) / 6);

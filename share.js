@@ -9,7 +9,8 @@
     const text = labels ? labels[key] : fallback;
     return text.replace(/\{(title|target)\}/g, (_, name) => values[name] || '');
   };
-  if (locale !== 'en' && !labels) return; // Never inject English fallback on locale pages.
+  const showControls = locale === 'en' || !!labels;
+  if (!showControls && mode !== 'gallery') return;
   const canonical = document.querySelector('link[rel="canonical"]');
   const baseUrl = canonical ? canonical.href : location.origin + location.pathname;
   const pageTitle = (document.querySelector('meta[property="og:title"]')?.content || document.title || '').split('|')[0].trim();
@@ -91,6 +92,8 @@
   const placePanel = (trigger, panel) => {
     panel.style.left = '';
     panel.style.top = '';
+    panel.style.maxHeight = Math.max(0, window.innerHeight - 16) + 'px';
+    panel.scrollTop = 0;
     if (window.matchMedia('(max-width: 820px)').matches) return;
     const r = trigger.getBoundingClientRect();
     const w = panel.offsetWidth;
@@ -99,7 +102,7 @@
     const below = r.bottom + 8;
     const top = below + h > window.innerHeight - 8 && r.top - h - 8 > 8 ? r.top - h - 8 : below;
     panel.style.left = left + 'px';
-    panel.style.top = top + 'px';
+    panel.style.top = Math.max(8, Math.min(top, window.innerHeight - h - 8)) + 'px';
   };
   document.addEventListener('click', event => {
     if (openMenu && !openMenu.panel.contains(event.target) && !openMenu.trigger.contains(event.target)) closeMenu(false);
@@ -121,7 +124,7 @@
     trigger.className = 'btn subtle share-trigger';
     setIcon(trigger, 'native', tr('share.label', 'Share'));
     trigger.setAttribute('aria-label', tr('share.trigger.aria', 'Share {title}', {title}));
-    trigger.setAttribute('aria-haspopup', 'true');
+    trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.setAttribute('aria-expanded', 'false');
     trigger.setAttribute('aria-controls', panelId);
     bar.appendChild(trigger);
@@ -131,6 +134,9 @@
     backdrop.hidden = true;
     const panel = document.createElement('div');
     panel.className = 'share-menu';
+    panel.style.overflowY = 'auto';
+    panel.style.overscrollBehavior = 'contain';
+    panel.style.scrollPaddingBlock = '8px';
     panel.id = panelId;
     panel.hidden = true;
     panel.setAttribute('role', 'dialog');
@@ -142,6 +148,7 @@
 
     const status = document.createElement('span');
     status.className = 'share-status';
+    status.style.scrollMarginBlock = '8px';
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
 
@@ -195,6 +202,10 @@
         await navigator.clipboard.writeText(link);
         window.MarGrowth?.event('share', 'copy');
         status.textContent = tr('share.status.copied', 'Link copied. Paste it into Instagram or any app.');
+        const bounds = status.getBoundingClientRect();
+        if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+          status.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        }
       } catch (error) {
         window.prompt(tr('share.prompt.copy', 'Copy this link:'), link);
       }
@@ -236,13 +247,20 @@
   const slug = text => clean(text).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 
   const init = () => {
+    // These two layers live on body, outside every printable article.
+    const print = document.createElement('style');
+    print.media = 'print';
+    print.textContent = '.share-backdrop,.share-menu{display:none!important}';
+    document.head.appendChild(print);
     if (mode === 'gallery') {
       document.querySelectorAll('.gallery-card').forEach((card, index) => {
+        // Photo links also work on pages that have no translated sharing controls.
+        card.id = card.id || 'gallery-image-' + (index + 1);
+        if (!showControls) return;
         const img = card.querySelector('img');
         const link = card.querySelector('.gallery-item');
-        const caption = clean(card.querySelector('figcaption')?.textContent).split(/(?<=\.)\s/)[0];
+        const caption = clean(card.querySelector('figcaption')?.textContent).replace(/(\.)\s[\s\S]*$/, '$1'); // the first sentence; Safari before 16.4 refuses the whole file for a look behind
         const title = (caption || clean(img?.alt) || tr('share.fallbackTitle.gallery', 'Saint Charbel gallery image')).slice(0, 140);
-        card.id = card.id || 'gallery-image-' + (index + 1);
         const src = link ? new URL(link.getAttribute('href'), location.href).href : ogImage;
         const imageUrl = src.startsWith(location.origin) ? 'https://marsharbel.com' + new URL(src).pathname : src;
         card.appendChild(makeBar({ title, hash: card.id, image: imageUrl }));
@@ -252,13 +270,17 @@
         const heading = card.querySelector('h2, h3');
         const title = clean(heading?.textContent) || pageTitle;
         if (!card.id && heading) card.id = 'news-' + slug(title);
-        card.appendChild(makeBar({ title, hash: card.id }));
+        const bar = makeBar({ title, hash: card.id });
+        card.appendChild(bar);
+        if (card.matches('.news-row')) bar.after(bar.querySelector('.share-status'));
       });
     } else {
       const h1 = document.querySelector('main h1');
       if (h1) {
         const host = h1.closest('.hero') || h1.parentElement;
-        host.appendChild(makeBar({ title: pageTitle, hash: '' }));
+        const bar = makeBar({ title: pageTitle, hash: '' });
+        host.appendChild(bar);
+        if (host.matches('.pv-head')) host.after(bar.querySelector('.share-status'));
       }
     }
     if (location.hash.length > 1) {
@@ -267,7 +289,12 @@
       const target = document.getElementById(id);
       // After a reload or on the way back the browser returns to the place of the reader by itself.
       const arrived = performance.getEntriesByType('navigation')[0]?.type;
-      if (target && (!arrived || arrived === 'navigate')) setTimeout(() => target.scrollIntoView({ block: 'start' }), 150);
+      // The well positions the stones once, after their layout is known.
+      if (target && !target.matches('.pv-figure#blessing') && (!arrived || arrived === 'navigate')) {
+        // Gallery IDs now exist. A later scroll could move the photo under a visitor's finger.
+        if (mode === 'gallery') target.scrollIntoView({ block: 'start', behavior: 'instant' });
+        else setTimeout(() => target.scrollIntoView({ block: 'start' }), 150);
+      }
     }
   };
 

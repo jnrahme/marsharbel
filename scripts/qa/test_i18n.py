@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -100,6 +101,23 @@ class RosaryGeneratedExemptionTests(unittest.TestCase):
             self.assertEqual(rosary_generated_names(root), ())
 
 
+def copy_library_template(root):
+    # The English-only wording check reads the bindings alongside the generated master.
+    source = Path('src/pages/prayer-library.html')
+    (root / source).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / source, root / source)
+
+
+class CountedNumberTests(unittest.TestCase):
+    def test_only_a_number_equal_to_its_own_count_is_no_wording(self):
+        count = check_i18n_policy.counted_numbers
+        self.assertEqual(dict(count('<div data-count="1965">1965</div><div data-count="29680" data-suffix="+">29,680+</div>')),
+                         {'1965': 1, '29,680+': 1})
+        for wrong in ('<div data-count="3">4</div>', '<div data-count="3">3 miracles</div>', '<div data-count="1965">1,965</div>',
+                      '<div data-count="29680" data-suffix="+">29,680</div>', '<div>3</div>'):
+            self.assertFalse(count(wrong), wrong)
+
+
 class CatalogTests(unittest.TestCase):
     def test_english_monasteries_share_navigation_renderer(self):
         import re
@@ -119,6 +137,7 @@ class CatalogTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         shutil.copytree(ROOT/'locales', self.root/'locales')
+        copy_library_template(self.root)
         # Minimal policy fixture tests unrelated hardcoded strings, not full mirror rendering.
         registry=json.loads((self.root/'locales/registry.json').read_text())
         registry['exactMirrors']={}
@@ -372,6 +391,29 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'missing keys'):
             load_catalog(self.root)
 
+    def test_motion_review_holds_only_the_two_new_words(self):
+        from i18n.menu_words import render
+        registry, catalogs = load_catalog(self.root)
+        menu = json.loads(render(self.root).split(' = ', 1)[1].rstrip(';\n'))
+        for code in registry['locales']:
+            for key in ('motion.stop', 'motion.play'):
+                self.assertEqual(key in catalogs[code]['common'], code not in ('ar', 'de'), (code, key))
+                self.assertEqual(key in menu[code], code not in ('ar', 'de'), (code, key))
+        for code, key in [('ar', 'navigation.menu'), ('de', 'navigation.toteCount'), ('fr', 'motion.play'), ('it', 'motion.stop')]:
+            with self.subTest(code=code, key=key):
+                name = code + '/common.json'
+                self.edit(name, lambda data: data.pop(key))
+                with self.assertRaisesRegex(ValueError, 'missing keys'):
+                    load_catalog(self.root)
+                with self.assertRaises(KeyError):
+                    render(self.root)
+                shutil.copyfile(ROOT/'locales'/name, self.root/'locales'/name)
+        self.edit('ar/common.json', lambda data: data.update({'motion.stop': 'test'}))
+        with self.assertRaisesRegex(ValueError, 'extra keys'):
+            load_catalog(self.root)
+        with self.assertRaisesRegex(ValueError, 'unreviewed'):
+            render(self.root)
+
     def test_empty_translation_is_rejected(self):
         self.edit('de/common.json',lambda d:d.update({'navigation.home':' '}))
         with self.assertRaisesRegex(ValueError,'nonempty'):
@@ -559,6 +601,21 @@ class SharedLinkCreditTests(unittest.TestCase):
         self.assertEqual(_read_json_fc(ROOT/'locales/en/shared-links.json'), {'dailyPrayer': 'Daily prayer'})
 
 
+class JavaScriptWordingTests(unittest.TestCase):
+    def test_classic_and_module_wording(self):
+        extractor = ROOT / 'scripts/i18n/extract-js-text.mjs'
+        with tempfile.TemporaryDirectory() as folder:
+            script = Path(folder) / 'scene.js'
+            for prefix in ('', 'export '):
+                script.write_text(prefix + 'const label = "Stop the movement";')
+                words = subprocess.check_output(['node', extractor, script], text=True)
+                self.assertEqual(json.loads(words), ['Stop the movement'])
+            script.write_text('export const label = ;')
+            result = subprocess.run(['node', extractor, script], capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('SyntaxError', result.stderr)
+
+
 class EnglishFirstI18nPolicy(unittest.TestCase):
     '''The English-first exemption clears listed pages only.'''
     PAGE = '<html><head><title>Zebra Novena Test 7Q3</title></head><body><main><h1>Zebra Novena Test 7Q3</h1><p>Zebra novena test paragraph 7Q3.</p></main></body></html>'
@@ -714,6 +771,7 @@ class StorybookRosaryStatusCatalogTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         shutil.copytree(ROOT / 'locales', self.root / 'locales')
+        copy_library_template(self.root)
         # Match the existing joyful catalog fixture: test the real copy policy
         # without rebuilding every exact mirror or invoking the separate film gate.
         registry_file = self.root / 'locales/registry.json'

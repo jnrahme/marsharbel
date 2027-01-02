@@ -44,5 +44,108 @@
     "prayer": "Jesus, gentle of heart, teach me to listen without defending myself. Give me the grace to be the first to ask forgiveness.",
     "reflection": "Recall a conversation that needs another beginning.",
     "alt": "Jesus pointing to his Sacred Heart"
+  },
+  "edition": "Douay-Rheims, Murphy, Baltimore, 1914",
+  "feast": "Maronite feast reading · Eparchy of Saint Maron of Brooklyn, 2027",
+  "commonMartyrs": "Roman Common of Martyrs · Lectionary 718, 5",
+  "litany": "Litany of the Saints response quoted from USCCB, Ordination of Deacons. Name added as the rubric allows.",
+  "litanyUrl": "https://www.usccb.org/resources/obpd-iii-litany-deacons.pdf#page=1",
+  "readings": {
+    "mt4v20": {
+      "reference": "Matthew 4:20",
+      "verse": "And they immediately leaving their nets, followed him."
+    },
+    "mt5v14": {
+      "reference": "Matthew 5:14",
+      "verse": "You are the light of the world. A city seated on a mountain cannot be hid."
+    },
+    "mt20v16": {
+      "reference": "Matthew 20:16",
+      "verse": "So shall the last be first, and the first last. For many are called, but few chosen."
+    },
+    "mt25v13": {
+      "reference": "Matthew 25:13",
+      "verse": "Watch ye therefore, because you know not the day nor the hour."
+    },
+    "lk5v11": {
+      "reference": "Luke 5:11",
+      "verse": "And having brought their ships to land, leaving all things, they followed him."
+    },
+    "lk10v42": {
+      "reference": "Luke 10:42",
+      "verse": "But one thing is necessary. Mary hath chosen the best part, which shall not be taken away from her."
+    },
+    "lk12v7": {
+      "reference": "Luke 12:7",
+      "verse": "Yea, the very hairs of your head are all numbered. Fear not therefore: you are of more value than many sparrows."
+    },
+    "jn12v26": {
+      "reference": "John 12:26",
+      "verse": "If any man minister to me, let him follow me; and where I am, there also shall my minister be. If any man minister to me, him will my Father honour."
+    },
+    "phil1v21": {
+      "reference": "Philippians 1:21",
+      "verse": "For to me, to live is Christ: and to die is gain."
+    }
+  },
+  "maroun": {
+    "name": "Saint Maroun",
+    "alt": "Maroun standing beside a tent on a hillside",
+    "invocation": "Saint Maroun, pray for us."
+  },
+  "hardini": {
+    "name": "Saint Nimatullah al-Hardini",
+    "alt": "Father Nimatullah working at his desk",
+    "invocation": "Saint Nimatullah al-Hardini, pray for us."
+  },
+  "rafqa": {
+    "name": "Saint Rafqa",
+    "alt": "Rafqa helping a child with a lesson",
+    "invocation": "Saint Rafqa, pray for us."
+  },
+  "nehme": {
+    "name": "Blessed Estephan Nehme",
+    "alt": "Brother Estephan carrying a hoe beside a garden wall",
+    "invocation": "Blessed Estephan Nehme, pray for us."
+  },
+  "massabki": {
+    "name": "The Massabki Brothers",
+    "alt": "The three Massabki brothers together in Damascus",
+    "invocation": "Saints Francis, Abdel-Mooti and Raphael Massabki, pray for us."
+  },
+  "marina": {
+    "name": "Saint Marina of the Qadisha",
+    "alt": "Marina in a monastic habit holding a child",
+    "invocation": "Saint Marina of the Qadisha, pray for us."
+  },
+  "yaacoub": {
+    "name": "Blessed Abouna Yaacoub",
+    "alt": "A lit candle at the foot of a wooden cross",
+    "invocation": "Blessed Abouna Yaacoub, pray for us."
+  },
+  "douaihy": {
+    "name": "Blessed Patriarch Estephan Douaihy",
+    "alt": "A stone path leading to a monastery gate in the Qadisha Valley",
+    "invocation": "Blessed Patriarch Estephan Douaihy, pray for us."
+  },
+  "melki": {
+    "name": "Blessed Leonard Melki",
+    "alt": "A monastery in the snow at night",
+    "invocation": "Blessed Leonard Melki, pray for us."
+  },
+  "saleh": {
+    "name": "Blessed Thomas Saleh",
+    "alt": "The stone doorway of a chapel",
+    "invocation": "Blessed Thomas Saleh, pray for us."
+  },
+  "hoayek": {
+    "name": "Blessed Patriarch Elias Hoayek",
+    "alt": "A village in the mountains of Lebanon",
+    "invocation": "Blessed Patriarch Elias Hoayek, pray for us."
+  },
+  "johnmaroun": {
+    "name": "Saint John Maroun",
+    "alt": "A hilltop monastery in the evening light",
+    "invocation": "Saint John Maroun, pray for us."
   }
 }

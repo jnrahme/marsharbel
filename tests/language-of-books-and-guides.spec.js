@@ -46,7 +46,7 @@ test('a marked English page in the menu of a guide is no choice of English', asy
     await page.goto(guide);
     await page.evaluate(code => { localStorage.setItem('sc_lang_pref', code); localStorage.setItem('sc_last_explicit_language', code); }, lang);
     await expect(page.locator('html')).toHaveClass(/sc-menu/);
-    await page.locator('header a[href="/prayer-library"]').first().evaluate(link => { link.addEventListener('click', event => event.preventDefault()); link.click(); });
+    await page.locator('header a[hreflang="en"][href^="/prayer-library"]').first().evaluate(link => { link.addEventListener('click', event => event.preventDefault()); link.click(); });
     expect(await page.evaluate(() => [localStorage.getItem('sc_lang_pref'), localStorage.getItem('sc_last_explicit_language')]), guide).toEqual([lang, lang]);
   }
 });

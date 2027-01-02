@@ -84,3 +84,17 @@
   const card = document.querySelector('article[data-keywords^="veronica giuliani"] .promo-link');
   if (card) card.href = '/' + route + '/veronica-giuliani-story';
 })();
+
+// Who comes back from a story finds its book again, in the middle of its row, before the shelf comes to life. The button of
+// a story is a plain link: the browser knows only the way it came, and forgets the place of a row that was swiped.
+(function () {
+  if (!document.querySelector('.is-story-shelf')) return;
+  var links = document.querySelectorAll('.shelf-section>.promo-grid .promo-link');
+  var way = (performance.getEntriesByType('navigation')[0] || {}).type, from;
+  if (way === 'back_forward') from = (history.state || {}).book;
+  else if (way === 'navigate' && !location.hash && document.referrer.indexOf(location.origin + '/') === 0) from = new URL(document.referrer).pathname;
+  Array.prototype.forEach.call(links, function (link) {
+    link.addEventListener('click', function () { history.replaceState(Object.assign({}, history.state, { book: link.pathname }), ''); });
+    if (link.pathname === from) link.closest('.promo-card').scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+  });
+})();

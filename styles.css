@@ -1451,6 +1451,41 @@ h3 {
   display: none !important;
 }
 
+/* Let a long caption scroll while the photo and the controls stay in view. */
+@media screen {
+  #gallery-lightbox.gallery-lightbox {
+    overflow: auto;
+    overscroll-behavior: contain;
+    gap: min(.8rem, 2dvh);
+    padding: clamp(60px, 15dvh, 72px) min(1rem, 4vw) min(1rem, 3dvh);
+  }
+
+  #gallery-lightbox #lightbox-close {
+    top: min(.75rem, 2.5dvh);
+    right: min(1rem, 4vw);
+  }
+
+  #gallery-lightbox .btn {
+    min-height: 44px;
+    padding: min(.7rem, 10px) min(1rem, 4vw);
+  }
+
+  #gallery-lightbox #lightbox-caption {
+    max-height: 30dvh;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+  }
+
+  /* Whole lines. Safari 16.4 makes nothing of this sum, and the words were gone: so only where a later property is known. */
+  @supports (text-wrap: balance) { #gallery-lightbox #lightbox-caption { max-height: max(1lh, round(down, 30dvh, 1lh)); } }
+
+  #gallery-lightbox #lightbox-caption:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
 .shop-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2813,6 +2848,9 @@ html.nav-suppress .nav-group:focus-within .nav-sub {
 .card.update:hover .card-cover{text-decoration:underline;text-underline-offset:3px}
 .hero-figure{margin:1.1rem 0 0}
 .hero-figure img{width:auto;max-width:min(640px,100%);height:auto;aspect-ratio:auto;object-fit:contain;max-height:min(78vh,760px);margin-inline:auto;border-radius:14px;border:1px solid rgba(211,178,110,.3);display:block}
+/* The photograph has its place before it has come, or it pushes the reading down. Where a browser cannot read the size out of the page, at least the picture of the Saint of the Day has it. */
+:where(.news-hero)>.hero-figure img{width:min(640px,100%);aspect-ratio:auto 1000/667}
+@supports (width:calc(attr(width type(<number>)) * 1px)){.hero-figure img:where([width][height]){width:min(attr(width type(<number>)) * 1px,640px,100%,min(78vh,760px) * attr(width type(<number>)) / attr(height type(<number>)));aspect-ratio:auto attr(width type(<number>)) / attr(height type(<number>))}.hero-figure img:where(.is-portrait[width][height]){width:min(attr(width type(<number>)) * 1px,640px,100%,min(78vh,760px) * .75)}}
 .hero-figure figcaption a{color:#d9c7a6}.hero-figure figcaption{font-family:'Manrope',sans-serif;font-size:.72rem;color:rgba(205,190,171,.88);margin-top:.45rem;letter-spacing:.03em}
 
 /* A quiet doorway from the homepage to the private, moderated letter form. */
@@ -2883,7 +2921,7 @@ html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { font-family: 'Noto 
 .home-news-credit{display:block;color:var(--theme-muted);font-size:.72rem;line-height:1.45;margin:.45rem 0}
 
 /* Accessibility (WCAG 2.2 AA): skip link, target size, reduced motion */
-.skip-link{position:absolute;inset-inline-start:1rem;top:1rem;transform:translateY(calc(-100% - 2rem));z-index:1000;padding:.7rem 1rem;background:#1b1612;color:#fff;border:2px solid #d3b26e;border-radius:6px;font-weight:600;text-decoration:none}
+.skip-link{box-sizing:border-box;max-inline-size:calc(100vw - 2rem);overflow-wrap:anywhere;position:absolute;inset-inline-start:1rem;top:1rem;transform:translateY(calc(-100% - 2rem));z-index:1000;padding:.7rem 1rem;background:#1b1612;color:#fff;border:2px solid #d3b26e;border-radius:6px;font-weight:600;text-decoration:none}
 .skip-link:focus,.skip-link:focus-visible{transform:none;outline:3px solid #d3b26e;outline-offset:2px}
 main[id="main-content"]:focus{outline:none}
 .footer a,.footer-locales a{display:inline-block;min-height:24px;line-height:24px}
@@ -2916,7 +2954,7 @@ main[id="main-content"]:focus{outline:none}
 .share-backdrop{display:block;position:fixed;inset:0;z-index:2000;background:rgba(10,8,6,.55)}
 .share-menu{left:0;right:0;bottom:0;top:auto;width:auto;border-radius:22px 22px 0 0;border-bottom:0;padding:.6rem 1rem calc(1.2rem + env(safe-area-inset-bottom));transform-origin:bottom center;animation:share-sheet .22s cubic-bezier(.2,.8,.2,1)}
 .share-grip{display:block;width:40px;height:4px;margin:0 auto .9rem;border-radius:2px;background:var(--theme-line-soft)}
-.share-grid{grid-template-columns:repeat(5,1fr);gap:.8rem .4rem}
+.share-grid{grid-template-columns:repeat(auto-fit,minmax(max(48px,(100% - 1.6rem)/5 - 1px),1fr));gap:.8rem .4rem}
 .share-btn{width:48px;height:48px}
 }
 @keyframes share-sheet{from{transform:translateY(100%)}to{transform:none}}
@@ -3055,7 +3093,7 @@ a.card:active{transform:scale(.99);transition-duration:140ms}
 .nav-sub .enc-nav-item > a { display: inline; padding: 0; }
 .enc-nav-item > .enc-language { font-size: .85em; opacity: .8; }
 /* German compound nouns stay intact within the exact miracle master heading. */
-html[lang="de"][data-authored-mirror="miracles"] .hero h1{max-width:20ch;hyphens:auto;overflow-wrap:anywhere;word-break:normal}
+html[lang="de"][data-authored-mirror="miracles"] .hero h1{max-width:20ch;hyphens:manual;overflow-wrap:anywhere;word-break:normal}
 /* Same for section headings on the German mirror: compounds like
    "Heiligsprechung" and "Eucharistische" overflow the h2 box at 200% text. */
 html[lang="de"][data-authored-mirror="miracles"] .section h2{hyphens:auto;overflow-wrap:anywhere}
@@ -3232,6 +3270,8 @@ body.is-saints-shelf .shelf-soon-row em{font-style:normal;font-size:.72rem;lette
 }
 
 .arrive-card {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   padding: 1.4rem 1.5rem;
   transition: transform 180ms ease-out, box-shadow 180ms ease-out;
 }
@@ -3697,6 +3737,242 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 html[dir="rtl"] > body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero { --sun-x: 18%; --beam: 248deg; }
 /* Each family has its own sky. Prayer: one still shaft from above that falls on the words. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(.prayer-page, :has(> .section > .prayer-grid)) > .hero { --light: linear-gradient(90deg, rgba(255, 247, 227, 0) 22%, rgba(255, 247, 227, .5) 40%, rgba(255, 247, 227, .85) 50%, rgba(255, 247, 227, .5) 60%, rgba(255, 247, 227, 0) 78%), radial-gradient(calc(var(--sun) * 44) calc(var(--sun) * 26) at 50% -6%, #fff7e3 20%, rgba(255, 247, 227, .7) 44%, rgba(255, 247, 227, 0) 80%); }
+/* room:start */
+/* Until the letters of the title and of the small line above it have come, others of the same width stand in for them: Times and Arial, on Android Noto Serif and Roboto.
+   The bold cuts by name: browsers do not agree on what to make of the plain ones. The sizes belong to the columns of the prayer rooms below. */
+@font-face { font-family: 'Room Title'; font-weight: 100 900; src: local('TimesNewRomanPS-BoldMT'), local('Times New Roman Bold'), local('LiberationSerif-Bold'), local('Liberation Serif Bold'), local('Tinos Bold'), local('Times New Roman'), local('Liberation Serif'); size-adjust: 91%; }
+@font-face { font-family: 'Room Title Android'; font-weight: 100 900; src: local('NotoSerif-Bold'), local('Noto Serif Bold'), local('Noto Serif'), local('NotoSerif'), local('Droid Serif Bold'), local('DroidSerif-Bold'); size-adjust: 79%; }
+@font-face { font-family: 'Room Label'; font-weight: 100 900; src: local('Arial-BoldMT'), local('Arial Bold'), local('Helvetica-Bold'), local('Helvetica Bold'), local('LiberationSans-Bold'), local('Liberation Sans Bold'), local('Arimo Bold'); size-adjust: 93.3%; }
+@font-face { font-family: 'Room Label Android'; font-weight: 100 900; src: local('Roboto-Bold'), local('Roboto Bold'), local('Roboto'); }
+/* The Arabic titles and small lines have letters of their own. Times, Arial and Geeza Pro stand in for them; Android has Noto Naskh itself. */
+@font-face { font-family: 'Room Naskh'; font-weight: 100 900; src: local('TimesNewRomanPS-BoldMT'), local('Times New Roman Bold'); size-adjust: 114.3%; }
+@font-face { font-family: 'Room Naskh Apple'; font-weight: 100 900; src: local('GeezaPro-Bold'), local('Geeza Pro Bold'); size-adjust: 90.9%; }
+@font-face { font-family: 'Room Arabic'; font-weight: 100 900; src: local('Arial-BoldMT'), local('Arial Bold'); size-adjust: 136.2%; }
+@font-face { font-family: 'Room Arabic Apple'; font-weight: 100 900; src: local('GeezaPro-Bold'), local('Geeza Pro Bold'); size-adjust: 105.7%; }
+/* Prayer pages open inside a cave of prayer: dark, quiet rock for the title, and a lamp before the cross. This is the finished still picture;
+   prayer-room.js strikes the lamp. Narrow windows: title, picture, then the words on the ivory page. Wide windows: the words stand in the room, on glass.
+   A page of prayer without the class is known by its English twin. `#_` belongs to nothing; it only lifts these rules above the sky of the golden family.
+   Where styles cannot be nested, the golden sky stays. Chrome 109 to 111 say yes to `selector(&)` and nest nothing, so the gate also asks for a property that came with nesting. */
+@supports selector(&) and (animation-composition: add) {
+@media (forced-colors: none) {
+  :root:not(:has(> body > main > .prayer-valley)):is(:has(> body > main.prayer-page > .hero), :has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"]))):not(.sc-menu-afloat, .sc-menu-open) > body:not(#_#_) > .topbar {
+    /* nav.js takes --sc-ink as the sign that this browser has the styles of the menu. They ask for `scripting`; iOS 16 and Chrome before 120 do not know it and keep the plain header. */
+    @media (scripting: enabled) { --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important; }
+    @media (scripting: enabled) { :root:not(.sc-menu) body:not(.sc-plain) > & :is(.links > a, .nav-parent) { color: #fff7e3; } } /* If nav.js never comes, the plain links return: on this dark rock they are light. */
+    @media (max-height: 520px) { :root:not(.sc-menu) & { position: relative; } } /* A low window sets the plain header free; the dark of the title would lie on it. */
+  }
+  :is(main.prayer-page, :root:has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"])) main.site-shell):not(#_#_, :has(> .prayer-valley)) > .hero {
+    --theme-button: #7d5c2f; --theme-button-end: #5c411d; --theme-button-ink: #fff7e3; /* The first button is bronze on the page and gold on the glass: grey looked switched off. */
+    /* Give any space the glass releases back to the title row. The still and lit plates stay put. */
+    --room-overlap: min(4.5rem, 6vw);
+    --room: 1; --room-shape: tall; --lead: calc(var(--bar, 0px) + 1.5rem); --see: min(62vw, 31svh); display: grid; grid-template: auto auto / minmax(0, 1fr); gap: 0; padding-block: var(--lead) 1.25rem;
+    &::after, > .prayer-room {
+      position: absolute; z-index: -3; grid-area: 1 / 1 / 3 / 2; inset: calc(-1 * var(--lead)) calc(50% - 50vw) calc(1.25rem - var(--room-overlap)); width: auto; height: auto; margin: 0; pointer-events: none;
+      -webkit-mask: linear-gradient(#000 calc(100% - 2.25rem), transparent); mask: linear-gradient(#000 calc(100% - 2.25rem), transparent);
+    }
+    /* One rectangle for the background and WebGL. A percentage in background-position
+       refers to the space left after fitting the image. The measuring box uses that
+       same space in pixels, including when the picture is wider than the window. */
+    &::after, > .prayer-room > i {
+      --ph: 185vw; --pw: calc(var(--ph) * 9 / 16); --px: calc(.52 * var(--free-x, 100%)); --py: var(--free-y, 100%);
+      --crop: var(--px) var(--py) / auto var(--ph) no-repeat;
+    }
+    &::after {
+      --shade: linear-gradient(rgba(13, 10, 8, .5), rgba(13, 10, 8, 0) 60%);
+      --first: url(/media/prayer/first-tall.webp); background: var(--shade), #110d0a var(--first) var(--crop);
+    }
+    > .prayer-room > i {
+      --available: 100cqh; --free-x: calc(100cqw - var(--pw)); --free-y: calc(100cqh - var(--ph));
+      position: absolute; left: var(--px); top: var(--py); width: var(--pw); height: var(--ph);
+    }
+    /* The words lie on light glass that begins over the floor of the cave: the lamp shines through its upper edge. */
+    &::before { content: ""; position: absolute; z-index: -1; grid-area: 3 / 1 / auto / 2; inset: -1.25rem max(-.75rem, 50% - 50vw + .35rem) 0; width: auto; height: auto; border: 1px solid rgba(255, 250, 240, .72); border-inline-end-color: rgba(255, 214, 150, .8); border-radius: 1.5rem; background: linear-gradient(rgba(250, 243, 231, .74), rgba(247, 239, 226, .84) 5rem); box-shadow: 0 1.25rem 3rem rgba(60, 42, 22, .18), inset 0 1px 0 rgba(255, 255, 255, .75); -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25); pointer-events: none; }
+    > .prayer-room { z-index: -2; container-type: size; overflow: clip; background: none; opacity: 0; transition: opacity .9s; }
+    > .prayer-room.is-lit { opacity: 1; }
+    > .prayer-room canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    [dir="rtl"] &::after { transform: scaleX(-1); }
+    > :where(:not(.prayer-room)) { grid-column: 1; margin-block: 0 1rem; }
+    > .kicker { position: relative; z-index: 1; grid-row: 1; justify-self: start; margin-block: 0; font-family: Manrope, 'Room Label', 'Room Label Android', "Segoe UI", sans-serif; font-size: .8125rem; line-height: 1.4; color: #e6c98d; --theme-line: rgba(211, 178, 110, .5); text-shadow: 0 1px 1rem rgba(10, 8, 6, .8); }
+    > h1 { position: relative; font-family: 'Cormorant Garamond', 'Room Title', 'Room Title Android', serif; grid-row: 2; max-width: none; --fit: 7.525; padding-inline-end: max(0px, 100% - var(--fit) * 1em); margin-block: 1rem calc(1.25rem + var(--see) + 4.5rem - var(--room-overlap)); font-size: min(clamp(2.5rem, 4.6vw, 4rem), min(1180px, 100vw - 2.4rem) / var(--fit)); line-height: 1.04; color: #fff7e3; text-shadow: 0 1px 1rem rgba(10, 8, 6, .8); }
+    :root:is(:lang(hi), :lang(th), :lang(zh)) & > h1 { --fit: 7.63; } /* These letters are on every phone; only a column in ch would still change with the 0 of the Latin ones. */
+    :root:lang(ar) & > h1 { font-family: 'Noto Naskh Arabic', 'Room Naskh', 'Room Naskh Apple', serif; --fit: 9.1; line-height: 1.2; }
+    :root:lang(ar) & > .kicker { font-family: 'Noto Sans Arabic', Manrope, 'Room Arabic', 'Room Arabic Apple', sans-serif; letter-spacing: normal; } /* Joined letters are not pulled apart. */
+    /* While the letters of the title are on their way, others of the same width hold their place. Firefox asks for no second font while the first is coming; this unseen letter asks for it. */
+    > h1::after { content: "a"; position: absolute; visibility: hidden; font: 700 1px 'Room Title'; }
+    > .kicker::after { content: "a"; position: absolute; visibility: hidden; font: 700 1px 'Room Label'; }
+    :root:lang(ar) & > h1::after { font-family: 'Room Naskh'; }
+    :root:lang(ar) & > .kicker::after { font-family: 'Room Arabic'; }
+    /* A line more or less in the title or in the small line would move the prayer under the reader's eyes, just when the real letters come. So both stand in columns of fixed widths (`--fit`, `max-inline-size`), measured in their own
+       letters: in none of these widths does any title of the 88 pages of prayer take another number of lines in the letters that stand in for it. The window only decides which of these columns fits; it is
+       never itself the edge. That holds for every window and every size of letters. tests/prayer-room.spec.js reads the widths from here and tries every title in each of them; scripts/title-columns.mjs finds others. */
+    @media (width < 37.5em) {
+      > .kicker { letter-spacing: .045em; text-wrap: balance;
+        @media (width < 22.75em) { max-inline-size: 24.56em; } @media (width < 22.4em) { max-inline-size: 23.33em; } @media (width < 21.4em) { max-inline-size: 21.85em; } @media (width < 20.2em) { max-inline-size: 20.5em; } @media (width < 19.1em) { max-inline-size: 18.8em; } @media (width < 17.7em) { max-inline-size: 16.7em; }
+        @media (width < 16em) { max-inline-size: 14.7em; } @media (width < 14.4em) { max-inline-size: 10.345em; } @media (width < 10.85em) { max-inline-size: 8em; }
+      }
+      :root:lang(ar) & > .kicker { max-inline-size: 10.345em; font-size: min(.8125rem, (100vw - 2.4rem) / 10.345); } /* One line in every window. */
+    }
+    > h1::before { content: ""; position: absolute; z-index: -1; inset: -14rem calc(50% - 50vw) -3.5rem; background: linear-gradient(rgba(13, 10, 8, .76) calc(100% - 3.5rem), rgba(13, 10, 8, 0)); pointer-events: none; } /* The dark above the lamp. It ends with the title, however long that is: every letter can be read whatever the light does. */
+    > .hero-figure { position: static; grid-row: auto; max-inline-size: 44rem; margin-block: 0 1rem; }
+    > .hero-figure > figcaption { font-size: .8125rem; }
+    > :is(h1, p), .btn { min-inline-size: 0; overflow-wrap: anywhere; }
+    > .kicker, > .hero-figure > figcaption { font-size: .8125rem; }
+    .btn { white-space: normal; }
+    :root:not(:has(> head > link[hreflang="en"]:is([href$="/saint-charbel-movie"], [href$="/saint-charbel-oil"]))) & > .cta-row:nth-child(1 of .cta-row):not(:has(.read-aloud-btn)) > .btn:nth-child(1 of .btn:not([aria-pressed], [aria-haspopup], [data-share], .share-btn)), > .cta-row > .read-aloud-btn:not([aria-pressed="true"]) { background: linear-gradient(180deg, var(--theme-button), var(--theme-button-end)); color: var(--theme-button-ink); border-color: transparent; &:hover { filter: brightness(1.09); } } /* One clear next step: the first button, or Read Aloud where it stands. Two pages choose for themselves (vigil.css). */
+    .read-aloud-btn { min-height: 48px; }
+    .read-aloud-btn[aria-pressed="true"] { background: #473325; border-color: #473325; color: #fff7e3; }
+    > .cta-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, 47%)), 1fr)); }
+    @media (width < 61.25em) { /* The words of a prayer come first. The page's own picture stands small beside its caption. */
+      @media (width >= 37.5em), (width >= 31.85em) and (min-aspect-ratio: 1/1) { > h1 { padding-inline-end: max(36%, 100% - var(--fit) * 1em); } } /* The column is narrower than that. Only where somebody makes the letters larger by a style of their own the cross needs its room. */
+      /* The Arabic title gets its column whole: its letters give way to the part of the page (--part) that the cross and the one who prays leave free. tests/prayer-room.spec.js lays every title over both, in every shape of window. */
+      @media (width >= 37.5em), (width >= 31.85em) and (min-aspect-ratio: 1/1) { :root:lang(ar) & > h1 { --part: .64; padding-inline-end: calc(100% - var(--fit) * 1em); font-size: max(26px, min(clamp(2.5rem, 4.6vw, 4rem), var(--part) * min(1180px, 100vw - 2.4rem) / var(--fit))); } }
+      @media (width >= 31.85em) and (min-aspect-ratio: 1/1) { :root:lang(ar) & > h1 { --part: .37; --fit: 6.78; } }
+      @media (min-width: 1200px) { :root:lang(ar) & > h1 { --part: .4; --fit: 6.78; } }
+      > .cta-row.reveal-pending:not(.on):has(+ .hero-figure) { transform: translateY(min(14px, .875rem)); }
+      > .hero-figure:has(> figcaption) { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+      > .hero-figure:has(> figcaption) > :first-child { flex: 0 0 30%; min-inline-size: 0; }
+      > .hero-figure > figcaption { flex: 1 1 11rem; min-inline-size: 0; margin: 0; overflow-wrap: anywhere; } /* Large letters: below the picture. */
+    }
+    @media (width < 37.5em) and (aspect-ratio < 1 / 1) {
+      /* The upright starts 49% of the plate height above its foot. Leave room below the last line, even when the title wraps. */
+      --lead: calc(var(--bar, 0px) + .875rem);
+      --room-overlap: min(4.5rem, 22vw);
+      --see: min(87.5vw - 4rem, 52svh);
+      &::after, > .prayer-room > i { --ph: 178vw; }
+      > h1 { margin-block-start: .5rem; font-size: min(2.3125rem, min(1180px, 100vw - 2.4rem) / var(--fit)); /* Very large letters: the title gives way a little. */
+        @media (width >= 22.1em) { --fit: 8.51; } @media (width >= 24.1em) { --fit: 9.375; } @media (width >= 25.74em) { --fit: 10.083; } @media (width >= 28.2em) { --fit: 11.148; }
+        @media (width >= 31.5em) { --fit: 12.564; } @media (width >= 33.5em) { --fit: 13.43; } @media (width >= 36.05em) { --fit: 14.536; }
+      }
+      > .hero-figure:has(+ .cta-row) { margin-block-end: .5rem; }
+    }
+    @media (width < 31.85em) and (min-aspect-ratio: 1 / 1) { --see: 43vw; @media (width < 25em) { --see: 54vw; } :root:lang(ar) & { --see: max(43vw, 80vw - 4.5rem); } } /* A small window on its side, or large letters: the picture stands below the title, not beside it. */
+    @media (width < 22.1em) { :root:lang(ar) & > h1 { --fit: 7.33; } }
+    @media (width < 19.83em), (width < 21.25em) and (min-aspect-ratio: 1 / 1) { > h1 { --fit: 6.594; } :root:lang(de) & > h1 { --fit: 7.035; } /* German words are longer. */
+      :root:lang(ar) & > h1 { --fit: 6.78; }
+    }
+    @media (min-aspect-ratio: 1 / 1), (min-width: 37.5em) {
+      --room-shape: wide;
+      &::after, > .prayer-room > i { --ph: min(94vw, max(61vw, var(--available, 100%))); --pw: calc(var(--ph) * 1672 / 941); --px: calc(.60 * var(--free-x, 100%)); }
+      &::after { --first: url(/media/prayer/first-wide.webp); }
+    }
+    @media (min-width: 37.5em) and (width < 61.25em) { /* A tablet: the dark belongs to the title's side, so that the whole cross can be seen beside it. */
+      --see: min(46vw, 34svh);
+      > h1::before { background: linear-gradient(90deg, rgba(13, 10, 8, .74) 48%, rgba(13, 10, 8, 0) 82%); -webkit-mask: linear-gradient(#000 calc(100% - 5rem), transparent); mask: linear-gradient(#000 calc(100% - 5rem), transparent); }
+      [dir="rtl"] & > h1::before { background: linear-gradient(270deg, rgba(13, 10, 8, .74) 48%, rgba(13, 10, 8, 0) 82%); }
+    }
+    @media (min-width: 61.25em) {
+      /* Rows: small line, title, up to ten blocks of words on the glass, free floor, the page's own picture below the room (about 30rem). */
+      --room-shape: wide; --lead: calc(var(--bar, 0px) + clamp(1.75rem, 10svh - 62px, 2.5rem)); --high: max(40rem, min(94svh, 54vw)); --col: 40%; min-height: var(--high); padding-block-end: 3rem; grid-template: auto auto repeat(10, max-content) minmax(5.5rem, 1fr) auto / minmax(0, var(--col)) minmax(0, 1fr); /* The words leave the one who prays free. */
+      &:has(> .hero-figure) { min-height: calc(var(--high) + 30rem); }
+      &::after, > .prayer-room { grid-area: 1 / 1 / 14 / 3; inset-block-end: 0; -webkit-mask: linear-gradient(#000 calc(100% - 1.25rem), transparent); mask: linear-gradient(#000 calc(100% - 1.25rem), transparent); }
+      /* Protect the robe at .41 and the outer candles through .82. Anchor the right
+         edge on very low displays. Long copy continues on the dark floor below. */
+      &::after, > .prayer-room > i {
+        --ph: min(68vw, 100svh, var(--available, 100%));
+        --px: max(var(--free-x, 100%), calc(.41 * var(--free-x, 100%) + 5vw));
+        --py: min(10svh, max(0px, 50svh - 34vw), calc(.5 * var(--free-y, 100%)));
+      }
+      &::after {
+        --shade: linear-gradient(90deg, #110d0a max(0px, 100vw - 177svh), rgba(13, 10, 8, .65) max(18vw, 100vw - 155svh), rgba(13, 10, 8, 0) max(58vw, 100vw - 102svh)),
+          linear-gradient(#110d0a, rgba(17, 13, 10, 0) 14%, rgba(17, 13, 10, 0) 94%, #110d0a) 0 var(--py) / 100% var(--ph) no-repeat;
+      }
+      --wall: calc(.4 * min(1180px, 100vw - 3.5rem)); /* What the title and the small line have at least. The page grows no wider than 1180px, however large the letters are: then they give way, so that the column of the title still fits and the longest small line stands in one line. */
+      > h1 { font-size: min(clamp(2.5rem, 3.9vw, 3.75rem), var(--wall) / var(--fit)); margin-block: .75rem; }
+      > .kicker { font-size: min(.8125rem, var(--wall) / 26.2); }
+      &::before { position: absolute; inset: 0; z-index: -1; grid-area: 3 / 1 / 13 / 2; border: 1px solid rgba(255, 226, 170, .2); border-block-start-color: rgba(255, 236, 200, .42); border-radius: 1.5rem; background: linear-gradient(100deg, rgba(30, 23, 17, .66), rgba(46, 33, 22, .5)); box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 240, 210, .16); -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25); pointer-events: none; border-inline-end-color: rgba(255, 206, 132, .42); }
+      [dir="rtl"] &::before { background: linear-gradient(260deg, rgba(30, 23, 17, .66), rgba(46, 33, 22, .5)); }
+      > :not(.hero-figure) :is(.btn.subtle:not(.read-aloud-btn), .share-btn), > .share-btn { background: rgba(255, 247, 227, .08); border: 1px solid rgba(255, 226, 170, .38); color: #fff7e3; &:not(:focus-visible) { box-shadow: none; } &:hover { background: rgba(255, 247, 227, .18); border-color: rgba(255, 236, 200, .62); } } /* Clear glass: only the next step is gold. */
+      > :not(.hero-figure, .prayer-room) { --theme-ink: #fff7e3; --theme-ink-soft: #ddd0bd; --theme-accent: #e6c98d; --theme-accent-strong: #e6c98d; --theme-line: rgba(211, 178, 110, .5); --text: #fff7e3; --muted: #ddd0bd; --gold: #e6c98d; --gold-soft: #e6c98d; --theme-button: #ecd29a; --theme-button-end: #cba75f; --theme-button-ink: #17120d; }
+      > :not(.kicker, h1, .hero-figure, .prayer-room) { margin: 0 1.5rem 1rem; color: #ece0cd; }
+      > h1 + :not(.kicker, .hero-figure, .prayer-room) { margin-block-start: 1.25rem; }
+      > h1::before { inset-block: -14rem -5rem; inset-inline: -50vw -9rem; background: linear-gradient(90deg, rgba(13, 10, 8, .6) calc(100% - 16rem), rgba(13, 10, 8, 0)); -webkit-mask: linear-gradient(#000 calc(100% - 7rem), transparent); mask: linear-gradient(#000 calc(100% - 7rem), transparent); }
+      [dir="rtl"] & > h1::before { background: linear-gradient(270deg, rgba(13, 10, 8, .6) calc(100% - 16rem), rgba(13, 10, 8, 0)); }
+      > :not(.hero-figure) :is(a:not(.btn), strong) { color: #fff7e3; }
+      > .scripture-quote :is(blockquote, p, figcaption, cite), > .scripture-quote > .scripture-note { color: inherit; }
+      > :not(.hero-figure) :focus-visible { outline: 3px solid #fff7e3; outline-offset: 3px; box-shadow: 0 0 0 6px #17120d; }
+      > .hero-figure.hero-figure { grid-area: 14 / 1 / 15 / 3; justify-self: center; width: min(100%, 44rem); margin-block: 2.5rem 0; }
+    }
+  }
+  /* In a rule of its own: inside `&::after` browsers before Chrome 130 and Safari 18.2 drop the answer, load the heavier picture and the light one for nothing;
+     beside the other nested rules Safari 16.5 forgets the declarations of the whole rule, and clouds stand where the cave should be. */
+  @supports (background: image-set(url("a") type("image/avif"))) {
+    :is(main.prayer-page, :root:has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"])) main.site-shell):not(#_#_, :has(> .prayer-valley)) > .hero {
+      &::after { --first: image-set(url(/media/prayer/first-tall.avif) type("image/avif"), url(/media/prayer/first-tall.webp) type("image/webp")); }
+      @media (min-aspect-ratio: 1 / 1), (min-width: 37.5em) { &::after { --first: image-set(url(/media/prayer/first-wide.avif) type("image/avif"), url(/media/prayer/first-wide.webp) type("image/webp")); } }
+    }
+  }
+}
+}
+/* Keep the full cave above the pregnancy prayer. Recover space at the two edges of the introduction. */
+@media screen and (width < 37.5em) {
+  :root:has(> head > link[rel="canonical"][href$="/saint-charbel-prayer-for-pregnancy"]) main.prayer-page > .hero + .section { padding-block: 1.5rem; }
+}
+/* Sizes that vigil.css used to bring late. From the first moment here, so that no prayer moves while somebody reads: the candle above every day of the novena,
+   the page of a prayer book, the days in three, the search. `#_` only lifts the weight. */
+@media screen and (forced-colors: none) {
+  :root:has(> head > link[hreflang="en"][href$="/saint-charbel-novena"]) main:not(#_#_) .prayer-grid > .prayer-card { position: relative; padding-block-start: 7.6rem; }
+  :root:has(> head > link[hreflang="en"][href$="/saint-charbel-novena"]) main:not(#_#_) .prayer-grid > .prayer-card::before { content: ""; position: absolute; inset-inline-start: 1.9rem; inset-block-start: 3.7rem; width: 15px; height: 3.1rem; border-radius: 3px 3px 2px 2px; background: linear-gradient(90deg, #bda98f, #fff7e3 45%, #bda98f); }
+  :root:has(> head > link[hreflang="en"][href$="/saint-charbel-novena"]) main:not(#_#_) .prayer-grid > .prayer-card::after { content: ""; position: absolute; inset-inline-start: calc(1.9rem - 2.6rem); inset-block-start: .25rem; width: calc(5.2rem + 15px); height: 5.2rem; background: radial-gradient(5px 12px at 50% 2.6rem, #fff7e3 45%, transparent), radial-gradient(9px 18px at 50% 2.45rem, #d3b26e 40%, transparent), radial-gradient(circle closest-side, rgba(211, 178, 110, .5), transparent); }
+  :root:has(> head > link[hreflang="en"][href*="/saint-charbel-prayer-for"]) main:not(#_) .card.story:not(:has(> :not(p, .prayer-amen))):has(> p:only-of-type > em:only-child) { padding: min(2.3rem, 9vw) min(2.1rem, 7vw); overflow-wrap: break-word; border: 1px solid rgba(143, 114, 84, .34); border-radius: 18px; outline: 1px solid rgba(143, 114, 84, .5); outline-offset: -10px; background: var(--panel); box-shadow: 0 18px 44px rgba(143, 114, 84, .16); }
+  :root:has(> head > link[hreflang="en"][href*="/saint-charbel-prayer-for"]):is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) main:not(#_) .card.story:not(:has(> :not(p, .prayer-amen))) > p:only-of-type:has(> em:only-child) { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.5; color: var(--theme-ink); }
+  :root:has(> head > link[hreflang="en"][href$="/saint-charbel-novena"]) main:not(#_#_) .prayer-grid:has(> :nth-child(9)) { grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 19rem), calc(33.3% - 1.2rem)), 1fr)); } /* Three beside each other at most, one where the letters are large. */
+  main:not(#_#_) #nine-days > nav.cta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(5.2rem, min(calc(33.3% - .6rem), calc((52rem - 100%) * 999))), 1fr)); gap: .6rem; } /* Three in a row, or all nine from 52rem on. */
+  main:not(#_) #nine-days > nav.cta-row > .btn { min-width: 0; padding-inline: .4rem; text-align: center; }
+  main.prayer-page:not(#_) > .section .cta-row > .btn { min-height: 48px; }
+}
+/* Long words with very large letters: they break instead of pushing the page apart. */
+.footer a { max-inline-size: 100%; overflow-wrap: anywhere; }
+main :is(.mini-section, .mini-item, .mini-item > *, .step-list > li) { min-inline-size: 0; overflow-wrap: anywhere; }
+/* Let calendar columns and policy cards yield to enlarged text. */
+@media screen {
+  main :is(.policy-card, .policy-card > *, .policy-list > *, .cw-split > *, .cw-sec, .cw-sec *, .cw-cal > *, .cw-legend > *) { min-inline-size: 0; overflow-wrap: anywhere; }
+  main:has(> .cw-sec) { container: week / inline-size; }
+  @container week (width < 48rem) {
+    main .cw-split, main .cw-sec, main .cw-three, main .cw-ways, main .cw-six, main .cw-nine { grid-template-columns: minmax(0, 1fr); }
+  }
+}
+/* The living sky of all other pages of light: sunbeams through golden clouds, sunrise for news and pictures, the window of an old chapel for the pages of his life.
+   First only its colors are there: a photograph that is as large as the window would be waited for by everybody who reads. living-sky.js paints the picture over them and moves it;
+   when that ends (`sc-sky-still`), and without scripts, the finished still picture stands here; where nothing can be painted the colors stay. Pages of prayer have their own room (its rules weigh more). */
+@supports selector(&) and (animation-composition: add) {
+@media (forced-colors: none) {
+  body:not(#_, .layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page) > main.site-shell:not(:has(> .prayer-valley, > .travel-breadcrumb)) > .hero {
+    --sky: heaven; --sky-shape: tall; --theme-button: #7d5c2f; --theme-button-end: #5c411d; --theme-button-ink: #fff7e3; /* The first button is bronze: grey on gold looked switched off. */
+    --sky-melt: linear-gradient(0deg, #f3ede3 .5rem, rgba(243, 237, 227, 0)) 0 100% / 100% 5.5rem no-repeat;
+    --sky-photo: url(/media/sky/heaven-sea.webp) 0 100% / 100% auto no-repeat, url(/media/sky/heaven-top.webp) 100% 0 / 100% auto no-repeat; --sky-now: linear-gradient(#0000, #0000);
+    :root.sc-sky-still & { --sky-now: var(--sky-photo); }
+    @media (scripting: none) { --sky-now: var(--sky-photo); }
+    &::after { z-index: -3; background: var(--sky-melt), var(--sky-veil, radial-gradient(20rem 17rem at 90% 1rem, #fffaf0, rgba(255, 247, 227, 0) 74%), linear-gradient(180deg, rgba(211, 178, 110, .34), rgba(211, 178, 110, .12) 46%, rgba(211, 178, 110, 0) 82%)), var(--sky-now), #fef2dc; }
+    [dir="rtl"] &::after { transform: scaleX(-1); }
+    > *, :is(h1, p, li, blockquote, cite, figcaption, strong, em, a, span), .btn { min-inline-size: 0; overflow-wrap: anywhere; } /* Very large letters: a long word breaks instead of leaving the window. */
+    > .kicker, > .hero-figure > figcaption { font-size: .8125rem; }
+    .btn { white-space: normal; }
+    :root:has(> head > link[hreflang="en"][href$="/saint-charbel-oil"]) & > .cta-row > .btn[href$="/saint-charbel-prayer-for-healing"],
+    :root:not(:has(> head > link[hreflang="en"]:is([href$="/saint-charbel-movie"], [href$="/saint-charbel-oil"]))) & .cta-row:nth-child(1 of .cta-row):not(:has(.read-aloud-btn)) > .btn:nth-child(1 of .btn:not([aria-pressed], [aria-haspopup], [data-share], .share-btn)), > .cta-row > .read-aloud-btn:not([aria-pressed="true"]) { background: linear-gradient(180deg, var(--theme-button), var(--theme-button-end)); color: var(--theme-button-ink); border-color: transparent; &:hover { filter: brightness(1.12); } } /* One clear next step: the first button, or Read Aloud where it stands. Two pages choose for themselves (vigil.css). */
+    :root:is(:lang(pl), :lang(fr), :has(> head > link[rel="canonical"]:is([href$="/privacy-policy"], [href$="/terms-of-service"]))) & > h1 { max-width: min(100%, 7.8em); } /* Room for the longest word. */
+    > .living-sky { position: absolute; z-index: -2; inset: 0 calc(50% - 50vw); pointer-events: none; opacity: 0; transition: opacity .9s; }
+    > .living-sky.is-lit { opacity: 1; }
+    > .living-sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    @media (min-width: 821px) { --sky-shape: wide; --sky-photo: url(/media/sky/heaven-wide.webp) 100% 100% / max(100%, 77.5rem) auto no-repeat; &::after { background: var(--sky-melt), var(--sky-veil, radial-gradient(46rem 34rem at 87% -1rem, #fffaf0, rgba(255, 247, 227, 0) 72%), linear-gradient(180deg, rgba(211, 178, 110, .36), rgba(211, 178, 110, .13) 46%, rgba(211, 178, 110, 0) 82%)), var(--sky-now), #fef5e7; } }
+  }
+  :root:has(> head > link[rel="canonical"][href$="/testimonies"]) main#main-content > .hero + .scripture-section {
+    padding-block-start: 0;
+    > .scripture-quote { margin-block-start: 0; }
+  }
+  body:not(#_) > main.site-shell:is(.gallery-page, .media-hub, :has(> .section > .news-feed, > .news-feed, .news-list)) > .hero {
+    --sky: sunrise;
+    /* Keep a bank of sky above a stacked photograph even before the canvas arrives. */
+    > .news-standfirst:has(+ .hero-figure) { margin-block-end: clamp(3rem, 8vw, 5rem); }
+  }
+  :root:has(> head > link[hreflang="en"]:is([href$="/history"], [href$="/maronite-history"], [href$="/saint-charbel"], [href$="/saint-charbel-encyclopedia"], [href$="/saint-charbel-tomb"], [href$="/saint-charbel-hermitage"], [href$="/saint-charbel-relics"], [href$="/saint-charbel-feast-day"], [href$="/saint-charbel-canonization"], [href$="/how-did-saint-charbel-die"])) > body:not(#_, .travel-page) > main.site-shell > .hero {
+    --sky: chapel; --sky-photo: url(/media/sky/chapel-tall.webp) 100% calc(var(--bar, 0px) - 1rem) / 100% auto no-repeat;
+    &::after { background: var(--sky-melt), linear-gradient(105deg, rgba(211, 178, 110, 0) 46%, rgba(255, 250, 238, .75) 62%, rgba(211, 178, 110, 0) 80%), var(--sky-now), #f6eade; }
+    &::before { content: ""; position: absolute; z-index: -1; inset-block: calc(var(--bar, 0px) + 9rem) 5rem; inset-inline: 0 auto; inline-size: min(100%, 38rem); border-radius: 3rem; background: rgba(247, 238, 225, .58); box-shadow: 0 0 2.5rem 2rem rgba(247, 238, 225, .58); pointer-events: none; } /* The wall stays light behind the words, also where very large letters reach the vase in the window. */
+    @media (min-width: 821px) { --sky-photo: url(/media/sky/chapel-wide.webp) 100% calc(var(--bar, 0px) * .3) / max(100%, 77.5rem) auto no-repeat; &::after { background: var(--sky-melt), linear-gradient(118deg, rgba(211, 178, 110, .10) 30%, rgba(255, 250, 238, .8) 50%, rgba(211, 178, 110, .06) 66%), var(--sky-now), #f3e7d6; } }
+  }
+}
+}
+/* room:end */
 /* The saints: wide rings of light, as around an icon. */
 body:is(.is-saints-shelf, .is-saint-page, :has(> main.portrait-cards)):not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero { --light: radial-gradient(circle at var(--sun-x) 0%, #fff7e3 calc(var(--sun) * 5), rgba(255, 247, 227, .7) calc(var(--sun) * 11), rgba(255, 247, 227, .3) calc(var(--sun) * 19), rgba(255, 247, 227, .85) calc(var(--sun) * 19.5) calc(var(--sun) * 19.8), rgba(255, 247, 227, .25) calc(var(--sun) * 20.6), rgba(255, 247, 227, .1) calc(var(--sun) * 31), rgba(255, 247, 227, .7) calc(var(--sun) * 31.6) calc(var(--sun) * 31.8), rgba(255, 247, 227, 0) calc(var(--sun) * 34)); }
 /* History: broad slanting beams, as through a chapel window. */
@@ -3790,14 +4066,25 @@ html:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure) { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure) > :not([data-sc-vigil]) { grid-column: 1; min-width: 0; }
   /* The photograph stands beside exactly as many rows as there are, so no empty rows add their gaps below. */
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(2):last-child) { grid-template-rows: 1fr; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(3):last-child) { grid-template-rows: auto 1fr; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(4):last-child) { grid-template-rows: auto auto 1fr; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(5):last-child) { grid-template-rows: auto auto auto 1fr; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(6):last-child) { grid-template-rows: auto auto auto auto 1fr; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(7):last-child) { grid-template-rows: auto auto auto auto auto 1fr; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(8):last-child) { grid-template-rows: auto auto auto auto auto auto 1fr; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(9):last-child) { grid-template-rows: auto auto auto auto auto auto auto 1fr; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(2 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: 1fr; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(3 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto 1fr; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(4 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto auto 1fr; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(5 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto auto auto 1fr; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(6 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto auto auto auto 1fr; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(7 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto auto auto auto auto 1fr; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(8 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto auto auto auto auto auto 1fr; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(9 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto auto auto auto auto auto auto 1fr; }
+  /* Chrome before 111 cannot count only some children. It also gets no scene in the opening, so there all children count. */
+  @supports not selector(:nth-child(1 of a)) {
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(2):last-child) { grid-template-rows: 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(3):last-child) { grid-template-rows: auto 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(4):last-child) { grid-template-rows: auto auto 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(5):last-child) { grid-template-rows: auto auto auto 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(6):last-child) { grid-template-rows: auto auto auto auto 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(7):last-child) { grid-template-rows: auto auto auto auto auto 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(8):last-child) { grid-template-rows: auto auto auto auto auto auto 1fr; }
+    body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(9):last-child) { grid-template-rows: auto auto auto auto auto auto auto 1fr; }
+  }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure) > .hero-figure { grid-column: 2; grid-row: 1 / -1; margin: 0; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero, .annaya-tour-hero, .film-news-article)) > main.site-shell > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .arrive-grid, .sc-glance, .mockup-product, .news-row-link, .shelf-section, .gallery-grid, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); column-gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero, .annaya-tour-hero, .film-news-article)) > main.site-shell > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .arrive-grid, .sc-glance, .mockup-product, .news-row-link, .shelf-section, .gallery-grid, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) > * { grid-column: 2; min-width: 0; }
@@ -3852,6 +4139,8 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 @media screen {
 main .news-list:has([id^="saint-day"]) { display: grid; gap: 1rem; }
 main .news-list:has([id^="saint-day"]) > li { min-width: 0; }
+main .news-list [id^="saint-day"] :is(.news-lead-kicker, .news-lead-title) { overflow-wrap: anywhere; }
+main .news-list [id^="saint-day"] .news-lead-title thai-word { display: inline-block; max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
 main .news-list:has([id^="saint-day"]) > li > .news-row { align-content: start; box-sizing: border-box; height: 100%; margin: 0; padding: min(1.25rem, 4vw) min(1.35rem, 3.5vw); border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
 }
 @media screen and (min-width: 1000px) and (min-width: 62.5em) { main .news-list:has([id^="saint-day"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -3868,7 +4157,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 /* Words that were faded to look quiet on black must stay readable on ivory. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell :is(figcaption, .cw-n, .cw-note, .cw-week li) { opacity: 1; }
 /* The mark of the keyboard focus must be seen on ivory and on night alike. */
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > :not(.hero, .sc-doors, .letters-globe) :focus-visible { outline-color: #705427; }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > :not(.hero, .sc-doors, .letters-globe, .prayer-valley) :focus-visible { outline-color: #705427; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > :is(.section:nth-of-type(5n), .letters-globe) :focus-visible, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero :focus-visible { outline-color: #473325; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .shelf-search input:focus-visible, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .shelf-jump a:focus-visible, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .shelf-book a:focus-visible { outline-color: #705427; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell :is(.bead-numbers, .bead-labels) { overflow-wrap: normal; }
@@ -3985,20 +4274,15 @@ body.layout-open > main.site-shell > .sc-latest-episode .sc-latest-episode-credi
 body.layout-open > main.site-shell > :not(.home-cinematic-hero) .btn { border-radius: 12px; }
 body.layout-open > main.site-shell > :not(.home-cinematic-hero, .sc-doors, .sc-latest-episode) { overflow-wrap: break-word; }
 }
-@media screen and (max-width: 480px) { body.layout-open > main.site-shell > :not(.home-cinematic-hero, .sc-doors, .sc-latest-episode) :is(h2, h3, p, li, a, span, strong, label, figcaption) { overflow-wrap: anywhere; } body.layout-open > main.site-shell > .sc-doors { padding-inline: max(4vw, min(.84rem, 4.2vw)); } body.layout-open > main.site-shell .doors-links { grid-template-columns: minmax(0, 1fr); } body.layout-open > main.site-shell .home-portrait { padding: 2vw 2vw 3vw; } }
+@media screen and (max-width: 480px) { body.layout-open > main.site-shell > :not(.home-cinematic-hero, .home-ways, .sc-doors, .sc-latest-episode) :is(h2, h3, p, li, a, span, strong, label, figcaption) { overflow-wrap: anywhere; } body.layout-open > main.site-shell > .sc-doors { padding-inline: max(4vw, min(.84rem, 4.2vw)); } body.layout-open > main.site-shell .home-portrait { padding: 2vw 2vw 3vw; } }
 @media screen {
 /* The great table of contents: ivory doors standing in the light. */
 body.layout-open > main.site-shell > .sc-doors { --doors-ink: #473325; --doors-muted: #57463a; --doors-gold: #705427; --doors-line: rgba(143, 114, 84, .42); --theme-ink: #231d16; --theme-ink-soft: #473325; color: #231d16; border-radius: 28px; background: linear-gradient(180deg, rgba(255, 247, 227, .94), rgba(243, 237, 227, .94)); box-shadow: 0 0 0 7px rgba(255, 247, 227, .2), 0 26px 70px rgba(91, 73, 55, .3); }
-body.layout-open > main.site-shell > .sc-doors .doors-card { background: linear-gradient(180deg, #fff7e3, #f3ede3); box-shadow: 0 16px 40px rgba(143, 114, 84, .22); }
 body.layout-open > main.site-shell > .sc-doors > h2 { color: #231d16; }
 body.layout-open > main.site-shell > .sc-doors a:not(.btn) { color: #473325; }
-body.layout-open > main.site-shell > .sc-doors .doors-photo h3 { color: #fff7e3; }
 body.layout-open > .footer { color: #ddd0bd; background: linear-gradient(180deg, #28231f, #171411); padding-block: 4rem 2.6rem; }
-body.layout-open > main.site-shell .doors-photo::after { background: linear-gradient(180deg, rgba(23, 20, 17, .15), rgba(23, 20, 17, .74) 62%, rgba(23, 20, 17, .9)); }
 }
-@media screen and (max-width: 480px) { body.layout-open > main.site-shell > .sc-doors .doors-card:first-child .doors-photo { min-height: max(220px, min(12.5rem, calc(200vw - 420px))); } }
 @media screen {
-body.layout-open > main.site-shell > .sc-doors .doors-card:not(:first-child) .doors-photo { min-height: max(170px, min(8rem, 24vw)); }
 body.layout-open > main.site-shell .follow-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 /* What Hindi and Thai readers find in their own language. */
 body.layout-open > main.site-shell > .launch-availability.launch-availability :is(p, a, span, div) { color: #231d16; }
@@ -4052,7 +4336,7 @@ body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-h
    font-size-adjust is the height of the small letters in the fonts of the site, .386 and .54, and 1.366 the line that Manrope makes by itself: until
    they have come, the font of the system takes nearly the same room and nothing jumps. */
 body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > * { grid-column: 1; min-width: 0; }
-body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .kicker { grid-row: 1; justify-self: start; margin-block: calc(var(--bar, 0px) + .3rem) .25rem; padding-block: .1rem .2rem; line-height: 1.366; color: #473325; border-bottom-color: rgba(112, 84, 39, .42); }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .kicker { position: relative; z-index: 1; grid-row: 1; justify-self: start; margin-block: calc(var(--bar, 0px) + .3rem) .25rem; padding-block: .1rem .2rem; line-height: 1.366; color: #473325; border-bottom-color: rgba(112, 84, 39, .42); }
 body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > h1 { grid-row: 2; max-width: none; margin-block: -.35rem .35rem; color: #231d16; --name: min(max(1.6rem, 8vw), 10.6vw, 3rem); font-size: var(--name); font-size-adjust: .386; line-height: 1.06; white-space: pre-line; overflow-wrap: break-word; }
 body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > h1::first-line { color: #5b4937; font-size: min(1.35rem, calc(var(--name) * .69)); line-height: calc(var(--name) * 1.02); } /* Chrome gives this line the height of the large one anyway, Safari only when told. */
 body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img:is([src$="/l3.webp"], [src$="/g3.webp"])) > .meditation-hero > h1 { max-width: 7.4em; } /* These two never fit on one line, whatever the font. */
@@ -4244,6 +4528,8 @@ body.layout-open > main.site-shell > .launch-availability > .launch-availability
 /* The foot of the children's books stands on the dark stage; storybook-joy.css still wrote it brown for the old cream page (contrast 1.9). */
 html > body.is-story-page .footer { color: #c7bdb0; }
 html > body.is-story-page .footer a { color: #d4b58e; }
+/* Without scripts nobody folds the links away: the plain header goes with the page instead of covering it, and a long name takes two lines. */
+@media screen and (scripting: none) { .topbar { position: relative; } .topbar .links :is(a, span) { flex-shrink: 1; flex-wrap: wrap; max-width: 100%; white-space: normal; } }
 /* menu:start */
 @media screen {
 /* The menu. At the top of a page one quiet line: three lines, the name, the language. Once the page is scrolled, a slim glass bar that
@@ -4261,7 +4547,8 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar > .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0; width: auto; min-height: calc(var(--sc-top) - env(safe-area-inset-top)); margin: 0; padding: 0; }
   :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar > .nav > * { pointer-events: auto; }
   :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar > .nav > :is(.links, .scs-trigger, .lang-switcher, .sc-install-app-btn) { position: absolute; visibility: hidden; animation: sc-menu-late 0s 4s forwards; }
-  :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar .brand { display: flex; flex: none; align-items: center; justify-content: center; min-width: min-content; min-height: 44px; gap: 0; color: var(--sc-ink); font-size: min(1.625rem, 6.9vw); font-weight: 700; line-height: 1.05; letter-spacing: normal; text-align: center; white-space: nowrap; overflow-wrap: normal; }
+  /* The name is a signature in a line of fixed height. A browser's own text size ("aA" in Safari) enlarges the words of the page, not the signature: in two lines it would be cut at the top of the window. */
+  :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar .brand { display: flex; flex: none; align-items: center; justify-content: center; min-width: min-content; min-height: 44px; gap: 0; color: var(--sc-ink); font-size: min(1.625rem, 6.9vw); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-weight: 700; line-height: 1.05; letter-spacing: normal; text-align: center; white-space: nowrap; overflow-wrap: normal; }
   :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar :is(.brand-mark, .lang-switcher-slot) { display: none; }
   :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a):not(:lang(hi), :lang(th)) > .topbar .brand, #sc-bar#sc-bar#sc-bar:not(:lang(hi), :lang(th)) :is(.sc-menu-place, .sc-menu-way) > .sc-menu-name, .sc-menu-wide #sc-bar#sc-bar#sc-bar:not(:lang(hi), :lang(th)) .sc-menu-btn { font-family: 'Cormorant Garamond', 'Noto Naskh Arabic', serif; }
   /* The sky of a text page begins behind the line. */
@@ -4294,6 +4581,18 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   #sc-bar#sc-bar#sc-bar > .nav { -webkit-tap-highlight-color: rgba(211, 178, 110, .24); position: absolute; inset: env(safe-area-inset-top) 0 auto; box-sizing: border-box; display: grid; grid-template: 100% / minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); height: calc(var(--sc-top) - env(safe-area-inset-top)); min-height: 0; padding-inline: 7px; }
   #sc-bar#sc-bar#sc-bar :is(.sc-menu-btn, .scs-trigger, .lang-switcher) { appearance: none; position: relative; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 7px; width: auto; min-width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 0 10px; border: 0; border-radius: 22px; background: none; box-shadow: none; color: var(--sc-ink); font-size: .875rem; font-weight: 700; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   #sc-bar#sc-bar#sc-bar > .nav > *, #sc-bar#sc-bar#sc-bar .lang-switcher, #sc-bar#sc-bar#sc-bar .scs-trigger { grid-area: auto; }
+  /* The first column already reserves as much room as the two tools opposite.
+     Keep all four targets separate, including when the bar comes down to follow the reader. */
+  #sc-bar#sc-bar#sc-bar .sc-menu-start { display: flex; align-items: center; justify-self: start; flex: none; }
+  html:not(.sc-menu-wide) #sc-bar#sc-bar#sc-bar .sc-menu-start + .brand { white-space: normal; text-wrap: balance; }
+  #sc-bar#sc-bar#sc-bar .sc-motion:not([hidden]) { appearance: none; box-sizing: border-box; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin: 0; border: 0; border-radius: 50%; color: var(--sc-ink); background: transparent; box-shadow: none; cursor: pointer; }
+  #sc-bar#sc-bar#sc-bar .sc-motion::before, #sc-bar#sc-bar#sc-bar .sc-motion::after { content: ""; grid-area: 1 / 1; box-sizing: border-box; }
+  #sc-bar#sc-bar#sc-bar .sc-motion::before { width: 32px; height: 32px; border: 1.5px solid currentColor; border-radius: 50%; background: var(--sc-on); }
+  #sc-bar#sc-bar#sc-bar .sc-motion::after { width: 10px; height: 12px; border-inline: 3px solid; }
+  [data-sc-still] #sc-bar#sc-bar#sc-bar .sc-motion::after { width: 0; height: 0; border: 7px solid transparent; border-right: none; border-left: 11px solid; margin-left: 3px; }
+  #sc-bar#sc-bar#sc-bar .sc-motion:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+  @media (hover: hover) { #sc-bar#sc-bar#sc-bar .sc-motion:hover { background: var(--sc-wash); } }
+  @media (prefers-reduced-motion: reduce) { #sc-bar#sc-bar#sc-bar .sc-motion.sc-motion { display: none; } }
   #sc-bar#sc-bar#sc-bar .sc-menu-btn { justify-self: start; }
   #sc-bar#sc-bar#sc-bar .sc-menu-btn > .sc-menu-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   #sc-bar#sc-bar#sc-bar .sc-menu-icon { flex: none; width: 22px; height: 22px; }
@@ -4311,7 +4610,7 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   .sc-menu-afloat.sc-menu-day #sc-bar#sc-bar#sc-bar::before, .sc-menu-afloat:not(.sc-menu-day) #sc-bar#sc-bar#sc-bar::after { opacity: 1; }
   .sc-menu-afloat #sc-bar#sc-bar#sc-bar { position: sticky; top: 0; }
   .sc-menu-afloat #sc-bar#sc-bar#sc-bar > .nav { display: flex; flex-wrap: nowrap; gap: 10px; inset: var(--sc-gap) var(--sc-side) auto; height: var(--sc-tall); padding-inline: 8px 6px; }
-  .sc-menu-afloat #sc-bar#sc-bar#sc-bar .sc-menu-btn { margin-inline-end: -10px; } /* The name stands in the middle between the lines and the seal. */
+  .sc-menu-afloat:not(.sc-menu-wide) #sc-bar#sc-bar#sc-bar > .nav > :is(.sc-menu-start, .sc-menu-btn) { margin-inline-end: -10px; } /* The name stands in the middle between the lines and the seal. */
   .sc-menu-afloat #sc-bar#sc-bar#sc-bar .brand { flex: 1 9999 auto; font-size: min(1.375rem, 5.8vw); white-space: normal; text-wrap: balance; }
   .sc-menu-away #sc-bar#sc-bar#sc-bar:not(:has(:focus-visible)) { transform: translate3d(0, calc(-100% - 4.5rem), 0); }
   /* The Hindi and Thai letters of the site's own fonts stand high in their line. They come down onto the line of the signs beside them. */
@@ -4339,7 +4638,7 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   .sc-menu-flame { display: block; overflow: visible; }
   .sc-menu-fire { transform-box: fill-box; transform-origin: 50% 90%; }
   /* Computers: the word "Menu" and the search stand in the line too. */
-  .sc-menu-wide #sc-bar#sc-bar#sc-bar { --sc-side: max(1.25rem, 50% - 430px); --sc-gap: max(16px, env(safe-area-inset-top)); --sc-tall: max(60px, 2.6rem); }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar { --sc-side: max(1.25rem, 50% - 26.875rem); --sc-gap: max(16px, env(safe-area-inset-top)); --sc-tall: max(60px, 2.6rem); }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar > .nav { display: grid; padding-inline: calc(clamp(1.25rem, 3.4vw, 3rem) - 14px) calc(clamp(1.25rem, 3.4vw, 3rem) - 10px); }
   .sc-menu-wide.sc-menu-afloat #sc-bar#sc-bar#sc-bar > .nav { gap: 1rem; padding-inline: 13px 8px; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-btn { margin: 0; gap: 12px; padding-inline: 10px 14px; font-size: 1.4375rem; }
@@ -4377,6 +4676,11 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   #sc-bar#sc-bar#sc-bar .sc-menu-tile > svg { position: absolute; top: 14px; inset-inline-end: 18px; }
   #sc-bar#sc-bar#sc-bar .sc-menu-tile > .sc-menu-flame { width: 18px; height: 28px; }
   #sc-bar#sc-bar#sc-bar .sc-menu-tile > .sc-menu-icon { top: 15px; width: 24px; height: 24px; color: #705427; }
+  /* Two places of prayer have their picture here, as on the homepage: the library in its mountain, and the angel. */
+  #sc-bar#sc-bar#sc-bar .sc-menu-doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.2rem), 1fr)); gap: 12px; margin-block: 14px 0; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-door { position: relative; isolation: isolate; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: end; min-height: 138px; padding: 92px 12px 11px; border: 1px solid #d3b26e; border-radius: 10rem 10rem 20px 20px / 84px 84px 20px 20px; background: #171411; color: #fff7e3; font-size: min(.9375rem, 8.2vw); font-weight: 600; line-height: 1.2; text-align: center; overflow: hidden; overflow-wrap: break-word; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-scene { position: absolute; z-index: -1; inset: 0 0 auto; width: 100%; height: 98px; object-fit: cover; -webkit-mask: linear-gradient(#000 74%, transparent); mask: linear-gradient(#000 74%, transparent); }
+  #sc-bar#sc-bar#sc-bar .sc-menu-door :is(.enc-language, .launch-english-qualifier) { color: #ddd0bd; }
   /* The places */
   #sc-bar#sc-bar#sc-bar .links { position: static; display: block; margin: 0; padding: 0; overflow: visible; visibility: inherit; animation: none; }
   #sc-bar#sc-bar#sc-bar :is(.links > a, .nav-parent, .nav-sub a) { box-sizing: border-box; display: block; align-content: center; width: auto; max-width: none; min-height: 44px; margin: 0; padding: 5px 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: #473325; font-size: 1.0625rem; font-weight: 500; line-height: 1.3; white-space: normal; overflow-wrap: break-word; }
@@ -4421,12 +4725,22 @@ html > body.is-story-page .footer a { color: #d4b58e; }
     #sc-bar#sc-bar#sc-bar .sc-menu-tile { justify-content: center; min-height: 60px; padding: 8px 56px 8px 18px; }
     [dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-tile { padding: 8px 18px 8px 56px; }
     #sc-bar#sc-bar#sc-bar .sc-menu-tile > svg, #sc-bar#sc-bar#sc-bar .sc-menu-tile > .sc-menu-icon { top: 50%; translate: 0 -50%; }
+    #sc-bar#sc-bar#sc-bar .sc-menu-door { align-items: start; justify-content: center; min-height: 72px; padding: 8px 45% 8px 18px; border-radius: 20px; text-align: start; }
+    [dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-door { padding: 8px 18px 8px 45%; }
+    #sc-bar#sc-bar#sc-bar .sc-menu-scene { inset: 0 0 0 auto; width: 46%; height: 100%; -webkit-mask: linear-gradient(90deg, transparent, #000 40%); mask: linear-gradient(90deg, transparent, #000 40%); }
+    [dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-scene { inset: 0 auto 0 0; -webkit-mask: linear-gradient(270deg, transparent, #000 40%); mask: linear-gradient(270deg, transparent, #000 40%); }
   }
 
   /* Computers: the words, their pages and a tall photograph side by side. */
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-sheet { scrollbar-gutter: stable; --sc-row: clamp(2.875rem, (100dvh - 16.5rem) / 8, 4.625rem); --sc-words: clamp(14.5rem, 21.5vw, 20rem); --sc-air: clamp(2rem, 4vw, 3.5rem); display: grid; grid-template: minmax(max-content, 1fr) auto / minmax(0, 1fr) auto; column-gap: var(--sc-air); padding: .75rem max(4.4vw, 50% - 42rem) 2.5rem max(6.6vw, 50% - 42rem); background: linear-gradient(100deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 60%) border-box, linear-gradient(100deg, #fff7e3 30%, #f4e9d8 160%) border-box; }
   .sc-menu-wide[dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-sheet { padding-inline: max(6.6vw, 50% - 42rem) max(4.4vw, 50% - 42rem); }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-tiles, .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-face { display: none; }
+  /* The two doors stand below the pages of the chosen place, in low windows too. nav.js measures the list. */
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-doors { grid-area: 1 / 1 / 3 / 2; align-self: end; justify-self: end; grid-template-columns: repeat(2, minmax(0, 13rem)); box-sizing: border-box; width: calc(100% - var(--sc-words) - var(--sc-air)); margin: 0; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-door { min-height: 106px; padding: 76px 10px 9px; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-scene { height: 82px; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-door:last-child .sc-menu-scene { object-position: 50% 14%; } /* His robe belongs to him. */
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-doors.sc-menu-full { visibility: hidden; } /* A long list needs their place. The list of prayers names both first. */
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .links { position: relative; grid-area: 1 / 1; padding-inline-end: calc(100% - var(--sc-words)); }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar :is(.links > a, .nav-parent).sc-menu-place { min-height: var(--sc-row); padding-block: 2px; color: #837c71; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-place > .sc-menu-name { font-size: min(var(--sc-row) * .62, var(--sc-words) * .152); line-height: 1; overflow-wrap: normal; }
@@ -4451,7 +4765,8 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-sub > * { break-inside: avoid; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-end { grid-area: 2 / 1; justify-content: start; column-gap: 2.25rem; align-items: end; }
 }
-@media screen and (scripting: enabled) and (min-width: 1100px) {
+/* Everything here is measured in letters, so the window is asked in letters too: 1100 and 1700 px with the usual ones. With larger ones the lists ran under the photograph. */
+@media screen and (scripting: enabled) and (min-width: 68.75em) {
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-view { grid-area: 1 / 2 / 3 / 3; position: relative; isolation: isolate; display: block; width: clamp(15rem, 43vw - 12.5rem, 30rem); min-height: 24rem; max-height: 54rem; border-radius: 26px; background: #231d16; box-shadow: 0 24px 60px rgba(91, 73, 55, .28); overflow: hidden; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .links > a :is(.enc-language, .launch-english-qualifier) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* The photograph says it. */
   #sc-bar#sc-bar#sc-bar .sc-menu-tall { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -4463,10 +4778,13 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   [dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-step > .sc-menu-icon { transform: scaleX(-1); }
   #sc-bar#sc-bar#sc-bar .sc-menu-step > .sc-menu-flame { width: 13px; height: 21px; }
 }
-@media screen and (scripting: enabled) and (min-width: 1700px) {
+@media screen and (scripting: enabled) and (min-width: 106.25em) {
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-sheet { --sc-row: clamp(2.875rem, (100dvh - 16.5rem) / 8, 5.5rem); --sc-words: 24rem; --sc-air: 4rem; padding-inline: max(6.6vw, 50% - 56rem) max(4.4vw, 50% - 56rem); }
   .sc-menu-wide[dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-sheet { padding-inline: max(6.6vw, 50% - 56rem) max(4.4vw, 50% - 56rem); }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-view { width: 35rem; max-height: 60rem; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-doors { grid-template-columns: repeat(2, minmax(0, 17rem)); }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-door { min-height: 152px; padding-block-start: 116px; font-size: 1.0625rem; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-scene { height: 124px; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-sub a { font-size: 1.1875rem; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-group:not(:has(.nav-sub > :nth-child(9))) > .nav-sub a { font-size: 1.4375rem; }
 }
@@ -4493,10 +4811,33 @@ html > body.is-story-page .footer a { color: #d4b58e; }
 /* Paper keeps the plain header. */
 }
 @media print {
-  .topbar :is(.sc-menu-btn, .sc-menu-begin, .sc-menu-tote, .sc-menu-tiles, .sc-menu-view, .sc-menu-go, .sc-menu-face, .sc-menu-tongue, .sc-menu-short, .sc-menu-icon) { display: none; }
+  .topbar { position: static !important; transform: none !important; transition: none !important; } /* A header that floats would lie on the words of the sheet where the reader stopped. */
+  .topbar > .nav > :not(.brand, :has(.brand)) { display: none !important; } /* Nobody can press a menu on paper, and on a phone it filled the first sheet. */
+  .topbar :is(.sc-menu-btn, .sc-menu-begin, .sc-menu-tote, .sc-menu-doors, .sc-menu-tiles, .sc-menu-view, .sc-menu-go, .sc-menu-face, .sc-menu-tongue, .sc-menu-short, .sc-menu-icon) { display: none; }
   .topbar :is(.sc-menu-tools, .sc-menu-sheet, .sc-menu-end) { display: contents; }
 }
 /* menu:end */
+
+/* calm:start */
+/* The same choice applies below the fold, even to sections that have not arrived yet. */
+html[data-sc-still], html[data-sc-still] body, html[data-sc-still] body *, html[data-sc-still] body *::before, html[data-sc-still] body *::after {
+  scroll-behavior: auto !important;
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  animation-timeline: auto !important;
+  transition: none !important;
+}
+html[data-sc-still] body .reveal-pending { opacity: 1 !important; transform: none !important; }
+/* calm:end */
+/* paper:start */
+@media print {
+  /* The scene stays on the screen. On paper these pages are plain: black words on white, and the opening may go on over a sheet's end. The home page and the store have their own paper. */
+  html:has(> body:not(.layout-open, .store-page) > main.site-shell), html:has(> body:not(.layout-open, .store-page) > main.site-shell) :not(img, svg, svg *) { background: none !important; color: #000 !important; text-shadow: none !important; box-shadow: none !important; }
+  body:not(.layout-open, .store-page) > main.site-shell > .hero { display: block !important; overflow: visible !important; min-height: 0 !important; }
+  body:not(.layout-open, .store-page) > main.site-shell > .hero::before, body:not(.layout-open, .store-page) > main.site-shell > .hero::after, main > .hero > [data-sc-vigil] { display: none !important; }
+  body:not(.layout-open, .store-page) > main.site-shell > .hero > h1 { margin-block: .5rem 1rem !important; padding: 0 !important; }
+}
+/* paper:end */
 @media screen {
 /* The online tour of Annaya opens in the same light. Its five large photographs keep their dark frames. */
 body:has(> main.site-shell > .annaya-tour-hero) > main.site-shell { overflow: visible; }
@@ -4655,21 +4996,132 @@ body.layout-open > main.site-shell .home-news-all { flex: 0 1 auto; gap: .4rem; 
 /* The library: short, folded, close together. */
 body.layout-open > main.site-shell > .sc-doors > h2 { margin-block: 0 .8rem; font-weight: 700; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.05; }
 /* Two links that read as one sentence: pray today's Rosary, or browse all prayers. */
-body.layout-open > main.site-shell > .sc-doors > .home-first-links { font-size: 1.05rem; }
-body.layout-open > main.site-shell > .sc-doors > .home-first-links .home-hero-link.home-hero-link { display: inline; padding-block: .7rem; color: #705427; line-height: 2.1; text-shadow: none; overflow-wrap: anywhere; text-decoration-color: rgba(112, 84, 39, .45); }
+body.layout-open > main.site-shell > .sc-doors > .home-first-links { font-size: 1.0625rem; }
+body.layout-open > main.site-shell > .sc-doors > .home-first-links .home-hero-link.home-hero-link { display: inline-block; max-width: 100%; padding-block: .7rem; color: #705427; line-height: 1.5; text-shadow: none; overflow-wrap: anywhere; text-decoration-color: rgba(112, 84, 39, .45); }
 body.layout-open > main.site-shell > .sc-doors > .home-first-links .home-hero-cta2 { margin-inline-end: .35em; }
-body.layout-open > main.site-shell > .sc-doors > .home-hero-quick { justify-content: flex-start; margin-block: .7rem 1.6rem; }
-body.layout-open > main.site-shell > .sc-doors > .home-hero-quick a { box-sizing: border-box; flex-wrap: wrap; max-width: 100%; overflow-wrap: anywhere; border-color: rgba(112, 84, 39, .45); background: rgba(255, 247, 227, .8); color: #231d16; }
-body.layout-open > main.site-shell > .sc-doors > .doors-grid { gap: .9rem; }
-body.layout-open > main.site-shell > .sc-doors .doors-card { display: block; container: door / inline-size; }
-/* The name of a card stands in the card and makes it as high as it needs. */
-body.layout-open > main.site-shell > .sc-doors .doors-card > summary { display: flex; align-items: flex-end; min-height: 6.4rem; cursor: pointer; list-style: none; }
-body.layout-open > main.site-shell > .sc-doors .doors-card > summary::-webkit-details-marker { display: none; }
-body.layout-open > main.site-shell > .sc-doors .doors-card > summary h3 { position: relative; inset: auto; box-sizing: border-box; width: 100%; padding-block: 1.1rem 1rem; padding-inline: 1.2rem 3.4rem; font-size: clamp(1.45rem, 2.4vw, 1.9rem); overflow-wrap: break-word; }
-@container door (max-width: 13rem) { body.layout-open > main.site-shell > .sc-doors .doors-card > summary h3 { padding: 1.1rem 1rem 3.4rem; hyphens: auto; } }
-body.layout-open > main.site-shell > .sc-doors .doors-card > summary::before { content: "+"; position: absolute; z-index: 2; inset-block-end: .9rem; inset-inline-end: 1rem; width: 1.9rem; height: 1.9rem; border: 1px solid rgba(255, 247, 227, .75); border-radius: 50%; color: #fff7e3; font-size: 1.3rem; line-height: 1.75rem; text-align: center; }
-body.layout-open > main.site-shell > .sc-doors .doors-card[open] > summary::before { content: "\2212"; }
-body.layout-open > main.site-shell > .sc-doors .doors-card > summary:focus-visible { outline: 3px solid #fff7e3; outline-offset: -6px; }
+body.layout-open > main.site-shell > .sc-doors > .home-hero-quick { justify-content: center; margin-block: 1rem 0; }
+body.layout-open > main.site-shell > .sc-doors > .home-hero-quick a { box-sizing: border-box; font-size: 1.0625rem; flex-wrap: wrap; max-width: 100%; overflow-wrap: anywhere; border-color: rgba(112, 84, 39, .45); background: rgba(255, 247, 227, .8); color: #231d16; }
+/* library:start */
+/* The library is an arcade of five windows. A name stands under its window, so no shade lies on the picture. The window that is open throws its light
+   on the paper below, and there stand its links. In the narrowest room, and with very large letters, they stand one below the other. */
+body.layout-open > main.site-shell > .sc-doors { container: library / inline-size; }
+body.layout-open > main.site-shell > .sc-doors > .doors-grid { --gap: 0rem; display: grid; grid-template-columns: minmax(0, 24rem); justify-content: center; gap: 0 var(--gap); margin-block: 2rem 1rem; interpolate-size: allow-keywords; }
+body.layout-open > main.site-shell > .sc-doors .doors-card { --n: 0; --at: 50%; --from: var(--at); display: block; grid-column: auto; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; }
+body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(2) { --n: 1; }
+body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(3) { --n: 2; }
+body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(4) { --n: 3; }
+body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(5) { --n: 4; }
+[dir="rtl"] body.layout-open > main.site-shell > .sc-doors .doors-card { --from: calc(100% - var(--at)); }
+body.layout-open > main.site-shell > .sc-doors .doors-window { --tall: 80%; position: relative; display: block; align-self: start; padding: 0 0 1.5rem; border-radius: 1rem; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+body.layout-open > main.site-shell > .sc-doors .doors-window::-webkit-details-marker { display: none; }
+body.layout-open > main.site-shell > .sc-doors .doors-window:focus-visible { outline: 3px solid #705427; outline-offset: .5rem; }
+body.layout-open > main.site-shell > .sc-doors .doors-window > h3 { margin: 1.75rem 0 0; color: #231d16; font-size: 1.375rem; font-weight: 600; line-height: 1.1; text-align: center; text-wrap: balance; overflow-wrap: break-word; transition: color .3s ease; }
+:is(:lang(ar), :lang(hi), :lang(th)) body.layout-open > main.site-shell > .sc-doors .doors-window > h3 { line-height: 1.35; }
+/* The opening in the stone: a pale frame around it, and inside the shade of its own depth. The light comes from above. */
+body.layout-open > main.site-shell > .sc-doors .doors-view { --round: 62.5%; --cut: 5 / 9; --half: -90%; position: relative; isolation: isolate; display: block; overflow: hidden; aspect-ratio: 5 / 4; border-radius: 50% 50% .5rem .5rem / var(--round) var(--round) .5rem .5rem; background: #2c2117; box-shadow: 0 0 0 .25rem #fffaf0, 0 0 0 calc(.25rem + 1px) rgba(143, 114, 84, .42), 0 1.25rem 1.5rem -.75rem rgba(91, 73, 55, .55); transition: box-shadow .5s ease; }
+/* The picture and the light in it are one sheet behind the opening, a little larger than it. */
+body.layout-open > main.site-shell > .sc-doors .doors-view :is(img, picture) { display: block; }
+body.layout-open > main.site-shell > .sc-doors .doors-view img, body.layout-open > main.site-shell > .sc-doors .doors-view::before { --up: -3.5%; --down: 3.5%; position: absolute; inset-inline: 0; inset-block-start: 50%; margin-block-start: var(--half); width: 100%; height: auto; aspect-ratio: var(--cut); scale: 1.08; transition: scale 1.2s cubic-bezier(.2, .7, .2, 1), filter .6s ease; }
+body.layout-open > main.site-shell > .sc-doors .doors-view img { object-fit: cover; }
+body.layout-open > main.site-shell > .sc-doors .doors-view::before { content: ""; z-index: 1; pointer-events: none; opacity: .55; mix-blend-mode: screen; background: var(--light); }
+body.layout-open > main.site-shell > .sc-doors .doors-card:first-child .doors-view img, body.layout-open > main.site-shell > .sc-doors .doors-card:first-child .doors-view::before { --up: 0%; --down: 0%; inset-block-start: 0; margin-block-start: 0; transform-origin: 50% 0; }
+body.layout-open > main.site-shell > .sc-doors .doors-view::after { content: ""; position: absolute; z-index: 2; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255, 247, 227, .3), inset 0 1rem 1.5rem -.25rem rgba(23, 16, 9, .6), inset .5rem 0 .75rem -.5rem rgba(23, 16, 9, .5), inset -.5rem 0 .75rem -.5rem rgba(23, 16, 9, .5); }
+body.layout-open > main.site-shell > .sc-doors .doors-card:last-child .doors-view::before { inset-block-start: 0; inset-inline: -100%; width: 300%; height: 100%; margin: 0; aspect-ratio: auto; }
+/* His face needs a higher one. The last two are wide, like the half round above a door: the cross on its tower and the coast stay whole. */
+body.layout-open > main.site-shell > .sc-doors .doors-card:first-child > .doors-window { --tall: 120%; }
+body.layout-open > main.site-shell > .sc-doors .doors-card:first-child .doors-view { --round: 41.67%; aspect-ratio: 5 / 6; }
+body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(n + 4) > .doors-window { --tall: 55.56%; }
+body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(n + 4) .doors-view { --round: 90%; --cut: 9 / 5; --half: -27.78%; aspect-ratio: 9 / 5; }
+/* What shines in each: the glory behind the saint, the lit arch over his tomb, the flame, the cross on the tower, the sun on the stone. */
+body.layout-open > main.site-shell > .sc-doors .doors-card { --light: radial-gradient(26% 24% at 0% 24%, rgba(255, 214, 110, .85), transparent), radial-gradient(26% 24% at 100% 24%, rgba(255, 214, 110, .85), transparent); }
+body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(2) { --light: radial-gradient(78% 44% at 50% 62%, transparent 84%, rgba(255, 226, 168, .62) 95%, transparent 107%), radial-gradient(75% 14% at 50% 57%, rgba(255, 132, 52, .6), transparent); }
+body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(3) { --light: radial-gradient(22% 17% at 43% 59%, rgba(255, 214, 130, .9), transparent), radial-gradient(85% 52% at 43% 58%, rgba(255, 140, 50, .5), transparent); }
+body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(4) { --star: radial-gradient(1.8% 20% at 36.6% 21.8%, #fff, transparent), radial-gradient(36% 1% at 36.6% 21.8%, #fff, transparent), radial-gradient(30% 17% at 36.6% 21.8%, rgba(178, 208, 255, .85), transparent); --wide-star: radial-gradient(.8% 30% at 48.2% 26%, #fff, transparent), radial-gradient(17% 1.6% at 48.2% 26%, #fff, transparent), radial-gradient(14% 27% at 48.2% 26%, rgba(178, 208, 255, .85), transparent); --light: var(--wide-star); }
+body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(5) { --light: linear-gradient(104deg, transparent 40%, rgba(255, 244, 205, .62) 50%, transparent 60%); }
+body.layout-open > main.site-shell > .sc-doors .doors-window::before { content: "+"; position: absolute; z-index: 2; inset-inline: calc(50% - 1.25rem) auto; inset-block-start: 0; margin-block-start: calc(var(--tall) - 1.25rem); box-sizing: border-box; width: 2.5rem; height: 2.5rem; border: 1px solid rgba(112, 84, 39, .6); border-radius: 50%; background: #fffaf0; box-shadow: 0 .25rem .75rem rgba(91, 73, 55, .28); color: #705427; font: 400 1.5rem/2.25rem 'Manrope', sans-serif; text-align: center; transition: background .3s ease, color .3s ease; }
+body.layout-open > main.site-shell > .sc-doors .doors-card[open] > .doors-window::before { content: "\2212"; border-color: #705427; background: #705427; color: #fffaf0; }
+body.layout-open > main.site-shell > .sc-doors .doors-card[open] > .doors-window > h3 { color: #705427; }
+body.layout-open > main.site-shell > .sc-doors .doors-card[open] .doors-view { box-shadow: 0 0 0 .25rem #fff3cf, 0 0 0 calc(.25rem + 1px) #a9853f, 0 0 2.5rem .5rem rgba(227, 189, 122, .6); }
+body.layout-open > main.site-shell > .sc-doors > .doors-grid:has(> [open]) > .doors-card:not([open]) .doors-view img { filter: brightness(.78) saturate(.85); }
+@media (hover: hover) and (pointer: fine) {
+  body.layout-open > main.site-shell > .sc-doors > .doors-grid > .doors-card > .doors-window:hover .doors-view img { scale: 1.16; filter: none; }
+  body.layout-open > main.site-shell > .sc-doors > .doors-grid > .doors-card > .doors-window:hover .doors-view::before { scale: 1.16; opacity: 1; }
+  body.layout-open > main.site-shell > .sc-doors .doors-window:hover .doors-view { box-shadow: 0 0 0 .25rem #fff3cf, 0 0 0 calc(.25rem + 1px) #a9853f, 0 1.25rem 2.5rem -.25rem rgba(169, 133, 63, .6); }
+  body.layout-open > main.site-shell > .sc-doors .doors-window:hover > h3 { color: #705427; }
+  body.layout-open > main.site-shell > .sc-doors .doors-card:not([open]) > .doors-window:hover::before { background: #705427; color: #fffaf0; }
+}
+/* The links stand in the light of their window. */
+body.layout-open > main.site-shell > .sc-doors .doors-links { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 0 1.5rem; margin: .75rem 0 1.5rem; padding: 1rem min(2rem, 7cqi); border: 1px solid rgba(169, 133, 63, .45); border-radius: 1.5rem; background: radial-gradient(min(24rem, 80cqi) 9rem at var(--from) 0, rgba(255, 210, 120, .5), rgba(255, 210, 120, 0)), #fffaf0; }
+body.layout-open > main.site-shell > .sc-doors .doors-links::before { content: ""; position: absolute; inset-block-start: calc(-.5rem - 1px); inset-inline-start: calc(var(--at) - .5rem); width: 1rem; height: 1rem; rotate: 45deg; border: 1px solid; border-color: rgba(169, 133, 63, .6) transparent transparent rgba(169, 133, 63, .6); background: linear-gradient(135deg, #ffe9b8 50%, transparent 50%); }
+body.layout-open > main.site-shell > .sc-doors .doors-links a { gap: .75rem; min-height: 2.75rem; padding: .25rem 0; font-size: 1.0625rem; hyphens: auto; }
+body.layout-open > main.site-shell > .sc-doors .enc-legend { margin: -.75rem 0 1.5rem; padding: 0 min(2rem, 7cqi); color: #57463a; font-size: .875rem; line-height: 1.5; }
+@container library (min-width: 12rem) { body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(4) { --light: var(--star); } }
+@supports not selector(details::details-content) {
+  /* A browser that cannot place the inside of a fold shows the five as a list. */
+  @container library (min-width: 12rem) {
+    body.layout-open > main.site-shell > .sc-doors > .doors-grid { grid-template-columns: minmax(0, 1fr); }
+    body.layout-open > main.site-shell > .sc-doors .doors-card { --at: 2.25rem; }
+    body.layout-open > main.site-shell > .sc-doors .doors-card > .doors-window { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; column-gap: 1rem; padding-block: .75rem; padding-inline-end: 3rem; }
+    body.layout-open > main.site-shell > .sc-doors > .doors-grid > .doors-card .doors-view { --round: 35.72%; --cut: 5 / 9; --half: -90%; aspect-ratio: 5 / 7; }
+    body.layout-open > main.site-shell > .sc-doors .doors-window::before { inset-inline: auto 0; inset-block-start: calc(50% - 1.25rem); margin: 0; }
+    body.layout-open > main.site-shell > .sc-doors .doors-window > h3 { margin: 0; text-align: start; }
+  }
+}
+@supports selector(details::details-content) {
+  body.layout-open > main.site-shell > .sc-doors .doors-card::details-content { min-width: 0; block-size: 0; overflow: clip; opacity: 0; }
+  body.layout-open > main.site-shell > .sc-doors .doors-card[open]::details-content { block-size: auto; opacity: 1; }
+  @container library (min-width: 12rem) {
+    /* Two and two, and the wide one below them. */
+    body.layout-open > main.site-shell > .sc-doors > .doors-grid { --gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: normal; grid-auto-flow: row dense; }
+    body.layout-open > main.site-shell > .sc-doors .doors-card { --at: calc(25% - var(--gap) / 4); display: contents; }
+    body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(even) { --at: calc(75% + var(--gap) / 4); }
+    body.layout-open > main.site-shell > .sc-doors .doors-card:last-child { --at: 50%; }
+    body.layout-open > main.site-shell > .sc-doors .doors-card::before, body.layout-open > main.site-shell > .sc-doors .doors-card::after { content: none; }
+    body.layout-open > main.site-shell > .sc-doors .doors-card::details-content { grid-column: 1 / -1; }
+    body.layout-open > main.site-shell > .sc-doors .doors-card:last-child > .doors-window { grid-column: 1 / -1; }
+    body.layout-open > main.site-shell > .sc-doors .doors-card:not(:last-child) > .doors-window { --tall: 150%; }
+    body.layout-open > main.site-shell > .sc-doors .doors-card:not(:last-child) .doors-view { --round: 33.34%; --cut: 5 / 9; --half: -90%; aspect-ratio: 2 / 3; }
+  }
+  @container library (width < 15rem) { body.layout-open > main.site-shell > .sc-doors .doors-window > h3 { font-size: 1.125rem; } }
+  @container library (30rem <= width < 44rem) {
+    /* On a tablet three, and below them two wide ones. */
+    body.layout-open > main.site-shell > .sc-doors > .doors-grid { --gap: 1.5rem; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    body.layout-open > main.site-shell > .sc-doors > .doors-grid > .doors-card { --at: calc((100% + var(--gap)) / 3 * (var(--n) + .5) - var(--gap) / 2); }
+    body.layout-open > main.site-shell > .sc-doors > .doors-grid > .doors-card > .doors-window { grid-column: span 2; }
+    body.layout-open > main.site-shell > .sc-doors > .doors-grid > .doors-card:nth-child(n + 4) { --at: calc((100% + var(--gap)) / 2 * (var(--n) - 2.5) - var(--gap) / 2); }
+    body.layout-open > main.site-shell > .sc-doors > .doors-grid > .doors-card:nth-child(n + 4) > .doors-window { --tall: 55.56%; grid-column: span 3; }
+    body.layout-open > main.site-shell > .sc-doors > .doors-grid > .doors-card:nth-child(n + 4) .doors-view { --round: 90%; --cut: 9 / 5; --half: -27.78%; aspect-ratio: 9 / 5; }
+    body.layout-open > main.site-shell > .sc-doors > .doors-grid > .doors-card:nth-child(4) { --light: var(--wide-star); }
+  }
+  @container library (min-width: 44rem) {
+    body.layout-open > main.site-shell > .sc-doors > .doors-grid { --gap: 1.5rem; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    body.layout-open > main.site-shell > .sc-doors > .doors-grid > .doors-card { --at: calc((100% + var(--gap)) / 5 * (var(--n) + .5) - var(--gap) / 2); }
+    body.layout-open > main.site-shell > .sc-doors > .doors-grid > .doors-card > .doors-window { --tall: 180%; grid-column: auto; }
+    body.layout-open > main.site-shell > .sc-doors > .doors-grid > .doors-card .doors-view { --round: 27.78%; --cut: 5 / 9; --half: -90%; aspect-ratio: 5 / 9; }
+    body.layout-open > main.site-shell > .sc-doors .doors-window > h3 { font-size: 1.5rem; }
+  }
+}
+/* As the page moves, the view behind a window moves less than its frame. */
+@media (prefers-reduced-motion: no-preference) {
+  body.layout-open > main.site-shell > .sc-doors .doors-card[open]::details-content { transition: block-size .55s cubic-bezier(.25, .8, .25, 1), opacity .4s ease; }
+  /* In one row of five nothing above moves. There the links of the last window leave while the new ones come; on phones they leave at once. */
+  @container library (min-width: 44rem) { body.layout-open > main.site-shell > .sc-doors .doors-card:not([open])::details-content { transition: block-size .55s cubic-bezier(.25, .8, .25, 1), opacity .2s ease, content-visibility .55s allow-discrete; } }
+  html[data-sc-still] body.layout-open > main.site-shell > .sc-doors .doors-card.doors-card::details-content { transition: none; }
+  @supports (animation-timeline: view()) {
+    body.layout-open > main.site-shell > .sc-doors .doors-window { view-timeline: --window block; }
+    body.layout-open > main.site-shell > .sc-doors .doors-view img { animation: doors-look linear both; animation-timeline: --window; }
+  }
+  /* The lights live where the visitor can stop them: beside Menu. */
+  html:has(#sc-bar .sc-motion:not([hidden])) body.layout-open > main.site-shell > .sc-doors .doors-view::before { animation: doors-breathe 5s ease-in-out infinite alternate; }
+  html:has(#sc-bar .sc-motion:not([hidden])) body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(3) .doors-view::before { transform-origin: 43% 59%; animation: doors-flame 2.9s ease-in-out infinite; }
+  html:has(#sc-bar .sc-motion:not([hidden])) body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(4) .doors-view::before { animation-duration: 3.4s; }
+  html:has(#sc-bar .sc-motion:not([hidden])) body.layout-open > main.site-shell > .sc-doors .doors-card:nth-child(5) .doors-view::before { animation: doors-sun 17s ease-in-out infinite alternate; }
+}
+@keyframes doors-look { from { translate: 0 var(--up); } to { translate: 0 var(--down); } }
+@keyframes doors-breathe { from { opacity: .3; } to { opacity: 1; } }
+@keyframes doors-flame { 0%, 100% { opacity: .5; scale: 1.06; } 13% { opacity: .86; scale: 1.11; } 24% { opacity: .62; scale: 1.07; } 41% { opacity: 1; scale: 1.15; } 57% { opacity: .68; scale: 1.08; } 74% { opacity: .92; scale: 1.13; } }
+@keyframes doors-sun { from { transform: translateX(-27%); } to { transform: translateX(27%); } }
+/* library:end */
 body.layout-open > main.site-shell > .sc-doors ~ :is(.home-pair, .home-news, .home-facts, .locale-prayers, .follow-us) { margin-block: clamp(1.6rem, 5vh, 3rem); }
 
 /* The follow cards paint their page around themselves, so they need that much more room. */
@@ -4680,16 +5132,9 @@ body.layout-open > main.site-shell .home-quiet-link > .launch-english-qualifier 
 
 body.layout-open > main.site-shell :is(.sc-doors, .home-news-row) .enc-sign { color: #705427; }
 body.layout-open > main.site-shell > .sc-doors :is(.doors-links, .home-hero-quick) .enc-words { min-width: 0; }
-body.layout-open > main.site-shell > .sc-doors .enc-legend { margin: -.45rem 0 0; padding: 0 min(1.45rem, 10.5cqi) 1.35rem; color: #57463a; font-size: .8rem; line-height: 1.5; }
 /* Behind the date of a line of news it stands a little apart. The date keeps its own height. */
 body.layout-open > main.site-shell .home-news-row .enc-words { padding-inline-end: 1.65rem; font: 700 .75rem 'Manrope', sans-serif; }
 body.layout-open > main.site-shell .home-news-row .enc-words > .enc-sign { text-indent: .5em; }
-/* Large letters: a list without room for its columns takes fewer of them, and its margins do not grow with the letters. At normal size
-   no card is that narrow. */
-body.layout-open > main.site-shell > .sc-doors .doors-links { padding-inline: min(1.3rem, 9cqi); }
-body.layout-open > main.site-shell > .sc-doors .doors-links a { gap: min(.55rem, 4cqi); }
-@container door (max-width: 38rem) { body.layout-open > main.site-shell > .sc-doors .doors-card:first-child .doors-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@container door (max-width: 19rem) { body.layout-open > main.site-shell > .sc-doors .doors-card .doors-links.doors-links { grid-template-columns: minmax(0, 1fr); } }
 /* The same for the older news: the photograph stands above the words. */
 body.layout-open > main.site-shell .home-news-older > .home-news-rows { container: news / inline-size; }
 @container news (max-width: 10rem) { body.layout-open > main.site-shell .home-news-older > .home-news-rows > .home-news-row { grid-template-columns: minmax(0, 1fr); } body.layout-open > main.site-shell .home-news-older > .home-news-rows > .home-news-row > .home-news-photo { width: 88px; } }
@@ -4795,7 +5240,6 @@ body.layout-open > main.site-shell > .home-travel > .home-travel-card > .home-tr
 body.layout-open > main.site-shell > .home-travel > .home-travel-card > .home-travel-copy { grid-area: 1 / 1; align-self: end; justify-self: start; margin: 0; margin-inline-start: max(2rem, calc(50vw - 580px)); margin-block-end: 2.4rem; padding: 2rem 2.2rem; width: min(27rem, max(42vw, 17rem)); }
 body.layout-open > main.site-shell > .home-today > .promo-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; }
 body.layout-open > main.site-shell > .home-watch > .promo-card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; }
-body.layout-open > main.site-shell > .sc-doors .doors-card > summary { min-height: 9rem; }
 body.layout-open > main.site-shell > :is(.home-today, .home-watch) > .promo-card { align-items: stretch; }
 body.layout-open > main.site-shell > :is(.home-today, .home-watch) > .promo-card > picture { display: grid; min-height: 100%; }
 body.layout-open > main.site-shell > :is(.home-today, .home-watch) > .promo-card > picture > img { height: 100%; }
@@ -4807,6 +5251,125 @@ body.layout-open > main.site-shell > .home-pair > .home-medal { flex: 1 1 0; min
 body.layout-open > main.site-shell > .home-pair .home-gallery-card { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); align-items: center; }
 }
 /* order:end */
+/* ways:start */
+/* The doors to the two places of prayer that nobody found: the mountain with its caves, and the angel. On the homepage they stand directly under the
+   opening. One place has one picture and one name everywhere: here, in the menu, in the library. A third door finds its place by itself. docs/home-doors.md */
+@media screen {
+.way-door { --letters: clamp(1.9rem, 8.6vw, 2.35rem); position: relative; isolation: isolate; display: grid; align-items: end; box-sizing: border-box; overflow: hidden; overflow-wrap: break-word; color: #fff7e3; text-decoration: none; background: #171411; -webkit-tap-highlight-color: transparent; }
+.way-view { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; }
+.way-view img, .way-live { position: absolute; inset: 0; width: 100%; height: 100%; }
+.way-view img { object-fit: cover; }
+.way-live { pointer-events: none; }
+/* The dark belongs to the name and grows with it, so the letters can be read on every picture and in every size. */
+.way-words { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; min-inline-size: 0; padding: 5rem 1.3rem 1.4rem 1.5rem; background: linear-gradient(180deg, rgba(23, 20, 17, 0), rgba(23, 20, 17, .62) 4.2rem, rgba(23, 20, 17, .93) calc(100% - 1.6rem)); }
+.way-name { flex: 1 1 5.4em; max-inline-size: 100%; font-size: var(--letters); } /* Never narrower than its longest word: before a word breaks, the arrow goes below. */
+.way-door .way-name > h2 { margin: 0; color: #fff7e3; font-size: 1em; line-height: 1.06; text-wrap: balance; text-shadow: 0 1px 1rem rgba(23, 20, 17, .7); }
+.way-door .way-name > h2:lang(en) { font-family: 'Cormorant Garamond', 'Times New Roman', serif; } /* An English name on a page of another language keeps its letters and begins where the others begin. */
+[dir="rtl"] .way-name > h2 { text-align: right; }
+.way-name > :is(.way-note, .launch-english-qualifier) { display: block; margin: .5rem 0 0; color: #f3ede3; font-size: max(.45em, .9375rem); font-weight: 500; line-height: 1.3; }
+/* Enlarged letters grow as far as the longest word of the language has room in its door. --long: how wide that word is, counted in its own letters. */
+@supports (width: 1cqi) {
+.way-door { --long: 5.4; --side: min(1rem, max(16px, 5.3cqi)); container-type: inline-size; }
+.way-door:lang(de) { --long: 7; }
+.way-words { padding-right: calc(1.3 * var(--side)); padding-left: calc(1.5 * var(--side)); }
+.way-name { font-size: min(var(--letters), (100cqi - 2.8 * var(--side)) / var(--long)); }
+}
+.way-go { flex: none; display: grid; place-items: center; width: clamp(2.4rem, 11.8vw, 2.9rem); height: clamp(2.4rem, 11.8vw, 2.9rem); border-radius: 50%; color: #231d16; background: linear-gradient(180deg, #fff7e3, #d3b26e); font-size: 1.25rem; line-height: 1; }
+.way-door { scroll-margin-block: 20px; } /* Who comes with the Tab key sees the whole frame. */
+.way-door:focus-visible { outline: 3px solid #705427; outline-offset: 11px; }
+/* On the homepage: arches of a chapel in the light of heaven. */
+body.layout-open > main.site-shell > .home-ways { --w: min(90vw, 27rem); --h: min(75vh, 1.9 * var(--w)); display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1.9rem, 5vh, 3rem); width: var(--w); margin: calc(16px - 5.8rem) calc((100% - var(--w)) / 2) clamp(3rem, 12vh, 7rem); }
+.home-ways > .way-door { width: var(--w); min-height: var(--h); border-radius: calc(var(--w) / 2) calc(var(--w) / 2) 1.7rem 1.7rem; box-shadow: 0 0 0 1px #d3b26e, 0 0 0 7px #fff7e3, 0 0 0 8px rgba(211, 178, 110, .85), 0 30px 70px rgba(91, 73, 55, .42), 0 0 90px rgba(255, 247, 227, .5); }
+.home-ways > [data-way="mountain"] img { object-position: 50% 82%; }
+.home-ways > [data-way="angel"] img { object-position: 0 77.5%; }
+/* Under the mountain and under the entrance of the pages of prayers: the same door to the angel. It lies, and his foot stands beside the name. On a phone it is low:
+   whoever came for a prayer finds the first one within two windows. --room is 1rem where the window can hold the whole picture, else 0, and then --slim makes one line of
+   the name. Both count with the small height of a window: nothing changes its size when the bars of a browser come and go. */
+.way-near { --high: 100vh; --room: clamp(0px, (var(--high) - 650px) * 99, 1rem); --slim: clamp(0px, (650px - var(--high)) * 99, 100vw); --more: clamp(0px, var(--high) - 44rem, 1rem);
+  --letter: clamp(1.35rem, 6.4vw, 1.8rem); --fade: calc(1rem + 2.6 * var(--room)); --end: clamp(.4rem, 100% - 1.15rem - 4.7 * var(--letter), var(--fade)); display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem; --over: calc(.5rem + .5 * var(--room) + .5 * var(--more)); margin: var(--over) 0 calc(.5rem + .85 * var(--room) + .5 * var(--more)); }
+.hero + .way-near { padding-block-start: var(--over); } /* What stands under an entrance has no margin there. */
+.way-near > .way-door { box-shadow: 0 0 0 1px #d3b26e, 0 0 0 6px #fff7e3, 0 0 0 7px rgba(211, 178, 110, .85), 0 18px 44px rgba(91, 73, 55, .3); }
+.way-near:not(.way-both) > .way-door { width: 100%; min-height: calc(3.5rem + 4.8 * var(--room) + 3.55 * var(--more)); border-radius: 1.5rem; }
+.way-near:not(.way-both) .way-view img { inset-inline: calc(.42 * var(--slim)) 0; width: calc(100% - .42 * var(--slim)); object-position: 100% 60%; -webkit-mask: linear-gradient(90deg, transparent, #000 calc(.3 * var(--slim))); mask: linear-gradient(90deg, transparent, #000 calc(.3 * var(--slim))); }
+.way-near:not(.way-both) .way-words { align-self: stretch; flex-flow: column; align-items: start; justify-content: center; gap: calc(.5 * var(--room)); box-sizing: border-box; width: fit-content; max-width: 100%; padding-block: .3rem; padding-inline: 1.15rem var(--end); border-radius: 1.5rem; background: linear-gradient(var(--from, 90deg), rgba(18, 14, 11, .84), rgba(18, 14, 11, .72) calc(100% - var(--end)), rgba(18, 14, 11, .3) calc(100% - var(--end) + .5 * var(--fade)), rgba(18, 14, 11, 0) calc(100% - var(--end) + var(--fade))); }
+[dir="rtl"] .way-near { --from: 270deg; }
+[dir="rtl"] .way-near:not(.way-both) .way-view img { transform: scaleX(-1); } /* As on his own page: the name begins on the right, so he stands on the left. */
+.way-near:not(.way-both) .way-name { flex: 0 1 auto; min-inline-size: 0; max-inline-size: calc(5.4em + var(--slim)); font-size: var(--letter); }
+.way-near:not(.way-both) .way-name > h2 { max-inline-size: calc(4.7em + var(--slim)); }
+.way-near:not(.way-both) .way-note { margin-block-start: .2rem; }
+.way-near:not(.way-both) .way-go { overflow: hidden; width: calc(2 * var(--room)); height: calc(2 * var(--room)); font-size: 1rem; }
+/* On the page of the daily prayer both stand side by side, with enlarged letters one below the other. */
+.way-near.way-both { --over: 0px; margin-block: 2.25rem; }
+.way-both > .way-door { --letters: clamp(1.25rem, 5.6vw, 2rem); --long: 3.2; flex: 1 1 6.2rem; max-width: 20rem; min-height: min(66vw, 27rem); border-radius: 10rem 10rem 1.2rem 1.2rem; }
+.way-both .way-view img { object-position: 45% 76%; }
+.way-both .way-words { flex-direction: column; align-items: start; justify-content: end; padding: 3.5rem var(--side, 1rem) 1rem; background: linear-gradient(180deg, rgba(23, 20, 17, 0), rgba(23, 20, 17, .78) 3.1rem, rgba(23, 20, 17, .93)); }
+.way-both .way-name { flex: none; min-inline-size: 0; }
+.way-both .way-go { display: none; }
+/* The library of a language that has no mountain: the door of its homepage has shown the mountain, so it can be entered here, beside the angel. Both are low, because the prayers follow. */
+.way-near.way-pair { --over: .9rem; gap: 1.3rem; margin-block: 0 1.2rem; }
+.way-pair > .way-door { --letters: clamp(1.05rem, 4.7vw, 1.35rem); --long: 5.4; --side: min(.75rem, 12px); align-items: start; max-width: none; min-height: 0; border-radius: 1.2rem; }
+.way-pair > .way-door:lang(de) { --long: 7; flex-basis: 8.8rem; }
+.way-pair .way-view img { height: 6rem; object-position: 50% 70%; -webkit-mask: linear-gradient(#000 68%, transparent); mask: linear-gradient(#000 68%, transparent); }
+.way-pair .way-words { padding: 5.4rem var(--side, .75rem) .8rem; background: none; }
+.way-pair .way-note { margin-block-start: .25rem; font-size: min(max(.45em, .9375rem), (100cqi - 2 * var(--side)) / 6.4); } /* Its longest word, in Russian and in Arabic. */
+/* A prayer of the mountain leads back to it: the light in one of its caves, and the name. #_ belongs to nothing; it lifts the rule above those of the prayer rooms. */
+.way-back { margin: 0 0 1rem; } /* In a prayer room its own rules place it like the words below. */
+:is(.way-back, #_#_#_) { --wide: min(1.25rem, 20px); --thin: min(.85rem, 13.6px); display: inline-flex; align-items: center; justify-self: start; gap: min(.7rem, 11.2px); box-sizing: border-box; max-width: 100%; min-height: 3rem; padding: .2rem var(--wide) .2rem var(--thin); border: 1px solid #d3b26e; border-radius: 1.6rem; background: #fff7e3; color: #231d16; font-size: min(1em, 8.6vw); font-weight: 700; line-height: 1.25; overflow-wrap: break-word; text-decoration: none; }
+:is(.way-back, #_#_#_):lang(de) { font-size: min(1em, 6.4vw); } /* Its name is one long word. */
+/* The picture leaves where a phone has very large letters: the room belongs to the name. */
+.way-back::before { --round: clamp(0px, (100vw - 14rem) * 99, min(2.5rem, 40px)); content: ""; order: -1; flex: none; width: var(--round); height: var(--round); border-radius: 50%; background: #171411 url("/media/menu/library-round.webp") 50% / cover; }
+.way-back::after { content: ""; order: -2; flex: none; box-sizing: border-box; width: min(.55rem, 11px); height: min(.55rem, 11px); margin-inline-start: 2.4px; border: solid #705427; border-width: 0 0 2px 2px; transform: rotate(45deg); }
+[dir="rtl"] :is(.way-back, #_#_#_) { padding: .2rem var(--thin) .2rem var(--wide); }
+[dir="rtl"] .way-back::after { border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.way-back:focus-visible { outline: 3px solid #705427; outline-offset: 3px; }
+/* On a phone the words follow close below it, and the card ends soon after the last button: the prayer stays as near as it was. Its upper edge keeps the place of the first words, below the lamp. */
+@media (width < 37.5em) {
+  :is(.way-back, #_#_#_) { margin-block: 0 .5rem; }
+  .hero:has(> .way-back) > :is(.share-bar, #_#_#_) { margin-block-end: 0; }
+}
+}
+@media screen and (min-width: 600px) {
+body.layout-open > main.site-shell > .home-ways { width: fit-content; max-width: 100vw; margin-inline: auto; --h: max(22rem, min(80vh, 54rem, 1.72 * (50vw - 2.6rem))); --w: max(min(50vw - 2.6rem, .66 * var(--h)), min(16rem, 100vw - 5.2rem)); gap: clamp(1.6rem, 5.5vw, 6rem); }
+.home-ways > .way-door { --letters: clamp(1.7rem, 2.6vw, 2.5rem); }
+.way-near:not(.way-both) { --letter: clamp(1.9rem, 4.2vw, 3.2rem); --fade: clamp(4rem, 16vw, 14rem); --end: var(--fade); --room: 1rem; --slim: 0px; --over: 3rem; margin-block: 3rem; }
+.way-near:not(.way-both) > .way-door { min-height: clamp(15rem, 36vw, 27rem); border-radius: 2rem; }
+.way-near:not(.way-both) .way-view img { inset-inline: 12% 0; width: 88%; -webkit-mask: linear-gradient(90deg, transparent, #000 26%); mask: linear-gradient(90deg, transparent, #000 26%); } /* His foot leaves room for the name and the arrow. */
+.way-near:not(.way-both) .way-words { flex-flow: wrap; align-content: end; align-items: center; justify-content: start; gap: 1rem 1.5rem; width: fit-content; padding-block: 2rem 2.2rem; padding-inline-start: 2.4rem; border-radius: 2rem; }
+.way-near:not(.way-both) .way-name, .way-near:not(.way-both) .way-name > h2 { max-inline-size: 5.5em; }
+.way-near:not(.way-both) .way-note { margin-block-start: .5rem; }
+.way-near:not(.way-both) .way-go { width: 2.9rem; height: 2.9rem; font-size: 1.25rem; }
+.way-near.way-pair { --over: 2rem; gap: 1.6rem; margin-block: 0 3rem; }
+.way-pair > .way-door { --letters: clamp(1.6rem, 2.5vw, 2.4rem); --side: 1.6rem; align-items: end; min-height: clamp(13rem, 23vw, 20rem); border-radius: 2rem; }
+.way-pair .way-view img { height: calc(100% - 4rem); object-position: 50% 80%; -webkit-mask: linear-gradient(#000 84%, transparent); mask: linear-gradient(#000 84%, transparent); } /* The well and his toes stand above the names. */
+.way-pair > .way-door + .way-door img { object-position: 100% 66%; }
+.way-pair .way-words { padding-block: 1.6rem 1.2rem; background: linear-gradient(180deg, rgba(23, 20, 17, 0), rgba(23, 20, 17, .8) 1.5rem, rgba(23, 20, 17, .93)); }
+}
+@supports (width: 1cqi) { @media screen and (min-width: 600px) { .way-pair > .way-door { --side: min(1.6rem, max(16px, 7cqi)); } } } /* Enlarged letters: the edge gives way before the name does. */
+/* A window without room for it. The page of the angels stands in the list below, too. */
+@media screen and (max-width: 480px) and (max-height: 539px) { #prayer-valley ~ .way-near { display: none; } }
+/* Whoever comes back from a prayer finds the verse open in the mountain. It takes some of the room: then the door stays low in more windows. */
+@media screen and (max-width: 599px) { #prayer-valley:has([data-well]) ~ .way-near { --room: clamp(0px, (var(--high) - 700px) * 99, 1rem); --slim: clamp(0px, (700px - var(--high)) * 99, 100vw); --more: 0px; --over: calc(.45rem + .5 * var(--room)); margin-block-end: calc(.4rem + .85 * var(--room)); }
+#prayer-valley:has([data-well]) ~ .way-near > .way-door { min-height: calc(3.4rem + 4.8 * var(--room)); } }
+@media screen and (max-width: 350px) and (max-height: 619px) { #prayer-valley:has([data-well]) ~ .way-near { display: none; } }
+@media screen and (max-width: 599px) { #prayer-valley ~ .way-near + .section > h2::before, #prayer-valley ~ .way-near + .section > h2::after { content: none; } } /* Between the low door and the finder is no room for the gold thread of vigil.css. */
+@media screen and (min-width: 600px) and (max-width: 767px) { .way-near:not(.way-both) .way-words { flex-flow: column; align-items: start; justify-content: end; gap: .8rem; } } /* Here the arrow stands below the name, not on his toes. */
+@media screen and (min-width: 600px) and (max-width: 679px) { .way-pair > .way-door { min-height: 15rem; } .way-pair .way-view img { height: calc(100% - 5.8rem); } } /* His name takes two lines. */
+@media screen { .way-near.way-near:has(+ :target) { margin-block-end: 7rem; } } /* A link into the finder shows its heading, not the lower half of a door above it. */
+@media screen and (min-width: 821px) { body.layout-open > main.site-shell > .home-ways { margin-block-start: max(-2.4rem, -6vh); } } /* They look in from below and stay clear of the cross. */
+@media screen and (hover: hover) {
+.way-door:hover .way-go { background: #fff7e3; }
+.way-back:hover { background: #ffffff; border-color: #705427; }
+}
+@supports (height: 1svh) {
+@media screen { body.layout-open > main.site-shell > .home-ways { --h: min(75svh, 1.9 * var(--w)); } .way-near { --high: 100svh; } }
+@media screen and (min-width: 600px) { body.layout-open > main.site-shell > .home-ways { --h: max(22rem, min(80svh, 54rem, 1.72 * (50vw - 2.6rem))); } }
+}
+@media screen and (forced-colors: active) { .way-door, .way-back { border: 1px solid; } .way-words { background: Canvas; } .home-ways .way-words { padding-top: 1rem; } .way-back::after { border-color: currentColor; } }
+@media print {
+.home-ways, .way-near, .way-back { display: none; } /* Nobody can press a door on paper. */
+main { min-height: .02px; } /* No size at all, but a changed one: then the browser does not move the page when the doors leave and return, and an open Share sheet stays (scroll anchoring, suppression triggers). */
+}
+/* ways:end */
 /* "EN" behind a link says that its page is in English. scripts/i18n/english_links.py sets the sign, in the colour of the words around
    it, and beside it the written note for those who listen. In a row the two letters take no width of their own: they stand in room that
    the words keep free at their end. So the last word and its sign are never parted, however narrow the row is. */
@@ -4898,4 +5461,8 @@ body.layout-open > main.site-shell > .home-pair .home-gallery-card { grid-templa
   body.layout-open > .footer .site-shell { width: calc(100% - 2rem); }
   body.layout-open > .footer .sponsor-line { margin-bottom: .5rem; }
   body.layout-open > .footer .sponsor-line::before { width: 1.5rem; height: 1.5rem; margin-inline-end: .4rem; }
+}
+@media screen {
+/* Safari took "the whole height" of the picture for that of the window, and the words lay on it. */
+.gallery-lightbox#gallery-lightbox img { height: auto; align-self: stretch; }
 }

@@ -256,6 +256,17 @@ figcaption. New images: add a record here in the same batch.
 - Rejected: File:Harissa Cathedral From Front.jpg (photographer watermark "Paul Saad Photography" under a different Commons uploader name, provenance unclear); File:Our Lady of Lebanon church, Harissa, Jounieh, Lebanon.jpg (top-down drone view, not recognisable to a visitor); Panoramio-origin file (archived third-party source).
 - Reused: lebanon-harissa.webp (hero, Paul Saad CC BY-SA 4.0, already registered above).
 
+## First three images on /gallery and /ar/gallery (2026-12-28)
+
+The site owner confirmed on December 28, 2026 that marsharbel.com has permission to display all three of these images. This confirmation covers the copies identified below. The earlier entries about the Lebanese Maronite Order record the general permission separately. The gallery's source links identify where the images came from. This record grants no reuse rights to others.
+
+| Position | Image | File | SHA-256 |
+|---|---|---|---|
+| 1 | Group at the Annaya hermitage, May 8, 1950 | `gallery/user-link-1.jpg` | `8ff786da0d007349a252baa779801c6bbbb2f6e469d7a4c2de6e21858e0e382b` |
+| 2 | Sepia devotional portrait | `gallery/8-saint-charbel-sepia-portrait.jpg` | `5b731105cbe8cefeeb28fe394c4359cbda3e11ea52d6e7dff8c8359bc1bf3af6` |
+| 2 | Card thumbnail of the same portrait | `gallery/8-saint-charbel-sepia-portrait-card.webp` | `329d4dcae88ee447fc06a1fc6cee2ca37698ab9bb08753bc2a38431a361f1f40` |
+| 3 | Enlarged figure of the monk from the group photograph | `gallery/user-link-4-lady.jpg` | `7d880e970c244ed6c29f7cbebfe499e3623f9191e2b564c774eee5d3ced76ec3` |
+
 ## Gallery historic photograph reuse (2026-10-01)
 
 - Existing asset: media/annaya/charbel-historic-photo.webp (419x595), reused unchanged from the news page.
@@ -509,7 +520,69 @@ These eight Wikimedia Commons records identified the originals as public domain 
 
 The twelve new pictures at [Sacred art](https://marsharbel.com/art) are AI-assisted devotional interpretations commissioned for that gallery. Each links to a related archive item. Their filenames begin with `media/art/sacred-` and their catalogue records carry a `study` field. They have no print proofs or products. No generated image serves as a historical document or a replacement for a missing portrait.
 
+### Scene of the angel prayers
+
+The files `media/prayer/angel-tall-*`, `angel-wide-*`, `angel-whole-*`, `angel-card.webp` and `angel-social.jpg` were made for [Praying with the Angels](https://marsharbel.com/angel-prayers) on 2026-12-29 with an image model, after the creator's own description. They show the creator's own memory and are labelled so on the page. They are not photographs, and no real person is shown.
+
+### media/prayer/angel-earth-720, angel-earth-1200 (avif, webp; added 2026-12-29)
+- Subject: the Earth, sunlit side, Africa and the Near East in the middle.
+- Photograph: NASA EPIC camera on the DSCOVR spacecraft, 20 June 2016, 10:02 UTC, image `epic_RGB_20160620100701` (enhanced colour).
+- Source: https://epic.gsfc.nasa.gov/archive/enhanced/2016/06/20/png/epic_RGB_20160620100701.png
+- Rights: NASA image, not subject to copyright in the United States ([NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)). Named on the page as "NASA EPIC Team", as the team asks for ([about EPIC](https://epic.gsfc.nasa.gov/about)). No endorsement is implied.
+- Changes: cut to the disc, evening side and a thin rim of air added.
+
+### media/prayer/angel-moon (avif, webp; added 2026-12-29)
+- Subject: the near side of the Moon.
+- Photograph: Lunar Reconnaissance Orbiter, wide angle camera, mosaic of December 2010, NASA/GSFC/Arizona State University, `PIA14011`.
+- Source: https://photojournal.jpl.nasa.gov/catalog/PIA14011
+- Rights: NASA image, not subject to copyright in the United States. Named on the page with the credit line asked for.
+- Changes: cut to the disc, evening side added.
+
 ### Sponsor acknowledgments
 - AISWARM wordmark, downloaded unchanged from https://aiswarm.cloud/images/brand/aiswarm-text.webp on 2026-12-27. Used locally for sponsor identification only. Rights remain with AISWARM, no general reuse license asserted.
 - AISWARM AI OS product graphic from https://aiswarm.cloud/services, downloaded unchanged from https://aiswarm.cloud/images/services/ai-os.webp on 2026-12-27. Used for the sponsor acknowledgment only. Rights remain with AISWARM, no general reuse license asserted.
 - AISWARM static orb symbol, downloaded unchanged from https://aiswarm.cloud/images/brand/aiswarm-ball.webp on 2026-12-27. The company uses this asset on its homepage and the same symbol in its app icon. Local use is for sponsor identification. Rights remain with AISWARM.
+
+### Pictures of the prayer pages (2026-12-29)
+
+The pictures in `media/prayer/` (the cave, the one who prays seen from behind, ivy and thyme; the mountainside of small caves, its stones, plants and the mouth of a cave) were made for this site with the image generator of OpenAI (ImageGen) on 2026-12-29, after the owner's account of his dream and at his wish that they look real. They show no real place and no real person; the page says that the mountain is an artistic scene of a personal dream. The seated Saint Charbel is a painted figure after the owner's own animation, never presented as a photograph.
+
+### Light and sky behind the titles (2026-12-29)
+
+`media/sky/` (golden clouds, a sea of cloud, the window of an old chapel with a jug, the shadow of olive leaves) was made for this site with the image generator of OpenAI (ImageGen) on 2026-12-29. The pictures show no real place and no person, and they only stand behind the titles. The documentary photographs of these pages are separate and unchanged.
+
+### Clothing line and alcove study (2026-12-29)
+
+OpenAI ImageGen made the empty limestone wall in `media/store/garden/stone.webp` and the empty evening recess in `media/store/room/alcove.webp` for this store study at the owner's request. Both are imagined settings. Neither depicts a specific house, person or product. The clothing, prints and photographs of models come from the existing collection files.
+
+### Pictures of the two doors (2026-12-30)
+
+`media/ways/` (the mountain with its lamps at dusk, the cave mouths, the walking monk, the angel), `media/menu/library.webp`, `media/menu/library-round.webp` and `media/menu/angels.webp` are cuts and finished stills of two scenes that are on record above: the mountain of the prayer library (`media/prayer/`, 2026-12-29) and the scene of the angel prayers. Nothing was generated anew. They show no real place and no real person, carry no words, and lead to the two pages that say what the scenes are.
+
+### Windows of the library on the homepage (2027-01-01)
+
+`media/library/` holds cuts of pictures that this site already shows. Nothing else was changed in them. The rights are those of the originals: website display only, as the owner reported them, no visible credit. Source: the entries of each original above.
+
+| Cut | Original | What it shows |
+| --- | --- | --- |
+| window-life.webp | media/saints/olm-charbel-july.webp | Saint Charbel, the portrait of the Order |
+| window-tomb.webp | media/tour/annaya-tomb-icon.webp | his tomb at Annaya |
+| window-prayer.webp | media/annaya/charbel-oil-lamp-hermitage.webp | the oil lamp in the hermitage |
+| window-places.webp, window-places-wide.webp | media/tour/annaya-night-aerial.webp | the church of Saint Charbel at Annaya at night |
+| window-story.webp, window-story-wide.webp | media/tour/annaya-hermitage-view.webp | the view to the coast near the hermitage; no caption names the building |
+
+The light that moves in the windows is drawn by the page. It is not part of the pictures.
+### Materials of the children's bookshelf (2026-12-30)
+
+The wood, cloth and leather in `media/shelf/` are cut from scans of real materials by Poly Haven, all CC0 (public domain dedication, [license](https://polyhaven.com/license)), downloaded on 2026-12-30. They were toned, lit from the upper left and made to repeat; no picture shows a person or a place.
+
+| File | Scan | Author |
+|---|---|---|
+| `board.webp` | [Teak Veneer](https://polyhaven.com/a/teak_veneer) | Jenelle van Heerden |
+| `wall.webp` | [Coated Pine](https://polyhaven.com/a/coated_pine) | Charlotte Baglioni, Rico Cilliers |
+| `linen.webp` | [Rough Linen](https://polyhaven.com/a/rough_linen) | colormass, Rico Cilliers |
+| `leather.webp` | [Leather White](https://polyhaven.com/a/leather_white) | Rob Tuytel |
+
+### The living pieces on the children's bookshelf (2026-12-31)
+
+The cedar with the oil lamp, the fishing boat, the inkwell with its quill and the rose in a glass in `media/shelf/pieces/` are models made for this site in Blender with scripts of our own. Their colours are worked out by the same scripts; no photograph, scan or model of anybody else is in them. They show no person and no real object: the lamp, the boat and the letter follow the common shapes of their time and are not presented as relics or finds. Each piece has five files: the model (`.bin`), its colours (`.webp`), its fine relief (`-n.webp`) and two still pictures (`-720.webp`, `-1080.webp`).

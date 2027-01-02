@@ -57,6 +57,8 @@ def check_record_matches_module(root):
 
 def strip(path, raw):
     """Remove the exact admitted link bytes; pass through anything else unchanged."""
+    from i18n.christmas_nine_days_calendar import restore
+    raw = restore(path, raw)
     cfg = EDITS.get(path)
     if cfg is None:
         return raw

@@ -115,6 +115,33 @@ class ArchiveHistory(unittest.TestCase):
    row['copy']['ar']['provenance'] = 'Different source prose'
    self.assertEqual(_archive_slots(ROOT, soup, 'ar')[0][2], 'translationUnderReview')
 
+ def test_every_card_leads_to_the_calendar_that_has_its_day(self):
+  # A life of a saint can stand on another day there: the Order has Saint Hilary on the 14th, the calendar of the Eparchy on the 13th.
+  # From this day on a calendar has the days of the cards. Every name was compared with its day there on 1 January 2027. The next calendar gets its own line.
+  calendars=[('2026-11-17','https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf'),('2026-12-27','https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf')]
+  from bs4 import BeautifulSoup
+  dates=[e['date'] for e in json.loads((ROOT/'locales/saint-day-archive.json').read_text())['entries']]
+  for lang in json.loads((ROOT/'locales/registry.json').read_text())['homePublicationLocales']:
+   page=BeautifulSoup((ROOT/('' if lang=='en' else lang)/'saint-of-the-day.html').read_text(),'html.parser')
+   self.assertEqual([a['id'] for a in page.select('article[id^="saint-day-"]')],['saint-day-'+d for d in dates],lang)
+   for day in dates:
+    name=page.select_one(f'#saint-day-{day} > .news-lead-kicker > .news-meta')
+    self.assertEqual([a['href'] for a in name.select('a') if a.get_text(strip=True)==name.get_text(strip=True)!=''],[[url for start,url in calendars if start<=day][-1]],(lang,day))
+ def test_the_apps_get_the_page_about_the_saint(self):
+  # The list for the apps is read from this page. When the name of the calendar became a link, 161 saints led to a calendar there.
+  from bs4 import BeautifulSoup
+  page=BeautifulSoup((ROOT/'saint-of-the-day.html').read_text(),'html.parser')
+  days=json.loads((ROOT/'api/v1/saint-of-the-day.en.json').read_text())['days'];self.assertGreater(len(days),190)
+  for day in days:self.assertEqual(day['sourceUrl'],page.select_one(f'#saint-day-{day["date"]} > h3 > a')['href'],day['date'])
+ def test_the_page_promises_only_what_every_card_has(self):
+  # One card in four leads to a Gospel, the others to the life of the saint. And the days follow the calendars of two years.
+  words=('.metadata.description-','.this-week-s-saints.the-same-dated-cards-','.editorial-standard.every-entry-')
+  for lang in json.loads((ROOT/'locales/registry.json').read_text())['homePublicationLocales']:
+   copy_=json.loads((ROOT/f'locales/{lang}/saint-of-the-day-master-copy.json').read_text());lines=[v for k,v in copy_.items() if any(w in k for w in words)]
+   self.assertEqual(len(lines),3,lang);self.assertNotRegex(' '.join(lines),r'20\d\d|Gospel|links the sources|traditions differ',lang)
+   # Six cards of November 2026 lead to their source without a word about it. So neither the introduction nor the editorial standard says that every card names its sources.
+   if lang=='en':self.assertEqual([len(re.findall('sources',v)) for k,v in copy_.items() if '.this-week-s-saints.the-same-dated-cards-' in k or '.editorial-standard.every-entry-' in k],[0,0])
+   else:self.assertEqual([v.count(';')+v.count('؛') for k,v in copy_.items() if '.this-week-s-saints.the-same-dated-cards-' in k],[0],lang)
  def test_catalog_key_coverage(self):
   base=json.loads((ROOT/'locales/en/saint-of-the-day-master-copy.json').read_text())
   for l in ['ar','de','es','fr','hi','it','pl','pt','ru','th','zh-Hans']:self.assertEqual(set(base),set(json.loads((ROOT/f'locales/{l}/saint-of-the-day-master-copy.json').read_text())))
@@ -187,4 +214,13 @@ class VerifyOnlyArchiveBindings(unittest.TestCase):
    with patch.object(make_bindings,'ROOT',root), patch.object(Path,'write_bytes',side_effect=AssertionError('unexpected write')), patch.object(Path,'write_text',side_effect=AssertionError('unexpected write')):
     with self.assertRaisesRegex(ValueError,'locales/ar/saint-of-the-day-master-copy'):
      refresh(root,verify_only=True)
+   (root/catalog).write_bytes(before[catalog])
+   # No card changes a word or an address while the list is written anew: the sealed ones, and those with records.
+   page=before[Path('saint-of-the-day.html')].decode()
+   for day,changes in (('2026-11-17',((r'\n *<p class="news-lead-summary">.*?</p>',''),('remembers','honors'),('</h3>','</h3><p>New</p>'),('saints/11/17/','saints/11/18/'),('2026-Eparchial-Desk-Calendar','Eparchial-Desk-Calendar-2027'),(r'<a [^>]*>(Maronite calendar)</a>',r'\1'))),('2027-01-09',(('<h3',' <h3'),(r'Calendar-2027','Calendar-2026')))):
+    i=page.index(f'id="saint-day-{day}"');j=page.index('</article>',i);card=page[i:j]
+    for old_,new_ in changes:
+     changed,n=re.subn(old_,new_,card,count=1);self.assertEqual(n,1,(day,old_));(root/'saint-of-the-day.html').write_text(page[:i]+changed+page[j:])
+     with self.assertRaisesRegex(ValueError,'differs from its records',msg=(day,old_)):refresh(root)
+   (root/'saint-of-the-day.html').write_text(page);refresh(root)
 if __name__=='__main__':unittest.main()

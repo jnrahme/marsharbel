@@ -129,9 +129,10 @@
 .sc-vigil :is(.vg-dusk, .vg-ground), .sc-vigil.vg-wax .footer[style*="--vg-room"]::before { background: linear-gradient(transparent, rgba(212, 181, 142, .3) calc(var(--vg-dusk) * .17), rgba(112, 84, 39, .36) calc(var(--vg-dusk) * .32), rgba(71, 51, 37, .7) calc(var(--vg-dusk) * .5), rgba(71, 51, 37, .9) calc(var(--vg-dusk) * .68), #1c150e var(--vg-dusk), #120e0b); }
 .sc-vigil .vg-candles { position: absolute; z-index: 0; top: 0; left: 0; width: 100%; height: 160vh; }
 .sc-vigil.vg-wax .footer[style*="--vg-room"] { padding-top: 20px; border-top-color: transparent; background: linear-gradient(180deg, #120e0b, #171411); box-shadow: 0 1px #171411; } /* The shadow: no light line under it where the page ends within a pixel. */
-/* After a reload its place is dark at once, until the dusk itself is there. */
+/* After a reload its place is dark at once, until the dusk itself is there. It says so with a class:
+   when a rule asks for [style] inside :has(), Chrome goes through the whole page at every step of every scene. */
 .sc-vigil.vg-wax .footer[style*="--vg-room"]::before { inset: calc(-1 * var(--vg-room)) 0 100%; }
-.sc-vigil.vg-wax body:has(> .vg-dusk[style]) > .footer::before { background: none; }
+.sc-vigil.vg-wax body:has(> .vg-set) > .footer::before { background: none; }
 .sc-vigil.vg-near { cursor: pointer; }
 /* Free sky above a page, for the cave and for the candles. It opens only where nobody sees it, and never on paper. */
 .sc-vigil [style*="--vg-room"] { margin-top: var(--vg-room) !important; }
@@ -185,15 +186,11 @@
 .sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:not(.travel-split-hero):has(> .hero-figure) { grid-template-rows: none; }
 
 /* Novena: nine days, nine candles. */
-.sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card { position: relative; padding-block-start: 7.6rem; }
-.sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card::before { content: ""; position: absolute; inset-inline-start: 1.9rem; inset-block-start: 3.7rem; width: 15px; height: 3.1rem; border-radius: 3px 3px 2px 2px; background: linear-gradient(90deg, #bda98f, var(--vg-ivory) 45%, #bda98f); }
-.sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card::after { content: ""; position: absolute; inset-inline-start: calc(1.9rem - 2.6rem); inset-block-start: .25rem; width: calc(5.2rem + 15px); height: 5.2rem; background: radial-gradient(5px 12px at 50% 2.6rem, var(--vg-ivory) 45%, transparent), radial-gradient(9px 18px at 50% 2.45rem, var(--vg-gold) 40%, transparent), radial-gradient(circle closest-side, rgba(211, 178, 110, .5), transparent); }
-.sc-vigil[data-vg-wide][data-vg-page="saint-charbel-novena"] :is(#main-content, main) .prayer-grid:has(> :nth-child(9)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* One clear next step */
 .sc-vigil[data-vg-kind]:not([data-vg-page="saint-charbel-movie"], [data-vg-page="saint-charbel-oil"]) main > .hero > .cta-row:not(.cta-row ~ .cta-row, :has(.read-aloud-btn)) > .btn:first-child,
-.sc-vigil[data-vg-kind] main > .hero > .cta-row > .read-aloud-btn,
-.sc-vigil[data-vg-page="saint-charbel-oil"] main > .hero > .cta-row > .btn:nth-child(2),
+.sc-vigil[data-vg-kind] main > .hero > .cta-row > .read-aloud-btn:not([aria-pressed="true"]),
+.sc-vigil[data-vg-page="saint-charbel-oil"] main > .hero > .cta-row > .btn[href$="/saint-charbel-prayer-for-healing"],
 .sc-vigil[data-vg-kind] main > .section:has(> h2) > .cta-row:has(> .btn:nth-child(-n+3):last-child) > .btn:first-child { background: linear-gradient(180deg, var(--theme-button), var(--theme-button-end)); color: var(--theme-button-ink); border-color: transparent; box-shadow: 0 0 0 1px rgba(255, 247, 227, .35) inset, 0 10px 34px rgba(211, 178, 110, .26); }
 .sc-vigil[data-vg-kind] main .cta-row > .btn { border-radius: 12px; }
 .sc-vigil[data-vg-kind] main > .section .cta-row > .btn { min-height: 48px; }
@@ -238,8 +235,6 @@
 }
 
 /* A whole prayer printed as one paragraph gets the same prayer-book page as the prayer cards. */
-.sc-vigil[data-vg-page^="saint-charbel-prayer-for"] :is(#main-content, main) .card.story:has(> p:only-child > em:only-child) { padding: min(2.3rem, 9vw) min(2.1rem, 7vw); overflow-wrap: break-word; border: 1px solid rgba(143, 114, 84, .34); border-radius: 18px; outline: 1px solid rgba(143, 114, 84, .5); outline-offset: -10px; background: var(--panel); box-shadow: 0 18px 44px rgba(143, 114, 84, .16); }
-.sc-vigil[data-vg-page^="saint-charbel-prayer-for"]:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) main .card.story > p:only-child:has(> em:only-child) { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.5; color: var(--theme-ink); }
 
 /* Oil: the practical steps hang on one thread. */
 .sc-vigil[data-vg-page="saint-charbel-oil"] main .card.story > ul:has(> li:nth-child(4):last-child > strong:first-child) { list-style: none; margin-inline: .4rem 0; padding-inline-start: 0; border-inline-start: 1px solid rgba(211, 178, 110, .45); }
@@ -272,9 +267,6 @@
 
 /* Novena: nine equal day buttons, and each day lands just under the header. */
 /* Three in a row, or fewer when enlarged text needs the room. */
-.sc-vigil main #nine-days > nav.cta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(5.2rem, calc(33.3% - .6rem)), 1fr)); gap: .6rem; }
-.sc-vigil main #nine-days > nav.cta-row > .btn { min-width: 0; padding-inline: .4rem; text-align: center; }
-.sc-vigil[data-vg-wide] main #nine-days > nav.cta-row { grid-template-columns: repeat(9, minmax(0, 1fr)); }
 .sc-vigil #main-content #nine-days > nav.cta-row .btn:focus-visible {
   outline: 3px solid #fff7e3; outline-offset: 2px; box-shadow: 0 0 0 6px #473325;
 }
@@ -450,8 +442,9 @@
   .sc-menu-afloat:not(.sc-menu-away) .topbar::before { transition: opacity .1s ease; }
   .sc-menu-afloat:not(.sc-menu-away, .sc-menu-day) .topbar::before { transition: opacity .04s linear .36s; }
   .sc-menu-afloat:not(.sc-menu-away) .topbar::after { transition: opacity .28s ease .08s; }
-  .sc-menu :is(.sc-menu-btn, .brand, .sc-menu-tools > *) { transition: transform .25s cubic-bezier(.2, .8, .2, 1), color .1s ease; }
-  .sc-menu-afloat :is(.sc-menu-btn, .brand, .sc-menu-tools > *) { transition: transform .25s cubic-bezier(.2, .8, .2, 1), color .1s ease .16s; }
+  .sc-menu .brand > :last-child { transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+  .sc-menu :is(.sc-menu-start, .sc-menu-btn, .brand, .sc-menu-tools > *) { transition: transform .25s cubic-bezier(.2, .8, .2, 1), color .1s ease; }
+  .sc-menu-afloat :is(.sc-menu-start, .sc-menu-btn, .brand, .sc-menu-tools > *) { transition: transform .25s cubic-bezier(.2, .8, .2, 1), color .1s ease .16s; }
   /* Back at the top the language control is there at once. The tote goes to its place at once too, or its glide crosses it. */
   .sc-menu:not(.sc-menu-afloat, .sc-menu-open) .sc-menu-tools > .sc-menu-tote { transition: color .1s ease; }
   .sc-menu .sc-menu-line { transition: transform .22s cubic-bezier(.3, 1.1, .4, 1), opacity .1s ease; }
@@ -472,3 +465,18 @@
 @keyframes sc-menu-breathe { 50% { transform: scale(.94, 1.06); } }
 @keyframes sc-menu-glow { 50% { opacity: .7; } }
 /* menu:end */
+
+/* styles.css gives these sizes from the first moment. iOS 15 and Firefox before 117 cannot read them there (`forced-colors`, `:has()`): they keep what they had. */
+@supports not selector(&) {
+  @media screen {
+    .sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card { position: relative; padding-block-start: 7.6rem; }
+    .sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card::before { content: ""; position: absolute; inset-inline-start: 1.9rem; inset-block-start: 3.7rem; width: 15px; height: 3.1rem; border-radius: 3px 3px 2px 2px; background: linear-gradient(90deg, #bda98f, var(--vg-ivory) 45%, #bda98f); }
+    .sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card::after { content: ""; position: absolute; inset-inline-start: calc(1.9rem - 2.6rem); inset-block-start: .25rem; width: calc(5.2rem + 15px); height: 5.2rem; background: radial-gradient(5px 12px at 50% 2.6rem, var(--vg-ivory) 45%, transparent), radial-gradient(9px 18px at 50% 2.45rem, var(--vg-gold) 40%, transparent), radial-gradient(circle closest-side, rgba(211, 178, 110, .5), transparent); }
+    .sc-vigil[data-vg-wide][data-vg-page="saint-charbel-novena"] :is(#main-content, main) .prayer-grid:has(> :nth-child(9)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sc-vigil[data-vg-page^="saint-charbel-prayer-for"] :is(#main-content, main) .card.story:not(:has(> :not(p, .prayer-amen))):has(> p:only-of-type > em:only-child) { padding: min(2.3rem, 9vw) min(2.1rem, 7vw); overflow-wrap: break-word; border: 1px solid rgba(143, 114, 84, .34); border-radius: 18px; outline: 1px solid rgba(143, 114, 84, .5); outline-offset: -10px; background: var(--panel); box-shadow: 0 18px 44px rgba(143, 114, 84, .16); }
+    .sc-vigil[data-vg-page^="saint-charbel-prayer-for"]:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) main .card.story:not(:has(> :not(p, .prayer-amen))) > p:only-of-type:has(> em:only-child) { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.5; color: var(--theme-ink); }
+    .sc-vigil main #nine-days > nav.cta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(5.2rem, calc(33.3% - .6rem)), 1fr)); gap: .6rem; }
+    .sc-vigil main #nine-days > nav.cta-row > .btn { min-width: 0; padding-inline: .4rem; text-align: center; }
+    .sc-vigil[data-vg-wide] main #nine-days > nav.cta-row { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  }
+}

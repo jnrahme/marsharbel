@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "michael-story.html",
-  "masterSha256": "fe33a19ba47c502af5d6b81a452f7ac7211d6206ec3b58115c42a06a8b186d5f",
+  "masterSha256": "9324bf00e289fa8ec9c3487c1f3bde5ab2cae0ad1fe7d93fc75658f68528dd9b",
   "sourceRevision": "7b38b10a",
   "bindings": [
     {
@@ -817,6 +817,13 @@
       "nodeIndex": 0
     },
     {
+      "key": "michael-story.more-saint-storybooks-fo.praying-with-the-angels-in-the-words-of-the-psalms",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Praying with the angels, in the words of the Psalms",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
       "key": "michael-story.footer.a-storybook-for-children-author-please-pray-for-the-person-w",
       "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
       "source": "A storybook for children. Author: Please pray for the person who made this website.",
@@ -939,6 +946,7 @@
     "michael-story.frequently-asked-questio.no-they-are-imaginative-composites-the-narration-distinguish": "No. They are imaginative composites. The narration distinguishes traditions from secure history.",
     "michael-story.more-saint-storybooks-fo.more-saint-storybooks-for-children": "More Saint Storybooks for Children",
     "michael-story.more-saint-storybooks-fo.all-saint-storybooks-for-children": "All saint storybooks for children",
+    "michael-story.more-saint-storybooks-fo.praying-with-the-angels-in-the-words-of-the-psalms": "Praying with the angels, in the words of the Psalms",
     "michael-story.footer.a-storybook-for-children-author-please-pray-for-the-person-w": "A storybook for children. Author: Please pray for the person who made this website."
   }
 }

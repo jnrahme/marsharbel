@@ -45,10 +45,15 @@ export function extract(html) {
   const desc = squash((description.match(/\bcontent\s*=\s*(["'])([\s\S]*?)\1/i) || [])[2] || '');
   let main = (html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [])[1];
   if (!main) main = (html.match(/<body\b[^>]*>([\s\S]*)<\/body>/i) || [])[1] || '';
+  // The finder has its own keywords. A new reader has yet to see the verse.
+  if (main.includes('class="prayer-valley"')) {
+    main = main.replace(/<p class="pv-verse">[\s\S]*?<\/p>|<span hidden>[^<]*<\/span>/g, ' ');
+  }
   main = main
     .replace(/<(script|style|noscript|svg|template|nav|header|footer|form|select|button)\b[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<span\b[^>]*\bclass="enc-(?:sign|said|note)"[^>]*>[^<]*<\/span>|<p\b[^>]*\bclass="enc-legend"[^>]*>[\s\S]*?<\/p>/g, '') // The signs behind links into English (english_links.py) are no words of the page.
+    .replace(/<a class="way-back"[^>]*>[^<]*<\/a>|<section\b[^>]*\bclass="(?:way-near|home-ways)[^>]*>[\s\S]*?<\/section>/g, ' ') // Nor are the doors to other pages (ways.py): who looks for the angels finds their page.
     .replace(/<[^>]+\bhidden\b[^>]*>[\s\S]*?(?=<)/gi, m => m); // hidden attr kept; text cheap
   const heads = [];
   main.replace(/<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1>/gi, (_, __, inner) => { const t = strip(inner); if (t && !heads.includes(t)) heads.push(t); return ''; });

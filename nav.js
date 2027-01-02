@@ -208,13 +208,16 @@
     var NEXT = ['encyclopedia', 'travel'];
     /* The note "in English" beside a link, as the pages write it. */
     var NOTE = '.enc-language,.launch-english-qualifier';
+    /* The language of the page is the one of its own address. Whoever translates the page writes another one into it, sometimes before any script runs. */
+    var folder = /^[^:]+:\/\/[^\/]+\/([a-z]{2}|zh-Hans)(?=[\/?#]|$)/.exec((document.querySelector('link[rel="canonical"]') || window.location).href);
+    var pageLanguage = folder ? folder[1] : 'en';
     var root = document.documentElement, bar = document.querySelector('.topbar');
     var box = bar && bar.querySelector('.nav'), links = box && box.querySelector('.links');
     /* styles.css alone decides which pages have the menu. An older browser does not read those rules and keeps the plain header. */
-    if (!links || !getComputedStyle(bar).getPropertyValue('--sc-ink')) return;
+    if (!links || !window.matchMedia('(scripting:enabled)').matches || !getComputedStyle(bar).getPropertyValue('--sc-ink')) return;
     if (window.SC_MENU_WORDS) return build();
     var script = document.createElement('script');
-    script.src = '/menu-words.js';
+    script.src = '/menu-words.js?v=20261230-4';
     script.fetchPriority = 'high';
     script.onload = build;
     script.onerror = plain;
@@ -261,10 +264,11 @@
     }
     /* The way of a link of the header under another word: same address, same language, same mark for the current page. */
     function follow(link, el, words) {
+      var foreign = link.querySelector('[lang]'); /* A name in another language keeps its mark. */
       el.href = link.getAttribute('href');
       if (link.hreflang) el.hreflang = link.hreflang;
       if (link.matches('[aria-current]')) el.setAttribute('aria-current', 'page');
-      return write(el, words || text(link), link.querySelector(NOTE));
+      return write(el, words || foreign && foreign.cloneNode(true) || text(link), link.querySelector(NOTE));
     }
     function put(parent, all) { /* In this order. What already stands right is not touched, so it keeps the focus. */
       all.filter(Boolean).forEach(function (el, n) { if (parent.children[n] !== el) parent.insertBefore(el, parent.children[n] || null); });
@@ -272,7 +276,7 @@
     function address(link) { return link.pathname.replace(/(\.html|\/)$/, ''); }
 
     function build() {
-      var words = (window.SC_MENU_WORDS || {})[root.lang];
+      var words = (window.SC_MENU_WORDS || {})[pageLanguage];
       if (!words) return plain();
       if (root.classList.contains('sc-menu')) return;
       /* The handlers above stay with the old groups. In the menu a list opens by other rules. */
@@ -280,6 +284,10 @@
       var every = Array.prototype.slice.call(links.querySelectorAll('a')), home = every[0];
       var novena = every.find(function (a) { return /novena|neuvaine|novene|nowenna/.test(a.pathname); });
       var intention = every.find(function (a) { return a.hash === '#find-a-prayer'; });
+      /* What stands before the search in the list of prayers are places with a picture of their own, as on the homepage: the library in its mountain, and the angel.
+         On a computer a list that needs their room hides them. The list of prayers names both first. */
+      var SCENES = ['library', 'angels'], prayers = Array.prototype.slice.call(intention.closest('.nav-sub').querySelectorAll('a')), doors = make('div', 'sc-menu-doors');
+      prayers.slice(0, Math.min(prayers.indexOf(intention), SCENES.length)).forEach(function (a) { doors.append(follow(a, make('a', 'sc-menu-door'))); });
       every.forEach(function (a) { if (!a.hash && address(a) === address(location) && !a.matches('.nav-parent')) a.setAttribute('aria-current', 'page'); });
 
       var places = Array.prototype.filter.call(links.children, function (item) { return item !== home && item.matches('a,.nav-group'); }).map(function (item) {
@@ -289,7 +297,7 @@
         word.classList.add('sc-menu-place');
         word.replaceChildren();
         write(word, name, note).append(sign);
-        return { item: item, word: word, list: list, key: ORDER.find(function (key) { return word.pathname.indexOf(key) > 0; }) };
+        return { item: item, word: word, list: list, key: item.contains(intention) ? 'prayer' : ORDER.find(function (key) { return word.pathname.indexOf(key) > 0; }) }; /* The library has its own address in seven languages. */
       });
       var sorted = places.slice().sort(function (a, b) { return (ORDER.indexOf(a.key) + 99) % 99 - (ORDER.indexOf(b.key) + 99) % 99; }); /* An unknown place comes last. */
       /* The place the visitor is in: the one that lists this page, or else the one that the page itself marks. */
@@ -307,7 +315,7 @@
       write(seal, words['navigation.beginNovena'], novena.querySelector(NOTE)).lastChild.classList.add('sc-menu-long');
       /* The tote of the store hangs at the end of the line on every page. What is in it, the store writes down in this browser.
          The store speaks English: in the other languages its tote appears as soon as it holds something. */
-      var english = /^en/.test(root.lang), foreign = !english && every.map(function (a) { return a.querySelector(NOTE); }).find(Boolean);
+      var english = /^en/.test(pageLanguage), foreign = !english && every.map(function (a) { return a.querySelector(NOTE); }).find(Boolean);
       var tote = make('a', 'sc-menu-tote', icon('<path d="M5.6 8.4h12.8l1.1 11.9h-15z"/><path d="M8.7 11.2V7.1a3.3 3.3 0 0 1 6.6 0v4.1"/>') + '<span class="sc-menu-held" aria-hidden="true"></span>');
       function fill(e) {
         var n = e.detail;
@@ -358,7 +366,7 @@
           });
         }
         put(tools, [wide && find, tongue, seal, tote]);
-        put(sheet, [!wide && find, tiles, links, view, end]);
+        put(sheet, [!wide && find, !wide && doors, tiles, links, wide && doors, view, end]);
         put(end, [label, box.querySelector('#sc-install-app-btn')]);
       }
       new MutationObserver(settle).observe(box, { childList: true, subtree: true });
@@ -370,6 +378,7 @@
           p.word.classList.toggle('sc-menu-on', p === place);
           if (p.list) p.word.setAttribute('aria-expanded', String(p === place));
         });
+        if (wide) yieldRoom();
         if (!wide || !place || getComputedStyle(view).display === 'none') return;
         var goal = place.key === 'prayer' ? novena : place.list ? place.list.querySelectorAll('a')[NEXT.indexOf(place.key) < 0 ? 0 : 1] : place.word;
         var way = follow(goal, make('a', 'sc-menu-way')), step = way.appendChild(make('span', 'sc-menu-step', place.key === 'prayer' ? flame() : icon('<path d="M4.5 12h15M13.5 6l6 6-6 6"/>')));
@@ -379,6 +388,8 @@
         /* The new photograph rises over the one before, as soon as it is there. */
         look(place).decode().then(function () { if (shown === place && view.contains(way)) view.insertBefore(place.tall, way); }, function () {});
       }
+      /* The two pictures leave their room to a list that needs it. */
+      function yieldRoom() { doors.classList.toggle('sc-menu-full', !!(shown && shown.list) && shown.list.getBoundingClientRect().bottom > doors.getBoundingClientRect().top - 4); }
       function look(place) { return place.tall || (place.tall = photo(place.key, 'sc-menu-tall', 640, 1040)); }
 
       function fit() {
@@ -396,6 +407,7 @@
         choose(wide ? shown || here || sorted[0] : null);
         if (!wide) places.forEach(function (p) { if (p.key && !p.round) p.word.append(p.round = photo(p.key + '-round', 'sc-menu-face', 44, 44)); });
         else window.setTimeout(function () { if (open && wide && getComputedStyle(view).display !== 'none') sorted.forEach(function (p) { if (p.key) look(p); }); }, 400);
+        if (doors.getClientRects().length) SCENES.forEach(function (scene, n) { var door = doors.children[n]; if (door && !door.querySelector('img')) door.prepend(photo(scene, 'sc-menu-scene', 240, 136)); });
         sheet.scrollTop = 0;
         if (!box.contains(document.activeElement) || !document.activeElement.getClientRects().length) toggle.focus({ preventScroll: true });
       }
@@ -411,17 +423,28 @@
       /* What changes its place in the line glides there. */
       function glide(change) {
         /* The name stands in the middle of its box, and the box is wider in the line than in the open menu: only the middles tell how far it has to go. */
-        var place = function (el) { var r = el.getClientRects()[0]; return r && { left: el === brand ? (r.left + r.right) / 2 : r.left, top: r.top }; };
-        var all = [toggle, brand].concat(Array.prototype.slice.call(tools.children)), was = all.map(place);
+        var place = function (el) { var r = el.getClientRects()[0]; return r && { left: el === brand ? (r.left + r.right) / 2 : r.left, top: r.top, width: r.width }; };
+        var start = toggle.closest('.sc-menu-start'), name;
+        var all = [start || toggle, brand].concat(Array.prototype.slice.call(tools.children)), was = all.map(place);
         change();
         all.forEach(function (el, n) {
           var now = place(el);
           if (!was[n] || !now) return;
           el.style.transition = 'none';
           el.style.transform = 'translate3d(' + (was[n].left - now.left) + 'px,' + (was[n].top - now.top) + 'px,0)';
+          /* The seal leaves when the menu opens. The name can grow by a whole word
+             before the buttons move. Keep the letters inside the old gap at first. */
+          if (start && !wide && el === brand && was[n].width < now.width) {
+            name = brand.lastElementChild;
+            if (name) {
+              name.style.transition = 'none';
+              name.style.transform = 'scale(' + was[n].width / now.width + ')';
+            }
+          }
         });
         void bar.offsetWidth;
         all.forEach(function (el) { el.style.transition = el.style.transform = ''; });
+        if (name) name.style.transition = name.style.transform = '';
       }
       /* In the store the bar stays, with the tote in it. There the names of the rooms leave on the way down. */
       var stays = document.body.matches('.store-page');
@@ -532,7 +555,7 @@
       window.addEventListener('pagehide', function () { show(false, 'now'); });
 
       /* The line belongs to the top of the page and scrolls away with it. Scrolling up brings the bar, scrolling down sends it away. */
-      var was = window.scrollY, turn = was, falling = true, queued = 0, still = 0;
+      var was = window.scrollY, turn = was, falling = true, queued = 0, still = 0, kept = false;
       function scrolled() {
         queued = 0;
         if (open) return;
@@ -540,7 +563,8 @@
         if (y >= 1 && Date.now() < still) { was = turn = y; falling = true; return; }
         if (y !== was && y > was !== falling) { falling = !falling; turn = was; }
         was = y;
-        if (y < 1) { if (floating) glide(function () { float(false); }); }
+        if (y >= 1) kept = false;
+        if (y < 1) { if (floating && !kept) glide(function () { float(false); }); }
         else if (stays && !floating) { if (y > bar.offsetHeight / 2) glide(function () { float(true, falling); }); }
         else if (floating && falling && y - turn > 8) float(true, true);
         else if (!falling && turn - y > 8 && (floating || y > bar.offsetHeight)) {
@@ -555,7 +579,8 @@
       }
       window.addEventListener('scroll', function () { if (!queued) queued = window.requestAnimationFrame(scrolled); }, { passive: true });
       /* After a reload the browser and the look put the page back where it belongs, also under the open menu. That is no way up or down, and the menu keeps the new place. */
-      function placed() { spot = was = turn = window.scrollY; }
+      /* The bar keeps its form, too, until the reader scrolls: whoever has just pressed a button in it finds it under the finger again. */
+      function placed() { spot = was = turn = window.scrollY; kept = floating && was < 1; }
       /* A storybook brings its page into place after a turn. That is no way up either: the bar would lie over the page. */
       window.addEventListener('sc-own-way', function () { still = Date.now() + 1200; if (floating) float(true, true); });
       window.addEventListener('vg-go', placed);
@@ -568,11 +593,17 @@
       free(!own);
       if (own) new IntersectionObserver(function (all) { free(!all[all.length - 1].isIntersecting); }, { rootMargin: ['-72px', '0px', '0px'].join(' ') }).observe(own);
 
-      function sized() { fit(); scrolled(); }
+      function sized() { fit(); if (open && wide) yieldRoom(); scrolled(); }
       window.addEventListener('resize', sized);
-      var sizes = new ResizeObserver(sized);
-      [toggle, tiles].forEach(function (el) { sizes.observe(el); }); /* Their size follows the size of the text. */
-      new ResizeObserver(function () { if (seal.scrollHeight > seal.clientHeight + 4) root.classList.add('sc-menu-spare'); }).observe(seal); /* No room for its word */
+      /* Fitting the seal also changes the menu button's width. Measure the
+         whole line together, outside the resize notification. */
+      var sizes = new ResizeObserver(function () {
+        window.requestAnimationFrame(function () {
+          sized();
+          if (seal.scrollHeight > seal.clientHeight + 4) root.classList.add('sc-menu-spare');
+        });
+      });
+      [toggle, tiles, seal].forEach(function (el) { sizes.observe(el); });
       fit();
       tint();
       scrolled();
@@ -582,7 +613,7 @@
         if (document.querySelector('link[rel="stylesheet"][href^="/vigil.css"]')) return;
         var css = document.createElement('link');
         css.rel = 'stylesheet';
-        css.href = '/vigil.css?v=1';
+        css.href = '/vigil.css?v=2';
         document.head.appendChild(css);
       }
       if (document.readyState === 'complete') move(); else window.addEventListener('load', move);
@@ -611,11 +642,11 @@
   window.scVigilRequested = true;
   try {
     var script = document.createElement('script');
-    script.src = '/vigil.js?v=1';
+    script.src = '/vigil.js?v=3';
     script.async = true;
     document.head.appendChild(script);
     var look = document.createElement('link'); /* Asked for together, so the look arrives early. */
-    look.rel = 'preload'; look.as = 'style'; look.href = '/vigil.css?v=1';
+    look.rel = 'preload'; look.as = 'style'; look.href = '/vigil.css?v=2';
     document.head.appendChild(look);
   } catch (e) { /* The page is complete without it. */ }
 })();

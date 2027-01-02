@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/signup-turnstile');
 const AxeBuilder = require('@axe-core/playwright').default;
 
 const pages = ['/index.html', '/story.html', '/rosary-visual-guide.html', '/gallery.html', '/saint-charbel-novena.html', '/saint-charbel-feast-day.html', '/visit-annaya.html', '/22nd-of-the-month.html', '/miracles/', '/miracles/eucharistic/', '/miracles/eucharistic/lanciano', '/miracles/eucharistic/bolsena-orvieto', '/miracles/eucharistic/siena', '/miracles/eucharistic/santarem', '/miracles/eucharistic/sokolka'];
@@ -10,6 +10,12 @@ for (const path of pages) {
       page.on('console', message => {
         if (message.type() === 'error') consoleErrors.push(message.text());
       });
+
+      // The inline signup loads Cloudflare Turnstile, which keeps a request open, so the
+      // network never goes idle. Stand in an empty script for that third party on this page only.
+      if (path === '/22nd-of-the-month.html') {
+        await page.route('https://challenges.cloudflare.com/**', route => route.fulfill({ contentType: 'application/javascript', body: '' }));
+      }
 
       const response = await page.goto(path, { waitUntil: 'networkidle' });
       expect(response?.ok(), `HTTP failure for ${path}`).toBeTruthy();

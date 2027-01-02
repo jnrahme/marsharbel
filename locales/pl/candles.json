@@ -44,5 +44,108 @@
     "prayer": "Jezu cichy sercem, naucz mnie słuchać bez potrzeby obrony. Daj mi łaskę, by wyjść z inicjatywą i poprosić o przebaczenie.",
     "reflection": "Przypomnij sobie rozmowę, którą warto zacząć od nowa.",
     "alt": "Jezus wskazuje na swoje Najświętsze Serce"
+  },
+  "edition": "Biblia Jakuba Wujka, wyd. S. Kozłowskiego, t. IV, 1887",
+  "feast": "Czytanie na święto maronickie · Eparchia św. Marona w Brooklynie, 2027",
+  "commonMartyrs": "Mszał rzymski · Teksty wspólne o męczennikach, Lekcjonarz 718, 5",
+  "litany": "Źródło odpowiedzi w litanii – Jubileusz 2025, Litania do Wszystkich Świętych. Imię dodano zgodnie z rubryką.",
+  "litanyUrl": "https://www.iubilaeum2025.va/content/dam/iubilaeum2025/pellegrinaggio/preghiera-porta-santa/POL_Preghiera-Porta-Santa.pdf#page=3",
+  "readings": {
+    "mt4v20": {
+      "reference": "Mt 4, 20",
+      "verse": "A oni natychmiast opuściwszy sieci, szli za nim."
+    },
+    "mt5v14": {
+      "reference": "Mt 5, 14",
+      "verse": "Wy iesteście światłość świata. Nie może się miasto zakryć na górze osadzone:"
+    },
+    "mt20v16": {
+      "reference": "Mt 20, 16",
+      "verse": "Takci ostateczni, będą pierwszymi: a pierwszy ostatecznymi. Abowiem wiele iest wezwanych, ale mało wybranych."
+    },
+    "mt25v13": {
+      "reference": "Mt 25, 13",
+      "verse": "Czuycież tedy, bo nie wiécie dnia ani godziny."
+    },
+    "lk5v11": {
+      "reference": "Łk 5, 11",
+      "verse": "A wyciągnąwszy łodzi na ziemię, wszytko opuściwszy, szli za nim."
+    },
+    "lk10v42": {
+      "reference": "Łk 10, 42",
+      "verse": "Ale iednego potrzeba. Marya nalepszą cząstkę obrała, która od niéy odięta nie będzie."
+    },
+    "lk12v7": {
+      "reference": "Łk 12, 7",
+      "verse": "Aleć y włosy głowy waszéy wszytkie są zliczone. A przeto się niebóycie: droższyście wy niżli wiele wróblów."
+    },
+    "jn12v26": {
+      "reference": "J 12, 26",
+      "verse": "Jeśli mnie kto służy, niech za mną idzie, a gdziem ia iest, tam y sługa móy będzie. Jeśli mi kto będzie służył, uczci go Ociec móy."
+    },
+    "phil1v21": {
+      "reference": "Flp 1, 21",
+      "verse": "Abowiem mnie żyć iest Christus, a umrzeć zysk."
+    }
+  },
+  "maroun": {
+    "name": "Święty Maron",
+    "alt": "Maron przy namiocie na zboczu wzgórza",
+    "invocation": "Święty Maronie, módl się za nami."
+  },
+  "hardini": {
+    "name": "Święty Nimatullah al-Hardini",
+    "alt": "Ojciec Nimatullah przy biurku",
+    "invocation": "Święty Nimatullahu al-Hardini, módl się za nami."
+  },
+  "rafqa": {
+    "name": "Święta Rafqa",
+    "alt": "Rafqa pomaga dziecku w nauce",
+    "invocation": "Święta Rafqo, módl się za nami."
+  },
+  "nehme": {
+    "name": "Błogosławiony Estephan Nehme",
+    "alt": "Brat Estephan niesie motykę obok muru ogrodu",
+    "invocation": "Błogosławiony Estephanie Nehme, módl się za nami."
+  },
+  "massabki": {
+    "name": "Święci bracia Massabki",
+    "alt": "Trzej bracia Massabki w Damaszku",
+    "invocation": "Święci bracia Massabki (Franciszek, Abdel-Muti i Rafał), módlcie się za nami."
+  },
+  "marina": {
+    "name": "Święta Marina z doliny Kadisza",
+    "alt": "Marina w habicie z dzieckiem na rękach",
+    "invocation": "Święta Marino z doliny Kadisza, módl się za nami."
+  },
+  "yaacoub": {
+    "name": "Błogosławiony Abouna Yaacoub",
+    "alt": "Płonąca świeca u stóp drewnianego krzyża",
+    "invocation": "Błogosławiony Abouna Yaacoubie, módl się za nami."
+  },
+  "douaihy": {
+    "name": "Błogosławiony patriarcha Estephan Douaihy",
+    "alt": "Kamienna droga do klasztoru w dolinie Kadisza",
+    "invocation": "Błogosławiony patriarcho Estephanie Douaihy, módl się za nami."
+  },
+  "melki": {
+    "name": "Błogosławiony Leonard Melki",
+    "alt": "Ośnieżony klasztor nocą",
+    "invocation": "Błogosławiony Leonardzie Melki, módl się za nami."
+  },
+  "saleh": {
+    "name": "Błogosławiony Tomasz Saleh",
+    "alt": "Kamienny portal kaplicy",
+    "invocation": "Błogosławiony Tomaszu Saleh, módl się za nami."
+  },
+  "hoayek": {
+    "name": "Błogosławiony patriarcha Eliasz Hoayek",
+    "alt": "Wioska w górach Libanu",
+    "invocation": "Błogosławiony patriarcho Eliaszu Hoayek, módl się za nami."
+  },
+  "johnmaroun": {
+    "name": "Święty Jan Maron",
+    "alt": "Klasztor na wzgórzu o zmierzchu",
+    "invocation": "Święty Janie Maronie, módl się za nami."
   }
 }

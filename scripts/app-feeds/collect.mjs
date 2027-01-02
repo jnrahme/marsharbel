@@ -63,6 +63,14 @@ function walkHtml(dir, out = []) {
   return out;
 }
 
+// An id never changes (docs/BOOKS-API.md): an app may have saved it. These three prayers got words from Catholic sources
+// and with them a new title on 31 December 2026. They keep the id of their first title.
+const KEPT_IDS = new Map([
+  ['prayer-library-maronite-prayer-of-offering-3', 'prayer-library-maronite-morning-offering-traditional-3'],
+  ['st-augustine-of-hippo-prayer-late-have-i-loved-you-1', 'st-augustine-of-hippo-prayer-too-late-loved-i-thee-1'],
+  ['st-john-chrysostom-prayer-you-have-given-us-the-grace-to-pray-together-0', 'st-john-chrysostom-prayer-almighty-god-who-hast-given-us-grace-0']
+]);
+
 function prayers(root) {
   const cardRe = /<article[^>]*class="[^"]*prayer-card[^"]*"[^>]*>([\s\S]*?)<\/article>/gi;
   const categories = [];
@@ -87,7 +95,7 @@ function prayers(root) {
       if (!bodies.length) continue;
       const slug = `${rel.replace(/\.html$/, '').replace(/[^\w]+/g, '-')}-${heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${index}`;
       prayers.push({
-        id: slug,
+        id: KEPT_IDS.get(slug) || slug,
         title: heading,
         summary: index === 0 ? title : null,
         sourceUrl: canonical,
@@ -104,6 +112,8 @@ function prayers(root) {
     }
   }
   if (!categories.length) throw new Error('app feeds: no prayer cards found');
+  const ids = new Set(categories.flatMap(category => category.prayers.map(prayer => prayer.id)));
+  for (const id of KEPT_IDS.values()) if (!ids.has(id)) throw new Error(`app feeds: no prayer has the id ${id} any more`);
   return { schema: 1, locale: 'en', categories };
 }
 
@@ -116,7 +126,8 @@ function saintDays(root) {
     const block = match[2];
     const title = lineContent((block.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i) || [])[1] || '');
     const summary = textContent((block.match(/<p class="news-lead-summary">([\s\S]*?)<\/p>/i) || [])[1] || '');
-    const href = (block.match(/href="(https?:\/\/[^"]+)"/i) || [])[1] || `${ORIGIN}/saint-of-the-day#saint-day-${match[1]}`;
+    // The link of the title leads to the life of the saint. The name of the calendar, which stands above it, is a link too.
+    const href = (block.match(/<h3\b[^>]*>\s*<a\b[^>]*\bhref="(https?:\/\/[^"]+)"/i) || [])[1] || `${ORIGIN}/saint-of-the-day#saint-day-${match[1]}`;
     if (!title) throw new Error(`app feeds: saint day ${match[1]} has no title`);
     days.push({ date: match[1], title, summary, sourceUrl: href });
   }

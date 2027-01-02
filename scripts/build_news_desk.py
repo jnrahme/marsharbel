@@ -142,19 +142,25 @@ def render_home_rows(seed):
 
 def outputs(root=ROOT):
     copy = json.loads((root / 'locales/en/news-desk.json').read_text())
+    home = json.loads((root / 'locales/en/home-copy.json').read_text())
     result = {}
     for file, template, marker in [('news.html', 'cards.html', 'news-desk'), ('index.html', 'home.html', 'news-home')]:
         text = (root / file).read_text()
         content = (root / 'templates/news-desk' / template).read_text()
         values = {}
+        if marker == 'news-desk':
+            from i18n.news_months import group_cards
+            content = group_cards(content, home)
         if marker == 'news-home':
+            from i18n.film_card_recheck import render
             seed = json.loads((root / 'content/news/en.json').read_text())
             values = load_image_records(root, content, [i for i in seed['items'] if i.get('kind') == 'row'])
+            values['premiere.homeDek'] = render(root, home)
             rows = render_home_rows(seed)
             sys.path.insert(0, str(ROOT / 'scripts'))
             from i18n.home_order import older_news
             older = ''.join(rows[HOME_LINES:])
-            fold = older_news(older, older, json.loads((root / 'locales/en/home-copy.json').read_text()))
+            fold = older_news(older, older, home)
             values.update(newsLines=''.join(rows[:HOME_LINES]), newsOlder=fold['news-older'],
                           newsOlderOrder=fold['news-older-order'], newsOlderTitle=fold['news-older-title'])
 

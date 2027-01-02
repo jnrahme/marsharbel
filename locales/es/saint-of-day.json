@@ -1,31 +1,4 @@
 {
-  "2026-12-28": {
-    "heading": "Santo del día",
-    "calendar": "Calendario maronita",
-    "name": "La Adoración de los Magos",
-    "story": "El 28 de diciembre, la Iglesia maronita recuerda la visita de los Magos. Mateo cuenta que siguieron una estrella, encontraron al niño Jesús con María y le ofrecieron regalos. Su visita nos invita a pensar qué podemos ofrecer hoy a Dios.",
-    "provenance": "Basado en Mateo 2, 1–12.",
-    "infoCta": "Leer el relato de la visita de los Magos",
-    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
-  },
-  "2026-12-29": {
-    "heading": "Santo del día",
-    "calendar": "Calendario maronita",
-    "name": "La Huida a Egipto y los niños de Belén",
-    "story": "El 29 de diciembre, el calendario maronita recuerda la huida de la Sagrada Familia a Egipto y a los niños asesinados en Belén. En el Evangelio de Mateo, José lleva a María y a Jesús a un lugar seguro tras recibir un aviso en sueños. Hoy podemos rezar por los niños y las familias que se ven obligados a dejar su hogar.",
-    "provenance": "Basado en Mateo 2, 13–18.",
-    "infoCta": "Leer el relato de la huida a Egipto",
-    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
-  },
-  "2026-12-30": {
-    "heading": "Santo del día",
-    "calendar": "Calendario maronita",
-    "name": "El Regreso de Egipto",
-    "story": "El 30 de diciembre, la Iglesia maronita recuerda el regreso de la Sagrada Familia de Egipto. Mateo cuenta que José supo en sueños que podía volver con Jesús y María. Podemos rezar por las familias que esperan regresar a su hogar sin peligro.",
-    "provenance": "Basado en Mateo 2, 19–21.",
-    "infoCta": "Leer el relato del regreso de Egipto",
-    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
-  },
   "2026-12-31": {
     "heading": "Santo del día",
     "calendar": "Calendario maronita",
@@ -69,6 +42,33 @@
     "story": "El 4 de enero, el calendario maronita recuerda a santa Isabel Ana Seton. Nacida en Nueva York el 28 de agosto de 1774, quedó viuda, abrazó la fe católica y, con las Hermanas de la Caridad de San José que ella fundó, se entregó a la educación de las niñas y al apoyo de los niños pobres. Murió en 1821 y fue canonizada por el papa Pablo VI el 14 de septiembre de 1975. Su vida nos invita a cuidar de los niños necesitados.",
     "provenance": "Breve reseña basada en la biografía del Dicasterio para las Causas de los Santos y en Vatican News.",
     "infoCta": "Leer sobre santa Isabel Ana Seton",
+    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+  },
+  "2027-01-05": {
+    "heading": "Santo del día",
+    "calendar": "Calendario maronita",
+    "name": "Vigilia de la Gloriosa Epifanía del Señor",
+    "story": "El 5 de enero, el calendario maronita celebra la Vigilia de la Gloriosa Epifanía del Señor, el día anterior a la fiesta. El calendario menciona también por separado en esta fecha a san Pablo, el primer ermitaño, a santa Sinclética de Alejandría y a san Juan Neumann. En la víspera de la fiesta podemos preparar el corazón para acoger a Cristo.",
+    "provenance": "El calendario de escritorio eparquial 2027 nombra la vigilia. Pablo, Sinclética y Juan Neumann son menciones aparte.",
+    "infoCta": "Leer el relato de Lucas sobre Juan el Bautista",
+    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+  },
+  "2027-01-06": {
+    "heading": "Santo del día",
+    "calendar": "Calendario maronita",
+    "name": "La Gloriosa Epifanía del Señor",
+    "story": "El 6 de enero, la Iglesia maronita celebra la Gloriosa Epifanía del Señor, fiesta de precepto. La fiesta recuerda el bautismo del Señor en el Jordán, que narra el Evangelio de Lucas leído este día. Es un día para recordar nuestro bautismo y dar gracias a Dios por él.",
+    "provenance": "Basado en Lucas 3, 15-22.",
+    "infoCta": "Leer el relato de Lucas sobre el bautismo del Señor",
+    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+  },
+  "2027-01-07": {
+    "heading": "Santo del día",
+    "calendar": "Calendario maronita",
+    "name": "Las Alabanzas de san Juan el Bautista",
+    "story": "El 7 de enero, al día siguiente de la Gloriosa Epifanía, el calendario maronita celebra las Alabanzas de san Juan el Bautista. Juan preparó el camino del Señor y lo bautizó en el Jordán. Su ejemplo nos invita a señalar a otros el camino hacia Cristo.",
+    "provenance": "Basado en Mateo 3, 1–17.",
+    "infoCta": "Leer sobre san Juan el Bautista",
     "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
   }
 }

@@ -12,11 +12,16 @@ NEW_SOURCE = '          <li><a href="https://saintcharbel.com/" target="_blank" 
 
 
 def strip(path, data):
+    from i18n.travel_titles import strip as titles_strip  # approved head titles; pins stay on the earlier words
     from i18n.travel_facts import strip as facts_strip  # corrected facts on the travel pages; pins stay on the reviewed words
-    data = facts_strip(path, data)
+    data = facts_strip(path, titles_strip(path, data))
     if path != PATH:
         return data
     text = data.decode() if isinstance(data, bytes) else data
+    old_name = '  "@type": "TouristAttraction",\n  "name": "Visiting Annaya | A Pilgrim\'s Guide to Saint Charbel\'s Tomb",'
+    new_name = '  "@type": "TouristAttraction",\n  "name": "Monastery of Saint Maron, Annaya",'
+    if text.count(new_name) == 1:
+        text = text.replace(new_name, old_name)
     if text.count(NEW_MASS) == 1:
         text = text.replace(NEW_MASS, OLD_MASS)
     if text.count(NEW_SOURCE) == 1:

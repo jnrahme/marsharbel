@@ -1,6 +1,6 @@
 // Saint of the Day: today first (the date of New York, like the card on the homepage), then the days
 // to come, then the days gone by, newest first. Without this the page opens at its oldest day.
-const saintDays = document.querySelector('.news-list:has(> li > [id^="saint-day-"])');
+const saintDays = document.querySelector('.news-list > li > [id^="saint-day-"]')?.closest('.news-list'); // Firefox knows :has() only from 121 on
 if (saintDays) {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const dayOf = row => row.querySelector('[id^="saint-day-"]').id.slice(-10);
@@ -53,7 +53,7 @@ const animateCounter = el => {
   const start = performance.now();
 
   const step = now => {
-    const progress = Math.min((now - start) / duration, 1);
+    const progress = document.documentElement.hasAttribute('data-sc-still') ? 1 : Math.min((now - start) / duration, 1);
     const eased = 1 - Math.pow(1 - progress, 3);
     const value = Math.floor(target * eased);
     el.textContent = `${written(value)}${el.dataset.suffix || ''}`;
@@ -78,7 +78,23 @@ const counterObserver = new IntersectionObserver(
   { threshold: 0.3 }
 );
 
-counters.forEach(el => counterObserver.observe(el));
+// The page itself holds the true number. It goes to zero only just before it scrolls into view and counts up,
+// so readers without scripts, and search and answer engines, never meet a zero.
+const counterStart = new IntersectionObserver(
+  entries => {
+    entries.forEach(({ isIntersecting, boundingClientRect, target }) => {
+      if (!isIntersecting) return;
+      if (boundingClientRect.top > window.innerHeight && !target.dataset.animated) target.textContent = `0${target.dataset.suffix || ''}`;
+      counterStart.unobserve(target);
+    });
+  },
+  { rootMargin: '40%' }
+);
+
+counters.forEach(el => {
+  counterObserver.observe(el);
+  counterStart.observe(el);
+});
 
 const lentElements = {
   date: document.getElementById('lent-countdown-date'),
@@ -164,4 +180,11 @@ if (hasLentCountdown) {
 
   updateCountdown();
   setInterval(updateCountdown, 1000);
+}
+
+// The well is available only on the English library while the translated wording is in review.
+if (document.documentElement.lang === 'en' && /^\/(?:saint-charbel-prayer-for-(?:the-sick|healing|anxiety|depression|family|a-miracle|students|pregnancy|addiction)|saint-charbel-(?:novena|chaplet)|litany-of-saint-charbel|novena)(?:\.html)?\/?$/.test(location.pathname)) {
+  const amen = document.createElement('script');
+  amen.src = '/prayer-amen.js';
+  document.head.append(amen);
 }

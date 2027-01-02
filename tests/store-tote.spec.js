@@ -98,7 +98,16 @@ test('changing the number before the shop has answered agrees to nothing', async
   for (const offline of [false, true]) {
     let go; if (offline) s.down = true; else [s.loading, go] = wait();
     await page.goto('about:blank'); await page.goto('/store#bag'); await expect(lines(page)).toHaveCount(1); for (const by of ['1', '-1']) await bag(page).locator(`[data-step="${by}"]`).click(); await expect(lines(page).locator('output')).toHaveText('1');
-    if (offline) { await expect(page.locator('#store-shut')).toBeVisible({ timeout: 10000 }); s.down = false; } else { go(); s.loading = null; await ready(page); }
+    await expect(pay(page)).toBeDisabled();
+    await expect(lines(page).locator('.bag-price')).toBeEmpty();
+    await expect(bag(page).locator('.bag-sum')).toBeHidden();
+    if (offline) {
+      await expect(page.locator('#store-shut')).toBeVisible({ timeout: 10000 });
+      await nothing(page, s);
+      s.down = false;
+      await bag(page).getByRole('button', { name: WORDS['trouble.again'] }).click();
+    } else { go(); s.loading = null; }
+    await ready(page);
     await finger(page); await locked(page); expect(s.checkouts, String(offline)).toBe(0);
   }
   await goOn(page); await bought(page, s, { [M]: 1 });
@@ -483,6 +492,156 @@ for (const returns of [false, true]) test(`what was paid here is not sold once m
   if (returns) { await page.goto('/store#bag'); await ready(page); await expect(lines(page)).toHaveCount(0); }
   await old.evaluate(() => { location.hash = 'bag'; }); await old.waitForTimeout(300); if (!returns) await pay(old).click(); await old.waitForTimeout(700); await expect(lines(old)).toHaveCount(0); expect(s.checkouts).toBe(1);
   if (returns) { await page.goto('/store#colour-tee'); await ready(page); await add(page, 'XL'); await expect(names(old)).toHaveText(['XL, Black']); await pay(old).click(); await expect(old).toHaveURL(/\/cart\/c\//); expect(s.bought(), 'and what he chooses afterwards is there').toEqual({ [XL]: 1 }); }
+});
+
+test('the older page can remove the last unpaid item just after it finishes checkout', async ({ page }) => {
+  const [s, old] = await both(page);
+  await old.evaluate(() => { location.hash = 'bag'; });
+  await expect(names(old)).toHaveText(['M, Black']);
+  await pay(old).click();
+  await expect(old).toHaveURL(/\/cart\/c\//);
+  expect(s.bought()).toEqual({ [M]: 1 });
+
+  await page.evaluate(() => { location.hash = 'colour-tee'; });
+  await add(page, 'XL');
+  paidAt(s, s.last);
+  await old.goto('/store#bag');
+  await ready(old);
+  await expect(names(old)).toHaveText(['XL, Black']);
+  await lines(old).locator('.quiet').click();
+  await expect(lines(old)).toHaveCount(0);
+
+  await page.evaluate(() => { location.hash = 'bag'; });
+  await expect(names(page)).toHaveText(['XL, Black']);
+  await locked(page);
+  await rests(page, old);
+  await expect(lines(old)).toHaveCount(0);
+  await locked(page);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('storeTote') || '[]'))).toEqual([]);
+  expect(s.checkouts).toBe(1);
+});
+
+const recordedPayments = page => page.evaluate(() => Object.entries(localStorage)
+  .filter(([key]) => key.startsWith('storeOrder:')).map(([, value]) => !!JSON.parse(value).paid));
+
+async function duringPaymentCheck(page, act) {
+  // The shop has already answered the old tab. Delay only the new tab's payment check.
+  const [held, release] = wait();
+  let checking = false;
+  await page.route(`${SHOP}/api/**`, async route => {
+    if (route.request().postDataJSON().query.startsWith('query StoreCart(')) {
+      checking = true;
+      await held;
+    }
+    await route.fallback();
+  });
+  try {
+    await page.goto('/store#colour-tee');
+    await ready(page);
+    await expect.poll(() => checking).toBe(true);
+    await act();
+  } finally {
+    release();
+  }
+  await expect.poll(() => recordedPayments(page)).toEqual([true]);
+}
+
+test('an old tab can increase the same size again while an earlier checkout settles', async ({ page }) => {
+  const [s, old] = await both(page);
+  await old.evaluate(() => { location.hash = 'bag'; });
+  await expect(names(old)).toHaveText(['M, Black']);
+  await pay(old).click();
+  await expect(old).toHaveURL(/\/cart\/c\//);
+  expect(s.bought()).toEqual({ [M]: 1 });
+
+  await expect.poll(() => recordedPayments(page)).toEqual([false]);
+  await page.goto('about:blank');
+  expect(paidAt(s, s.last)).toBe(true);
+  await old.goto('/store#bag');
+  await ready(old);
+  await expect(lines(old)).toHaveCount(0);
+  await expect.poll(() => old.evaluate(() => localStorage.getItem('storeCheckout'))).toBeNull();
+
+  await duringPaymentCheck(page, async () => {
+    await add(page, 'M');
+    await expect(lines(old).locator('output')).toHaveText('1');
+    await lines(old).locator('[data-step="1"]').click();
+    await expect(lines(old).locator('output')).toHaveText('2');
+    await page.evaluate(() => { location.hash = 'bag'; });
+    await expect.poll(() => pieces(page), 'two new shirts and one awaiting payment').toHaveLength(3);
+    await locked(page);
+  });
+  await expect(lines(page).locator('output')).toHaveText('2');
+  await locked(page);
+  await page.reload();
+  await ready(page);
+  await expect(lines(page).locator('output')).toHaveText('2');
+  await locked(page);
+  expect(s.checkouts).toBe(1);
+  await confirm(page);
+  await free(page);
+  await pay(page).click();
+  await expect(page).toHaveURL(/\/cart\/c\//);
+  expect(s.bought()).toEqual({ [M]: 2 });
+  expect(s.checkouts).toBe(2);
+});
+
+for (const timing of ['before settlement', 'after settlement', 'after a decrement']) test(
+  `Undo in an older tab cannot sell a paid size over a new choice without review ${timing}`, async ({ page }) => {
+  const s = await shop(page.context(), { rows: [TEE, ...CATALOG] });
+  const old = await windowBefore(page, s, '/store#bag');
+  await visit(page, '/store#colour-tee');
+  await ready(page);
+  await add(page, 'S');
+  await add(page, 'M');
+  await page.evaluate(() => { location.hash = 'bag'; });
+  await expect(names(page)).toHaveText(['S, Black', 'M, Black']);
+  await lines(page).last().locator('[data-step="1"]').click();
+  await expect(lines(old).locator('output')).toHaveText(['1', '2']);
+  await pay(page).click();
+  await expect(page).toHaveURL(/\/cart\/c\//);
+  expect(s.bought()).toEqual({ 'colour-tee/S / Black': 1, [M]: 2 });
+  expect(paidAt(s, s.last)).toBe(true);
+
+  // The old tab learns that checkout finished while it removes the second row.
+  await lines(old).last().locator('.quiet').click();
+  await expect(lines(old)).toHaveCount(0);
+  const undo = bag(old).locator('.bag-out button');
+  await expect(undo).toBeVisible();
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('storeTote') || '[]')
+    .map(i => [i.id.startsWith('!'), i.quantity]));
+  const restore = async () => {
+    await undo.click();
+    await page.evaluate(() => { location.hash = 'bag'; });
+    await expect.poll(saved).toEqual([[true, 2]]);
+  };
+  await duringPaymentCheck(page, async () => {
+    await add(page, 'M');
+    await expect(lines(old).locator('output')).toHaveText('1');
+    if (timing === 'after a decrement') {
+      await add(page, 'M');
+      await expect(lines(old).locator('output')).toHaveText('2');
+      await lines(old).locator('[data-step="-1"]').click();
+      await expect(lines(old).locator('output')).toHaveText('1');
+      // The second piece should already be hidden, ready for Undo to reuse.
+      await expect.poll(async () => (await pieces(page)).filter(i => i.ask === 2)).toHaveLength(4);
+    }
+    if (timing !== 'after settlement') await restore();
+  });
+  if (timing === 'after settlement') await restore();
+
+  await page.reload();
+  await ready(page);
+  await expect(lines(page).locator('output')).toHaveText('2');
+  await locked(page);
+  await expect.poll(saved).toEqual([[true, 2]]);
+  await pay(old).click();
+  await expect(pay(old)).not.toHaveClass(/is-done/);
+  await expect(bag(old).locator('.bag-trouble')).toContainText(WORDS['trouble.tote']);
+  expect(s.checkouts).toBe(1);
+  await confirm(page);
+  await free(page);
+  await expect.poll(saved).toEqual([[false, 2]]);
 });
 
 test('what was paid in the version before leaves this window too as soon as it is noticed there, without a question', async ({ page }) => {

@@ -10,6 +10,36 @@ news_desk = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(news_desk)
 
 class NewsDeskTests(unittest.TestCase):
+    def test_new_year_creates_a_new_group_without_a_template_edit(self):
+        from bs4 import BeautifulSoup
+        from i18n.news_months import group_cards
+        copy = json.loads((ROOT/'locales/en/home-copy.json').read_text())
+        template = (ROOT/'templates/news-desk/cards.html').read_text()
+        next_month = template.replace('datetime="2026-12-30"', 'datetime="2027-01-01"', 1)
+        page = BeautifulSoup(group_cards(next_month, copy), 'html.parser')
+        self.assertEqual([p.text for p in page.select('.news-band')[:3]],
+                         ['January 2027', 'December 2026', 'November 2026'])
+        with self.assertRaises(ValueError):
+            group_cards(next_month.replace('2027-01-01', '2027-02-30'), copy)
+
+    def test_every_card_under_its_own_month(self):
+        from bs4 import BeautifulSoup
+        for lang, page in [('en', 'news.html'), ('ar', 'ar/news.html')]:
+            months = json.loads((ROOT/f'locales/{lang}/home-copy.json').read_text())
+            soup = BeautifulSoup((ROOT/page).read_text(), 'html.parser')
+            groups = soup.select('.news-band + .news-list')
+            self.assertEqual(len(groups), len(soup.select('.news-list')))
+            seen = []
+            for group in groups:
+                dates = {t['datetime'][:7] for t in group.select('time')}
+                self.assertEqual(len(dates), 1, (lang, dates))
+                month = dates.pop()
+                seen.append(month)
+                name = months[f'home.date.month-{int(month[5:])}']
+                self.assertEqual(group.find_previous_sibling().get_text(strip=True), f'{name} {month[:4]}')
+            self.assertEqual(seen, sorted(set(seen), reverse=True))
+            self.assertTrue(soup.select_one('#news-band-nov2026'))
+
     def test_bkerke_nov13_final_statement_has_precise_attribution_and_no_delivery_claim(self):
         from bs4 import BeautifulSoup
         for path, attribution, initiative, caveat in [
@@ -621,10 +651,13 @@ class NewsMetadataTests(unittest.TestCase):
     # Authored content revision and actual regenerated sitemap day are distinct.
     # Keep both exact; the sitemap generator's one-day skew is not a backdate.
     # On Dec 26 the gallery headline, summary and credit were corrected to describe the portrait.
-    SITEMAP_REVISION = '2026-12-26'
+    # On Dec 30 the menu of every page got the way to Praying with the Angels.
+    # On January 1 the news desk split the December and November lists.
+    SITEMAP_REVISION = '2027-01-01'
     # The Arabic movie twin link changed on Nov28; editorial revision stays Nov17.
     # On Dec26 the page got one spelling of the village and its signs for links into English.
-    AR_SITEMAP_REVISION = '2026-12-26'
+    # On Jan1 the sentences of the English card of Dec30 got their language and direction.
+    AR_SITEMAP_REVISION = '2027-01-01'
 
     def assert_news_metadata(self, html, lastmod, revision=None):
         if revision is None:
@@ -1045,6 +1078,39 @@ class MaroniteBishopsTests(unittest.TestCase):
             text=row.get_text(' ').lower()
             for banned in ('casualt','killed','injur','miracle','معجزة','قتلى','إصابات'):
                 self.assertNotIn(banned,text)
+
+
+class EnglishPassageTests(unittest.TestCase):
+    """News that waits for its Arabic words stands on the Arabic page in English, and the page says so to a screen reader."""
+    def test_every_english_sentence_of_the_arabic_catalog_is_marked(self):
+        from bs4 import BeautifulSoup
+        copy = json.loads((ROOT/'locales/ar/news-master-copy.json').read_text())
+        english = {text[1:text.index('\u2069')] for text in copy.values() if text.startswith('\u2066')}
+        html = (ROOT/'ar/news.html').read_text()
+        marked = BeautifulSoup(html, 'html.parser').main.select('[lang="en"][dir="ltr"]')
+        self.assertEqual({node.get_text() for node in marked}, english)
+        self.assertNotIn('\u2066', html)
+        # A phone shows two lines of the summary. They end at the right place only when the paragraph itself runs from the left.
+        self.assertEqual([node['class'] for node in marked if node.name == 'p'], [['news-row-summary']])
+
+    def test_the_news_feed_carries_the_whole_english_summary(self):
+        from bs4 import BeautifulSoup
+        items = {item['id']: item for item in json.loads((ROOT/'content/news-feed/ar.json').read_text())['items']}
+        self.assertEqual([ident for ident, item in items.items() if not item['summary']], [])
+        rows = BeautifulSoup((ROOT/'ar/news.html').read_text(), 'html.parser').select('.news-row:has(.news-row-summary[lang="en"])')
+        self.assertTrue(rows)
+        for row in rows:
+            self.assertEqual(items[row['id']]['summary'], row.select_one('.news-row-summary').get_text())
+
+    def test_a_passage_that_cannot_be_marked_stops_the_build(self):
+        from i18n.english_passages import FAMILY, mark
+        page = '<p>\u2066\u2068Two words\u2069, one line.\u2069 \u0646\u0635</p>'
+        self.assertEqual(mark(FAMILY, page), '<p><span lang="en" dir="ltr">Two words, one line.</span> \u0646\u0635</p>')
+        self.assertEqual(mark(FAMILY, '<p class="x">\u2066\u2068Two words\u2069.\u2069</p>'), '<p class="x" lang="en" dir="ltr">Two words.</p>')
+        self.assertIs(mark('music-master', page), page)
+        for broken in ('<p>\u0646\u0635 \u2066Words\u2069</p>', '<p>\u2066Words</p>', '<p title="\u2066Words\u2069"></p>'):
+            with self.subTest(page=broken), self.assertRaises(ValueError):
+                mark(FAMILY, broken)
 
 
 class AnnayaPopeSquareTests(unittest.TestCase):

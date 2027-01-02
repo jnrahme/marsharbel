@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "index.html",
-  "masterSha256": "4c0361d6ef472a75df84e32f1c3a004186b5abbf63063b245b65d6199f933da0",
+  "masterSha256": "664d3328c93c23bc941851d26687d703d322b09fb884cdc8ded59c37f684f1bf",
   "bindings": [
     {
       "key": "home.header.saint-charbel",
@@ -2874,174 +2874,6 @@
       "nodeIndex": 0
     },
     {
-      "key": "home.saintDay.2026-12-28.heading",
-      "selector": "template[data-saint-date=\"2026-12-28\"] [data-saint-heading-id=\"saint-day-heading\"]",
-      "source": "Saint of the Day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-28.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-28\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "28.12.2026",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-28.calendar",
-      "selector": "template[data-saint-date=\"2026-12-28\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "Maronite calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-28.name",
-      "selector": "template[data-saint-date=\"2026-12-28\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
-      "source": "The Adoration of the Magi",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-28.story",
-      "selector": "template[data-saint-date=\"2026-12-28\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "On December 28, the Maronite Church remembers the visit of the Magi. Matthew tells how they followed a star, found the child Jesus with Mary, and offered him gifts. Their visit gives us a moment to ask what we can offer God today.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-28.provenance",
-      "selector": "template[data-saint-date=\"2026-12-28\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Based on Matthew 2:1–12.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-28.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-28\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
-      "source": "Read about the visit of the Magi",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-28.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-28\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-29.heading",
-      "selector": "template[data-saint-date=\"2026-12-29\"] [data-saint-heading-id=\"saint-day-heading\"]",
-      "source": "Saint of the Day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-29.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-29\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "29.12.2026",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-29.calendar",
-      "selector": "template[data-saint-date=\"2026-12-29\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "Maronite calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-29.name",
-      "selector": "template[data-saint-date=\"2026-12-29\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
-      "source": "The Flight into Egypt and the Children of Bethlehem",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-29.story",
-      "selector": "template[data-saint-date=\"2026-12-29\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "On December 29, the Maronite calendar remembers the Holy Family’s flight into Egypt and the children killed at Bethlehem. In Matthew’s Gospel, Joseph takes Mary and Jesus to safety after a warning in a dream. Today we can pray for children and families forced to leave home.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-29.provenance",
-      "selector": "template[data-saint-date=\"2026-12-29\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Based on Matthew 2:13–18.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-29.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-29\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
-      "source": "Read about the flight into Egypt",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-29.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-29\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-30.heading",
-      "selector": "template[data-saint-date=\"2026-12-30\"] [data-saint-heading-id=\"saint-day-heading\"]",
-      "source": "Saint of the Day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-30.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-30\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "30.12.2026",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-30.calendar",
-      "selector": "template[data-saint-date=\"2026-12-30\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "Maronite calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-30.name",
-      "selector": "template[data-saint-date=\"2026-12-30\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
-      "source": "The Return from Egypt",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-30.story",
-      "selector": "template[data-saint-date=\"2026-12-30\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "On December 30, the Maronite Church remembers the Holy Family’s return from Egypt. Matthew tells how Joseph learned in a dream that he could return with Jesus and Mary. The journey gives us a reason to pray for families waiting to go home safely.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-30.provenance",
-      "selector": "template[data-saint-date=\"2026-12-30\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Based on Matthew 2:19–21.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-30.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-30\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
-      "source": "Read about the return from Egypt",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-30.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-30\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
       "key": "home.saintDay.2026-12-31.heading",
       "selector": "template[data-saint-date=\"2026-12-31\"] [data-saint-heading-id=\"saint-day-heading\"]",
       "source": "Saint of the Day",
@@ -3348,6 +3180,174 @@
       "source": "Feast source: Eparchy of St. Maron liturgical calendar",
       "kind": "text",
       "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-05.heading",
+      "selector": "template[data-saint-date=\"2027-01-05\"] [data-saint-heading-id=\"saint-day-heading\"]",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-05.dateLabel",
+      "selector": "template[data-saint-date=\"2027-01-05\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "05.01.2027",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-05.calendar",
+      "selector": "template[data-saint-date=\"2027-01-05\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-05.name",
+      "selector": "template[data-saint-date=\"2027-01-05\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Vigil of the Glorious Epiphany of the Lord",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-05.story",
+      "selector": "template[data-saint-date=\"2027-01-05\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "On January 5, the Maronite calendar keeps the Vigil of the Glorious Epiphany of the Lord, the day before the feast. The calendar also lists Saint Paul, the First Hermit, Saint Syncletica of Alexandria and Saint John Neumann separately on this date. On the eve of the feast, we can prepare our hearts to welcome Christ.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-05.provenance",
+      "selector": "template[data-saint-date=\"2027-01-05\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "The 2027 Eparchial Desk Calendar names the vigil. Paul, Syncletica and John Neumann are distinct listings.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-05.infoCta",
+      "selector": "template[data-saint-date=\"2027-01-05\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Read Luke’s account of John the Baptist",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-05.sourceLabel",
+      "selector": "template[data-saint-date=\"2027-01-05\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-06.heading",
+      "selector": "template[data-saint-date=\"2027-01-06\"] [data-saint-heading-id=\"saint-day-heading\"]",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-06.dateLabel",
+      "selector": "template[data-saint-date=\"2027-01-06\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "06.01.2027",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-06.calendar",
+      "selector": "template[data-saint-date=\"2027-01-06\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-06.name",
+      "selector": "template[data-saint-date=\"2027-01-06\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "The Glorious Epiphany of the Lord",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-06.story",
+      "selector": "template[data-saint-date=\"2027-01-06\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "On January 6, the Maronite Church celebrates the Glorious Epiphany of the Lord, a Holy Day of Obligation. The feast recalls the Lord’s baptism in the Jordan, which the day’s Gospel reading from Luke recounts. It is a day to remember our own baptism and to thank God for it.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-06.provenance",
+      "selector": "template[data-saint-date=\"2027-01-06\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Based on Luke 3:15–22.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-06.infoCta",
+      "selector": "template[data-saint-date=\"2027-01-06\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Read Luke’s account of the Lord’s baptism",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-06.sourceLabel",
+      "selector": "template[data-saint-date=\"2027-01-06\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-07.heading",
+      "selector": "template[data-saint-date=\"2027-01-07\"] [data-saint-heading-id=\"saint-day-heading\"]",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-07.dateLabel",
+      "selector": "template[data-saint-date=\"2027-01-07\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "07.01.2027",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-07.calendar",
+      "selector": "template[data-saint-date=\"2027-01-07\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-07.name",
+      "selector": "template[data-saint-date=\"2027-01-07\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "The Praises of Saint John the Baptist",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-07.story",
+      "selector": "template[data-saint-date=\"2027-01-07\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "On January 7, the day after the Glorious Epiphany, the Maronite calendar keeps the Praises of Saint John the Baptist. John prepared the way for the Lord and baptized him in the Jordan. His example invites us to point others toward Christ.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-07.provenance",
+      "selector": "template[data-saint-date=\"2027-01-07\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Based on Matthew 3:1–17.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-07.infoCta",
+      "selector": "template[data-saint-date=\"2027-01-07\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Read about Saint John the Baptist",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-07.sourceLabel",
+      "selector": "template[data-saint-date=\"2027-01-07\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
     }
   ],
   "messages": {
@@ -3505,7 +3505,7 @@
     "home.accessibility.languages": "Languages",
     "home.accessibility.skip-to-main-content": "Skip to main content",
     "home.latest-news.premiere.shortTitle": "Charbel Premieres in Beirut",
-    "home.latest-news.premiere.homeDek": "The NMPRO and MTV feature premiered at Beirut Media Zone on October 9. VOX lists it as Now Showing; check the cinema for current sessions. Availability checked December 29.",
+    "home.latest-news.premiere.homeDek": "The NMPRO and MTV feature premiered at Beirut Media Zone on October 9. VOX lists it as Now Showing; check the cinema for current sessions. Availability checked {month} {day}.",
     "home.latest-news.premiere.premiereLabel": "Special premiere",
     "home.latest-news.premiere.premiereValue": "October 9, 2026 · Beirut Media Zone",
     "home.latest-news.premiere.openingLabel": "Lebanese cinema rollout",
@@ -3778,30 +3778,6 @@
     "home.date.month-10": "October",
     "home.date.month-11": "November",
     "home.date.month-12": "December",
-    "home.saintDay.2026-12-28.heading": "Saint of the Day",
-    "home.saintDay.2026-12-28.dateLabel": "28.12.2026",
-    "home.saintDay.2026-12-28.calendar": "Maronite calendar",
-    "home.saintDay.2026-12-28.name": "The Adoration of the Magi",
-    "home.saintDay.2026-12-28.story": "On December 28, the Maronite Church remembers the visit of the Magi. Matthew tells how they followed a star, found the child Jesus with Mary, and offered him gifts. Their visit gives us a moment to ask what we can offer God today.",
-    "home.saintDay.2026-12-28.provenance": "Based on Matthew 2:1–12.",
-    "home.saintDay.2026-12-28.infoCta": "Read about the visit of the Magi",
-    "home.saintDay.2026-12-28.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
-    "home.saintDay.2026-12-29.heading": "Saint of the Day",
-    "home.saintDay.2026-12-29.dateLabel": "29.12.2026",
-    "home.saintDay.2026-12-29.calendar": "Maronite calendar",
-    "home.saintDay.2026-12-29.name": "The Flight into Egypt and the Children of Bethlehem",
-    "home.saintDay.2026-12-29.story": "On December 29, the Maronite calendar remembers the Holy Family’s flight into Egypt and the children killed at Bethlehem. In Matthew’s Gospel, Joseph takes Mary and Jesus to safety after a warning in a dream. Today we can pray for children and families forced to leave home.",
-    "home.saintDay.2026-12-29.provenance": "Based on Matthew 2:13–18.",
-    "home.saintDay.2026-12-29.infoCta": "Read about the flight into Egypt",
-    "home.saintDay.2026-12-29.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
-    "home.saintDay.2026-12-30.heading": "Saint of the Day",
-    "home.saintDay.2026-12-30.dateLabel": "30.12.2026",
-    "home.saintDay.2026-12-30.calendar": "Maronite calendar",
-    "home.saintDay.2026-12-30.name": "The Return from Egypt",
-    "home.saintDay.2026-12-30.story": "On December 30, the Maronite Church remembers the Holy Family’s return from Egypt. Matthew tells how Joseph learned in a dream that he could return with Jesus and Mary. The journey gives us a reason to pray for families waiting to go home safely.",
-    "home.saintDay.2026-12-30.provenance": "Based on Matthew 2:19–21.",
-    "home.saintDay.2026-12-30.infoCta": "Read about the return from Egypt",
-    "home.saintDay.2026-12-30.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
     "home.saintDay.2026-12-31.heading": "Saint of the Day",
     "home.saintDay.2026-12-31.dateLabel": "31.12.2026",
     "home.saintDay.2026-12-31.calendar": "Maronite calendar",
@@ -3845,6 +3821,30 @@
     "home.saintDay.2027-01-04.story": "On January 4, the Maronite calendar lists Saint Elizabeth Ann Seton. Born in New York on August 28, 1774, she was widowed and embraced the Catholic faith, and with the Sisters of Charity of Saint Joseph, which she founded, she devoted herself to the education of girls and the support of poor children. She died in 1821 and was canonized by Pope Paul VI on September 14, 1975. Her life invites us to care for children in need.",
     "home.saintDay.2027-01-04.provenance": "Brief account based on the Dicastery for the Causes of Saints biography and Vatican News.",
     "home.saintDay.2027-01-04.infoCta": "Read about Saint Elizabeth Ann Seton",
-    "home.saintDay.2027-01-04.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+    "home.saintDay.2027-01-04.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "home.saintDay.2027-01-05.heading": "Saint of the Day",
+    "home.saintDay.2027-01-05.dateLabel": "05.01.2027",
+    "home.saintDay.2027-01-05.calendar": "Maronite calendar",
+    "home.saintDay.2027-01-05.name": "Vigil of the Glorious Epiphany of the Lord",
+    "home.saintDay.2027-01-05.story": "On January 5, the Maronite calendar keeps the Vigil of the Glorious Epiphany of the Lord, the day before the feast. The calendar also lists Saint Paul, the First Hermit, Saint Syncletica of Alexandria and Saint John Neumann separately on this date. On the eve of the feast, we can prepare our hearts to welcome Christ.",
+    "home.saintDay.2027-01-05.provenance": "The 2027 Eparchial Desk Calendar names the vigil. Paul, Syncletica and John Neumann are distinct listings.",
+    "home.saintDay.2027-01-05.infoCta": "Read Luke’s account of John the Baptist",
+    "home.saintDay.2027-01-05.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "home.saintDay.2027-01-06.heading": "Saint of the Day",
+    "home.saintDay.2027-01-06.dateLabel": "06.01.2027",
+    "home.saintDay.2027-01-06.calendar": "Maronite calendar",
+    "home.saintDay.2027-01-06.name": "The Glorious Epiphany of the Lord",
+    "home.saintDay.2027-01-06.story": "On January 6, the Maronite Church celebrates the Glorious Epiphany of the Lord, a Holy Day of Obligation. The feast recalls the Lord’s baptism in the Jordan, which the day’s Gospel reading from Luke recounts. It is a day to remember our own baptism and to thank God for it.",
+    "home.saintDay.2027-01-06.provenance": "Based on Luke 3:15–22.",
+    "home.saintDay.2027-01-06.infoCta": "Read Luke’s account of the Lord’s baptism",
+    "home.saintDay.2027-01-06.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "home.saintDay.2027-01-07.heading": "Saint of the Day",
+    "home.saintDay.2027-01-07.dateLabel": "07.01.2027",
+    "home.saintDay.2027-01-07.calendar": "Maronite calendar",
+    "home.saintDay.2027-01-07.name": "The Praises of Saint John the Baptist",
+    "home.saintDay.2027-01-07.story": "On January 7, the day after the Glorious Epiphany, the Maronite calendar keeps the Praises of Saint John the Baptist. John prepared the way for the Lord and baptized him in the Jordan. His example invites us to point others toward Christ.",
+    "home.saintDay.2027-01-07.provenance": "Based on Matthew 3:1–17.",
+    "home.saintDay.2027-01-07.infoCta": "Read about Saint John the Baptist",
+    "home.saintDay.2027-01-07.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
   }
 }

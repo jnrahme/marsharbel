@@ -228,6 +228,7 @@ test('a lost context tells the page, and one canvas serves many pieces', async (
 /* The clothes rack (store-rack.js): drawn from photographs that may come late or not at all. */
 test('the clothes rack hangs without a photograph that fails, rests when nothing moves and says when it is lost', async ({ page }) => {
   const wrong = await bench(page, { block: ['**/missing-*.webp'] });
+  await page.addScriptTag({ url: '/store-sway.js' });
   await page.addScriptTag({ url: '/store-rack.js' });
   await page.evaluate(() => {
     const c = window.canvas(360, 420), shots = ['CharbelH', 'IronT', 'StillT'], said = window.said = [], bad = window.bad = [];
@@ -252,6 +253,7 @@ test('the clothes rack hangs without a photograph that fails, rests when nothing
 test('a photograph that never answers does not keep the rack dark, and a finger touches the garment it sees', async ({ page }) => {
   const wrong = await bench(page);
   await page.route('**/silent-*', () => {});
+  await page.addScriptTag({ url: '/store-sway.js' });
   await page.addScriptTag({ url: '/store-rack.js' });
   await page.evaluate(() => {
     const c = window.canvas(700, 420), list = ['a-tee', 'b-hoodie', 'c-tee', 'd-hoodie', 'e-tee'].map((handle, i) => ({ handle, pictures: i === 1 ? ['silent-back', 'silent-front'] : handle.endsWith('tee') ? ['IronT', 'StillT'] : ['CharbelH', 'CharbelH'] }));
@@ -282,4 +284,54 @@ test('a photograph that never answers does not keep the rack dark, and a finger 
   const front = await print();
   expect(await page.evaluate(([a, b]) => window.apart(a, b), [front, back]), 'the printed surface changes when turned').toBeGreaterThan(12);
   expect(wrong).toEqual([]);
+});
+
+for (const handle of ['saint-charbel-organic-tote-bag','iron-sharpens-iron-poster']) {
+  test('a still '+handle+' can turn over but never rests on edge or twists its straps', async ({page}) => {
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.route('**/store3d.js',async route => {
+      const response = await route.fetch();
+      // Read the actual angle without changing the model or its public interface.
+      const body = (await response.text()).replace('api.turn =', "api.angle = () => yaw - side('front'); api.turn =");
+      await route.fulfill({response,body});
+    });
+    const errors = await bench(page);
+    const result = await page.evaluate(async handle => {
+      const item = window.scStore3D.thing(window.canvas(120,150),{handle});
+      if (!await item.ready()) throw Error(handle);
+      // It leaves its edge in the first picture after a pause. Without a graphics card that picture itself can take longer than the pause.
+      const turn = async by => { item.turn(by,0); await window.next(); await new Promise(r => setTimeout(r,300)); await window.next(); return item.angle(); };
+      const far = await turn(30);
+      item.side('front'); await window.next();
+      const edge = await turn(Math.PI/2);
+      item.side('front'); await window.next();
+      for (let i=0;i<10;i++) item.turn(Math.PI/10,0);
+      await window.next();
+      const back = item.angle();
+      item.destroy();
+      return {far,edge,back};
+    },handle);
+    expect(errors).toEqual([]);
+    if (handle.includes('tote')) expect(Math.abs(result.far)).toBeLessThanOrEqual(3.401);
+    expect(Math.abs(Math.cos(result.edge))).toBeGreaterThan(.57);
+    expect(Math.cos(result.back)).toBeLessThan(-.99);
+  });
+}
+
+test('the product candle rests in under five seconds behind the open sheet', async ({page}) => {
+  const errors = await bench(page);
+  expect(await page.evaluate(async () => {
+    const products = await (await fetch('/media/store/products.json')).json();
+    const handle = Object.keys(products).find(key => products[key].room === 'candle');
+    window.item = window.scStore3D.thing(window.canvas(120,150),{handle});
+    return window.item.ready();
+  })).toBe(true);
+  await draws(page);
+  await page.waitForTimeout(5000);
+  // Its clock takes a small step from each picture. Without a graphics card the pictures are few and it needs longer.
+  if (process.platform === 'darwin') expect(await framesIn(page,500)).toBe(0); else await rests(page);
+  await page.evaluate(() => window.item.turn(.25,0));
+  await draws(page);
+  await page.evaluate(() => window.item.destroy());
+  expect(errors).toEqual([]);
 });

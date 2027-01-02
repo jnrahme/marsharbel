@@ -133,6 +133,7 @@ def shared_header(root, registry, lang, route, locale_nav, extra='', *, localize
         from i18n.page_mirror import twin_routes
         from i18n.page_repairs import own_address, readdress
         nav = re.sub(r'\s*<a href="/store">Store</a>', '', nav)
+        nav = re.sub(r'\n *<a href="/angel-prayers">[^<]*</a>', '', nav)  # ways.py writes this line in the language of the page.
         nav = _translate_nav(nav, _chrome(root, lang))
         # Addresses of the language first: only then is the current page known (/pt/festa), and travel_frame() finds
         # the older link to its hub (/es/travel) and does not write it twice.

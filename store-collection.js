@@ -26,7 +26,16 @@ window.storeDetailLink = (sheet, url) => {
 };
 
 window.garmentFacts = variants => {
-  const code = v => /^MS-([A-Z]+-)+(917|892)-[A-Z]{2}-([SML]|[23]?XL)$/.exec(v?.sku)?.[2], model = code(variants[0]);
+  function code(v) {
+    const [, model, color] = /^MS-(?:[A-Z]+-)+(\d+)-([A-Z]{2,3})-(?:[SML]|[2-5]?XL|OS|[2-5]T|\d+-\d+M)$/.exec(v?.sku) || [];
+    if (model === '308' || model === '306') {
+      if (color === 'HC' || color === 'DG') return model + '-heather';
+      if (color === 'AH') return model + '-athletic';
+      if (!['WH', 'PK', 'BK'].includes(color)) return;
+    }
+    return model;
+  }
+  const model = code(variants[0]);
   if (model && variants.every(v => code(v) === model)) {
     return document.querySelector('#garment-facts')?.content.querySelector('#facts-' + model);
   }
@@ -66,63 +75,118 @@ window.storeGlide = (from, place, bag, still) => {
   place.append(light);
 };
 
-// Deferred views.
 (() => {
+  const copy = document.querySelector('#garment-facts')?.dataset;
+  const grid = document.querySelector('#store-grid'), later = grid?.dataset.previews?.split(' ');
+  const available = product => product.variants.filter(v => v.open);
+  let catalog, money, open;
+
+  function photographs(product, variant) {
+    const photo = variant.image;
+    if (!product.pictures.includes(photo)) return [];
+    if (product.variants.some(v => v.image !== photo || v.picks.Color !== variant.picks.Color)) return [photo];
+    return [photo, ...product.pictures.filter(url => url !== photo)];
+  }
+
   function prepare(section) {
-    const find = selector => section.querySelector(selector);
-    const stage = find('.collection-stage');
-    const buttons = section.querySelectorAll('.collection-pieces button');
-    const captions = section.querySelectorAll('.collection-info [data-piece]');
-    const notes = section.querySelectorAll('.collection-info [data-pattern]');
+    const find = (s, root = section) => root.querySelector(s);
+    const stage = find('.collection-stage'), buttons = section.querySelectorAll('.collection-pieces button');
     const pattern = find('select'), chosen = find('.collection-select span');
     const flip = find('.collection-flip'), zoom = find('.collection-zoom');
     const error = find('.collection-error'), loading = find('.collection-loading'), status = find('[role="status"]');
-    let image = find('img');
-    const views = [image, ...find('template').content.querySelectorAll('img')];
-    let piece = image.dataset.piece;
+    let piece, image = find('img');
+    const views = section.collectionViews = [image, ...find('template').content.querySelectorAll('img')];
+    const links = [...section.querySelectorAll('.collection-targets span')], link = () => links.find(el => '#' + el.id === location.hash);
+    const src = el => el.getAttribute('src');
+    const kicker = find('.room-kicker'), live = kicker.textContent;
+    const words = {}, handles = [], slug = (option, el) => option.dataset.slug + '-' + el.dataset.slug;
+    section.querySelectorAll('.collection-info [data-piece]').forEach(el => {
+      words[el.dataset.piece] = Array.from(el.children, e => e.textContent);
+      for (const option of pattern.options) handles.push(slug(option, el));
+    });
+
+    const panel = section.collectionPanel = (card = find('.collection-info'), piece = image.dataset.piece, option = pattern.selectedOptions[0]) => {
+      const offer = find('.collection-offer', card), status = find('[role="status"]', card), [price, action] = offer?.children || [];
+      card.querySelectorAll('[data-pattern]').forEach(el => { el.hidden = el.dataset.pattern !== option.value; });
+      card.querySelectorAll('[data-piece]').forEach(el => {
+        el.hidden = el.dataset.piece !== piece;
+        el.id = el.hidden ? '' : section.id + '-selection';
+      });
+      if (!offer || !catalog) return;
+      const el = find('div:not([hidden])', card), [title, , sizes] = el.children, [name, , range] = words[piece], handle = slug(option, el), product = catalog.get(handle), soon = !product && later?.includes(handle);
+      title.textContent = product?.name || name;
+      const choices = product?.open ? available(product) : [], values = [...new Set(choices.map(v => v.picks.Size))];
+      sizes.hidden = !!product && !product.open;
+      sizes.textContent = product?.open ? piece === 'caps' ? values[0] : copy.sizes.replace('{sizes}', values.join(' · ')) : range;
+      offer.hidden = !product && !soon;
+      offer.product = product;
+      action.hidden = !product?.open;
+      price.textContent = soon ? copy.soon : product ? copy.out : '';
+      action.onclick = null;
+      if (product?.open) {
+        const prices = choices.map(v => v.price), low = Math.min(...prices), cost = money(low, choices[0].currency);
+        price.textContent = low === Math.max(...prices) ? cost : copy.from.replace('{price}', cost);
+        action.textContent = piece === 'caps' ? copy.add : copy.choose;
+        action.onclick = () => {
+          action.focus({ preventScroll: true });
+          open(handle);
+        };
+      }
+      status.textContent = product ? [product.name, price.textContent, ...values].join(', ') : soon ? image.alt + ' ' + copy.soon : image.alt;
+    }
 
     function enlarge(pressed) {
-      zoom.setAttribute('aria-pressed', String(pressed));
+      zoom.setAttribute('aria-pressed', pressed);
       stage.classList.toggle('is-enlarged', pressed);
     }
-    function readImage() {
+    async function readImage() {
       if (this !== image) return;
-      const missing = image.complete && !image.naturalWidth;
-      image.hidden = missing;
-      if (loading) loading.hidden = image.complete;
-      error.hidden = !missing;
-      stage.setAttribute('aria-busy', String(!image.complete));
-      zoom.hidden = !image.complete || !image.naturalWidth;
-      if (image.complete && !missing && !image.hasAttribute('data-lit')) {
-        image.setAttribute('data-lit', '');
+      let missing = image.complete && !image.naturalWidth;
+      if (image.dataset.view === 'model' && !missing) {
+        image.hidden = zoom.hidden = error.hidden = true;
+        loading.hidden = false;
+        stage.setAttribute('aria-busy', true);
+        if (!image.complete) return;
+        try { await image.decode(); } catch { missing = true; }
+        if (this !== image) return;
       }
+      image.hidden = zoom.hidden = missing;
+      loading.hidden = image.complete;
+      error.hidden = !missing;
+      stage.setAttribute('aria-busy', !image.complete);
+      if (image.complete && !missing) image.dataset.lit = '';
       if (missing) {
         enlarge(false);
         status.textContent = error.textContent;
       }
     }
-    function show(view, initial = false) {
+    function show(view, initial, turn) {
+      pattern.value ||= image.dataset.pattern;
       const options = views.filter(el => el.dataset.piece === piece && el.dataset.pattern === pattern.value);
       const choice = options.find(el => el.dataset.view === view) || options[0];
       if (!choice) return;
-      const next = options[(options.indexOf(choice) + 1) % options.length].dataset.view;
-      if (chosen) chosen.textContent = pattern.selectedOptions[0].textContent;
-      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.piece === piece)));
-      captions.forEach(el => { el.hidden = el.dataset.piece !== piece; });
-      notes.forEach(el => { el.hidden = el.dataset.pattern !== pattern.value; });
-      flip.hidden = options.length === 1;
-      flip.querySelectorAll('[data-show]').forEach(el => { el.hidden = el.dataset.show !== next; });
-      flip.onclick = () => show(next);
+      const next = (options[options.indexOf(choice) + 1] || options[0]).dataset.view;
+      chosen.textContent = pattern.selectedOptions[0].textContent;
+      buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.piece === piece));
+      const single = options.length === 1;
+      flip.hidden = single && flip !== document.activeElement;
+      flip.ariaDisabled = single;
+      if (!single) flip.querySelectorAll('[data-show]').forEach(el => { el.hidden = el.dataset.show !== next; });
+      flip.onclick = single ? null : () => show(next, false, true);
       enlarge(false);
       const old = image;
       if (!initial || old !== choice) {
         image = choice.cloneNode();
-        image.removeAttribute('data-lit');
+        delete image.dataset.lit;
         image.loading = 'eager';
         image.hidden = false;
         old.replaceWith(image);
         status.textContent = image.alt;
       }
+      try {
+        history.replaceState({ ...history.state, [section.id]: src(image) }, '', link() ? '#' + links.find(el => el.dataset.piece === piece).id : location.href);
+      } catch {}
+      if (!turn) panel();
       image.onload = image.onerror = readImage;
       readImage.call(image);
     }
@@ -130,60 +194,105 @@ window.storeGlide = (from, place, bag, still) => {
       piece = b.dataset.piece;
       show();
     });
+    flip.onblur = () => { flip.hidden = !flip.onclick; };
     pattern.onchange = () => show();
-    zoom.onclick = () => enlarge(zoom.getAttribute('aria-pressed') !== 'true');
+    zoom.onclick = () => {
+      zoom.focus({ preventScroll: true });
+      enlarge(zoom.getAttribute('aria-pressed') !== 'true');
+    };
     section.addEventListener('keydown', e => {
       if (e.key === 'Escape' && !e.defaultPrevented) enlarge(false);
     });
-    function followLink() {
-      const link = Array.from(section.querySelectorAll('.collection-targets span')).find(el => '#' + el.id === location.hash);
-      if (link) {
-        piece = link.dataset.piece;
-        show();
+    section.addEventListener('focusin', ({ target }) => requestAnimationFrame(() => {
+      if (target.matches(':focus-visible')) target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }));
+    function restore(initial) {
+      const choice = views.find(el => src(el) === history.state?.[section.id]) || image;
+      piece = link()?.dataset.piece || choice.dataset.piece;
+      pattern.value = choice.dataset.pattern;
+      if (initial || piece !== image.dataset.piece || src(choice) !== src(image)) {
+        show(piece === choice.dataset.piece ? choice.dataset.view : null, initial);
       }
     }
-    show(null, true);
+    bar.observe(section);
+    restore(true);
     find('.collection-choices').hidden = false;
-    addEventListener('hashchange', followLink);
-    followLink();
+    for (const event of ['pageshow', 'popstate', 'hashchange']) addEventListener(event, () => restore());
+    return groups => {
+      const items = handles.filter(h => catalog.has(h));
+      kicker.textContent = catalog.size && !items.length ? section.dataset.soon : live;
+      for (const h of items) {
+        const product = catalog.get(h);
+        product.name = product.name.replace(' · ', '\u00a0· ');
+        product.garment = v => photographs(product, v);
+      }
+      if (items.length) {
+        const rail = section.id === 'clothing' && groups.find(c => c.handle === 'vespers');
+        groups.push({ handle: section.id, title: section.dataset.filter, handles: [...new Set([...items, ...(rail?.handles || [])])] });
+      }
+      panel();
+    };
   }
-  document.querySelectorAll('.store-page .collection').forEach(prepare);
+  const sections = document.querySelectorAll('.store-page .collection'), bar = new IntersectionObserver(list => {
+    for (const e of list) e.target.toggleAttribute('data-under-strip', e.isIntersecting);
+  }, { rootMargin: '-6% 0px -93%' });
+  const stands = Array.from(sections, prepare);
+  window.storeCollection = (products = new Map(), groups = [], format, go) => {
+    catalog = products;
+    money = format;
+    open = go;
+    stands.forEach(update => update(groups));
+    const script = document.querySelector('script[type="application/ld+json"]');
+    if (!script) return;
+    let page;
+    try { page = JSON.parse(script.textContent); } catch { return; }
+    const items = [...catalog.values()].filter(p => p.open).map((p, i) => {
+      const choices = available(p), prices = choices.map(v => v.price);
+      return { '@type': 'ListItem', position: i + 1, item: {
+        '@type': 'Product', name: p.name, url: page.url + '#' + p.handle, image: p.pictures[0],
+        offers: { '@type': 'AggregateOffer', priceCurrency: choices[0].currency, lowPrice: Math.min(...prices), highPrice: Math.max(...prices), offerCount: prices.length }
+      } };
+    });
+    page.mainEntity = items.length ? { '@type': 'ItemList', itemListElement: items } : undefined;
+    script.textContent = JSON.stringify(page);
+  };
 
-  // Fix early jumps only.
   const fragment = location.hash, target = document.getElementById(fragment.slice(1));
+  if (!navigator.connection?.saveData) {
+    const load = () => {
+      near.disconnect();
+      document.head.append(Object.assign(document.createElement('script'), { src: '/store-wardrobe.js?v=9' }));
+    };
+    const near = new IntersectionObserver(list => list.some(e => e.isIntersecting) && load(), { rootMargin: Math.round(innerHeight / 3) + 'px' });
+    if (target?.closest('.collection')) load();
+    else sections.forEach(el => near.observe(el));
+  }
+
   if (!target?.matches('.collection, .collection-targets span, #candlelight, #candles, #bench, #everything') ||
       performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return;
-  const guard = new AbortController();
-  const stop = () => guard.abort();
+  const guard = new AbortController(), { signal } = guard, stop = () => guard.abort();
   for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'popstate', 'hashchange', 'pagehide']) {
-    addEventListener(type, stop, { capture: true, passive: true, signal: guard.signal });
+    addEventListener(type, stop, { capture: true, passive: true, signal });
   }
   function align() {
-    if (guard.signal.aborted || location.hash !== fragment || document.querySelector('dialog[open]')) return;
+    if (signal.aborted || location.hash !== fragment || document.querySelector('dialog[open]')) return;
     const above = target.getBoundingClientRect().top < 0;
     target.scrollIntoView({ block: 'start', behavior: 'instant' });
-    // Returning header.
     if (above || document.documentElement.classList.contains('is-up')) {
-      const title = target.closest('section').querySelector('.room-kicker, h2');
-      const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-      const gap = title.getBoundingClientRect().top - inset;
+      const gap = target.closest('section').querySelector('.room-kicker, h2').getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
       if (gap < 0) scrollBy({ top: gap, behavior: 'instant' });
     }
   }
-  addEventListener('load', async () => {
-    await document.fonts.ready;
-    requestAnimationFrame(() => {
-      align();
-      const grid = document.getElementById('store-grid');
-      if (guard.signal.aborted || !grid?.hasAttribute('aria-busy')) return stop();
-      const loaded = new MutationObserver(() => {
-        if (!grid.hasAttribute('aria-busy')) {
-          align();
-          stop();
-        }
-      });
-      guard.signal.addEventListener('abort', () => loaded.disconnect(), { once: true });
-      loaded.observe(grid, { attributes: true, attributeFilter: ['aria-busy'] });
+  addEventListener('load', () => document.fonts.ready.then(() => requestAnimationFrame(() => {
+    align();
+    if (signal.aborted || !grid?.hasAttribute('aria-busy')) return stop();
+    const loaded = new MutationObserver(() => {
+      if (!grid.hasAttribute('aria-busy')) {
+        align();
+        stop();
+      }
     });
-  }, { once: true, signal: guard.signal });
+    signal.addEventListener('abort', () => loaded.disconnect(), { once: true });
+    loaded.observe(grid, { attributes: true, attributeFilter: ['aria-busy'] });
+  })), { once: true, signal });
 })();

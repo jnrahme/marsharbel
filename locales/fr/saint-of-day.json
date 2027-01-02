@@ -1,31 +1,4 @@
 {
-  "2026-12-28": {
-    "heading": "Saint du jour",
-    "calendar": "Calendrier maronite",
-    "name": "L’Adoration des mages",
-    "story": "Le 28 décembre, l’Église maronite fait mémoire de la visite des mages. Matthieu raconte qu’ils ont suivi une étoile, trouvé l’enfant Jésus avec Marie et lui ont offert des présents. Leur visite nous invite à réfléchir à ce que nous pouvons offrir à Dieu aujourd’hui.",
-    "provenance": "D’après Matthieu 2, 1–12.",
-    "infoCta": "Lire le récit de la visite des mages",
-    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
-  },
-  "2026-12-29": {
-    "heading": "Saint du jour",
-    "calendar": "Calendrier maronite",
-    "name": "La Fuite en Égypte et les enfants de Bethléem",
-    "story": "Le 29 décembre, le calendrier maronite commémore la fuite de la Sainte Famille en Égypte et les enfants tués à Bethléem. Dans l’Évangile selon Matthieu, Joseph met Marie et Jésus en sécurité après avoir été averti en rêve. Prions pour les enfants et les familles qui doivent quitter leur foyer.",
-    "provenance": "D’après Matthieu 2, 13–18.",
-    "infoCta": "Lire le récit de la fuite en Égypte",
-    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
-  },
-  "2026-12-30": {
-    "heading": "Saint du jour",
-    "calendar": "Calendrier maronite",
-    "name": "Le Retour d’Égypte",
-    "story": "Le 30 décembre, l’Église maronite fait mémoire du retour d’Égypte de la Sainte Famille. Matthieu raconte que Joseph apprend en rêve qu’il peut revenir avec Jésus et Marie. Prions pour les familles qui attendent de pouvoir rentrer chez elles en sécurité.",
-    "provenance": "D’après Matthieu 2, 19–21.",
-    "infoCta": "Lire le récit du retour d’Égypte",
-    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
-  },
   "2026-12-31": {
     "heading": "Saint du jour",
     "calendar": "Calendrier maronite",
@@ -69,6 +42,33 @@
     "story": "Le 4 janvier, le calendrier maronite fait mention de sainte Élisabeth Ann Seton. Née à New York le 28 août 1774, devenue veuve, elle embrassa la foi catholique et, avec les Sœurs de la Charité de Saint-Joseph qu’elle fonda, se consacra à l’éducation des filles et au soutien des enfants pauvres. Elle mourut en 1821 et fut canonisée par le pape Paul VI le 14 septembre 1975. Sa vie nous invite à prendre soin des enfants dans le besoin.",
     "provenance": "Courte notice d’après la biographie du Dicastère pour les causes des saints et Vatican News.",
     "infoCta": "Lire à propos de sainte Élisabeth Ann Seton",
+    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+  },
+  "2027-01-05": {
+    "heading": "Saint du jour",
+    "calendar": "Calendrier maronite",
+    "name": "Vigile de la Glorieuse Épiphanie du Seigneur",
+    "story": "Le 5 janvier, le calendrier maronite célèbre la Vigile de la Glorieuse Épiphanie du Seigneur, la veille de la fête. Il mentionne aussi séparément à cette date saint Paul, le premier ermite, sainte Synclétique d’Alexandrie et saint Jean Neumann. À la veille de la fête, nous pouvons préparer nos cœurs à accueillir le Christ.",
+    "provenance": "Le calendrier de bureau éparchial 2027 désigne la vigile. Paul, Synclétique et Jean Neumann font l’objet de mentions distinctes.",
+    "infoCta": "Lire le récit de Luc sur Jean le Baptiste",
+    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+  },
+  "2027-01-06": {
+    "heading": "Saint du jour",
+    "calendar": "Calendrier maronite",
+    "name": "La Glorieuse Épiphanie du Seigneur",
+    "story": "Le 6 janvier, l’Église maronite célèbre la Glorieuse Épiphanie du Seigneur, fête d’obligation. La fête rappelle le baptême du Seigneur dans le Jourdain, que raconte l’Évangile selon Luc lu ce jour-là. C’est un jour pour nous souvenir de notre baptême et en remercier Dieu.",
+    "provenance": "D’après Luc 3, 15-22.",
+    "infoCta": "Lire le récit du baptême du Seigneur selon Luc",
+    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+  },
+  "2027-01-07": {
+    "heading": "Saint du jour",
+    "calendar": "Calendrier maronite",
+    "name": "Les Louanges de saint Jean le Baptiste",
+    "story": "Le 7 janvier, lendemain de la Glorieuse Épiphanie, le calendrier maronite célèbre les Louanges de saint Jean le Baptiste. Jean prépara le chemin du Seigneur et le baptisa dans le Jourdain. Son exemple nous invite à conduire les autres vers le Christ.",
+    "provenance": "D’après Matthieu 3, 1–17.",
+    "infoCta": "Lire à propos de saint Jean le Baptiste",
     "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
   }
 }

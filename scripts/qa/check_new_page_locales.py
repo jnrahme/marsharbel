@@ -82,6 +82,8 @@ def film_shell_coverage(root,page,family,contract,soup,uncovered):
         counts.update({json.loads((root/'locales/en/travel.json').read_text())['hubLabel']:1})
     from i18n.store_nav import wording as store_nav_wording
     counts.update(store_nav_wording(root,soup))
+    from i18n.ways import wording as ways_wording
+    counts.update(ways_wording(root,soup))
     if Counter(uncovered)!=counts:raise ValueError('film new-page exact uncovered/catalog counter mismatch')
     return True
 
@@ -245,7 +247,8 @@ def candle_pages(root):
     if not path.exists():
         return {}
     pages = {}
-    for row in json.loads(path.read_text())['candles']:
+    manifest = json.loads(path.read_text())
+    for row in manifest['candles'] + manifest.get('pages', []):
         if row['status'] != 'live':
             continue
         address = row['address']
@@ -254,7 +257,7 @@ def candle_pages(root):
         page = address[1:] + '.html'
         if page in pages or not (root / page).is_file():
             raise ValueError('Missing or duplicate candle page: ' + page)
-        pages[page] = row['id']
+        pages[page] = row
     return pages
 
 
@@ -265,17 +268,33 @@ def candle_errors(root, page, candle, registry, base_registry):
     node = soup.select_one('script#translations[type="application/json"]')
     messages = json.loads(node.string) if node and node.string else {}
     locales = registry['locales']
+    reading = candle.get('reading')
+    languages = candle.get('languages', list(locales))
+    required = required_locales(base_registry)
+    if reading:
+        # Newly worded credits in these two languages still need native review.
+        required = set(locales) - {'ar', 'de'}
     options = [(el.get('value'), el.get_text()) for el in soup.select('#sc-language-select option')]
-    if (not isinstance(messages, dict) or set(messages) != set(locales)
-            or not required_locales(base_registry) <= set(messages)
-            or options != [(code, cfg['nativeName']) for code, cfg in locales.items()]):
+    if (not isinstance(messages, dict) or languages != [code for code in locales if code in languages]
+            or not required <= set(languages) or set(messages) != set(languages)
+            or options != [(code, locales[code]['nativeName']) for code in languages]):
         return errors + [page + ': candle languages differ from registry']
-    keys = ('language', 'silence', 'minute', 'three', 'five', 'stop', 'done', 'source', 'amen', 'novena', 'instruction')
-    fields = ('name', 'prayer', 'reflection', 'alt', 'line')
-    for code, cfg in locales.items():
+    keys = ('language', 'silence', 'minute', 'three', 'five', 'stop', 'done', 'novena', 'instruction')
+    for code in languages:
+        cfg = locales[code]
         copy = json.loads((root / 'locales' / code / 'candles.json').read_text())
+        text = copy.get(candle['id'], {})
         expected = {key: copy.get(key) for key in keys}
-        expected.update({key: copy.get(candle, {}).get(key) for key in fields})
+        expected.update(name=text.get('name'), alt=text.get('alt'))
+        if reading:
+            passage = copy.get('readings', {}).get(reading, {})
+            expected.update(line=passage.get('reference'), prayer=passage.get('verse'),
+                            edition=copy.get('edition'), litany=copy.get('litany'), litanyUrl=copy.get('litanyUrl'),
+                            source=copy.get('commonMartyrs' if candle.get('commonMartyrs') else 'feast'),
+                            invocation=text.get('invocation'))
+        else:
+            expected.update(source=copy.get('source'), amen=copy.get('amen'),
+                            **{key: text.get(key) for key in ('prayer', 'reflection', 'line')})
         record = messages[code]
         if (not isinstance(record, dict) or record.get('dir') != cfg['direction']
                 or any(not isinstance(value, str) or not value.strip() or record.get(key) != value

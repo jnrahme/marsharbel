@@ -1,5 +1,5 @@
 // The order of the homepage of December 25, 2026: two buttons first, then him, and a library that is folded.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/signup-turnstile');
 
 const LANGS = ['', 'ar', 'fr', 'es', 'pt', 'it', 'de', 'pl', 'ru', 'hi', 'th', 'zh-Hans'];
 const home = lang => (lang ? `/${lang}/` : '/');
@@ -120,7 +120,7 @@ test('the title of a card in the library leaves room for the button that opens i
         const button = getComputedStyle(bar, '::before'), box = bar.getBoundingClientRect(), words = document.createRange();
         const left = box.left + parseFloat(button.left), top = box.bottom - parseFloat(button.bottom) - parseFloat(button.height); // Left or right: where the language puts it.
         words.selectNodeContents(bar.querySelector('h3'));
-        return [...words.getClientRects()].filter(line => line.width > 1 && line.right > left + 1 && line.left < left + parseFloat(button.width) - 1 && line.bottom > top + 1).map(() => bar.textContent.trim());
+        return [...words.getClientRects()].filter(line => line.width > 1 && line.right > left + 1 && line.left < left + parseFloat(button.width) - 1 && line.bottom > top + 1 && line.top < top + parseFloat(button.height) - 1).map(() => bar.textContent.trim());
       }));
       expect(covered, `${lang} ${width}`).toEqual([]);
     }
@@ -162,7 +162,7 @@ test('the two great pictures reach both edges', async ({ page }, info) => {
 });
 
 test('folded words are in the page without a script, and a tap opens them', async ({ browser, baseURL }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
+  const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce' }); // Without scripts the test cannot wait for a fold that is still opening.
   const page = await context.newPage();
   await page.goto(baseURL);
   for (const [fold, inside] of [['#key-facts', 'li'], ['#library .doors-card', '.doors-links a'], ['.home-news-older', '.home-news-row']]) {

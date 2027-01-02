@@ -1,5 +1,6 @@
 // The Vigil light must never cost a visitor the page. Contract: docs/specs/vigil-visual-revamp.md
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/signup-turnstile');
+const arabicLetters = require('./helpers/arabic-letters');
 // The site's service worker would answer for a file that a test blocks or replaces.
 test.use({ serviceWorkers: 'block' });
 // The scenes swallow their errors, so that a visitor keeps the page. Here every catch of vigil*.js says what it caught, and a test fails on an error that it did not cause on purpose.
@@ -9,6 +10,7 @@ const loud = name => require('fs').readFileSync(require('path').join(__dirname, 
 let heard, meant;
 const onPurpose = (...errors) => meant.push(...errors);
 test.beforeEach(async ({ context }) => {
+  await arabicLetters(context);
   heard = []; meant = [];
   context.on('console', m => { if (m.text().startsWith('SWALLOWED')) heard.push(m.text()); });
   context.on('weberror', e => heard.push(`UNCAUGHT ${e.error().stack || e.error()}`));
@@ -31,7 +33,18 @@ const countFrames = page => page.addInitScript(() => {
   window.requestAnimationFrame = f => { if ((new Error().stack || '').includes('/vigil.js')) window.vigilFrames++; return real(f); };
 });
 const framesDuring = async (page, ms) => { const a = await page.evaluate(() => window.vigilFrames); await page.waitForTimeout(ms); return await page.evaluate(() => window.vigilFrames) - a; };
-const picture = page => page.evaluate(() => { const c = document.querySelector('.vg-canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let h = 0, on = 0; for (let i = 0; i < d.length; i += 4) { if (d[i + 3]) on++; h = (h * 31 + d[i] + d[i + 3]) | 0; } return { h, on }; });
+// The finished rosary can be either the 2D fallback or a WebGL canvas.
+// Read its pixels without asking the existing canvas to switch context types.
+const picture = page => page.evaluate(() => {
+  const source = document.querySelector('.vg-canvas'), canvas = document.createElement('canvas');
+  canvas.width = source.width; canvas.height = source.height;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(source, 0, 0);
+  const d = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  let h = 0, on = 0;
+  for (let i = 0; i < d.length; i += 4) { if (d[i + 3]) on++; h = (h * 31 + d[i] + d[i + 3]) | 0; }
+  return { h, on };
+});
 
 test('an error that a scene swallows is heard, and one that nobody caught too', async ({ page }) => {
   await page.route('**/vigil3d.js*', r => r.fulfill({ contentType: 'text/javascript', body: `
@@ -251,7 +264,7 @@ test('reduced motion ignores the pointer', async ({ page }, info) => {
 });
 
 test('on content pages the design adds and changes nothing inside the main part', async ({ page }) => {
-  for (const route of ['/history', '/ar/novena', '/saints', '/de/gedenktag', '/visit-annaya']) {
+  for (const route of ['/history', '/ar/biography', '/saints', '/de/gedenktag', '/visit-annaya']) { // A prayer page has its room: prayer-room.spec.js.
     await page.goto(route);
     await lit(page);
     await page.waitForTimeout(500);
@@ -259,7 +272,7 @@ test('on content pages the design adds and changes nothing inside the main part'
   }
 });
 
-test('content and prayer pages stay still', async ({ page }) => {
+test('content pages stay still, and so do prayer pages where the card is too weak for their room', async ({ page }) => {
   test.setTimeout(90_000);
   await countFrames(page);
   const asked = [], moving = new Map();
@@ -325,18 +338,23 @@ test('the first thing to do is right for each page', async ({ page }) => {
   await expect(trailer).toHaveCSS('color', 'rgb(255, 247, 227)');
   await page.goto('/saint-charbel-prayer-for-healing');
   await lit(page);
-  await expect(page.locator('.read-aloud-btn')).toHaveCSS('color', /^rgb\((44, 37, 30|35, 29, 22|255, 247, 227)\)$/);
+  const glass = page.viewportSize().width >= 980;
+  const ink = glass ? 'rgb(23, 18, 13)' : 'rgb(255, 247, 227)';
+  const gradient = glass ? 'linear-gradient(rgb(236, 210, 154), rgb(203, 167, 95))' : 'linear-gradient(rgb(125, 92, 47), rgb(92, 65, 29))';
   // Keep the native button and keyboard path, without playing speech during QA.
   await page.evaluate(() => {
     window.speechSynthesis.speak = () => {};
     window.speechSynthesis.cancel = () => {};
   });
   const reader = page.locator('.read-aloud-btn');
-  const idle = await reader.evaluate(button => getComputedStyle(button).backgroundColor);
+  await expect(reader).toHaveCSS('color', ink);
+  await expect(reader).toHaveCSS('background-image', gradient);
   expect((await reader.boundingBox()).height).toBeGreaterThanOrEqual(44);
   await reader.press('Enter');
   await expect(reader).toHaveAttribute('aria-pressed', 'true');
-  await expect(reader).not.toHaveCSS('background-color', idle);
+  await expect(reader).toHaveCSS('background-image', 'none');
+  await expect(reader).toHaveCSS('background-color', 'rgb(71, 51, 37)');
+  await expect(reader).toHaveCSS('color', 'rgb(255, 247, 227)');
   await expect(reader).toHaveCSS('outline-style', 'solid');
   const viewport = page.viewportSize();
   await page.setViewportSize({ width: 320, height: 720 });
@@ -346,8 +364,9 @@ test('the first thing to do is right for each page', async ({ page }) => {
   )).toBe(true);
   await reader.press('Space');
   await expect(reader).toHaveAttribute('aria-pressed', 'false');
-  await expect(reader).toHaveCSS('background-color', idle);
   await page.setViewportSize(viewport);
+  await expect(reader).toHaveCSS('background-image', gradient);
+  await expect(reader).toHaveCSS('color', ink);
   await page.goto('/saint-charbel-oil');
   await lit(page);
   await expect(page.locator('.hero .cta-row a[href*="healing"]')).toHaveCSS('color', /^rgb\((44, 37, 30|35, 29, 22|255, 247, 227)\)$/);
@@ -367,6 +386,9 @@ test('visitors reach the letter, the search and the prayer quickly on a phone', 
     await page.goto(route);
     await lit(page);
     await page.waitForTimeout(300);
+    const target = page.locator(selector).first();
+    await expect(target, route).toBeVisible();
+    await expect.poll(() => target.evaluate(el => el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))).toBe(true);
     expect(await top(selector) / 844, route).toBeLessThan(screens);
   }
 });
@@ -1887,7 +1909,7 @@ test('someone who is further down keeps their line when the room opens above the
     let come;
     const later = new Promise(done => { come = done; });
     await page.route('**/vigil-cave.js*', async r => { await later; await r.fallback(); });
-    await page.goto(route);
+    await page.goto(route, { waitUntil: 'domcontentloaded' }); // On a busy computer the page asks for the cave before it has loaded, and then it would wait for it.
     await lit(page);
     await page.locator('.vg-sky').waitFor({ state: 'attached' });
     await page.evaluate(() => document.fonts.ready);
@@ -2313,8 +2335,8 @@ const waxStandIn = async page => {
     window.waxDraws = 0; window.waxGone = 0;
     window.scVigilCandles.engine = canvas => ({ baked: {}, ready: () => true, resize() {}, bake(g) { this.baked[g.key] = { done: 2 }; }, drop(key) { delete this.baked[key]; },
       draw(groups) { window.waxDraws++; window.wax = groups.map(g => ({ ...g, top: g.y + canvas.getBoundingClientRect().top + scrollY })); }, destroy() { window.waxGone++; } });
-    const begin = window.scVigilCandles.start;
-    window.scVigilCandles.start = shared => begin({ ...shared, life: window.life = shared.life });` }));
+    { const begin = window.scVigilCandles.start; // In braces: on a busy computer a page can ask for the file once more.
+      window.scVigilCandles.start = shared => begin({ ...shared, life: window.life = shared.life }); }` }));
   await page.addInitScript(() => addEventListener('DOMContentLoaded', () => { document.documentElement.style.scrollBehavior = 'auto'; }));
 };
 const down = (page, y) => page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y);
@@ -2494,7 +2516,7 @@ test('the grotto stands in free sky, takes no clicks, and nobody loses their lin
     let come;
     const later = new Promise(done => { come = done; });
     await page.route('**/vigil-candles.js*', async r => { await later; await r.fallback(); });
-    await page.goto(route);
+    await page.goto(route, { waitUntil: 'domcontentloaded' }); // As above: the candles are held back.
     await lit(page);
     const y = await page.evaluate(() => document.body.scrollHeight * 0.5);
     await down(page, y);
@@ -2591,8 +2613,9 @@ for (const locales of [['', 'ar/', 'de/'], ['es/', 'fr/', 'hi/'], ['it/', 'pl/',
     await lit(page);
     for (const [width, height] of [[320, 568], [360, 640], [360, 740], [390, 844], [412, 915], [768, 1024], [1440, 900]]) {
       await page.setViewportSize({ width, height });
-      // Only the Russian footer leaves next to nothing of the smallest window.
-      await expectBeside(locale === 'ru/' && width === 320 ? 'water' : 'whole', `/${locale} ${width}x${height}`);
+      // Is there no room for the whole stand, only its water is seen. The date of the last change alone can make the Russian footer a line taller.
+      const room = await page.evaluate(() => innerHeight - document.querySelector('.footer').getBoundingClientRect().height);
+      await expectBeside(room > 99 ? 'whole' : 'water', `/${locale} ${width}x${height} with ${room} px beside the footer`);
     }
   }
   // A footer that grows when the candles are already there: just enough room for them, a little less, and hardly any.
@@ -2638,6 +2661,9 @@ test('the page ends dark: no light line stands under the footer, whatever the he
 });
 
 test('less motion, or a lost engine, gives the page back as it was', async ({ page }) => {
+  // Isolate the candles on hardware too. A real cave adds its own 185vh
+  // above the prayer, then removes it when the visitor asks for stillness.
+  await page.context().route('**/vigil-cave.js*', r => r.abort());
   await waxStandIn(page);
   await page.route('**/vigil-candles.js*', r => r.abort());
   await page.goto('/');
@@ -2648,7 +2674,7 @@ test('less motion, or a lost engine, gives the page back as it was', async ({ pa
   await page.emulateMedia({ media: 'print' });
   const paper = await spaces();
   await page.emulateMedia({ media: null });
-  for (const end of ['motion', 'lost']) {
+  for (const end of ['motion', 'lost', 'button']) {
     await page.unrouteAll({ behavior: 'ignoreErrors' });
     await arrive(page);
     expect(await height(page)).toBeGreaterThan(before + 300);
@@ -2657,6 +2683,7 @@ test('less motion, or a lost engine, gives the page back as it was', async ({ pa
     await expect(page.locator('.vg-candles')).toBeHidden();
     await page.emulateMedia({ media: null });
     if (end === 'motion') await page.emulateMedia({ reducedMotion: 'reduce' });
+    else if (end === 'button') await page.locator('.sc-motion').evaluate(el => el.click());
     else await page.evaluate(() => document.querySelector('.vg-candles').dispatchEvent(new Event('webglcontextlost')));
     await expect(page.locator('.vg-candles')).toHaveCount(0);
     await expect(page.locator('html')).not.toHaveClass(/vg-wax/);
@@ -2665,6 +2692,20 @@ test('less motion, or a lost engine, gives the page back as it was', async ({ pa
     expect(await waxDrawn(page, 400)).toBe(0);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
   }
+});
+
+test('no rule asks for inline styles inside :has()', async ({}, info) => {
+  test.skip(info.project.name !== 'laptop', 'Once is enough.');
+  // One such rule, for the dusk above the footer, cost a slow phone with Chrome a third of every picture in which a scene moved anything.
+  const fs = require('fs'), home = require('path').join(__dirname, '..'), found = [];
+  const files = fs.readdirSync(home).filter(name => name.endsWith('.css'));
+  expect(files).toContain('vigil.css');
+  for (const name of files) for (const part of fs.readFileSync(home + '/' + name, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').split(':has(').slice(1)) {
+    let deep = 1, end = 0;
+    while (deep && end < part.length) deep += { '(': 1, ')': -1 }[part[end++]] || 0;
+    if (part.slice(0, end).includes('[style')) found.push(name + ' :has(' + part.slice(0, end));
+  }
+  expect(found).toEqual([]);
 });
 
 test('the file for the browser is made from its readable source', async ({}, info) => {
@@ -2849,7 +2890,7 @@ test('after a reload the place of the grotto is dark at once, before a candle is
   let come;
   const later = new Promise(done => { come = done; });
   await page.route('**/vigil-candles.js*', async r => { await later; await r.fallback(); });
-  await page.reload();
+  await page.reload({ waitUntil: 'commit' }); // On a busy computer the page asks for the candles before it has loaded, and then it would wait for them.
   await lit(page);
   await expect.poll(() => dark(page), { timeout: 20000 }).toBe('dark');
   await expect(page.locator('.vg-dusk')).toHaveCount(0);
@@ -3015,8 +3056,8 @@ test('a short way by hand while the look is on its way is his own, and so is a f
     await page.waitForFunction(() => document.querySelector('link[rel="stylesheet"][href^="/vigil.css"]')); // vigil.js has begun.
     await act();
     await page.waitForTimeout(300);
-    // The line in the middle of the window.
-    await page.evaluate(() => { window.line = document.elementsFromPoint(innerWidth / 2, innerHeight / 2).find(e => e.closest('main') && !e.matches('main')) || document.querySelector('.home-hero-v2'); window.was = window.line.getBoundingClientRect().top; });
+    // The line nearest to the middle of the window. Exactly there may be the gap between two cards, and the page above him may grow: that is no way of his line.
+    await page.evaluate(() => { const off = e => { const { top, bottom } = e.getBoundingClientRect(); return Math.abs(top + bottom - innerHeight); }; window.line = [...document.querySelectorAll('main *')].filter(e => !e.childElementCount && e.getBoundingClientRect().height).sort((a, b) => off(a) - off(b))[0]; window.was = window.line.getBoundingClientRect().top; });
     come();
     await lit(page);
     await page.waitForLoadState('load');
@@ -3033,7 +3074,7 @@ test('the look is asked for with the page, each of its two files once', async ({
   await page.goto('/ar/');
   await lit(page);
   await page.waitForLoadState('load');
-  expect(asked.sort()).toEqual(['vigil.css?v=1', 'vigil.js?v=1']);
+  expect(asked.sort()).toEqual(['vigil.css?v=2', 'vigil.js?v=3']);
 });
 
 test('the place is found in a tab that was closed without a word, and by each entry of the history for itself', async ({ page }) => {

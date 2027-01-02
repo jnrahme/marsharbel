@@ -42,10 +42,21 @@ jobs:
     outputs:
       mode: ${{ steps.fast.outputs.mode || steps.slow.outputs.mode }}
       covered_run: ${{ steps.fast.outputs.covered_run || steps.slow.outputs.covered_run }}
+      playwright_image: ${{ steps.image.outputs.playwright_image }}
       # The commit the sitemap dates below are measured against. The shards and
       # the regeneration use the same one. Empty on push: see the step.
       sitemap_base: ${{ steps.freshness.outputs.sitemap_base }}
     steps:
+      - name: Checkout for the Playwright image
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Read the Playwright image from the lockfile
+        id: image
+        run: echo "playwright_image=$(python3 scripts/ci/playwright_image.py)" >> "$GITHUB_OUTPUT"
+
       - name: Run the suite for push, pull_request, and merge_group
         id: fast
         if: github.event_name != 'workflow_dispatch'
@@ -55,7 +66,7 @@ jobs:
 
       - name: Checkout gate script
         if: github.event_name == 'workflow_dispatch'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 1
@@ -73,20 +84,20 @@ jobs:
 
       - name: Checkout incoming commit for fast freshness
         if: (steps.fast.outputs.mode || steps.slow.outputs.mode) == 'run'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
 
       - name: Setup Node for fast freshness
         if: (steps.fast.outputs.mode || steps.slow.outputs.mode) == 'run'
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 20
 
       - name: Setup Python for fast freshness
         if: (steps.fast.outputs.mode || steps.slow.outputs.mode) == 'run'
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
 
@@ -131,7 +142,7 @@ jobs:
     name: qa-shard (${{ matrix.shard }}/8)
     runs-on: ubuntu-24.04
     container:
-      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      image: ${{ needs.dispatch-gate.outputs.playwright_image }}
       options: --ipc=host --init
     defaults:
       run:
@@ -153,7 +164,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           # Full history: sitemap lastmod is checked against each page's git history.
@@ -163,12 +174,12 @@ jobs:
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Setup Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
 
       - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 20
           cache: npm
@@ -181,7 +192,6 @@ jobs:
           node - <<'JS'
           const fs = require('node:fs');
           const { chromium } = require('@playwright/test');
-          if (require('@playwright/test/package.json').version !== '1.63.0') throw new Error('Playwright image/package version mismatch');
           if (!fs.existsSync(chromium.executablePath())) throw new Error('Preinstalled Chromium missing');
           (async () => {
             const browser = await chromium.launch({ headless: true });
@@ -202,7 +212,7 @@ jobs:
       # (GITHUB_STEP_SUMMARY is not API-readable). Additive; never blocks the shard.
       - name: Upload step timings
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: qa-step-timings-${{ matrix.shard }}
           path: tmp/qa-step-timings.tsv
@@ -210,7 +220,7 @@ jobs:
 
       - name: Upload debug artifacts
         if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: qa-debug-artifacts-${{ matrix.shard }}
           path: |
@@ -228,7 +238,7 @@ jobs:
     name: qa-gates
     runs-on: ubuntu-24.04
     container:
-      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      image: ${{ needs.dispatch-gate.outputs.playwright_image }}
       options: --ipc=host --init
     defaults:
       run:
@@ -238,7 +248,7 @@ jobs:
       CI_TIMINGS_FILE: tmp/ci-timings-qa-gates.tsv
     steps:
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           # Full history: sitemap lastmod is checked against each page's git history.
@@ -248,7 +258,7 @@ jobs:
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Setup Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
 
@@ -256,7 +266,7 @@ jobs:
         run: bash scripts/ci/timed.sh "Test deployment verification" python3 -m unittest discover -s scripts/qa -p 'test_verify_deployment.py'
 
       - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 20
           cache: npm
@@ -269,7 +279,6 @@ jobs:
           node - <<'JS'
           const fs = require('node:fs');
           const { chromium } = require('@playwright/test');
-          if (require('@playwright/test/package.json').version !== '1.63.0') throw new Error('Playwright image/package version mismatch');
           if (!fs.existsSync(chromium.executablePath())) throw new Error('Preinstalled Chromium missing');
           (async () => {
             const browser = await chromium.launch({ headless: true });
@@ -287,6 +296,17 @@ jobs:
         run: bash scripts/ci/timed.sh "Shared derived artifact contract" python3 -m unittest discover -s scripts/qa -p 'test_shared_derived_artifact.py'
 
       # These gates are not part of run_full_qa.sh. They run once, in parallel with the shards.
+      - name: Branch guard tests
+        run: bash scripts/ci/timed.sh "Branch guard tests" python3 -m unittest discover -s scripts/qa -p 'test_branch_guard.py'
+
+      # A pull request that is behind stage fails the required qa check. Re-running
+      # reads stage again, because this checkout fetches every branch.
+      - name: Branch contains the current stage
+        if: github.event_name == 'pull_request' && github.base_ref == 'stage'
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 scripts/ci/branch_guard.py --base origin/stage --head "$PR_HEAD"
+
       - name: New-page locale key gate tests
         run: bash scripts/ci/timed.sh "New-page locale key gate tests" python3 -m unittest discover -s scripts/qa -p 'test_new_page_locales.py'
 
@@ -334,6 +354,7 @@ jobs:
           set -euo pipefail
           bash scripts/ci/timed.sh "ci-ok gate" python3 -m unittest discover -s scripts/qa -p 'test_ci_ok.py'
           bash scripts/ci/timed.sh "UI changed-file gate" python3 -m unittest discover -s scripts/qa -p 'test_ui_changed_files.py'
+          bash scripts/ci/timed.sh "Playwright image follows the lockfile" python3 -m unittest discover -s scripts/qa -p 'test_playwright_image.py'
 
       # Instrumentation: per-step elapsed seconds for this job (the qa-gates
       # 4m21s -> 12m57s spike was unattributable without these), retrievable
@@ -344,7 +365,7 @@ jobs:
 
       - name: Upload step timings
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: qa-gates-step-timings
           path: tmp/ci-timings-qa-gates.tsv
@@ -352,7 +373,7 @@ jobs:
 
       - name: Upload debug artifacts
         if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: qa-gates-debug-artifacts
           path: |
@@ -376,13 +397,13 @@ jobs:
       CI_TIMINGS_FILE: tmp/ci-timings-i18n-test.tsv
     steps:
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
 
       - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 20
           cache: npm
@@ -424,7 +445,7 @@ jobs:
 
       - name: Upload step timings
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: i18n-test-step-timings
           path: tmp/ci-timings-i18n-test.tsv
@@ -432,7 +453,7 @@ jobs:
 
       - name: Upload debug artifacts
         if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: i18n-test-debug-artifacts
           path: |
@@ -457,7 +478,7 @@ jobs:
       contents: read
     runs-on: ubuntu-24.04
     container:
-      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      image: ${{ needs.dispatch-gate.outputs.playwright_image }}
       options: --ipc=host --init
     defaults:
       run:
@@ -465,7 +486,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           # Full history, the same checkout these checks had before they
@@ -476,12 +497,12 @@ jobs:
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Setup Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
 
       - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 20
 
@@ -553,7 +574,7 @@ jobs:
     if: ${{ needs.dispatch-gate.outputs.mode == 'run' }}
     runs-on: ubuntu-24.04
     container:
-      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      image: ${{ needs.dispatch-gate.outputs.playwright_image }}
       options: --ipc=host --init
     defaults:
       run:
@@ -564,7 +585,7 @@ jobs:
       SITEMAP_BASELINE: ${{ needs.dispatch-gate.outputs.sitemap_base }}
     steps:
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           # Full history: sitemap lastmod is checked against each page's git history.
@@ -574,12 +595,12 @@ jobs:
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Setup Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
 
       - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 20
 
@@ -611,7 +632,7 @@ jobs:
           bash scripts/ci/pack_shared_derived.sh tmp/qa-shared-derived-pack
 
       - name: Upload shared derived files
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: qa-shared-derived
           path: tmp/qa-shared-derived-pack
@@ -631,20 +652,16 @@ jobs:
     if: ${{ always() && !cancelled() }}
     needs: [dispatch-gate, qa-shard, qa-gates, i18n-test, qa-shared-derived, qa-freshness]
     runs-on: ubuntu-24.04
-    # Shared with every ci-ok reporter for this SHA. Queued before a runner
-    # is assigned, and not cancelled, so the last finisher sees the others
-    # completed. This stays on the aggregate job: a new job would change the
-    # push job-name multiset deploy admission compares exactly.
-    concurrency:
-      group: ci-ok-${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
-      cancel-in-progress: false
+    # No job-level concurrency on a required check. A group holds one running
+    # and one waiting job, so a newer waiter cancels this one and the required
+    # context reads cancelled. ci-ok.yml re-reads after this workflow finishes.
     permissions:
       checks: read
       contents: read
       statuses: write
     steps:
       - name: Checkout required-check script
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 1
@@ -702,7 +719,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 

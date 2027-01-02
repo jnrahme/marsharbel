@@ -1,8 +1,11 @@
 // The menu: a quiet line at the top of a page, a slim glass bar once it is scrolled, and one page with every place.
 // It rearranges the header that is in the page, so every link of that header must stay within reach.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/signup-turnstile');
+const arabicLetters = require('./helpers/arabic-letters');
 const { default: AxeBuilder } = require('@axe-core/playwright');
 const fs = require('node:fs');
+
+test.beforeEach(({ context }) => arabicLetters(context));
 
 const REGISTRY = require('../locales/registry.json').locales;
 const LANGUAGES = Object.keys(REGISTRY);
@@ -13,7 +16,8 @@ const here = url => ['127.0.0.1', 'localhost'].includes(new URL(url).hostname);
 const isWide = page => page.evaluate(() => document.documentElement.classList.contains('sc-menu-wide'));
 const box = page => page.locator('.topbar > .nav');
 const button = page => page.locator('.sc-menu-btn');
-const place = (page, name) => page.locator(`.sc-menu-place[href*="${name}"]`);
+/* The word "Prayer" leads to the library of the language (/fr/prieres), so its place is known by the search for a prayer in its list. */
+const place = (page, name) => page.locator(name === 'prayer' ? '.nav-group:has(a[href$="#find-a-prayer"]) > .sc-menu-place' : `.sc-menu-place[href*="${name}"]`);
 const listOf = (page, name) => page.locator(`.links > :has(> .sc-menu-place[href*="${name}"]) > .nav-sub`);
 const frame = page => page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
 
@@ -59,8 +63,13 @@ async function scroll(page, by) {
     .map(a => a.finished)));
 }
 async function toBar(page, top = 1500) { // Down the page and a little up again: the bar is there.
-  await page.evaluate(y => scrollTo({ top: Math.min(y, document.documentElement.scrollHeight - innerHeight), behavior: 'instant' }), top);
-  await frame(page);
+  // After a resize the home scene can restore the old reading position.
+  // Make sure we actually went down before testing the upward gesture.
+  await expect.poll(async () => {
+    await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), top);
+    await frame(page);
+    return page.evaluate(() => scrollY);
+  }).toBeGreaterThan(120);
   await scroll(page, -120);
   await expect(page.locator('html')).toHaveClass(/sc-menu-afloat/);
 }
@@ -71,7 +80,7 @@ const oneEach = info => test.skip(!['phone', 'laptop'].includes(info.project.nam
 const lineFaults = page => page.evaluate(() => {
   const seen = e => e.getClientRects().length && getComputedStyle(e).visibility === 'visible';
   const range = document.createRange(), wrong = [];
-  const all = [...document.querySelectorAll('.sc-menu-btn,.topbar .brand,.sc-menu-tools > *')].filter(seen).map(e => {
+  const all = [...document.querySelectorAll('.sc-menu-btn,.sc-motion,.topbar .brand,.sc-menu-tools > *')].filter(seen).map(e => {
     const words = e.matches('.brand') ? (range.selectNodeContents(e), [...range.getClientRects()].filter(r => r.width > 1)) : [e.getBoundingClientRect()];
     const r = { left: Math.min(...words.map(w => w.left)), right: Math.max(...words.map(w => w.right)), top: Math.min(...words.map(w => w.top)), bottom: Math.max(...words.map(w => w.bottom)) };
     const target = e.getBoundingClientRect(), name = e.className.split(' ').find(c => c.startsWith('sc')) || e.className;
@@ -112,7 +121,7 @@ for (const code of LANGUAGES) {
     for (const item of items) {
       const word = item.locator('.sc-menu-place').or(item.and(page.locator('a'))).first();
       await seen(word);
-      order.push(await word.evaluate(e => e.pathname));
+      order.push(await word.evaluate(e => e.parentElement.querySelector('a[href$="#find-a-prayer"]') && e.matches('.nav-parent') ? '/prayer' : e.pathname));
       const list = item.locator('.nav-sub');
       if (!await list.count()) continue;
       await expect(word).toHaveRole(wide ? 'link' : 'button');
@@ -223,14 +232,14 @@ for (const route of ['/history', '/ar/novena', '/mysteries/glorious-1', '/ru/sto
     expect(await page.evaluate(() => [scrollY, document.documentElement.scrollHeight]), 'the page behind stands still').toEqual(spot);
     /* Tab goes round inside. */
     const stops = [];
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; i < 70; i++) {
       await page.keyboard.press('Tab');
       const stop = await page.evaluate(() => { const a = document.activeElement; a.dataset.stop ||= Math.random(); return { id: a.dataset.stop, inside: !!a.closest('.topbar > .nav') }; });
       expect(stop.inside, 'the keyboard stays inside').toBe(true);
       if (stops.includes(stop.id)) break;
       stops.push(stop.id);
     }
-    expect(stops.length, 'and comes round').toBeLessThan(60);
+    expect(stops.length, 'and comes round').toBeLessThan(70);
     await button(page).focus();
     await page.keyboard.press('Shift+Tab');
     expect(await page.evaluate(() => !!document.activeElement.closest('.sc-menu-sheet')), 'backwards too').toBe(true);
@@ -245,6 +254,41 @@ for (const route of ['/history', '/ar/novena', '/mysteries/glorious-1', '/ru/sto
     await expect(box(page)).not.toHaveAttribute('role', 'dialog');
   });
 }
+
+test('a name that grows when the menu opens stays clear of the stop button on every frame', async ({ page }, info) => {
+  oneEach(info);
+  for (const width of [360, 390]) {
+    await page.setViewportSize({ width, height: 664 });
+    await open(page, '/ru/');
+    await expect(page.locator('.sc-motion')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    // Wait for the bar to receive the first move. WebKit can combine opposite scrolls in one frame.
+    const down = await page.evaluate(() => new Promise(resolve => {
+      addEventListener('scroll', () => requestAnimationFrame(() => requestAnimationFrame(() => resolve(scrollY))), { once: true });
+      scrollTo({ top: 1750, behavior: 'instant' });
+    }));
+    expect(down).toBeGreaterThan(1300);
+    await scroll(page, -450);
+    await expect(page.locator('html')).toHaveClass(/sc-menu-afloat/);
+    const gap = await page.evaluate(async () => {
+      const control = document.querySelector('.sc-motion'), name = document.createRange();
+      name.selectNodeContents(document.querySelector('.topbar .brand'));
+      const distance = () => name.getBoundingClientRect().left - control.getBoundingClientRect().right;
+      document.querySelector('.sc-menu-btn').click();
+      let least = distance();
+      const until = performance.now() + 350;
+      do {
+        await new Promise(requestAnimationFrame);
+        least = Math.min(least, distance());
+      } while (performance.now() < until);
+      return least;
+    });
+    await expect(button(page)).toHaveAttribute('aria-expanded', 'true');
+    expect(gap, String(width)).toBeGreaterThanOrEqual(-.5);
+    await closeMenu(page);
+    await scroll(page, -5000);
+  }
+});
 
 test('nothing leaves the window while the menu opens and closes', async ({ page }) => {
   await open(page, '/history');
@@ -551,7 +595,7 @@ test('the words of the bar stay readable over everything that passes behind the 
 test('the page is never wider than the window while the menu is on its way', async ({ page }, info) => {
   oneEach(info);
   await page.route(url => !here(url), r => r.abort());
-  await page.route('**/menu-words.js', () => {}); // The words never arrive.
+  await page.route('**/menu-words.js*', () => {}); // The words never arrive.
   for (const [width, height] of info.project.name === 'phone' ? [[320, 568], [390, 664]] : [[1100, 800], [1366, 768]]) {
     await page.setViewportSize({ width, height });
     for (const route of ['/saint-charbel-pilgrimage', '/', '/ru/', '/ar/']) {
@@ -572,9 +616,10 @@ test('the photographs are asked for when the menu is first opened', async ({ pag
   expect(asked, 'not before').toEqual([]);
   await openMenu(page);
   await page.waitForTimeout(1200);
-  const wide = await isWide(page), first = [...asked];
-  expect(first.length).toBe(ORDER.length);
-  expect(first.every(path => path.endsWith('-round.webp') !== wide), 'only the copies of this size').toBe(true);
+  const wide = await isWide(page), first = [...asked], doors = first.filter(path => /\/(library|angels)\.webp$/.test(path)); /* The library and the angel: tests/ways.spec.js. */
+  expect(doors.length, 'the two doors').toBe(await page.locator('.sc-menu-door').evaluateAll(all => all.filter(a => a.getClientRects().length).length));
+  expect(first.length - doors.length).toBe(ORDER.length);
+  expect(first.every(path => doors.includes(path) || path.endsWith('-round.webp') !== wide), 'only the copies of this size').toBe(true);
   for (const path of first) expect(fs.statSync(`.${path}`).size, path).toBeLessThan(90_000);
   const shown = page.locator(wide ? '.sc-menu-tall' : '.sc-menu-face');
   expect(await shown.evaluateAll(all => all.length > 0 && all.every(i => i.complete && i.naturalWidth > 0 && i.alt === ''))).toBe(true);
@@ -914,7 +959,66 @@ test('without the words of the menu, and without scripting, the header is comple
   await none.close();
 });
 
-test('on paper the header is the plain one, in its own order', async ({ page }) => {
+// With letters of 200 % the plain header is higher than a small phone. While it was sticky, no line of a prayer could be read.
+test('without scripting the header goes with the page, and long names stay in the window with large letters', async ({ browser, baseURL }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sets its own windows');
+  const context = await browser.newContext({ baseURL, viewport: { width: 320, height: 568 }, javaScriptEnabled: false }), page = await context.newPage();
+  await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+  await context.route(url => /^\/([a-zA-Z-]+(\/[a-z-]*)?)?$/.test(url.pathname), async r => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text()).replace('</head>', '<style>html { font-size: 200% !important; }</style></head>') }); });
+  for (const route of ['/', '/news', '/saint-charbel-prayer-for-healing', '/fr/prieres', '/pl/modlitwy', '/de/gebete', '/ar/prayers', '/store']) {
+    await page.goto(route, { waitUntil: 'load' });
+    const [outside, bottom] = await page.evaluate(() => {
+      const bar = document.querySelector('.topbar'), over = [...bar.querySelectorAll('.links a, .links span')].filter(e => e.checkVisibility() && (e.getBoundingClientRect().right > innerWidth + 1 || e.getBoundingClientRect().left < -1)).map(e => e.textContent.trim());
+      document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, document.documentElement.scrollHeight / 2);
+      return [over, bar.getBoundingClientRect().bottom];
+    });
+    expect(outside, route).toEqual([]);
+    expect(bottom, route + ': the header covers what is read').toBeLessThanOrEqual(0);
+  }
+  await context.close();
+});
+
+test('the signs of Share stay in the window with large letters, five in a row where there is room', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'the sheet of a phone');
+  for (const [width, letters, columns] of [[320, 100, 5], [360, 100, 5], [390, 100, 5], [430, 100, 5], [320, 200, 4], [390, 200, 5]]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto('/saint-charbel-prayer-for-healing');
+    await page.addStyleTag({ content: `html { font-size: ${letters}% !important; }` });
+    await page.locator('.share-trigger').first().click();
+    const signs = await page.locator('.share-menu:not([hidden]) .share-grid .share-btn').evaluateAll(all => all.map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [Math.round(r.left), Math.round(r.right), Math.round(r.top)]));
+    expect(signs.length).toBeGreaterThan(5);
+    expect(new Set(signs.map(s => s[0])).size, `${width} px, ${letters} %`).toBe(columns);
+    expect(Math.max(...signs.map(s => s[1])), `${width} px, ${letters} %`).toBeLessThanOrEqual(width);
+  }
+});
+
+// iOS 16 (the last system of iPhone 8 and X) and Chrome before 120 know nested styles, but not the media feature `scripting`, on which all styles of the menu depend.
+// One page style that sets --sc-ink without asking for it, and nav.js builds a menu there that nothing dresses: 2000 px of open menu over a prayer.
+test('a browser that cannot tell whether scripting is on keeps the plain header on every kind of page', async ({ browser, baseURL }, info) => {
+  test.skip(!['phone', 'laptop'].includes(info.project.name), 'phone and laptop cover it');
+  test.setTimeout(120_000);
+  const old = await browser.newContext({ baseURL, viewport: info.project.use.viewport, serviceWorkers: 'block' });
+  await old.route(url => !here(url), r => r.abort());
+  await old.route(/\.css(\?|$)/, async r => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text()).replace(/\(\s*scripting\s*(:[^)]*)?\)/g, '(not-known)') }); });
+  await old.addInitScript(() => { const real = window.matchMedia; window.matchMedia = q => real.call(window, String(q).replace(/\(\s*scripting\s*(:[^)]*)?\)/g, '(not-known)')); });
+  const page = await old.newPage();
+  for (const route of ['/', '/ar/', '/saint-charbel-prayer-for-healing', '/saint-charbel-novena-day-9', '/litany-of-saint-charbel', '/ar/rosary', '/prayer-library', '/saints', '/history', '/news', '/travel', '/store', '/art', '/stories', '/gallery', '/angel-prayers', '/th/angel-prayers']) {
+    await page.goto(route, { waitUntil: 'load' });
+    await page.waitForTimeout(250);
+    await expect(page.locator('.sc-menu-btn'), route).toHaveCount(0);
+    if (route === '/prayer-library') {
+      await expect(page.locator('.pv-cave:visible')).toHaveCount(12);
+      await expect(page.locator('.pv-invitation')).toBeVisible();
+      await expect(page.locator('.pv-verse')).toBeHidden();
+    }
+    const { high, links } = await page.locator('.topbar').evaluate(e => ({ high: e.getBoundingClientRect().height, links: [...e.querySelectorAll('.links > a, .nav-parent')].filter(a => a.checkVisibility()).length }));
+    expect(high, route + ': the header').toBeLessThan(230);
+    expect(links, route + ': its links').toBeGreaterThan(4);
+  }
+  await old.close();
+});
+
+test('on paper the header is only the name of the site, and the words of the menu keep their order for the screen', async ({ page }) => {
   await open(page, '/saint-charbel-prayers');
   const file = fs.readFileSync('saint-charbel-prayers.html', 'utf8').match(/<nav[^>]*class="links"[\s\S]*?<\/nav>/)[0];
   const words = [...file.matchAll(/<a[^>]*\bnav-parent\b[^>]*>/g)].map(m => m[0].match(/href="([^"]+)"/)[1]);
@@ -925,7 +1029,9 @@ test('on paper the header is the plain one, in its own order', async ({ page }) 
     for (const face of await page.locator('.sc-menu-face').all()) await expect(face).toBeHidden();
     expect(await page.locator('.topbar').evaluate(e => e.getBoundingClientRect().height), why).toBeLessThan(260);
     expect(await page.locator('.nav-parent').evaluateAll(all => all.map(a => a.getAttribute('href'))), why).toEqual(words);
-    for (const word of await page.locator('.nav-parent').all()) await expect(word).toBeVisible();
+    /* Nobody can press a word on paper, and on a phone the menu filled the first sheet. */
+    await expect(page.locator('.topbar .brand'), why).toBeVisible();
+    for (const word of await page.locator('.nav-parent').all()) await expect(word).toBeHidden();
     await page.emulateMedia({ media: 'screen' });
   };
   await paper('fresh');
@@ -1032,4 +1138,24 @@ test('the scenes begin only when their styles are in use, also when the page has
   expect(await page.evaluate(() => [document.readyState, document.documentElement.classList.contains('sc-vigil'), document.querySelectorAll('canvas').length])).toEqual(['complete', false, 0]);
   await page.evaluate(() => document.documentElement.style.setProperty('--vg-look', '1'));
   await expect(page.locator('html')).toHaveClass(/sc-vigil/);
+});
+
+test('on paper the header stays at the top of the first sheet, wherever the reader stopped', async ({ page }) => {
+  /* It floats back when a reader scrolls up, and on paper it then lay on the first words of a prayer. */
+  await open(page, '/saint-charbel-prayer-for-healing');
+  const start = async () => { await page.emulateMedia({ media: 'print' }); const top = await page.locator('.topbar').evaluate(bar => [getComputedStyle(bar).position, Math.round(bar.getBoundingClientRect().top + scrollY)]); await page.emulateMedia({ media: null }); return top; };
+  const fresh = await start(); expect(fresh[0]).toBe('static');
+  await page.evaluate(() => scrollTo(0, 1500)); await frame(page); await page.evaluate(() => scrollTo(0, 1100)); await frame(page);
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(900); expect(await start()).toEqual(fresh);
+});
+
+test('translation before the menu words arrive keeps the page controls', async ({ page }) => {
+  await page.route('**/menu-words.js*', async route => {
+    await page.evaluate(() => { document.documentElement.lang = 'ja'; });
+    await route.continue();
+  });
+  await page.goto('/art');
+  await expect(button(page)).toBeVisible();
+  await expect(page.locator('.sc-motion')).toBeVisible();
+  await expect(page.locator('#sc-language-select')).toHaveCount(1);
 });

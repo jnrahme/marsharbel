@@ -162,6 +162,7 @@ def load_catalog(root=ROOT):
             for section in page['sections'].values():
                 if set(section) != {'title', 'body'}:
                     raise ValueError(f'{code}/{topic}: invalid section fields')
+    from i18n.menu_words import awaiting_review
     # Each message is compared with the default language when the default publishes it.
     # Topics outside the default language are held to the registry structure checked above.
     for code, catalog in catalogs.items():
@@ -169,6 +170,8 @@ def load_catalog(root=ROOT):
         base_pages = {topic: catalogs[default]['pages'][topic] for topic in pages}
         current = leaves({'common': catalog['common'], **({'pages': pages} if pages else {})})
         reference = leaves({'common': catalogs[default]['common'], **({'pages': base_pages} if base_pages else {})})
+        for held in awaiting_review(code):
+            reference.pop('common.' + held, None)
         if current.keys() != reference.keys():
             missing = sorted(reference.keys() - current.keys())
             extra = sorted(current.keys() - reference.keys())
@@ -191,7 +194,7 @@ def page_url(registry, code, topic=None):
 
 def public_html_files(root=ROOT):
     registry = read_json(root / 'locales/registry.json')
-    return sorted([*root.glob('*.html'), *root.glob('art/*.html'), *root.glob('mysteries/*.html'), *root.glob('miracles/*.html'), *root.glob('miracles/eucharistic/*.html'),
+    return sorted([*root.glob('*.html'), *root.glob('art/*.html'), *root.glob('store/*.html'), *root.glob('mysteries/*.html'), *root.glob('miracles/*.html'), *root.glob('miracles/eucharistic/*.html'),
                    *(p for code in registry['locales'] for p in root.glob(f'{code}/**/*.html'))])
 
 
@@ -369,6 +372,8 @@ def validate_mirror_capabilities(root, registry):
                 # PR3: the marked generated locale-nav is a post-pin control
                 # artifact; master pins always compare stripped bytes.
                 from i18n.keyed_master import strip_generated_locale_nav
+                from i18n.angel_library_section import strip as angel_strip
+                from i18n.prayer_valley_section import strip as library_before_valley
                 from i18n.mb16_home_continuation import build_preimage as home_preimage
                 from i18n.qadisha_kadisha_meta import preimage_text as kadisha_preimage
                 from i18n.store_nav import strip as store_nav_preimage
@@ -391,6 +396,8 @@ def validate_mirror_capabilities(root, registry):
                     strip_generated_locale_nav(__import__('i18n.annaya_mass_dated', fromlist=['strip']).strip(pinned_source, raw_master)),
                     # finite EN daily-prayer title, description and H1; pins stay on the original bytes
                     strip_generated_locale_nav(__import__('i18n.daily_prayer_snippet', fromlist=['restore']).restore(pinned_source, raw_master)),
+                    # the mountain and the angel prayers in the English library; Arabic waits for a native reader
+                    strip_generated_locale_nav(library_before_valley(root, pinned_source, angel_strip(pinned_source, raw_master))),
                     # EN-only taratil section; pins stay on the pre-section bytes
                     strip_generated_locale_nav(__import__('i18n.taratil_section', fromlist=['strip']).strip(pinned_source, raw_master)),
                 )

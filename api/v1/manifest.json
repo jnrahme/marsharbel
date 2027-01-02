@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "contentVersion": "dcf898a2b62e8776",
+ "contentVersion": "d3a521233f4ef72b",
  "apiBase": "/api/v1",
  "media": {
   "base": "https://marsharbel.com/",
@@ -82,7 +82,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/charbel-story-v2/en.json",
-     "sha256": "4a0fedfcf06b57db12d8005fe914a4392c523b49e3ec9dda18b170909afb868d",
+     "sha256": "d9f1878dcf973acafb8cf3cdbad0ca237d75da79bb87e4c4450e9d643a9bb6bb",
      "bytes": 20260
     }
    }
@@ -100,7 +100,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/story/en.json",
-     "sha256": "13333b4e4d6e384a5c0e2aff5d843c40e235f31ff7ffd1e662746782df4043e0",
+     "sha256": "f6f65359cd08d3c9647bc376fa0821898d8cac02fef75ba1f9142965a1022309",
      "bytes": 42336
     }
    }
@@ -118,7 +118,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/rafqa-story/en.json",
-     "sha256": "ec3ee579f1fa7f715f369a3e68d734c06da09a59c31cec341ae2ccbf709c929d",
+     "sha256": "196c0f96961bf3087b142d84f4715e7ca8564c738f6ecedda9593731cad854da",
      "bytes": 17734
     }
    }
@@ -136,7 +136,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/hardini-story/en.json",
-     "sha256": "9b59c283f251d1a863d3616a9dab83d215e9b3aaaadd6b9b055d7974f228e5e6",
+     "sha256": "b29541e7e3364d9863c90eb68b02a9aa3cd9614ae312cf01e78c3b69f83e78c7",
      "bytes": 20129
     }
    }
@@ -154,7 +154,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/marina-story/en.json",
-     "sha256": "3f80954913c26833b250d6accf90688111ce5f07c7f233d2c11f8287af74d899",
+     "sha256": "137967ad29c569bbd54128aa400432f4551fe8ac26cc736db68de491ccfe1c0d",
      "bytes": 17419
     }
    }
@@ -172,7 +172,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/maroun-story/en.json",
-     "sha256": "6c666ec25b33f83cf36c309e48e28dc432e8a3e0b007a93896adadc87d43d639",
+     "sha256": "733edc59c36586378805f908bc495aa7508ef5b29944318a93596e264bc8e536",
      "bytes": 18047
     }
    }
@@ -190,7 +190,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/massabki-story/en.json",
-     "sha256": "1ae80656d2cefb5ce1e88c9de4fc9aadbab43b4b5f651859f68f9940e2952bed",
+     "sha256": "37846cf57d35981626a2e963d8cd9bc5978bd5ca9807aac8ec8c47c73c72b3aa",
      "bytes": 17087
     }
    }
@@ -208,7 +208,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/joseph-story/en.json",
-     "sha256": "af9d7e00f867770799548a5662f6c6937b8619cde670b37c4c1ce9583a6db114",
+     "sha256": "8ebaa78a174082a68d7bbad658aa970e2451f81706958b2df83a364de5f0d3d1",
      "bytes": 16745
     }
    }
@@ -226,7 +226,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/peter-story/en.json",
-     "sha256": "f2efff1047331b3a6328a660241662bf9f1ab27d5e24a86cfd0159d12b05f2f5",
+     "sha256": "b7372c5f507d98103e2267101ccdf03276f39f29383b707a84c4ff25964d062e",
      "bytes": 20531
     }
    }
@@ -244,7 +244,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/magdalene-story/en.json",
-     "sha256": "9f2abcd5b46db2bd74232ea51ab56102a74150521aa01c4c81306e772690b38e",
+     "sha256": "9fd07d0341294eb24d7acda85e9ec0ee5529da9fc0e6d8efc07897c8e8bcedec",
      "bytes": 17248
     }
    }
@@ -262,7 +262,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/jude-story/en.json",
-     "sha256": "29759e464560d8716f0088c2fd6cb00a706f63e4ca4984b9348e3f8722d823e6",
+     "sha256": "5d1896d0ed543431853fcab38f4d275b51aed6a026ff7d79796c702436f9b500",
      "bytes": 15949
     }
    }
@@ -280,7 +280,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/augustine-story/en.json",
-     "sha256": "5dc6522e42f0bd24e0ee1b50ad1b8f76778db84365f80cf7c1cb6c45d2331525",
+     "sha256": "11c9c5bdad92117d428cc4cb1d919c549ba83e24aab125f76029a8f6d508bab7",
      "bytes": 17293
     }
    }
@@ -298,7 +298,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/sergius-bacchus-story/en.json",
-     "sha256": "55562a5f7d86b7134457d6a10922350cdd9ae2aa667a0d2dd02b0d18539139e4",
+     "sha256": "729464e01b1d4e4ccce88434f0868762c3f2f3ece37fb9f6a4076a3e8dfe4524",
      "bytes": 18723
     }
    }
@@ -316,7 +316,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/francis-story/en.json",
-     "sha256": "2e5b8f14e80ab44f76943d1a6387251cdc2a38cb8b629ecc83d0d8d84f6621d1",
+     "sha256": "39fca375ec978870b1be7db06e9c854ec60dcc1a2206b218cbceea456f76b236",
      "bytes": 16828
     }
    }
@@ -334,7 +334,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/anthony-story/en.json",
-     "sha256": "21de3b3dad6b7d4ccbb963dafb84cc4ad89a56b1f9819405364ea2e8973668ed",
+     "sha256": "b60c5ed2f980960b140d1c5df5bbc8977b38ed8ae88fcbcd5f81320bdb429f67",
      "bytes": 17317
     }
    }
@@ -352,7 +352,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/therese-story/en.json",
-     "sha256": "627b5bc9fa0e031958cbb583900cd2f27a1cd01982576e089517c375faee8555",
+     "sha256": "05fc4eb84cdee8f22bea02075f5a943ff0fb53f06114583676a8afe6fe543e21",
      "bytes": 17136
     }
    }
@@ -370,7 +370,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/pio-story/en.json",
-     "sha256": "b5edf6559c3f0a0ed950c02dfa734fee72d669feae9622bd31cbc397de7f27a8",
+     "sha256": "7cb828328e4e61f8939f826db01bc5b2dd6e3dca1fc43c23d7daae67b0537743",
      "bytes": 26766
     }
    }
@@ -388,7 +388,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/jpii-story/en.json",
-     "sha256": "9a98ae6ec1393008d0a3e63dc11eabdc9213502555bdafcfc053685d734dd1e5",
+     "sha256": "b1cdc13117ca0015c7b35b450836fe0eac93e195adbda4a2ffac05a6f98bf1e2",
      "bytes": 19471
     }
    }
@@ -406,7 +406,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/mother-teresa-story/en.json",
-     "sha256": "e3005c7fa3c40b378560802d5e785fa822cedb5bc462db9b5ca034e6e00b172c",
+     "sha256": "131660bec2d484ab148811b3ce14e21392c319972655ebaf0a5ee40ca5d46133",
      "bytes": 19060
     }
    }
@@ -515,7 +515,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/joyful-annunciation/en.json",
-     "sha256": "ecd671bea1388d6549c24919094b1edb2fbf8c6a6daa6fc999f7aa5517f64c8c",
+     "sha256": "42fe9a25f8ac7124b064c2d40cb5fdd347dd2449a1e821acd572052f2ee1c318",
      "bytes": 7923
     },
     "ar": {

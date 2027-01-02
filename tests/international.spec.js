@@ -1,4 +1,4 @@
-const {test, expect} = require('@playwright/test');
+const {test, expect} = require('./helpers/signup-turnstile');
 const AxeBuilder = require('@axe-core/playwright').default;
 const registry = require('../locales/registry.json');
 const repoRoot = require('path').resolve(__dirname, '..');
@@ -201,7 +201,9 @@ test('Arabic prayer mirror keeps authored copy and always offers its English sou
   await page.goto('/ar/prayers');
   await expect(page.locator('h1')).toHaveText(travelHeading('ar','saint-charbel-prayers-master'));
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
-  await expect(page.locator('main > section')).toHaveCount(8);
+  // The eight authored sections, and the door to the angel under the entrance.
+  await expect(page.locator('main > section:not(.way-near)')).toHaveCount(8);
+  await expect(page.locator('main > .hero + .way-near')).toHaveCount(1);
   // The ar Oct-22 devotion-guidance aside reuses card styling; count only
   // the fourteen authored prayer cards inside the prayer grids.
   await expect(page.locator('.prayer-grid .prayer-card')).toHaveCount(14);

@@ -31,12 +31,18 @@ img {
 }
 figure p { font-style:italic; color:#f4d6a7; margin:0 auto 1.5rem }
 .flame { display:block; height:36px; width:26px; margin:-15px auto 0; position:relative; filter:drop-shadow(0 0 9px #ff9327); transform-origin:50% 100% }
-@media (prefers-reduced-motion:no-preference) { .flame { animation:flicker 2.7s ease-in-out infinite alternate } }
+@media (prefers-reduced-motion:no-preference) { .flame { animation:flicker 2.4s ease-in-out 2 alternate } }
 @keyframes flicker { 32% { transform:rotate(-5deg) scaleY(.93) } 70% { transform:rotate(4deg) scaleY(1.05) } }
 h1 { font-size:clamp(2rem,8vw,3rem); line-height:1.15; font-weight:400; margin:.6rem 0; color:#f4d6a7; text-wrap:balance }
 p { margin:.6rem auto; text-wrap:pretty }
 .prayer { font-size:clamp(1.28rem,5.5vw,1.65rem); line-height:1.52; text-wrap:balance }
-.amen { font-size:1.4rem; font-style:italic; color:#f4d6a7 }
+<!--sourced-->img[src$="massabki.webp"] { border-radius:18% 18% 5px 5px / 14% 14% 5px 5px }
+.citation { margin:.7rem auto 1.2rem; font: .9rem/1.55 system-ui; color:#cfbda9 }
+.citation span,footer a { display:block }
+footer a { font:inherit; text-wrap:balance }
+#quiet { margin-bottom:.8rem }
+<!--/sourced--><!--timer-->button { scroll-margin-block:.6rem }
+<!--/timer-->.amen { font-size:1.4rem; font-style:italic; color:#f4d6a7 }
 section {
   margin:1.2rem 0 .85rem; padding:1.15rem 0;
   border-block:1px solid; border-image:linear-gradient(to right,transparent,#aa8150,transparent) 1;
@@ -57,7 +63,7 @@ time { font:1.35rem system-ui; font-variant-numeric:tabular-nums; min-width:4.1e
 .track { flex-basis:70%; height:3px; background:#59432c; overflow:hidden; border-radius:1rem }
 .track span { display:block; height:100%; background:#f4c882; transform-origin:left }
 [dir=rtl] .track span { transform-origin:right }
-[data-key=done] { display:block; margin-top:.7rem; color:#f4d6a7 }
+[data-message=done] { display:block; margin-top:.7rem; color:#f4d6a7 }
 a { color:#f0c994; text-underline-offset:.3rem; display:inline-block; min-height:44px; padding:.65rem .15rem; font-size:1.06rem }
 footer { margin:.6rem auto 0; font: .87rem/1.6 system-ui; color:#cfbda9; max-width:26rem; text-wrap:balance }
 @media (min-width:58rem) {
@@ -90,38 +96,46 @@ footer { margin:.6rem auto 0; font: .87rem/1.6 system-ui; color:#cfbda9; max-wid
 </svg>
 </figure>
 <article>
-<h1 data-key="name">{{name}}</h1>
-<p class="prayer" data-key="prayer">{{prayer}}</p>
-<p class="amen" data-key="amen">{{amen}}</p>
+<h1 data-message="name">{{name}}</h1>
+<p class="prayer" data-message="prayer">{{prayer}}</p>
+<!--original--><p class="amen" data-message="amen">{{amen}}</p><!--/original--><!--sourced--><p class="citation"><span data-message="line">{{line}}</span><span data-message="edition">{{edition}}</span></p>
+<p class="amen" data-message="invocation">{{invocation}}</p>
+<a class="citation" href="{{litanyUrl}}" data-message="litany">{{litany}}</a><!--/sourced-->
 <section aria-labelledby="quiet">
-<h2 id="quiet" data-key="silence">{{silence}}</h2>
-<p class="reflect" data-key="reflection">{{reflection}}</p>
-<div id="choices" hidden>
-<button data-min="1" data-key="minute">{{minute}}</button>
-<button data-min="3" data-key="three">{{three}}</button>
-<button data-min="5" data-key="five">{{five}}</button>
+<h2 id="quiet" data-message="silence">{{silence}}</h2>
+<!--original--><p class="reflect" data-message="reflection">{{reflection}}</p>
+<!--/original--><div id="choices" hidden>
+<button data-min="1" data-message="minute">{{minute}}</button>
+<button data-min="3" data-message="three">{{three}}</button>
+<button data-min="5" data-message="five">{{five}}</button>
 </div>
 <div id="running" hidden>
 <time dir="ltr" role="timer" aria-labelledby="quiet"></time>
-<button data-key="stop">{{stop}}</button>
+<button data-message="stop">{{stop}}</button>
 <div class="track" aria-hidden="true"><span></span></div>
 </div>
-<div role="status"><span hidden data-key="done">{{done}}</span></div>
+<div role="status"><span hidden data-message="done">{{done}}</span></div>
 </section>
-<a href="{{href}}" data-key="novena">{{novena}}</a>
-<footer data-key="source">{{source}}</footer>
+<a href="{{href}}" data-message="novena">{{novena}}</a>
+<!--original--><footer data-message="source">{{source}}</footer><!--/original--><!--sourced--><footer>
+<a href="{{lectionary}}" data-message="source">{{source}}</a>
+</footer><!--/sourced-->
 </article>
 </main>
 <script type="application/json" id="translations">{{messages}}</script>
 <script>
 const find = selector => document.querySelector(selector);
+// A stop pressed anywhere on the site holds here too, also while the flame still plays. It never begins anew.
+const still = () => { try { if (localStorage.getItem('scStill') === '1') find('.flame').style.animation = 'none'; } catch {} };
+still();
+for (const news of ['storage', 'pageshow']) window.addEventListener(news, still);
 const language = find('select');
 const translations = JSON.parse(find('#translations').textContent);
 const portrait = find('img');
 function describePortrait() {
   if (portrait.hidden) return;
   const description = document.createElement('p');
-  description.dataset.key = 'alt';
+  description.dataset.message = 'alt';
   description.textContent = portrait.alt;
   portrait.hidden = true;
   portrait.after(description);
@@ -135,24 +149,77 @@ function translate() {
   document.title = [copy.name,copy.line].join(' · ');
   find('meta[name=description]').content = copy.prayer;
   find('img').alt = copy.alt;
-  find('a').href = copy.href;
+  find('<!--original-->a<!--/original--><!--sourced-->[data-message=novena]<!--/sourced-->').href = copy.href;<!--sourced-->
+  find('[data-message=novena]').hidden = !copy.href;
+  find('[data-message=litany]').href = copy.litanyUrl;<!--/sourced-->
   language.setAttribute('aria-label', copy.language);
-  for (const node of document.querySelectorAll('[data-key]')) node.textContent = copy[node.dataset.key];
+  for (const node of document.querySelectorAll('[data-message]')) node.textContent = copy[node.dataset.message];
 }
 language.addEventListener('change', translate);
 window.addEventListener('pageshow', translate);
-find('header').hidden = false;
-const choices = find('#choices'), running = find('#running'), done = find('[data-key=done]');
+find('header').hidden = <!--original-->false<!--/original--><!--sourced-->language.options.length === 1<!--/sourced-->;
+const choices = find('#choices'), running = find('#running'), done = find('[data-message=done]');
 const stop = running.querySelector('button'), clock = find('time'), bar = find('.track span');
 choices.hidden = false;
+// Ask the browser to keep the screen on. A late grant is given back.
+let refused;
+function hold() {
+  let request, lock;
+  return on => {
+    if (!on) {
+      request = null;
+      if (lock) lock.release().catch(() => {});
+      lock = null;
+    } else if (navigator.wakeLock && !request) try {
+      const pending = request = navigator.wakeLock.request('screen');
+      pending.then(grant => {
+        if (request === pending) lock = grant;
+        else grant.release().catch(() => {});
+      }, () => { if (request === pending) refused = true; });
+    } catch {}
+  };
+}
+// While the prayer is in view, ten minutes at most. Who leaves and returns begins anew.
+const lit = hold();
+let seen, away, over, limit, touched;
+function reading() {
+  if (!seen || away || document.hidden) {
+    clearTimeout(limit);
+    limit = over = touched = refused = false;
+    lit(false);
+  } else if (!over) {
+    lit(true);
+    limit = limit || setTimeout(() => { over = true; lit(false); }, 600000);
+  }
+}
+if (window.IntersectionObserver) {
+  new IntersectionObserver(list => { seen = list[list.length - 1].isIntersecting; reading(); }).observe(find('.prayer'));
+  for (const news of ['pagehide', 'pageshow']) window.addEventListener(news, () => { away = news === 'pagehide'; reading(); });
+  document.addEventListener('visibilitychange', reading);
+  // Some phones want a touch first. It gives one more request, not one for each touch.
+  document.addEventListener('click', () => {
+    if (!refused || touched || over || !limit) return;
+    touched = true;
+    lit(false);
+    lit(true);
+  });
+}
 for (const button of choices.children) button.onclick = () => {
   if (!running.hidden) return;
   const duration = Number(button.dataset.min) * 60;
   const end = Date.now() + duration * 1000;
   choices.hidden = done.hidden = true;
   running.hidden = false;
-  stop.focus({preventScroll:true});
+  <!--oldTimer-->stop.focus({preventScroll:true});<!--/oldTimer--><!--timer-->function focusTimer(control) {
+    control.focus({preventScroll:true});
+    control.scrollIntoView({block:'nearest', inline:'nearest'});
+  }<!--/timer-->
+  const quiet = hold(), rest = () => quiet(false), awake = () => quiet(!document.hidden && Date.now() < end);
   function finish(completed) {
+    rest();
+    document.removeEventListener('visibilitychange', awake);
+    window.removeEventListener('pagehide', rest);
+    window.removeEventListener('pageshow', awake);
     clearInterval(timer);
     document.removeEventListener('visibilitychange', tick);
     window.removeEventListener('pageshow', tick);
@@ -160,7 +227,7 @@ for (const button of choices.children) button.onclick = () => {
     running.hidden = true;
     choices.hidden = false;
     done.hidden = !completed;
-    if (restore) button.focus({preventScroll:true});
+    if (restore) <!--oldTimer-->button.focus({preventScroll:true});<!--/oldTimer--><!--timer-->focusTimer(button);<!--/timer-->
   }
   function tick() {
     const seconds = Math.min(duration, Math.ceil((end - Date.now()) / 1000));
@@ -173,7 +240,12 @@ for (const button of choices.children) button.onclick = () => {
   const timer = setInterval(tick, 500);
   document.addEventListener('visibilitychange', tick);
   window.addEventListener('pageshow', tick);
-  tick();
+  document.addEventListener('visibilitychange', awake);
+  window.addEventListener('pagehide', rest);
+  window.addEventListener('pageshow', awake);
+  tick();<!--timer-->
+  focusTimer(stop);<!--/timer-->
+  awake();
 };
 </script>
 </body>

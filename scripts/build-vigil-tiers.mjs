@@ -11,7 +11,7 @@ const routeOf = f => '/' + f.replace(/(^|\/)index\.html$/, '$1').replace(/\.html
 const html = Object.fromEntries(files.map(f => [routeOf(f), readFileSync(f, 'utf8')]));
 
 // Reviewed lists for English routes. Translations inherit from their English twin.
-const OFF = /^\/(404|account|feedback|feedback-review|submit-testimony|testimony-review|voice-testimony|voice-lab|daily-prayer|daily-prayer-admin|daily-prayer-result|store|shop|shop-mockup|souvenirs|privacy-policy|terms-of-service|accessibility|charbel-film-premiere|stories|help-me-pray)$/;
+const OFF = /^\/(404|sponsors|angel-prayers|account|feedback|feedback-review|submit-testimony|testimony-review|voice-testimony|voice-lab|daily-prayer|daily-prayer-admin|daily-prayer-result|store|shop|shop-mockup|souvenirs|privacy-policy|terms-of-service|accessibility|charbel-film-premiere|stories|help-me-pray)$/;
 const QUIET = /prayer|novena|litany|chaplet|rosary|terco|^\/mysteries\/|^\/mystery-meditation$|^\/22nd-of-the-month$|^\/en\/(prayers|novena|rosary)$/;
 const LANG = /^\/(ar|fr|es|pt|it|de|pl|ru|hi|th|zh-Hans)\//;
 
@@ -28,13 +28,19 @@ const alternate = route => {
 };
 const ruled = route => OFF.test(route) ? 'off' : QUIET.test(route) ? 'quiet' : 'ambient';
 
+// The shared header reached these guides after the visual tiers were reviewed.
+// Keep their existing plain opening when regenerating the list.
+const PLAIN_GUIDES = new Set([
+  '/ar/rosary-guide', '/de/rosenkranz', '/en/annaya', '/en/biography', '/en/novena', '/en/rosary',
+  '/es/fiesta', '/es/rosario', '/fr/chapelet', '/it/rosario', '/pl/rozaniec', '/pt/festa', '/pt/rosario'
+]);
 const tiers = {};
 const problems = [];
 for (const route of Object.keys(html).sort()) {
   const page = html[route];
   const body = page.match(/<body[^>]*>/)?.[0] ?? '';
   const robots = page.match(/<meta\b[^>]*name="robots"[^>]*>/)?.[0] ?? '';
-  if (!/\bnav\.js/.test(page) || /is-story-page|is-story-shelf|testimony-admin-page|store-page/.test(body) || /noindex/.test(robots)) { tiers[route] = 'off'; continue; }
+  if (PLAIN_GUIDES.has(route) || !/\bnav\.js/.test(page) || /is-story-page|is-story-shelf|testimony-admin-page|store-page/.test(body) || /noindex/.test(robots)) { tiers[route] = 'off'; continue; }
   if (/\bhome-hero-v2\b/.test(page)) { tiers[route] = 'full'; continue; }
   const en = LANG.test(route) ? (twin[route] ?? alternate(route)) : route;
   if (!en) { tiers[route] = 'off'; problems.push(route); continue; }

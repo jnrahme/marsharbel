@@ -15,6 +15,7 @@ translation. config/locale-mirror-policy.json therefore counts these pages as mi
 from html import escape
 import json
 import re
+import unicodedata
 from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 from i18n.catalog import read_json
@@ -28,6 +29,7 @@ from i18n.encyclopedia_nav import (
 from i18n.guide_nav import mark_current
 from i18n.launch_availability import apply_launch_availability
 from i18n.metadata import og_locales
+from i18n import thai_lines
 
 FAMILY = 'stories-master'
 SETS = ('joyful', 'luminous', 'sorrowful', 'glorious')  # The Rosary books, five to a set, as the Rosary guide names them.
@@ -55,8 +57,19 @@ def cluster(registry):
     return rows
 
 
+def binding(bindings, slug):
+    """What a book is bound in. Without its cloth or its gold it would stand on the shelf without a cover: the build stops."""
+    bound = bindings.get(slug) or {}
+    needed = ('cloth', 'gold', 'binding') + (('spine',) if bound.get('binding') == 'half' else ())
+    missing = [key for key in needed if not bound.get(key)]
+    if missing:
+        raise ValueError(f'content/covers.json: {slug} needs {", ".join(missing)}')
+    return bound
+
+
 def translated_books(root, registry, lang):
     cfg = registry['pageMirrors']
+    bindings = read_json(root / 'content/covers.json')['covers']
     books = []
     for shelf in read_json(root / 'content/shelves.json')['shelves']:
         for book_id in shelf['books']:
@@ -78,6 +91,7 @@ def translated_books(root, registry, lang):
                 'slug': slug,
                 'route': family_cfg['routes'][lang],
                 'cover': cover,
+                'binding': binding(bindings, slug),
                 'section': slug.split('-')[0] if slug.split('-')[0] in SETS else SAINTS,
             })
     return books
@@ -150,14 +164,58 @@ def _relabel_shelf_nav(text, twin, heading):
     return text[:header.start()] + mark_current(block, twin) + text[header.end():]
 
 
-def _card_html(book, title, summary, listen, rtl, first):
+def cover_title(title):
+    """The cover bears the name alone; what follows a colon stands under the book."""
+    return re.split(r'\s*[:\uff1a]', title)[0]
+
+
+def cover_words(root, title, lang):
+    """The parts of a cover title that no line may cut: words, Chinese signs, and in Thai, which has no spaces between its
+    words, the names of thai_lines.py and whatever stands between two of them."""
+    if lang == 'zh-Hans':
+        return list(title)
+    if lang == 'th':
+        return [part for part in thai_lines.words(root)[0].sub(lambda name: f'\n{name[0]}\n', title).split('\n') if part]
+    return title.split()
+
+
+def cover_type(words, ratio, lang):
+    """The largest letters, as a part of the cover's width, that hold the longest word and leave the painting its room
+    (scripts/books/shelf.mjs reckons the same way for the English shelf), and the lines that the words fill in them."""
+    high = 1.35 if lang in ('ar', 'th', 'hi') else 1.02
+    gap, wide = {'zh-Hans': (0, 1.0), 'th': (0, .62)}.get(lang, (1, .47))
+    # Thai signs above and below a letter take no room.
+    long = [sum(unicodedata.category(sign) == 'Lo' for sign in word) if lang == 'th' else len(word) for word in words]
+    most = 3 if lang == 'th' else 5
+    free = 1.163 - min(.84, .76 / ratio)
+    for step in range(8):
+        size = .12 - .005 * step
+        room, lines, line = (.835 - .8 * size) / (wide * size), [[]], -gap
+        for word, letters in zip(words, long):
+            if line + gap + letters > room:
+                lines.append([word])
+                line = letters
+            else:
+                lines[-1].append(word)
+                line += gap + letters
+        if max(long) * 1.07 <= room and len(lines) <= most and len(lines) * high * size + .25 * size <= free:
+            return f'{size:.3f}'.rstrip('0'), lines
+    return '.08', lines
+
+
+def _card_html(book, title, summary, listen, rtl, first, lang, root):
     """The heading names the book. The picture stays silent and the link says its name only to those who listen."""
-    cover = book['cover']
+    cover, bound = book['cover'], book['binding']
     arrow = ARROW[rtl]
     src = '/' + cover['path'].lstrip('/')
+    name, ratio = cover_title(title), cover['width'] / cover['height']
+    size, lines = cover_type(cover_words(root, name, lang), ratio, lang)
+    if lang == 'th':  # The gold title is drawn by the stylesheet, where no element can keep a name whole: its lines are set here.
+        name = '\n'.join(filter(None, (''.join(line).strip() for line in lines)))
+    look = f"--r:{round(ratio, 3):g};--type:{size};--cloth:{bound['cloth']};--gold:{bound['gold']}" + (f";--spine:{bound['spine']}" if 'spine' in bound else '') + (f";--arch:50% 50% 1px 1px/{bound['arch']}% {bound['arch']}% 1px 1px" if 'arch' in bound else '')
     return (
-        '<article class="promo-card reveal">\n'
-        '<picture><img src="' + escape(src, quote=True) + '" width="' + str(cover['width'])
+        f'<article class="promo-card reveal" data-binding="{bound["binding"]}"{" data-living" if bound.get("living") else ""} style="{look}">\n'
+        '<picture data-title="' + escape(name, quote=True) + '"><img src="' + escape(src, quote=True) + '" width="' + str(cover['width'])
         + '" height="' + str(cover['height']) + '" alt=""' + (' fetchpriority="high"' if first else ' loading="lazy"')
         + ' decoding="async" /></picture>\n'
         '<div class="promo-body"><h4>' + escape(title) + '</h4>\n'
@@ -169,12 +227,28 @@ def _card_html(book, title, summary, listen, rtl, first):
     )
 
 
-def _section_html(name, heading, cards):
+def _piece_html(root, pieces, shelf):
+    """What stands on top of a case: its still picture. /shelf-pieces.js puts the living one in its place."""
+    name = pieces.get(shelf)
+    if not name:
+        raise ValueError(f'content/covers.json: "pieces" needs what stands on the shelf "{shelf}"')
+    picture = f'/media/shelf/pieces/{name}'
+    for end in ('.bin', '.webp', '-n.webp', '-720.webp', '-1080.webp'):
+        if not (root / (picture[1:] + end)).is_file():
+            raise ValueError(f'{shelf}: {picture}{end} is missing')
+    return (
+        f'<div class="shelf-piece" data-piece="{name}" aria-hidden="true"><img src="{picture}-720.webp" srcset="{picture}-720.webp 720w, {picture}-1080.webp 1080w" '
+        'sizes="(max-width: 62.5em) 360px, 440px" width="720" height="450" alt="" loading="lazy" decoding="async" /></div>\n'
+    )
+
+
+def _section_html(name, heading, cards, piece=''):
     kind = 'shelf-section shelf-set' if name in SETS else 'shelf-section'
     title, dash, days = heading.partition(' \u2014 ')  # "Joyful Mysteries - Monday and Saturday": the days get a line of their own.
     days = f'<span class="shelf-days"><span class="shelf-said">{dash}</span>{escape(days)}</span>' if days else ''
     return (
         f'<section class="{kind}" id="shelf-{name}">\n'
+        + piece +
         f'<div class="shelf-head"><h3>{escape(title)}{days}</h3></div>\n'
         '<div class="grid-2 promo-grid">\n' + '\n'.join(cards) + '\n</div>\n</section>'
     )
@@ -183,7 +257,7 @@ def _section_html(name, heading, cards):
 def _description(lead, titles):
     """Names as many books as a search engine shows. A Rosary title says its place after a colon; the name is enough.
     A dot between the names needs no comma, colon or full stop, which differ from script to script."""
-    names = [re.split(r'\s*[:\uff1a]', title)[0] for title in titles]
+    names = [cover_title(title) for title in titles]
     text = lead + ' \u00b7 ' + names[0]
     for name in names[1:]:
         if len(text) + len(name) + 3 > DESCRIPTION_LENGTH:
@@ -217,12 +291,14 @@ def render_locale(root, registry, lang, rendered=None):
         if lang == 'fr':
             title, summary = _set_french(title), _set_french(summary)
         titles.append(title)
-        cards.setdefault(book['section'], []).append(_card_html(book, title, summary, reader['listen'], rtl, first=len(titles) == 1))
+        cards.setdefault(book['section'], []).append(_card_html(book, title, summary, reader['listen'], rtl, first=len(titles) == 1, lang=lang, root=root))
     headings = {SAINTS: home['home.header.saints']}
     if set(cards) - {SAINTS}:
         rosary = read_json(root / f'locales/{lang}/pages.json')['rosary']['sections']
         headings.update({name: rosary[name]['title'] for name in SETS})
-    sections = [_section_html(name, headings[name], cards[name]) for name in (*SETS, SAINTS) if name in cards]
+    pieces = read_json(root / 'content/covers.json')['pieces']
+    # The cranes land on the first case. Nothing else stands there.
+    sections = [_section_html(name, headings[name], cards[name], _piece_html(root, pieces, name) if at else '') for at, name in enumerate(name for name in (*SETS, SAINTS) if name in cards)]
     title = heading + ' | ' + brand
     description = _description(f'{heading} \u00b7 {families}', titles)
     canonical = site + route
@@ -278,6 +354,7 @@ def render_locale(root, registry, lang, rendered=None):
         + '<link href="/styles.css?v=20260922-1" rel="stylesheet"/>\n'
         + '<link href="/storybook-joy.css" rel="stylesheet"/>\n'
         + '<link href="/stories-shelf.css" rel="stylesheet"/>\n'
+        + '<link href="/shelf-pieces.css" rel="stylesheet"/>\n'
         + '<!-- hreflang:begin -->\n' + alternates + '\n<!-- hreflang:end -->\n'
         + og_tags + '\n'
         + (runtime.group(0) + '\n' if runtime else '')

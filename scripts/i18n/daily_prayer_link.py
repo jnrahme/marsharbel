@@ -34,6 +34,8 @@ def strip_miracles_hub(path, data):
     return text.encode() if binary else text
 
 def strip(path, data):
+    from i18n.inline_signup import strip as _signup_strip  # first: the older strips match their own landmarks
+    data = _signup_strip(path, data)
     from i18n.christmas_saint_return import strip as _christmas_saint_strip
     from i18n.page_pictures import take  # Every gate comes through here: the picture that a page got after its seal comes off first.
     data = take(data)
@@ -41,6 +43,8 @@ def strip(path, data):
     data = _film_card(path, data)
     binary = isinstance(data, bytes)
     data = _christmas_saint_strip(path, data if binary else data.encode())
+    from i18n.archive_links import restore
+    data = restore(path, data)
     if not binary:
         data = data.decode()
     data = strip_miracles_hub(path, data)

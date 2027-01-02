@@ -23,11 +23,11 @@ import re
 
 from bs4 import BeautifulSoup
 
-from i18n import last_change
+from i18n import last_change, ways
 
 PATH = 'index.html'
 PLANS = Path(__file__).with_name('home_plans')
-FILES = ('scripts/i18n/home_order.py', 'scripts/i18n/last_change.py', 'scripts/i18n/film_card_recheck.py', *(f'scripts/i18n/home_plans/{name}.txt' for name in ('before', 'order', 'left')))
+FILES = ('scripts/i18n/home_order.py', 'scripts/i18n/last_change.py', 'scripts/i18n/ways.py', 'scripts/i18n/film_card_recheck.py', *(f'scripts/i18n/home_plans/{name}.txt' for name in ('before', 'order', 'left')))
 MARK = 'id="why-people-pray"'  # An address that only today's order has.
 NAME = re.compile(r'\[\[([a-z0-9-]+)\]\]')
 LEFT = re.compile(r'\[\[([a-z0-9-]+)\]\]\n(.*?)\n\[\[/\]\]\n', re.S)
@@ -60,8 +60,8 @@ SEEN_AT_ONCE = ' and ((scripting:none) or (prefers-reduced-motion:reduce) or (fo
 HERO = re.compile(r'media="\((?:max-width:700|min-width:701)px\)(?=")')
 FACE = {'face-alt': 'home.start-here-who-was-saint.face-alt', 'face-caption': 'home.start-here-who-was-saint.face-caption'}
 # nav.js asks for the scenes. Asked for in advance, they stand in the first picture, and after a reload the reader sees his place and no other. The old page had no such lines.
-SCENES = '''  <link rel="preload" href="/vigil.js?v=1" as="script" fetchpriority="low" />
-  <link rel="preload" href="/vigil.css?v=1" as="style" fetchpriority="low" />
+SCENES = '''  <link rel="preload" href="/vigil.js?v=3" as="script" fetchpriority="low" />
+  <link rel="preload" href="/vigil.css?v=2" as="style" fetchpriority="low" />
 '''
 STYLES = re.compile(r'<link [^<]*monthly-prayer\.css[^<]*>\n')
 
@@ -173,7 +173,12 @@ def restore(path, raw):
         '        <script src="/letter-draft.js"' + storage_attribute() + ' defer></script>\n', '', 1)
     page = fill(plan('before'), {**left(), **pieces, 'news-older': desk_order(pieces), 'prepare-text': pieces['prepare-text'].replace(*NOVENA),
                                  **{name: pieces[name].replace(*spellings) for name, spellings in VILLAGE.items()}})
-    page = page.replace(SCENES, '')
+    # Keep the exact pairs used by historical English inputs. Leave duplicates and unknown URLs alone.
+    older = SCENES.replace('vigil.css?v=2', 'vigil.css?v=1')
+    for tag in (SCENES, older.replace('vigil.js?v=3', 'vigil.js?v=2'), older.replace('vigil.js?v=3', 'vigil.js?v=1')):
+        if tag in page:
+            page = page.replace(tag, '', 1)
+            break
     return page.encode() if binary else page
 
 
@@ -272,6 +277,8 @@ def arrange(raw, soup, copy, lang="en", root=PLANS.parents[2]):
     pieces['sponsor-logo'] = escape(sponsor['logoAlt'])
     pieces['sponsor-route'] = read_json(root / 'locales/registry.json')['sponsorRoutes'][lang]
     pieces['last-change'] = last_change.sentence(copy)
+    names = ways.words(root, lang)  # The two doors under the opening have the names that both places have everywhere.
+    pieces.update({f'ways-{piece}': escape(names[piece], quote=False) for piece in ('prayer', 'library', 'angels')})
     pieces['top'] = HERO.sub(lambda m: m[0] + SEEN_AT_ONCE, pieces['top'])
     page = BeautifulSoup(fill(rendered_plan('order'), pieces), 'html.parser')
     page.select_one('#home-letter-form')['autocomplete'] = 'off'

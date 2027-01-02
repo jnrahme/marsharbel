@@ -57,6 +57,8 @@ The push hook executes each Python test file directly. Keep the guarded `unittes
 
 When running the full QA suite and the pre-push hook on the same commit, run them in separate clean worktrees or one after the other. The citation check deliberately changes a tracked history file for one test before restoring it. A concurrent reader can fail on those temporary bytes.
 
+Never run the tests with `GIT_DIR` or `GIT_WORK_TREE` set, or in a copy whose git folder uses the shared store. Some tests make a repository and name its author; in such a copy they write both into the `.git/config` of every checkout. `scripts/qa/run_test_files.sh` takes these variables away.
+
 For a sealed English page, check the original fingerprint through the same restoration steps as the production reader. Test the exact permitted change independently and reject altered or duplicate tags. Keep the reviewed fingerprint intact.
 
 ## Embedded-player focus and header menus
@@ -76,6 +78,21 @@ No passwords, tokens, keys, or credentials in the repo - ever. The repo is publi
 - Journalist-quality pages: images, videos, links, references.
 - Original content only - nothing copied from competitors, no thin or AI-looking pages.
 - Translations mirror the English page exactly; only the text changes.
+- **Every prayer and every Bible verse comes from a Catholic or Maronite source, and the page names it** (Joey, 2026-12-31: "this is 100% crucial"). A prayer: a Maronite source first, then another Catholic one, then our best judgment, and a prayer of our own says so. A verse stands only as a Catholic Bible of that language prints it, never in our own translation. The Bible of each language, and the prints that only look Catholic, stand in [`docs/catholic-sources.md`](docs/catholic-sources.md). Compare the words with the page of the book, not with its label.
+
+## Living scenes (Joey, 2026-12-29)
+
+Joey wants every prayer page and nearly every other page beautifully animated, and the pictures real enough to be photographs. This replaces the older line that prayer pages stand still and that no generated picture stands on a page: scenes *behind* the words may be generated, documentary pictures *in* the pages may not.
+
+- The contract is `docs/specs/vigil-visual-revamp.md`, Parts 6 and 7: which page opens with what is decided by the stylesheet (`--room`, `--sky`), the script only adds light.
+- A scene must read the saved motion preference before its first frame. Check a page where navigation loads before translation with the translation script delayed.
+- Saint Charbel was a real man: he is always painted, never shown in a picture that could pass for a photograph. Unknown monks are seen from behind. The page says that the mountain of caves is a scene of a personal dream. Generated scenes are listed in `docs/seo/photo-rights-registry.md`.
+- The opening is complete before the first paint, without scripts, without a graphics card, with Save-Data and with less motion. When the scene comes, no word moves. A prayer page has its still picture from the start, and the server names it early (`.htaccess`). The skies start with their colors only: a photograph as large as the window becomes the largest paint of every page and is waited for by everybody, also by Google's test, which has no graphics card.
+- Where the stylesheet and a script place the same picture (the lamp in the first window of a laptop), both reckon the same way. Change both, and compare the still and the living picture side by side.
+- After the code is right, let somebody who has not built it look at pictures of every size (Gemini through Antigravity). Four reviews of the code had not said that the glass cut across the one who prays and that the lamp stood below the first window.
+- Words stand on their own dark or light ground that belongs to them, above the moving picture. Measure every letter with `tests/helpers/letters.js`, in letters of 100 and 200 percent, while the scene moves.
+- One `stop()` ends a scene and gives everything back: lost card, forced colors, Save-Data. Frames only while the scene is in view, the tab is shown and the menu is closed.
+- Look at every scene in Chromium on a real card, in Firefox and in WebKit. All three have drawn something else than the others.
 
 ## Fact-checking
 
@@ -91,7 +108,9 @@ Re-derive factual claims from primary sources before shipping (Holy See, whc.une
 
 ## Storybook visual and navigation standard (Joey, 2026-09-27)
 
-The `/stories` shelf and every storybook reader should be easy for a child to navigate and feel warm and happy to look at. Keep large illustrated shelf cards, clear whole-card click targets, a direct return route to the shelf, visible next/previous controls and generous readable story text. Use the shared `storybook-joy.css` on each new book, with `is-story-page` on its body. Keep one shared player; do not add a parallel control. After changes, inspect desktop and phone pixels and exercise card, page-turn and return interactions.
+The `/stories` shelf and every storybook reader should be easy for a child to navigate and feel warm and happy to look at. Keep large illustrated shelf cards, clear whole-card click targets, a direct return route to the shelf, visible next/previous controls and generous readable story text. Use the shared `storybook-joy.css` on each new book, with `is-story-page` on its body. Keep one shared player; do not add a parallel control. After changes, inspect desktop and phone pixels and exercise card, page-turn and return interactions. Keep each painting whole inside its frame and let the original shelf link navigate immediately, including during a cover turn.
+
+Since 2026-12-30 the shelf is a wooden case with real books. `content/covers.json` holds the binding of each book (colour of the cloth, of the gold, material); the shelf and the reader show the same cover, three to four, and the build stops when a book has none. The books come right after the title; words for grown-ups stand below the first shelf or later. A book opens with the scroll, in both directions, and under a finger that rests; a finger that scrolls opens nothing. Nothing on the shelf runs by a clock except the birds, once, and what stands on the wooden tops: a cedar with an oil lamp, a fishing boat, an inkwell, a rose in a glass (`shelf-pieces.js`, models in `media/shelf/pieces/`, which piece stands where in `content/covers.json`). Each of them does its one small thing once when it first comes to the middle of the window, and again under every finger; afterwards only a lit flame goes on, while it is in view. They have no words, no links and no place in the order of the keyboard. Without a graphics card, and wherever nothing may move, their still pictures stand there; those are taken from the same script (never drawn by hand), so the change from one to the other is not seen. A changed model gets new names for all of its files: browsers and the delivery network keep them for days, and an old picture of its colours on a new model looks broken.
 
 ## Localization and mirrors
 
@@ -198,9 +217,25 @@ or product HTML: it holds a private address. Link to it instead.
 - At checkout, wait for any catalog request already in progress, then start a new one. Confirm the product is on sale and the selected variant is available. Match its ID, SKU, options, currency and price in the catalog, the saved tote and a new Shopify cart read. Stop on disagreement or a failed read. Keep the tote available for correction and retry.
 - The tote belongs to the visitor (`store-tote.js`, which knows neither the page nor the shop). Every single piece lies in his browser by itself (`storePiece:…`), exactly as he saw it when he chose or confirmed it, and only two things change those facts: choosing a piece and the button "I've checked my tote". Whatever the shop says otherwise is shown and locks the checkout. Never keep one number or one list for the whole tote: two windows would write over each other. Never read a cart back from the shop, never keep one, never change one: every press asks for a new cart of just these lines (`cartCreate`) and compares it line by line. Each checkout is noted by itself with its pieces (`storeOrder:…`); when it is paid, just those pieces go and never come back, and the last question before leaving is whether one of them was paid meanwhile. `storeTote` is only a copy, written from what is stored and never read as the tote. Only a plain `null` from the shop means that a cart is gone, and only the cart's own number that it is still there; any other answer changes nothing and sells nothing. A checkout is opened only at the new cart's own address (`<shop>/cart/c/<number of the cart>`, checked with the real shop on 2026-12-29). Closing the tote agrees to nothing either. What the shop once said otherwise about a piece (sold out, another price, other options) asks until he has looked, in every window and also when it is as before again. So do the pieces of a checkout that is more than a week old without an answer, and an Undo whose checkout was forgotten meanwhile: nobody knows any more whether they were paid.
 - Until March 2027 a visitor may still have the store open as it was before 2026-12-29 (one list, one cart). `store-tote.js` speaks its language: `storeTote`, `cartId`, `storeToteWaits`, `storeCheckout`. What he adds there comes in and asks, what he pays there is taken out here, and what he pays here is not sold there. What asks here stands in `storeTote` with a `!` before its number: the old window shows it, the menu of every page counts it, and the shop refuses it (checked with the real shop on 2026-12-29) until he has looked here and the shop has said the same once more (`held`): his look in one window may have been at an old price. `tests/fixtures/store-before-2026-12-29.js` is that script as it was served; the tests open it beside the new one. When it goes, `meet`, those three keys, the fixture and its tests go together. `tests/store-tote.spec.js` holds the safeguards and `tests/helpers/tote-world.js` plays stories by chance; after a change let some thousand of them run, and take a safeguard out once before you trust its test.
+- Edit the tote logic in `scripts/store-tote.src.js`, then run `npm run build:store-tote`. Keep the browser file within the existing 5.25 KiB gzip limit and give both store scripts the same new version on all three pages. Run `npm run test:hidden-store` and the store browser tests. Exercise checkout in an older tab with a newer choice still in the other tab. Deliver storage changes together, separately and after a page opens between writes. Check the remaining quantity and whether checkout still asks for review. When browser storage fills during checkout, open the published and new scripts in both orders. Verify that shared changes stop, both tabs keep the warning and the visitor can confirm the pieces once space returns. When retrying a local change, check that another tab has not removed or changed the piece before the storage event arrives.
+- After changing how the cart script is built, run `node --test scripts/tests/legal_pages.test.mjs`. Verify the download matches its source and the privacy check can account for every storage name in both files. Check exact names in storage helper calls before minification.
+- Check the cart size with the zlib version used by CI as well as the local one. Identical JavaScript can compress to different sizes even on the same Node release.
+- After a checkout handoff, clear site data in the same document and start another order. A local clear sends no storage event to the tab that cleared it. Verify that new choices stay ready across repeated reads. Separately test partial removal of an unpaid order’s keys while the order record remains.
+- Keep the Dec 29 and Dec 30 cart fixtures while older tabs can still share a tote. Test payment and a later removal in both tab orders, including the three-second boundary. Identify the checkout by its saved pieces. Elapsed time cannot establish that a removal belongs to it.
+- Test a new choice of the same size while an earlier checkout awaits confirmation. The old tab’s quantity buttons keep the original row stamp. Preserve new increments, require review and make sure Undo alone cannot resell a paid piece.
+- When an older tab can restore a paid quantity over a new choice, keep the increase unavailable to that tab until the shopper reviews the cart and the store confirms the price. Exercise Undo with the same size at both its original position and an earlier position in the list.
+- Repeat the older-tab Undo test after payment settles and after a quantity decrease. Review must cover a restored hidden piece as well as a new one. A numeric stamp records the original row position, even if another tab moves the size earlier in the list.
 - One cart: the tote at the end of the site's line on every page (`nav.js`, between `menu:start` and `menu:end`). It reads `storeTote` from this browser and leads to `/store#bag`. `store.js` tells it every change with the event `store-tote`. In the store that line stays in the window, and the names of the rooms leave on the way down. Never add a second cart that takes turns with the first.
 - Keep the clothing studies in `#clothing` and `#kids` separate from the live apparel rail and the cart. Use the exact garment, design and side for each view. Match front, model and back to the same Printful product. A jogger’s printed color can differ from its unprinted base. Match the two leg panels and stitch color before using its photos. The baby and toddler collection uses the five family designs and two printed medals. Keep It Is Finished adult-only.
 - Color and size belong to one variant. If that combination is missing, unavailable or has no matching picture, keep the visitor’s choice visible. Never substitute a neighboring color, size or photo. Each sellable variant must have a unique, nonblank SKU. Preserve it when restoring the tote and compare it with the latest cart and the catalog before checkout. Read the cart again, clear zero-quantity lines, and require review when the items, availability, currency or total change. Check the color in the hosted checkout as well as on the site. Never place a test order.
+
+### One page for each piece of the rooms
+
+- `/store/<Shopify handle>` is made by `scripts/lib/store-products.mjs` from `src/pages/store-product.tpl` and the `.line` entries of `src/pages/store.html`. Never edit `store/*.html` by hand. A piece without our own words and two pictures gets no page. Every page also needs its line in `sitemap.xml`.
+- The page is complete without scripts. `store-product.js` adds price, sizes, stock and the Product data for search engines, all from one answer of the shop, so they always agree. If the shop does not answer there is no Product data.
+- These pages have no cart of their own: the button leads to `/store#<handle>`. Endpoint, version and public token must equal those in `store.js`; `test_hidden_store.py` compares them.
+- In the store a plain press opens the piece in place. The link itself leads to the page, so search engines and new tabs find it.
+- Do not give these pages the class `store-page`: `nav.js` would then point the tote at a dialog that is not there.
 
 ## Personal links and offline storage
 
@@ -259,3 +294,29 @@ Check whether a feature is enabled before describing when a third-party check st
 When approved wording moves between a heading and its introduction, update the browser checks for both. Verify the words are present before measuring line breaks and separation from the photograph.
 
 When extending a command in `scripts/qa/run_full_qa.sh`, update the corresponding command in `scripts/qa/shard-manifest.tsv` and run `python3 scripts/qa/test_shard_manifest.py`. Keep measured weights and assignments intact for a command-only update.
+
+## Prayer library mountain
+
+Give each complete prayer card and each novena day its own Amen. The litany and chaplet each have one ending. Test a real cached Back after a small scroll, both with and without an Amen, and a second tab finishing a prayer while someone reads lower down. Opening the library alone must keep the ring empty.
+
+Test a stylesheet that takes effect after the load event. Keep the full blessing while assets continue arriving. Verify the still portrait and verse after eight seconds without progress while the ring is in view. Hold a finger down as the verse appears and check that release preserves the announcement's position, the verse and the replay control.
+
+Keep all twelve cave links, their painted doorways and the text of the verse usable without WebGL or script. The painted figure waits for a completed prayer. Count keyboard stops at each layout and tap the projected doorways on both sides of a rotation, including Firefox. Test a cave press interrupted by a lost context, a preference change and an offscreen pause. Check both sides of the picture breakpoint with a late response and with a failed one.
+
+Check the position of every name between pointer down and release, then verify the destination. Double the type after load with reduced motion. Repeat a return from Amen with the mountain stylesheet, detailed photograph and rim each missing in turn. The twelve links must remain reachable and the finished prayer must still reveal the painted figure.
+
+Turn the device with a missing photograph or rim both during the blessing and after it ends. Check the well across local midnight with drawing suspended and with a replacement image still pending. The invitation must never share the screen with yesterday's painted figure. Hold back Share without the mountain stylesheet and verify that a press still opens the intended prayer at both text sizes.
+
+At 320 px with doubled letters, check the first layout and then scroll down and back up. The floating menu must settle without resize errors, including when the Novena button has room only for the flame.
+
+## Gallery files and navigation
+
+On the gallery, check each filename in Image Sources against the full-size link in the same position. A smaller thumbnail may use its own file. Keep source links and permissions separate from filename changes.
+
+Test shared gallery links with a fresh document on Back, a reload and Forward. On close, verify keyboard focus and visibility of the original card. At 200% text on a narrow screen, check the photograph, every control and keyboard access to the end of a long caption in both directions of text.
+
+Record permission for specific gallery copies against the files actually displayed, including any separate thumbnails. Recheck the permission record when a copy changes.
+
+For nested dialogs, test Tab, arrows and Escape with the site search open above the original dialog. Only the active dialog handles keys. Check Back and Forward while both are open.
+
+Keep gallery photo IDs available even when the page has no translated sharing controls. Check a press and release on another photo immediately after following a shared link in each language.

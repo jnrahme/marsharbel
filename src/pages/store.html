@@ -20,8 +20,8 @@
   {{> head-font-preloads}}
   <link rel="stylesheet" href="./styles.css?v=20260922-1" />
   <link rel="stylesheet" href="./store-rail.css?v=4" />
-  <link rel="stylesheet" href="./store.css?v=20261229-3" />
-  <link rel="stylesheet" href="./store-collection.css" />
+  <link rel="stylesheet" href="./store.css?v=20261230-2" />
+  <link rel="stylesheet" href="./store-collection.css?v=20261230-3" />
   <link rel="stylesheet" href="./store-candles.css" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/store" />
@@ -68,22 +68,22 @@
         <p class="room-line">{{copy store morning.line}}</p>
         <ul class="lines">
           <li class="line" data-handle="saint-charbel-prayer-mug" data-kind="mug-white">
-            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/saint-charbel-prayer-mug" rel="nofollow noopener"><span class="line-name">{{copy store piece.saint-charbel-prayer-mug.name}}</span> <span class="line-about">{{copy store piece.saint-charbel-prayer-mug.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <a class="line-look" href="/store/saint-charbel-prayer-mug"><span class="line-name">{{copy store piece.saint-charbel-prayer-mug.name}}</span> <span class="line-about">{{copy store piece.saint-charbel-prayer-mug.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
             <span class="line-price"></span>
             <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
           </li>
           <li class="line" data-handle="saint-charbel-organic-tote-bag" data-kind="tote">
-            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/saint-charbel-organic-tote-bag" rel="nofollow noopener"><span class="line-name">{{copy store piece.saint-charbel-organic-tote-bag.name}}</span> <span class="line-about">{{copy store piece.saint-charbel-organic-tote-bag.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <a class="line-look" href="/store/saint-charbel-organic-tote-bag"><span class="line-name">{{copy store piece.saint-charbel-organic-tote-bag.name}}</span> <span class="line-about">{{copy store piece.saint-charbel-organic-tote-bag.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
             <span class="line-price"></span>
             <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
           </li>
           <li class="line" data-handle="saint-charbel-winter-chapel-mug" data-kind="mug-white">
-            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/saint-charbel-winter-chapel-mug" rel="nofollow noopener"><span class="line-name">{{copy store piece.saint-charbel-winter-chapel-mug.name}}</span> <span class="line-about">{{copy store piece.saint-charbel-winter-chapel-mug.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <a class="line-look" href="/store/saint-charbel-winter-chapel-mug"><span class="line-name">{{copy store piece.saint-charbel-winter-chapel-mug.name}}</span> <span class="line-about">{{copy store piece.saint-charbel-winter-chapel-mug.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
             <span class="line-price"></span>
             <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
           </li>
           <li class="line" data-handle="saint-charbel-classic-t-shirt-coming-soon" data-kind="shirt">
-            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/saint-charbel-classic-t-shirt-coming-soon" rel="nofollow noopener"><span class="line-name">{{copy store piece.saint-charbel-classic-t-shirt-coming-soon.name}}</span> <span class="line-about">{{copy store piece.saint-charbel-classic-t-shirt-coming-soon.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/saint-charbel-classic-t-shirt-coming-soon?utm_source=marsharbel&amp;utm_medium=referral&amp;utm_campaign=store&amp;utm_content=saint-charbel-classic-t-shirt-coming-soon" rel="nofollow noopener"><span class="line-name">{{copy store piece.saint-charbel-classic-t-shirt-coming-soon.name}}</span> <span class="line-about">{{copy store piece.saint-charbel-classic-t-shirt-coming-soon.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
             <span class="line-price"></span>
             <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
           </li>
@@ -139,16 +139,27 @@
       </template>
     </section>
 
-    <template id="garment-facts">
+    <template id="garment-facts" data-choose="{{copy store clothing.choose}}" data-add="{{copy store clothing.add}}"
+      data-from="{{copy store clothing.from}}" data-sizes="{{copy store clothing.sizes}}" data-out="{{copy store list.out}}" data-soon="{{copy store clothing.soon}}">
       <ul id="facts-917"><li>{{copy store facts.apparel.917.cloth}}</li><li>{{copy store facts.apparel.917.fit}}</li></ul>
       <ul id="facts-892"><li>{{copy store facts.apparel.892.cloth}}</li><li>{{copy store facts.apparel.892.fit}}</li></ul>
+      <ul id="facts-1783"><li>{{copy store facts.apparel.1783.cloth}}</li><li>{{copy store facts.apparel.1783.fit}}</li></ul>
+      <ul id="facts-145"><li>{{copy store facts.apparel.145.cloth}}</li><li>{{copy store facts.apparel.145.fit}}</li></ul>
+      <ul id="facts-823"><li>{{copy store facts.apparel.823.cloth}}</li><li>{{copy store facts.apparel.823.fit}}</li></ul>
+      <ul id="facts-400"><li>{{copy store facts.apparel.400.cloth}}</li><li>{{copy store facts.apparel.400.fit}}</li></ul>
+      <ul id="facts-252"><li>{{copy store facts.apparel.252.cloth}}</li><li>{{copy store facts.apparel.252.fit}}</li></ul>
+      <ul id="facts-308"><li>{{copy store facts.apparel.308.cloth}}</li><li>{{copy store facts.apparel.308.fit}}</li></ul>
+      <ul id="facts-308-heather"><li>{{copy store facts.apparel.heather.cloth}}</li><li>{{copy store facts.apparel.308.fit}}</li></ul>
+      <ul id="facts-308-athletic"><li>{{copy store facts.apparel.athletic.cloth}}</li><li>{{copy store facts.apparel.308.fit}}</li></ul>
+      <ul id="facts-306"><li>{{copy store facts.apparel.306.cloth}}</li><li>{{copy store facts.apparel.306.fit}}</li></ul>
+      <ul id="facts-306-heather"><li>{{copy store facts.apparel.heather.cloth}}</li><li>{{copy store facts.apparel.306.fit}}</li></ul>
     </template>
 
-    <section class="collection" id="clothing" data-tab="vespers" aria-labelledby="clothing-title">
+    <section class="collection" id="clothing" data-soon="{{copy store preview.clothing.status}}" data-filter="{{copy store strip.adults}}" data-tab="vespers" aria-labelledby="clothing-title">
       <div class="collection-inner">
         <div class="collection-targets" aria-hidden="true"><span id="denim-jacket" data-piece="denim"></span><span id="crewneck" data-piece="crew"></span><span id="high-neck-tee" data-piece="high-neck"></span><span id="joggers" data-piece="pants"></span><span id="trucker-cap" data-piece="caps"></span></div>
         <header class="collection-heading">
-          <p class="room-kicker">{{copy store preview.clothing.status}}</p>
+          <p class="room-kicker">{{copy store strip.adults}}</p>
           <h2 class="store-title" id="clothing-title">{{copy store preview.clothing.title}}</h2>
           <p>{{copy store preview.clothing.story}}</p>
         </header>
@@ -171,23 +182,27 @@
           </div>
           <label class="collection-pattern"><span>{{copy store preview.design}}</span>
             <span class="collection-select"><span aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              <select>
-                <option value="charbel">{{copy store vespers.saint}}</option>
-                <option value="michael">{{copy store preview.michael.title}}</option>
-                <option value="found">{{copy store preview.found.title}}</option>
-                <option value="iron">{{copy store vespers.iron}}</option>
-                <option value="still">{{copy store vespers.still}}</option>
-                <option value="crown">{{copy store preview.crown.title}}</option>
+              <select autocomplete="off">
+                <option value="charbel" data-slug="saint-charbel-and-the-angels">{{copy store vespers.saint}}</option>
+                <option value="michael" data-slug="saint-michael">{{copy store preview.michael.title}}</option>
+                <option value="found" data-slug="found">{{copy store preview.found.title}}</option>
+                <option value="iron" data-slug="iron-sharpens-iron">{{copy store vespers.iron}}</option>
+                <option value="still" data-slug="be-still">{{copy store vespers.still}}</option>
+                <option value="crown" data-slug="it-is-finished">{{copy store preview.crown.title}}</option>
               </select>
             </span>
           </label>
         </div>
         <div class="collection-info">
-            <div data-piece="denim"><h3>{{copy store preview.denim.name}}</h3><p>{{copy store preview.denim.text}}</p><p class="collection-sizes">{{copy store preview.denim.sizes}}</p></div>
-            <div data-piece="crew" hidden><h3>{{copy store preview.crew.name}}</h3><p>{{copy store preview.crew.text}}</p><p class="collection-sizes">{{copy store preview.crew.sizes}}</p></div>
-            <div data-piece="high-neck" hidden><h3>{{copy store preview.high-neck.name}}</h3><p>{{copy store preview.high-neck.text}}</p><p class="collection-sizes">{{copy store preview.high-neck.sizes}}</p></div>
-            <div data-piece="pants" hidden><h3>{{copy store preview.pants.name}}</h3><p>{{copy store preview.pants.text}}</p><p class="collection-sizes">{{copy store preview.pants.sizes}}</p></div>
-            <div data-piece="caps" hidden><h3>{{copy store preview.caps.name}}</h3><p>{{copy store preview.caps.text}}</p><p class="collection-sizes">{{copy store preview.caps.sizes}}</p></div>
+            <div data-piece="denim" data-slug="mens-denim-jacket"><h3>{{copy store preview.denim.name}}</h3><p>{{copy store preview.denim.text}}</p><p class="collection-sizes">{{copy store preview.denim.sizes}}</p></div>
+            <div data-piece="crew" data-slug="gildan-18000-crewneck" hidden><h3>{{copy store preview.crew.name}}</h3><p>{{copy store preview.crew.text}}</p><p class="collection-sizes">{{copy store preview.crew.sizes}}</p></div>
+            <div data-piece="high-neck" data-slug="oversized-high-neck-tee" hidden><h3>{{copy store preview.high-neck.name}}</h3><p>{{copy store preview.high-neck.text}}</p><p class="collection-sizes">{{copy store preview.high-neck.sizes}}</p></div>
+            <div data-piece="pants" data-slug="mens-printed-joggers" hidden><h3>{{copy store preview.pants.name}}</h3><p>{{copy store preview.pants.text}}</p><p class="collection-sizes">{{copy store preview.pants.sizes}}</p></div>
+            <div data-piece="caps" data-slug="retro-trucker-cap" hidden><h3>{{copy store preview.caps.name}}</h3><p>{{copy store preview.caps.text}}</p><p class="collection-sizes">{{copy store preview.caps.sizes}}</p></div>
+          <div class="collection-offer" hidden>
+            <strong id="clothing-price"></strong>
+            <button class="step" type="button" aria-haspopup="dialog" aria-describedby="clothing-selection clothing-price" hidden></button>
+          </div>
           <p class="sr" role="status"></p>
         </div>
         <template>
@@ -242,11 +257,11 @@
       </div>
     </section>
 
-    <section class="collection" id="kids" aria-labelledby="kids-title">
+    <section class="collection" id="kids" data-soon="{{copy store preview.kids.status}}" data-filter="{{copy store strip.kids}}" aria-labelledby="kids-title">
       <div class="collection-inner">
         <div class="collection-targets" aria-hidden="true"><span id="baby-one-piece" data-piece="baby"></span><span id="toddler-tee" data-piece="toddler"></span></div>
         <header class="collection-heading">
-          <p class="room-kicker">{{copy store preview.kids.status}}</p>
+          <p class="room-kicker">{{copy store clothing.kids}}</p>
           <h2 class="store-title" id="kids-title">{{copy store preview.kids.title}}</h2>
           <p>{{copy store preview.kids.story}}</p>
         </header>
@@ -266,21 +281,25 @@
           </div>
           <label class="collection-pattern"><span>{{copy store preview.design}}</span>
             <span class="collection-select"><span aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              <select>
-                <option value="always">{{copy store preview.always.title}}</option>
-                <option value="love">{{copy store preview.love.title}}</option>
-                <option value="charbel">{{copy store vespers.saint}}</option>
-                <option value="michael">{{copy store preview.michael.title}}</option>
-                <option value="found">{{copy store preview.found.title}}</option>
-                <option value="iron">{{copy store vespers.iron}}</option>
-                <option value="still">{{copy store vespers.still}}</option>
+              <select autocomplete="off">
+                <option value="always" data-slug="i-am-with-you-always">{{copy store preview.always.title}}</option>
+                <option value="love" data-slug="remain-in-my-love">{{copy store preview.love.title}}</option>
+                <option value="charbel" data-slug="saint-charbel-and-the-angels">{{copy store vespers.saint}}</option>
+                <option value="michael" data-slug="saint-michael">{{copy store preview.michael.title}}</option>
+                <option value="found" data-slug="found">{{copy store preview.found.title}}</option>
+                <option value="iron" data-slug="iron-sharpens-iron">{{copy store vespers.iron}}</option>
+                <option value="still" data-slug="be-still">{{copy store vespers.still}}</option>
               </select>
             </span>
           </label>
         </div>
         <div class="collection-info">
-            <div data-piece="baby"><h3>{{copy store preview.baby.name}}</h3><p>{{copy store preview.baby.text}}</p><p class="collection-sizes">{{copy store preview.baby.sizes}}</p></div>
-            <div data-piece="toddler" hidden><h3>{{copy store preview.toddler.name}}</h3><p>{{copy store preview.toddler.text}}</p><p class="collection-sizes">{{copy store preview.toddler.sizes}}</p></div>
+            <div data-piece="baby" data-slug="baby-one-piece"><h3>{{copy store preview.baby.name}}</h3><p>{{copy store preview.baby.text}}</p><p class="collection-sizes">{{copy store preview.baby.sizes}}</p></div>
+            <div data-piece="toddler" data-slug="toddler-tee" hidden><h3>{{copy store preview.toddler.name}}</h3><p>{{copy store preview.toddler.text}}</p><p class="collection-sizes">{{copy store preview.toddler.sizes}}</p></div>
+          <div class="collection-offer" hidden>
+            <strong id="kids-price"></strong>
+            <button class="step" type="button" aria-haspopup="dialog" aria-describedby="kids-selection kids-price" hidden></button>
+          </div>
             <p data-pattern="always">{{copy store preview.always.story}}</p>
             <p data-pattern="love" hidden>{{copy store preview.love.story}}</p>
           <p class="sr" role="status"></p>
@@ -335,27 +354,27 @@
       <div class="room-list">
         <ul class="lines">
           <li class="line" data-handle="ave-maria-mug" data-kind="mug-black">
-            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/ave-maria-mug" rel="nofollow noopener"><span class="line-name">{{copy store piece.ave-maria-mug.name}}</span> <span class="line-about">{{copy store piece.ave-maria-mug.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <a class="line-look" href="/store/ave-maria-mug"><span class="line-name">{{copy store piece.ave-maria-mug.name}}</span> <span class="line-about">{{copy store piece.ave-maria-mug.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
             <span class="line-price"></span>
             <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
           </li>
           <li class="line" data-handle="jesus-saves-mug" data-kind="mug-black">
-            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/jesus-saves-mug" rel="nofollow noopener"><span class="line-name">{{copy store piece.jesus-saves-mug.name}}</span> <span class="line-about">{{copy store piece.jesus-saves-mug.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <a class="line-look" href="/store/jesus-saves-mug"><span class="line-name">{{copy store piece.jesus-saves-mug.name}}</span> <span class="line-about">{{copy store piece.jesus-saves-mug.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
             <span class="line-price"></span>
             <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
           </li>
           <li class="line" data-handle="ave-maria-tote-bag" data-kind="tote">
-            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/ave-maria-tote-bag" rel="nofollow noopener"><span class="line-name">{{copy store piece.ave-maria-tote-bag.name}}</span> <span class="line-about">{{copy store piece.ave-maria-tote-bag.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <a class="line-look" href="/store/ave-maria-tote-bag"><span class="line-name">{{copy store piece.ave-maria-tote-bag.name}}</span> <span class="line-about">{{copy store piece.ave-maria-tote-bag.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
             <span class="line-price"></span>
             <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
           </li>
           <li class="line" data-handle="jesus-saves-tote-bag" data-kind="tote">
-            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/jesus-saves-tote-bag" rel="nofollow noopener"><span class="line-name">{{copy store piece.jesus-saves-tote-bag.name}}</span> <span class="line-about">{{copy store piece.jesus-saves-tote-bag.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <a class="line-look" href="/store/jesus-saves-tote-bag"><span class="line-name">{{copy store piece.jesus-saves-tote-bag.name}}</span> <span class="line-about">{{copy store piece.jesus-saves-tote-bag.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
             <span class="line-price"></span>
             <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
           </li>
           <li class="line" data-handle="pray-for-us-tumbler" data-kind="tumbler">
-            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/pray-for-us-tumbler" rel="nofollow noopener"><span class="line-name">{{copy store piece.pray-for-us-tumbler.name}}</span> <span class="line-about">{{copy store piece.pray-for-us-tumbler.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <a class="line-look" href="/store/pray-for-us-tumbler"><span class="line-name">{{copy store piece.pray-for-us-tumbler.name}}</span> <span class="line-about">{{copy store piece.pray-for-us-tumbler.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
             <span class="line-price"></span>
             <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
           </li>
@@ -393,27 +412,27 @@
       <div class="room-list">
         <ul class="lines">
           <li class="line" data-handle="iron-sharpens-iron-mug-black" data-kind="mug-black">
-            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/iron-sharpens-iron-mug-black" rel="nofollow noopener"><span class="line-name">{{copy store piece.iron-sharpens-iron-mug-black.name}}</span> <span class="line-about">{{copy store piece.iron-sharpens-iron-mug-black.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <a class="line-look" href="/store/iron-sharpens-iron-mug-black"><span class="line-name">{{copy store piece.iron-sharpens-iron-mug-black.name}}</span> <span class="line-about">{{copy store piece.iron-sharpens-iron-mug-black.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
             <span class="line-price"></span>
             <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
           </li>
           <li class="line" data-handle="iron-sharpens-iron-mug-white" data-kind="mug-white">
-            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/iron-sharpens-iron-mug-white" rel="nofollow noopener"><span class="line-name">{{copy store piece.iron-sharpens-iron-mug-white.name}}</span> <span class="line-about">{{copy store piece.iron-sharpens-iron-mug-white.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <a class="line-look" href="/store/iron-sharpens-iron-mug-white"><span class="line-name">{{copy store piece.iron-sharpens-iron-mug-white.name}}</span> <span class="line-about">{{copy store piece.iron-sharpens-iron-mug-white.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
             <span class="line-price"></span>
             <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
           </li>
           <li class="line" data-handle="iron-sharpens-iron-poster" data-kind="poster">
-            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/iron-sharpens-iron-poster" rel="nofollow noopener"><span class="line-name">{{copy store piece.iron-sharpens-iron-poster.name}}</span> <span class="line-about">{{copy store piece.iron-sharpens-iron-poster.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <a class="line-look" href="/store/iron-sharpens-iron-poster"><span class="line-name">{{copy store piece.iron-sharpens-iron-poster.name}}</span> <span class="line-about">{{copy store piece.iron-sharpens-iron-poster.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
             <span class="line-price"></span>
             <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
           </li>
           <li class="line" data-handle="iron-sharpens-iron-sticker" data-kind="sticker" data-shows="4″×4″">
-            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/iron-sharpens-iron-sticker" rel="nofollow noopener"><span class="line-name">{{copy store piece.iron-sharpens-iron-sticker.name}}</span> <span class="line-about">{{copy store piece.iron-sharpens-iron-sticker.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <a class="line-look" href="/store/iron-sharpens-iron-sticker"><span class="line-name">{{copy store piece.iron-sharpens-iron-sticker.name}}</span> <span class="line-about">{{copy store piece.iron-sharpens-iron-sticker.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
             <span class="line-price"></span>
             <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
           </li>
           <li class="line" data-handle="iron-sharpens-iron-gift-bag" data-kind="gift-bag" data-shows="8″×10.25″">
-            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/iron-sharpens-iron-gift-bag" rel="nofollow noopener"><span class="line-name">{{copy store piece.iron-sharpens-iron-gift-bag.name}}</span> <span class="line-about">{{copy store piece.iron-sharpens-iron-gift-bag.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
+            <a class="line-look" href="/store/iron-sharpens-iron-gift-bag"><span class="line-name">{{copy store piece.iron-sharpens-iron-gift-bag.name}}</span> <span class="line-about">{{copy store piece.iron-sharpens-iron-gift-bag.about}}</span> <span class="sr">{{copy store list.look}}</span></a>
             <span class="line-price"></span>
             <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
           </li>
@@ -437,21 +456,21 @@
 
     <section class="all" id="everything" aria-labelledby="all-title">
       <div class="all-head">
-        <h2 class="store-title" id="all-title">{{copy store all.title}}</h2>
+        <h2 class="store-title" id="all-title" tabindex="-1">{{copy store all.title}}</h2>
         <p class="all-ships">{{copy store all.ships}}</p>
       </div>
       <p class="collection-links"><span>{{copy store preview.jump}}</span><a href="#clothing">{{copy store preview.adults}}</a><a href="#kids">{{copy store preview.kids}}</a></p>
       <div class="all-filters" id="store-filters" role="group" aria-label="{{copy store all.filter}}" hidden></div>
       <div class="all-shut" id="store-shut" role="alert" hidden>
         <p>{{copy store trouble.shop}}</p>
-        <p><button type="button" class="step" id="store-again">{{copy store trouble.again}}</button> <a class="quiet" href="https://aca2dx-ts.myshopify.com/collections/all" rel="nofollow noopener">{{copy store all.elsewhere}}</a></p>
+        <p><button type="button" class="step" id="store-again">{{copy store trouble.again}}</button> <a class="quiet" href="https://aca2dx-ts.myshopify.com/collections/all?utm_source=marsharbel&amp;utm_medium=referral&amp;utm_campaign=store&amp;utm_content=collections-all" rel="nofollow noopener">{{copy store all.elsewhere}}</a></p>
       </div>
       <div class="all-plain" id="store-plain">
         <p>{{copy store all.plain}}</p>
-        <p><a class="step" href="https://aca2dx-ts.myshopify.com/collections/all" rel="nofollow noopener">{{copy store all.elsewhere}}</a></p>
+        <p><a class="step" href="https://aca2dx-ts.myshopify.com/collections/all?utm_source=marsharbel&amp;utm_medium=referral&amp;utm_campaign=store&amp;utm_content=collections-all" rel="nofollow noopener">{{copy store all.elsewhere}}</a></p>
       </div>
       <p class="sr" id="store-found" role="status"></p>
-      <ul class="cards" id="store-grid" data-missing="{{copy store list.missing}}" data-photo="{{copy store list.noPhoto}}" data-review="{{copy store tote.review}}" data-code="{{copy store tote.code}}" data-previews="be-still-baby-one-piece be-still-embroidered-joggers be-still-gildan-18000-crewneck be-still-mens-denim-jacket be-still-mens-printed-joggers be-still-oversized-high-neck-tee be-still-retro-trucker-cap be-still-toddler-tee found-baby-one-piece found-embroidered-joggers found-gildan-18000-crewneck found-mens-denim-jacket found-mens-printed-joggers found-oversized-high-neck-tee found-retro-trucker-cap found-toddler-tee i-am-with-you-always-baby-one-piece i-am-with-you-always-toddler-tee iron-sharpens-iron-baby-one-piece iron-sharpens-iron-embroidered-joggers iron-sharpens-iron-gildan-18000-crewneck iron-sharpens-iron-mens-denim-jacket iron-sharpens-iron-mens-printed-joggers iron-sharpens-iron-oversized-high-neck-tee iron-sharpens-iron-retro-trucker-cap iron-sharpens-iron-toddler-tee it-is-finished-embroidered-joggers it-is-finished-gildan-18000-crewneck it-is-finished-mens-denim-jacket it-is-finished-mens-printed-joggers it-is-finished-oversized-high-neck-tee it-is-finished-retro-trucker-cap remain-in-my-love-baby-one-piece remain-in-my-love-toddler-tee saint-charbel-and-the-angels-baby-one-piece saint-charbel-and-the-angels-embroidered-joggers saint-charbel-and-the-angels-gildan-18000-crewneck saint-charbel-and-the-angels-mens-denim-jacket saint-charbel-and-the-angels-mens-printed-joggers saint-charbel-and-the-angels-oversized-high-neck-tee saint-charbel-and-the-angels-retro-trucker-cap saint-charbel-and-the-angels-toddler-tee saint-michael-baby-one-piece saint-michael-embroidered-joggers saint-michael-gildan-18000-crewneck saint-michael-mens-denim-jacket saint-michael-mens-printed-joggers saint-michael-oversized-high-neck-tee saint-michael-retro-trucker-cap saint-michael-toddler-tee" hidden></ul>
+      <ul class="cards" id="store-grid" data-checking="{{copy store tote.checking}}" data-unpriced="{{copy store tote.unpriced}}" data-missing="{{copy store list.missing}}" data-photo="{{copy store list.noPhoto}}" data-review="{{copy store tote.review}}" data-code="{{copy store tote.code}}" data-previews="be-still-baby-one-piece be-still-embroidered-joggers be-still-toddler-tee found-baby-one-piece found-embroidered-joggers found-toddler-tee i-am-with-you-always-baby-one-piece i-am-with-you-always-toddler-tee iron-sharpens-iron-baby-one-piece iron-sharpens-iron-embroidered-joggers iron-sharpens-iron-toddler-tee it-is-finished-embroidered-joggers remain-in-my-love-baby-one-piece remain-in-my-love-toddler-tee saint-charbel-and-the-angels-baby-one-piece saint-charbel-and-the-angels-embroidered-joggers saint-charbel-and-the-angels-toddler-tee saint-michael-baby-one-piece saint-michael-embroidered-joggers saint-michael-toddler-tee" hidden></ul>
     </section>
 
     <section class="promises" aria-labelledby="promise-title">
@@ -476,10 +495,10 @@
     <section class="policies" aria-labelledby="policies-title">
       <h2 id="policies-title">{{copy store policies.title}}</h2>
       <ul>
-        <li><a id="store-policy-refund" href="https://aca2dx-ts.myshopify.com/policies/refund-policy" rel="noopener">{{copy store policies.refund}}</a></li>
-        <li><a id="store-policy-shipping" href="https://aca2dx-ts.myshopify.com/policies/shipping-policy" rel="noopener">{{copy store policies.shipping}}</a></li>
-        <li><a id="store-policy-privacy" href="https://aca2dx-ts.myshopify.com/policies/privacy-policy" rel="noopener">{{copy store policies.privacy}}</a></li>
-        <li><a id="store-policy-terms" href="https://aca2dx-ts.myshopify.com/policies/terms-of-service" rel="noopener">{{copy store policies.terms}}</a></li>
+        <li><a id="store-policy-refund" href="https://aca2dx-ts.myshopify.com/policies/refund-policy?utm_source=marsharbel&amp;utm_medium=referral&amp;utm_campaign=store&amp;utm_content=policy-refund" rel="noopener">{{copy store policies.refund}}</a></li>
+        <li><a id="store-policy-shipping" href="https://aca2dx-ts.myshopify.com/policies/shipping-policy?utm_source=marsharbel&amp;utm_medium=referral&amp;utm_campaign=store&amp;utm_content=policy-shipping" rel="noopener">{{copy store policies.shipping}}</a></li>
+        <li><a id="store-policy-privacy" href="https://aca2dx-ts.myshopify.com/policies/privacy-policy?utm_source=marsharbel&amp;utm_medium=referral&amp;utm_campaign=store&amp;utm_content=policy-privacy" rel="noopener">{{copy store policies.privacy}}</a></li>
+        <li><a id="store-policy-terms" href="https://aca2dx-ts.myshopify.com/policies/terms-of-service?utm_source=marsharbel&amp;utm_medium=referral&amp;utm_campaign=store&amp;utm_content=policy-terms" rel="noopener">{{copy store policies.terms}}</a></li>
       </ul>
     </section>
   </main>
@@ -493,9 +512,11 @@
   <script defer src="/locale-routes.js"></script>
   <script defer src="./translate.js?v=20260922-1"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
-  <script src="./store-collection.js?v=2" defer></script>
-  <script src="./store-rail.js?v=4" defer></script>
-  <script src="./store-tote.js?v=20261229-4" defer></script>
-  <script src="./store.js?v=20261229-4" defer></script>
+  <script src="./store-sway.js?v=1" defer></script>
+  <script src="./store-collection.js?v=20270101-2" defer></script>
+  <script src="./store-campaign.js?v=20261231-1" defer></script>
+  <script src="./store-rail.js?v=6" defer></script>
+  <script src="./store-tote.js?v=20261231-2" defer></script>
+  <script src="./store.js?v=20261231-2" defer></script>
 </body>
 </html>

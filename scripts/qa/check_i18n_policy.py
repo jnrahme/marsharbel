@@ -121,7 +121,12 @@ def snapshot(root=ROOT):
                           for p in root.glob(f'{code}/**/*.html'))]):
         relative = path.relative_to(root).as_posix()
         if relative not in generated:
-            result[relative] = dict(extract_html(path.read_text()))
+            text = path.read_text()
+            if relative == 'saint-of-the-day.html':
+                # Rejoin the two catalog sentences split by inline anchors.
+                from i18n.archive_links import restore
+                text = restore(relative, text.encode()).decode()
+            result[relative] = dict(extract_html(text))
     # Catalog-generated control copy is exact-checked, not a blanket JS exemption.
     copy_path=root/'locales/same-page-copy.json'
     if copy_path.exists():
@@ -189,6 +194,38 @@ def snapshot(root=ROOT):
             counter=manifest_text_counter(root,path.read_text(),values)
         result[path.name] = dict(counter)
     return result
+
+
+def prayer_valley_wording(root, file):
+    """Only the English library binds these words while the Arabic master stays pinned."""
+    catalog = root / 'locales/en/prayer-valley-copy.json'
+    if file != 'prayer-library.html' or not catalog.is_file():
+        return Counter()
+    copy = read_json(catalog)['copy']
+    source = (root / 'src/pages' / file).read_text()
+    # An arch echoes its one adjacent name visually, even without script.
+    # Only the identical binding on the decorative <i> may repeat.
+    source, echoes = re.subn(
+        r'(<span>(\{\{copy prayer-valley prayer-library\.valley\.cave-[\w-]+\}\})</span>)'
+        r'<i aria-hidden="true" data-name="\2"></i>', r'\1', source)
+    if echoes != 12:
+        raise ValueError('Each doorway must echo its own prayer name')
+    keys = re.findall(r'\{\{copy prayer-valley ([\w.-]+)\}\}', source)
+    if Counter(keys) != Counter(copy.keys()):
+        raise ValueError('Each English mountain message must be bound exactly once in the library')
+    # The verse has literal quotation marks in its text node. Attribute delimiters are not text.
+    quoted = set(re.findall(r'>"\{\{copy prayer-valley ([\w.-]+)\}\}"<', source))
+    return Counter(f'"{value}"' if key in quoted else value for key, value in copy.items())
+
+
+def counted_numbers(html):
+    """The figures app.js counts up to. Only a number equal to its own data-count is no wording; anything else stays an error."""
+    found = Counter()
+    for count, suffix, seen in re.findall(r'data-count="(\d+)"(?: data-suffix="([+%])")?>([^<]*)<', html):
+        written = count if not suffix and 1000 <= int(count) <= 2100 else f'{int(count):,}{suffix}'
+        if seen == written:
+            found[seen] += 1
+    return found
 
 
 def miracles_prayer_guide_wording(root, file, values):
@@ -347,6 +384,47 @@ def candle_template_errors(root):
             if text != '{{name}} · {{line}}' and not re.fullmatch(r'\{\{[a-z]+\}\}', text)]
 
 
+MONTHLY_PAGES = ('saint-charbel-christmas-week.html', 'saint-charbel-novena-day-9.html')
+
+
+def monthly_calendar_wording(root, file):
+    """Jan 22 spec 3.6 step 7: (old calendar words this page may still answer for, new words admitted)."""
+    from i18n import christmas_nine_days_calendar as calendar
+    path = Path(root) / file
+    if file not in MONTHLY_PAGES or not path.exists():
+        return Counter(), Counter()
+    data = path.read_bytes()
+    christmas = file == calendar.PATH
+    if christmas:
+        if calendar.restore(file, data) == data:
+            return Counter(), Counter()
+    elif data.count(calendar.NEW_BLOCK) != 1 or calendar.BLOCK in data:
+        return Counter(), Counter()
+    shared = read_json(Path(root) / 'locales/en/christmas-nine-days-calendar-copy.json')['values'][file]
+    new = Counter(extract_html(calendar.NEW_BLOCK.decode()))
+    if christmas:
+        new += Counter(extract_html(calendar.NEW_NOTE.decode()))
+    return Counter(shared), new
+
+
+def monthly_calendar_errors(root):
+    """Jan 22 spec 3.6 step 8: the served pages, read before any restoration."""
+    from i18n import christmas_nine_days_calendar as calendar
+    errors = []
+    christmas, day9 = (Path(root) / name for name in MONTHLY_PAGES)
+    if not christmas.exists() or not day9.exists():
+        return ['monthly calendar: a served page is missing']
+    data = christmas.read_bytes()
+    if (data.count(calendar.NEW_BLOCK + calendar.FREE_BOOKS_INSERT) != 1 or data.count(calendar.NEW_BLOCK) != 1
+            or data.count(calendar.NEW_NOTE) != 1 or calendar.BLOCK in data or calendar.OLD_NOTE in data
+            or b'/saint-charbel-nine-days-2026.ics' in data):
+        errors.append(f'{christmas.name}: the monthly calendar block or note is not the reviewed one')
+    data = day9.read_bytes()
+    if data.count(calendar.NEW_BLOCK) != 1 or calendar.BLOCK in data:
+        errors.append(f'{day9.name}: the monthly calendar block is not the reviewed one')
+    return errors
+
+
 def check(root=ROOT):
     baseline = read_json(root/'locales/legacy-text-baseline.json')
     errors = []
@@ -356,6 +434,8 @@ def check(root=ROOT):
         errors.append(str(exc))
         english_first_pages = {}
     errors.extend(check_registered_feature(root))
+    if root == ROOT or any((root/name).exists() for name in MONTHLY_PAGES):
+        errors.extend(monthly_calendar_errors(root))
     errors.extend(candle_template_errors(root))
     error_404_path = root / "404.html"
     error_404_rendered = render_error_404(root) if error_404_path.exists() else None
@@ -371,7 +451,7 @@ def check(root=ROOT):
     a11y_path = root/'locales/en/a11y-statement-copy.json'
     a11y_catalog = read_json(a11y_path)['values'] if a11y_path.exists() else {}
     scripture_catalog = {}
-    for name in ('scripture-copy', 'nav-legacy-copy', 'encyclopedia-copy', 'home-travel-copy', 'home-medal-copy', 'saint-of-day-copy', 'home-follow-copy', 'history-copy', 'history-accessibility-copy', 'caption-copy', 'bekaa-tour-copy', 'bekaa-followup-copy', 'jpii-pass-copy', 'rosary-bead-copy', 'movie-status-copy', 'daily-prayer-links-copy', 'prayer-pages-copy', 'home-title-copy', 'mystery-art-copy', 'quotes-attribution-copy', 'nader-context-copy', 'annaya-mass-dated-copy', 'hemiplegia-wording-copy', 'how-we-source-copy', 'saint-charbel-oil-copy', 'canonization-answer-copy', 'saint-charbel-prayer-links-copy', 'overnight-en-link-copy', 'overnight-en-meta-copy', 'christmas-doors-copy', 'novena-day-pages-copy', 'christmas-nine-days-calendar-copy', 'store-copy', 'page-repairs-copy', 'privacy-policy-copy', 'terms-of-service-copy'):
+    for name in ('scripture-copy', 'nav-legacy-copy', 'encyclopedia-copy', 'home-travel-copy', 'home-medal-copy', 'saint-of-day-copy', 'home-follow-copy', 'history-copy', 'history-accessibility-copy', 'caption-copy', 'bekaa-tour-copy', 'bekaa-followup-copy', 'jpii-pass-copy', 'rosary-bead-copy', 'movie-status-copy', 'daily-prayer-links-copy', 'prayer-pages-copy', 'home-title-copy', 'mystery-art-copy', 'quotes-attribution-copy', 'nader-context-copy', 'annaya-mass-dated-copy', 'hemiplegia-wording-copy', 'how-we-source-copy', 'saint-charbel-oil-copy', 'canonization-answer-copy', 'saint-charbel-prayer-links-copy', 'overnight-en-link-copy', 'overnight-en-meta-copy', 'christmas-doors-copy', 'novena-day-pages-copy', 'christmas-nine-days-calendar-copy', 'store-copy', 'page-repairs-copy', 'privacy-policy-copy', 'terms-of-service-copy', 'inline-signup-copy', 'angel-prayers-copy', 'library-prayers-copy', 'prayer-errata-copy'):
         extra_path = root/f'locales/en/{name}.json'
         if extra_path.exists():
             for page, values in read_json(extra_path)['values'].items():
@@ -485,7 +565,7 @@ def check(root=ROOT):
         # The rosary story runtime is a fork of the pinned storybook.js: it may carry no more
         # wording than that file's existing baseline.
         additions = Counter(values) - Counter(baseline.get(lfile, {}))
-        if file in english_first_pages and file != 'art.html' and not file.startswith('art/'):
+        if file in english_first_pages and file != 'art.html' and not file.startswith(('art/', 'store/')):
             # English-first hold: pages listed in locales/english-first-saint-books.json
             # carry their English wording inline until native review. The isolation
             # contract is enforced by check_new_page_locales.py.
@@ -522,6 +602,8 @@ def check(root=ROOT):
             if code == 'en':
                 from i18n.store_nav import wording as store_nav_wording
                 additions -= store_nav_wording(root, page)
+                from i18n.ways import wording as ways_wording
+                additions -= ways_wording(root, page)
             shared = read_json(root/'locales/en/shared-links.json')
             credit = shared_link_credit(page, shared['dailyPrayer'], 'daily-prayer')
             if credit: additions -= Counter({shared['dailyPrayer']: credit})
@@ -544,6 +626,7 @@ def check(root=ROOT):
         # the frozen legacy baseline. The per-file counts prevent a second
         # unreviewed occurrence from being silently accepted.
         additions -= master_catalogs.get(lfile, Counter())
+        additions -= prayer_valley_wording(root, lfile)
         additions -= Counter(maroun_catalog.get(lfile, {}))
         additions -= Counter(augustine_catalog.get(lfile, {}))
         additions -= Counter(marina_catalog.get(lfile, {}))
@@ -591,7 +674,9 @@ def check(root=ROOT):
         stale_free_books = free_books - Counter(values)
         if stale_free_books:
             errors.append(f'{file}: free-books admitted link missing from the page: {sorted(stale_free_books)}')
-        stale_scripture = Counter(scripture_catalog.get(lfile, {})) - Counter(values)
+        restored_old, monthly_new = monthly_calendar_wording(root, file)
+        additions -= monthly_new
+        stale_scripture = Counter(scripture_catalog.get(lfile, {})) - Counter(values) - restored_old
         if stale_scripture:
             errors.append(f'{file}: scripture-copy catalog entries missing from the page: {sorted(stale_scripture)[:3]}')
         stale_rosary_mysteries = Counter(rosary_mysteries_catalog.get(lfile, {})) - Counter(values)
@@ -624,6 +709,7 @@ def check(root=ROOT):
             euch_entry = read_json(root/'locales/en/eucharistic-miracles.json')['hub']
             additions -= Counter({euch_entry[key]: 1 for key in ('charbelEntryTitle','charbelEntryIntro','charbelEntryAction','charbelEntryCredit','charbelEntryAlt','charbelEntryPhotoSource','charbelEntryLicense','charbelEntryLicenseText','eyebrow')})
             additions -= Counter({',': 1, '.': 1})
+            additions -= counted_numbers((root/file).read_text(encoding='utf-8'))
         if lfile in ('story.html','pio-story.html','jpii-story.html'):
             additions -= Counter({'Story settings': 2})
             if file != 'story.html': additions -= Counter({storybook_catalog['disclosure']: 1})
@@ -653,6 +739,10 @@ def check(root=ROOT):
             from i18n.film_availability_dec14 import strip
             raw = (root / file).read_bytes()
             additions -= extract_html(raw.decode()) - extract_html(strip(file, raw).decode())
+        from i18n.travel_titles import EDITS as travel_title_edits
+        if file in travel_title_edits:  # Approved head titles and descriptions, held in their own catalog.
+            keyed = set(read_json(root / 'locales/en/travel-titles-copy.json')['copy'].values())
+            additions -= Counter({wording: count for wording, count in additions.items() if wording in keyed})
         additions -= Counter(charbel_v2_catalog.get(lfile, {}))
         if additions:
             errors.append(f'{file}: new hardcoded wording; move it to locales/: {list(additions)[:3]}')

@@ -23,6 +23,7 @@
     "qa:all": "scripts/qa/prepush.sh && scripts/qa/run_full_qa.sh --ci && npm run quality",
     "push": "bash scripts/ci/safe_push.sh",
     "hooks:install": "git config core.hooksPath .githooks",
+    "prepare": "test -n \"$CI\" || git config --get core.hooksPath >/dev/null || git config core.hooksPath .githooks || true",
     "qa:ci": "scripts/qa/run_full_qa.sh --ci",
     "qa:agentic:smoke": "scripts/qa/agentic_smoke.sh",
     "qa:dead-code": "scripts/qa/dead_code_check.sh",
@@ -31,7 +32,8 @@
     "quality": "npm run quality:e2e",
     "books:api": "node scripts/books/build-api.mjs",
     "books:pages": "node scripts/books/pages.mjs build && node scripts/books/shelf.mjs build",
-    "books:check": "node scripts/books/build-api.mjs --check && node scripts/books/verify-roundtrip.mjs && node scripts/books/pages.mjs --check && node scripts/books/shelf.mjs --check",
+    "books:check": "node scripts/build-storybook-audio-manifest.mjs --check && node scripts/books/build-api.mjs --check && node scripts/books/verify-roundtrip.mjs && node scripts/books/pages.mjs --check && node scripts/books/shelf.mjs --check",
+    "build:store-tote": "node scripts/build-store-tote.mjs",
     "build:home-css": "node scripts/build-home-css.mjs",
     "test:testimony-security": "node scripts/tests/testimony_database.mjs && node --import tsx scripts/tests/testimony_validation.mts && node scripts/tests/testimony_edge.mjs && node --import tsx scripts/tests/intake_rate_limit.mts && node scripts/tests/intake_rate_database.mjs && node scripts/tests/testimony_xss.mjs && node --test scripts/tests/growth_events.test.mjs",
     "test:testimony-ui": "node scripts/tests/testimony_ui.mjs",
@@ -46,7 +48,7 @@
     "build:search-index": "node scripts/build-search-index.mjs",
     "test:search": "node --test scripts/tests/search_core.test.mjs scripts/tests/search_index.test.mjs && node scripts/build-search-index.mjs --check",
     "qa:citation": "python3 scripts/qa/check_citation_amendment.py",
-    "test:hidden-store": "python3 -m unittest discover -s scripts/qa -p test_hidden_store.py && node --test scripts/tests/shop_link.mjs",
+    "test:hidden-store": "python3 -m unittest discover -s scripts/qa -p test_hidden_store.py && node scripts/build-store-tote.mjs --check && node --test scripts/tests/shop_link.mjs scripts/tests/store_tote.test.mjs",
     "build:daily-saint": "python3 scripts/build_daily_saint.py",
     "check:daily-saint": "python3 scripts/build_daily_saint.py --check",
     "regen": "bash scripts/ci/regen_all.sh"
@@ -60,9 +62,9 @@
     "@electric-sql/pglite": "^0.5.8",
     "@playwright/test": "^1.58.2",
     "acorn": "8.15.0",
-    "esbuild": "0.25.12",
+    "esbuild": "0.28.2",
     "playwright": "^1.58.2",
-    "purgecss": "7.0.2",
+    "purgecss": "9.1.0",
     "stylelint": "17.16.0",
     "tsx": "^4.23.15"
   }

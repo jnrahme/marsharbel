@@ -1388,7 +1388,7 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
       for (let i = 1; i <= pages.length; i++) {
         if (!mapped[String(i)]) return false;
       }
-      return checkClipAvailability(absUrl(`/${mapped['1'].src}`));
+      return checkClipAvailability(clipAddress(mapped['1']));
     }));
     availableVoicePacks = candidates.filter((_, idx) => checks[idx]);
     if (!availableVoicePacks.length) {
@@ -1591,11 +1591,13 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
   // The pack-owning book is fixed by the pack table; a book absent from the manifest
   // fails closed. It never borrows another book's recordings, even on a channel-id match.
   const packBookId = VOICE_PACKS[storyId] ? storyId : 'charbel';
+  // A new recording under the same name gets a new address, so that nobody hears old and new pages in one book.
+  const clipAddress = entry => absUrl(`/${entry.src}?v=${(entry.sha256 || '').slice(0, 8)}`);
   const manifestChannel = packId => audioManifest?.books?.[packBookId]?.languages?.[contentLang]?.channels?.[packId] || null;
   const getClipUrl = page => {
     if (!activeVoicePack || activeVoicePack.type !== 'clips') return null;
     const entry = manifestChannel(activeVoicePack.id)?.pages?.[String(pages.indexOf(page) + 1)];
-    return entry ? absUrl(`/${entry.src}`) : null;
+    return entry ? clipAddress(entry) : null;
   };
 
   const checkClipAvailability = async clipUrl => {
@@ -1801,7 +1803,7 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
           hero.appendChild(shelfLink);
         }
         const summary = document.querySelector(['.story-settings', 'summary'].join(' '));
-        if (summary) { summary.setAttribute('aria-label', messages.settings); summary.title = messages.settings; const label = document.createElement('span'); label.textContent = messages.settingsShort; summary.appendChild(label); }
+        if (summary) { summary.setAttribute('aria-label', ` ${messages.settings} `.toLowerCase().includes(` ${messages.settingsShort} `.toLowerCase()) ? messages.settings : `${messages.settingsShort}: ${messages.settings}`); summary.title = messages.settings; const label = document.createElement('span'); label.textContent = messages.settingsShort; summary.appendChild(label); }
         const notes = document.querySelectorAll('.story-production-note');
         notes.forEach(note => {
           if (!note.closest('#storybook-film') && !note.hasAttribute('data-story-specific-disclosure')) {

@@ -1,12 +1,12 @@
 // WCAG 2.2 AA gate. Any axe violation (any impact) fails. Runs once on a phone
 // and once on a desktop project; the other projects add no new coverage.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/signup-turnstile');
 const AxeBuilder = require('@axe-core/playwright').default;
 
 const pages = ['/', '/story', '/history', '/stories', '/saints', '/prayer-library', '/saint-charbel-prayers',
   '/saint-charbel-novena', '/litany-of-saint-charbel', '/saint-charbel-prayer-for-healing', '/saint-charbel-feast-day',
   '/rosary-intro', '/mystery-meditation', '/gallery', '/news', '/videos', '/miracles/', '/testimonies', '/submit-testimony',
-  '/visit-annaya', '/st-rafqa', '/pio-story', '/store', '/art', '/privacy-policy', '/terms-of-service', '/accessibility',
+  '/visit-annaya', '/st-rafqa', '/pio-story', '/store', '/store/saint-charbel-prayer-mug', '/art', '/privacy-policy', '/terms-of-service', '/accessibility',
   '/ar/', '/ar/prayers', '/ar/novena', '/fr/', '/es/',
   '/it/', '/it/preghiere', '/it/novena', '/de/', '/de/gebete', '/de/novene', '/pl/', '/pl/modlitwy', '/pl/nowenna',
   '/en/prayers', '/en/novena', '/en/biography', '/de/rosenkranz',
