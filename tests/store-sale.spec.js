@@ -773,6 +773,7 @@ test('no named colour travels where the browser may break on its way', () => {
         for (const item of names) expect(item, file).toMatch(/var\(--turn\)/);
       }
     }
-    expect(css.replace(/@media \(scripting: enabled\) \{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, ''), file).not.toMatch(/--turn:(?!\s*0s)/);
+    // The children's shelf gives the same name to the direction of a light (90deg). Only a time can set a colour in motion.
+    expect(css.replace(/@media \(scripting: enabled\) \{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, ''), file).not.toMatch(/--turn:(?!\s*(?:0s|-?\d+deg)\b)/);
   }
 });
