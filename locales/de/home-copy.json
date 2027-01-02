@@ -153,7 +153,7 @@
   "home.accessibility.languages": "Sprachen",
   "home.accessibility.skip-to-main-content": "Zum Hauptinhalt springen",
   "home.latest-news.premiere.shortTitle": "Charbel feiert Premiere in Beirut",
-  "home.latest-news.premiere.homeDek": "Der Spielfilm von NMPRO und MTV feierte am 9. Oktober in der Beirut Media Zone Premiere. VOX führt ihn als aktuell im Kino; aktuelle Spielzeiten erfahren Sie beim Kino. Verfügbarkeit am 29. Dezember geprüft.",
+  "home.latest-news.premiere.homeDek": "Der Spielfilm von NMPRO und MTV feierte am 9. Oktober in der Beirut Media Zone Premiere. VOX führt ihn als aktuell im Kino; aktuelle Spielzeiten erfahren Sie beim Kino. Verfügbarkeit am {day}. {month} geprüft.",
   "home.latest-news.premiere.premiereLabel": "Sonderpremiere",
   "home.latest-news.premiere.premiereValue": "9. Oktober 2026 · Beirut Media Zone",
   "home.latest-news.premiere.openingLabel": "Start in den libanesischen Kinos",

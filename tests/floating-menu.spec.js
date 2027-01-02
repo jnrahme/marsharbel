@@ -1148,3 +1148,14 @@ test('on paper the header stays at the top of the first sheet, wherever the read
   await page.evaluate(() => scrollTo(0, 1500)); await frame(page); await page.evaluate(() => scrollTo(0, 1100)); await frame(page);
   expect(await page.evaluate(() => scrollY)).toBeGreaterThan(900); expect(await start()).toEqual(fresh);
 });
+
+test('translation before the menu words arrive keeps the page controls', async ({ page }) => {
+  await page.route('**/menu-words.js*', async route => {
+    await page.evaluate(() => { document.documentElement.lang = 'ja'; });
+    await route.continue();
+  });
+  await page.goto('/art');
+  await expect(button(page)).toBeVisible();
+  await expect(page.locator('.sc-motion')).toBeVisible();
+  await expect(page.locator('#sc-language-select')).toHaveCount(1);
+});

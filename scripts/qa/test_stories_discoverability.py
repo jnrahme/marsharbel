@@ -9,7 +9,8 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from i18n.page_mirror import render_page, twin_routes
-from i18n.stories_shelf import DESCRIPTION_LENGTH, FAMILY, SETS, outputs, translated_books
+from i18n import thai_lines
+from i18n.stories_shelf import DESCRIPTION_LENGTH, FAMILY, SETS, binding, cover_type, cover_words, outputs, translated_books
 
 SHELF_LOCALES = ('ar', 'fr', 'es', 'pt', 'it', 'de', 'pl', 'ru', 'hi', 'th', 'zh-Hans')
 
@@ -140,6 +141,35 @@ class StoriesDiscoverability(unittest.TestCase):
             description = page.select_one('meta[name=description]')['content']
             self.assertGreater(len(description), len(page.h2.get_text()), lang)
             self.assertLessEqual(len(description), DESCRIPTION_LENGTH, lang)
+
+    def test_a_book_without_its_whole_binding_stops_the_build(self):
+        """The colours went into the page as they were: "--cloth:undefined" is a book without a cover."""
+        covers = json.loads((ROOT / 'content/covers.json').read_text(encoding='utf-8'))['covers']
+        for path in sorted((ROOT / 'content/books').glob('*/book.json')):
+            slug = json.loads(path.read_text(encoding='utf-8'))['slug']
+            if slug in covers:
+                self.assertEqual(binding(covers, slug), covers[slug])
+        half = {'cloth': '#123', 'gold': '#fc6', 'binding': 'half', 'spine': '#210'}
+        self.assertEqual(binding({'book': half}, 'book'), half)
+        for lost in half:
+            with self.assertRaisesRegex(ValueError, 'content/covers.json: book needs'):
+                binding({'book': {key: value for key, value in half.items() if key != lost}}, 'book')
+        with self.assertRaisesRegex(ValueError, 'content/covers.json: book needs cloth, gold, binding'):
+            binding({}, 'book')
+
+    def test_a_name_on_a_thai_cover_stands_whole_on_its_line(self):
+        """The stylesheet draws the gold title. No element can keep a name together there, and no invisible sign may: the build sets the lines."""
+        names, bare = thai_lines.words(ROOT)[0], lambda text: re.sub(r'\s', '', text)
+        covers = BeautifulSoup((ROOT / 'th/stories.html').read_text(encoding='utf-8'), 'html.parser').select('picture[data-title]')
+        self.assertTrue(covers)
+        for cover in covers:
+            title, lines = cover['data-title'], cover['data-title'].split('\n')
+            self.assertTrue(bare(cover.find_next('h4').get_text()).startswith(bare(title)), title)
+            self.assertEqual([name for name in names.findall(bare(title)) if not any(name in line for line in lines)], [])
+            self.assertLessEqual(len(lines), 3)
+        self.assertEqual(cover_words(ROOT, 'ของนักบุญชาร์เบล', 'th'), ['ของ', 'นักบุญ', 'ชาร์เบล'])
+        # Without a name the browser breaks between the words it knows.
+        self.assertEqual(sum(map(bool, cover_type(cover_words(ROOT, 'เรื่องราวเรื่องราวเรื่องราว', 'th'), 1.5, 'th')[1])), 1)
 
     def test_a_built_shelf_keeps_its_way_to_the_english_books(self):
         """The last build step leads /stories to the reader's own shelf, but not this one link."""

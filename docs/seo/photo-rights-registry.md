@@ -572,3 +572,17 @@ OpenAI ImageGen made the empty limestone wall in `media/store/garden/stone.webp`
 | window-story.webp, window-story-wide.webp | media/tour/annaya-hermitage-view.webp | the view to the coast near the hermitage; no caption names the building |
 
 The light that moves in the windows is drawn by the page. It is not part of the pictures.
+### Materials of the children's bookshelf (2026-12-30)
+
+The wood, cloth and leather in `media/shelf/` are cut from scans of real materials by Poly Haven, all CC0 (public domain dedication, [license](https://polyhaven.com/license)), downloaded on 2026-12-30. They were toned, lit from the upper left and made to repeat; no picture shows a person or a place.
+
+| File | Scan | Author |
+|---|---|---|
+| `board.webp` | [Teak Veneer](https://polyhaven.com/a/teak_veneer) | Jenelle van Heerden |
+| `wall.webp` | [Coated Pine](https://polyhaven.com/a/coated_pine) | Charlotte Baglioni, Rico Cilliers |
+| `linen.webp` | [Rough Linen](https://polyhaven.com/a/rough_linen) | colormass, Rico Cilliers |
+| `leather.webp` | [Leather White](https://polyhaven.com/a/leather_white) | Rob Tuytel |
+
+### The living pieces on the children's bookshelf (2026-12-31)
+
+The cedar with the oil lamp, the fishing boat, the inkwell with its quill and the rose in a glass in `media/shelf/pieces/` are models made for this site in Blender with scripts of our own. Their colours are worked out by the same scripts; no photograph, scan or model of anybody else is in them. They show no person and no real object: the lamp, the boat and the letter follow the common shapes of their time and are not presented as relics or finds. Each piece has five files: the model (`.bin`), its colours (`.webp`), its fine relief (`-n.webp`) and two still pictures (`-720.webp`, `-1080.webp`).

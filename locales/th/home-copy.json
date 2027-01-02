@@ -153,7 +153,7 @@
   "home.accessibility.languages": "ภาษา",
   "home.accessibility.skip-to-main-content": "ข้ามไปยังเนื้อหาหลัก",
   "home.latest-news.premiere.shortTitle": "ภาพยนตร์ชาร์เบลเปิดตัวในเบรุต",
-  "home.latest-news.premiere.homeDek": "ภาพยนตร์ของ NMPRO และ MTV เปิดตัวที่ Beirut Media Zone เมื่อวันที่ 9 ตุลาคม VOX ระบุว่ากำลังเข้าฉาย โปรดสอบถามรอบฉายปัจจุบันกับโรงภาพยนตร์ ตรวจสอบการเข้าฉายเมื่อวันที่ 29 ธันวาคม",
+  "home.latest-news.premiere.homeDek": "ภาพยนตร์ของ NMPRO และ MTV เปิดตัวที่ Beirut Media Zone เมื่อวันที่ 9 ตุลาคม VOX ระบุว่ากำลังเข้าฉาย โปรดสอบถามรอบฉายปัจจุบันกับโรงภาพยนตร์ ตรวจสอบการเข้าฉายเมื่อวันที่ {day} {month}",
   "home.latest-news.premiere.premiereLabel": "รอบปฐมทัศน์พิเศษ",
   "home.latest-news.premiere.premiereValue": "9 ตุลาคม 2026 · Beirut Media Zone",
   "home.latest-news.premiere.openingLabel": "การเข้าฉายในโรงภาพยนตร์เลบานอน",

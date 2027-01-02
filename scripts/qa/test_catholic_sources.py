@@ -58,6 +58,12 @@ THROUGH_ENGLISH = {'pl/pielgrzymka.html', 'pt/peregrinacao.html',
 
 
 class CatholicSources(unittest.TestCase):
+    def test_augustine_heading_quotes(self):
+        from bs4 import BeautifulSoup
+        page = BeautifulSoup((ROOT/'st-augustine-of-hippo-prayer.html').read_text(), 'html.parser')
+        self.assertEqual([h.get_text() for h in page.select('.prayer-card h3')],
+                         ['"Our Heart Is Restless"', '"Late Have I Loved You"'])
+
     def test_no_page_in_any_language_names_a_protestant_bible_or_prayer_book(self):
         # The candle pages are not in public_html_files. Scripts carry verses too: the books, the verse of the day.
         served = [*public_html_files(ROOT), *ROOT.glob('light/*.html'), *ROOT.glob('*.js')]

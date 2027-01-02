@@ -103,14 +103,18 @@
     if (input.value || count !== cards.length) input.dispatchEvent(new Event('input'));
   });
 
+  function normalize(text) {
+    return text.toLowerCase().replace(/[\u0640\u064b-\u065f\u0670]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+  }
   var index = cards.map(function (card) {
     return {
       el: card,
-      text: (card.textContent + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase()
+      text: normalize(card.textContent + ' ' + (card.getAttribute('data-keywords') || ''))
     };
   });
   input.addEventListener('input', function () {
-    var q = input.value.trim().toLowerCase();
+    var q = normalize(input.value.trim()).replace(/(^|\s)ال(?=[ء-ي]{3})/g, '$1');
     var words = q.split(/\s+/).filter(Boolean);
     var shown = 0;
     index.forEach(function (item) {

@@ -140,9 +140,10 @@ class LocaleMirrorPolicy(unittest.TestCase):
         self.assertEqual(hashlib.sha256(original).hexdigest(),
                          '7d254097441b64f766487589681e774fae5ca76238dec06775e7564785261f40')
         # The Arabic page without the twelve entries that wait for a native reader (docs/arabic-library-sources.md).
+        # Read again on 2 January 2027: two entries got one hidden search word each, both published words (the page itself invites to type one of them).
         from i18n.ways import strip as without_ways  # The menu and the door to the angels have published words only. Everything else waits.
         self.assertEqual(hashlib.sha256(without_ways((ROOT / 'ar' / library).read_bytes())).hexdigest(),
-                         '5ce607a370f1a1caac1ccdcfb20124797292102bfdb61884e3761734b231061b')
+                         'c1f4e5c5a10f7e3e7c166f63754ea7f7514705444d7e62b8e16900d535d650be')
         self.assertEqual(strip(ROOT, library, original), original)
         self.assertEqual(strip(ROOT, 'other.html', english), english)
         for needle in (b'prayer-valley-title', b'valley-first-tall', b'data-search="students"', b'prayer-well.js',

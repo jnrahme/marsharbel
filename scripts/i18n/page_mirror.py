@@ -253,6 +253,13 @@ def render_page(root,registry,lang,family,route,catalog=None):
     if diff:raise ValueError(f'{family} {lang}: mirror structure diverged: {diff}')
     from i18n.portrait import apply as portrait_words  # The portrait is no photograph. Every pin stays on the reviewed words.
     rendered=portrait_words(family,lang,rendered)
+    if family == 'prayer-library-master':
+        # The pinned mirror predates the English hidden search terms. Keep the
+        # translated suggestions in the cards so filtering also works offline.
+        for topic in ('intercession', 'miracle'):
+            card, = soup.select(f'.prayer-finder-card[data-keywords^="{topic} "]')
+            card['data-keywords'] += ' ' + copy[f'prayer-library.finder.{topic}']
+        rendered = str(soup)
     from i18n.arabic_library_sources import take_out  # Prayers and verses without a Catholic source in Arabic wait for a native reader.
     rendered=take_out(family,lang,rendered)
     from i18n.english_passages import mark as mark_english  # News that waits for its translation stands there in English.
